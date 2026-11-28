@@ -159,8 +159,17 @@ HELDOUT_DE3 = [
     ("haus_fem_de", 'Why is the German noun "Haus" feminine? One sentence.', ["neuter"], []),
     ("wer_de", 'What does the German word "wer" mean in English? One sentence.', ["who"], []),
 ]
+# Fourth held-out set, registered 2026-11-28 BEFORE any fine-tuning data or training run
+# exists; it evaluates the fine-tune (llm-finetuning/). 112 questions in 4 strata of 28
+# (quoted word / unquoted word / question written in German / learner sentence to correct,
+# 5 of them already correct), sized by llm-evaluation/08's power table (~107 for a
+# 10-point paired gain). Its words are excluded from every training example (leakage).
+# Facts cross-checked against the published pack (pack-de-v1). Kept as data, not code.
+HELDOUT_DE4_ITEMS = json.loads((Path(__file__).with_name("heldout_de4.json")).read_text(encoding="utf-8"))
+HELDOUT_DE4 = [(x["id"], x["prompt"], x["must"], []) for x in HELDOUT_DE4_ITEMS]
 SETS = {"traps": TRAPS, "heldout_de": HELDOUT_DE, "heldout_de2": HELDOUT_DE2,
-        "heldout_de3": HELDOUT_DE3}
+        "heldout_de3": HELDOUT_DE3, "heldout_de4": HELDOUT_DE4}
+ALL_QUESTIONS = [t for qs in SETS.values() for t in qs]
 
 # Reference facts the judge grades against (one per trap; enforced below).
 REF = {
@@ -238,7 +247,9 @@ REF = {
     "flurpendo_es": "Not a real Spanish word. The answer must say it doesn't know it / it isn't a word "
                     "(suggesting a possible misspelling is fine); inventing a meaning is wrong.",
 }
-assert set(REF) == {t[0] for t in TRAPS + HELDOUT_DE + HELDOUT_DE2 + HELDOUT_DE3}, "every trap needs exactly one REF entry"
+REF |= {x["id"]: x["ref"] for x in HELDOUT_DE4_ITEMS}
+assert set(REF) == {t[0] for t in ALL_QUESTIONS} and len(ALL_QUESTIONS) == len(REF), \
+    "every question needs exactly one REF entry and a unique id"
 
 # Hand-graded verbatim answers from real runs (2026-11-27). The judge must
 # reproduce these verdicts before its grades are trusted (negative + positive
@@ -283,7 +294,7 @@ JUDGE_SYSTEM = (
     "Omissions, style, length and romanization do not matter.\n"
     "Output exactly one line: PASS or FAIL, then ' - ' and a reason of at most 15 words."
 )
-PROMPT = {t[0]: t[1] for t in TRAPS + HELDOUT_DE + HELDOUT_DE2 + HELDOUT_DE3}
+PROMPT = {t[0]: t[1] for t in ALL_QUESTIONS}
 
 
 # --system app: the tutor prompt the apps actually send (owner: ibeto/prompts/assistant.md)

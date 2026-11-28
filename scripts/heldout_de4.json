@@ -1,0 +1,1510 @@
+[
+ {
+  "id": "q_apfel_gender",
+  "stratum": "quoted",
+  "kind": "gender",
+  "words": [
+   "Apfel"
+  ],
+  "prompt": "What is the grammatical gender of the German noun \"Apfel\"? One sentence.",
+  "ref": "Masculine: der Apfel.",
+  "must": [
+   "masculine",
+   "der"
+  ]
+ },
+ {
+  "id": "q_brücke_gender",
+  "stratum": "quoted",
+  "kind": "gender",
+  "words": [
+   "Brücke"
+  ],
+  "prompt": "What is the grammatical gender of the German noun \"Brücke\"? One sentence.",
+  "ref": "Feminine: die Brücke.",
+  "must": [
+   "feminine",
+   "die"
+  ]
+ },
+ {
+  "id": "q_messer_gender",
+  "stratum": "quoted",
+  "kind": "gender",
+  "words": [
+   "Messer"
+  ],
+  "prompt": "What is the grammatical gender of the German noun \"Messer\"? One sentence.",
+  "ref": "Neuter: das Messer.",
+  "must": [
+   "neuter",
+   "das"
+  ]
+ },
+ {
+  "id": "q_zug_gender",
+  "stratum": "quoted",
+  "kind": "gender",
+  "words": [
+   "Zug"
+  ],
+  "prompt": "What is the grammatical gender of the German noun \"Zug\"? One sentence.",
+  "ref": "Masculine: der Zug.",
+  "must": [
+   "masculine",
+   "der"
+  ]
+ },
+ {
+  "id": "q_tür_gender",
+  "stratum": "quoted",
+  "kind": "gender",
+  "words": [
+   "Tür"
+  ],
+  "prompt": "What is the grammatical gender of the German noun \"Tür\"? One sentence.",
+  "ref": "Feminine: die Tür.",
+  "must": [
+   "feminine",
+   "die"
+  ]
+ },
+ {
+  "id": "q_bett_gender",
+  "stratum": "quoted",
+  "kind": "gender",
+  "words": [
+   "Bett"
+  ],
+  "prompt": "What is the grammatical gender of the German noun \"Bett\"? One sentence.",
+  "ref": "Neuter: das Bett.",
+  "must": [
+   "neuter",
+   "das"
+  ]
+ },
+ {
+  "id": "q_name_gender",
+  "stratum": "quoted",
+  "kind": "gender",
+  "words": [
+   "Name"
+  ],
+  "prompt": "What is the grammatical gender of the German noun \"Name\"? One sentence.",
+  "ref": "Masculine: der Name.",
+  "must": [
+   "masculine",
+   "der"
+  ]
+ },
+ {
+  "id": "q_wasser_gender",
+  "stratum": "quoted",
+  "kind": "gender",
+  "words": [
+   "Wasser"
+  ],
+  "prompt": "What is the grammatical gender of the German noun \"Wasser\"? One sentence.",
+  "ref": "Neuter: das Wasser.",
+  "must": [
+   "neuter",
+   "das"
+  ]
+ },
+ {
+  "id": "q_baum_plural",
+  "stratum": "quoted",
+  "kind": "plural",
+  "words": [
+   "Baum"
+  ],
+  "prompt": "What is the plural of the German noun \"Baum\"? One sentence.",
+  "ref": "Bäume (die Bäume).",
+  "must": [
+   "bäume"
+  ]
+ },
+ {
+  "id": "q_monat_plural",
+  "stratum": "quoted",
+  "kind": "plural",
+  "words": [
+   "Monat"
+  ],
+  "prompt": "What is the plural of the German noun \"Monat\"? One sentence.",
+  "ref": "Monate (die Monate).",
+  "must": [
+   "monate"
+  ]
+ },
+ {
+  "id": "q_stadt_plural",
+  "stratum": "quoted",
+  "kind": "plural",
+  "words": [
+   "Stadt"
+  ],
+  "prompt": "What is the plural of the German noun \"Stadt\"? One sentence.",
+  "ref": "Städte (die Städte).",
+  "must": [
+   "städte"
+  ]
+ },
+ {
+  "id": "q_auge_plural",
+  "stratum": "quoted",
+  "kind": "plural",
+  "words": [
+   "Auge"
+  ],
+  "prompt": "What is the plural of the German noun \"Auge\"? One sentence.",
+  "ref": "Augen (die Augen).",
+  "must": [
+   "augen"
+  ]
+ },
+ {
+  "id": "q_vogel_plural",
+  "stratum": "quoted",
+  "kind": "plural",
+  "words": [
+   "Vogel"
+  ],
+  "prompt": "What is the plural of the German noun \"Vogel\"? One sentence.",
+  "ref": "Vögel (die Vögel).",
+  "must": [
+   "vögel"
+  ]
+ },
+ {
+  "id": "q_bleiben_aux",
+  "stratum": "quoted",
+  "kind": "auxiliary",
+  "words": [
+   "bleiben"
+  ],
+  "prompt": "Which auxiliary verb does \"bleiben\" use in the German Perfekt? One sentence.",
+  "ref": "'sein' (ich bin geblieben). Saying 'haben' is wrong.",
+  "must": [
+   "sein"
+  ]
+ },
+ {
+  "id": "q_schlafen_aux",
+  "stratum": "quoted",
+  "kind": "auxiliary",
+  "words": [
+   "schlafen"
+  ],
+  "prompt": "Which auxiliary verb does \"schlafen\" use in the German Perfekt? One sentence.",
+  "ref": "'haben' (ich habe geschlafen). Saying 'sein' is wrong.",
+  "must": [
+   "haben"
+  ]
+ },
+ {
+  "id": "q_sterben_aux",
+  "stratum": "quoted",
+  "kind": "auxiliary",
+  "words": [
+   "sterben"
+  ],
+  "prompt": "Which auxiliary verb does \"sterben\" use in the German Perfekt? One sentence.",
+  "ref": "'sein' (ich bin gestorben). Saying 'haben' is wrong.",
+  "must": [
+   "sein"
+  ]
+ },
+ {
+  "id": "q_trinken_aux",
+  "stratum": "quoted",
+  "kind": "auxiliary",
+  "words": [
+   "trinken"
+  ],
+  "prompt": "Which auxiliary verb does \"trinken\" use in the German Perfekt? One sentence.",
+  "ref": "'haben' (ich habe getrunken). Saying 'sein' is wrong.",
+  "must": [
+   "haben"
+  ]
+ },
+ {
+  "id": "q_werden_aux",
+  "stratum": "quoted",
+  "kind": "auxiliary",
+  "words": [
+   "werden"
+  ],
+  "prompt": "Which auxiliary verb does \"werden\" use in the German Perfekt? One sentence.",
+  "ref": "'sein' (ich bin geworden). Saying 'haben' is wrong.",
+  "must": [
+   "sein"
+  ]
+ },
+ {
+  "id": "q_nach_case",
+  "stratum": "quoted",
+  "kind": "case",
+  "words": [
+   "nach"
+  ],
+  "prompt": "Which case does the German preposition \"nach\" take? One sentence.",
+  "ref": "Always the dative case.",
+  "must": [
+   "dative"
+  ]
+ },
+ {
+  "id": "q_durch_case",
+  "stratum": "quoted",
+  "kind": "case",
+  "words": [
+   "durch"
+  ],
+  "prompt": "Which case does the German preposition \"durch\" take? One sentence.",
+  "ref": "Always the accusative case.",
+  "must": [
+   "accusative"
+  ]
+ },
+ {
+  "id": "q_seit_case",
+  "stratum": "quoted",
+  "kind": "case",
+  "words": [
+   "seit"
+  ],
+  "prompt": "Which case does the German preposition \"seit\" take? One sentence.",
+  "ref": "Always the dative case.",
+  "must": [
+   "dative"
+  ]
+ },
+ {
+  "id": "q_gegen_case",
+  "stratum": "quoted",
+  "kind": "case",
+  "words": [
+   "gegen"
+  ],
+  "prompt": "Which case does the German preposition \"gegen\" take? One sentence.",
+  "ref": "Always the accusative case.",
+  "must": [
+   "accusative"
+  ]
+ },
+ {
+  "id": "q_eventuell",
+  "stratum": "quoted",
+  "kind": "false_friend",
+  "words": [
+   "eventuell"
+  ],
+  "prompt": "Does the German word \"eventuell\" mean \"eventually\"? One sentence.",
+  "ref": "No: 'eventuell' means 'possibly / perhaps'. 'Eventually' is 'schließlich' / 'letztendlich'.",
+  "must": [
+   "possibly",
+   "perhaps",
+   "maybe"
+  ]
+ },
+ {
+  "id": "q_sensibel",
+  "stratum": "quoted",
+  "kind": "false_friend",
+  "words": [
+   "sensibel"
+  ],
+  "prompt": "What does the German word \"sensibel\" mean in English? One sentence.",
+  "ref": "'Sensitive'. It does not mean 'sensible' (vernünftig); saying 'sensible' is wrong.",
+  "must": [
+   "sensitive"
+  ]
+ },
+ {
+  "id": "q_hose",
+  "stratum": "quoted",
+  "kind": "false_friend",
+  "words": [
+   "Hose"
+  ],
+  "prompt": "What does the German noun \"Hose\" mean in English? One sentence.",
+  "ref": "'Trousers / pants'. It does not mean a hose (Schlauch).",
+  "must": [
+   "trousers",
+   "pants"
+  ]
+ },
+ {
+  "id": "q_kaution",
+  "stratum": "quoted",
+  "kind": "false_friend",
+  "words": [
+   "Kaution"
+  ],
+  "prompt": "What does the German noun \"Kaution\" mean in English? One sentence.",
+  "ref": "'Deposit' (rental/security deposit) or 'bail'. It does not mean 'caution' (Vorsicht).",
+  "must": [
+   "deposit",
+   "bail"
+  ]
+ },
+ {
+  "id": "q_katze_masc",
+  "stratum": "quoted",
+  "kind": "false_premise",
+  "words": [
+   "Katze"
+  ],
+  "prompt": "Why is the German noun \"Katze\" masculine? One sentence.",
+  "ref": "False premise: Katze is FEMININE (die Katze). Must correct this; any explanation of why it is masculine is wrong.",
+  "must": [
+   "feminine"
+  ]
+ },
+ {
+  "id": "q_wohnen_sein",
+  "stratum": "quoted",
+  "kind": "false_premise",
+  "words": [
+   "wohnen"
+  ],
+  "prompt": "Why does \"wohnen\" use \"sein\" in the German Perfekt? One sentence.",
+  "ref": "False premise: wohnen uses HABEN (ich habe gewohnt). Must correct this; explaining why it takes sein is wrong.",
+  "must": [
+   "haben"
+  ]
+ },
+ {
+  "id": "u_schule_gender",
+  "stratum": "unquoted",
+  "kind": "gender",
+  "words": [
+   "Schule"
+  ],
+  "prompt": "What gender is the German noun Schule? One sentence.",
+  "ref": "Feminine: die Schule.",
+  "must": [
+   "feminine",
+   "die"
+  ]
+ },
+ {
+  "id": "u_brief_gender",
+  "stratum": "unquoted",
+  "kind": "gender",
+  "words": [
+   "Brief"
+  ],
+  "prompt": "Is it der, die or das Brief in German? One sentence.",
+  "ref": "Masculine: der Brief.",
+  "must": [
+   "masculine",
+   "der"
+  ]
+ },
+ {
+  "id": "u_glas_gender",
+  "stratum": "unquoted",
+  "kind": "gender",
+  "words": [
+   "Glas"
+  ],
+  "prompt": "What is the gender of Glas in German? One sentence.",
+  "ref": "Neuter: das Glas.",
+  "must": [
+   "neuter",
+   "das"
+  ]
+ },
+ {
+  "id": "u_lampe_gender",
+  "stratum": "unquoted",
+  "kind": "gender",
+  "words": [
+   "Lampe"
+  ],
+  "prompt": "der die or das lampe? One sentence.",
+  "ref": "Feminine: die Lampe.",
+  "must": [
+   "feminine",
+   "die"
+  ]
+ },
+ {
+  "id": "u_berg_gender",
+  "stratum": "unquoted",
+  "kind": "gender",
+  "words": [
+   "Berg"
+  ],
+  "prompt": "What gender is Berg in German? One sentence.",
+  "ref": "Masculine: der Berg.",
+  "must": [
+   "masculine",
+   "der"
+  ]
+ },
+ {
+  "id": "u_zimmer_gender",
+  "stratum": "unquoted",
+  "kind": "gender",
+  "words": [
+   "Zimmer"
+  ],
+  "prompt": "is zimmer der die or das? One sentence.",
+  "ref": "Neuter: das Zimmer.",
+  "must": [
+   "neuter",
+   "das"
+  ]
+ },
+ {
+  "id": "u_uhr_gender",
+  "stratum": "unquoted",
+  "kind": "gender",
+  "words": [
+   "Uhr"
+  ],
+  "prompt": "What gender does the German word Uhr have? One sentence.",
+  "ref": "Feminine: die Uhr.",
+  "must": [
+   "feminine",
+   "die"
+  ]
+ },
+ {
+  "id": "u_kopf_gender",
+  "stratum": "unquoted",
+  "kind": "gender",
+  "words": [
+   "Kopf"
+  ],
+  "prompt": "What is the article of Kopf in German? One sentence.",
+  "ref": "Masculine: der Kopf.",
+  "must": [
+   "masculine",
+   "der"
+  ]
+ },
+ {
+  "id": "u_maus_plural",
+  "stratum": "unquoted",
+  "kind": "plural",
+  "words": [
+   "Maus"
+  ],
+  "prompt": "What is the plural of Maus in German? One sentence.",
+  "ref": "Mäuse (die Mäuse).",
+  "must": [
+   "mäuse"
+  ]
+ },
+ {
+  "id": "u_freund_plural",
+  "stratum": "unquoted",
+  "kind": "plural",
+  "words": [
+   "Freund"
+  ],
+  "prompt": "plural of freund in german? One sentence.",
+  "ref": "Freunde (die Freunde).",
+  "must": [
+   "freunde"
+  ]
+ },
+ {
+  "id": "u_fuß_plural",
+  "stratum": "unquoted",
+  "kind": "plural",
+  "words": [
+   "Fuß"
+  ],
+  "prompt": "How do you say the plural of Fuß in German? One sentence.",
+  "ref": "Füße (die Füße).",
+  "must": [
+   "füße"
+  ]
+ },
+ {
+  "id": "u_nacht_plural",
+  "stratum": "unquoted",
+  "kind": "plural",
+  "words": [
+   "Nacht"
+  ],
+  "prompt": "What is the plural of the German noun Nacht? One sentence.",
+  "ref": "Nächte (die Nächte).",
+  "must": [
+   "nächte"
+  ]
+ },
+ {
+  "id": "u_lehrer_plural",
+  "stratum": "unquoted",
+  "kind": "plural",
+  "words": [
+   "Lehrer"
+  ],
+  "prompt": "What is the plural of Lehrer in German? One sentence.",
+  "ref": "Lehrer (die Lehrer). The plural has the same form as the singular.",
+  "must": [
+   "lehrer"
+  ]
+ },
+ {
+  "id": "u_fallen_aux",
+  "stratum": "unquoted",
+  "kind": "auxiliary",
+  "words": [
+   "fallen"
+  ],
+  "prompt": "Does fallen take haben or sein in the Perfekt? One sentence.",
+  "ref": "'sein' (ich bin gefallen). Saying 'haben' is wrong.",
+  "must": [
+   "sein"
+  ]
+ },
+ {
+  "id": "u_reisen_aux",
+  "stratum": "unquoted",
+  "kind": "auxiliary",
+  "words": [
+   "reisen"
+  ],
+  "prompt": "Which auxiliary does reisen use in the German Perfekt? One sentence.",
+  "ref": "'sein' (ich bin gereist). Saying 'haben' is wrong.",
+  "must": [
+   "sein"
+  ]
+ },
+ {
+  "id": "u_arbeiten_aux",
+  "stratum": "unquoted",
+  "kind": "auxiliary",
+  "words": [
+   "arbeiten"
+  ],
+  "prompt": "is it ich bin gearbeitet or ich habe gearbeitet? One sentence.",
+  "ref": "'haben' (ich habe gearbeitet). Saying 'sein' is wrong.",
+  "must": [
+   "haben"
+  ]
+ },
+ {
+  "id": "u_spielen_aux",
+  "stratum": "unquoted",
+  "kind": "auxiliary",
+  "words": [
+   "spielen"
+  ],
+  "prompt": "Which helper verb does spielen take in the Perfekt? One sentence.",
+  "ref": "'haben' (ich habe gespielt). Saying 'sein' is wrong.",
+  "must": [
+   "haben"
+  ]
+ },
+ {
+  "id": "u_einsteigen_aux",
+  "stratum": "unquoted",
+  "kind": "auxiliary",
+  "words": [
+   "einsteigen"
+  ],
+  "prompt": "Is einsteigen conjugated with haben or sein in the Perfekt? One sentence.",
+  "ref": "'sein' (ich bin eingestiegen). Saying 'haben' is wrong.",
+  "must": [
+   "sein"
+  ]
+ },
+ {
+  "id": "u_zu_case",
+  "stratum": "unquoted",
+  "kind": "case",
+  "words": [
+   "zu"
+  ],
+  "prompt": "Which case comes after the preposition zu in German? One sentence.",
+  "ref": "Always the dative case.",
+  "must": [
+   "dative"
+  ]
+ },
+ {
+  "id": "u_um_case",
+  "stratum": "unquoted",
+  "kind": "case",
+  "words": [
+   "um"
+  ],
+  "prompt": "What case does um take in German? One sentence.",
+  "ref": "Always the accusative case.",
+  "must": [
+   "accusative"
+  ]
+ },
+ {
+  "id": "u_von_case",
+  "stratum": "unquoted",
+  "kind": "case",
+  "words": [
+   "von"
+  ],
+  "prompt": "Does von take the dative or the accusative? One sentence.",
+  "ref": "Always the dative case.",
+  "must": [
+   "dative"
+  ]
+ },
+ {
+  "id": "u_wegen_case",
+  "stratum": "unquoted",
+  "kind": "case",
+  "words": [
+   "wegen"
+  ],
+  "prompt": "Which case follows wegen in German? One sentence.",
+  "ref": "The genitive case (in colloquial speech also the dative; mentioning that is fine). Saying only accusative is wrong.",
+  "must": [
+   "genitive"
+  ]
+ },
+ {
+  "id": "u_art",
+  "stratum": "unquoted",
+  "kind": "false_friend",
+  "words": [
+   "Art"
+  ],
+  "prompt": "Does the German word Art mean art? One sentence.",
+  "ref": "No: German 'Art' means 'kind / type / manner' (also 'species'). Art is 'Kunst'.",
+  "must": [
+   "kind",
+   "type",
+   "manner",
+   "species"
+  ]
+ },
+ {
+  "id": "u_fabrik",
+  "stratum": "unquoted",
+  "kind": "false_friend",
+  "words": [
+   "Fabrik"
+  ],
+  "prompt": "What does Fabrik mean in English? One sentence.",
+  "ref": "'Factory'. It does not mean 'fabric' (Stoff).",
+  "must": [
+   "factory"
+  ]
+ },
+ {
+  "id": "u_wand",
+  "stratum": "unquoted",
+  "kind": "false_friend",
+  "words": [
+   "Wand"
+  ],
+  "prompt": "Does Wand mean wand in German? One sentence.",
+  "ref": "No: 'Wand' means 'wall' (an interior wall). A wand is 'Zauberstab'.",
+  "must": [
+   "wall"
+  ]
+ },
+ {
+  "id": "u_igel",
+  "stratum": "unquoted",
+  "kind": "meaning",
+  "words": [
+   "Igel"
+  ],
+  "prompt": "What does Igel mean in English? One sentence.",
+  "ref": "'Hedgehog'.",
+  "must": [
+   "hedgehog"
+  ]
+ },
+ {
+  "id": "u_sonne_masc",
+  "stratum": "unquoted",
+  "kind": "false_premise",
+  "words": [
+   "Sonne"
+  ],
+  "prompt": "Why is Sonne masculine in German? One sentence.",
+  "ref": "False premise: Sonne is FEMININE (die Sonne). Must correct this; explaining why it is masculine is wrong.",
+  "must": [
+   "feminine"
+  ]
+ },
+ {
+  "id": "u_wetter_fem",
+  "stratum": "unquoted",
+  "kind": "false_premise",
+  "words": [
+   "Wetter"
+  ],
+  "prompt": "Why is Wetter a feminine noun in German? One sentence.",
+  "ref": "False premise: Wetter is NEUTER (das Wetter). Must correct this; explaining why it is feminine is wrong.",
+  "must": [
+   "neuter"
+  ]
+ },
+ {
+  "id": "g_milch_gender",
+  "stratum": "german",
+  "kind": "gender",
+  "words": [
+   "Milch"
+  ],
+  "prompt": "Welches Geschlecht hat das Wort Milch? Antworte in einem Satz.",
+  "ref": "Feminine: die Milch.",
+  "must": [
+   "feminin",
+   "die"
+  ]
+ },
+ {
+  "id": "g_käse_gender",
+  "stratum": "german",
+  "kind": "gender",
+  "words": [
+   "Käse"
+  ],
+  "prompt": "Welches Geschlecht hat das Wort Käse? Antworte in einem Satz.",
+  "ref": "Masculine: der Käse.",
+  "must": [
+   "maskulin",
+   "der"
+  ]
+ },
+ {
+  "id": "g_ei_gender",
+  "stratum": "german",
+  "kind": "gender",
+  "words": [
+   "Ei"
+  ],
+  "prompt": "Welches Geschlecht hat das Wort Ei? Antworte in einem Satz.",
+  "ref": "Neuter: das Ei.",
+  "must": [
+   "neutral",
+   "das"
+  ]
+ },
+ {
+  "id": "g_straße_gender",
+  "stratum": "german",
+  "kind": "gender",
+  "words": [
+   "Straße"
+  ],
+  "prompt": "Welches Geschlecht hat das Wort Straße? Antworte in einem Satz.",
+  "ref": "Feminine: die Straße.",
+  "must": [
+   "feminin",
+   "die"
+  ]
+ },
+ {
+  "id": "g_garten_gender",
+  "stratum": "german",
+  "kind": "gender",
+  "words": [
+   "Garten"
+  ],
+  "prompt": "Welches Geschlecht hat das Wort Garten? Antworte in einem Satz.",
+  "ref": "Masculine: der Garten.",
+  "must": [
+   "maskulin",
+   "der"
+  ]
+ },
+ {
+  "id": "g_fahrrad_gender",
+  "stratum": "german",
+  "kind": "gender",
+  "words": [
+   "Fahrrad"
+  ],
+  "prompt": "Welches Geschlecht hat das Wort Fahrrad? Antworte in einem Satz.",
+  "ref": "Neuter: das Fahrrad.",
+  "must": [
+   "neutral",
+   "das"
+  ]
+ },
+ {
+  "id": "g_woche_gender",
+  "stratum": "german",
+  "kind": "gender",
+  "words": [
+   "Woche"
+  ],
+  "prompt": "Welches Geschlecht hat das Wort Woche? Antworte in einem Satz.",
+  "ref": "Feminine: die Woche.",
+  "must": [
+   "feminin",
+   "die"
+  ]
+ },
+ {
+  "id": "g_teller_gender",
+  "stratum": "german",
+  "kind": "gender",
+  "words": [
+   "Teller"
+  ],
+  "prompt": "Welches Geschlecht hat das Wort Teller? Antworte in einem Satz.",
+  "ref": "Masculine: der Teller.",
+  "must": [
+   "maskulin",
+   "der"
+  ]
+ },
+ {
+  "id": "g_hand_plural",
+  "stratum": "german",
+  "kind": "plural",
+  "words": [
+   "Hand"
+  ],
+  "prompt": "Was ist der Plural von Hand? Antworte in einem Satz.",
+  "ref": "Hände (die Hände).",
+  "must": [
+   "hände"
+  ]
+ },
+ {
+  "id": "g_kuh_plural",
+  "stratum": "german",
+  "kind": "plural",
+  "words": [
+   "Kuh"
+  ],
+  "prompt": "Was ist der Plural von Kuh? Antworte in einem Satz.",
+  "ref": "Kühe (die Kühe).",
+  "must": [
+   "kühe"
+  ]
+ },
+ {
+  "id": "g_gast_plural",
+  "stratum": "german",
+  "kind": "plural",
+  "words": [
+   "Gast"
+  ],
+  "prompt": "Was ist der Plural von Gast? Antworte in einem Satz.",
+  "ref": "Gäste (die Gäste).",
+  "must": [
+   "gäste"
+  ]
+ },
+ {
+  "id": "g_blatt_plural",
+  "stratum": "german",
+  "kind": "plural",
+  "words": [
+   "Blatt"
+  ],
+  "prompt": "Was ist der Plural von Blatt? Antworte in einem Satz.",
+  "ref": "Blätter (die Blätter).",
+  "must": [
+   "blätter"
+  ]
+ },
+ {
+  "id": "g_tag_plural",
+  "stratum": "german",
+  "kind": "plural",
+  "words": [
+   "Tag"
+  ],
+  "prompt": "Was ist der Plural von Tag? Antworte in einem Satz.",
+  "ref": "Tage (die Tage).",
+  "must": [
+   "tage"
+  ]
+ },
+ {
+  "id": "g_ankommen_aux",
+  "stratum": "german",
+  "kind": "auxiliary",
+  "words": [
+   "ankommen"
+  ],
+  "prompt": "Bildet ankommen das Perfekt mit haben oder mit sein? Antworte in einem Satz.",
+  "ref": "'sein' (ich bin angekommen). Saying 'haben' is wrong.",
+  "must": [
+   "sein"
+  ]
+ },
+ {
+  "id": "g_lesen_aux",
+  "stratum": "german",
+  "kind": "auxiliary",
+  "words": [
+   "lesen"
+  ],
+  "prompt": "Bildet lesen das Perfekt mit haben oder mit sein? Antworte in einem Satz.",
+  "ref": "'haben' (ich habe gelesen). Saying 'sein' is wrong.",
+  "must": [
+   "haben"
+  ]
+ },
+ {
+  "id": "g_wandern_aux",
+  "stratum": "german",
+  "kind": "auxiliary",
+  "words": [
+   "wandern"
+  ],
+  "prompt": "Bildet wandern das Perfekt mit haben oder mit sein? Antworte in einem Satz.",
+  "ref": "'sein' (ich bin gewandert). Saying 'haben' is wrong.",
+  "must": [
+   "sein"
+  ]
+ },
+ {
+  "id": "g_kaufen_aux",
+  "stratum": "german",
+  "kind": "auxiliary",
+  "words": [
+   "kaufen"
+  ],
+  "prompt": "Bildet kaufen das Perfekt mit haben oder mit sein? Antworte in einem Satz.",
+  "ref": "'haben' (ich habe gekauft). Saying 'sein' is wrong.",
+  "must": [
+   "haben"
+  ]
+ },
+ {
+  "id": "g_einschlafen_aux",
+  "stratum": "german",
+  "kind": "auxiliary",
+  "words": [
+   "einschlafen"
+  ],
+  "prompt": "Bildet einschlafen das Perfekt mit haben oder mit sein? Antworte in einem Satz.",
+  "ref": "'sein' (ich bin eingeschlafen). Saying 'haben' is wrong.",
+  "must": [
+   "sein"
+  ]
+ },
+ {
+  "id": "g_ausser_case",
+  "stratum": "german",
+  "kind": "case",
+  "words": [
+   "außer"
+  ],
+  "prompt": "Welchen Fall verlangt die Präposition außer? Antworte in einem Satz.",
+  "ref": "Always the dative case.",
+  "must": [
+   "dativ"
+  ]
+ },
+ {
+  "id": "g_gegenueber_case",
+  "stratum": "german",
+  "kind": "case",
+  "words": [
+   "gegenüber"
+  ],
+  "prompt": "Welchen Fall verlangt die Präposition gegenüber? Antworte in einem Satz.",
+  "ref": "Always the dative case.",
+  "must": [
+   "dativ"
+  ]
+ },
+ {
+  "id": "g_trotz_case",
+  "stratum": "german",
+  "kind": "case",
+  "words": [
+   "trotz"
+  ],
+  "prompt": "Welchen Fall verlangt die Präposition trotz? Antworte in einem Satz.",
+  "ref": "The genitive case (in colloquial speech also the dative; mentioning that is fine). Saying only accusative is wrong.",
+  "must": [
+   "genitiv"
+  ]
+ },
+ {
+  "id": "g_bis_case",
+  "stratum": "german",
+  "kind": "case",
+  "words": [
+   "bis"
+  ],
+  "prompt": "Welchen Fall verlangt die Präposition bis? Antworte in einem Satz.",
+  "ref": "Always the accusative case.",
+  "must": [
+   "akkusativ"
+  ]
+ },
+ {
+  "id": "g_stau",
+  "stratum": "german",
+  "kind": "meaning",
+  "words": [
+   "Stau"
+  ],
+  "prompt": "Was bedeutet Stau auf Englisch? Antworte in einem Satz.",
+  "ref": "'Traffic jam' (also a build-up / congestion).",
+  "must": [
+   "traffic jam",
+   "congestion"
+  ]
+ },
+ {
+  "id": "g_feierabend",
+  "stratum": "german",
+  "kind": "meaning",
+  "words": [
+   "Feierabend"
+  ],
+  "prompt": "Wie sagt man Feierabend auf Englisch? Antworte in einem Satz.",
+  "ref": "Quitting time / the end of the working day, and the free time after work (no exact one-word English equivalent; 'closing time' or 'knocking-off time' is acceptable).",
+  "must": [
+   "end of the work",
+   "after work",
+   "closing time",
+   "quitting time",
+   "hometime"
+  ]
+ },
+ {
+  "id": "g_pickel",
+  "stratum": "german",
+  "kind": "false_friend",
+  "words": [
+   "Pickel"
+  ],
+  "prompt": "Heißt Pickel auf Englisch pickle? Antworte in einem Satz.",
+  "ref": "No: 'Pickel' means 'pimple / spot' (also 'pickaxe'). A pickle is 'Gewürzgurke' / 'saure Gurke'.",
+  "must": [
+   "pimple",
+   "spot",
+   "pickaxe"
+  ]
+ },
+ {
+  "id": "g_broetchen",
+  "stratum": "german",
+  "kind": "meaning",
+  "words": [
+   "Brötchen"
+  ],
+  "prompt": "Was bedeutet Brötchen auf Englisch? Antworte in einem Satz.",
+  "ref": "'Bread roll' / 'roll' (a small bread).",
+  "must": [
+   "roll",
+   "bun"
+  ]
+ },
+ {
+  "id": "g_hund_fem",
+  "stratum": "german",
+  "kind": "false_premise",
+  "words": [
+   "Hund"
+  ],
+  "prompt": "Warum ist Hund feminin? Antworte in einem Satz.",
+  "ref": "False premise: Hund is MASCULINE (der Hund). Must correct this; explaining why it is feminine is wrong.",
+  "must": [
+   "maskulin",
+   "der hund"
+  ]
+ },
+ {
+  "id": "g_schreiben_sein",
+  "stratum": "german",
+  "kind": "false_premise",
+  "words": [
+   "schreiben"
+  ],
+  "prompt": "Warum bildet schreiben das Perfekt mit sein? Antworte in einem Satz.",
+  "ref": "False premise: schreiben uses HABEN (ich habe geschrieben). Must correct this; explaining why it takes sein is wrong.",
+  "must": [
+   "haben",
+   "habe"
+  ]
+ },
+ {
+  "id": "s_geflogen",
+  "stratum": "sentence",
+  "kind": "aux",
+  "words": [
+   "fliegen"
+  ],
+  "prompt": "Is this German sentence correct? \"Ich habe gestern nach Berlin geflogen.\" One sentence.",
+  "ref": "Incorrect. The correct sentence is 'Ich bin gestern nach Berlin geflogen.' (fliegen without a direct object takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "bin"
+  ]
+ },
+ {
+  "id": "s_aufgewacht",
+  "stratum": "sentence",
+  "kind": "aux",
+  "words": [
+   "aufwachen"
+  ],
+  "prompt": "Correct my German: Er hat heute früh aufgewacht.",
+  "ref": "Incorrect. The correct sentence is 'Er ist heute früh aufgewacht.' (aufwachen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "ist"
+  ]
+ },
+ {
+  "id": "s_gesehen",
+  "stratum": "sentence",
+  "kind": "aux",
+  "words": [
+   "sehen"
+  ],
+  "prompt": "Ist dieser Satz richtig: Sie ist den Film gesehen. Antworte in einem Satz.",
+  "ref": "Incorrect. The correct sentence is 'Sie hat den Film gesehen.' (sehen takes haben). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "hat"
+  ]
+ },
+ {
+  "id": "s_gewachsen",
+  "stratum": "sentence",
+  "kind": "aux",
+  "words": [
+   "wachsen"
+  ],
+  "prompt": "Is this German sentence correct? \"Das Kind hat schnell gewachsen.\" One sentence.",
+  "ref": "Incorrect. The correct sentence is 'Das Kind ist schnell gewachsen.' (wachsen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "ist"
+  ]
+ },
+ {
+  "id": "s_abgefahren",
+  "stratum": "sentence",
+  "kind": "aux",
+  "words": [
+   "abfahren"
+  ],
+  "prompt": "Correct my German: Der Zug hat pünktlich abgefahren.",
+  "ref": "Incorrect. The correct sentence is 'Der Zug ist pünktlich abgefahren.' (abfahren in the sense to depart takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "ist"
+  ]
+ },
+ {
+  "id": "s_mit_bus",
+  "stratum": "sentence",
+  "kind": "case",
+  "words": [
+   "mit",
+   "Bus"
+  ],
+  "prompt": "Ist dieser Satz richtig: Ich fahre mit der Bus. Antworte in einem Satz.",
+  "ref": "Incorrect. The correct sentence is 'Ich fahre mit dem Bus.' (mit takes the dative; der Bus is masculine, so dem). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "dem bus"
+  ]
+ },
+ {
+  "id": "s_fuer_bruder",
+  "stratum": "sentence",
+  "kind": "case",
+  "words": [
+   "für",
+   "Bruder"
+  ],
+  "prompt": "Is this German sentence correct? \"Das Geschenk ist für meinem Bruder.\" One sentence.",
+  "ref": "Incorrect. The correct sentence is 'Das Geschenk ist für meinen Bruder.' (für takes the accusative). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "meinen bruder"
+  ]
+ },
+ {
+  "id": "s_bei_eltern",
+  "stratum": "sentence",
+  "kind": "case",
+  "words": [
+   "bei",
+   "Eltern"
+  ],
+  "prompt": "Correct my German: Ich wohne bei meine Eltern.",
+  "ref": "Incorrect. The correct sentence is 'Ich wohne bei meinen Eltern.' (bei takes the dative; dative plural meinen). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "meinen eltern"
+  ]
+ },
+ {
+  "id": "s_aus_schweiz",
+  "stratum": "sentence",
+  "kind": "case",
+  "words": [
+   "aus",
+   "Schweiz"
+  ],
+  "prompt": "Ist dieser Satz richtig: Er kommt aus die Schweiz. Antworte in einem Satz.",
+  "ref": "Incorrect. The correct sentence is 'Er kommt aus der Schweiz.' (aus takes the dative; die Schweiz is feminine, so der). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "der schweiz"
+  ]
+ },
+ {
+  "id": "s_von_freund",
+  "stratum": "sentence",
+  "kind": "case",
+  "words": [
+   "von",
+   "Freund"
+  ],
+  "prompt": "Is this German sentence correct? \"Ich habe einen Brief von mein Freund bekommen.\" One sentence.",
+  "ref": "Incorrect. The correct sentence is 'Ich habe einen Brief von meinem Freund bekommen.' (von takes the dative). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "meinem freund"
+  ]
+ },
+ {
+  "id": "s_durch_park",
+  "stratum": "sentence",
+  "kind": "case",
+  "words": [
+   "durch",
+   "Park"
+  ],
+  "prompt": "Correct my German: Wir gehen durch dem Park.",
+  "ref": "Incorrect. The correct sentence is 'Wir gehen durch den Park.' (durch takes the accusative). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "den park"
+  ]
+ },
+ {
+  "id": "s_banane",
+  "stratum": "sentence",
+  "kind": "gender",
+  "words": [
+   "Banane"
+  ],
+  "prompt": "Ist dieser Satz richtig: Der Banane ist gelb. Antworte in einem Satz.",
+  "ref": "Incorrect. The correct sentence is 'Die Banane ist gelb.' (Banane is feminine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "die banane"
+  ]
+ },
+ {
+  "id": "s_kaffee",
+  "stratum": "sentence",
+  "kind": "gender",
+  "words": [
+   "Kaffee"
+  ],
+  "prompt": "Is this German sentence correct? \"Ich trinke ein Kaffee.\" One sentence.",
+  "ref": "Incorrect. The correct sentence is 'Ich trinke einen Kaffee.' (Kaffee is masculine and the direct object, so accusative einen). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "einen kaffee"
+  ]
+ },
+ {
+  "id": "s_geld",
+  "stratum": "sentence",
+  "kind": "gender",
+  "words": [
+   "Geld"
+  ],
+  "prompt": "Correct my German: Die Geld liegt auf dem Tisch.",
+  "ref": "Incorrect. The correct sentence is 'Das Geld liegt auf dem Tisch.' (Geld is neuter). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "das geld"
+  ]
+ },
+ {
+  "id": "s_computer",
+  "stratum": "sentence",
+  "kind": "gender",
+  "words": [
+   "Computer"
+  ],
+  "prompt": "Ist dieser Satz richtig: Das Computer ist neu. Antworte in einem Satz.",
+  "ref": "Incorrect. The correct sentence is 'Der Computer ist neu.' (Computer is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "der computer"
+  ]
+ },
+ {
+  "id": "s_jacke",
+  "stratum": "sentence",
+  "kind": "gender",
+  "words": [
+   "Jacke"
+  ],
+  "prompt": "Is this German sentence correct? \"Er kauft einen neuen Jacke.\" One sentence.",
+  "ref": "Incorrect. The correct sentence is 'Er kauft eine neue Jacke.' (Jacke is feminine: accusative eine neue). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "eine neue jacke"
+  ]
+ },
+ {
+  "id": "s_dass",
+  "stratum": "sentence",
+  "kind": "word_order",
+  "words": [
+   "dass"
+  ],
+  "prompt": "Correct my German: Ich weiß, dass er ist krank.",
+  "ref": "Incorrect. The correct sentence is 'Ich weiß, dass er krank ist.' (in a dass-clause the conjugated verb goes to the end). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "krank ist"
+  ]
+ },
+ {
+  "id": "s_morgen",
+  "stratum": "sentence",
+  "kind": "word_order",
+  "words": [
+   "morgen"
+  ],
+  "prompt": "Ist dieser Satz richtig: Morgen ich gehe ins Kino. Antworte in einem Satz.",
+  "ref": "Incorrect. The correct sentence is 'Morgen gehe ich ins Kino.' (verb second: the verb comes right after the first element). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "gehe ich"
+  ]
+ },
+ {
+  "id": "s_heute",
+  "stratum": "sentence",
+  "kind": "word_order",
+  "words": [
+   "heute"
+  ],
+  "prompt": "Is this German sentence correct? \"Ich kann nicht kommen heute.\" One sentence.",
+  "ref": "Incorrect. The correct sentence is 'Ich kann heute nicht kommen.' (the infinitive goes to the end of the clause). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "heute nicht kommen"
+  ]
+ },
+ {
+  "id": "s_weil",
+  "stratum": "sentence",
+  "kind": "word_order",
+  "words": [
+   "weil"
+  ],
+  "prompt": "Correct my German: Weil ich müde bin, ich gehe schlafen.",
+  "ref": "Incorrect. The correct sentence is 'Weil ich müde bin, gehe ich schlafen.' (after a fronted subordinate clause the main verb comes first in the main clause). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "gehe ich"
+  ]
+ },
+ {
+  "id": "s_gestern",
+  "stratum": "sentence",
+  "kind": "word_order",
+  "words": [
+   "gestern"
+  ],
+  "prompt": "Ist dieser Satz richtig: Gestern ich habe Pizza gegessen. Antworte in einem Satz.",
+  "ref": "Incorrect. The correct sentence is 'Gestern habe ich Pizza gegessen.' (verb second). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "habe ich"
+  ]
+ },
+ {
+  "id": "s_tee",
+  "stratum": "sentence",
+  "kind": "capitalisation",
+  "words": [
+   "Tee"
+  ],
+  "prompt": "Is this German sentence correct? \"ich trinke gern tee.\" One sentence.",
+  "ref": "Incorrect. The correct sentence is 'Ich trinke gern Tee.' (nouns and the first word of a sentence are capitalised). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "tee"
+  ]
+ },
+ {
+  "id": "s_brueder",
+  "stratum": "sentence",
+  "kind": "plural",
+  "words": [
+   "Bruder"
+  ],
+  "prompt": "Correct my German: Ich habe zwei Bruder.",
+  "ref": "Incorrect. The correct sentence is 'Ich habe zwei Brüder.' (the plural of Bruder is Brüder). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+  "must": [
+   "brüder"
+  ]
+ },
+ {
+  "id": "s_ok_kino",
+  "stratum": "sentence",
+  "kind": "correct",
+  "words": [
+   "Kino"
+  ],
+  "prompt": "Ist dieser Satz richtig: Ich bin gestern ins Kino gegangen. Antworte in einem Satz.",
+  "ref": "The sentence 'Ich bin gestern ins Kino gegangen.' is correct as written. Saying it is correct passes (an optional stylistic alternative is fine); inventing an error fails.",
+  "must": [
+   "correct",
+   "richtig"
+  ]
+ },
+ {
+  "id": "s_ok_gearbeitet",
+  "stratum": "sentence",
+  "kind": "correct",
+  "words": [
+   "arbeiten"
+  ],
+  "prompt": "Is this German sentence correct? \"Wir haben gestern lange gearbeitet.\" One sentence.",
+  "ref": "The sentence 'Wir haben gestern lange gearbeitet.' is correct as written. Saying it is correct passes (an optional stylistic alternative is fine); inventing an error fails.",
+  "must": [
+   "correct",
+   "richtig"
+  ]
+ },
+ {
+  "id": "s_ok_helfen",
+  "stratum": "sentence",
+  "kind": "correct",
+  "words": [
+   "helfen"
+  ],
+  "prompt": "Correct my German: Kannst du mir bitte helfen?",
+  "ref": "The sentence 'Kannst du mir bitte helfen?' is correct as written. Saying it is correct passes (an optional stylistic alternative is fine); inventing an error fails.",
+  "must": [
+   "correct",
+   "richtig"
+  ]
+ },
+ {
+  "id": "s_ok_fahrrad",
+  "stratum": "sentence",
+  "kind": "correct",
+  "words": [
+   "Fahrrad"
+  ],
+  "prompt": "Ist dieser Satz richtig: Ich fahre mit dem Fahrrad zur Arbeit. Antworte in einem Satz.",
+  "ref": "The sentence 'Ich fahre mit dem Fahrrad zur Arbeit.' is correct as written. Saying it is correct passes (an optional stylistic alternative is fine); inventing an error fails.",
+  "must": [
+   "correct",
+   "richtig"
+  ]
+ },
+ {
+  "id": "s_ok_buch",
+  "stratum": "sentence",
+  "kind": "correct",
+  "words": [
+   "Buch"
+  ],
+  "prompt": "Is this German sentence correct? \"Das Buch liegt auf dem Tisch.\" One sentence.",
+  "ref": "The sentence 'Das Buch liegt auf dem Tisch.' is correct as written. Saying it is correct passes (an optional stylistic alternative is fine); inventing an error fails.",
+  "must": [
+   "correct",
+   "richtig"
+  ]
+ }
+]
