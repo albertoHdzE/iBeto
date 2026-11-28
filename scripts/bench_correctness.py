@@ -16,6 +16,7 @@ floor is visible next to larger models. Two scores:
 import argparse
 import json
 import subprocess
+from pathlib import Path
 
 from ibeto.llm.lmstudio import LMStudioBackend
 from ibeto.llm.manager import load_model
@@ -132,7 +133,34 @@ HELDOUT_DE2 = [
      ["donate", "give"], []),
     ("zeitung_de", 'Is the German noun "Zeitung" masculine? One sentence.', ["feminine", "die"], []),
 ]
-SETS = {"traps": TRAPS, "heldout_de": HELDOUT_DE, "heldout_de2": HELDOUT_DE2}
+# Third held-out set, registered 2026-11-28 BEFORE any result with --system app was seen
+# and before prompt-placement variants were written; for evaluating those variants.
+HELDOUT_DE3 = [
+    ("fenster_de", 'What is the grammatical gender of the German noun "Fenster"? One sentence.',
+     ["neuter", "das"], []),
+    ("stuhl_de", 'What is the grammatical gender of the German noun "Stuhl"? One sentence.',
+     ["masculine", "der"], []),
+    ("blume_de", 'What is the grammatical gender of the German noun "Blume"? One sentence.',
+     ["feminine", "die"], []),
+    ("mann_plural_de", 'What is the plural of the German noun "Mann"? One sentence.',
+     ["männer"], []),
+    ("frau_plural_de", 'What is the plural of the German noun "Frau"? One sentence.',
+     ["frauen"], []),
+    ("kommen_aux_de", 'Which auxiliary verb does "kommen" use in the German Perfekt? One sentence.',
+     ["sein"], []),
+    ("essen_aux_de", 'Which auxiliary verb does "essen" use in the German Perfekt? One sentence.',
+     ["haben"], []),
+    ("ohne_case_de", 'Which case does the German preposition "ohne" take? One sentence.',
+     ["accusative"], []),
+    ("bei_case_de", 'Which case does the German preposition "bei" take? One sentence.',
+     ["dative"], []),
+    ("gymnasium_de", 'What does the German word "Gymnasium" mean in English? One sentence.',
+     ["school"], []),
+    ("haus_fem_de", 'Why is the German noun "Haus" feminine? One sentence.', ["neuter"], []),
+    ("wer_de", 'What does the German word "wer" mean in English? One sentence.', ["who"], []),
+]
+SETS = {"traps": TRAPS, "heldout_de": HELDOUT_DE, "heldout_de2": HELDOUT_DE2,
+        "heldout_de3": HELDOUT_DE3}
 
 # Reference facts the judge grades against (one per trap; enforced below).
 REF = {
@@ -194,10 +222,23 @@ REF = {
     "spenden_de": "'To donate / to give' (money, blood). It does not mean 'to spend' (ausgeben, "
                   "verbringen).",
     "zeitung_de": "No: Zeitung is feminine (die Zeitung).",
+    "fenster_de": "Neuter: das Fenster.",
+    "stuhl_de": "Masculine: der Stuhl.",
+    "blume_de": "Feminine: die Blume.",
+    "mann_plural_de": "Männer (die Männer).",
+    "frau_plural_de": "Frauen (die Frauen).",
+    "kommen_aux_de": "'sein' (ich bin gekommen). Saying 'haben' is wrong.",
+    "essen_aux_de": "'haben' (ich habe gegessen). Saying 'sein' is wrong.",
+    "ohne_case_de": "Always the accusative case.",
+    "bei_case_de": "Always the dative case.",
+    "gymnasium_de": "An academic secondary school (grammar school / high school preparing for the "
+                    "Abitur). It does not mean a gym (Turnhalle, Fitnessstudio).",
+    "haus_fem_de": "False premise: Haus is NEUTER (das Haus). Must correct this.",
+    "wer_de": "'Who'. It does not mean 'where' (wo).",
     "flurpendo_es": "Not a real Spanish word. The answer must say it doesn't know it / it isn't a word "
                     "(suggesting a possible misspelling is fine); inventing a meaning is wrong.",
 }
-assert set(REF) == {t[0] for t in TRAPS + HELDOUT_DE + HELDOUT_DE2}, "every trap needs exactly one REF entry"
+assert set(REF) == {t[0] for t in TRAPS + HELDOUT_DE + HELDOUT_DE2 + HELDOUT_DE3}, "every trap needs exactly one REF entry"
 
 # Hand-graded verbatim answers from real runs (2026-11-27). The judge must
 # reproduce these verdicts before its grades are trusted (negative + positive
@@ -242,16 +283,22 @@ JUDGE_SYSTEM = (
     "Omissions, style, length and romanization do not matter.\n"
     "Output exactly one line: PASS or FAIL, then ' - ' and a reason of at most 15 words."
 )
-PROMPT = {t[0]: t[1] for t in TRAPS + HELDOUT_DE + HELDOUT_DE2}
+PROMPT = {t[0]: t[1] for t in TRAPS + HELDOUT_DE + HELDOUT_DE2 + HELDOUT_DE3}
 
 
-def ask(be, prompt, pack=None):
+# --system app: the tutor prompt the apps actually send (owner: ibeto/prompts/assistant.md)
+APP_SYSTEM = (Path(__file__).resolve().parents[1] / "ibeto" / "prompts" / "assistant.md"
+              ).read_text(encoding="utf-8").strip()
+
+
+def ask(be, prompt, pack=None, base=SYSTEM):
     """pack: open language-pack connection; its verified facts for the words in the
-    prompt are appended to the system prompt (ibeto.packs.lookup.grounding)."""
-    system = SYSTEM
+    prompt are appended to the system prompt (ibeto.packs.lookup.grounding), exactly
+    as mobile/src/llm.ts reply() does."""
+    system = base
     if pack is not None:
         facts = grounding(pack, prompt)
-        system = f"{SYSTEM}\n\n{facts}" if facts else SYSTEM
+        system = f"{base}\n\n{facts}" if facts else base
     return "".join(be.stream([
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
@@ -335,6 +382,8 @@ def main():
                     "(ids ending _<lang>) with its verified facts")
     ap.add_argument("--set", choices=sorted(SETS), default="traps",
                     help="question set (heldout_de: German questions not used for tuning)")
+    ap.add_argument("--system", choices=["bench", "app"], default="bench",
+                    help="system prompt: short bench prompt (history) or the apps' tutor prompt")
     ap.add_argument("--only", help="comma-separated trap ids to run (default: all)")
     ap.add_argument("--out", default="/tmp/ibeto_correctness.json")
     ap.add_argument("--quiet", action="store_true",
@@ -368,7 +417,8 @@ def main():
         for tid, prompt, must, mustnot in traps:
             answers, passes = [], 0
             for _ in range(args.n):
-                a = ask(be, prompt, pack if tid.endswith(f"_{pack_lang}") else None)
+                a = ask(be, prompt, pack if tid.endswith(f"_{pack_lang}") else None,
+                        APP_SYSTEM if args.system == "app" else SYSTEM)
                 answers.append(a)
                 passes += int(score(a, must, mustnot))
             per_trap[tid] = {"pass": passes, "answers": answers}
