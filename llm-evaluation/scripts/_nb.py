@@ -60,7 +60,7 @@ def header(nb: Notebook, number: str, title: str, question: str, lessons: str, m
     | | |
     |---|---|
     | theory | learning project, EVA track: {lessons} (Shankar & Husain, *Evals for AI Engineers*) |
-    | the app | iBeto, an offline language tutor running a 2-billion-parameter model on a phone |
+    | the app | iBeto, an offline language tutor running a 3-billion-parameter model on a phone |
     | builder (edit this, not the notebook) | `llm-evaluation/scripts/{builder}` |
     | reading time | {minutes} |
     """) + BADGES)

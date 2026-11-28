@@ -1,7 +1,7 @@
 # llm-evaluation — evaluating an LLM application, on a real one
 
 Nine notebooks that apply the theory of **evaluating LLM applications** to iBeto, an offline
-language tutor that runs a 2-billion-parameter model (Granite 4.0 H Micro) on a phone and grounds
+language tutor that runs a 3-billion-parameter model (Granite 4.0 H Micro) on a phone and grounds
 its answers in a verified language pack.
 
 The theory comes from the EVA track of the author's learning project (Shankar & Husain,
