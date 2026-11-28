@@ -126,7 +126,7 @@ answers (see the table), so the two rates above are **not** distinguishable here
 **not** support "German replies fail more", it only leaves it open as a **[HYPOTHESIS]**. What it
 does show is that the binary label hides the reply language altogether, and a cheap code check
 ("reply language = question language"; Lesson 5: use code when you can) would make it measurable on
-every run instead of on 19 hand-read answers. Notebook 08 measures it on the full runs.
+every run instead of on 19 hand-read answers. Notebook 07 measures it on the full runs.
 """)
 
 nb.md("""

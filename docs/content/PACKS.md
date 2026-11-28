@@ -95,12 +95,15 @@ Placement and prompt wording make no difference, so the app keeps its setup and 
 prompt owner is unchanged. Failures that survive every variant are behaviour, not
 missing facts:
 
-- answering in German flips gender: "*Fenster* ist maskulin", "*Auto* ist maskulin"
-  (facts say *das*);
+- gender errors with the fact in context: "*Fenster* ist maskulin", "*Auto* ist maskulin"
+  (facts say *das*). These examples were German replies, but across all 414 stored answers German
+  replies on gender questions pass no less often than English ones (0.571 vs 0.523;
+  `llm-evaluation/notebooks/07`), so the language switch is **not** shown to cause them
+  (corrected 2026-11-28; the first reading came from a handful of traces);
 - false premises win over shown facts: "*Haus* is feminine because…", "*Frau* … neuter".
 
 That is what behaviour fine-tuning (layer 3) is for: train on the pack's own facts to
-(1) state the fact as given, in any reply language, and (2) contradict a premise that
+(1) state the fact as given (and reply in the question's language), and (2) contradict a premise that
 conflicts with it. Measured against these held-out sets plus a fresh one.
 
 ## Next
