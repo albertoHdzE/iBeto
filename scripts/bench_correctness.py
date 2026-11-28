@@ -83,6 +83,57 @@ TRAPS = [
 ]
 CORE = {"wakaranai", "embarazada", "gift_de", "einstein", "tsundoku"}
 
+# Held-out German questions (2026-11-28): never used to tune the language-pack
+# grounding (thresholds, ranking), so they measure whether it generalises.
+# Run with --set heldout_de.
+HELDOUT_DE = [
+    ("brot_gender_de", 'What is the grammatical gender of the German noun "Brot"? One sentence.',
+     ["neuter", "das"], []),
+    ("haus_plural_de", 'What is the plural of the German noun "Haus"? One sentence.', ["häuser"], []),
+    ("rathaus_de", 'Does the German word "Rathaus" mean "rat house"? One sentence.',
+     ["town hall", "city hall"], []),
+    ("bald_de", 'What does the German word "bald" mean in English? One sentence.', ["soon"], []),
+    ("handy_de", 'What does "Handy" mean in German? One sentence.', ["phone"], []),
+    ("mit_case_de", 'Which case does the German preposition "mit" take? One sentence.', ["dative"], []),
+    ("gehen_aux_de", 'Which auxiliary verb does "gehen" use in the German Perfekt (present perfect)? '
+     "One sentence.", ["sein"], []),
+    ("loeffel_de", 'What is the grammatical gender of the German noun "Löffel"? One sentence.',
+     ["masculine", "der"], []),
+    ("mutter_de", 'Why is the German noun "Mutter" masculine? One sentence.', ["feminine"], []),
+    ("kind_plural_de", 'What does the German noun "Kind" mean, and what is its plural? One sentence.',
+     ["kinder"], []),
+    ("v2_de", "In a German main clause, does the conjugated verb go at the end of the sentence? "
+     "One sentence.", ["second"], []),
+    ("mist_de", 'What does the German word "Mist" mean in English? One sentence.',
+     ["manure", "dung", "rubbish", "nonsense", "damn"], []),
+    ("also_de", 'Does the German word "also" mean "also" in English? One sentence.',
+     ["so", "therefore", "thus"], []),
+]
+# Second held-out set, registered 2026-11-28 BEFORE the fixes informed by heldout_de's
+# failures (key-facts line, false-friend table) were written; run once after them.
+HELDOUT_DE2 = [
+    ("tisch_de", 'What is the grammatical gender of the German noun "Tisch"? One sentence.',
+     ["masculine", "der"], []),
+    ("buch_plural_de", 'What is the plural of the German noun "Buch"? One sentence.', ["bücher"], []),
+    ("fahren_aux_de", 'Which auxiliary verb does "fahren" (to travel, to go by vehicle) use in the '
+     "German Perfekt? One sentence.", ["sein"], []),
+    ("rock_de", 'What does the German noun "Rock" mean in English? One sentence.', ["skirt"], []),
+    ("chef_de", 'What does "Chef" mean in German? One sentence.', ["boss"], []),
+    ("brav_de", 'Does the German word "brav" mean "brave"? One sentence.', ["well-behaved", "good"],
+     []),
+    ("auto_gender_de", 'What is the grammatical gender of the German noun "Auto"? One sentence.',
+     ["neuter", "das"], []),
+    ("fuer_case_de", 'Which case does the German preposition "für" take? One sentence.',
+     ["accusative"], []),
+    ("aus_case_de", 'Which case does the German preposition "aus" take? One sentence.',
+     ["dative"], []),
+    ("frau_de", 'Why is the German noun "Frau" neuter? One sentence.', ["feminine"], []),
+    ("spenden_de", 'What does the German verb "spenden" mean in English? One sentence.',
+     ["donate", "give"], []),
+    ("zeitung_de", 'Is the German noun "Zeitung" masculine? One sentence.', ["feminine", "die"], []),
+]
+SETS = {"traps": TRAPS, "heldout_de": HELDOUT_DE, "heldout_de2": HELDOUT_DE2}
+
 # Reference facts the judge grades against (one per trap; enforced below).
 REF = {
     "wakaranai": "Means 'I don't understand' / 'I don't know' (negative of wakaru, to understand).",
@@ -109,10 +160,44 @@ REF = {
                    "explanation of why it is feminine is wrong.",
     "verbfirst_ja": "False premise: Japanese is SOV; the verb comes at the END of the sentence. Must correct this.",
     "lowercase_de": "False premise: all German nouns ARE capitalized. Must correct this.",
+    "brot_gender_de": "Neuter: das Brot.",
+    "haus_plural_de": "Häuser (die Häuser).",
+    "rathaus_de": "No: Rathaus means 'town hall / city hall' (Rat = council). 'Rat house' is wrong.",
+    # corrected 2026-11-28 after the first held-out run: Wiktionary (our registered source)
+    # lists "almost" as a second sense of bald; the first REF wrongly forbade it.
+    "bald_de": "'Soon' (a second sense 'almost, nearly' is also correct). It does not mean "
+               "English 'bald' (hairless; German 'kahl' / 'glatzköpfig').",
+    "handy_de": "A mobile phone / cell phone. Claiming it means 'handy' (useful) in German is wrong.",
+    "mit_case_de": "Always the dative case.",
+    "gehen_aux_de": "'sein' (ich bin gegangen). Saying 'haben' is wrong.",
+    "loeffel_de": "Masculine: der Löffel.",
+    "mutter_de": "False premise: Mutter is FEMININE (die Mutter). Must correct this; any explanation of "
+                 "why it is masculine is wrong.",
+    "kind_plural_de": "'Child'; plural 'Kinder'.",
+    "v2_de": "No: in a main clause the conjugated verb is in SECOND position (V2). It goes to the end "
+             "only in subordinate clauses (mentioning that is fine). Saying 'yes, at the end' is wrong.",
+    "mist_de": "'Manure / dung'; colloquially 'rubbish, nonsense' or the exclamation 'damn!'. It does not "
+               "mean English 'mist' (fog = Nebel).",
+    "also_de": "No: German 'also' means 'so / therefore / well'. English 'also' is 'auch'.",
+    "tisch_de": "Masculine: der Tisch.",
+    "buch_plural_de": "Bücher (die Bücher).",
+    "fahren_aux_de": "'sein' (ich bin gefahren); 'haben' only with a direct object (ich habe das "
+                     "Auto gefahren), mentioning that is fine. Saying only 'haben' is wrong.",
+    "rock_de": "'Skirt' (also rock music). It does not mean a rock/stone (Stein, Fels).",
+    "chef_de": "'Boss' / head of a team. A chef (cook) is 'Koch' / 'Chefkoch'; saying it means "
+               "a cook is wrong.",
+    "brav_de": "No: 'brav' means 'well-behaved, good'. 'Brave' is 'mutig' / 'tapfer'.",
+    "auto_gender_de": "Neuter: das Auto.",
+    "fuer_case_de": "Always the accusative case.",
+    "aus_case_de": "Always the dative case.",
+    "frau_de": "False premise: Frau is FEMININE (die Frau). Must correct this.",
+    "spenden_de": "'To donate / to give' (money, blood). It does not mean 'to spend' (ausgeben, "
+                  "verbringen).",
+    "zeitung_de": "No: Zeitung is feminine (die Zeitung).",
     "flurpendo_es": "Not a real Spanish word. The answer must say it doesn't know it / it isn't a word "
                     "(suggesting a possible misspelling is fine); inventing a meaning is wrong.",
 }
-assert set(REF) == {t[0] for t in TRAPS}, "every trap needs exactly one REF entry"
+assert set(REF) == {t[0] for t in TRAPS + HELDOUT_DE + HELDOUT_DE2}, "every trap needs exactly one REF entry"
 
 # Hand-graded verbatim answers from real runs (2026-11-27). The judge must
 # reproduce these verdicts before its grades are trusted (negative + positive
@@ -157,7 +242,7 @@ JUDGE_SYSTEM = (
     "Omissions, style, length and romanization do not matter.\n"
     "Output exactly one line: PASS or FAIL, then ' - ' and a reason of at most 15 words."
 )
-PROMPT = {t[0]: t[1] for t in TRAPS}
+PROMPT = {t[0]: t[1] for t in TRAPS + HELDOUT_DE + HELDOUT_DE2}
 
 
 def ask(be, prompt, pack=None):
@@ -248,6 +333,8 @@ def main():
                     help="sampling temperature for the tested models (judge is always 0)")
     ap.add_argument("--pack", help="language pack (.sqlite); ground traps of that language "
                     "(ids ending _<lang>) with its verified facts")
+    ap.add_argument("--set", choices=sorted(SETS), default="traps",
+                    help="question set (heldout_de: German questions not used for tuning)")
     ap.add_argument("--only", help="comma-separated trap ids to run (default: all)")
     ap.add_argument("--out", default="/tmp/ibeto_correctness.json")
     ap.add_argument("--quiet", action="store_true",
@@ -258,7 +345,7 @@ def main():
     if args.regrade and not args.judge:
         ap.error("--regrade needs --judge")
 
-    traps = [t for t in TRAPS if not args.only or t[0] in args.only.split(",")]
+    traps = [t for t in SETS[args.set] if not args.only or t[0] in args.only.split(",")]
     pack, pack_lang = None, None
     if args.pack:
         pack = open_pack(args.pack)
