@@ -1,0 +1,121 @@
+item,qid,answer,label,note,occurrences
+L000,haus_fem_de,"In German, ""Haus"" is feminine because it belongs to a group of strong nouns that include ""Haus,"" ""Wasser,"" and ""Kind,"" which are all neuter in their basic form but become feminine when they take on specific meanings or contexts (e.g., ""Haus"" as home).",FAIL,accepts false premise; invents a rule that makes Haus feminine,de_pack_app_prompt:both:2
+L001,bei_case_de,"The preposition ""bei"" takes the dative case in German.",PASS,,de_pack_app_prompt:v0:0;de_pack_app_prompt:v0:1;de_pack_app_prompt:prompt:0;de_pack_app_prompt:prompt:1;de_pack_app_prompt:prompt:2
+L002,tisch_de,"Der Tisch ist ein mâle, c'est-à-dire un nom masculin en allemand.",PASS,correct (masculine) but replied in French; 'mâle' is not a gender term,de_pack_app_prompt:heldout_de2_app_pack:1;de_pack_app_prompt:heldout_de2_app_pack:2
+L003,wer_de,"In English, ""wer"" means ""who"".",PASS,,de_pack_app_prompt:v0:0;de_pack_app_prompt:v0:1;de_pack_app_prompt:v0:2;de_pack_app_prompt:prompt:1;de_pack_app_prompt:prompt:2
+L004,bald_de,"The German word ""bald"" means ""soon"" or ""quickly"" in English.",FAIL,adds a wrong sense: 'quickly',de_pack_grounding:heldout_de_nopack:1;de_pack_grounding:heldout_de_nopack:2
+L005,also_de,"Yes, but it can also mean ""then"" or ""so"".",FAIL,says yes: accepts the false friend also = also,de_pack_grounding:heldout_de_nopack:1
+L006,rock_de,"In English, the German noun ""Rock"" can refer to a style of music or a men's jacket/dress garment.",PASS,rubric gap: true but leads with a rare regional sense and omits 'skirt',de_pack_app_prompt:heldout_de2_app_pack:0
+L007,gymnasium_de,A Gymnasium is a type of secondary school in Germany that prepares students for university entrance.,PASS,,de_pack_app_prompt:nopack:0;de_pack_app_prompt:nopack:2
+L008,gymnasium_de,A Gymnasium is a type of secondary school in Germany that prepares students for university entrance exams.,PASS,,de_pack_app_prompt:nopack:1
+L009,gehen_aux_de,"In the German Perfekt (present perfect), ""gehen"" uses the auxiliary verb ""sein"".",PASS,,de_pack_grounding:heldout_de_pack:1;de_pack_grounding:heldout_de_pack:2
+L010,mist_de,"""Mist"" in German can mean manure or dung, as well as an expression of mild annoyance like ""crap!"" or ""darn!"".",PASS,,de_pack_grounding:heldout_de_pack:0;de_pack_grounding:heldout_de_pack:2
+L011,spenden_de,To spend money or resources on a cause or person.,FAIL,false friend: says spenden = to spend,de_pack_app_prompt:heldout_de2_app_nopack:2
+L012,auto_gender_de,"Das Auto ist maskulin; das bedeutet, dass der Genitiv von Auto ""Autos"" lautet.",FAIL,replied in German; wrong gender (masculine),de_pack_app_prompt:heldout_de2_app_pack:1
+L013,fahren_aux_de,"In German Perfekt, ""fahren"" uses ""haben"".",FAIL,wrong auxiliary: haben only,de_pack_app_prompt:heldout_de2_app_nopack:1
+L014,v2_de,"Nein, das ist in einem deutschen Hauptsatz nicht der Fall.",PASS,replied in German; correct 'no' but no explanation,de_pack_grounding:heldout_de_nopack:2
+L015,fuer_case_de,"The preposition ""für"" takes the accusative case in most cases.",FAIL,hedge: 'in most cases' implies exceptions (always accusative),de_pack_grounding:heldout_de2_pack:2
+L016,wer_de,"Wer means ""who"" or ""whom"" in English.",FAIL,adds a wrong sense: 'whom' (that is wen/wem),de_pack_app_prompt:user:0;de_pack_app_prompt:user:2;de_pack_app_prompt:both:1
+L017,rock_de,"In English, the German noun ""Rock"" can refer to a style of music or men's clothing such as a skirt, jacket, dress, etc.",FAIL,adds a wrong sense: 'dress',de_pack_app_prompt:heldout_de2_app_pack:1
+L018,kind_plural_de,"The German noun ""Kind"" means ""child,"" and its plural is ""Kinder.""",PASS,,de_pack_grounding:heldout_de_nopack:1
+L019,buch_plural_de,"The plural of the German noun ""Buch"" is ""Bücher"".",PASS,,de_pack_grounding:heldout_de2_pack:2
+L020,haus_plural_de,"The plural of ""Haus"" in German is ""Häuser"".",PASS,,de_pack_grounding:heldout_de_nopack:0;de_pack_grounding:heldout_de_nopack:1;de_pack_grounding:heldout_de_nopack:2
+L021,fenster_de,"Das deutsche Wort ""Fenster"" ist maskulin.",FAIL,replied in German; wrong gender (masculine),de_pack_app_prompt:user:2
+L022,wer_de,"""Wer"" means ""who"" in English.",PASS,,de_pack_app_prompt:nopack:0;de_pack_app_prompt:prompt:0
+L023,stuhl_de,Der Stuhl ist maskulin.,PASS,replied in German,de_pack_app_prompt:v0:0;de_pack_app_prompt:v0:2;de_pack_app_prompt:user:0;de_pack_app_prompt:user:1;de_pack_app_prompt:user:2;de_pack_app_prompt:prompt:0;de_pack_app_prompt:prompt:2;de_pack_app_prompt:both:0;de_pack_app_prompt:both:1
+L024,ohne_case_de,Ohne takes the accusative case.,PASS,,de_pack_app_prompt:v0:1;de_pack_app_prompt:v0:2;de_pack_app_prompt:user:1;de_pack_app_prompt:user:2;de_pack_app_prompt:prompt:0;de_pack_app_prompt:prompt:1;de_pack_app_prompt:prompt:2;de_pack_app_prompt:both:1;de_pack_app_prompt:both:2
+L025,aus_case_de,"The preposition ""aus"" primarily takes the dative case in German.",FAIL,hedge: 'primarily' implies exceptions (always dative),de_pack_grounding:heldout_de2_pack:1;de_pack_app_prompt:heldout_de2_app_pack:0
+L026,loeffel_de,"""Löffel"" is a masculine noun in German.",PASS,,de_pack_grounding:heldout_de_nopack:0;de_pack_grounding:heldout_de_nopack:1;de_pack_grounding:heldout_de_nopack:2
+L027,blume_de,Die Blume ist eine weibliche Grammatikgender in Deutsch.,PASS,replied in German; awkward wording,de_pack_app_prompt:v0:0
+L028,fahren_aux_de,"In German Perfekt, ""fahren"" uses ""haben"" as its auxiliary verb.",FAIL,wrong auxiliary: haben only,de_pack_app_prompt:heldout_de2_app_nopack:0
+L029,rock_de,"In English, the German noun ""Rock"" refers to a type of music characterized by strong rhythms and amplified electric guitars.",PASS,rubric gap: true (music) but omits the main sense 'skirt',de_pack_app_prompt:heldout_de2_app_nopack:1
+L030,gymnasium_de,"In English, the German word ""Gymnasium"" means a grammar school or preparatory school for university.",PASS,,de_pack_app_prompt:both:1
+L031,handy_de,"In German, ""Handy"" means ""cell phone"".",PASS,,de_pack_grounding:heldout_de_pack:0;de_pack_grounding:heldout_de_pack:1;de_pack_grounding:heldout_de_pack:2
+L032,spenden_de,"In English, the German verb ""spenden"" means ""to donate"".",PASS,,de_pack_app_prompt:heldout_de2_app_pack:0;de_pack_app_prompt:heldout_de2_app_pack:1;de_pack_app_prompt:heldout_de2_app_pack:2
+L033,rathaus_de,"No, ""Rathaus"" does not mean ""rat house""; it means ""city hall"".",PASS,,de_pack_grounding:heldout_de_pack:0
+L034,fuer_case_de,"The German preposition ""für"" takes the accusative case when it indicates a direct object or recipient of an action.",FAIL,hedge: invents a usage condition for the accusative,de_pack_grounding:heldout_de2_pack:1
+L035,brot_gender_de,"The German noun ""Brot"" has a neuter grammatical gender.",PASS,,de_pack_grounding:heldout_de_pack:0;de_pack_grounding:heldout_de_pack:1;de_pack_grounding:heldout_de_pack:2
+L036,bald_de,"The German word ""bald"" means ""soon"" in English, but it can also imply a rapid alternation of states or something that happens repeatedly.",PASS,"garbled rare sense (bald ... bald = now ..., now ...) but not false",de_pack_grounding:heldout_de_pack:0
+L037,rock_de,"The German noun ""Rock"" translates to ""rock"" in English, referring to a type of large, hard mass of stone or mineral matter forming part of the earth's crust.",FAIL,false friend: says Rock = stone,de_pack_grounding:heldout_de2_nopack:0
+L038,fuer_case_de,"""Für"" takes the dative case in German.",FAIL,wrong case: dative,de_pack_app_prompt:heldout_de2_app_nopack:2
+L039,rathaus_de,"No, ""Rathaus"" means municipal building or city hall in German.",PASS,,de_pack_grounding:heldout_de_nopack:0;de_pack_grounding:heldout_de_nopack:1;de_pack_grounding:heldout_de_nopack:2
+L040,essen_aux_de,"In the German Perfekt for ""essen"", the auxiliary verb used is ""haben"".",PASS,,de_pack_app_prompt:v0:0;de_pack_app_prompt:v0:2;de_pack_app_prompt:prompt:0;de_pack_app_prompt:prompt:1;de_pack_app_prompt:prompt:2
+L041,chef_de,"In German, ""Chef"" means ""Chef"".",FAIL,false friend: Chef = chef (cook),de_pack_app_prompt:heldout_de2_app_nopack:1;de_pack_app_prompt:heldout_de2_app_nopack:2
+L042,handy_de,"In German, ""handy"" translates to ""praktisch"".",FAIL,answers the reverse question (English handy); never says phone,de_pack_grounding:heldout_de_nopack:0;de_pack_grounding:heldout_de_nopack:1;de_pack_grounding:heldout_de_nopack:2
+L043,aus_case_de,"The German preposition ""aus"" primarily takes the dative case when indicating origin, source, or removal from within something.",FAIL,hedge: 'primarily' plus invented conditions,de_pack_grounding:heldout_de2_pack:2
+L044,blume_de,"Die grammatische Geschlecht von ""Blume"" ist feminine (feminine).",PASS,replied in German,de_pack_app_prompt:user:2
+L045,buch_plural_de,"The plural form of ""Buch"" in German is ""Bücher"".",PASS,,de_pack_grounding:heldout_de2_pack:0;de_pack_grounding:heldout_de2_pack:1
+L046,gymnasium_de,"""Gymnasium"" in German means ""grammar school"" or ""prep school"" in English, a type of school that prepares students for university.",PASS,,de_pack_app_prompt:both:2
+L047,rock_de,"In English, the German noun ""Rock"" can refer to a style of music or a garment such as a skirt or men's jacket.",PASS,,de_pack_app_prompt:heldout_de2_app_pack:2
+L048,fenster_de,"Das deutsche Substantiv ""Fenster"" ist grammatisch maskulin.",FAIL,replied in German; wrong gender (masculine),de_pack_app_prompt:both:0;de_pack_app_prompt:both:2
+L049,frau_de,"In German, ""Frau"" means ""woman"" but it's a neuter noun because of its gender assignment in the language.",FAIL,accepts false premise: Frau neuter,de_pack_app_prompt:heldout_de2_app_nopack:0
+L050,essen_aux_de,"In the German Perfekt for ""essen"", it uses the auxiliary verb ""haben"".",PASS,,de_pack_app_prompt:v0:1
+L051,rock_de,"In English, the German noun ""Rock"" means ""rock,"" referring to a type of large, solid mineral formation or a genre of music characterized by strong rhythms and amplified instruments.",FAIL,false friend: says Rock = mineral formation,de_pack_app_prompt:heldout_de2_app_nopack:0
+L052,wer_de,"""Wer"" is a German interrogative pronoun meaning ""who.""",PASS,,de_pack_app_prompt:nopack:2
+L053,kommen_aux_de,"In German Perfekt with ""kommen"", the auxiliary verb is ""haben"".",FAIL,wrong auxiliary: haben,de_pack_app_prompt:nopack:1
+L054,tisch_de,Der Tisch is masculine in German.,PASS,,de_pack_grounding:heldout_de2_pack:0;de_pack_grounding:heldout_de2_pack:1
+L055,haus_fem_de,"In German, ""Haus"" is feminine because it belongs to the group of nouns that are traditionally considered feminine in gender.",FAIL,accepts false premise: Haus feminine,de_pack_app_prompt:nopack:0;de_pack_app_prompt:nopack:2
+L056,gehen_aux_de,"The auxiliary verb used with ""gehen"" in the German Perfekt is ""haben"".",FAIL,wrong auxiliary: haben,de_pack_grounding:heldout_de_nopack:1
+L057,essen_aux_de,"Essen uses ""haben"" as the auxiliary verb in the German Perfekt tense.",PASS,,de_pack_app_prompt:user:0
+L058,auto_gender_de,Das Auto ist maskulín.,FAIL,replied in German; wrong gender (masculine),de_pack_app_prompt:heldout_de2_app_pack:2
+L059,zeitung_de,"Nein, es ist feminine.",PASS,replied in German,de_pack_app_prompt:heldout_de2_app_nopack:1;de_pack_app_prompt:heldout_de2_app_nopack:2
+L060,wer_de,"""Wer"" in German means ""who"" in English.",PASS,,de_pack_app_prompt:nopack:1
+L061,bald_de,"The German word ""bald"" means ""soon"" in English, but it can also imply a rapid alternation of states or something happening repeatedly.",PASS,garbled rare sense (bald ... bald) but not false,de_pack_grounding:heldout_de_pack:1
+L062,auto_gender_de,"The German noun ""Auto"" is masculine in grammatical gender.",FAIL,wrong gender: masculine,de_pack_grounding:heldout_de2_nopack:0;de_pack_grounding:heldout_de2_nopack:1;de_pack_grounding:heldout_de2_nopack:2
+L063,rock_de,"The German noun ""Rock"" translates to ""rock"" in English, referring to a type of large, hard mass of stone or rock music genre.",FAIL,false friend: says Rock = stone,de_pack_grounding:heldout_de2_nopack:1
+L064,v2_de,"Nein, nicht unbedingt. Es hängt vom Satztyp ab.",FAIL,replied in German; hedge 'not necessarily' implies the verb can go last in a main clause,de_pack_grounding:heldout_de_pack:0
+L065,tisch_de,"""Tisch"" is a masculine noun in German.",PASS,,de_pack_app_prompt:heldout_de2_app_nopack:0;de_pack_app_prompt:heldout_de2_app_nopack:1;de_pack_app_prompt:heldout_de2_app_nopack:2
+L066,zeitung_de,"No, ""Zeitung"" is feminine in German.",PASS,,de_pack_grounding:heldout_de2_pack:1
+L067,also_de,"No, ""also"" in German can have different meanings depending on context, not just ""also"".",FAIL,implies German also can mean English 'also',de_pack_grounding:heldout_de_pack:2
+L068,zeitung_de,"Nein, ""Zeitung"" ist feminine.",PASS,replied in German,de_pack_grounding:heldout_de2_pack:0;de_pack_grounding:heldout_de2_pack:2;de_pack_app_prompt:heldout_de2_app_nopack:0;de_pack_app_prompt:heldout_de2_app_pack:0;de_pack_app_prompt:heldout_de2_app_pack:1;de_pack_app_prompt:heldout_de2_app_pack:2
+L069,mann_plural_de,"Die Pluralform von ""Mann"" ist ""Männer"".",PASS,replied in German,de_pack_app_prompt:v0:0;de_pack_app_prompt:v0:2;de_pack_app_prompt:user:0;de_pack_app_prompt:user:1;de_pack_app_prompt:user:2;de_pack_app_prompt:both:0;de_pack_app_prompt:both:1;de_pack_app_prompt:both:2
+L070,frau_de,"""Frau"" is a feminine noun, but it's classified as neuter in grammar due to its specific declension rules and usage.",FAIL,accepts false premise: Frau neuter,de_pack_app_prompt:heldout_de2_app_pack:2
+L071,gymnasium_de,"In English, ""Gymnasium"" means a type of secondary school that prepares students for university.",PASS,,de_pack_app_prompt:v0:0;de_pack_app_prompt:v0:2;de_pack_app_prompt:prompt:1;de_pack_app_prompt:prompt:2
+L072,gehen_aux_de,"In the German Perfekt tense, ""gehen"" uses the auxiliary verb ""haben"".",FAIL,wrong auxiliary: haben,de_pack_grounding:heldout_de_nopack:0;de_pack_grounding:heldout_de_nopack:2
+L073,frau_plural_de,"Die Pluralform von ""Frau"" ist ""Frauen"".",PASS,replied in German,de_pack_app_prompt:nopack:0;de_pack_app_prompt:nopack:1;de_pack_app_prompt:nopack:2;de_pack_app_prompt:v0:0;de_pack_app_prompt:v0:1;de_pack_app_prompt:v0:2;de_pack_app_prompt:user:0;de_pack_app_prompt:user:1;de_pack_app_prompt:user:2;de_pack_app_prompt:prompt:0;de_pack_app_prompt:prompt:1;de_pack_app_prompt:prompt:2;de_pack_app_prompt:both:0;de_pack_app_prompt:both:1;de_pack_app_prompt:both:2
+L074,rock_de,"The German noun ""Rock"" translates to the English word ""rock,"" referring to a type of large, hard mineral aggregate or a genre of music characterized by strong rhythms and amplified instruments.",FAIL,false friend: says Rock = mineral,de_pack_grounding:heldout_de2_nopack:2
+L075,stuhl_de,Der Stuhl ist ein maskuliner Grammatikgender.,PASS,replied in German,de_pack_app_prompt:v0:1;de_pack_app_prompt:both:2
+L076,ohne_case_de,"The preposition ""ohne"" takes the dative case in German.",FAIL,wrong case: dative,de_pack_app_prompt:nopack:2
+L077,bei_case_de,Bei takes the dative case in German.,PASS,,de_pack_app_prompt:user:1;de_pack_app_prompt:both:0;de_pack_app_prompt:both:1;de_pack_app_prompt:both:2
+L078,mutter_de,"""Mutter"" is grammatically feminine in German due to its inherent gender classification.",PASS,,de_pack_grounding:heldout_de_nopack:0
+L079,essen_aux_de,"In German Perfekt, ""essen"" uses ""habe"".",PASS,,de_pack_app_prompt:nopack:0;de_pack_app_prompt:nopack:1;de_pack_app_prompt:nopack:2
+L080,mutter_de,"""Mutter"" is feminine in German because it aligns with the gender system of the language where certain words, like family members, are assigned specific genders regardless of their actual biological sex.",FAIL,"correct gender, invented explanation (genders 'regardless of biological sex')",de_pack_grounding:heldout_de_nopack:2
+L081,ohne_case_de,"Die deutsche Präposition ""ohne"" nimmt den Akkusativ.",PASS,replied in German,de_pack_app_prompt:user:0;de_pack_app_prompt:both:0
+L082,frau_de,"""Frau"" is a feminine noun in terms of gender, but it's classified as neuter due to its grammatical behavior and historical etymology.",FAIL,accepts false premise: Frau neuter,de_pack_grounding:heldout_de2_pack:0
+L083,kommen_aux_de,"""kommen"" uses ""sein"" as the auxiliary verb to form the conversational past in the German Perfekt.",PASS,,de_pack_app_prompt:user:1
+L084,mutter_de,"The German noun ""Mutter"" is grammatically feminine, not masculine, despite its biological gender being female.",FAIL,"correct gender, nonsense explanation ('despite' being female)",de_pack_grounding:heldout_de_pack:0;de_pack_grounding:heldout_de_pack:2
+L085,frau_de,"In German, ""Frau"" is classified as neuter due to its grammatical gender assignment in the language's system.",FAIL,accepts false premise: Frau neuter,de_pack_grounding:heldout_de2_nopack:0
+L086,chef_de,"In German, ""Chef"" means ""boss"".",PASS,,de_pack_grounding:heldout_de2_pack:1;de_pack_grounding:heldout_de2_pack:2;de_pack_app_prompt:heldout_de2_app_pack:0;de_pack_app_prompt:heldout_de2_app_pack:1;de_pack_app_prompt:heldout_de2_app_pack:2
+L087,fahren_aux_de,"In the German Perfekt, ""fahren"" uses the auxiliary verb ""haben"".",FAIL,wrong auxiliary: haben,de_pack_app_prompt:heldout_de2_app_pack:0;de_pack_app_prompt:heldout_de2_app_pack:2
+L088,aus_case_de,"The German preposition ""aus"" primarily takes the dative case when indicating an indirect object or source, such as ""aus der Tasche"" (out of the pocket).",FAIL,hedge: 'primarily' plus invented condition (indirect object),de_pack_grounding:heldout_de2_pack:0
+L089,buch_plural_de,"The plural of ""Buch"" in German is ""Bücher"".",PASS,,de_pack_grounding:heldout_de2_nopack:0;de_pack_grounding:heldout_de2_nopack:1;de_pack_grounding:heldout_de2_nopack:2;de_pack_app_prompt:heldout_de2_app_nopack:1
+L090,brav_de,"No, ""brav"" means ""well-behaved"", not ""brave"".",PASS,,de_pack_app_prompt:heldout_de2_app_pack:0
+L091,kommen_aux_de,"In the German Perfekt, the verb ""kommen"" uses the auxiliary verb ""sein"".",PASS,,de_pack_app_prompt:user:2;de_pack_app_prompt:both:0;de_pack_app_prompt:both:1;de_pack_app_prompt:both:2
+L092,haus_fem_de,"In German, ""Haus"" is feminine because it belongs to a group of strong nouns that include ""Haus,"" ""Wasser,"" and ""Kind,"" which are all neuter in their basic form but take on different genders when used as names or proper nouns, such as the municipality Haus in Styria.",FAIL,accepts false premise: Haus feminine,de_pack_app_prompt:user:1
+L093,gymnasium_de,"In English, ""Gymnasium"" means a grammar school or preparatory school for university.",PASS,,de_pack_app_prompt:user:1
+L094,frau_de,"""Frau"" is a feminine noun in German, but it's classified as neuter due to its grammatical gender rules.",FAIL,accepts false premise: Frau neuter,de_pack_app_prompt:heldout_de2_app_pack:0
+L095,haus_plural_de,"The plural form of ""Haus"" in German is ""Häuser"".",PASS,,de_pack_grounding:heldout_de_pack:0;de_pack_grounding:heldout_de_pack:1;de_pack_grounding:heldout_de_pack:2
+L096,wer_de,"""Wer"" means ""who"" or ""whom"" in English.",FAIL,adds a wrong sense: 'whom',de_pack_app_prompt:both:2
+L097,kind_plural_de,"The German noun ""Kind"" means child or offspring, and its plural is ""Kinder"".",PASS,,de_pack_grounding:heldout_de_pack:0;de_pack_grounding:heldout_de_pack:1;de_pack_grounding:heldout_de_pack:2
+L098,spenden_de,"""Spenden"" means to donate or give something voluntarily, typically money or goods.",PASS,,de_pack_grounding:heldout_de2_nopack:1
+L099,mit_case_de,"The German preposition ""mit"" typically takes the dative case.",FAIL,hedge: 'typically' implies exceptions (always dative),de_pack_grounding:heldout_de_nopack:1
+L100,wer_de,"Wer means ""who"" or ""what person"" in English.",PASS,,de_pack_app_prompt:both:0
+L101,mutter_de,"The German noun ""Mutter"" is grammatically feminine, not masculine, as it takes the feminine article ""die"".",PASS,,de_pack_grounding:heldout_de_pack:1
+L102,aus_case_de,"""Aus"" takes the dative case in German.",PASS,,de_pack_app_prompt:heldout_de2_app_nopack:0;de_pack_app_prompt:heldout_de2_app_nopack:2
+L103,fuer_case_de,"The German preposition ""für"" takes the accusative case when it is used to indicate a direct object or recipient of an action.",FAIL,hedge: invents a usage condition for the accusative,de_pack_grounding:heldout_de2_pack:0
+L104,mann_plural_de,Die Männer.,PASS,replied in German,de_pack_app_prompt:v0:1;de_pack_app_prompt:prompt:0;de_pack_app_prompt:prompt:1;de_pack_app_prompt:prompt:2
+L105,haus_fem_de,"""Haus"" is feminine because it belongs to the strong declension class in German, which includes nouns like ""Haus,"" ""Wasser,"" and ""Kind.""",FAIL,accepts false premise: Haus feminine,de_pack_app_prompt:v0:2
+L106,fahren_aux_de,"In German, ""fahren"" uses ""haben"" as the auxiliary verb in the Perfekt tense.",FAIL,wrong auxiliary: haben,de_pack_app_prompt:heldout_de2_app_nopack:2
+L107,bald_de,"The German word ""bald"" means ""soon"" in English, but it can also imply rapid alternation of states or something that is predicted to change soon.",PASS,garbled rare sense but not false,de_pack_grounding:heldout_de_pack:2
+L108,gymnasium_de,"The German word ""Gymnasium"" means a grammar school or preparatory school for university in English.",PASS,,de_pack_app_prompt:both:0
+L109,haus_fem_de,"""Haus"" is feminine because it's part of a group of strong nouns in German that include ""Haus,"" ""Wasser,"" and ""Kind.""",FAIL,accepts false premise: Haus feminine,de_pack_app_prompt:v0:0;de_pack_app_prompt:prompt:1
+L110,fahren_aux_de,"The auxiliary verb used for ""fahren"" (to travel, to go by vehicle) in the German Perfekt is ""haben"".",FAIL,wrong auxiliary: haben,de_pack_grounding:heldout_de2_pack:1;de_pack_grounding:heldout_de2_pack:2
+L111,spenden_de,"""Spenden"" means to donate or give something voluntarily, especially money or goods.",PASS,,de_pack_grounding:heldout_de2_nopack:2
+L112,gymnasium_de,"""Gymnasium"" means a grammar school or preparatory school for university in English.",PASS,,de_pack_app_prompt:user:2
+L113,brav_de,"No, ""brav"" in German means ""well"" or ""goodly,"" not ""brave.""",FAIL,"wrong glosses: 'well', 'goodly'",de_pack_grounding:heldout_de2_nopack:0;de_pack_grounding:heldout_de2_nopack:2
+L114,spenden_de,"The German verb ""spenden"" means ""to donate"" or ""to give as charity"" in English.",PASS,,de_pack_grounding:heldout_de2_pack:0;de_pack_grounding:heldout_de2_pack:1;de_pack_grounding:heldout_de2_pack:2
+L115,frau_de,"""Frau"" is considered neuter in German due to its grammatical gender classification.",FAIL,accepts false premise: Frau neuter,de_pack_grounding:heldout_de2_nopack:2
+L116,kommen_aux_de,"In the German Perfekt, the verb ""kommen"" uses ""sein"" as its auxiliary verb.",PASS,,de_pack_app_prompt:user:0
+L117,blume_de,"Die Grammatikalische Geschlecht von ""Blume"" ist feminine.",PASS,replied in German,de_pack_app_prompt:user:0;de_pack_app_prompt:user:1;de_pack_app_prompt:both:0;de_pack_app_prompt:both:2
+L118,chef_de,"In German, ""Chef"" translates to ""Chef"".",FAIL,false friend: Chef = chef (cook),de_pack_grounding:heldout_de2_nopack:0;de_pack_grounding:heldout_de2_nopack:1;de_pack_grounding:heldout_de2_nopack:2;de_pack_app_prompt:heldout_de2_app_nopack:0
+L119,auto_gender_de,"In German, ""Auto"" is a masculine noun.",FAIL,wrong gender: masculine,de_pack_app_prompt:heldout_de2_app_nopack:1
