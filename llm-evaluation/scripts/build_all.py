@@ -16,7 +16,8 @@ from nbclient import NotebookClient
 
 HERE = Path(__file__).resolve().parent
 NB_DIR = HERE.parent / "notebooks"
-NUM = re.compile(r"(?<![\w.#])[-+−]?\d+\.\d+")
+# decimals with at most 3 integer digits, not part of a name ("llama-3.3", "v1.2") or an id
+NUM = re.compile(r"(?<![\w.#/\-])[-+−]?\d{1,3}\.\d+(?![\d.])")
 
 
 def prose_numbers_missing(nb) -> list[str]:
