@@ -79,9 +79,33 @@ What it does not fix (verbatim, with pack):
 
 Both held-out sets are now spent; the next change needs a fresh set to be measured.
 
+## With the app's real tutor prompt (`--system app`, 2026-11-28)
+
+The phone sends `ibeto/prompts/assistant.md`, not the short bench prompt. On the
+Android emulator the first grounded question came back wrong and in German
+("Das deutsche Wort *Brot* ist maskulin") although the facts said *n (das)*.
+Same setup on the Mac (granite, t=0.3, n=3, judge 16/16):
+
+| set | no pack | pack (facts end of system prompt — the app) | facts in user turn | clarified language rule | both |
+|---|---|---|---|---|---|
+| heldout_de2 (spent) | 15/36 | 23/36 | – | – | – |
+| **heldout_de3** (registered before these runs) | **25/36** | **30/36** | 30/36 | 29/36 | 30/36 |
+
+Placement and prompt wording make no difference, so the app keeps its setup and the
+prompt owner is unchanged. Failures that survive every variant are behaviour, not
+missing facts:
+
+- answering in German flips gender: "*Fenster* ist maskulin", "*Auto* ist maskulin"
+  (facts say *das*);
+- false premises win over shown facts: "*Haus* is feminine because…", "*Frau* … neuter".
+
+That is what behaviour fine-tuning (layer 3) is for: train on the pack's own facts to
+(1) state the fact as given, in any reply language, and (2) contradict a premise that
+conflicts with it. Measured against these held-out sets plus a fresh one.
+
 ## Next
 
-- Premise check: tell the model to contradict a question that conflicts with the facts; measure on a fresh held-out set.
+- Behaviour fine-tune (LoRA) on pack-generated, judge-verified examples: follow given facts in any reply language; reject conflicting premises.
 - Usage conditions for ambiguous facts (fahren: sein/haben); sense ranking for small models.
 - Lesson flow in the app: unit → chat with its vocabulary → exercises with answer keys.
 - Credits screen in the app from the `source` table.

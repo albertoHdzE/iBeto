@@ -291,17 +291,20 @@ APP_SYSTEM = (Path(__file__).resolve().parents[1] / "ibeto" / "prompts" / "assis
               ).read_text(encoding="utf-8").strip()
 
 
-def ask(be, prompt, pack=None, base=SYSTEM):
+def ask(be, prompt, pack=None, base=SYSTEM, placement="system"):
     """pack: open language-pack connection; its verified facts for the words in the
-    prompt are appended to the system prompt (ibeto.packs.lookup.grounding), exactly
-    as mobile/src/llm.ts reply() does."""
-    system = base
-    if pack is not None:
-        facts = grounding(pack, prompt)
-        system = f"{base}\n\n{facts}" if facts else base
+    prompt (ibeto.packs.lookup.grounding) go either at the end of the system prompt
+    (placement="system", what mobile/src/llm.ts reply() does) or right before the
+    question in the user turn (placement="user")."""
+    system, user = base, prompt
+    facts = grounding(pack, prompt) if pack is not None else ""
+    if facts and placement == "system":
+        system = f"{base}\n\n{facts}"
+    elif facts:
+        user = f"{facts}\n\nQuestion: {prompt}"
     return "".join(be.stream([
         {"role": "system", "content": system},
-        {"role": "user", "content": prompt},
+        {"role": "user", "content": user},
     ])).strip()
 
 
@@ -384,6 +387,9 @@ def main():
                     help="question set (heldout_de: German questions not used for tuning)")
     ap.add_argument("--system", choices=["bench", "app"], default="bench",
                     help="system prompt: short bench prompt (history) or the apps' tutor prompt")
+    ap.add_argument("--system-file", help="system prompt from a file (prompt-wording experiments)")
+    ap.add_argument("--placement", choices=["system", "user"], default="system",
+                    help="where the pack's facts go (see ask())")
     ap.add_argument("--only", help="comma-separated trap ids to run (default: all)")
     ap.add_argument("--out", default="/tmp/ibeto_correctness.json")
     ap.add_argument("--quiet", action="store_true",
@@ -394,6 +400,8 @@ def main():
     if args.regrade and not args.judge:
         ap.error("--regrade needs --judge")
 
+    base = (Path(args.system_file).read_text(encoding="utf-8").strip() if args.system_file
+            else APP_SYSTEM if args.system == "app" else SYSTEM)
     traps = [t for t in SETS[args.set] if not args.only or t[0] in args.only.split(",")]
     pack, pack_lang = None, None
     if args.pack:
@@ -418,7 +426,7 @@ def main():
             answers, passes = [], 0
             for _ in range(args.n):
                 a = ask(be, prompt, pack if tid.endswith(f"_{pack_lang}") else None,
-                        APP_SYSTEM if args.system == "app" else SYSTEM)
+                        base, args.placement)
                 answers.append(a)
                 passes += int(score(a, must, mustnot))
             per_trap[tid] = {"pass": passes, "answers": answers}
