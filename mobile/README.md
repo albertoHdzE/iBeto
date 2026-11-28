@@ -32,8 +32,9 @@ adb shell "run-as com.ibeto mkdir -p files/models && run-as com.ibeto cp /data/l
 
 The tutor grounds each reply in the German pack (dictionary + Deutsch im Blick +
 Grimm Grammar; build: `docs/content/PACKS.md`, sources: `docs/content/SOURCES.md`).
-Without it the app still works, ungrounded (header: "no language pack"). Until the
-pack is hosted for in-app download, install it by hand:
+Without it the app still works, ungrounded (header: "no language pack" and a
+"Get the German pack" link that downloads the release asset `pack-de-v1`, size-checked).
+To install a locally built pack by hand instead:
 
 ```bash
 P=~/ibeto-data/packs/de.pack.sqlite

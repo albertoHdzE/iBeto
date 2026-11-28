@@ -20,9 +20,9 @@ import {
 import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
 import type {LlamaContext} from 'llama.rn';
 
-import {DEFAULT_MODEL} from './src/models';
+import {DEFAULT_MODEL, DEFAULT_PACK} from './src/models';
 import {credits, grounding, type Db} from './src/pack';
-import {openInstalledPack} from './src/packStore';
+import {openInstalledPack, PACK_DIR} from './src/packStore';
 import {
   download,
   isDownloaded,
@@ -63,12 +63,25 @@ function Tutor() {
   const ctx = useRef<LlamaContext | null>(null);
   const [pack, setPack] = useState<Db | null>(null);
   const [showCredits, setShowCredits] = useState(false);
+  const [packProgress, setPackProgress] = useState<number | null>(null);
 
   useEffect(() => {
     openInstalledPack()
       .then(setPack)
       .catch(() => setPack(null)); // no pack: the tutor still works, ungrounded
   }, []);
+
+  const getPack = async () => {
+    try {
+      setPackProgress(0);
+      await download(DEFAULT_PACK, setPackProgress, PACK_DIR);
+      setPack(await openInstalledPack());
+    } catch (e) {
+      setMessages(m => [...m, {role: 'assistant', content: `⚠️ pack download: ${String(e)}`}]);
+    } finally {
+      setPackProgress(null);
+    }
+  };
 
   const loadModel = useCallback(async () => {
     try {
@@ -141,9 +154,18 @@ function Tutor() {
           </Pressable>
         </View>
         <Text style={s.sub}>
-          {MODEL.name} · offline · {pack ? 'German pack' : 'no language pack'}
+          {MODEL.name} · offline · {pack ? DEFAULT_PACK.name : 'no language pack'}
           {stats ? ` · ${stats.tokensPerSecond.toFixed(1)} tok/s` : ''}
         </Text>
+        {!pack && (
+          <Pressable onPress={packProgress === null ? getPack : undefined}>
+            <Text style={s.link}>
+              {packProgress === null
+                ? `Get the ${DEFAULT_PACK.name} (${GB(DEFAULT_PACK.bytes)} GB, verified facts)`
+                : `Downloading pack… ${(packProgress * 100).toFixed(0)}%`}
+            </Text>
+          </Pressable>
+        )}
       </View>
       <Credits db={pack} visible={showCredits} onClose={() => setShowCredits(false)} />
       {shown.length === 0 && (

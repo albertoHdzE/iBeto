@@ -5,7 +5,6 @@
  */
 import path from 'path';
 import {readFileSync} from 'fs';
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const {DatabaseSync} = require('node:sqlite');
 
 import {credits, grounding, type Db} from '../src/pack';

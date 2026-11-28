@@ -11,3 +11,14 @@ test('catalog entries are complete and unique', () => {
   }
   expect(MODELS).toContain(DEFAULT_MODEL);
 });
+
+import {PACKS} from '../src/models';
+
+test('pack catalog entries are complete', () => {
+  for (const p of PACKS) {
+    expect(p.url).toMatch(/^https:\/\/github\.com\/albertoHdzE\/iBeto\/releases\/download\//);
+    expect(p.url.endsWith(`/${p.file}`)).toBe(true);
+    expect(p.bytes).toBeGreaterThan(0);
+    expect(p.sha256).toMatch(/^[0-9a-f]{64}$/);
+  }
+});

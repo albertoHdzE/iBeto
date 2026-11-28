@@ -37,3 +37,19 @@ export const MODELS: ModelSpec[] = [
 ];
 
 export const DEFAULT_MODEL = MODELS[0];
+
+/** Anything the app downloads once and verifies by size (models, language packs). */
+export type Download = {url: string; file: string; bytes: number; sha256: string};
+
+/** Language packs (docs/content/PACKS.md), published as GitHub release assets. */
+export const PACKS: (Download & {lang: string; name: string})[] = [
+  {
+    lang: 'de',
+    name: 'German pack v1',
+    url: 'https://github.com/albertoHdzE/iBeto/releases/download/pack-de-v1/de.pack.sqlite',
+    file: 'de.pack.sqlite',
+    bytes: 157655040,
+    sha256: '0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594db2f',
+  },
+];
+export const DEFAULT_PACK = PACKS[0];

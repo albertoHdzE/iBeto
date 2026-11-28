@@ -8,7 +8,7 @@ import * as FS from '@dr.pogodin/react-native-fs';
 import {initLlama, type LlamaContext} from 'llama.rn';
 
 import {SYSTEM_PROMPT} from './generated/systemPrompt';
-import type {ModelSpec} from './models';
+import type {Download, ModelSpec} from './models';
 
 export type ChatMessage = {role: 'user' | 'assistant'; content: string};
 
@@ -25,13 +25,16 @@ export async function isDownloaded(m: ModelSpec): Promise<boolean> {
   return Number(st.size) === m.bytes;
 }
 
-/** Download to a .part file, verify the size, then move into place. */
+/** Download to a .part file, verify the size, then move into place.
+ * Used for models (default dir) and language packs (src/packStore.ts PACK_DIR). */
 export async function download(
-  m: ModelSpec,
+  m: Download,
   onProgress: (fraction: number) => void,
+  dir: string = MODEL_DIR,
 ): Promise<void> {
-  await FS.mkdir(MODEL_DIR);
-  const part = `${modelPath(m)}.part`;
+  await FS.mkdir(dir);
+  const dest = `${dir}/${m.file}`;
+  const part = `${dest}.part`;
   if (await FS.exists(part)) {
     await FS.unlink(part);
   }
@@ -51,10 +54,10 @@ export async function download(
     await FS.unlink(part);
     throw new Error(`download incomplete: ${st.size} of ${m.bytes} bytes`);
   }
-  if (await FS.exists(modelPath(m))) {
-    await FS.unlink(modelPath(m));
+  if (await FS.exists(dest)) {
+    await FS.unlink(dest);
   }
-  await FS.moveFile(part, modelPath(m));
+  await FS.moveFile(part, dest);
 }
 
 export async function load(

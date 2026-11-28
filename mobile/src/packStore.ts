@@ -6,7 +6,9 @@ import {open} from '@op-engineering/op-sqlite';
 import type {Db} from './pack';
 
 export const PACK_DIR = `${FS.DocumentDirectoryPath}/packs`;
-export const PACK_FILE = 'de.pack.sqlite';
+import {DEFAULT_PACK} from './models';
+
+export const PACK_FILE = DEFAULT_PACK.file;
 // Android dev sideload: `adb push` can reach the app-specific external dir
 // (/sdcard/Android/data/<app>/files), not the private Documents dir of a release build.
 const DIRS = [PACK_DIR, ...(FS.ExternalDirectoryPath ? [`${FS.ExternalDirectoryPath}/packs`] : [])];
