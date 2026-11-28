@@ -110,6 +110,29 @@ fails on some inputs. The book's ladder (Lesson 12) then points past prompting.
 </details>
 """)
 
+nb.code("""
+from matplotlib.patches import FancyBboxPatch
+fig, ax = plt.subplots(figsize=(8, 3.3)); ax.axis("off"); ax.set_xlim(0, 10); ax.set_ylim(0, 4.2)
+def box(x, y, w, h, text, col):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.05", fc=col, ec="none", alpha=0.18))
+    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=9)
+def arrow(x0, y0, x1, y1):
+    ax.annotate("", (x1, y1), (x0, y0), arrowprops=dict(arrowstyle="->", color="#455a64"))
+box(0.1, 2.6, 1.8, 1.0, "learner's\\nquestion", NEUTRAL_C)
+box(2.5, 2.6, 2.0, 1.0, "language pack\\n(verified facts)", PASS_C)
+box(5.1, 2.6, 2.1, 1.0, "Granite on the\\nphone + tutor prompt", ACCENT_C)
+box(7.8, 2.6, 2.0, 1.0, "answer", NEUTRAL_C)
+for a, b in [(1.9, 2.5), (4.5, 5.1), (7.2, 7.8)]:
+    arrow(a, 3.1, b, 3.1)
+ax.text(0.1, 2.15, "one trace = everything inside this row", fontsize=8, color="#455a64")
+for x, name, col, txt in [(0.1, "Comprehension", "#6a1b9a", "you ↔ data: do I know\\nwhat answers look like?"),
+                          (3.4, "Specification", FAIL_C, "you ↔ model: did I\\nsay what I want?"),
+                          (6.7, "Generalisation", NEUTRAL_C, "data ↔ model: does it\\nwork on every input?")]:
+    box(x, 0.2, 3.1, 1.5, f"gulf of {name}\\n{txt}", col)
+ax.set_title("Figure 1 — what we evaluate (top) and the three places it breaks (bottom)", fontsize=9, loc="left")
+plt.tight_layout(); plt.show()
+""")
+
 nb.md("""
 ## 5. Two choices behind every eval
 

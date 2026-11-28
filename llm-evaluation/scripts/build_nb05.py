@@ -99,6 +99,21 @@ display(Markdown(f"**[RECOMPUTED]** Of {len(wrong)} wrong answers, **{unfaithful
                  "(retrieval failures)."))
 """)
 nb.code("""
+fig, ax = plt.subplots(figsize=(5.6, 3.4)); ax.axis("off"); ax.set_xlim(0, 2); ax.set_ylim(0, 2)
+cells = {("fact retrieved", "answer right"): (0, 1, PASS_C, "works"),
+         ("fact retrieved", "answer wrong"): (1, 1, FAIL_C, "unfaithful: fix the MODEL"),
+         ("fact not retrieved", "answer right"): (0, 0, NEUTRAL_C, "lucky: model knew it"),
+         ("fact not retrieved", "answer wrong"): (1, 0, ACCENT_C, "fix the RETRIEVER")}
+for (r, c), (x, y, col, txt) in cells.items():
+    n = int(box.loc[r, c]) if r in box.index and c in box.columns else 0
+    ax.add_patch(plt.Rectangle((x, y), 1, 1, color=col, alpha=0.25 if n else 0.07))
+    ax.text(x + 0.5, y + 0.6, str(n), ha="center", fontsize=18); ax.text(x + 0.5, y + 0.3, txt, ha="center", fontsize=8)
+ax.text(0.5, 2.05, "answer right", ha="center"); ax.text(1.5, 2.05, "answer wrong", ha="center")
+ax.text(-0.05, 1.5, "fact\\nretrieved", ha="right", va="center"); ax.text(-0.05, 0.5, "fact not\\nretrieved", ha="right", va="center")
+ax.set_title(f"Figure — {len(a)} answers, the app's setup with the pack", fontsize=9, loc="left", pad=18)
+plt.tight_layout(); plt.show()
+""")
+nb.code("""
 display(wrong[wrong["fact visible"]][["qid", "answer"]].drop_duplicates())
 """)
 nb.md("""
