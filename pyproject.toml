@@ -43,6 +43,10 @@ eval = [
     "pandas>=3.1.1",
     "scikit-learn>=1.9.1",
 ]
+# the behaviour fine-tune (llm-finetuning/): LoRA on Apple silicon
+ft = [
+    "mlx-lm>=0.32.2",
+]
 
 [tool.ruff]
 line-length = 100
