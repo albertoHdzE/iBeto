@@ -95,3 +95,23 @@ than one that explains little. **granite-4-h-micro is the better base for the
 European languages**; its Japanese is not acceptable, supporting per-language
 bases (ja/zh/ar need their own candidates). Explanations should come from a
 verified grammar-note store, with the model doing conversation + correction.
+
+## Temperature (granite-4-h-micro, 2026-11-28)
+
+Same 21-trap battery, n=3, judge llama-3.3-70b (16/16 controls each run).
+Data: `docs/research/data/granite_temperature_2026-11-28.json`.
+
+| temperature | judged /63 | core /15 | traps not 3/3 |
+|---|---|---|---|
+| 0.7 | 47 | 15 | actual_es 0/3, camera_it 0/3, maedchen_de 0/3, probleme_fr 0/3, verbfirst_ja 1/3, lowercase_de 1/3 |
+| 0.3 | 51 | 15 | camera_it 0/3, maedchen_de 0/3, probleme_fr 0/3, verbfirst_ja 2/3, lowercase_de 1/3 |
+| 0.0 | 51 | 15 | camera_it 0/3, maedchen_de 0/3, probleme_fr 0/3, lowercase_de 0/3 |
+
+At 0.0 the three samples are identical, so that row is effectively n=1 per trap.
+The gain (+4) comes from *actual* (0/3 → 3/3, the same error seen on the
+iPhone) and the Japanese verb-position trap. The four remaining failures are
+**temperature-independent knowledge errors**, verbatim at 0.0: "*camera* in
+Italian means camera … a room or an image-taking device"; "*Mädchen* is
+masculine"; "*problème* is feminine because…"; "German nouns don't start with a
+capital unless…". Lower temperature does not fix those; only verified content
+or fine-tuning can. The app now samples at 0.3 (`mobile/src/llm.ts`).

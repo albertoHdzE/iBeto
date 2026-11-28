@@ -1,6 +1,8 @@
 // On-device LLM: download the GGUF once, then run it fully offline via llama.cpp
-// (llama.rn). Sampling mirrors the desktop (configs/ibeto.toml): temperature
-// 0.7, thinking OFF — the benchmarks showed qwen3.5/gemma-4 otherwise spend the
+// (llama.rn). Temperature 0.3, not the desktop's 0.7: on the judged battery
+// Granite scored 47/63 at 0.7 vs 51/63 at 0.3 and 0.0 (docs/research/
+// on-device-models.md, "Temperature"); 0.3 keeps some variety for chat.
+// Thinking OFF — the benchmarks showed qwen3.5/gemma-4 otherwise spend the
 // whole token budget reasoning and return an empty reply.
 import * as FS from '@dr.pogodin/react-native-fs';
 import {initLlama, type LlamaContext} from 'llama.rn';
@@ -87,7 +89,7 @@ export async function reply(
       enable_thinking: false,
       reasoning_format: 'auto', // any stray reasoning goes to reasoning_content, not the reply
       n_predict: 512,
-      temperature: 0.7,
+      temperature: 0.3,
     },
     data => {
       raw += data.token ?? '';

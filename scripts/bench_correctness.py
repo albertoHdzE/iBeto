@@ -237,6 +237,8 @@ def main():
     ap.add_argument("--min-controls", type=int, default=None,
                     help="judge must agree on at least this many controls (default: all)")
     ap.add_argument("--n", type=int, default=3)
+    ap.add_argument("--temperature", type=float, default=0.7,
+                    help="sampling temperature for the tested models (judge is always 0)")
     ap.add_argument("--out", default="/tmp/ibeto_correctness.json")
     ap.add_argument("--quiet", action="store_true",
                     help="suppress per-trap lines; print only per-model scores")
@@ -258,7 +260,7 @@ def main():
             print(f"  LOAD FAILED: {e}", flush=True)
             results[m] = {"error": str(e)}
             continue
-        be = LMStudioBackend(model=m, temperature=0.7,
+        be = LMStudioBackend(model=m, temperature=args.temperature,
                              enable_thinking=False, max_tokens=160)
         per_trap = {}
         for tid, prompt, must, mustnot in TRAPS:
@@ -273,7 +275,8 @@ def main():
         hit = sum(v["pass"] for v in per_trap.values())
         core = sum(v["pass"] for t, v in per_trap.items() if t in CORE)
         failed = [t for t, v in per_trap.items() if v["pass"] < args.n]
-        results[m] = {"score": f"{hit}/{len(TRAPS) * args.n}",
+        results[m] = {"temperature": args.temperature,
+                      "score": f"{hit}/{len(TRAPS) * args.n}",
                       "core": f"{core}/{len(CORE) * args.n}",
                       "failed": failed, "traps": per_trap}
         print(f"  --> {m}: full {results[m]['score']}  core {results[m]['core']}", flush=True)
