@@ -22,6 +22,10 @@ OLD_TAGS = {"obsolete", "archaic", "dated", "rare", "historical"}
 FORM_SKIP_TAGS = {"table-tags", "inflection-template", "class"}
 MAX_SENSES = 8
 _HEAD_GENDER = re.compile(r"^\s+((?:[mfn])(?:\s+or\s+[mfn])*)\b")
+# key grammar in a headword line; label -> how the model is told it
+KEY_FACTS = {"plural": "plural", "genitive": "genitive", "auxiliary": "Perfekt auxiliary",
+             "past participle": "past participle", "past tense": "past tense"}
+_KEY = re.compile(r"\b(plural|genitive|auxiliary|past participle|past tense)\s+([^,()]+)")
 
 
 @dataclass
@@ -32,6 +36,7 @@ class Entry:
     ipa: str | None
     head: str | None
     rank: int
+    grammar: str | None = None
     senses: list[tuple[str, str]] = field(default_factory=list)   # (gloss, tags)
     forms: list[tuple[str, str]] = field(default_factory=list)    # (form, tags)
 
@@ -53,6 +58,19 @@ def _gender(e: dict, head: str | None, senses: list[dict]) -> str | None:
     return "/".join(dict.fromkeys(found)) or None
 
 
+def key_facts(head: str | None) -> str | None:
+    """'gehen (class 7 strong, ..., past participle gegangen, auxiliary sein)' ->
+    'past participle: gegangen; Perfekt auxiliary: sein'."""
+    if not head:
+        return None
+    out = []
+    for label, value in _KEY.findall(head):
+        v = re.sub(r"\s+or\s*$", "", value.strip()).strip()
+        if v:
+            out.append(f"{KEY_FACTS[label]}: {v}")
+    return "; ".join(dict.fromkeys(out)) or None
+
+
 def parse_entry(e: dict) -> Entry | None:
     senses = [s for s in e.get("senses", []) if s.get("glosses")]
     if not senses:
@@ -68,7 +86,8 @@ def parse_entry(e: dict) -> Entry | None:
     else:
         rank = 0
     out = Entry(word=e["word"], pos=e.get("pos", "?"), gender=_gender(e, head, senses),
-                ipa=ipa, head=None if rank == 1 else head, rank=rank)  # form-of head = the word
+                ipa=ipa, head=None if rank == 1 else head, rank=rank,  # form-of head = the word
+                grammar=key_facts(head))
     # current senses first, old ones after (still kept, labelled by their tags)
     ordered = sorted(zip(tags_of, senses, strict=True), key=lambda ts: bool(ts[0] & OLD_TAGS))
     for tags, s in ordered[:MAX_SENSES]:

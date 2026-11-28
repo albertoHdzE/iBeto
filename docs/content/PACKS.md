@@ -29,6 +29,9 @@ disagree, or the word is missing — the list a native reviewer works through.
   *Vorlesungsverzeichnis*), plus typos / extraction defects in the course data:
   *Verbindugskabel*, *PINCode*, *etwaskaufen*, *derschalter*, *statt?finden*.
 
+- Grimm Grammar *spelling reform* page shows *Leid tun*; the 2006 revision restored
+  *leidtun* — the page predates the current rules (reviewer item).
+
 ## Does grounding fix the model? (granite-4-h-micro, t=0.3, n=3, judge llama-3.3-70b 16/16)
 
 `scripts/bench_correctness.py --pack` appends `ibeto.packs.lookup.grounding()`
@@ -47,9 +50,38 @@ disagree, or the word is missing — the list a native reviewer works through.
   Fix: grounding drops obsolete/rare senses when a current one exists (`lookup.current`).
 - n=3 on 4 traps — a direction, not a measurement.
 
+## v1 grounding: grammar notes, key facts, false friends (2026-11-28)
+
+Added: Grimm Grammar sections (FTS5, one best section; course-linked notes rank first),
+a "key facts" line parsed from the headword (plural, genitive, Perfekt auxiliary…),
+max 4 senses, and the Grimm Grammar table of 75 false friends.
+All runs: granite-4-h-micro, t=0.3, n=3, judge llama-3.3-70b (16/16 controls every run).
+Data: `docs/research/data/de_pack_grounding_2026-11-28.json`.
+
+| set | no pack | with pack | status of the set |
+|---|---|---|---|
+| tuned 4 (maedchen, gift, bekommen, lowercase) | 7/12 | 11/12 | used for tuning — optimistic |
+| heldout_de (13) | 25/39 | v0: 31/39 → v1: 30/39 | its failures informed v1 — no longer clean |
+| **heldout_de2 (12)** | **13/36** | **26/36** | **registered before v1, run once — the clean number** |
+
+What the pack fixes reliably: gender (Brot, Auto, Zeitung, Mädchen), meanings and
+false friends (Handy, Chef, brav), preposition case (mit), Perfekt auxiliary when
+unambiguous (gehen).
+
+What it does not fix (verbatim, with pack):
+- **False premises against shown facts**: "*Frau* is a feminine noun … but it's classified
+  as neuter" — the fact is in context; the model defers to the question.
+- **Ambiguous data**: *fahren* — Wiktionary gives "auxiliary haben or sein"; the model
+  picks *haben*. Needs usage conditions in the data (sein = travel, haben = with object).
+- **Rare senses win**: *Rock* → "men's garment … in Switzerland"; *bald* v1 added
+  "rapid alternation of states" (both are real, minor Wiktionary senses).
+- *v2_de*: right note retrieved, answer vague and in German ("Nein, nicht unbedingt").
+
+Both held-out sets are now spent; the next change needs a fresh set to be measured.
+
 ## Next
 
-- Grammar notes from Grimm Grammar (CC BY), linked per unit as DiB does.
-- Word picking for learner sentences written in German (currently: quoted + non-ASCII words).
+- Premise check: tell the model to contradict a question that conflicts with the facts; measure on a fresh held-out set.
+- Usage conditions for ambiguous facts (fahren: sein/haben); sense ranking for small models.
 - Lesson flow in the app: unit → chat with its vocabulary → exercises with answer keys.
 - Credits screen in the app from the `source` table.

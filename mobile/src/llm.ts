@@ -75,16 +75,20 @@ export async function load(
 export type ReplyStats = {tokensPerSecond: number; tokens: number};
 
 /** Stream one tutor reply. onText receives the full visible reply so far
- * (llama.rn's parsed `content`, which excludes any reasoning). */
+ * (llama.rn's parsed `content`, which excludes any reasoning). `facts` is the
+ * language pack's grounding block for the latest message (src/pack.ts), appended
+ * to the system prompt exactly as the desktop benchmark does. */
 export async function reply(
   ctx: LlamaContext,
   history: ChatMessage[],
   onText: (soFar: string) => void,
+  facts = '',
 ): Promise<{text: string; stats: ReplyStats}> {
   let raw = '';
+  const system = facts ? `${SYSTEM_PROMPT}\n\n${facts}` : SYSTEM_PROMPT;
   const res = await ctx.completion(
     {
-      messages: [{role: 'system', content: SYSTEM_PROMPT}, ...history],
+      messages: [{role: 'system', content: system}, ...history],
       jinja: true,
       enable_thinking: false,
       reasoning_format: 'auto', // any stray reasoning goes to reasoning_content, not the reply

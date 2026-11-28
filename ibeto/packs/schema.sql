@@ -24,6 +24,7 @@ CREATE TABLE entry (
   gender TEXT,                     -- 'm', 'f', 'n', combos like 'm/n', or NULL
   ipa TEXT,
   head TEXT,                       -- headword line, e.g. "Mädchen n (strong, ... plural Mädchen)"
+  grammar TEXT,                    -- key facts parsed from head, e.g. "plural: Häuser; genitive: Hauses"
   rank INTEGER NOT NULL,
   source TEXT NOT NULL REFERENCES source(id)
 );
@@ -64,3 +65,33 @@ CREATE TABLE unit_vocab (
   source TEXT NOT NULL REFERENCES source(id)
 );
 CREATE INDEX unit_vocab_unit ON unit_vocab(unit_id);
+
+-- Grammar notes ----------------------------------------------------------------
+CREATE TABLE note (
+  id TEXT PRIMARY KEY,             -- e.g. "no_01" (Grimm Grammar page slug)
+  title TEXT NOT NULL,
+  url TEXT NOT NULL,
+  source TEXT NOT NULL REFERENCES source(id)
+);
+
+-- one row per section (short enough to hand to the model); full-text indexed
+CREATE VIRTUAL TABLE note_chunk USING fts5(
+  note_id UNINDEXED, ord UNINDEXED, heading, body, tokenize = 'porter unicode61'
+);
+
+CREATE TABLE unit_note (
+  unit_id TEXT NOT NULL REFERENCES unit(id),
+  note_id TEXT NOT NULL REFERENCES note(id)
+);
+
+-- False friends: target-language word, its real meaning, the English look-alike
+-- it is confused with, and the correct target-language word for that English word.
+CREATE TABLE false_friend (
+  word TEXT NOT NULL,              -- lookup key without article, e.g. "Art"
+  target TEXT NOT NULL,            -- as the source gives it, e.g. "die Art"
+  meaning TEXT NOT NULL,           -- "kind (type)"
+  looks_like TEXT NOT NULL,        -- English false friend: "art"
+  looks_like_is TEXT NOT NULL,     -- German for the English word: "die Kunst"
+  source TEXT NOT NULL REFERENCES source(id)
+);
+CREATE INDEX false_friend_word ON false_friend(word COLLATE NOCASE);

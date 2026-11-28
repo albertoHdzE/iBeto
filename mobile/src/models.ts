@@ -9,6 +9,7 @@ export type ModelSpec = {
   file: string;
   bytes: number;
   sha256: string;
+  license: string; // model weights licence, shown on the Credits screen
   note: string;
 };
 
@@ -20,6 +21,7 @@ export const MODELS: ModelSpec[] = [
     file: 'granite-4.0-h-micro-Q4_K_M.gguf',
     bytes: 1942564064,
     sha256: '2516a6a994787105565319ea6d2c4558e64e7f60339ece97fcf12fc292613529',
+    license: 'Apache 2.0 (IBM)',
     note: 'Judged 48/63. Best size/score; European languages. Weak Japanese.',
   },
   {
@@ -29,6 +31,7 @@ export const MODELS: ModelSpec[] = [
     file: 'Qwen3.5-4B-Q4_K_M.gguf',
     bytes: 2707513696,
     sha256: '25082a7dd3776cc3c741c6347d3bd04523f05796607b3fbc32fa3a25dfa1418c',
+    license: 'Apache 2.0 (Alibaba Qwen)',
     note: 'Judged 47/63. Fluent, but explanations often wrong.',
   },
 ];

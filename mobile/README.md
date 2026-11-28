@@ -28,6 +28,28 @@ adb push <file>.gguf /data/local/tmp/ && \
 adb shell "run-as com.ibeto mkdir -p files/models && run-as com.ibeto cp /data/local/tmp/<file>.gguf files/models/"
 ```
 
+### Language pack (verified facts)
+
+The tutor grounds each reply in the German pack (dictionary + Deutsch im Blick +
+Grimm Grammar; build: `docs/content/PACKS.md`, sources: `docs/content/SOURCES.md`).
+Without it the app still works, ungrounded (header: "no language pack"). Until the
+pack is hosted for in-app download, install it by hand:
+
+```bash
+P=~/ibeto-data/packs/de.pack.sqlite
+# Android (any build): app-specific external dir
+adb shell mkdir -p /sdcard/Android/data/com.ibeto/files/packs && \
+adb push $P /sdcard/Android/data/com.ibeto/files/packs/
+# iOS simulator
+cp $P "$(xcrun simctl get_app_container booted app.ibeto.tutor data)/Documents/packs/"
+# iPhone
+xcrun devicectl device copy to --device <UDID> --domain-type appDataContainer \
+  --domain-identifier app.ibeto.tutor --source $P --destination Documents/packs/de.pack.sqlite
+```
+
+`src/pack.ts` is a port of `ibeto/packs/lookup.py`; `__tests__/pack.test.ts` replays
+the golden file Python generates (`tests/test_packs.py`), so the two cannot drift.
+
 Speed must be measured on a real phone — simulators/emulators run on the host
 CPU (the iOS Simulator has no Metal offload for llama.cpp).
 

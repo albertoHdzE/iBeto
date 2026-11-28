@@ -7,7 +7,10 @@ import {
   ActivityIndicator,
   FlatList,
   KeyboardAvoidingView,
+  Linking,
+  Modal,
   Pressable,
+  ScrollView,
   StatusBar,
   StyleSheet,
   Text,
@@ -18,6 +21,8 @@ import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
 import type {LlamaContext} from 'llama.rn';
 
 import {DEFAULT_MODEL} from './src/models';
+import {credits, grounding, type Db} from './src/pack';
+import {openInstalledPack} from './src/packStore';
 import {
   download,
   isDownloaded,
@@ -56,6 +61,14 @@ function Tutor() {
   const [streaming, setStreaming] = useState<string | null>(null);
   const [stats, setStats] = useState<ReplyStats | null>(null);
   const ctx = useRef<LlamaContext | null>(null);
+  const [pack, setPack] = useState<Db | null>(null);
+  const [showCredits, setShowCredits] = useState(false);
+
+  useEffect(() => {
+    openInstalledPack()
+      .then(setPack)
+      .catch(() => setPack(null)); // no pack: the tutor still works, ungrounded
+  }, []);
 
   const loadModel = useCallback(async () => {
     try {
@@ -96,7 +109,8 @@ function Tutor() {
     setDraft('');
     setStreaming('');
     try {
-      const out = await reply(ctx.current, history, setStreaming);
+      const facts = pack ? grounding(pack, text) : '';
+      const out = await reply(ctx.current, history, setStreaming, facts);
       setMessages([...history, {role: 'assistant', content: out.text}]);
       setStats(out.stats);
     } catch (e) {
@@ -120,12 +134,18 @@ function Tutor() {
       style={s.root}
       behavior="padding">
       <View style={s.header}>
-        <Text style={s.title}>iBeto</Text>
+        <View style={s.headerRow}>
+          <Text style={s.title}>iBeto</Text>
+          <Pressable onPress={() => setShowCredits(true)}>
+            <Text style={s.link}>Credits</Text>
+          </Pressable>
+        </View>
         <Text style={s.sub}>
-          {MODEL.name} · offline
+          {MODEL.name} · offline · {pack ? 'German pack' : 'no language pack'}
           {stats ? ` · ${stats.tokensPerSecond.toFixed(1)} tok/s` : ''}
         </Text>
       </View>
+      <Credits db={pack} visible={showCredits} onClose={() => setShowCredits(false)} />
       {shown.length === 0 && (
         <Text style={s.hint}>
           Try: "How do you say I'm hungry in German?" or write to me in any
@@ -162,6 +182,44 @@ function Tutor() {
         )}
       </View>
     </KeyboardAvoidingView>
+  );
+}
+
+/** Required by docs/content/SOURCES.md: every pack credits the sources it is built from. */
+function Credits({db, visible, onClose}: {db: Db | null; visible: boolean; onClose: () => void}) {
+  const rows = db ? credits(db) : [];
+  return (
+    <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
+      <SafeAreaView style={s.root}>
+        <ScrollView contentContainerStyle={s.credits}>
+          <Text style={s.title}>Credits</Text>
+          <Text style={[s.body, s.gap]}>
+            This course is based on the open resources listed below, adapted by iBeto.
+            Language packs are published under CC BY-SA 4.0.
+          </Text>
+          {rows.length === 0 && (
+            <Text style={[s.body, s.gap]}>No language pack installed.</Text>
+          )}
+          {rows.map(r => (
+            <View key={r.url} style={s.creditItem}>
+              <Text style={s.creditTitle}>{r.title}</Text>
+              <Text style={s.sub}>{r.author}</Text>
+              <Text style={s.sub}>Licence: {r.license}</Text>
+              <Text style={s.sub}>Changes: {r.changes}</Text>
+              <Text style={s.link} onPress={() => Linking.openURL(r.url)}>
+                {r.url}
+              </Text>
+            </View>
+          ))}
+          <Text style={[s.sub, s.gap]}>
+            Model: {MODEL.name}, licence {MODEL.license}. Weights: {MODEL.url}
+          </Text>
+          <Pressable style={[s.btn, s.gap]} onPress={onClose}>
+            <Text style={s.btnText}>Close</Text>
+          </Pressable>
+        </ScrollView>
+      </SafeAreaView>
+    </Modal>
   );
 }
 
@@ -217,6 +275,11 @@ const s = StyleSheet.create({
   center: {flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24},
   header: {padding: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: '#ccc'},
   title: {fontSize: 24, fontWeight: '700'},
+  headerRow: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'},
+  link: {color: '#1f6feb', fontSize: 14},
+  credits: {padding: 20},
+  creditItem: {marginTop: 16, gap: 2},
+  creditTitle: {fontSize: 16, fontWeight: '600'},
   sub: {fontSize: 13, color: '#666'},
   body: {fontSize: 15, textAlign: 'center', lineHeight: 21},
   error: {fontSize: 14, color: '#b00020', textAlign: 'center'},

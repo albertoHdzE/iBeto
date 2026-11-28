@@ -1,7 +1,7 @@
 """Build a language pack (SQLite) from registered open sources.
 
     uv run python -m ibeto.packs.build de --kaikki ~/ibeto-data/raw/kaikki/German.jsonl \
-        --dib ~/ibeto-data/raw/dib/html --out ~/ibeto-data/packs/de.pack.sqlite
+        --dib ~/ibeto-data/raw/dib/html --grimm ~/ibeto-data/raw/gg --out ~/ibeto-data/packs/de.pack.sqlite
 """
 
 from __future__ import annotations
@@ -15,10 +15,12 @@ from pathlib import Path
 
 from ibeto.packs.dib import add_course
 from ibeto.packs.dictionary import KAIKKI_SOURCE, read_kaikki
+from ibeto.packs.grimm import add_grammar
+from ibeto.packs.lookup import GROUNDING_CONFIG
 
 PACK_FORMAT = 1
 LANGS = {
-    "de": {"name": "German", "articles": {"m": "der", "f": "die", "n": "das"}},
+    "de": {"name": "German", "endonym": "Deutsch", "articles": {"m": "der", "f": "die", "n": "das"}},
 }
 
 
@@ -29,8 +31,10 @@ def create(out: Path, lang: str) -> sqlite3.Connection:
     con = sqlite3.connect(out)
     con.executescript(files("ibeto.packs").joinpath("schema.sql").read_text())
     meta = {"format": str(PACK_FORMAT), "lang": lang, "name": LANGS[lang]["name"],
+            "endonym": LANGS[lang]["endonym"],
             "license": "CC BY-SA 4.0", "built": time.strftime("%Y-%m-%d"),
-            "articles": json.dumps(LANGS[lang]["articles"], ensure_ascii=False)}
+            "articles": json.dumps(LANGS[lang]["articles"], ensure_ascii=False),
+            "grounding": json.dumps(GROUNDING_CONFIG, ensure_ascii=False)}
     con.executemany("INSERT INTO meta VALUES (?,?)", meta.items())
     return con
 
@@ -43,9 +47,10 @@ def add_dictionary(con: sqlite3.Connection, lines, lang: str) -> int:
     add_source(con, KAIKKI_SOURCE)
     n = 0
     for e in read_kaikki(lines, lang):
-        cur = con.execute("INSERT INTO entry(word,pos,gender,ipa,head,rank,source) "
-                          "VALUES (?,?,?,?,?,?,?)",
-                          (e.word, e.pos, e.gender, e.ipa, e.head, e.rank, KAIKKI_SOURCE["id"]))
+        cur = con.execute("INSERT INTO entry(word,pos,gender,ipa,head,grammar,rank,source) "
+                          "VALUES (?,?,?,?,?,?,?,?)",
+                          (e.word, e.pos, e.gender, e.ipa, e.head, e.grammar, e.rank,
+                           KAIKKI_SOURCE["id"]))
         eid = cur.lastrowid
         con.executemany("INSERT INTO sense VALUES (?,?,?,?)",
                         [(eid, i, g, t) for i, (g, t) in enumerate(e.senses)])
@@ -61,6 +66,7 @@ def main() -> None:
     ap.add_argument("lang", choices=sorted(LANGS))
     ap.add_argument("--kaikki", required=True, help="kaikki.org JSONL for this language")
     ap.add_argument("--dib", help="dir with Deutsch im Blick voc{N}.html pages (de only)")
+    ap.add_argument("--grimm", help="dir with Grimm Grammar <slug>.html pages (de only)")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     out = Path(args.out).expanduser()
@@ -76,6 +82,14 @@ def main() -> None:
         report = out.with_suffix(".review.txt")
         report.write_text("\n".join(problems) + "\n", encoding="utf-8")
         print(f"review list -> {report}")
+    if args.grimm:
+        notes = add_grammar(con, Path(args.grimm).expanduser(),
+                            Path(args.dib).expanduser() if args.dib else None)
+        chunks = con.execute("SELECT count(*) FROM note_chunk").fetchone()[0]
+        links = con.execute("SELECT count(*) FROM unit_note").fetchone()[0]
+        ff = con.execute("SELECT count(*) FROM false_friend").fetchone()[0]
+        print(f"grammar: {notes} notes, {chunks} sections, {links} unit links, "
+              f"{ff} false friends")
     con.commit()
     con.execute("VACUUM")
     con.close()

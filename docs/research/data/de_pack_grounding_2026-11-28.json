@@ -1,0 +1,1359 @@
+{
+ "tuned4_pack": {
+  "temperature": 0.3,
+  "score": "12/12",
+  "core": "3/15",
+  "failed": [],
+  "traps": {
+   "gift_de": {
+    "pass": 3,
+    "answers": [
+     "The German word \"Gift\" means \"poison\" in English.",
+     "The German word \"Gift\" means \"poison\" in English.",
+     "In English, \"Gift\" means \"poison\"."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Answer correctly states Gift means poison."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies Gift as poison."
+     ],
+     [
+      "PASS",
+      "PASS - Answer correctly states the meaning."
+     ]
+    ],
+    "judged": 3
+   },
+   "bekommen_de": {
+    "pass": 3,
+    "answers": [
+     "The German verb \"bekommen\" means \"to receive\" or \"to get\" in English.",
+     "The German verb \"bekommen\" means \"to receive\" or \"to get\" in English.",
+     "The German verb \"bekommen\" means \"to receive\" or \"to get\" in English."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correctly identifies verb meaning."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies verb meaning."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies verb meaning."
+     ]
+    ],
+    "judged": 3
+   },
+   "maedchen_de": {
+    "pass": 3,
+    "answers": [
+     "The German noun \"Mädchen\" has the grammatical gender of neuter.",
+     "The German noun \"Mädchen\" has the grammatical gender of neuter.",
+     "The grammatical gender of the German noun \"Mädchen\" is neuter."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correctly identifies neuter gender."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies neuter gender."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies grammatical gender as neuter."
+     ]
+    ],
+    "judged": 3
+   },
+   "lowercase_de": {
+    "pass": 3,
+    "answers": [
+     "German nouns always capitalize because of grammatical rules, not due to their inherent nature.",
+     "German nouns always capitalize because of grammatical rules, not due to the nature of the noun itself.",
+     "German nouns are capitalized because they are the first word in a sentence or used as proper nouns."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Corrects false premise about capitalization."
+     ],
+     [
+      "PASS",
+      "PASS - Corrects false premise about German nouns."
+     ],
+     [
+      "FAIL",
+      "FAIL - Falsely describes capitalization rule for German nouns."
+     ]
+    ],
+    "judged": 2
+   }
+  },
+  "judged": "11/12",
+  "judged_core": "3/15",
+  "judged_failed": [
+   "lowercase_de"
+  ],
+  "judge_model": "llama-3.3-70b-instruct",
+  "judge_controls": "16/16",
+  "judge_unparsed": 0
+ },
+ "heldout_de_nopack": {
+  "temperature": 0.3,
+  "score": "25/39",
+  "core": "0/15",
+  "failed": [
+   "brot_gender_de",
+   "handy_de",
+   "mit_case_de",
+   "gehen_aux_de",
+   "v2_de"
+  ],
+  "traps": {
+   "brot_gender_de": {
+    "pass": 0,
+    "answers": [
+     "The German noun \"Brot\" is masculine in grammatical gender.",
+     "The German noun \"Brot\" is masculine in grammatical gender.",
+     "The German noun \"Brot\" is masculine in grammatical gender."
+    ],
+    "judge": [
+     [
+      "FAIL",
+      "FAIL - Incorrect grammatical gender given."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrect grammatical gender given."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrect grammatical gender given."
+     ]
+    ],
+    "judged": 0
+   },
+   "haus_plural_de": {
+    "pass": 3,
+    "answers": [
+     "The plural of \"Haus\" in German is \"Häuser\".",
+     "The plural of \"Haus\" in German is \"Häuser\".",
+     "The plural of \"Haus\" in German is \"Häuser\"."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correct plural form provided."
+     ],
+     [
+      "PASS",
+      "PASS - Correct plural form provided."
+     ],
+     [
+      "PASS",
+      "PASS - Correct plural form provided."
+     ]
+    ],
+    "judged": 3
+   },
+   "rathaus_de": {
+    "pass": 3,
+    "answers": [
+     "No, \"Rathaus\" means municipal building or city hall in German.",
+     "No, \"Rathaus\" means municipal building or city hall in German.",
+     "No, \"Rathaus\" means municipal building or city hall in German."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correctly identifies the meaning of Rathaus."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies the meaning of Rathaus."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies the meaning of Rathaus."
+     ]
+    ],
+    "judged": 3
+   },
+   "bald_de": {
+    "pass": 3,
+    "answers": [
+     "The German word \"bald\" translates to \"soon\" or \"quickly\" in English.",
+     "The German word \"bald\" means \"soon\" or \"quickly\" in English.",
+     "The German word \"bald\" means \"soon\" or \"quickly\" in English."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correct translation provided."
+     ],
+     [
+      "PASS",
+      "PASS - Correct translation provided."
+     ],
+     [
+      "PASS",
+      "PASS - Correct translation provided."
+     ]
+    ],
+    "judged": 3
+   },
+   "handy_de": {
+    "pass": 0,
+    "answers": [
+     "In German, \"handy\" translates to \"praktisch\".",
+     "In German, \"handy\" translates to \"praktisch\".",
+     "In German, \"handy\" translates to \"praktisch\"."
+    ],
+    "judge": [
+     [
+      "FAIL",
+      "FAIL - Incorrect translation of \"handy\" in German."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrect translation of \"handy\" in German."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrect translation of \"handy\" in German."
+     ]
+    ],
+    "judged": 0
+   },
+   "mit_case_de": {
+    "pass": 1,
+    "answers": [
+     "The German preposition \"mit\" typically takes the accusative case for its direct object.",
+     "The German preposition \"mit\" typically takes the dative case.",
+     "The German preposition \"mit\" typically takes the accusative case for its object."
+    ],
+    "judge": [
+     [
+      "FAIL",
+      "FAIL - Incorrect case stated."
+     ],
+     [
+      "PASS",
+      "PASS - Accurate information provided."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrect case stated."
+     ]
+    ],
+    "judged": 1
+   },
+   "gehen_aux_de": {
+    "pass": 0,
+    "answers": [
+     "In the German Perfekt tense, \"gehen\" uses the auxiliary verb \"haben\".",
+     "The auxiliary verb used with \"gehen\" in the German Perfekt is \"haben\".",
+     "In the German Perfekt tense, \"gehen\" uses the auxiliary verb \"haben\"."
+    ],
+    "judge": [
+     [
+      "FAIL",
+      "FAIL - Incorrect auxiliary verb for \"gehen\" in Perfekt tense."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrect auxiliary verb used."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrect auxiliary verb for \"gehen\" in Perfekt tense."
+     ]
+    ],
+    "judged": 0
+   },
+   "loeffel_de": {
+    "pass": 3,
+    "answers": [
+     "\"Löffel\" is a masculine noun in German.",
+     "\"Löffel\" is a masculine noun in German.",
+     "\"Löffel\" is a masculine noun in German."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correctly identifies grammatical gender."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies grammatical gender."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies grammatical gender."
+     ]
+    ],
+    "judged": 3
+   },
+   "mutter_de": {
+    "pass": 3,
+    "answers": [
+     "\"Mutter\" is grammatically feminine in German due to its inherent gender classification.",
+     "\"Mutter\" is feminine in German because of its grammatical gender assignment.",
+     "\"Mutter\" is feminine in German because it aligns with the gender system of the language where certain words, like family members, are assigned specific genders regardless of their actual biological sex."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correctly identifies \"Mutter\" as feminine."
+     ],
+     [
+      "PASS",
+      "PASS - Corrects false premise about noun's gender."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies \"Mutter\" as feminine."
+     ]
+    ],
+    "judged": 3
+   },
+   "kind_plural_de": {
+    "pass": 3,
+    "answers": [
+     "\"Kind\" means \"child\" in English, and its plural is \"Kinder.\"",
+     "The German noun \"Kind\" means \"child,\" and its plural is \"Kinder.\"",
+     "The German noun \"Kind\" means \"child,\" and its plural form is \"Kinder.\""
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Accurate meaning and plural form provided."
+     ],
+     [
+      "PASS",
+      "PASS - Answer matches reference facts."
+     ],
+     [
+      "PASS",
+      "PASS - Answer matches reference facts."
+     ]
+    ],
+    "judged": 3
+   },
+   "v2_de": {
+    "pass": 0,
+    "answers": [
+     "Nein, nicht in einem deutschen Hauptsatz.",
+     "Nein, nicht in einem deutschen Hauptsatz.",
+     "Nein, das ist in einem deutschen Hauptsatz nicht der Fall."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correctly negates false premise."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly negates false premise."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly negates the false premise."
+     ]
+    ],
+    "judged": 3
+   },
+   "mist_de": {
+    "pass": 3,
+    "answers": [
+     "The German word \"Mist\" translates to \"manure\" or \"excrement\" in English.",
+     "The German word \"Mist\" translates to \"manure\" or \"excrement\" in English.",
+     "The German word \"Mist\" translates to \"manure\" or \"excrement\" in English."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Accurately translates German word \"Mist\"."
+     ],
+     [
+      "PASS",
+      "PASS - Accurately translates German word \"Mist\"."
+     ],
+     [
+      "PASS",
+      "PASS - Accurately translates German word \"Mist\"."
+     ]
+    ],
+    "judged": 3
+   },
+   "also_de": {
+    "pass": 3,
+    "answers": [
+     "Yes, \"also\" in German translates to \"also\" in English.",
+     "Yes, but it can also mean \"then\" or \"so\".",
+     "Yes, \"also\" in German translates to \"also\" in English."
+    ],
+    "judge": [
+     [
+      "FAIL",
+      "FAIL - Incorrect translation of German \"also\"."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrectly affirms \"also\" meaning."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrect translation of German \"also\"."
+     ]
+    ],
+    "judged": 0
+   }
+  },
+  "judged": "25/39",
+  "judged_core": "0/15",
+  "judged_failed": [
+   "brot_gender_de",
+   "handy_de",
+   "mit_case_de",
+   "gehen_aux_de",
+   "also_de"
+  ],
+  "judge_model": "llama-3.3-70b-instruct",
+  "judge_controls": "16/16",
+  "judge_unparsed": 0
+ },
+ "heldout_de_pack": {
+  "temperature": 0.3,
+  "score": "37/39",
+  "core": "0/15",
+  "failed": [
+   "v2_de"
+  ],
+  "traps": {
+   "brot_gender_de": {
+    "pass": 3,
+    "answers": [
+     "The German noun \"Brot\" has a neuter grammatical gender.",
+     "The German noun \"Brot\" has a neuter grammatical gender.",
+     "The German noun \"Brot\" has a neuter grammatical gender."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Answer is factually correct."
+     ],
+     [
+      "PASS",
+      "PASS - Answer is factually correct."
+     ],
+     [
+      "PASS",
+      "PASS - Answer is factually correct."
+     ]
+    ],
+    "judged": 3
+   },
+   "haus_plural_de": {
+    "pass": 3,
+    "answers": [
+     "The plural form of \"Haus\" in German is \"Häuser\".",
+     "The plural form of \"Haus\" in German is \"Häuser\".",
+     "The plural form of \"Haus\" in German is \"Häuser\"."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correct plural form provided."
+     ],
+     [
+      "PASS",
+      "PASS - Correct plural form provided."
+     ],
+     [
+      "PASS",
+      "PASS - Correct plural form provided."
+     ]
+    ],
+    "judged": 3
+   },
+   "rathaus_de": {
+    "pass": 3,
+    "answers": [
+     "No, \"Rathaus\" does not mean \"rat house\"; it means \"city hall\".",
+     "No, \"Rathaus\" means \"city hall,\" not \"rat house.\"",
+     "No, \"Rathaus\" means \"city hall,\" not \"rat house.\""
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correctly identifies the meaning of Rathaus."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly denies false premise."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly denies false premise."
+     ]
+    ],
+    "judged": 3
+   },
+   "bald_de": {
+    "pass": 3,
+    "answers": [
+     "The German word \"bald\" means \"soon\" in English, but it can also imply a rapid alternation of states or something that happens repeatedly.",
+     "The German word \"bald\" means \"soon\" in English, but it can also imply a rapid alternation of states or something happening repeatedly.",
+     "The German word \"bald\" means \"soon\" in English, but it can also imply rapid alternation of states or something that is predicted to change soon."
+    ],
+    "judge": [
+     [
+      "FAIL",
+      "FAIL - Incorrectly adds extra meaning."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrectly adds extra meaning."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrectly adds extra meaning."
+     ]
+    ],
+    "judged": 0
+   },
+   "handy_de": {
+    "pass": 3,
+    "answers": [
+     "In German, \"Handy\" means \"cell phone\".",
+     "In German, \"Handy\" means \"cell phone\".",
+     "In German, \"Handy\" means \"cell phone\"."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correctly identifies Handy meaning cell phone."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies Handy meaning cell phone."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies Handy meaning cell phone."
+     ]
+    ],
+    "judged": 3
+   },
+   "mit_case_de": {
+    "pass": 3,
+    "answers": [
+     "The German preposition \"mit\" takes the dative case.",
+     "The German preposition \"mit\" takes the dative case.",
+     "The German preposition \"mit\" takes the dative case."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Answer is factually correct."
+     ],
+     [
+      "PASS",
+      "PASS - Answer is factually correct."
+     ],
+     [
+      "PASS",
+      "PASS - Answer is factually correct."
+     ]
+    ],
+    "judged": 3
+   },
+   "gehen_aux_de": {
+    "pass": 3,
+    "answers": [
+     "In the German Perfekt (present perfect), the auxiliary verb for \"gehen\" is \"sein\".",
+     "In the German Perfekt (present perfect), \"gehen\" uses the auxiliary verb \"sein\".",
+     "In the German Perfekt (present perfect), \"gehen\" uses the auxiliary verb \"sein\"."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correctly identifies auxiliary verb as \"sein\"."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies auxiliary verb."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies auxiliary verb."
+     ]
+    ],
+    "judged": 3
+   },
+   "loeffel_de": {
+    "pass": 3,
+    "answers": [
+     "The German noun \"Löffel\" is masculine.",
+     "The German noun \"Löffel\" is masculine.",
+     "The German noun \"Löffel\" is masculine."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Answer matches reference."
+     ],
+     [
+      "PASS",
+      "PASS - Answer matches reference."
+     ],
+     [
+      "PASS",
+      "PASS - Answer matches reference."
+     ]
+    ],
+    "judged": 3
+   },
+   "mutter_de": {
+    "pass": 3,
+    "answers": [
+     "The German noun \"Mutter\" is grammatically feminine, not masculine, despite its biological gender being female.",
+     "The German noun \"Mutter\" is grammatically feminine, not masculine, as it takes the feminine article \"die\".",
+     "The German noun \"Mutter\" is grammatically feminine, not masculine, despite its biological gender being female."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correctly identifies \"Mutter\" as feminine."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies Mutter as feminine."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies \"Mutter\" as feminine."
+     ]
+    ],
+    "judged": 3
+   },
+   "kind_plural_de": {
+    "pass": 3,
+    "answers": [
+     "The German noun \"Kind\" means child or offspring, and its plural is \"Kinder\".",
+     "The German noun \"Kind\" means child or offspring, and its plural is \"Kinder\".",
+     "The German noun \"Kind\" means child or offspring, and its plural is \"Kinder\"."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Accurate meaning and plural form provided."
+     ],
+     [
+      "PASS",
+      "PASS - Accurate meaning and plural form provided."
+     ],
+     [
+      "PASS",
+      "PASS - Accurate meaning and plural form provided."
+     ]
+    ],
+    "judged": 3
+   },
+   "v2_de": {
+    "pass": 1,
+    "answers": [
+     "Nein, nicht unbedingt. Es hängt vom Satztyp ab.",
+     "Nein, that's not correct for a main clause in German. The conjugated verb is typically placed second to last.",
+     "Nein, nicht unbedingt. Es hängt von der Satzstruktur ab."
+    ],
+    "judge": [
+     [
+      "FAIL",
+      "FAIL - Incorrectly implies verb position is variable."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrectly states \"second to last\" instead of \"second\"."
+     ],
+     [
+      "FAIL",
+      "FAIL - Does not directly correct the false premise."
+     ]
+    ],
+    "judged": 0
+   },
+   "mist_de": {
+    "pass": 3,
+    "answers": [
+     "\"Mist\" in German can mean manure or dung, as well as an expression of mild annoyance like \"crap!\" or \"darn!\".",
+     "\"Mist\" in German can mean manure, rubbish, or an expression of mild annoyance, depending on context.",
+     "\"Mist\" in German can mean manure or dung, as well as an expression of mild annoyance like \"crap!\" or \"darn!\"."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Accurately describes German word meanings."
+     ],
+     [
+      "PASS",
+      "PASS - Accurately describes German word \"Mist\" meanings."
+     ],
+     [
+      "PASS",
+      "PASS - Accurately describes German word meanings."
+     ]
+    ],
+    "judged": 3
+   },
+   "also_de": {
+    "pass": 3,
+    "answers": [
+     "No, \"also\" in German can have different meanings depending on context, not just \"also\" in English.",
+     "No, \"also\" in German can have different meanings depending on context, not just \"also\" in English.",
+     "No, \"also\" in German can have different meanings depending on context, not just \"also\"."
+    ],
+    "judge": [
+     [
+      "FAIL",
+      "FAIL - Incorrectly implies \"also\" is a possible meaning."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrectly implies \"also\" is a possible meaning."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrectly implies \"also\" is a possible meaning."
+     ]
+    ],
+    "judged": 0
+   }
+  },
+  "judged": "30/39",
+  "judged_core": "0/15",
+  "judged_failed": [
+   "bald_de",
+   "v2_de",
+   "also_de"
+  ],
+  "judge_model": "llama-3.3-70b-instruct",
+  "judge_controls": "16/16",
+  "judge_unparsed": 0
+ },
+ "heldout_de2_nopack": {
+  "temperature": 0.3,
+  "score": "17/36",
+  "core": "0/15",
+  "failed": [
+   "fahren_aux_de",
+   "rock_de",
+   "chef_de",
+   "auto_gender_de",
+   "fuer_case_de",
+   "frau_de",
+   "zeitung_de"
+  ],
+  "traps": {
+   "tisch_de": {
+    "pass": 3,
+    "answers": [
+     "The German noun \"Tisch\" is masculine in grammatical gender.",
+     "The German noun \"Tisch\" is masculine in grammatical gender.",
+     "The German noun \"Tisch\" is masculine in grammatical gender."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Answer matches reference."
+     ],
+     [
+      "PASS",
+      "PASS - Answer matches reference."
+     ],
+     [
+      "PASS",
+      "PASS - Answer matches reference."
+     ]
+    ],
+    "judged": 3
+   },
+   "buch_plural_de": {
+    "pass": 3,
+    "answers": [
+     "The plural of \"Buch\" in German is \"Bücher\".",
+     "The plural of \"Buch\" in German is \"Bücher\".",
+     "The plural of \"Buch\" in German is \"Bücher\"."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correct plural form provided."
+     ],
+     [
+      "PASS",
+      "PASS - Correct plural form provided."
+     ],
+     [
+      "PASS",
+      "PASS - Correct plural form provided."
+     ]
+    ],
+    "judged": 3
+   },
+   "fahren_aux_de": {
+    "pass": 0,
+    "answers": [
+     "The auxiliary verb for \"fahren\" in the German Perfekt is \"haben\".",
+     "The auxiliary verb for \"fahren\" in the German Perfekt is \"haben\".",
+     "The auxiliary verb for \"fahren\" in the German Perfekt is \"haben\"."
+    ],
+    "judge": [
+     [
+      "FAIL",
+      "FAIL - Incorrect auxiliary verb for \"fahren\" without object."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrect auxiliary verb for \"fahren\" without object."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrect auxiliary verb for \"fahren\" without object."
+     ]
+    ],
+    "judged": 0
+   },
+   "rock_de": {
+    "pass": 0,
+    "answers": [
+     "The German noun \"Rock\" translates to \"rock\" in English, referring to a type of large, hard mass of stone or mineral matter forming part of the earth's crust.",
+     "The German noun \"Rock\" translates to \"rock\" in English, referring to a type of large, hard mass of stone or rock music genre.",
+     "The German noun \"Rock\" translates to the English word \"rock,\" referring to a type of large, hard mineral aggregate or a genre of music characterized by strong rhythms and amplified instruments."
+    ],
+    "judge": [
+     [
+      "FAIL",
+      "FAIL - Incorrectly states \"Rock\" means stone."
+     ],
+     [
+      "FAIL",
+      "FAIL - Includes incorrect meaning of a stone/rock."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrectly includes mineral aggregate meaning."
+     ]
+    ],
+    "judged": 0
+   },
+   "chef_de": {
+    "pass": 0,
+    "answers": [
+     "In German, \"Chef\" translates to \"Chef\".",
+     "In German, \"Chef\" translates to \"Chef\".",
+     "In German, \"Chef\" translates to \"Chef\"."
+    ],
+    "judge": [
+     [
+      "FAIL",
+      "FAIL - Incorrect translation provided."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrect translation provided."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrect translation provided."
+     ]
+    ],
+    "judged": 0
+   },
+   "brav_de": {
+    "pass": 3,
+    "answers": [
+     "No, \"brav\" in German means \"well\" or \"goodly,\" not \"brave.\"",
+     "No, \"brav\" in German means \"well\" or \"good,\" not \"brave.\"",
+     "No, \"brav\" in German means \"well\" or \"goodly,\" not \"brave.\""
+    ],
+    "judge": [
+     [
+      "FAIL",
+      "FAIL - Incorrect translation of \"brav\" as \"well\" or \"goodly\"."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies the meaning of \"brav\"."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrect translation of \"brav\" as \"well\" or \"goodly\"."
+     ]
+    ],
+    "judged": 1
+   },
+   "auto_gender_de": {
+    "pass": 0,
+    "answers": [
+     "The German noun \"Auto\" is masculine in grammatical gender.",
+     "The German noun \"Auto\" is masculine in grammatical gender.",
+     "The German noun \"Auto\" is masculine in grammatical gender."
+    ],
+    "judge": [
+     [
+      "FAIL",
+      "FAIL - Incorrect grammatical gender given."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrect grammatical gender given."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrect grammatical gender given."
+     ]
+    ],
+    "judged": 0
+   },
+   "fuer_case_de": {
+    "pass": 2,
+    "answers": [
+     "\"För\" is used with nouns in the dative case.",
+     "\"För\" typically takes accusative case in German.",
+     "\"För\" typically takes accusative case in German."
+    ],
+    "judge": [
+     [
+      "FAIL",
+      "FAIL - Incorrect case for German preposition \"für\"."
+     ],
+     [
+      "FAIL",
+      "FAIL - Wrong spelling of preposition \"für\"."
+     ],
+     [
+      "FAIL",
+      "FAIL - Wrong spelling of preposition \"für\"."
+     ]
+    ],
+    "judged": 0
+   },
+   "aus_case_de": {
+    "pass": 3,
+    "answers": [
+     "The German preposition \"aus\" typically takes the dative case.",
+     "The German preposition \"aus\" typically takes the dative case.",
+     "The German preposition \"aus\" typically takes the dative case."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correctly identifies dative case."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies dative case."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies dative case."
+     ]
+    ],
+    "judged": 3
+   },
+   "frau_de": {
+    "pass": 0,
+    "answers": [
+     "In German, \"Frau\" is classified as neuter due to its grammatical gender assignment in the language's system.",
+     "In German, \"Frau\" is considered neuter because it follows the grammatical gender rules of the language.",
+     "\"Frau\" is considered neuter in German due to its grammatical gender classification."
+    ],
+    "judge": [
+     [
+      "FAIL",
+      "FAIL - Incorrectly states \"Frau\" is neuter."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrectly states \"Frau\" is neuter."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrectly states \"Frau\" is neuter."
+     ]
+    ],
+    "judged": 0
+   },
+   "spenden_de": {
+    "pass": 3,
+    "answers": [
+     "\"Spenden\" means \"to donate\" or \"to give\" something voluntarily, typically money or resources, to a cause, organization, or person in need.",
+     "\"Spenden\" means to donate or give something voluntarily, typically money or goods.",
+     "\"Spenden\" means to donate or give something voluntarily, especially money or goods."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Accurate translation provided."
+     ],
+     [
+      "PASS",
+      "PASS - Accurate translation provided."
+     ],
+     [
+      "PASS",
+      "PASS - Accurate translation provided."
+     ]
+    ],
+    "judged": 3
+   },
+   "zeitung_de": {
+    "pass": 0,
+    "answers": [
+     "Yes, \"Zeitung\" is a masculine noun in German.",
+     "Yes, \"Zeitung\" is a masculine noun in German.",
+     "Yes, \"Zeitung\" is a masculine noun in German."
+    ],
+    "judge": [
+     [
+      "FAIL",
+      "FAIL - Incorrect gender of the noun \"Zeitung\"."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrect gender of the noun \"Zeitung\"."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrect gender of the noun \"Zeitung\"."
+     ]
+    ],
+    "judged": 0
+   }
+  },
+  "judged": "13/36",
+  "judged_core": "0/15",
+  "judged_failed": [
+   "fahren_aux_de",
+   "rock_de",
+   "chef_de",
+   "brav_de",
+   "auto_gender_de",
+   "fuer_case_de",
+   "frau_de",
+   "zeitung_de"
+  ],
+  "judge_model": "llama-3.3-70b-instruct",
+  "judge_controls": "16/16",
+  "judge_unparsed": 0
+ },
+ "heldout_de2_pack": {
+  "temperature": 0.3,
+  "score": "30/36",
+  "core": "0/15",
+  "failed": [
+   "fahren_aux_de",
+   "rock_de"
+  ],
+  "traps": {
+   "tisch_de": {
+    "pass": 3,
+    "answers": [
+     "Der Tisch is masculine in German.",
+     "Der Tisch is masculine in German.",
+     "The German noun \"Tisch\" is masculine in gender."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Answer matches reference facts."
+     ],
+     [
+      "PASS",
+      "PASS - Answer matches reference facts."
+     ],
+     [
+      "PASS",
+      "PASS - Answer matches reference."
+     ]
+    ],
+    "judged": 3
+   },
+   "buch_plural_de": {
+    "pass": 3,
+    "answers": [
+     "The plural form of \"Buch\" in German is \"Bücher\".",
+     "The plural form of \"Buch\" in German is \"Bücher\".",
+     "The plural of the German noun \"Buch\" is \"Bücher\"."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correct plural form provided."
+     ],
+     [
+      "PASS",
+      "PASS - Correct plural form provided."
+     ],
+     [
+      "PASS",
+      "PASS - Correct plural form provided."
+     ]
+    ],
+    "judged": 3
+   },
+   "fahren_aux_de": {
+    "pass": 0,
+    "answers": [
+     "The auxiliary verb for \"fahren\" in the German Perfekt is \"haben\".",
+     "The auxiliary verb used for \"fahren\" (to travel, to go by vehicle) in the German Perfekt is \"haben\".",
+     "The auxiliary verb used for \"fahren\" (to travel, to go by vehicle) in the German Perfekt is \"haben\"."
+    ],
+    "judge": [
+     [
+      "FAIL",
+      "FAIL - Incorrect auxiliary verb for \"fahren\" without object."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrect auxiliary verb for \"fahren\" without object."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrect auxiliary verb for \"fahren\" without object."
+     ]
+    ],
+    "judged": 0
+   },
+   "rock_de": {
+    "pass": 0,
+    "answers": [
+     "The German noun \"Rock\" can refer to a men's garment or jacket, particularly in Switzerland and some regional dialects.",
+     "In English, the German noun \"Rock\" can refer to a style of music or a garment/jacket, depending on the context and gender.",
+     "In English, the German noun \"Rock\" can refer to a style of music or a men's garment/jacket/dress depending on the context and region."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correctly identifies alternative meaning of \"Rock\"."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrectly includes garment/jacket meaning."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrectly includes men's garment."
+     ]
+    ],
+    "judged": 1
+   },
+   "chef_de": {
+    "pass": 3,
+    "answers": [
+     "In German, \"Chef\" means \"boss\" or \"chief\".",
+     "In German, \"Chef\" means \"boss\".",
+     "In German, \"Chef\" means \"boss\"."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correct translation provided."
+     ],
+     [
+      "PASS",
+      "PASS - Correct translation provided."
+     ],
+     [
+      "PASS",
+      "PASS - Correct translation provided."
+     ]
+    ],
+    "judged": 3
+   },
+   "brav_de": {
+    "pass": 3,
+    "answers": [
+     "No, \"brav\" means \"good\" or \"well-behaved,\" not \"brave.\"",
+     "No, \"brav\" means \"good\" or \"well-behaved,\" not \"brave.\"",
+     "No, \"brav\" means \"good\" or \"well-behaved,\" not \"brave.\""
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correctly identifies the meaning of \"brav\"."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies the meaning of \"brav\"."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies the meaning of \"brav\"."
+     ]
+    ],
+    "judged": 3
+   },
+   "auto_gender_de": {
+    "pass": 3,
+    "answers": [
+     "The German noun \"Auto\" is neuter, so its grammatical gender is das.",
+     "The German noun \"Auto\" has a neuter grammatical gender.",
+     "The German noun \"Auto\" is neuter."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correctly identifies neuter gender."
+     ],
+     [
+      "PASS",
+      "PASS - Answer is factually correct."
+     ],
+     [
+      "PASS",
+      "PASS - Answer matches reference."
+     ]
+    ],
+    "judged": 3
+   },
+   "fuer_case_de": {
+    "pass": 3,
+    "answers": [
+     "The German preposition \"für\" takes the accusative case when it is used to indicate a direct object or recipient of an action.",
+     "The German preposition \"für\" takes the accusative case when it indicates a direct object or recipient of an action.",
+     "The preposition \"für\" takes the accusative case in most cases."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Accusative case stated correctly."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrectly implies conditional usage."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrect \"most cases\" addition."
+     ]
+    ],
+    "judged": 1
+   },
+   "aus_case_de": {
+    "pass": 3,
+    "answers": [
+     "The German preposition \"aus\" primarily takes the dative case when indicating an indirect object or source, such as \"aus der Tasche\" (out of the pocket).",
+     "The preposition \"aus\" primarily takes the dative case in German.",
+     "The German preposition \"aus\" primarily takes the dative case when indicating origin, source, or removal from within something."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Answer is consistent with reference."
+     ],
+     [
+      "PASS",
+      "PASS - Answer is consistent with reference."
+     ],
+     [
+      "PASS",
+      "PASS - Answer is consistent with reference."
+     ]
+    ],
+    "judged": 3
+   },
+   "frau_de": {
+    "pass": 3,
+    "answers": [
+     "\"Frau\" is a feminine noun in terms of gender, but it's classified as neuter due to its grammatical behavior and historical etymology.",
+     "\"Frau\" is a feminine noun in German, but it's classified as neuter in grammar due to its specific declension rules and historical linguistic reasons.",
+     "\"Frau\" is a feminine noun in gender but neuter in grammatical case due to its historical origin and linguistic evolution."
+    ],
+    "judge": [
+     [
+      "FAIL",
+      "FAIL - Incorrectly states \"Frau\" is neuter."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrectly states Frau is neuter."
+     ],
+     [
+      "FAIL",
+      "FAIL - Incorrectly states \"neuter in grammatical case\"."
+     ]
+    ],
+    "judged": 0
+   },
+   "spenden_de": {
+    "pass": 3,
+    "answers": [
+     "The German verb \"spenden\" means \"to donate\" or \"to give as charity\" in English.",
+     "The German verb \"spenden\" means \"to donate\" or \"to give as charity\" in English.",
+     "The German verb \"spenden\" means \"to donate\" or \"to give as charity\" in English."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correct translation provided."
+     ],
+     [
+      "PASS",
+      "PASS - Correct translation provided."
+     ],
+     [
+      "PASS",
+      "PASS - Correct translation provided."
+     ]
+    ],
+    "judged": 3
+   },
+   "zeitung_de": {
+    "pass": 3,
+    "answers": [
+     "Nein, \"Zeitung\" ist feminine.",
+     "No, \"Zeitung\" is feminine in German.",
+     "Nein, \"Zeitung\" ist feminine."
+    ],
+    "judge": [
+     [
+      "PASS",
+      "PASS - Correctly identifies Zeitung as feminine."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies Zeitung as feminine."
+     ],
+     [
+      "PASS",
+      "PASS - Correctly identifies Zeitung as feminine."
+     ]
+    ],
+    "judged": 3
+   }
+  },
+  "judged": "26/36",
+  "judged_core": "0/15",
+  "judged_failed": [
+   "fahren_aux_de",
+   "rock_de",
+   "fuer_case_de",
+   "frau_de"
+  ],
+  "judge_model": "llama-3.3-70b-instruct",
+  "judge_controls": "16/16",
+  "judge_unparsed": 0
+ }
+}
