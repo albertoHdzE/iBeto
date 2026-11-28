@@ -1,0 +1,104 @@
+// On-device LLM: download the GGUF once, then run it fully offline via llama.cpp
+// (llama.rn). Sampling mirrors the desktop (configs/ibeto.toml): temperature
+// 0.7, thinking OFF — the benchmarks showed qwen3.5/gemma-4 otherwise spend the
+// whole token budget reasoning and return an empty reply.
+import * as FS from '@dr.pogodin/react-native-fs';
+import {initLlama, type LlamaContext} from 'llama.rn';
+
+import {SYSTEM_PROMPT} from './generated/systemPrompt';
+import type {ModelSpec} from './models';
+
+export type ChatMessage = {role: 'user' | 'assistant'; content: string};
+
+const MODEL_DIR = `${FS.DocumentDirectoryPath}/models`;
+export const modelPath = (m: ModelSpec) => `${MODEL_DIR}/${m.file}`;
+
+/** True only if the file is present AND complete (size matches the catalog). */
+export async function isDownloaded(m: ModelSpec): Promise<boolean> {
+  const p = modelPath(m);
+  if (!(await FS.exists(p))) {
+    return false;
+  }
+  const st = await FS.stat(p);
+  return Number(st.size) === m.bytes;
+}
+
+/** Download to a .part file, verify the size, then move into place. */
+export async function download(
+  m: ModelSpec,
+  onProgress: (fraction: number) => void,
+): Promise<void> {
+  await FS.mkdir(MODEL_DIR);
+  const part = `${modelPath(m)}.part`;
+  if (await FS.exists(part)) {
+    await FS.unlink(part);
+  }
+  const {promise} = FS.downloadFile({
+    fromUrl: m.url,
+    toFile: part,
+    background: true,
+    progressInterval: 500,
+    progress: r => onProgress(r.contentLength ? r.bytesWritten / r.contentLength : 0),
+  });
+  const res = await promise;
+  if (res.statusCode !== 200) {
+    throw new Error(`download failed: HTTP ${res.statusCode}`);
+  }
+  const st = await FS.stat(part);
+  if (Number(st.size) !== m.bytes) {
+    await FS.unlink(part);
+    throw new Error(`download incomplete: ${st.size} of ${m.bytes} bytes`);
+  }
+  if (await FS.exists(modelPath(m))) {
+    await FS.unlink(modelPath(m));
+  }
+  await FS.moveFile(part, modelPath(m));
+}
+
+export async function load(
+  m: ModelSpec,
+  onProgress?: (pct: number) => void,
+): Promise<LlamaContext> {
+  return initLlama(
+    {
+      model: modelPath(m),
+      n_ctx: 4096,
+      n_gpu_layers: 99, // Metal on iPhone; OpenCL on supported Android GPUs, else CPU
+      use_mlock: true,
+    },
+    onProgress,
+  );
+}
+
+export type ReplyStats = {tokensPerSecond: number; tokens: number};
+
+/** Stream one tutor reply. onText receives the full visible reply so far
+ * (llama.rn's parsed `content`, which excludes any reasoning). */
+export async function reply(
+  ctx: LlamaContext,
+  history: ChatMessage[],
+  onText: (soFar: string) => void,
+): Promise<{text: string; stats: ReplyStats}> {
+  let raw = '';
+  const res = await ctx.completion(
+    {
+      messages: [{role: 'system', content: SYSTEM_PROMPT}, ...history],
+      jinja: true,
+      enable_thinking: false,
+      reasoning_format: 'auto', // any stray reasoning goes to reasoning_content, not the reply
+      n_predict: 512,
+      temperature: 0.7,
+    },
+    data => {
+      raw += data.token ?? '';
+      onText(data.content ?? raw);
+    },
+  );
+  return {
+    text: (res.content ?? res.text).trim(),
+    stats: {
+      tokensPerSecond: res.timings?.predicted_per_second ?? 0,
+      tokens: res.timings?.predicted_n ?? 0,
+    },
+  };
+}
