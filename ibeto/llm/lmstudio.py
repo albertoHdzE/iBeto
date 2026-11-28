@@ -42,9 +42,13 @@ class LMStudioBackend:
     def _extra_body(self) -> dict:
         # Qwen3.x reasons silently unless told not to; this suppresses it.
         # Harmless for models whose chat template ignores the flag.
+        # LM Studio does NOT honor chat_template_kwargs for qwen3.5-4b / gemma-4
+        # GGUF (measured 2026-11-27: 152/160 tokens spent reasoning, empty reply);
+        # it does honor reasoning_effort="none" (0 reasoning tokens). Send both.
         if self.enable_thinking:
             return {}
-        return {"chat_template_kwargs": {"enable_thinking": False}}
+        return {"chat_template_kwargs": {"enable_thinking": False},
+                "reasoning_effort": "none"}
 
     def chat(self, messages: list[dict]) -> str:
         response = self.client.chat.completions.create(
