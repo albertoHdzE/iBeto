@@ -79,6 +79,12 @@ The only difference is the weights.
 1. No training example may contain any word from sets 1–4 (their `words` fields and quoted words), or
    any prompt that shares an 8-word sequence with a held-out prompt. A test enforces this before
    training.
+   *Amended 2026-11-28, still before any training run, to make the scope exact.* The check covers
+   the user message and the target answer. The retrieved facts in the system prompt are exempt,
+   because they are what the app shows the model at test time too. Prompts of set 4 also quote words
+   that are not their target (for example "sein" in `q_wohnen_sein`), so set 4 contributes its
+   declared `words`, not its quoted words. The training data teaches **no preposition cases**: the
+   pack's key facts do not state them. Set 4's 18 case questions therefore measure transfer only.
 2. Variants (rank, learning rate, number of epochs, data mix) are chosen on a **validation split of the
    training data**, never on set 4.
 3. Set 4 is run **once**, for A and B together, after the final variant is frozen. The base model is
