@@ -77,3 +77,21 @@ uv run python scripts/bench_correctness.py --regrade old.json --judge gemma-4-12
 
 `lms load` does not accept `model@variant`; to test a non-default variant,
 hard-link it as its own model (`lms import -L --user-repo ibeto-bench/<name> <file>`).
+
+## Multilingual chat + correction probe (n=1 per probe — first look, not a measurement)
+
+`scripts/bench_multilingual.py` (es/de/ja/fr: casual chat + gentle correction of
+a sentence with known errors). Verbatim: `docs/research/data/multilingual_2026-11-27.json`.
+
+| | granite-4-h-micro | qwen3.5-4b | gemma-4-12b |
+|---|---|---|---|
+| corrected sentence | right in all 4 | right in all 4 | right in all 4 |
+| explanation | almost none (nothing to get wrong) | frequently **wrong**: de misses *habe→bin* and claims "in die Schule gehen" is wrong; ja calls 楽しい a noun/verb; fr "du/de la for liquids" | correct (one な/イ-adjective slip in ja) |
+| defects | ja opens with 気違い (offensive) and calls the result "natural English"; one non-word in de | ja chat invents a third-person story about the user; emoji | emoji |
+
+Reading: the differentiator is the *explanation*, not the corrected sentence.
+A small model that explains confidently and wrongly is worse for a learner
+than one that explains little. **granite-4-h-micro is the better base for the
+European languages**; its Japanese is not acceptable, supporting per-language
+bases (ja/zh/ar need their own candidates). Explanations should come from a
+verified grammar-note store, with the model doing conversation + correction.

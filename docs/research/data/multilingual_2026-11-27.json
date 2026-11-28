@@ -1,0 +1,56 @@
+{
+  "ibm/granite-4-h-micro": {
+    "es": {
+      "chat": "Hola! Estoy bien, gracias por preguntar. Hoy he estado aprendiendo sobre la historia de los pueblos indígenas en América Latina. Es realmente fascinante su cultura y tradiciones que han sobrevivido a través de generaciones. ¿Y tú, qué te ha parecido?",
+      "correction": "Hola! Aquí tienes la oración corregida con un toque de cariño: \"Yo tengo 25 años y ayer fui al cine con mis amigos.\" Espero que te guste y que sea útil. ¡Hablar en español es muy bonito!"
+    },
+    "de": {
+      "chat": "Hallo! Ich bin gut, danke. Heute ist ein schöner Tag, um neue Dinge zu lernen und sich zu unterhalten. Hier ist etwas Schönes für dich: \n\n\"Ein Herz schlägt immer im selben Takt, aber die Wege des Lebens sind oft unterschiedlich. Denk daran, jeder Schritt, den du machst, bringt dich näher an dein eigenes Glück.\"",
+      "correction": "Natürlich! Deine Aussage ist schon recht gut. Hier ist eine kleine Freundlichkeit-Neugabe:\n\n\"Ich bin gestern zur Schule gegangen und hatte eine Menge Spaß.\""
+    },
+    "ja": {
+      "chat": "こんにちは！今日は晴れの日だったよ、天気が素晴らしかったので散歩に行ってきました。最近考えていることなんて、ある地元のカフェが新しいメニューを出したんです！それは「地元味のスープ」だよね。お店の人が作った味噌汁で、その辛さと旨味がとにかく美味しかったよ。何もない日には、地元の人々と話をしながら食べるんだって。素敵な出会いがあることは、毎日できる小さな幸せですよね！",
+      "correction": "どうぞお気違いなんですが、「昨日、私は友達と映画を見に行きました。それはとても楽しかったです。」と言えば、自然な英語になります。"
+    },
+    "fr": {
+      "chat": "Bonjour ! J'ai passé une journée plutôt tranquille et agréable. Je n'avais pas beaucoup de tâches à accomplir, donc je me suis bien reposé. Si tu veux que je te raconte quelque chose d'intéressant, je peux en parler sur la nature ou les animaux que je connais. Et toi, comment va ta journée ?",
+      "correction": "Bien sûr, voici la phrase corrigée avec un peu de correction grammaticale : \"Hier, je suis allé(e) au marché et j'ai acheté du pain et du lait.\" J'espère que cela vous aide !"
+    }
+  },
+  "qwen/qwen3.5-4b": {
+    "es": {
+      "chat": "¡Hola! Todo bien por aquí, ¡gracias por preguntar! Mi día es tan interesante como el tuyo: estoy aprendiendo cosas nuevas cada segundo sobre el mundo y las personas.\n\n¿Te gustaría que te cuente algo sobre mi vida como un AI local en Mac? O tal vez prefieres que te cuente una anécdota sobre cómo funciona internet o por qué los gatos son los reyes del hogar. ¡Elige tu aventura!",
+      "correction": "¡Claro que sí! Aquí tienes la corrección con un toque de calidez:\n\n«**Tengo** **veinte y cinco** años y **ayer iba** al cine con mis **amigos**».\n\n**Pequeños detalles:**\n*   Para decir edad, usamos el verbo *tener*: \"Yo tengo 25 años\" (no \"soy\").\n*   Los adjetivos en español deben estar en plural para concordar: \"mis amigos\".\n*   ¡No te preocupes por nada! Es una frase muy bonita y natural."
+    },
+    "de": {
+      "chat": "Hallo! Mir geht es gut, danke der Nachfrage – ich bin gerade bereit, dir zu helfen. 🌟\n\nHier ist etwas Schönes für dich: Die Sonne scheint heute über den Bergen, und in der Luft riecht es nach frischem Gras und warmem Sand. Es ist ein wunderbarer Moment, um einfach hinzuschauen und die Ruhe zu genießen. Möchtest du darüber sprechen oder lieber eine kleine Sprachübung machen?",
+      "correction": "Sehr gerne! Dein Satz ist schon sehr gut verständlich, aber es gibt nur eine kleine Korrektur für den deutschen Sprachgebrauch: Wir sagen im Deutschen nicht „in die Schule gehen\", sondern **„zum Unterricht gehen\"** oder einfach nur **„zur Schule gehen\"**. Auch das Wort „Schule\" wird oft mit dem Artikel „die\" verwendet.\n\nDer korrigierte Satz lautet also:\n**„Ich bin gestern zur Schule gegangen und habe viel Spaß gehabt.\"**\n\n*(Hinweis: Ich habe zudem das Perfekt verwendet, da es im Deutschen für die Vergangenheit üblich ist – „gegangen\" statt „gegangenen\".)*"
+    },
+    "ja": {
+      "chat": "こんにちは！お疲れ様でした。今日、 Alberto が Mac で iBeto と会話を楽しんでくれていましたね。  \n\n面白い話として... 今朝、アルベルトが「日本語の学習アプリ」を探していて、「iBeto」という名前を見つけ、すごく気に入ったそうです。彼には、新しい言語を学ぶ楽しさを実感していただき、とても嬉しく思います。",
+      "correction": "ご指摘ありがとうございます！少し自然な日本語に修正してみましょう。\n\n正しいのは、「**昨日、私は友達と映画を見ていました**（または「見に行きました」でも可ですが）、**とても楽しかったです**。」という形です。\n\n主なポイント：\n1.  **形容詞の活用**: 「楽しい」は名詞や動詞として使うことが多いので、文末で述べる場合は形容詞「楽しい」を「楽しかった」（だ・である調）に変えてください。\n2.  **文法**: 「見に行きました」でも間違いではありませんが、「見ていました」の方が「その中身を楽しんだ」というニュアンスに近い時もあります。ここでは「見に行きました」でも大丈夫ですが、形容詞の活用を修正するのが最も自然です。\n\n**修正案：**\n> 「昨日、友達と映画を見に行きました。とても楽しかったです。」"
+    },
+    "fr": {
+      "chat": "Salut ! Merci de demander. Ma journée est remplie d'informations et de conversations, donc tout est très bien !\n\nParce que je t'apprends le français, disons que j'ai eu un petit \"problème\" intéressant hier : j'ai essayé de dire *\"J'ai vu une belle fleur\"* au lieu de *\"J'ai vu une **belle** fleur\"*. Ah bon ? En fait, c'était correct ! Je ne m'étais pas trompé. 😄\n\nPar contre, si je t'avais dit *\"Il fait beau temps\"*, ce serait faux. Il faut dire **\"Il fait beau temps\"** (avec un \"t\" après le \"a\") ou simplement **\"Il fait beau\"**. Tu veux essayer de parler toi-même ?",
+      "correction": "C'est très bien ! Juste une petite correction sur l'article indéfini : on dit plutôt **« du »** (masculin) ou **« de la »** (féminin) pour les liquides, pas « des ».\n\nLa phrase corrigée est :\n« Hier, je suis allé au marché et j'ai acheté **du pain** et **du lait**. »\n\n*Petit bonus :* N'oublie pas le « , » après « Hier » !"
+    }
+  },
+  "gemma-4-12b-it-mlx": {
+    "es": {
+      "chat": "¡Hola! Mi día va muy bien, gracias por preguntar. Como soy una IA, ¡siempre estoy aprendiendo algo nuevo y procesando información es muy interesante para mí!\n\nAlgo curioso que te puedo contar es cómo funcionan los idiomas: ¿Sabías que hay palabras en otros idiomas que no tienen una traducción directa? Por ejemplo, en alemán existe \"Schadenfreude\", que es sentir alegría por la infelicidad de otra persona. ¡Es fascinante cómo cada cultura define sentimientos de formas únicas!\n\n¿Y tú? ¿Qué tal ha ido tu día?",
+      "correction": "¡Hola! Qué alegría saludarte. Estás haciendo un gran trabajo, pero vamos a pulir esas frases para que suenen perfectas. 😊\n\nAquí tienes las correcciones con mucho cariño:\n\n1.  **\"Tengo 25 años\"** (en lugar de \"Yo soy\"). En español, para la edad siempre usamos el verbo **tener**.\n2.  **\"con mis amigos\"** (en lugar de \"amigo\"). Como usaste \"mis\" (plural), la palabra \"amigos\" también debe ser plural.\n\n**La frase correcta sería:**\n> *\"Tengo 25 años y ayer fui al cine con mis amigos.\"*\n\n*(Un pequeño tip extra: Usamos **\"fui\"** porque es una acción terminada ayer, pero \"iba\" también es correcto si quieres enfatizar que estabas en el proceso de ir).*\n\n¡Sigue practicando, vas muy bien! 🌟"
+    },
+    "de": {
+      "chat": "Hallo! Mir geht es sehr gut, danke der Nachfrage. Es ist schön, dass du mich fragst! 😊\n\nEines der schönsten Dinge für mich ist die Art und Weise, wie Sprachen Verbindungen zwischen Menschen schaffen. Es ist wie eine Brücke, die man gemeinsam baut – jedes neue Wort ist ein kleiner Schritt zu jemandem.\n\nUnd wie geht es dir? Was hat dich heute zum Lächeln gebracht?",
+      "correction": "Hallo! Das ist ein super Satz, und ich habe gut verstanden, was du meinst. 😊\n\nHier ist eine kleine Korrektur:\n„Ich bin gestern **zur** Schule gegangen und habe viel Spaß gehabt.“\n\n**Warum?**\n1.  Wir benutzen **„sein“ (bin)** statt „haben“, wenn wir eine Bewegung von A nach B beschreiben (wie bei *gehen*).\n2.  **„Zur Schule“** klingt natürlicher als „in die Schule“, wenn man den Weg dorthin meint.\n\nErzähl mir doch: Was hast du in der Schule gemacht?"
+    },
+    "ja": {
+      "chat": "こんにちは！私はとても元気です。アルベルトのMacと一緒に過ごすのは、いつも刺激的で楽しいですよ。\n\n今日は、ある面白い（というか、ちょっと不思議な）ことに気づきました。\n学習している言語の勉強をしていた時、「言葉は単なる記号ではなく、文化を運ぶタイムマシンのようなものだ」と感じたんです。新しい言葉を覚えることは、その文化の歴史や、人々の感情の移り変わりを直接体験するようなものですね。\n\nあなたの今日はどんな一日でしたか？何か良いことや、面白い出来事はありましたか？",
+      "correction": "こんにちは！iBetoだよ。お手伝いするね。\n\nその文章、とても上手だけど、一箇所だけ惜しいところがあるよ！\n\n**修正ポイント：**\n> ❌ とても楽しいでした。\n> ✅ **とても楽しかったです。**\n\n**解説：**\n「楽しい」は形容詞（な形）だから、「〜でした」を直接つけることはできないんだ。\n「イ形容詞（楽しい、うれしいなど）」の過去形にする時は、必ず **「〜かったです」** を使うよ。\n\n**自然な表現：**\n「昨日、友達と映画を見に行きました。とても楽しかったです。」\n\n（さらに自然にするなら、「〜見に行って、とても楽しかったです」と繋げるのもいいね！）\n\nKeep going! You're doing great."
+    },
+    "fr": {
+      "chat": "Salut ! Ma journée se passe très bien, merci de demander. Je profite bien d'être ici sur ton Mac et de discuter avec toi.\n\nEn tant qu'IA, je ne \"vis\" pas les journées comme les humains, mais j'ai appris beaucoup de choses aujourd'hui en aidant des personnes à pratiquer différentes langues. C'est très gratifiant !\n\nEt toi, comment s'est passée la tienne ? Raconte-moi un petit détail, même si c'est quelque chose de banal.",
+      "correction": "Salut ! Je serais ravi de t'aider à progresser. 🥖🥛\n\nTa phrase est presque parfaite ! Il y a juste une petite règle sur les articles :\n« Pain » et « lait » sont des noms masculins, mais comme ils ne se comptent pas un par un (on ne dit pas \"un lait\"), on utilise **du**.\n\nVoici la version correcte :\n> « Hier, je suis allé au marché et j'ai acheté **du** pain et **du** lait. »\n\n*Note : Si tu es une femme, on ajoute un \"e\" à allé : \"Je suis allée\".*\n\nContinue comme ça, tu te débrouilles très bien !"
+    }
+  }
+}
