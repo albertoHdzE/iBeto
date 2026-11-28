@@ -1,0 +1,86 @@
+"""Build a language pack (SQLite) from registered open sources.
+
+    uv run python -m ibeto.packs.build de --kaikki ~/ibeto-data/raw/kaikki/German.jsonl \
+        --dib ~/ibeto-data/raw/dib/html --out ~/ibeto-data/packs/de.pack.sqlite
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sqlite3
+import time
+from importlib.resources import files
+from pathlib import Path
+
+from ibeto.packs.dib import add_course
+from ibeto.packs.dictionary import KAIKKI_SOURCE, read_kaikki
+
+PACK_FORMAT = 1
+LANGS = {
+    "de": {"name": "German", "articles": {"m": "der", "f": "die", "n": "das"}},
+}
+
+
+def create(out: Path, lang: str) -> sqlite3.Connection:
+    if out.exists():
+        out.unlink()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(out)
+    con.executescript(files("ibeto.packs").joinpath("schema.sql").read_text())
+    meta = {"format": str(PACK_FORMAT), "lang": lang, "name": LANGS[lang]["name"],
+            "license": "CC BY-SA 4.0", "built": time.strftime("%Y-%m-%d"),
+            "articles": json.dumps(LANGS[lang]["articles"], ensure_ascii=False)}
+    con.executemany("INSERT INTO meta VALUES (?,?)", meta.items())
+    return con
+
+
+def add_source(con: sqlite3.Connection, src: dict) -> None:
+    con.execute("INSERT INTO source VALUES (:id,:title,:author,:license,:url,:changes)", src)
+
+
+def add_dictionary(con: sqlite3.Connection, lines, lang: str) -> int:
+    add_source(con, KAIKKI_SOURCE)
+    n = 0
+    for e in read_kaikki(lines, lang):
+        cur = con.execute("INSERT INTO entry(word,pos,gender,ipa,head,rank,source) "
+                          "VALUES (?,?,?,?,?,?,?)",
+                          (e.word, e.pos, e.gender, e.ipa, e.head, e.rank, KAIKKI_SOURCE["id"]))
+        eid = cur.lastrowid
+        con.executemany("INSERT INTO sense VALUES (?,?,?,?)",
+                        [(eid, i, g, t) for i, (g, t) in enumerate(e.senses)])
+        con.executemany("INSERT INTO form VALUES (?,?,?)", [(eid, f, t) for f, t in e.forms])
+        n += 1
+    # a form that is also a headword is found through its own (form-of) entry
+    con.execute("DELETE FROM form WHERE form IN (SELECT word FROM entry)")
+    return n
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("lang", choices=sorted(LANGS))
+    ap.add_argument("--kaikki", required=True, help="kaikki.org JSONL for this language")
+    ap.add_argument("--dib", help="dir with Deutsch im Blick voc{N}.html pages (de only)")
+    ap.add_argument("--out", required=True)
+    args = ap.parse_args()
+    out = Path(args.out).expanduser()
+    con = create(out, args.lang)
+    with open(Path(args.kaikki).expanduser(), encoding="utf-8") as f:
+        n = add_dictionary(con, f, args.lang)
+    if args.dib:
+        problems = add_course(con, Path(args.dib).expanduser())
+        units = con.execute("SELECT count(*) FROM unit").fetchone()[0]
+        vocab, linked = con.execute("SELECT count(*), count(entry_id) FROM unit_vocab").fetchone()
+        print(f"course: {units} units, {vocab} vocabulary rows, {linked} linked to the dictionary, "
+              f"{len(problems)} cross-check problems")
+        report = out.with_suffix(".review.txt")
+        report.write_text("\n".join(problems) + "\n", encoding="utf-8")
+        print(f"review list -> {report}")
+    con.commit()
+    con.execute("VACUUM")
+    con.close()
+    print(f"{out}: {n} dictionary entries, {out.stat().st_size / 1e6:.1f} MB")
+
+
+if __name__ == "__main__":
+    main()

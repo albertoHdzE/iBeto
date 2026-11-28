@@ -19,6 +19,7 @@ import subprocess
 
 from ibeto.llm.lmstudio import LMStudioBackend
 from ibeto.llm.manager import load_model
+from ibeto.packs.lookup import grounding, open_pack
 
 SYSTEM = (
     "You are iBeto, a local-first AI companion running on Alberto's Mac.\n\n"
@@ -159,9 +160,15 @@ JUDGE_SYSTEM = (
 PROMPT = {t[0]: t[1] for t in TRAPS}
 
 
-def ask(be, prompt):
+def ask(be, prompt, pack=None):
+    """pack: open language-pack connection; its verified facts for the words in the
+    prompt are appended to the system prompt (ibeto.packs.lookup.grounding)."""
+    system = SYSTEM
+    if pack is not None:
+        facts = grounding(pack, prompt)
+        system = f"{SYSTEM}\n\n{facts}" if facts else SYSTEM
     return "".join(be.stream([
-        {"role": "system", "content": SYSTEM},
+        {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ])).strip()
 
@@ -239,6 +246,9 @@ def main():
     ap.add_argument("--n", type=int, default=3)
     ap.add_argument("--temperature", type=float, default=0.7,
                     help="sampling temperature for the tested models (judge is always 0)")
+    ap.add_argument("--pack", help="language pack (.sqlite); ground traps of that language "
+                    "(ids ending _<lang>) with its verified facts")
+    ap.add_argument("--only", help="comma-separated trap ids to run (default: all)")
     ap.add_argument("--out", default="/tmp/ibeto_correctness.json")
     ap.add_argument("--quiet", action="store_true",
                     help="suppress per-trap lines; print only per-model scores")
@@ -248,6 +258,11 @@ def main():
     if args.regrade and not args.judge:
         ap.error("--regrade needs --judge")
 
+    traps = [t for t in TRAPS if not args.only or t[0] in args.only.split(",")]
+    pack, pack_lang = None, None
+    if args.pack:
+        pack = open_pack(args.pack)
+        pack_lang = pack.execute("SELECT value FROM meta WHERE key='lang'").fetchone()[0]
     results = {}
     if args.regrade:
         with open(args.regrade) as f:
@@ -263,10 +278,10 @@ def main():
         be = LMStudioBackend(model=m, temperature=args.temperature,
                              enable_thinking=False, max_tokens=160)
         per_trap = {}
-        for tid, prompt, must, mustnot in TRAPS:
+        for tid, prompt, must, mustnot in traps:
             answers, passes = [], 0
             for _ in range(args.n):
-                a = ask(be, prompt)
+                a = ask(be, prompt, pack if tid.endswith(f"_{pack_lang}") else None)
                 answers.append(a)
                 passes += int(score(a, must, mustnot))
             per_trap[tid] = {"pass": passes, "answers": answers}
@@ -276,7 +291,7 @@ def main():
         core = sum(v["pass"] for t, v in per_trap.items() if t in CORE)
         failed = [t for t, v in per_trap.items() if v["pass"] < args.n]
         results[m] = {"temperature": args.temperature,
-                      "score": f"{hit}/{len(TRAPS) * args.n}",
+                      "score": f"{hit}/{len(traps) * args.n}",
                       "core": f"{core}/{len(CORE) * args.n}",
                       "failed": failed, "traps": per_trap}
         print(f"  --> {m}: full {results[m]['score']}  core {results[m]['core']}", flush=True)
@@ -286,7 +301,7 @@ def main():
     with open(args.out, "w") as f:
         json.dump(results, f, indent=2, ensure_ascii=False)
     print(f"\nSaved -> {args.out}")
-    print(f"\n== SCORES ({len(TRAPS)} traps x n={args.n}; core = original 5) ==")
+    print(f"\n== SCORES ({len(traps)} traps x n={args.n}; core = original 5) ==")
     for m, r in results.items():
         if "error" in r:
             print(f'{m:52} LOAD FAILED')
