@@ -1,0 +1,590 @@
+{
+ "provenance": {
+  "pack": "de.pack.v2.sqlite",
+  "pack_sha256": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
+  "retrieval": 2,
+  "coverage_spec": "sft-coverage-v2 (2026-11-28)",
+  "commit": "66620a49999b60dfd8bb7bd18976f474466342ce",
+  "worktree_dirty": true,
+  "heldout_words": 218,
+  "review_status": "unreviewed: needs German human review before training"
+ },
+ "counts": {
+  "train": 3397,
+  "valid": 374
+ },
+ "coverage": {
+  "spec": "sft-coverage-v2 (2026-11-28)",
+  "level": "quality",
+  "minimums": {
+   "train": 25,
+   "valid": 3
+  },
+  "ok": false,
+  "label_mismatches": [],
+  "counting": "unique user prompts, labels checked against content",
+  "failures": [
+   {
+    "split": "train",
+    "cell": "verb_aux|en|error",
+    "have": 0,
+    "need": 25,
+    "empty": true
+   },
+   {
+    "split": "train",
+    "cell": "verb_aux|en|correct",
+    "have": 0,
+    "need": 25,
+    "empty": true
+   },
+   {
+    "split": "train",
+    "cell": "verb_aux|de|error",
+    "have": 0,
+    "need": 25,
+    "empty": true
+   },
+   {
+    "split": "train",
+    "cell": "verb_aux|de|correct",
+    "have": 0,
+    "need": 25,
+    "empty": true
+   },
+   {
+    "split": "valid",
+    "cell": "verb_aux|en|error",
+    "have": 0,
+    "need": 3,
+    "empty": true
+   },
+   {
+    "split": "valid",
+    "cell": "verb_aux|en|correct",
+    "have": 0,
+    "need": 3,
+    "empty": true
+   },
+   {
+    "split": "valid",
+    "cell": "verb_aux|de|error",
+    "have": 0,
+    "need": 3,
+    "empty": true
+   },
+   {
+    "split": "valid",
+    "cell": "verb_aux|de|correct",
+    "have": 0,
+    "need": 3,
+    "empty": true
+   }
+  ],
+  "counts": {
+   "train": {
+    "gender|en|n/a": 432,
+    "gender|de|n/a": 229,
+    "plural|en|n/a": 393,
+    "plural|de|n/a": 189,
+    "aux|en|n/a": 265,
+    "aux|de|n/a": 130,
+    "gender_premise|en|n/a": 451,
+    "gender_premise|de|n/a": 210,
+    "aux_premise|en|n/a": 270,
+    "aux_premise|de|n/a": 120,
+    "noun_article|en|error": 234,
+    "noun_article|en|correct": 228,
+    "noun_article|de|error": 95,
+    "noun_article|de|correct": 104,
+    "verb_aux|en|error": 0,
+    "verb_aux|en|correct": 0,
+    "verb_aux|de|error": 0,
+    "verb_aux|de|correct": 0,
+    "false_friend|en|n/a": 25,
+    "false_friend|de|n/a": 22
+   },
+   "valid": {
+    "gender|en|n/a": 42,
+    "gender|de|n/a": 29,
+    "plural|en|n/a": 46,
+    "plural|de|n/a": 19,
+    "aux|en|n/a": 36,
+    "aux|de|n/a": 9,
+    "gender_premise|en|n/a": 45,
+    "gender_premise|de|n/a": 26,
+    "aux_premise|en|n/a": 24,
+    "aux_premise|de|n/a": 21,
+    "noun_article|en|error": 27,
+    "noun_article|en|correct": 26,
+    "noun_article|de|error": 12,
+    "noun_article|de|correct": 6,
+    "verb_aux|en|error": 0,
+    "verb_aux|en|correct": 0,
+    "verb_aux|de|error": 0,
+    "verb_aux|de|correct": 0,
+    "false_friend|en|n/a": 5,
+    "false_friend|de|n/a": 1
+   }
+  },
+  "unexpected_cells": [
+   "aux_premise|de|n/a",
+   "aux_premise|en|n/a",
+   "aux|de|n/a",
+   "aux|en|n/a",
+   "false_friend|de|n/a",
+   "false_friend|en|n/a",
+   "gender_premise|de|n/a",
+   "gender_premise|en|n/a",
+   "gender|de|n/a",
+   "gender|en|n/a",
+   "noun_article|de|correct",
+   "noun_article|de|error",
+   "noun_article|en|correct",
+   "noun_article|en|error",
+   "plural|de|n/a",
+   "plural|en|n/a"
+  ]
+ },
+ "ledger": {
+  "attempted": {
+   "aux_premise|de|n/a": 146,
+   "aux_premise|en|n/a": 302,
+   "aux|de|n/a": 144,
+   "aux|en|n/a": 304,
+   "false_friend|de|n/a": 24,
+   "false_friend|en|n/a": 33,
+   "gender_premise|de|n/a": 240,
+   "gender_premise|en|n/a": 506,
+   "gender|de|n/a": 264,
+   "gender|en|n/a": 482,
+   "noun_article|de|correct": 112,
+   "noun_article|de|error": 109,
+   "noun_article|en|correct": 258,
+   "noun_article|en|error": 267,
+   "plural|de|n/a": 210,
+   "plural|en|n/a": 446,
+   "verb_aux|de|correct": 144,
+   "verb_aux|de|error": 164,
+   "verb_aux|en|correct": 304,
+   "verb_aux|en|error": 284
+  },
+  "retained": {
+   "train:aux_premise|de|n/a": 120,
+   "train:aux_premise|en|n/a": 270,
+   "train:aux|de|n/a": 130,
+   "train:aux|en|n/a": 265,
+   "train:false_friend|de|n/a": 22,
+   "train:false_friend|en|n/a": 25,
+   "train:gender_premise|de|n/a": 210,
+   "train:gender_premise|en|n/a": 451,
+   "train:gender|de|n/a": 229,
+   "train:gender|en|n/a": 432,
+   "train:noun_article|de|correct": 104,
+   "train:noun_article|de|error": 95,
+   "train:noun_article|en|correct": 228,
+   "train:noun_article|en|error": 234,
+   "train:plural|de|n/a": 189,
+   "train:plural|en|n/a": 393,
+   "valid:aux_premise|de|n/a": 21,
+   "valid:aux_premise|en|n/a": 24,
+   "valid:aux|de|n/a": 9,
+   "valid:aux|en|n/a": 36,
+   "valid:false_friend|de|n/a": 1,
+   "valid:false_friend|en|n/a": 5,
+   "valid:gender_premise|de|n/a": 26,
+   "valid:gender_premise|en|n/a": 45,
+   "valid:gender|de|n/a": 29,
+   "valid:gender|en|n/a": 42,
+   "valid:noun_article|de|correct": 6,
+   "valid:noun_article|de|error": 12,
+   "valid:noun_article|en|correct": 26,
+   "valid:noun_article|en|error": 27,
+   "valid:plural|de|n/a": 19,
+   "valid:plural|en|n/a": 46
+  },
+  "rejected": [
+   {
+    "stage": "grounding",
+    "reason": "target entry not retrieved",
+    "cell": "aux_premise|de|n/a",
+    "n": 5
+   },
+   {
+    "stage": "grounding",
+    "reason": "target entry not retrieved",
+    "cell": "aux_premise|en|n/a",
+    "n": 8
+   },
+   {
+    "stage": "grounding",
+    "reason": "target entry not retrieved",
+    "cell": "aux|de|n/a",
+    "n": 5
+   },
+   {
+    "stage": "grounding",
+    "reason": "target entry not retrieved",
+    "cell": "aux|en|n/a",
+    "n": 3
+   },
+   {
+    "stage": "grounding",
+    "reason": "target entry not retrieved",
+    "cell": "false_friend|en|n/a",
+    "n": 1
+   },
+   {
+    "stage": "grounding",
+    "reason": "target entry not retrieved",
+    "cell": "gender_premise|de|n/a",
+    "n": 4
+   },
+   {
+    "stage": "grounding",
+    "reason": "target entry not retrieved",
+    "cell": "gender_premise|en|n/a",
+    "n": 10
+   },
+   {
+    "stage": "grounding",
+    "reason": "target entry not retrieved",
+    "cell": "gender|de|n/a",
+    "n": 6
+   },
+   {
+    "stage": "grounding",
+    "reason": "target entry not retrieved",
+    "cell": "gender|en|n/a",
+    "n": 8
+   },
+   {
+    "stage": "grounding",
+    "reason": "target entry not retrieved",
+    "cell": "noun_article|de|correct",
+    "n": 2
+   },
+   {
+    "stage": "grounding",
+    "reason": "target entry not retrieved",
+    "cell": "noun_article|de|error",
+    "n": 2
+   },
+   {
+    "stage": "grounding",
+    "reason": "target entry not retrieved",
+    "cell": "noun_article|en|correct",
+    "n": 4
+   },
+   {
+    "stage": "grounding",
+    "reason": "target entry not retrieved",
+    "cell": "noun_article|en|error",
+    "n": 6
+   },
+   {
+    "stage": "grounding",
+    "reason": "target entry not retrieved",
+    "cell": "plural|de|n/a",
+    "n": 2
+   },
+   {
+    "stage": "grounding",
+    "reason": "target entry not retrieved",
+    "cell": "plural|en|n/a",
+    "n": 7
+   },
+   {
+    "stage": "leakage",
+    "reason": "held-out word or 8-gram",
+    "cell": "false_friend|de|n/a",
+    "n": 1
+   },
+   {
+    "stage": "leakage",
+    "reason": "held-out word or 8-gram",
+    "cell": "false_friend|en|n/a",
+    "n": 2
+   },
+   {
+    "stage": "review",
+    "reason": "verb frame not approved by a German reviewer",
+    "cell": "verb_aux|de|correct",
+    "n": 5
+   },
+   {
+    "stage": "review",
+    "reason": "verb frame not approved by a German reviewer",
+    "cell": "verb_aux|de|error",
+    "n": 6
+   },
+   {
+    "stage": "review",
+    "reason": "verb frame not approved by a German reviewer",
+    "cell": "verb_aux|en|correct",
+    "n": 9
+   },
+   {
+    "stage": "review",
+    "reason": "verb frame not approved by a German reviewer",
+    "cell": "verb_aux|en|error",
+    "n": 8
+   },
+   {
+    "stage": "valency",
+    "reason": "a sense is tagged impersonal",
+    "cell": "verb_aux|de|error",
+    "n": 1
+   },
+   {
+    "stage": "valency",
+    "reason": "a sense is tagged impersonal",
+    "cell": "verb_aux|en|correct",
+    "n": 3
+   },
+   {
+    "stage": "valency",
+    "reason": "a sense is tagged impersonal",
+    "cell": "verb_aux|en|error",
+    "n": 2
+   },
+   {
+    "stage": "valency",
+    "reason": "a sense is tagged reflexive",
+    "cell": "verb_aux|de|error",
+    "n": 1
+   },
+   {
+    "stage": "valency",
+    "reason": "a sense is tagged reflexive",
+    "cell": "verb_aux|en|correct",
+    "n": 1
+   },
+   {
+    "stage": "valency",
+    "reason": "a sense is tagged transitive",
+    "cell": "verb_aux|de|correct",
+    "n": 2
+   },
+   {
+    "stage": "valency",
+    "reason": "a sense is tagged transitive",
+    "cell": "verb_aux|de|error",
+    "n": 2
+   },
+   {
+    "stage": "valency",
+    "reason": "a sense is tagged transitive",
+    "cell": "verb_aux|en|correct",
+    "n": 2
+   },
+   {
+    "stage": "valency",
+    "reason": "a sense is tagged transitive",
+    "cell": "verb_aux|en|error",
+    "n": 2
+   },
+   {
+    "stage": "valency",
+    "reason": "first sense not tagged intransitive",
+    "cell": "verb_aux|de|correct",
+    "n": 6
+   },
+   {
+    "stage": "valency",
+    "reason": "first sense not tagged intransitive",
+    "cell": "verb_aux|de|error",
+    "n": 5
+   },
+   {
+    "stage": "valency",
+    "reason": "first sense not tagged intransitive",
+    "cell": "verb_aux|en|correct",
+    "n": 12
+   },
+   {
+    "stage": "valency",
+    "reason": "first sense not tagged intransitive",
+    "cell": "verb_aux|en|error",
+    "n": 13
+   },
+   {
+    "stage": "valency",
+    "reason": "haben verb: no source-backed object-free frame",
+    "cell": "verb_aux|de|correct",
+    "n": 131
+   },
+   {
+    "stage": "valency",
+    "reason": "haben verb: no source-backed object-free frame",
+    "cell": "verb_aux|de|error",
+    "n": 149
+   },
+   {
+    "stage": "valency",
+    "reason": "haben verb: no source-backed object-free frame",
+    "cell": "verb_aux|en|correct",
+    "n": 277
+   },
+   {
+    "stage": "valency",
+    "reason": "haben verb: no source-backed object-free frame",
+    "cell": "verb_aux|en|error",
+    "n": 259
+   }
+  ],
+  "events": [
+   {
+    "stage": "morphology",
+    "event": "accusative frame -> nominative: masculine accusative not source-backed",
+    "cell": "noun_article|de|correct",
+    "n": 2
+   },
+   {
+    "stage": "morphology",
+    "event": "accusative frame -> nominative: masculine accusative not source-backed",
+    "cell": "noun_article|en|correct",
+    "n": 5
+   },
+   {
+    "stage": "morphology",
+    "event": "accusative frame -> nominative: masculine accusative not source-backed",
+    "cell": "noun_article|en|error",
+    "n": 6
+   }
+  ],
+  "skipped_words": {
+   "noun: no unambiguous noun fact": 36,
+   "verb: no unambiguous verb fact": 51
+  },
+  "unreconciled": {},
+  "review_queue": [
+   {
+    "verb": "aussteigen",
+    "participle": "ausgestiegen",
+    "sentences": [
+     "Er ist schon ausgestiegen.",
+     "Wir sind am Montag ausgestiegen."
+    ]
+   },
+   {
+    "verb": "abkommen",
+    "participle": "abgekommen",
+    "sentences": [
+     "Wir sind am Montag abgekommen.",
+     "Er ist schon abgekommen."
+    ]
+   },
+   {
+    "verb": "vorgehen",
+    "participle": "vorgegangen",
+    "sentences": [
+     "Wir sind am Montag vorgegangen.",
+     "Er ist schon vorgegangen."
+    ]
+   },
+   {
+    "verb": "aufspringen",
+    "participle": "aufgesprungen",
+    "sentences": [
+     "Er ist schon aufgesprungen.",
+     "Wir sind am Montag aufgesprungen."
+    ]
+   },
+   {
+    "verb": "auskommen",
+    "participle": "ausgekommen",
+    "sentences": [
+     "Er ist schon ausgekommen.",
+     "Wir sind am Montag ausgekommen."
+    ]
+   },
+   {
+    "verb": "aufkommen",
+    "participle": "aufgekommen",
+    "sentences": [
+     "Er ist schon aufgekommen.",
+     "Wir sind am Montag aufgekommen."
+    ]
+   },
+   {
+    "verb": "folgen",
+    "participle": "gefolgt",
+    "sentences": [
+     "Wir sind am Montag gefolgt.",
+     "Er ist schon gefolgt."
+    ]
+   },
+   {
+    "verb": "platzen",
+    "participle": "geplatzt",
+    "sentences": [
+     "Wir sind am Montag geplatzt.",
+     "Er ist schon geplatzt."
+    ]
+   },
+   {
+    "verb": "steigen",
+    "participle": "gestiegen",
+    "sentences": [
+     "Wir sind am Montag gestiegen.",
+     "Er ist schon gestiegen."
+    ]
+   },
+   {
+    "verb": "wegkommen",
+    "participle": "weggekommen",
+    "sentences": [
+     "Er ist schon weggekommen.",
+     "Wir sind am Montag weggekommen."
+    ]
+   },
+   {
+    "verb": "abdriften",
+    "participle": "abgedriftet",
+    "sentences": [
+     "Er ist schon abgedriftet.",
+     "Wir sind am Montag abgedriftet."
+    ]
+   },
+   {
+    "verb": "absaufen",
+    "participle": "abgesoffen",
+    "sentences": [
+     "Wir sind am Montag abgesoffen.",
+     "Er ist schon abgesoffen."
+    ]
+   },
+   {
+    "verb": "auffliegen",
+    "participle": "aufgeflogen",
+    "sentences": [
+     "Wir sind am Montag aufgeflogen.",
+     "Er ist schon aufgeflogen."
+    ]
+   },
+   {
+    "verb": "begegnen",
+    "participle": "begegnet",
+    "sentences": [
+     "Er ist schon begegnet.",
+     "Wir sind am Montag begegnet."
+    ]
+   }
+  ]
+ },
+ "leakage_reasons": [
+  [
+   "held-out word(s) ['tag']",
+   1
+  ],
+  [
+   "held-out word(s) ['Gymnasium']",
+   1
+  ],
+  [
+   "held-out word(s) ['camera']",
+   1
+  ]
+ ]
+}
