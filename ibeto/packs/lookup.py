@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
+import unicodedata
 from dataclasses import dataclass
 
 from ibeto.packs.dictionary import OLD_TAGS
@@ -177,11 +178,20 @@ you your german word words mean means meaning english say said please tell expla
     # --- retrieval v2 (llm-finetuning/IMPLEMENTATION_REPORT.md). A pack whose stored config has
     # no "retrieval" key behaves as v1, byte for byte; `python -m ibeto.packs.migrate` restamps
     # an existing pack with this config (plus its language's cue words, see build.LANGS).
-    "retrieval": 2,
+    "retrieval": 3,
     "max_facts": 6,              # entries rendered, after deduplication across picked words
     "unquoted_pos": ["noun", "prep", "verb"],   # what an unquoted lower-case word may be a target as
     "name_cues": ["word", "noun", "verb", "preposition", "adjective"],   # "the noun X": X is named
     "cue_words": [],             # per language (build.LANGS): grammar/option words, demoted as targets
+    # --- retrieval v3 (2026-11-29): English words that would only match a German noun through
+    # capitalisation ("go" -> Go, "letter" -> Letter) are not targets in English text unless the
+    # message names them as German words ("der bank", "gender of hand", "does gift mean").
+    "english_homographs": [],    # per language (build.LANGS, derived from the pack's glosses)
+    "homograph_articles": [],    # per language: "der, die or das kind?"
+    "homograph_noun_cues": ["noun", "word"],
+    "homograph_frames": ["gender", "plural", "article"],
+    "homograph_links": ["is", "of", "for"],
+    "homograph_meaning": ["mean", "means"],
 }
 
 
@@ -297,6 +307,20 @@ def _analyse(con: sqlite3.Connection, w: str, pos_ok: set[str]) -> tuple[str, li
     return None
 
 
+def _named_homograph(ws: list[str], i: int, cfg: dict) -> bool:
+    """v3: is the English-looking word ws[i] named as a German word? A non-noun cue ("the verb go")
+    says no; an article, a noun cue, a gender/plural/article frame or a meaning question says yes."""
+    prev = ws[i - 1].lower() if i else ""
+    nxt = ws[i + 1].lower() if i + 1 < len(ws) else ""
+    noun_cues = set(cfg["homograph_noun_cues"])
+    if prev in {c.lower() for c in cfg["name_cues"]} - noun_cues:
+        return False
+    if prev in set(cfg["homograph_articles"]) | noun_cues or nxt in set(cfg["homograph_meaning"]):
+        return True
+    return prev in set(cfg["homograph_links"]) and any(
+        t.lower() in set(cfg["homograph_frames"]) for t in ws[max(0, i - 4):i - 1])
+
+
 def _pick_words_v2(con: sqlite3.Connection, text: str) -> list[str]:
     """Tiers, each in text order, deduplicated case-insensitively:
       0. quoted words (explicit targets; a quoted 'der' or 'sein' stays a target);
@@ -307,11 +331,18 @@ def _pick_words_v2(con: sqlite3.Connection, text: str) -> list[str]:
       3. in other segments, only when the message is about the pack's language: lower-case words
          that are nouns (lampe -> Lampe), prepositions, verbs or past participles; then
          capitalised nouns that START a segment ("Haus: wie lautet die Mehrzahl?").
+    v3 (retrieval >= 3): outside segments written in the pack's language, a lower-case word from
+    english_homographs is skipped unless _named_homograph says the message names it.
     Finite verb forms (verlangt, kommt) are never unquoted targets.
     Cue words (articles, auxiliaries, grammar terms: options in "der, die or das?" rather than
     targets) are demoted from tiers 1-3: used only when nothing else was found."""
     cfg = config(con)
     stop, pos_ok = set(cfg["stop"]), set(cfg["unquoted_pos"])
+    homographs = set(cfg.get("english_homographs", [])) if cfg.get("retrieval", 1) >= 3 else set()
+    if cfg.get("retrieval", 1) >= 3:
+        # v3: non-letter "alphanumerics" (², Ⅻ) are word characters for Python's \w but not for the
+        # phone's \p{L}; blank them so both tokenise identically (full review 2026-11-29, #7)
+        text = "".join(" " if unicodedata.category(c) in ("No", "Nl") else c for c in text)
     cues = {c.lower() for c in cfg["cue_words"]}
     name_cues = {c.lower() for c in cfg["name_cues"]}
     tiers: list[list[str]] = [[], [], [], []]
@@ -356,6 +387,8 @@ def _pick_words_v2(con: sqlite3.Connection, text: str) -> list[str]:
         for i, w in enumerate(ws):
             if w.lower() in stop:
                 continue
+            if not native and w in homographs and not _named_homograph(ws, i, cfg):
+                continue        # v3: an English word, not a German target
             if i and ws[i - 1].lower() in name_cues and w.lower() not in cues:
                 place(w, 1)
             elif not w.isascii():

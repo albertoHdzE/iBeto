@@ -48,6 +48,19 @@ test('golden covers facts, notes and the empty case', () => {
   expect(g.some(x => x === '')).toBe(true);
 });
 
+// Retrieval v3: the same fixture restamped with the v3 parameters ("retrieval": 3).
+const golden3: {prompts: {text: string; grounding: string}[]} = JSON.parse(
+  readFileSync(path.join(dir, 'pack_golden_v3.json'), 'utf8'),
+);
+const db3 = nodeDb(path.join(dir, 'pack_golden_v3.sqlite'));
+
+test.each(golden3.prompts.map(p => [p.text, p.grounding]))(
+  'v3 grounding matches Python for %j',
+  (text, expected) => {
+    expect(grounding(db3, text)).toBe(expected);
+  },
+);
+
 test('credits list every source', () => {
   expect(credits(db).map(r => r.license)).toEqual(['CC BY 4.0', 'CC BY', 'CC BY-SA 4.0']);
 });

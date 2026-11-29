@@ -754,3 +754,55 @@ Set 2's 12/12 → 11/12 is a metric artefact. v2 folds the form-of entry *brave*
 - "0.576 → 0.942 (224)" adds `dev_de_b`, and it pools in-sample questions (set 4, constructed prompts) with out-of-sample ones.
 
 The out-of-sample figure is the `dev_de_b` rows alone.
+
+## 15. Retrieval v3 and development set C (2026-11-29). Plan declared BEFORE set C is run
+
+**v3 (the English-word distractor fix).**
+- **Rule:** in English text, a lower-case word from `english_homographs` is not a target unless the message names it as a German word. A word is named when:
+  - an article precedes it ("der, die or das kind");
+  - a noun cue precedes it ("the noun hand");
+  - it sits in a gender, plural or article frame ("gender is hand", "plural of ball");
+  - or a meaning question follows ("does gift mean").
+  A non-noun cue ("the verb go") never names a noun-only match.
+- **The list:** `english_homographs` holds 561 words. They are written at least 20 times in the pack's English glosses, they are the lower-case form of a German noun, and they have no lower-case entry of their own. It is derived from pack-de-v1 by `build.english_homographs`, stored in `ibeto/packs/de_english_homographs.json`, and guarded by a test against a fresh derivation.
+- **Unicode:** v3 blanks Unicode No/Nl characters (², Ⅻ) before tokenising, in Python and on the phone, which fixes review 3 finding #7.
+- **Parameters:** `grounding_config("de", 2)` and `migrate --retrieval 2` still produce the v2 parameters byte for byte; a test checks this against the Stage B v2 pack.
+- **Phone:** ported to `mobile/src/pack.ts`. The goldens were regenerated, and the v1 and v2 golden outputs are byte-identical to before; the new v3 golden adds 18 probe prompts. jest 1,422 pass.
+- **Unicode probe on the real v3 pack:** 3/3 identical between Python and the phone; under v2 it was 0/3.
+- **How it was designed:** only on spent prompts (sets 1–4, the traps, the v2 development prompts, `dev_de_b`) and on constructed homograph probes.
+- **Retrieval, v2 → v3, on those spent questions:**
+  - target recall is unchanged (208/224);
+  - "other entries" fall from 0.30 to 0.28 overall: set 1 0.15 → 0, set 2 0.17 → 0.08, traps 0.25 → 0, `dev_de_b` unquoted 0.07 → 0;
+  - every changed pick on the spent prompts removes a distractor (go, house, letter, term).
+- **Frozen pack:** `~/ibeto-data/packs/de.pack.v3.sqlite`, sha256 `520e2f7bdaea83d684d66f00f4aed89d44398e3077abbe2f7eddfa0ffea564a3`, migrated from pack-de-v1. Freeze commit: the commit that adds this section.
+
+**Development set C.**
+- `scripts/dev_de_c.json`, 240 questions, sha256 `db47b819…49ede8`, built by `scripts/make_dev_de_c.py` with seed 20261129.
+- It was committed sealed in `b53e56b`, before any v3 code existed, and is registered in the bench only by this freeze.
+- Target words were sampled by rule from the pack's grammar notes and course vocabulary, excluding every earlier set, the development prompts and every ft1 token.
+- Selection limits:
+  - its English-token exclusion lower-cased the glosses, so German nouns cited in glosses were excluded too;
+  - it removes German–English homographs by design, so v3's homograph risk is covered only by the probes above;
+  - the sentence stratum is article errors in one nominative frame.
+- No German human has checked its references.
+
+**The plan, fixed before set C is run:**
+1. **Conditions:**
+   - base GGUF `granite-h-micro-base-q4km`, `--system app`, T 0.3, n 3, one run each;
+   - v1 (pack-de-v1), v2 (`275a33ca…`), v3 (`520e2f7b…`).
+2. **Grading:** llama-3.3-70b with task-v2, which must pass 21/21 controls on every file, plus legacy-v1, which must pass 16/16.
+3. **Primary:** task-v2, strict scoring (UNPARSED = fail).
+   - Contrasts: **v3 − v2** (the effect of the fix) and **v3 − v1** (the release candidate against the shipped behaviour).
+   - Estimator: question-level paired mean with the registered normal interval (`audit.paired`).
+4. **Secondary:**
+   - written-verdict scoring;
+   - legacy-v1;
+   - per stratum;
+   - v2 − v1, as a replication of Stage B on new words.
+5. **Release rule (a), applied to v3:**
+   - v3 − v1 > 0 with the 95 % interval excluding 0;
+   - no stratum of set C, and no spent set re-run, worse than v1 by more than its interval;
+   - **and** a German spot-check.
+
+   The spot-check has not happened, so **v3 cannot be released on this run alone, whatever the result**.
+6. **Prediction:** v3 − v2 is close to 0 on set C, because set C excludes homographs and its prompts were not built to contain distractors. v3 − v1 should resemble Stage B's v2 − v1 (+0.06 to +0.12).

@@ -24,12 +24,13 @@ import bench_correctness as B  # noqa: E402
 
 from ibeto.eval.audit import AuditError, load_json_strict, paired, question_scores  # noqa: E402
 
-EXPECT = {"v1": (1, False), "v2": (2, False), "oracle": (2, True)}   # retrieval version, oracle flag
+EXPECT = {"v1": (1, False), "v2": (2, False), "oracle": (2, True), "v3": (3, False)}   # retrieval, oracle
 # the packs Stage B ran on (IMPLEMENTATION_REPORT §13 (a)): pack-de-v1 and its v2 migration
 PACK_SHA = {"v1": "0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594db2f",
             "v2": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
-            "oracle": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9"}
-CONTRASTS = [("v1", "v2"), ("v2", "oracle"), ("v1", "oracle")]
+            "oracle": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
+            "v3": "520e2f7bdaea83d684d66f00f4aed89d44398e3077abbe2f7eddfa0ffea564a3"}
+CONTRASTS = [("v1", "v2"), ("v2", "oracle"), ("v1", "oracle"), ("v2", "v3"), ("v1", "v3")]
 WITH_VERDICT = {"PASS": 1, "FAIL": 0, "UNPARSED": 0}
 STRATA = {x["id"]: x["stratum"] for x in B.WORD_ITEMS}
 _WRITTEN = re.compile(r"\bVERDICT=(PASS|FAIL)\b")

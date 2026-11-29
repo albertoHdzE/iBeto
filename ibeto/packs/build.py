@@ -7,7 +7,9 @@
 from __future__ import annotations
 
 import argparse
+import collections
 import json
+import re
 import sqlite3
 import time
 from importlib.resources import files
@@ -28,18 +30,45 @@ Perfekt Plural Singular Mehrzahl Einzahl Artikel Geschlecht Hilfsverb Fall Kasus
 Dativ Genitiv Präposition Verb Nomen Substantiv Wort Satz Englisch Deutsch maskulin feminin neutral
 plural gender article case dative accusative genitive nominative auxiliary helper preposition verb
 noun sentence masculine feminine neuter""".split()
+# Retrieval v3: English words that would match a German noun only through capitalisation. Derived
+# from the pack by english_homographs() and stored as data so that every pack (and every test
+# fixture extracted from one) carries the same list; tests check it against a fresh derivation.
+_HOMOGRAPHS = Path(__file__).with_name("de_english_homographs.json")
 LANGS = {
     "de": {"name": "German", "endonym": "Deutsch", "articles": {"m": "der", "f": "die", "n": "das"},
            "grounding": {"cue_words": _DE_CUES,
                          "name_cues": GROUNDING_CONFIG["name_cues"]
-                         + ["Wort", "Nomen", "Substantiv", "Verb", "Präposition", "Adjektiv"]}},
+                         + ["Wort", "Nomen", "Substantiv", "Verb", "Präposition", "Adjektiv"],
+                         "english_homographs": json.loads(_HOMOGRAPHS.read_text(encoding="utf-8"))["words"]
+                         if _HOMOGRAPHS.exists() else [],
+                         "homograph_articles": ["der", "die", "das"]}},
 }
+V3_KEYS = ("english_homographs", "homograph_articles", "homograph_noun_cues", "homograph_frames",
+           "homograph_links", "homograph_meaning")
 
 
-def grounding_config(lang: str) -> dict:
+def english_homographs(con: sqlite3.Connection, min_count: int = 20) -> list[str]:
+    """Lower-case words written at least `min_count` times in the pack's English glosses (German nouns
+    there are capitalised, so they do not count) that are the lower-case form of a German noun and
+    have no lower-case entry of their own: in English text they would reach a German entry only
+    through capitalisation ("go" -> Go, "letter" -> Letter)."""
+    counts = collections.Counter(w for (g,) in con.execute("SELECT gloss FROM sense")
+                                 for w in re.findall(r"\b[a-z]+\b", g))
+    nouns = {r[0].lower() for r in con.execute("SELECT word FROM entry WHERE pos = 'noun'")}
+    lower = {r[0] for r in con.execute("SELECT word FROM entry WHERE word = lower(word)")}
+    return sorted(w for w, c in counts.items() if c >= min_count and w in nouns and w not in lower)
+
+
+def grounding_config(lang: str, retrieval: int | None = None) -> dict:
     """The grounding parameters written into a pack: the owner's (lookup.GROUNDING_CONFIG) plus
-    the language's particularities."""
-    return GROUNDING_CONFIG | LANGS[lang].get("grounding", {})
+    the language's particularities. retrieval=2 gives the v2 parameters exactly as v2 packs carry
+    them (no v3 keys), so earlier v2 packs and results stay reproducible."""
+    cfg = GROUNDING_CONFIG | LANGS[lang].get("grounding", {})
+    if retrieval is not None and retrieval < cfg["retrieval"]:
+        if retrieval != 2:
+            raise ValueError(f"no parameter set for retrieval {retrieval}")
+        cfg = {k: v for k, v in cfg.items() if k not in V3_KEYS} | {"retrieval": 2}
+    return cfg
 
 
 def create(out: Path, lang: str) -> sqlite3.Connection:

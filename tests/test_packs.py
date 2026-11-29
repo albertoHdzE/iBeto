@@ -237,6 +237,22 @@ def _golden_v2_prompts() -> list[str]:
                               + [x["prompt"] for x in dev] + GOLDEN_V2_EXTRA))
 
 
+# Retrieval v3 (2026-11-29): English homographs in English text, the distractors that motivated it,
+# and the Unicode cases where Python and the phone used to tokenise differently.
+GOLDEN_V3_EXTRA = [
+    "what gender is hand?", "der, die or das kind?", "plural of ball in german?", "what gender is bank in german?",
+    "is it der die or das art?", "gender of baby in german?", "how do i say the bank in german, is it der bank?",
+    "what does gift mean in german?", "is the noun hand feminine?", "what does the verb go mean in german?",
+    "In a German main clause, does the conjugated verb go at the end of the sentence?",
+    "Does Termin mean term in German?", "Why do German nouns never start with a capital letter?",
+    "Ⅻ ² test", "² test", "Ist „Straße²“ richtig?", "Das ist mein Ball.", "the letter of the law in german?",
+]
+
+
+def _golden_v3_prompts() -> list[str]:
+    return list(dict.fromkeys(_golden_v2_prompts() + GOLDEN_V3_EXTRA))
+
+
 def test_golden_for_mobile_port():
     import os
 
@@ -244,20 +260,29 @@ def test_golden_for_mobile_port():
     from ibeto.packs.migrate import migrate
     gj, gp = GOLDEN_DIR / "pack_golden.json", GOLDEN_DIR / "pack_golden.sqlite"
     gj2, gp2 = GOLDEN_DIR / "pack_golden_v2.json", GOLDEN_DIR / "pack_golden_v2.sqlite"
+    gj3, gp3 = GOLDEN_DIR / "pack_golden_v3.json", GOLDEN_DIR / "pack_golden_v3.sqlite"
     prompts = _golden_prompts()
     if os.environ.get("IBETO_PACK"):
         real = Path(os.environ["IBETO_PACK"]).expanduser()
         GOLDEN_PROMPTS_FILE.write_text(json.dumps(_generate_prompts(real), ensure_ascii=False,
                                                   indent=1) + "\n", encoding="utf-8")
         prompts = _golden_prompts()
-        _extract(real, gp, _golden_v2_prompts())
-        gp2.unlink(missing_ok=True)            # migrate never overwrites
-        migrate(gp, gp2)
-        con2 = sqlite3.connect(gp2)        # the source hash differs per extraction; keep bytes stable
-        con2.execute("UPDATE meta SET value='fixture' WHERE key='grounding_migrated_from'")
-        con2.commit()
-        con2.execute("VACUUM")
-        con2.close()
+        _extract(real, gp, _golden_v3_prompts())
+        for dst, version in ((gp2, 2), (gp3, 3)):
+            dst.unlink(missing_ok=True)            # migrate never overwrites
+            migrate(gp, dst, version)
+            c = sqlite3.connect(dst)           # the source hash differs per extraction; keep bytes stable
+            c.execute("UPDATE meta SET value='fixture' WHERE key='grounding_migrated_from'")
+            c.commit()
+            c.execute("VACUUM")
+            c.close()
+    con3 = open_pack(str(gp3))
+    golden3 = {"prompts": [{"text": p, "grounding": grounding(con3, p)} for p in _golden_v3_prompts()]}
+    if os.environ.get("IBETO_REGEN_GOLDEN"):
+        gj3.write_text(json.dumps(golden3, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    assert json.loads(con3.execute("SELECT value FROM meta WHERE key='grounding'").fetchone()[0])["retrieval"] == 3
+    assert json.loads(gj3.read_text(encoding="utf-8")) == golden3, \
+        "v3 grounding changed: regenerate the golden (see comment) and update mobile/src/pack.ts"
     con2 = open_pack(str(gp2))
     golden2 = {"prompts": [{"text": p, "grounding": grounding(con2, p)} for p in _golden_v2_prompts()]}
     if os.environ.get("IBETO_REGEN_GOLDEN"):
@@ -304,11 +329,23 @@ V2_FIXTURE = [
 
 @pytest.fixture
 def v2(tmp_path):
-    out = tmp_path / "v2.pack.sqlite"
+    return _fixture_pack(tmp_path, 2)
+
+
+@pytest.fixture
+def v3(tmp_path):
+    return _fixture_pack(tmp_path, 3)
+
+
+def _fixture_pack(tmp_path, retrieval):
+    from ibeto.packs.build import grounding_config
+    out = tmp_path / f"v{retrieval}.pack.sqlite"
     con = create(out, "de")
     add_dictionary(con, V2_FIXTURE, "de")
     con.execute("INSERT INTO meta VALUES ('name', 'German')") if not con.execute(
         "SELECT 1 FROM meta WHERE key='name'").fetchone() else None
+    con.execute("UPDATE meta SET value=? WHERE key='grounding'",
+                (json.dumps(grounding_config("de", retrieval), ensure_ascii=False),))
     con.commit()
     con.close()
     return open_pack(str(out))
@@ -355,6 +392,15 @@ def test_v2_other_languages_and_plain_english_pick_nothing(v2):
     assert pick_words(v2, "On the other hand, what is the plural of um in German?") == ["hand", "um"]
 
 
+def test_v3_drops_english_homographs_unless_named(v3):
+    from ibeto.packs.lookup import pick_words
+    assert pick_words(v3, "On the other hand, what is the plural of um in German?") == ["um"]   # v2's distractor
+    assert pick_words(v3, "what gender is hand in German?") == ["hand"]          # gender frame names it
+    assert pick_words(v3, "der, die or das hand?") == ["hand"]                   # article option names it
+    assert pick_words(v3, "Is the noun hand feminine in German?") == ["hand"]    # noun cue
+    assert pick_words(v3, "Does the German verb hand mean anything?") == []      # verb cue, noun entry: no
+
+
 def test_v1_packs_keep_v1_behaviour(v2):
     """A pack whose stored config has no 'retrieval' key behaves as before (published pack-de-v1)."""
     import sqlite3 as sq
@@ -378,7 +424,10 @@ def test_migrate_writes_a_copy(tmp_path):
     with pytest.raises(ValueError):
         migrate(src, src)
     info = migrate(src, tmp_path / "copy.sqlite")
-    assert info["to_retrieval"] == 2
+    assert info["to_retrieval"] == 3
+    assert migrate(src, tmp_path / "copy2.sqlite", 2)["to_retrieval"] == 2
+    with pytest.raises(ValueError):
+        migrate(src, tmp_path / "copy1.sqlite", 1)
 
 
 def test_pack_without_grounding_meta_stays_v1(tmp_path):
@@ -412,3 +461,16 @@ def test_oracle_words_bypass_only_the_picker():
         if picked and other and grounding(con, p, [other]) != grounding(con, p):
             changed += 1       # the oracle's words, not the picker's, decide the facts
     assert changed >= 30, changed
+
+
+def test_v3_homograph_list_and_v2_parameters_are_reproducible():
+    """The stored homograph list is the derivation from pack-de-v1, and grounding_config(de, 2) is
+    exactly what the Stage B v2 pack carries (so v2 results stay reproducible after v3)."""
+    from ibeto.packs.build import _HOMOGRAPHS, english_homographs, grounding_config
+    real = Path("~/ibeto-data/packs/de.pack.sqlite").expanduser()
+    v2 = Path("~/ibeto-data/packs/de.pack.v2.sqlite").expanduser()
+    if not real.exists() or not v2.exists():
+        pytest.skip("real packs not downloaded")
+    assert json.loads(_HOMOGRAPHS.read_text(encoding="utf-8"))["words"] == english_homographs(sqlite3.connect(real))
+    stored = sqlite3.connect(v2).execute("SELECT value FROM meta WHERE key='grounding'").fetchone()[0]
+    assert json.dumps(grounding_config("de", 2), ensure_ascii=False) == stored

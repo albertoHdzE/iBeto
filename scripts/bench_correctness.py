@@ -174,12 +174,17 @@ HELDOUT_DE4 = [(x["id"], x["prompt"], x["must"], []) for x in HELDOUT_DE4_ITEMS]
 # earlier set and from the retrieval-v2 development prompts. Development only, never a confirmation set.
 DEV_DE_B_ITEMS = json.loads((Path(__file__).with_name("dev_de_b.json")).read_text(encoding="utf-8"))["items"]
 DEV_DE_B = [(x["id"], x["prompt"], x["must"], []) for x in DEV_DE_B_ITEMS]
-WORD_ITEMS = HELDOUT_DE4_ITEMS + DEV_DE_B_ITEMS     # items with stratum, reference and target words
+# Development set C (scripts/dev_de_c.json, 240 q, rule-based sample): sealed until retrieval v3 was
+# frozen (IMPLEMENTATION_REPORT §15); registered here at the freeze.
+DEV_DE_C_ITEMS = json.loads((Path(__file__).with_name("dev_de_c.json")).read_text(encoding="utf-8"))["items"]
+DEV_DE_C = [(x["id"], x["prompt"], x["must"], []) for x in DEV_DE_C_ITEMS]
+WORD_ITEMS = HELDOUT_DE4_ITEMS + DEV_DE_B_ITEMS + DEV_DE_C_ITEMS     # items with stratum, reference, target words
 # language of each question, for --pack: ids of earlier sets end in _<lang>; set 4 is all German
 QLANG = {x["id"]: "de" for x in WORD_ITEMS}
 WORDS = {x["id"]: x["words"] for x in WORD_ITEMS}     # target words, for --oracle
 SETS = {"traps": TRAPS, "heldout_de": HELDOUT_DE, "heldout_de2": HELDOUT_DE2,
-        "heldout_de3": HELDOUT_DE3, "heldout_de4": HELDOUT_DE4, "dev_de_b": DEV_DE_B}
+        "heldout_de3": HELDOUT_DE3, "heldout_de4": HELDOUT_DE4, "dev_de_b": DEV_DE_B,
+        "dev_de_c": DEV_DE_C}
 ALL_QUESTIONS = [t for qs in SETS.values() for t in qs]
 
 # Reference facts the judge grades against (one per trap; enforced below).
@@ -556,8 +561,8 @@ def main():
             ap.error("--regrade must write a NEW --out file; historical results are never altered")
         if out.exists():
             ap.error(f"--regrade refuses to overwrite an existing file: {out}")
-    if args.oracle and (args.set not in ("heldout_de4", "dev_de_b") or not args.pack):
-        ap.error("--oracle needs --pack and --set heldout_de4 or dev_de_b (the sets with target words)")
+    if args.oracle and (args.set not in ("heldout_de4", "dev_de_b", "dev_de_c") or not args.pack):
+        ap.error("--oracle needs --pack and a set with target words (heldout_de4, dev_de_b, dev_de_c)")
     if args.oracle and config(open_pack(args.pack)).get("retrieval", 1) < 2:
         ap.error("--oracle needs a retrieval-v2 pack (it measures v2 with a perfect word picker)")
     if args.rubric == "legacy-v1" and args.language_policy != "reported":

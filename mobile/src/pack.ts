@@ -24,6 +24,13 @@ type Config = {
   unquoted_pos?: string[];
   name_cues?: string[];
   cue_words?: string[];
+  // retrieval v3 (see ibeto/packs/lookup.py _named_homograph)
+  english_homographs?: string[];
+  homograph_articles?: string[];
+  homograph_noun_cues?: string[];
+  homograph_frames?: string[];
+  homograph_links?: string[];
+  homograph_meaning?: string[];
 };
 
 export type Fact = {
@@ -331,10 +338,32 @@ function analyseWord(db: Db, w: string, posOk: Set<string>): Analysis {
 const isLowerWord = (w: string) => w === w.toLowerCase() && w !== w.toUpperCase();
 
 /** See ibeto/packs/lookup.py _pick_words_v2() for the tiers. */
+/** v3: is the English-looking word ws[i] named as a German word? (lookup.py _named_homograph) */
+function namedHomograph(ws: string[], i: number, cfg: Config): boolean {
+  const prev = i ? ws[i - 1].toLowerCase() : '';
+  const nxt = i + 1 < ws.length ? ws[i + 1].toLowerCase() : '';
+  const nounCues = new Set(cfg.homograph_noun_cues ?? []);
+  const nonNoun = new Set((cfg.name_cues ?? []).map(c => c.toLowerCase()).filter(c => !nounCues.has(c)));
+  if (nonNoun.has(prev)) {
+    return false;
+  }
+  if ((cfg.homograph_articles ?? []).includes(prev) || nounCues.has(prev) || (cfg.homograph_meaning ?? []).includes(nxt)) {
+    return true;
+  }
+  const frames = new Set(cfg.homograph_frames ?? []);
+  return (cfg.homograph_links ?? []).includes(prev) && ws.slice(Math.max(0, i - 4), Math.max(0, i - 1)).some(t => frames.has(t.toLowerCase()));
+}
+
 function pickWordsV2(db: Db, text: string): string[] {
   const cfg = config(db);
   const stop = new Set(cfg.stop);
   const posOk = new Set(cfg.unquoted_pos ?? []);
+  const v3 = (cfg.retrieval ?? 1) >= 3;
+  const homographs = new Set(v3 ? cfg.english_homographs ?? [] : []);
+  if (v3) {
+    // non-letter alphanumerics (², Ⅻ): blank them, exactly as lookup.py does
+    text = text.replace(/[\p{No}\p{Nl}]/gu, ' ');
+  }
   const cues = new Set((cfg.cue_words ?? []).map(c => c.toLowerCase()));
   const nameCues = new Set((cfg.name_cues ?? []).map(c => c.toLowerCase()));
   const tiers: string[][] = [[], [], []];
@@ -390,6 +419,9 @@ function pickWordsV2(db: Db, text: string): string[] {
     ws.forEach((w, i) => {
       if (stop.has(w.toLowerCase())) {
         return;
+      }
+      if (!native && homographs.has(w) && !namedHomograph(ws, i, cfg)) {
+        return; // v3: an English word, not a German target
       }
       if (i && nameCues.has(ws[i - 1].toLowerCase()) && !cues.has(w.toLowerCase())) {
         place(w, 1);
