@@ -1,0 +1,3206 @@
+{
+ "provenance": "Development set C, built 2026-11-29 by scripts/make_dev_de_c.py (rule-based sampling, seed 20261129) BEFORE retrieval v3 exists. Sealed: not registered in bench_correctness.py and not run until v3 is frozen. References come from pack-de-v1 (Wiktionary); none was checked by a German human. Development only: not set 5.",
+ "seed": 20261129,
+ "items": [
+  {
+   "id": "c_q_berliner_gender",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Berliner"
+   ],
+   "prompt": "What is the grammatical gender of the German noun \"Berliner\"? One sentence.",
+   "ref": "Masculine: der Berliner.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "c_q_unterdrücker_gender",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Unterdrücker"
+   ],
+   "prompt": "Is it der, die or das \"Unterdrücker\" in German? One sentence.",
+   "ref": "Masculine: der Unterdrücker.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "c_q_geschmack_gender",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Geschmack"
+   ],
+   "prompt": "Which article does the German noun \"Geschmack\" take? One sentence.",
+   "ref": "Masculine: der Geschmack.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "c_q_samstag_gender",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Samstag"
+   ],
+   "prompt": "What is the grammatical gender of the German noun \"Samstag\"? One sentence.",
+   "ref": "Masculine: der Samstag.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "c_q_therapie_gender",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Therapie"
+   ],
+   "prompt": "Is it der, die or das \"Therapie\" in German? One sentence.",
+   "ref": "Feminine: die Therapie.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "c_q_menge_gender",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Menge"
+   ],
+   "prompt": "Which article does the German noun \"Menge\" take? One sentence.",
+   "ref": "Feminine: die Menge.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "c_q_sprachspiel_gender",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Sprachspiel"
+   ],
+   "prompt": "What is the grammatical gender of the German noun \"Sprachspiel\"? One sentence.",
+   "ref": "Neuter: das Sprachspiel.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "c_q_heilmittel_gender",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Heilmittel"
+   ],
+   "prompt": "Is it der, die or das \"Heilmittel\" in German? One sentence.",
+   "ref": "Neuter: das Heilmittel.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "c_q_sprecher_gender",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Sprecher"
+   ],
+   "prompt": "Which article does the German noun \"Sprecher\" take? One sentence.",
+   "ref": "Masculine: der Sprecher.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "c_q_balken_gender",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Balken"
+   ],
+   "prompt": "What is the grammatical gender of the German noun \"Balken\"? One sentence.",
+   "ref": "Masculine: der Balken.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "c_q_erlebnis_gender",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Erlebnis"
+   ],
+   "prompt": "Is it der, die or das \"Erlebnis\" in German? One sentence.",
+   "ref": "Neuter: das Erlebnis.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "c_q_hausarbeit_gender",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Hausarbeit"
+   ],
+   "prompt": "Which article does the German noun \"Hausarbeit\" take? One sentence.",
+   "ref": "Feminine: die Hausarbeit.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "c_q_zweig_gender",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Zweig"
+   ],
+   "prompt": "What is the grammatical gender of the German noun \"Zweig\"? One sentence.",
+   "ref": "Masculine: der Zweig.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "c_q_anfang_gender",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Anfang"
+   ],
+   "prompt": "Is it der, die or das \"Anfang\" in German? One sentence.",
+   "ref": "Masculine: der Anfang.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "c_q_laib_gender",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Laib"
+   ],
+   "prompt": "Which article does the German noun \"Laib\" take? One sentence.",
+   "ref": "Masculine: der Laib.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "c_q_kuss_gender",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Kuss"
+   ],
+   "prompt": "What is the grammatical gender of the German noun \"Kuss\"? One sentence.",
+   "ref": "Masculine: der Kuss.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "c_q_prinzessin_gender",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Prinzessin"
+   ],
+   "prompt": "Is it der, die or das \"Prinzessin\" in German? One sentence.",
+   "ref": "Feminine: die Prinzessin.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "c_q_ausrufezeichen_gender",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Ausrufezeichen"
+   ],
+   "prompt": "Which article does the German noun \"Ausrufezeichen\" take? One sentence.",
+   "ref": "Neuter: das Ausrufezeichen.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "c_q_problematik_gender",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Problematik"
+   ],
+   "prompt": "What is the grammatical gender of the German noun \"Problematik\"? One sentence.",
+   "ref": "Feminine: die Problematik.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "c_q_szene_gender",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Szene"
+   ],
+   "prompt": "Is it der, die or das \"Szene\" in German? One sentence.",
+   "ref": "Feminine: die Szene.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "c_q_höhe_plural",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Höhe"
+   ],
+   "prompt": "What is the plural of the German noun \"Höhe\"? One sentence.",
+   "ref": "The plural is 'Höhen' (die Höhen).",
+   "must": [
+    "höhen"
+   ]
+  },
+  {
+   "id": "c_q_medikament_plural",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Medikament"
+   ],
+   "prompt": "What is the plural of \"Medikament\" in German? One sentence.",
+   "ref": "The plural is 'Medikamente' (die Medikamente).",
+   "must": [
+    "medikamente"
+   ]
+  },
+  {
+   "id": "c_q_kurbad_plural",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Kurbad"
+   ],
+   "prompt": "What is the plural of the German noun \"Kurbad\"? One sentence.",
+   "ref": "The plural is 'Kurbäder' (die Kurbäder).",
+   "must": [
+    "kurbäder"
+   ]
+  },
+  {
+   "id": "c_q_none_plural",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "None"
+   ],
+   "prompt": "What is the plural of \"None\" in German? One sentence.",
+   "ref": "The plural is 'Nonen' (die Nonen).",
+   "must": [
+    "nonen"
+   ]
+  },
+  {
+   "id": "c_q_schicksal_plural",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Schicksal"
+   ],
+   "prompt": "What is the plural of the German noun \"Schicksal\"? One sentence.",
+   "ref": "The plural is 'Schicksale' (die Schicksale).",
+   "must": [
+    "schicksale"
+   ]
+  },
+  {
+   "id": "c_q_ohnmacht_plural",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Ohnmacht"
+   ],
+   "prompt": "What is the plural of \"Ohnmacht\" in German? One sentence.",
+   "ref": "The plural is 'Ohnmachten' (die Ohnmachten).",
+   "must": [
+    "ohnmachten"
+   ]
+  },
+  {
+   "id": "c_q_gans_plural",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Gans"
+   ],
+   "prompt": "What is the plural of the German noun \"Gans\"? One sentence.",
+   "ref": "The plural is 'Gänse' (die Gänse).",
+   "must": [
+    "gänse"
+   ]
+  },
+  {
+   "id": "c_q_königstochter_plural",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Königstochter"
+   ],
+   "prompt": "What is the plural of \"Königstochter\" in German? One sentence.",
+   "ref": "The plural is 'Königstöchter' (die Königstöchter).",
+   "must": [
+    "königstöchter"
+   ]
+  },
+  {
+   "id": "c_q_autobahn_plural",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Autobahn"
+   ],
+   "prompt": "What is the plural of the German noun \"Autobahn\"? One sentence.",
+   "ref": "The plural is 'Autobahnen' (die Autobahnen).",
+   "must": [
+    "autobahnen"
+   ]
+  },
+  {
+   "id": "c_q_juni_plural",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Juni"
+   ],
+   "prompt": "What is the plural of \"Juni\" in German? One sentence.",
+   "ref": "The plural is 'Junis' (die Junis).",
+   "must": [
+    "junis"
+   ]
+  },
+  {
+   "id": "c_q_protestant_plural",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Protestant"
+   ],
+   "prompt": "What is the plural of the German noun \"Protestant\"? One sentence.",
+   "ref": "The plural is 'Protestanten' (die Protestanten).",
+   "must": [
+    "protestanten"
+   ]
+  },
+  {
+   "id": "c_q_nachthemd_plural",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Nachthemd"
+   ],
+   "prompt": "What is the plural of \"Nachthemd\" in German? One sentence.",
+   "ref": "The plural is 'Nachthemden' (die Nachthemden).",
+   "must": [
+    "nachthemden"
+   ]
+  },
+  {
+   "id": "c_q_imperfekt_plural",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Imperfekt"
+   ],
+   "prompt": "What is the plural of the German noun \"Imperfekt\"? One sentence.",
+   "ref": "The plural is 'Imperfekte' (die Imperfekte).",
+   "must": [
+    "imperfekte"
+   ]
+  },
+  {
+   "id": "c_q_brunnen_plural",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Brunnen"
+   ],
+   "prompt": "What is the plural of \"Brunnen\" in German? One sentence.",
+   "ref": "The plural is 'Brunnen' (die Brunnen).",
+   "must": [
+    "brunnen"
+   ]
+  },
+  {
+   "id": "c_q_präsident_plural",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Präsident"
+   ],
+   "prompt": "What is the plural of the German noun \"Präsident\"? One sentence.",
+   "ref": "The plural is 'Präsidenten' (die Präsidenten).",
+   "must": [
+    "präsidenten"
+   ]
+  },
+  {
+   "id": "c_q_schluss_plural",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Schluss"
+   ],
+   "prompt": "What is the plural of \"Schluss\" in German? One sentence.",
+   "ref": "The plural is 'Schlüsse' (die Schlüsse).",
+   "must": [
+    "schlüsse"
+   ]
+  },
+  {
+   "id": "c_q_moped_plural",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Moped"
+   ],
+   "prompt": "What is the plural of the German noun \"Moped\"? One sentence.",
+   "ref": "The plural is 'Mopeds' (die Mopeds).",
+   "must": [
+    "mopeds"
+   ]
+  },
+  {
+   "id": "c_q_idee_plural",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Idee"
+   ],
+   "prompt": "What is the plural of \"Idee\" in German? One sentence.",
+   "ref": "The plural is 'Ideen' (die Ideen).",
+   "must": [
+    "ideen"
+   ]
+  },
+  {
+   "id": "c_q_schatten_plural",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Schatten"
+   ],
+   "prompt": "What is the plural of the German noun \"Schatten\"? One sentence.",
+   "ref": "The plural is 'Schatten' (die Schatten).",
+   "must": [
+    "schatten"
+   ]
+  },
+  {
+   "id": "c_q_anführungszeichen_plural",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Anführungszeichen"
+   ],
+   "prompt": "What is the plural of \"Anführungszeichen\" in German? One sentence.",
+   "ref": "The plural is 'Anführungszeichen' (die Anführungszeichen).",
+   "must": [
+    "anführungszeichen"
+   ]
+  },
+  {
+   "id": "c_q_ertragen_aux",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "ertragen"
+   ],
+   "prompt": "Does the German verb \"ertragen\" form the Perfekt with haben or sein? One sentence.",
+   "ref": "Haben: er hat ertragen.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_q_zumuten_aux",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "zumuten"
+   ],
+   "prompt": "Is \"zumuten\" conjugated with haben or sein in the German perfect tense? One sentence.",
+   "ref": "Haben: er hat zugemutet.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_q_ausprobieren_aux",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "ausprobieren"
+   ],
+   "prompt": "Does the German verb \"ausprobieren\" form the Perfekt with haben or sein? One sentence.",
+   "ref": "Haben: er hat ausprobiert.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_q_zerfallen_aux",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "zerfallen"
+   ],
+   "prompt": "Is \"zerfallen\" conjugated with haben or sein in the German perfect tense? One sentence.",
+   "ref": "Sein: er ist zerfallen.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_q_erschrecken_aux",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "erschrecken"
+   ],
+   "prompt": "Does the German verb \"erschrecken\" form the Perfekt with haben or sein? One sentence.",
+   "ref": "Sein: er ist erschrocken.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_q_borgen_aux",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "borgen"
+   ],
+   "prompt": "Is \"borgen\" conjugated with haben or sein in the German perfect tense? One sentence.",
+   "ref": "Haben: er hat geborgt.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_q_üben_aux",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "üben"
+   ],
+   "prompt": "Does the German verb \"üben\" form the Perfekt with haben or sein? One sentence.",
+   "ref": "Haben: er hat geübt.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_q_losgehen_aux",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "losgehen"
+   ],
+   "prompt": "Is \"losgehen\" conjugated with haben or sein in the German perfect tense? One sentence.",
+   "ref": "Sein: er ist losgegangen.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_q_kombinieren_aux",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "kombinieren"
+   ],
+   "prompt": "Does the German verb \"kombinieren\" form the Perfekt with haben or sein? One sentence.",
+   "ref": "Haben: er hat kombiniert.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_q_erwischen_aux",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "erwischen"
+   ],
+   "prompt": "Is \"erwischen\" conjugated with haben or sein in the German perfect tense? One sentence.",
+   "ref": "Haben: er hat erwischt.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_q_bescheiden_aux",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "bescheiden"
+   ],
+   "prompt": "Does the German verb \"bescheiden\" form the Perfekt with haben or sein? One sentence.",
+   "ref": "Haben: er hat beschieden.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_q_schwarzfahren_aux",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "schwarzfahren"
+   ],
+   "prompt": "Is \"schwarzfahren\" conjugated with haben or sein in the German perfect tense? One sentence.",
+   "ref": "Sein: er ist schwarzgefahren.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_q_geschehen_aux",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "geschehen"
+   ],
+   "prompt": "Does the German verb \"geschehen\" form the Perfekt with haben or sein? One sentence.",
+   "ref": "Sein: er ist geschehen.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_q_geraten_aux",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "geraten"
+   ],
+   "prompt": "Is \"geraten\" conjugated with haben or sein in the German perfect tense? One sentence.",
+   "ref": "Sein: er ist geraten.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_q_marschieren_aux",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "marschieren"
+   ],
+   "prompt": "Does the German verb \"marschieren\" form the Perfekt with haben or sein? One sentence.",
+   "ref": "Sein: er ist marschiert.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_q_nachlaufen_aux",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "nachlaufen"
+   ],
+   "prompt": "Is \"nachlaufen\" conjugated with haben or sein in the German perfect tense? One sentence.",
+   "ref": "Sein: er ist nachgelaufen.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_q_entkommen_aux",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "entkommen"
+   ],
+   "prompt": "Does the German verb \"entkommen\" form the Perfekt with haben or sein? One sentence.",
+   "ref": "Sein: er ist entkommen.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_q_beschließen_aux",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "beschließen"
+   ],
+   "prompt": "Is \"beschließen\" conjugated with haben or sein in the German perfect tense? One sentence.",
+   "ref": "Haben: er hat beschlossen.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_q_aussterben_aux",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "aussterben"
+   ],
+   "prompt": "Does the German verb \"aussterben\" form the Perfekt with haben or sein? One sentence.",
+   "ref": "Sein: er ist ausgestorben.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_q_mitkommen_aux",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "mitkommen"
+   ],
+   "prompt": "Is \"mitkommen\" conjugated with haben or sein in the German perfect tense? One sentence.",
+   "ref": "Sein: er ist mitgekommen.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_u_stoß_gender",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Stoß"
+   ],
+   "prompt": "What gender is the German noun Stoß? One sentence.",
+   "ref": "Masculine: der Stoß.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "c_u_genauigkeit_gender",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Genauigkeit"
+   ],
+   "prompt": "der, die or das genauigkeit? One sentence.",
+   "ref": "Feminine: die Genauigkeit.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "c_u_snob_gender",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Snob"
+   ],
+   "prompt": "Is Snob der, die or das in German? One sentence.",
+   "ref": "Masculine: der Snob.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "c_u_ergänzungsstrich_gender",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Ergänzungsstrich"
+   ],
+   "prompt": "What gender is the German noun Ergänzungsstrich? One sentence.",
+   "ref": "Masculine: der Ergänzungsstrich.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "c_u_brille_gender",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Brille"
+   ],
+   "prompt": "der, die or das brille? One sentence.",
+   "ref": "Feminine: die Brille.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "c_u_zauberspruch_gender",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Zauberspruch"
+   ],
+   "prompt": "Is Zauberspruch der, die or das in German? One sentence.",
+   "ref": "Masculine: der Zauberspruch.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "c_u_korb_gender",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Korb"
+   ],
+   "prompt": "What gender is the German noun Korb? One sentence.",
+   "ref": "Masculine: der Korb.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "c_u_stoff_gender",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Stoff"
+   ],
+   "prompt": "der, die or das stoff? One sentence.",
+   "ref": "Masculine: der Stoff.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "c_u_tier_gender",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Tier"
+   ],
+   "prompt": "Is Tier der, die or das in German? One sentence.",
+   "ref": "Neuter: das Tier.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "c_u_chefkoch_gender",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Chefkoch"
+   ],
+   "prompt": "What gender is the German noun Chefkoch? One sentence.",
+   "ref": "Masculine: der Chefkoch.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "c_u_mütze_gender",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Mütze"
+   ],
+   "prompt": "der, die or das mütze? One sentence.",
+   "ref": "Feminine: die Mütze.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "c_u_benzin_gender",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Benzin"
+   ],
+   "prompt": "Is Benzin der, die or das in German? One sentence.",
+   "ref": "Neuter: das Benzin.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "c_u_valentinstag_gender",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Valentinstag"
+   ],
+   "prompt": "What gender is the German noun Valentinstag? One sentence.",
+   "ref": "Masculine: der Valentinstag.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "c_u_buchstabe_gender",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Buchstabe"
+   ],
+   "prompt": "der, die or das buchstabe? One sentence.",
+   "ref": "Masculine: der Buchstabe.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "c_u_todesurteil_gender",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Todesurteil"
+   ],
+   "prompt": "Is Todesurteil der, die or das in German? One sentence.",
+   "ref": "Neuter: das Todesurteil.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "c_u_esszimmer_gender",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Esszimmer"
+   ],
+   "prompt": "What gender is the German noun Esszimmer? One sentence.",
+   "ref": "Neuter: das Esszimmer.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "c_u_königssohn_gender",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Königssohn"
+   ],
+   "prompt": "der, die or das königssohn? One sentence.",
+   "ref": "Masculine: der Königssohn.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "c_u_regierung_gender",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Regierung"
+   ],
+   "prompt": "Is Regierung der, die or das in German? One sentence.",
+   "ref": "Feminine: die Regierung.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "c_u_prinz_gender",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Prinz"
+   ],
+   "prompt": "What gender is the German noun Prinz? One sentence.",
+   "ref": "Masculine: der Prinz.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "c_u_überraschung_gender",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Überraschung"
+   ],
+   "prompt": "der, die or das überraschung? One sentence.",
+   "ref": "Feminine: die Überraschung.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "c_u_benutzung_plural",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Benutzung"
+   ],
+   "prompt": "What is the plural of Benutzung in German? One sentence.",
+   "ref": "The plural is 'Benutzungen' (die Benutzungen).",
+   "must": [
+    "benutzungen"
+   ]
+  },
+  {
+   "id": "c_u_heft_plural",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Heft"
+   ],
+   "prompt": "plural of heft in German? One sentence.",
+   "ref": "The plural is 'Hefte' (die Hefte).",
+   "must": [
+    "hefte"
+   ]
+  },
+  {
+   "id": "c_u_gesetz_plural",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Gesetz"
+   ],
+   "prompt": "What is the plural of Gesetz in German? One sentence.",
+   "ref": "The plural is 'Gesetze' (die Gesetze).",
+   "must": [
+    "gesetze"
+   ]
+  },
+  {
+   "id": "c_u_verständigung_plural",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Verständigung"
+   ],
+   "prompt": "plural of verständigung in German? One sentence.",
+   "ref": "The plural is 'Verständigungen' (die Verständigungen).",
+   "must": [
+    "verständigungen"
+   ]
+  },
+  {
+   "id": "c_u_mythologie_plural",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Mythologie"
+   ],
+   "prompt": "What is the plural of Mythologie in German? One sentence.",
+   "ref": "The plural is 'Mythologien' (die Mythologien).",
+   "must": [
+    "mythologien"
+   ]
+  },
+  {
+   "id": "c_u_weisheit_plural",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Weisheit"
+   ],
+   "prompt": "plural of weisheit in German? One sentence.",
+   "ref": "The plural is 'Weisheiten' (die Weisheiten).",
+   "must": [
+    "weisheiten"
+   ]
+  },
+  {
+   "id": "c_u_tasche_plural",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Tasche"
+   ],
+   "prompt": "What is the plural of Tasche in German? One sentence.",
+   "ref": "The plural is 'Taschen' (die Taschen).",
+   "must": [
+    "taschen"
+   ]
+  },
+  {
+   "id": "c_u_turm_plural",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Turm"
+   ],
+   "prompt": "plural of turm in German? One sentence.",
+   "ref": "The plural is 'Türme' (die Türme).",
+   "must": [
+    "türme"
+   ]
+  },
+  {
+   "id": "c_u_aufgabe_plural",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Aufgabe"
+   ],
+   "prompt": "What is the plural of Aufgabe in German? One sentence.",
+   "ref": "The plural is 'Aufgaben' (die Aufgaben).",
+   "must": [
+    "aufgaben"
+   ]
+  },
+  {
+   "id": "c_u_leber_plural",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Leber"
+   ],
+   "prompt": "plural of leber in German? One sentence.",
+   "ref": "The plural is 'Lebern' (die Lebern).",
+   "must": [
+    "lebern"
+   ]
+  },
+  {
+   "id": "c_u_psychologe_plural",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Psychologe"
+   ],
+   "prompt": "What is the plural of Psychologe in German? One sentence.",
+   "ref": "The plural is 'Psychologen' (die Psychologen).",
+   "must": [
+    "psychologen"
+   ]
+  },
+  {
+   "id": "c_u_sonnabend_plural",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Sonnabend"
+   ],
+   "prompt": "plural of sonnabend in German? One sentence.",
+   "ref": "The plural is 'Sonnabende' (die Sonnabende).",
+   "must": [
+    "sonnabende"
+   ]
+  },
+  {
+   "id": "c_u_schlafanzug_plural",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Schlafanzug"
+   ],
+   "prompt": "What is the plural of Schlafanzug in German? One sentence.",
+   "ref": "The plural is 'Schlafanzüge' (die Schlafanzüge).",
+   "must": [
+    "schlafanzüge"
+   ]
+  },
+  {
+   "id": "c_u_spruch_plural",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Spruch"
+   ],
+   "prompt": "plural of spruch in German? One sentence.",
+   "ref": "The plural is 'Sprüche' (die Sprüche).",
+   "must": [
+    "sprüche"
+   ]
+  },
+  {
+   "id": "c_u_doppelpunkt_plural",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Doppelpunkt"
+   ],
+   "prompt": "What is the plural of Doppelpunkt in German? One sentence.",
+   "ref": "The plural is 'Doppelpunkte' (die Doppelpunkte).",
+   "must": [
+    "doppelpunkte"
+   ]
+  },
+  {
+   "id": "c_u_weisheitszahn_plural",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Weisheitszahn"
+   ],
+   "prompt": "plural of weisheitszahn in German? One sentence.",
+   "ref": "The plural is 'Weisheitszähne' (die Weisheitszähne).",
+   "must": [
+    "weisheitszähne"
+   ]
+  },
+  {
+   "id": "c_u_sportart_plural",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Sportart"
+   ],
+   "prompt": "What is the plural of Sportart in German? One sentence.",
+   "ref": "The plural is 'Sportarten' (die Sportarten).",
+   "must": [
+    "sportarten"
+   ]
+  },
+  {
+   "id": "c_u_weltbild_plural",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Weltbild"
+   ],
+   "prompt": "plural of weltbild in German? One sentence.",
+   "ref": "The plural is 'Weltbilder' (die Weltbilder).",
+   "must": [
+    "weltbilder"
+   ]
+  },
+  {
+   "id": "c_u_februar_plural",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Februar"
+   ],
+   "prompt": "What is the plural of Februar in German? One sentence.",
+   "ref": "The plural is 'Februare' (die Februare).",
+   "must": [
+    "februare"
+   ]
+  },
+  {
+   "id": "c_u_versager_plural",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Versager"
+   ],
+   "prompt": "plural of versager in German? One sentence.",
+   "ref": "The plural is 'Versager' (die Versager).",
+   "must": [
+    "versager"
+   ]
+  },
+  {
+   "id": "c_u_anbieten_aux",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "anbieten"
+   ],
+   "prompt": "Does anbieten take haben or sein in the German Perfekt? One sentence.",
+   "ref": "Haben: er hat angeboten.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_u_verfilmen_aux",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "verfilmen"
+   ],
+   "prompt": "haben or sein with verfilmen in German? One sentence.",
+   "ref": "Haben: er hat verfilmt.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_u_ausbrechen_aux",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "ausbrechen"
+   ],
+   "prompt": "Does ausbrechen take haben or sein in the German Perfekt? One sentence.",
+   "ref": "Sein: er ist ausgebrochen.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_u_zugeben_aux",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "zugeben"
+   ],
+   "prompt": "haben or sein with zugeben in German? One sentence.",
+   "ref": "Haben: er hat zugegeben.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_u_vorkommen_aux",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "vorkommen"
+   ],
+   "prompt": "Does vorkommen take haben or sein in the German Perfekt? One sentence.",
+   "ref": "Sein: er ist vorgekommen.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_u_vorbeifahren_aux",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "vorbeifahren"
+   ],
+   "prompt": "haben or sein with vorbeifahren in German? One sentence.",
+   "ref": "Sein: er ist vorbeigefahren.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_u_weggehen_aux",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "weggehen"
+   ],
+   "prompt": "Does weggehen take haben or sein in the German Perfekt? One sentence.",
+   "ref": "Sein: er ist weggegangen.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_u_separieren_aux",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "separieren"
+   ],
+   "prompt": "haben or sein with separieren in German? One sentence.",
+   "ref": "Haben: er hat separiert.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_u_dienen_aux",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "dienen"
+   ],
+   "prompt": "Does dienen take haben or sein in the German Perfekt? One sentence.",
+   "ref": "Haben: er hat gedient.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_u_befreien_aux",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "befreien"
+   ],
+   "prompt": "haben or sein with befreien in German? One sentence.",
+   "ref": "Haben: er hat befreit.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_u_einbrechen_aux",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "einbrechen"
+   ],
+   "prompt": "Does einbrechen take haben or sein in the German Perfekt? One sentence.",
+   "ref": "Sein: er ist eingebrochen.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_u_besichtigen_aux",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "besichtigen"
+   ],
+   "prompt": "haben or sein with besichtigen in German? One sentence.",
+   "ref": "Haben: er hat besichtigt.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_u_zuziehen_aux",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "zuziehen"
+   ],
+   "prompt": "Does zuziehen take haben or sein in the German Perfekt? One sentence.",
+   "ref": "Haben: er hat zugezogen.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_u_spazieren_aux",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "spazieren"
+   ],
+   "prompt": "haben or sein with spazieren in German? One sentence.",
+   "ref": "Sein: er ist spaziert.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_u_angeln_aux",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "angeln"
+   ],
+   "prompt": "Does angeln take haben or sein in the German Perfekt? One sentence.",
+   "ref": "Haben: er hat geangelt.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_u_gewinnen_aux",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "gewinnen"
+   ],
+   "prompt": "haben or sein with gewinnen in German? One sentence.",
+   "ref": "Haben: er hat gewonnen.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_u_arrangieren_aux",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "arrangieren"
+   ],
+   "prompt": "Does arrangieren take haben or sein in the German Perfekt? One sentence.",
+   "ref": "Haben: er hat arrangiert.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_u_ruinieren_aux",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "ruinieren"
+   ],
+   "prompt": "haben or sein with ruinieren in German? One sentence.",
+   "ref": "Haben: er hat ruiniert.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_u_nachfolgen_aux",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "nachfolgen"
+   ],
+   "prompt": "Does nachfolgen take haben or sein in the German Perfekt? One sentence.",
+   "ref": "Sein: er ist nachgefolgt.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_u_entstehen_aux",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "entstehen"
+   ],
+   "prompt": "haben or sein with entstehen in German? One sentence.",
+   "ref": "Sein: er ist entstanden.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_g_erlkönig_gender",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Erlkönig"
+   ],
+   "prompt": "Welches Geschlecht hat das Wort Erlkönig? Antworte in einem Satz.",
+   "ref": "Masculine: der Erlkönig.",
+   "must": [
+    "maskulin",
+    "der"
+   ]
+  },
+  {
+   "id": "c_g_ordnung_gender",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Ordnung"
+   ],
+   "prompt": "Ist es der, die oder das Ordnung? Antworte in einem Satz.",
+   "ref": "Feminine: die Ordnung.",
+   "must": [
+    "feminin",
+    "die"
+   ]
+  },
+  {
+   "id": "c_g_tagebuch_gender",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Tagebuch"
+   ],
+   "prompt": "Welches Geschlecht hat das Wort Tagebuch? Antworte in einem Satz.",
+   "ref": "Neuter: das Tagebuch.",
+   "must": [
+    "neutral",
+    "das"
+   ]
+  },
+  {
+   "id": "c_g_jagd_gender",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Jagd"
+   ],
+   "prompt": "Ist es der, die oder das Jagd? Antworte in einem Satz.",
+   "ref": "Feminine: die Jagd.",
+   "must": [
+    "feminin",
+    "die"
+   ]
+  },
+  {
+   "id": "c_g_besitzerin_gender",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Besitzerin"
+   ],
+   "prompt": "Welches Geschlecht hat das Wort Besitzerin? Antworte in einem Satz.",
+   "ref": "Feminine: die Besitzerin.",
+   "must": [
+    "feminin",
+    "die"
+   ]
+  },
+  {
+   "id": "c_g_stieftochter_gender",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Stieftochter"
+   ],
+   "prompt": "Ist es der, die oder das Stieftochter? Antworte in einem Satz.",
+   "ref": "Feminine: die Stieftochter.",
+   "must": [
+    "feminin",
+    "die"
+   ]
+  },
+  {
+   "id": "c_g_gedanke_gender",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Gedanke"
+   ],
+   "prompt": "Welches Geschlecht hat das Wort Gedanke? Antworte in einem Satz.",
+   "ref": "Masculine: der Gedanke.",
+   "must": [
+    "maskulin",
+    "der"
+   ]
+  },
+  {
+   "id": "c_g_brummbär_gender",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Brummbär"
+   ],
+   "prompt": "Ist es der, die oder das Brummbär? Antworte in einem Satz.",
+   "ref": "Masculine: der Brummbär.",
+   "must": [
+    "maskulin",
+    "der"
+   ]
+  },
+  {
+   "id": "c_g_bibliothek_gender",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Bibliothek"
+   ],
+   "prompt": "Welches Geschlecht hat das Wort Bibliothek? Antworte in einem Satz.",
+   "ref": "Feminine: die Bibliothek.",
+   "must": [
+    "feminin",
+    "die"
+   ]
+  },
+  {
+   "id": "c_g_backofen_gender",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Backofen"
+   ],
+   "prompt": "Ist es der, die oder das Backofen? Antworte in einem Satz.",
+   "ref": "Masculine: der Backofen.",
+   "must": [
+    "maskulin",
+    "der"
+   ]
+  },
+  {
+   "id": "c_g_filmstar_gender",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Filmstar"
+   ],
+   "prompt": "Welches Geschlecht hat das Wort Filmstar? Antworte in einem Satz.",
+   "ref": "Masculine: der Filmstar.",
+   "must": [
+    "maskulin",
+    "der"
+   ]
+  },
+  {
+   "id": "c_g_treppe_gender",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Treppe"
+   ],
+   "prompt": "Ist es der, die oder das Treppe? Antworte in einem Satz.",
+   "ref": "Feminine: die Treppe.",
+   "must": [
+    "feminin",
+    "die"
+   ]
+  },
+  {
+   "id": "c_g_soziologe_gender",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Soziologe"
+   ],
+   "prompt": "Welches Geschlecht hat das Wort Soziologe? Antworte in einem Satz.",
+   "ref": "Masculine: der Soziologe.",
+   "must": [
+    "maskulin",
+    "der"
+   ]
+  },
+  {
+   "id": "c_g_drehbuch_gender",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Drehbuch"
+   ],
+   "prompt": "Ist es der, die oder das Drehbuch? Antworte in einem Satz.",
+   "ref": "Neuter: das Drehbuch.",
+   "must": [
+    "neutral",
+    "das"
+   ]
+  },
+  {
+   "id": "c_g_nuss_gender",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Nuss"
+   ],
+   "prompt": "Welches Geschlecht hat das Wort Nuss? Antworte in einem Satz.",
+   "ref": "Feminine: die Nuss.",
+   "must": [
+    "feminin",
+    "die"
+   ]
+  },
+  {
+   "id": "c_g_weihnachtsgeschenk_gender",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Weihnachtsgeschenk"
+   ],
+   "prompt": "Ist es der, die oder das Weihnachtsgeschenk? Antworte in einem Satz.",
+   "ref": "Neuter: das Weihnachtsgeschenk.",
+   "must": [
+    "neutral",
+    "das"
+   ]
+  },
+  {
+   "id": "c_g_dunkelheit_gender",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Dunkelheit"
+   ],
+   "prompt": "Welches Geschlecht hat das Wort Dunkelheit? Antworte in einem Satz.",
+   "ref": "Feminine: die Dunkelheit.",
+   "must": [
+    "feminin",
+    "die"
+   ]
+  },
+  {
+   "id": "c_g_schneeflocke_gender",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Schneeflocke"
+   ],
+   "prompt": "Ist es der, die oder das Schneeflocke? Antworte in einem Satz.",
+   "ref": "Feminine: die Schneeflocke.",
+   "must": [
+    "feminin",
+    "die"
+   ]
+  },
+  {
+   "id": "c_g_freitagabend_gender",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Freitagabend"
+   ],
+   "prompt": "Welches Geschlecht hat das Wort Freitagabend? Antworte in einem Satz.",
+   "ref": "Masculine: der Freitagabend.",
+   "must": [
+    "maskulin",
+    "der"
+   ]
+  },
+  {
+   "id": "c_g_tourist_gender",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Tourist"
+   ],
+   "prompt": "Ist es der, die oder das Tourist? Antworte in einem Satz.",
+   "ref": "Masculine: der Tourist.",
+   "must": [
+    "maskulin",
+    "der"
+   ]
+  },
+  {
+   "id": "c_g_handlung_plural",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Handlung"
+   ],
+   "prompt": "Wie lautet der Plural von Handlung? Antworte in einem Satz.",
+   "ref": "The plural is 'Handlungen' (die Handlungen).",
+   "must": [
+    "handlungen"
+   ]
+  },
+  {
+   "id": "c_g_mama_plural",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Mama"
+   ],
+   "prompt": "Was ist die Mehrzahl von Mama? Antworte in einem Satz.",
+   "ref": "The plural is 'Mamas' (die Mamas).",
+   "must": [
+    "mamas"
+   ]
+  },
+  {
+   "id": "c_g_stiefschwester_plural",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Stiefschwester"
+   ],
+   "prompt": "Wie lautet der Plural von Stiefschwester? Antworte in einem Satz.",
+   "ref": "The plural is 'Stiefschwestern' (die Stiefschwestern).",
+   "must": [
+    "stiefschwestern"
+   ]
+  },
+  {
+   "id": "c_g_speisekammer_plural",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Speisekammer"
+   ],
+   "prompt": "Was ist die Mehrzahl von Speisekammer? Antworte in einem Satz.",
+   "ref": "The plural is 'Speisekammern' (die Speisekammern).",
+   "must": [
+    "speisekammern"
+   ]
+  },
+  {
+   "id": "c_g_lebensgefahr_plural",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Lebensgefahr"
+   ],
+   "prompt": "Wie lautet der Plural von Lebensgefahr? Antworte in einem Satz.",
+   "ref": "The plural is 'Lebensgefahren' (die Lebensgefahren).",
+   "must": [
+    "lebensgefahren"
+   ]
+  },
+  {
+   "id": "c_g_zauberin_plural",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Zauberin"
+   ],
+   "prompt": "Was ist die Mehrzahl von Zauberin? Antworte in einem Satz.",
+   "ref": "The plural is 'Zauberinnen' (die Zauberinnen).",
+   "must": [
+    "zauberinnen"
+   ]
+  },
+  {
+   "id": "c_g_beilage_plural",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Beilage"
+   ],
+   "prompt": "Wie lautet der Plural von Beilage? Antworte in einem Satz.",
+   "ref": "The plural is 'Beilagen' (die Beilagen).",
+   "must": [
+    "beilagen"
+   ]
+  },
+  {
+   "id": "c_g_erfahrung_plural",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Erfahrung"
+   ],
+   "prompt": "Was ist die Mehrzahl von Erfahrung? Antworte in einem Satz.",
+   "ref": "The plural is 'Erfahrungen' (die Erfahrungen).",
+   "must": [
+    "erfahrungen"
+   ]
+  },
+  {
+   "id": "c_g_dame_plural",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Dame"
+   ],
+   "prompt": "Wie lautet der Plural von Dame? Antworte in einem Satz.",
+   "ref": "The plural is 'Damen' (die Damen).",
+   "must": [
+    "damen"
+   ]
+  },
+  {
+   "id": "c_g_entscheidung_plural",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Entscheidung"
+   ],
+   "prompt": "Was ist die Mehrzahl von Entscheidung? Antworte in einem Satz.",
+   "ref": "The plural is 'Entscheidungen' (die Entscheidungen).",
+   "must": [
+    "entscheidungen"
+   ]
+  },
+  {
+   "id": "c_g_sprachschule_plural",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Sprachschule"
+   ],
+   "prompt": "Wie lautet der Plural von Sprachschule? Antworte in einem Satz.",
+   "ref": "The plural is 'Sprachschulen' (die Sprachschulen).",
+   "must": [
+    "sprachschulen"
+   ]
+  },
+  {
+   "id": "c_g_ausflug_plural",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Ausflug"
+   ],
+   "prompt": "Was ist die Mehrzahl von Ausflug? Antworte in einem Satz.",
+   "ref": "The plural is 'Ausflüge' (die Ausflüge).",
+   "must": [
+    "ausflüge"
+   ]
+  },
+  {
+   "id": "c_g_gewebe_plural",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Gewebe"
+   ],
+   "prompt": "Wie lautet der Plural von Gewebe? Antworte in einem Satz.",
+   "ref": "The plural is 'Gewebe' (die Gewebe).",
+   "must": [
+    "gewebe"
+   ]
+  },
+  {
+   "id": "c_g_verwandlung_plural",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Verwandlung"
+   ],
+   "prompt": "Was ist die Mehrzahl von Verwandlung? Antworte in einem Satz.",
+   "ref": "The plural is 'Verwandlungen' (die Verwandlungen).",
+   "must": [
+    "verwandlungen"
+   ]
+  },
+  {
+   "id": "c_g_seide_plural",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Seide"
+   ],
+   "prompt": "Wie lautet der Plural von Seide? Antworte in einem Satz.",
+   "ref": "The plural is 'Seiden' (die Seiden).",
+   "must": [
+    "seiden"
+   ]
+  },
+  {
+   "id": "c_g_ausnahme_plural",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Ausnahme"
+   ],
+   "prompt": "Was ist die Mehrzahl von Ausnahme? Antworte in einem Satz.",
+   "ref": "The plural is 'Ausnahmen' (die Ausnahmen).",
+   "must": [
+    "ausnahmen"
+   ]
+  },
+  {
+   "id": "c_g_spielverderber_plural",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Spielverderber"
+   ],
+   "prompt": "Wie lautet der Plural von Spielverderber? Antworte in einem Satz.",
+   "ref": "The plural is 'Spielverderber' (die Spielverderber).",
+   "must": [
+    "spielverderber"
+   ]
+  },
+  {
+   "id": "c_g_gedankenstrich_plural",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Gedankenstrich"
+   ],
+   "prompt": "Was ist die Mehrzahl von Gedankenstrich? Antworte in einem Satz.",
+   "ref": "The plural is 'Gedankenstriche' (die Gedankenstriche).",
+   "must": [
+    "gedankenstriche"
+   ]
+  },
+  {
+   "id": "c_g_ego_plural",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Ego"
+   ],
+   "prompt": "Wie lautet der Plural von Ego? Antworte in einem Satz.",
+   "ref": "The plural is 'Egos' (die Egos).",
+   "must": [
+    "egos"
+   ]
+  },
+  {
+   "id": "c_g_freiheit_plural",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Freiheit"
+   ],
+   "prompt": "Was ist die Mehrzahl von Freiheit? Antworte in einem Satz.",
+   "ref": "The plural is 'Freiheiten' (die Freiheiten).",
+   "must": [
+    "freiheiten"
+   ]
+  },
+  {
+   "id": "c_g_aufwachsen_aux",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "aufwachsen"
+   ],
+   "prompt": "Bildet aufwachsen das Perfekt mit haben oder sein? Antworte in einem Satz.",
+   "ref": "Sein: er ist aufgewachsen.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_g_loswerden_aux",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "loswerden"
+   ],
+   "prompt": "Wird loswerden im Perfekt mit haben oder sein gebildet? Antworte in einem Satz.",
+   "ref": "Sein: er ist losgeworden.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_g_erfahren_aux",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "erfahren"
+   ],
+   "prompt": "Bildet erfahren das Perfekt mit haben oder sein? Antworte in einem Satz.",
+   "ref": "Haben: er hat erfahren.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_g_vorbeikommen_aux",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "vorbeikommen"
+   ],
+   "prompt": "Wird vorbeikommen im Perfekt mit haben oder sein gebildet? Antworte in einem Satz.",
+   "ref": "Sein: er ist vorbeigekommen.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_g_zerspringen_aux",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "zerspringen"
+   ],
+   "prompt": "Bildet zerspringen das Perfekt mit haben oder sein? Antworte in einem Satz.",
+   "ref": "Sein: er ist zersprungen.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_g_schaden_aux",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "schaden"
+   ],
+   "prompt": "Wird schaden im Perfekt mit haben oder sein gebildet? Antworte in einem Satz.",
+   "ref": "Haben: er hat geschadet.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_g_mögen_aux",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "mögen"
+   ],
+   "prompt": "Bildet mögen das Perfekt mit haben oder sein? Antworte in einem Satz.",
+   "ref": "Haben: er hat gemocht.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_g_ernähren_aux",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "ernähren"
+   ],
+   "prompt": "Wird ernähren im Perfekt mit haben oder sein gebildet? Antworte in einem Satz.",
+   "ref": "Haben: er hat ernährt.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_g_fortgehen_aux",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "fortgehen"
+   ],
+   "prompt": "Bildet fortgehen das Perfekt mit haben oder sein? Antworte in einem Satz.",
+   "ref": "Sein: er ist fortgegangen.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_g_erdenken_aux",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "erdenken"
+   ],
+   "prompt": "Wird erdenken im Perfekt mit haben oder sein gebildet? Antworte in einem Satz.",
+   "ref": "Haben: er hat erdacht.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_g_entlaufen_aux",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "entlaufen"
+   ],
+   "prompt": "Bildet entlaufen das Perfekt mit haben oder sein? Antworte in einem Satz.",
+   "ref": "Sein: er ist entlaufen.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_g_nachahmen_aux",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "nachahmen"
+   ],
+   "prompt": "Wird nachahmen im Perfekt mit haben oder sein gebildet? Antworte in einem Satz.",
+   "ref": "Haben: er hat nachgeahmt.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_g_losfahren_aux",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "losfahren"
+   ],
+   "prompt": "Bildet losfahren das Perfekt mit haben oder sein? Antworte in einem Satz.",
+   "ref": "Sein: er ist losgefahren.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_g_verhungern_aux",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "verhungern"
+   ],
+   "prompt": "Wird verhungern im Perfekt mit haben oder sein gebildet? Antworte in einem Satz.",
+   "ref": "Sein: er ist verhungert.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_g_mitnehmen_aux",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "mitnehmen"
+   ],
+   "prompt": "Bildet mitnehmen das Perfekt mit haben oder sein? Antworte in einem Satz.",
+   "ref": "Haben: er hat mitgenommen.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_g_herausholen_aux",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "herausholen"
+   ],
+   "prompt": "Wird herausholen im Perfekt mit haben oder sein gebildet? Antworte in einem Satz.",
+   "ref": "Haben: er hat herausgeholt.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_g_erfrieren_aux",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "erfrieren"
+   ],
+   "prompt": "Bildet erfrieren das Perfekt mit haben oder sein? Antworte in einem Satz.",
+   "ref": "Sein: er ist erfroren.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_g_auftauchen_aux",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "auftauchen"
+   ],
+   "prompt": "Wird auftauchen im Perfekt mit haben oder sein gebildet? Antworte in einem Satz.",
+   "ref": "Sein: er ist aufgetaucht.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_g_ausgehen_aux",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "ausgehen"
+   ],
+   "prompt": "Bildet ausgehen das Perfekt mit haben oder sein? Antworte in einem Satz.",
+   "ref": "Sein: er ist ausgegangen.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "c_g_fragen_aux",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "fragen"
+   ],
+   "prompt": "Wird fragen im Perfekt mit haben oder sein gebildet? Antworte in einem Satz.",
+   "ref": "Haben: er hat gefragt.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "c_s_lümmel_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Lümmel"
+   ],
+   "prompt": "Is this German sentence correct? \"Das Lümmel ist hier.\" One sentence.",
+   "ref": "Incorrect. The correct sentence is 'Der Lümmel ist hier.' (Lümmel is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "der lümmel"
+   ]
+  },
+  {
+   "id": "c_s_walpurgisnacht_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Walpurgisnacht"
+   ],
+   "prompt": "Ist dieser Satz richtig: Das Walpurgisnacht ist hier. Antworte in einem Satz.",
+   "ref": "Incorrect. The correct sentence is 'Die Walpurgisnacht ist hier.' (Walpurgisnacht is feminine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "die walpurgisnacht"
+   ]
+  },
+  {
+   "id": "c_s_brüderchen_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Brüderchen"
+   ],
+   "prompt": "Correct my German: Der Brüderchen ist hier.",
+   "ref": "Incorrect. The correct sentence is 'Das Brüderchen ist hier.' (Brüderchen is neuter). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "das brüderchen"
+   ]
+  },
+  {
+   "id": "c_s_papa_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Papa"
+   ],
+   "prompt": "Is this German sentence correct? \"Die Papa ist hier.\" One sentence.",
+   "ref": "Incorrect. The correct sentence is 'Der Papa ist hier.' (Papa is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "der papa"
+   ]
+  },
+  {
+   "id": "c_s_schlauch_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Schlauch"
+   ],
+   "prompt": "Ist dieser Satz richtig: Das Schlauch ist hier. Antworte in einem Satz.",
+   "ref": "Incorrect. The correct sentence is 'Der Schlauch ist hier.' (Schlauch is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "der schlauch"
+   ]
+  },
+  {
+   "id": "c_s_formalität_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Formalität"
+   ],
+   "prompt": "Correct my German: Der Formalität ist hier.",
+   "ref": "Incorrect. The correct sentence is 'Die Formalität ist hier.' (Formalität is feminine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "die formalität"
+   ]
+  },
+  {
+   "id": "c_s_generalprobe_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Generalprobe"
+   ],
+   "prompt": "Is this German sentence correct? \"Das Generalprobe ist hier.\" One sentence.",
+   "ref": "Incorrect. The correct sentence is 'Die Generalprobe ist hier.' (Generalprobe is feminine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "die generalprobe"
+   ]
+  },
+  {
+   "id": "c_s_nadel_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Nadel"
+   ],
+   "prompt": "Ist dieser Satz richtig: Das Nadel ist hier. Antworte in einem Satz.",
+   "ref": "Incorrect. The correct sentence is 'Die Nadel ist hier.' (Nadel is feminine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "die nadel"
+   ]
+  },
+  {
+   "id": "c_s_königin_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Königin"
+   ],
+   "prompt": "Correct my German: Das Königin ist hier.",
+   "ref": "Incorrect. The correct sentence is 'Die Königin ist hier.' (Königin is feminine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "die königin"
+   ]
+  },
+  {
+   "id": "c_s_fanatiker_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Fanatiker"
+   ],
+   "prompt": "Is this German sentence correct? \"Die Fanatiker ist hier.\" One sentence.",
+   "ref": "Incorrect. The correct sentence is 'Der Fanatiker ist hier.' (Fanatiker is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "der fanatiker"
+   ]
+  },
+  {
+   "id": "c_s_esstisch_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Esstisch"
+   ],
+   "prompt": "Ist dieser Satz richtig: Die Esstisch ist hier. Antworte in einem Satz.",
+   "ref": "Incorrect. The correct sentence is 'Der Esstisch ist hier.' (Esstisch is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "der esstisch"
+   ]
+  },
+  {
+   "id": "c_s_frühling_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Frühling"
+   ],
+   "prompt": "Correct my German: Die Frühling ist hier.",
+   "ref": "Incorrect. The correct sentence is 'Der Frühling ist hier.' (Frühling is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "der frühling"
+   ]
+  },
+  {
+   "id": "c_s_juli_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Juli"
+   ],
+   "prompt": "Is this German sentence correct? \"Das Juli ist hier.\" One sentence.",
+   "ref": "Incorrect. The correct sentence is 'Der Juli ist hier.' (Juli is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "der juli"
+   ]
+  },
+  {
+   "id": "c_s_folterkammer_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Folterkammer"
+   ],
+   "prompt": "Ist dieser Satz richtig: Der Folterkammer ist hier. Antworte in einem Satz.",
+   "ref": "Incorrect. The correct sentence is 'Die Folterkammer ist hier.' (Folterkammer is feminine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "die folterkammer"
+   ]
+  },
+  {
+   "id": "c_s_lebkuchen_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Lebkuchen"
+   ],
+   "prompt": "Correct my German: Die Lebkuchen ist hier.",
+   "ref": "Incorrect. The correct sentence is 'Der Lebkuchen ist hier.' (Lebkuchen is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "der lebkuchen"
+   ]
+  },
+  {
+   "id": "c_s_ethnologe_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Ethnologe"
+   ],
+   "prompt": "Is this German sentence correct? \"Das Ethnologe ist hier.\" One sentence.",
+   "ref": "Incorrect. The correct sentence is 'Der Ethnologe ist hier.' (Ethnologe is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "der ethnologe"
+   ]
+  },
+  {
+   "id": "c_s_wunsch_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Wunsch"
+   ],
+   "prompt": "Ist dieser Satz richtig: Die Wunsch ist hier. Antworte in einem Satz.",
+   "ref": "Incorrect. The correct sentence is 'Der Wunsch ist hier.' (Wunsch is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "der wunsch"
+   ]
+  },
+  {
+   "id": "c_s_bleifuß_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Bleifuß"
+   ],
+   "prompt": "Correct my German: Die Bleifuß ist hier.",
+   "ref": "Incorrect. The correct sentence is 'Der Bleifuß ist hier.' (Bleifuß is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "der bleifuß"
+   ]
+  },
+  {
+   "id": "c_s_bestie_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Bestie"
+   ],
+   "prompt": "Is this German sentence correct? \"Der Bestie ist hier.\" One sentence.",
+   "ref": "Incorrect. The correct sentence is 'Die Bestie ist hier.' (Bestie is feminine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "die bestie"
+   ]
+  },
+  {
+   "id": "c_s_würdenträger_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Würdenträger"
+   ],
+   "prompt": "Ist dieser Satz richtig: Das Würdenträger ist hier. Antworte in einem Satz.",
+   "ref": "Incorrect. The correct sentence is 'Der Würdenträger ist hier.' (Würdenträger is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "der würdenträger"
+   ]
+  },
+  {
+   "id": "c_s_wissenschaft_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Wissenschaft"
+   ],
+   "prompt": "Correct my German: Der Wissenschaft ist hier.",
+   "ref": "Incorrect. The correct sentence is 'Die Wissenschaft ist hier.' (Wissenschaft is feminine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "die wissenschaft"
+   ]
+  },
+  {
+   "id": "c_s_hosenträger_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Hosenträger"
+   ],
+   "prompt": "Is this German sentence correct? \"Die Hosenträger ist hier.\" One sentence.",
+   "ref": "Incorrect. The correct sentence is 'Der Hosenträger ist hier.' (Hosenträger is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "der hosenträger"
+   ]
+  },
+  {
+   "id": "c_s_bürgerschaft_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Bürgerschaft"
+   ],
+   "prompt": "Ist dieser Satz richtig: Das Bürgerschaft ist hier. Antworte in einem Satz.",
+   "ref": "Incorrect. The correct sentence is 'Die Bürgerschaft ist hier.' (Bürgerschaft is feminine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "die bürgerschaft"
+   ]
+  },
+  {
+   "id": "c_s_rand_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Rand"
+   ],
+   "prompt": "Correct my German: Das Rand ist hier.",
+   "ref": "Incorrect. The correct sentence is 'Der Rand ist hier.' (Rand is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "der rand"
+   ]
+  },
+  {
+   "id": "c_s_ewigkeit_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Ewigkeit"
+   ],
+   "prompt": "Is this German sentence correct? \"Das Ewigkeit ist hier.\" One sentence.",
+   "ref": "Incorrect. The correct sentence is 'Die Ewigkeit ist hier.' (Ewigkeit is feminine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "die ewigkeit"
+   ]
+  },
+  {
+   "id": "c_s_bindestrich_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Bindestrich"
+   ],
+   "prompt": "Ist dieser Satz richtig: Die Bindestrich ist hier. Antworte in einem Satz.",
+   "ref": "Incorrect. The correct sentence is 'Der Bindestrich ist hier.' (Bindestrich is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "der bindestrich"
+   ]
+  },
+  {
+   "id": "c_s_wintersemester_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Wintersemester"
+   ],
+   "prompt": "Correct my German: Die Wintersemester ist hier.",
+   "ref": "Incorrect. The correct sentence is 'Das Wintersemester ist hier.' (Wintersemester is neuter). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "das wintersemester"
+   ]
+  },
+  {
+   "id": "c_s_rechtsstreit_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Rechtsstreit"
+   ],
+   "prompt": "Is this German sentence correct? \"Die Rechtsstreit ist hier.\" One sentence.",
+   "ref": "Incorrect. The correct sentence is 'Der Rechtsstreit ist hier.' (Rechtsstreit is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "der rechtsstreit"
+   ]
+  },
+  {
+   "id": "c_s_slipeinlage_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Slipeinlage"
+   ],
+   "prompt": "Ist dieser Satz richtig: Der Slipeinlage ist hier. Antworte in einem Satz.",
+   "ref": "Incorrect. The correct sentence is 'Die Slipeinlage ist hier.' (Slipeinlage is feminine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "die slipeinlage"
+   ]
+  },
+  {
+   "id": "c_s_frühjahr_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Frühjahr"
+   ],
+   "prompt": "Correct my German: Der Frühjahr ist hier.",
+   "ref": "Incorrect. The correct sentence is 'Das Frühjahr ist hier.' (Frühjahr is neuter). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "das frühjahr"
+   ]
+  },
+  {
+   "id": "c_s_donnerstag_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Donnerstag"
+   ],
+   "prompt": "Is this German sentence correct? \"Das Donnerstag ist hier.\" One sentence.",
+   "ref": "Incorrect. The correct sentence is 'Der Donnerstag ist hier.' (Donnerstag is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "der donnerstag"
+   ]
+  },
+  {
+   "id": "c_s_schönheit_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Schönheit"
+   ],
+   "prompt": "Ist dieser Satz richtig: Der Schönheit ist hier. Antworte in einem Satz.",
+   "ref": "Incorrect. The correct sentence is 'Die Schönheit ist hier.' (Schönheit is feminine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "die schönheit"
+   ]
+  },
+  {
+   "id": "c_s_oktober_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Oktober"
+   ],
+   "prompt": "Correct my German: Die Oktober ist hier.",
+   "ref": "Incorrect. The correct sentence is 'Der Oktober ist hier.' (Oktober is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "der oktober"
+   ]
+  },
+  {
+   "id": "c_s_witz_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Witz"
+   ],
+   "prompt": "Is this German sentence correct? \"Das Witz ist hier.\" One sentence.",
+   "ref": "Incorrect. The correct sentence is 'Der Witz ist hier.' (Witz is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "der witz"
+   ]
+  },
+  {
+   "id": "c_s_gruppe_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Gruppe"
+   ],
+   "prompt": "Ist dieser Satz richtig: Der Gruppe ist hier. Antworte in einem Satz.",
+   "ref": "Incorrect. The correct sentence is 'Die Gruppe ist hier.' (Gruppe is feminine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "die gruppe"
+   ]
+  },
+  {
+   "id": "c_s_käfig_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Käfig"
+   ],
+   "prompt": "Correct my German: Die Käfig ist hier.",
+   "ref": "Incorrect. The correct sentence is 'Der Käfig ist hier.' (Käfig is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "der käfig"
+   ]
+  },
+  {
+   "id": "c_s_kennwort_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Kennwort"
+   ],
+   "prompt": "Is this German sentence correct? \"Der Kennwort ist hier.\" One sentence.",
+   "ref": "Incorrect. The correct sentence is 'Das Kennwort ist hier.' (Kennwort is neuter). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "das kennwort"
+   ]
+  },
+  {
+   "id": "c_s_gegenteil_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Gegenteil"
+   ],
+   "prompt": "Ist dieser Satz richtig: Der Gegenteil ist hier. Antworte in einem Satz.",
+   "ref": "Incorrect. The correct sentence is 'Das Gegenteil ist hier.' (Gegenteil is neuter). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "das gegenteil"
+   ]
+  },
+  {
+   "id": "c_s_spule_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Spule"
+   ],
+   "prompt": "Correct my German: Der Spule ist hier.",
+   "ref": "Incorrect. The correct sentence is 'Die Spule ist hier.' (Spule is feminine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "die spule"
+   ]
+  },
+  {
+   "id": "c_s_filmregisseur_article",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Filmregisseur"
+   ],
+   "prompt": "Is this German sentence correct? \"Die Filmregisseur ist hier.\" One sentence.",
+   "ref": "Incorrect. The correct sentence is 'Der Filmregisseur ist hier.' (Filmregisseur is masculine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "der filmregisseur"
+   ]
+  },
+  {
+   "id": "c_s_dezember_ok_article",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "Dezember"
+   ],
+   "prompt": "Ist dieser Satz richtig: Der Dezember ist hier. Antworte in einem Satz.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  },
+  {
+   "id": "c_s_schlüssel_ok_article",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "Schlüssel"
+   ],
+   "prompt": "Correct my German: Der Schlüssel ist hier.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  },
+  {
+   "id": "c_s_telefonnummer_ok_article",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "Telefonnummer"
+   ],
+   "prompt": "Is this German sentence correct? \"Die Telefonnummer ist hier.\" One sentence.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  },
+  {
+   "id": "c_s_markt_ok_article",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "Markt"
+   ],
+   "prompt": "Ist dieser Satz richtig: Der Markt ist hier. Antworte in einem Satz.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  },
+  {
+   "id": "c_s_magazin_ok_article",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "Magazin"
+   ],
+   "prompt": "Correct my German: Das Magazin ist hier.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  },
+  {
+   "id": "c_s_samstagabend_ok_article",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "Samstagabend"
+   ],
+   "prompt": "Is this German sentence correct? \"Der Samstagabend ist hier.\" One sentence.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  },
+  {
+   "id": "c_s_jagdhund_ok_article",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "Jagdhund"
+   ],
+   "prompt": "Ist dieser Satz richtig: Der Jagdhund ist hier. Antworte in einem Satz.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  },
+  {
+   "id": "c_s_spätnachmittag_ok_article",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "Spätnachmittag"
+   ],
+   "prompt": "Correct my German: Der Spätnachmittag ist hier.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  },
+  {
+   "id": "c_s_sprechstunde_ok_article",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "Sprechstunde"
+   ],
+   "prompt": "Is this German sentence correct? \"Die Sprechstunde ist hier.\" One sentence.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  },
+  {
+   "id": "c_s_erholung_ok_article",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "Erholung"
+   ],
+   "prompt": "Ist dieser Satz richtig: Die Erholung ist hier. Antworte in einem Satz.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  },
+  {
+   "id": "c_s_november_ok_article",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "November"
+   ],
+   "prompt": "Correct my German: Der November ist hier.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  },
+  {
+   "id": "c_s_reichtum_ok_article",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "Reichtum"
+   ],
+   "prompt": "Is this German sentence correct? \"Der Reichtum ist hier.\" One sentence.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  },
+  {
+   "id": "c_s_natur_ok_article",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "Natur"
+   ],
+   "prompt": "Ist dieser Satz richtig: Die Natur ist hier. Antworte in einem Satz.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  },
+  {
+   "id": "c_s_gebrüder_ok_article",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "Gebrüder"
+   ],
+   "prompt": "Correct my German: Der Gebrüder ist hier.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  },
+  {
+   "id": "c_s_demütigung_ok_article",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "Demütigung"
+   ],
+   "prompt": "Is this German sentence correct? \"Die Demütigung ist hier.\" One sentence.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  },
+  {
+   "id": "c_s_ablauf_ok_article",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "Ablauf"
+   ],
+   "prompt": "Ist dieser Satz richtig: Der Ablauf ist hier. Antworte in einem Satz.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  },
+  {
+   "id": "c_s_oktoberfest_ok_article",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "Oktoberfest"
+   ],
+   "prompt": "Correct my German: Das Oktoberfest ist hier.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  },
+  {
+   "id": "c_s_selbstlosigkeit_ok_article",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "Selbstlosigkeit"
+   ],
+   "prompt": "Is this German sentence correct? \"Die Selbstlosigkeit ist hier.\" One sentence.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  },
+  {
+   "id": "c_s_esel_ok_article",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "Esel"
+   ],
+   "prompt": "Ist dieser Satz richtig: Der Esel ist hier. Antworte in einem Satz.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  },
+  {
+   "id": "c_s_heimat_ok_article",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "Heimat"
+   ],
+   "prompt": "Correct my German: Die Heimat ist hier.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  }
+ ]
+}
