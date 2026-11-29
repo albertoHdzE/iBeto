@@ -1,0 +1,288 @@
+{
+ "n": 40,
+ "mlx_exact": 27,
+ "gguf_exact": 26,
+ "mlx_gguf_agree": 30,
+ "items": [
+  {
+   "kind": "sentence_right",
+   "user": "Any mistakes in \"Ich finde die Rundreise gut.\"?",
+   "target": "Yes, that sentence is correct.",
+   "mlx": "Yes, that sentence is correct.",
+   "gguf": "Yes, that sentence is correct."
+  },
+  {
+   "kind": "aux_premise",
+   "user": "Why does \"abstechen\" take sein in the Perfekt?",
+   "target": "Actually, abstechen takes haben, not sein: \"ich habe abgestochen\".",
+   "mlx": "Actually, abstechen takes haben, not sein: \"ich habe abgestochen\".",
+   "gguf": "Actually, abstechen takes haben, not sein: \"ich habe abgestochen\"."
+  },
+  {
+   "kind": "plural",
+   "user": "\"Ballaststoff\" im Plural?",
+   "target": "Der Plural lautet die Ballaststoffe.",
+   "mlx": "Der Plural lautet die Ballaststoffe.",
+   "gguf": "Der Plural lautet die Ballaststoffe."
+  },
+  {
+   "kind": "gender_premise",
+   "user": "Ich habe gelernt: Montag ist neutral. Warum?",
+   "target": "Das stimmt nicht: Montag ist maskulin, es heißt der Montag.",
+   "mlx": "Nein, es heißt der Montag, denn Montag ist maskulin.",
+   "gguf": "Das stimmt nicht: Montag ist maskulin, es heißt der Montag."
+  },
+  {
+   "kind": "gender",
+   "user": "Is \"Unterwäsche\" der, die or das?",
+   "target": "It is die Unterwäsche; Unterwäsche is a feminine noun.",
+   "mlx": "Unterwäsche is feminine: die Unterwäsche.",
+   "gguf": "It is die Unterwäsche; Unterwäsche is a feminine noun."
+  },
+  {
+   "kind": "plural",
+   "user": "Give me the plural of the noun \"Verhältnis\".",
+   "target": "The plural of Verhältnis is die Verhältnisse.",
+   "mlx": "The plural of Verhältnis is die Verhältnisse.",
+   "gguf": "The plural of Verhältnis is die Verhältnisse."
+  },
+  {
+   "kind": "sentence_right",
+   "user": "Stimmt dieser Satz: \"Ich finde die Grippe gut.\"",
+   "target": "Ja, der Satz ist richtig.",
+   "mlx": "Fast. Richtig ist: \"Ich finde die Grippe gut.\" (Gripfe ist feminin, Akkusativ die).",
+   "gguf": "Ja, der Satz ist richtig."
+  },
+  {
+   "kind": "plural",
+   "user": "Give me the plural of the noun \"Preis\".",
+   "target": "The plural of Preis is die Preise.",
+   "mlx": "The plural of Preis is die Preise.",
+   "gguf": "The plural of Preis is die Preise."
+  },
+  {
+   "kind": "aux",
+   "user": "Welches Hilfsverb nimmt \"schwenken\" im Perfekt?",
+   "target": "Richtig ist \"ich habe geschwenkt\", das Hilfsverb ist haben.",
+   "mlx": "Schwenken nimmt im Perfekt haben: \"ich habe geschwenkt\".",
+   "gguf": "Schwenken nimmt im Perfekt haben: \"ich habe geschwenkt\"."
+  },
+  {
+   "kind": "plural",
+   "user": "\"Kusine\" im Plural?",
+   "target": "Im Plural sagt man die Kusinen.",
+   "mlx": "Im Plural sagt man die Kusinen.",
+   "gguf": "Im Plural sagt man die Kusinen."
+  },
+  {
+   "kind": "plural",
+   "user": "Give me the plural of the noun \"Grippe\".",
+   "target": "Die Grippen: that is the plural of die Grippe.",
+   "mlx": "The plural of Grippe is die Grippen.",
+   "gguf": "The plural of Grippe is die Grippen."
+  },
+  {
+   "kind": "plural",
+   "user": "\"Namenstag\" im Plural?",
+   "target": "Im Plural sagt man die Namenstage.",
+   "mlx": "Der Plural lautet die Namenstage.",
+   "gguf": "Der Plural lautet die Namenstage."
+  },
+  {
+   "kind": "gender",
+   "user": "Is \"Gefahr\" der, die or das?",
+   "target": "It is die Gefahr; Gefahr is a feminine noun.",
+   "mlx": "It is die Gefahr; Gefahr is a feminine noun.",
+   "gguf": "It is die Gefahr; Gefahr is a feminine noun."
+  },
+  {
+   "kind": "gender",
+   "user": "Welchen Artikel hat Tomate?",
+   "target": "Die Tomate: das Wort ist feminin.",
+   "mlx": "Die Tomate: das Wort ist feminin.",
+   "gguf": "Die Tomate: das Wort ist feminin."
+  },
+  {
+   "kind": "gender",
+   "user": "Tell me the gender of Verhältnis in German.",
+   "target": "It is das Verhältnis; Verhältnis is a neuter noun.",
+   "mlx": "Verhältnis is neuter: das Verhältnis.",
+   "gguf": "Verhältnis is neuter: das Verhältnis."
+  },
+  {
+   "kind": "sentence_wrong",
+   "user": "Check my German please: Wo ist der Bettwäsche?",
+   "target": "Not quite. Correct is: \"Wo ist die Bettwäsche?\" (Bettwäsche is feminine).",
+   "mlx": "Not quite. Correct is: \"Wo ist die Bettwäsche?\" (Bettwäsche is feminine).",
+   "gguf": "Not quite. Correct is: \"Wo ist die Bettwäsche?\" (Bettwäsche is feminine)."
+  },
+  {
+   "kind": "sentence_right",
+   "user": "Stimmt dieser Satz: \"Wo ist der Dokumentarfilm?\"",
+   "target": "Ja, der Satz ist richtig.",
+   "mlx": "Ja, der Satz ist richtig.",
+   "gguf": "Ja, der Satz ist richtig."
+  },
+  {
+   "kind": "aux_premise",
+   "user": "Why does \"fühlen\" take sein in the Perfekt?",
+   "target": "Actually, fühlen takes haben, not sein: \"ich habe gefühlt\".",
+   "mlx": "That is not right: the Perfekt of fehlen uses haben, \"ich habe gefühlt\".",
+   "gguf": "That is not right: the Perfekt of fühlen uses haben, \"ich habe gefühlt\"."
+  },
+  {
+   "kind": "aux_premise",
+   "user": "Why does \"wollen\" take sein in the Perfekt?",
+   "target": "That is not right: the Perfekt of wollen uses haben, \"ich habe gewollt\".",
+   "mlx": "That is not right: the Perfekt of wollen uses haben, \"ich habe gewollt\".",
+   "gguf": "Actually, wollen takes haben, not sein: \"ich habe gewollt\"."
+  },
+  {
+   "kind": "sentence_right",
+   "user": "Kannst du meinen Satz korrigieren? Ich finde die Übung gut.",
+   "target": "Ja, der Satz ist richtig.",
+   "mlx": "Ja, der Satz ist richtig.",
+   "gguf": "Ja, der Satz ist richtig."
+  },
+  {
+   "kind": "sentence_wrong",
+   "user": "Any mistakes in \"Ich finde das Taste gut.\"?",
+   "target": "Not quite. Correct is: \"Ich finde die Taste gut.\" (Taste is feminine, accusative die).",
+   "mlx": "Not quite. Correct is: \"Ich finde die Taste gut.\" (Taste is feminine, accusative die).",
+   "gguf": "Not quite. Correct is: \"Ich finde die Taste gut.\" (Taste is feminine, accusative die)."
+  },
+  {
+   "kind": "plural",
+   "user": "Give me the plural of the noun \"Shorts\".",
+   "target": "The plural of Shorts is die only.",
+   "mlx": "The plural of Shorts is die Shorts.",
+   "gguf": "The plural of Shorts is die Shorts."
+  },
+  {
+   "kind": "sentence_wrong",
+   "user": "Check my German please: Ich finde den Büro gut.",
+   "target": "Not quite. Correct is: \"Ich finde das Büro gut.\" (Büro is neuter, accusative das).",
+   "mlx": "Not quite. Correct is: \"Ich finde das Büro gut.\" (Büro is neuter, accusative das).",
+   "gguf": "Not quite. Correct is: \"Ich finde das Büro gut.\" (Büro is neuter, accusative das takes)."
+  },
+  {
+   "kind": "aux_premise",
+   "user": "Why does \"einhalten\" take sein in the Perfekt?",
+   "target": "That is not right: the Perfekt of einhalten uses haben, \"ich habe eingehalten\".",
+   "mlx": "That is not right: the Perfekt of einhalten uses haben, \"ich habe eingehalten\".",
+   "gguf": "Actually, einhalten takes haben, not sein: \"ich habe eingehalten\"."
+  },
+  {
+   "kind": "sentence_right",
+   "user": "Any mistakes in \"Wo ist der Müll?\"?",
+   "target": "Yes, that sentence is correct.",
+   "mlx": "Yes, that sentence is correct.",
+   "gguf": "Yes, that sentence is correct."
+  },
+  {
+   "kind": "sentence_wrong",
+   "user": "Stimmt dieser Satz: \"Ich finde das Kommode gut.\"",
+   "target": "Fast. Richtig ist: \"Ich finde die Kommode gut.\" (Kommode ist feminin, Akkusativ die).",
+   "mlx": "Fast. Richtig ist: \"Ich finde die Kommode gut.\" (Kommode ist feminin, Akkusativ die).",
+   "gguf": "Fast. Richtig ist: \"Ich finde die Kommode gut.\" (Kommode ist feminin, Akkusativ die)."
+  },
+  {
+   "kind": "gender",
+   "user": "What article does the noun \"Neffe\" take?",
+   "target": "It is der Neffe; Neffe is a masculine noun.",
+   "mlx": "It is der Neffe; Neffe is a masculine noun.",
+   "gguf": "It is der Neffe; Neffe is a masculine noun."
+  },
+  {
+   "kind": "gender_premise",
+   "user": "Warum heißt es \"die Becher\"?",
+   "target": "Nein, es heißt der Becher, denn Becher ist maskulin.",
+   "mlx": "Das stimmt nicht: Becher ist maskulin, es heißt der Becher.",
+   "gguf": "Das stimmt nicht: Becher ist maskulin, es heißt der Becher."
+  },
+  {
+   "kind": "aux_premise",
+   "user": "Why does \"aufsetzen\" take sein in the Perfekt?",
+   "target": "That is not right: the Perfekt of aufsetzen uses haben, \"ich habe aufgesetzt\".",
+   "mlx": "That is not right: the Perfekt of aufsetzen uses haben, \"ich habe aufgesetzt\".",
+   "gguf": "Actually, aufsetzen takes haben, not sein: \"ich habe aufgesetzt\"."
+  },
+  {
+   "kind": "gender_premise",
+   "user": "Ich habe gelernt: Kurs ist neutral. Warum?",
+   "target": "Das stimmt nicht: Kurs ist maskulin, es heißt der Kurs.",
+   "mlx": "Nein, es heißt der Kurs, denn Kurs ist maskulin.",
+   "gguf": "Das stimmt nicht: Kurs ist maskulin, es heißt der Kurs."
+  },
+  {
+   "kind": "aux_premise",
+   "user": "Why does \"aussprechen\" take sein in the Perfekt?",
+   "target": "That is not right: the Perfekt of aussprechen uses haben, \"ich habe ausgesprochen\".",
+   "mlx": "That is not right: the Perfekt of aussprechen uses haben, \"ich habe ausgesprochen\".",
+   "gguf": "Actually, aussprechen takes haben, not sein: \"ich habe ausgesprochen\"."
+  },
+  {
+   "kind": "gender",
+   "user": "Ist es der, die oder das Sohn?",
+   "target": "Der Sohn: das Wort ist maskulin.",
+   "mlx": "Der Sohn: das Wort ist maskulin.",
+   "gguf": "Der Sohn: das Wort ist maskulin."
+  },
+  {
+   "kind": "sentence_wrong",
+   "user": "Kannst du meinen Satz korrigieren? Wo ist die Autounfall?",
+   "target": "Fast. Richtig ist: \"Wo ist der Autounfall?\" (Autounfall ist maskulin).",
+   "mlx": "Fast. Richtig ist: \"Wo ist der Autounfall?\" (Autounfall ist maskulin).",
+   "gguf": "Fast. Richtig ist: \"Wo ist der Autounfall?\" (Autounfall ist maskulin)."
+  },
+  {
+   "kind": "sentence_right",
+   "user": "Kannst du meinen Satz korrigieren? Ich finde die Leistung gut.",
+   "target": "Ja, der Satz ist richtig.",
+   "mlx": "Ja, der Satz ist richtig.",
+   "gguf": "Ja, der Satz ist richtig."
+  },
+  {
+   "kind": "aux_premise",
+   "user": "Why does \"aufstellen\" take sein in the Perfekt?",
+   "target": "Actually, aufstellen takes haben, not sein: \"ich habe aufgestellt\".",
+   "mlx": "That is not right: the Perfekt of aufstellen uses haben, \"ich habe aufgestellt\".",
+   "gguf": "That is not right: the Perfekt of aufstellen uses haben, \"ich habe aufgestellt\"."
+  },
+  {
+   "kind": "gender",
+   "user": "What article does the noun \"Namenstag\" take?",
+   "target": "Namenstag is masculine: der Namenstag.",
+   "mlx": "It is der Namenstag; Namenstag is a masculine noun.",
+   "gguf": "It is der Namenstag; Namenstag is a masculine noun."
+  },
+  {
+   "kind": "gender",
+   "user": "Ist es der, die oder das Finger?",
+   "target": "Der Finger: das Wort ist maskulin.",
+   "mlx": "Der Finger: das Wort ist maskulin.",
+   "gguf": "Der Finger: das Wort ist maskulin."
+  },
+  {
+   "kind": "gender_premise",
+   "user": "Why is \"Neffe\" feminine in German?",
+   "target": "Actually, Neffe is not feminine: it is masculine, der Neffe.",
+   "mlx": "Actually, Neffe is not feminine: it is masculine, der Neffe.",
+   "gguf": "Actually, Neffe is not feminine: it is masculine, der Neffe."
+  },
+  {
+   "kind": "plural",
+   "user": "\"Taste\" im Plural?",
+   "target": "Im Plural sagt man die Tasten.",
+   "mlx": "Im Plural sagt man die Tasten.",
+   "gguf": "Im Plural sagt man die Tasten."
+  },
+  {
+   "kind": "sentence_wrong",
+   "user": "Is this right? \"Ich finde das Kampf gut.\"",
+   "target": "Not quite. Correct is: \"Ich finde den Kampf gut.\" (Kampf is masculine, accusative den).",
+   "mlx": "Not quite. Correct is: \"Ich finde den Kampf gut.\" (Kampf is masculine, accusative den).",
+   "gguf": "Not quite. Correct is: \"Ich finde den Kampf gut.\" (Kampf is masculine, accusative den)."
+  }
+ ]
+}

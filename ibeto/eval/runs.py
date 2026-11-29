@@ -13,6 +13,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 DATA = REPO / "docs" / "research" / "data"
 EVAL_DATA = REPO / "llm-evaluation" / "data"
+FT_DATA = REPO / "llm-finetuning" / "data"
 
 
 def sha256(path: Path) -> str:

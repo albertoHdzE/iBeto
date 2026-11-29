@@ -41,18 +41,21 @@ def prose_numbers_missing(nb) -> list[str]:
     return missing
 
 
-def main(only: list[str]) -> None:
-    builders = sorted(HERE.glob("build_nb*.py"))
+def main(only: list[str], scripts: Path = HERE) -> None:
+    """scripts: a series' builder folder (llm-evaluation/scripts or llm-finetuning/scripts)."""
+    nb_dir = scripts.parent / "notebooks"
+    sys.path.insert(0, str(HERE))       # _nb lives here; the other series' builders import it
+    builders = sorted(scripts.glob("build_nb*.py"))
     bad = 0
     for b in builders:
         num = b.stem.replace("build_nb", "")
         if only and num not in only:
             continue
         runpy.run_path(str(b), run_name="__main__")
-        path = next(NB_DIR.glob(f"{num}-*.ipynb"))
+        path = next(nb_dir.glob(f"{num}-*.ipynb"))
         nb = nbformat.read(path, as_version=4)
         NotebookClient(nb, timeout=600, kernel_name="python3",
-                       resources={"metadata": {"path": str(NB_DIR)}}).execute()
+                       resources={"metadata": {"path": str(nb_dir)}}).execute()
         nbformat.write(nb, path)
         miss = prose_numbers_missing(nb)
         print(f"{path.name}: executed; prose numbers not found in outputs: {miss or 'none'}")

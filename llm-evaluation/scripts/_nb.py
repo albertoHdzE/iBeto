@@ -12,8 +12,8 @@ NB_DIR = ROOT / "notebooks"
 
 
 class Notebook:
-    def __init__(self, filename: str):
-        self.path = NB_DIR / filename
+    def __init__(self, filename: str, nb_dir: Path = NB_DIR):
+        self.path = nb_dir / filename
         self.cells: list[dict] = []
 
     def md(self, text: str) -> None:
@@ -26,7 +26,7 @@ class Notebook:
                            "outputs": [], "source": textwrap.dedent(text).strip("\n")})
 
     def save(self) -> Path:
-        NB_DIR.mkdir(parents=True, exist_ok=True)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
         nb = {"cells": self.cells, "nbformat": 4, "nbformat_minor": 5,
               "metadata": {"kernelspec": {"display_name": "Python 3 (iBeto eval)",
                                           "language": "python", "name": "python3"},
@@ -50,8 +50,18 @@ BADGES = """
 """
 
 
+# the two series that share these helpers: (theory row, builder folder)
+SERIES = {
+    "eva": ("learning project, EVA track: {lessons} (Shankar & Husain, *Evals for AI Engineers*)",
+            "llm-evaluation/scripts"),
+    "ft": ("learning project, FT track: {lessons} (Raschka, *Build a LLM (From Scratch)*; Alammar & "
+           "Grootendorst, *Hands-On LLMs*; papers cited inline)", "llm-finetuning/scripts"),
+}
+
+
 def header(nb: Notebook, number: str, title: str, question: str, lessons: str, minutes: str,
-           builder: str) -> None:
+           builder: str, series: str = "eva") -> None:
+    theory, folder = SERIES[series]
     nb.md(textwrap.dedent(f"""
     # {number} — {title}
 
@@ -59,9 +69,9 @@ def header(nb: Notebook, number: str, title: str, question: str, lessons: str, m
 
     | | |
     |---|---|
-    | theory | learning project, EVA track: {lessons} (Shankar & Husain, *Evals for AI Engineers*) |
+    | theory | {theory.format(lessons=lessons)} |
     | the app | iBeto, an offline language tutor running a 3-billion-parameter model on a phone |
-    | builder (edit this, not the notebook) | `llm-evaluation/scripts/{builder}` |
+    | builder (edit this, not the notebook) | `{folder}/{builder}` |
     | reading time | {minutes} |
     """) + BADGES)
 
@@ -73,7 +83,7 @@ from collections import Counter
 import numpy as np, pandas as pd, matplotlib.pyplot as plt
 from IPython.display import display, Markdown
 from ibeto.eval import metrics as M
-from ibeto.eval.runs import DATA, EVAL_DATA, REPO, load, load_bench, rows, sha256
+from ibeto.eval.runs import DATA, EVAL_DATA, FT_DATA, REPO, load, load_bench, rows, sha256
 
 plt.rcParams.update({"figure.dpi": 110, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.grid": True, "grid.alpha": 0.25, "font.size": 10})

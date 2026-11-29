@@ -1,0 +1,29 @@
+{
+ "base-Q4_K_M.gguf": {
+  "bytes": 1942564512,
+  "sha256": "bcc78b9b25450101d1ad90d4b9a264e1bac892f534dfb76066f4eec792fdf023"
+ },
+ "base-bf16.gguf": {
+  "bytes": 6388576192,
+  "sha256": "ccfac513261276720420bf6039f021c9102f55d3c23cebe5c88e0066b74dcb8d"
+ },
+ "ft-lr1e-5-it550-Q4_K_M.gguf": {
+  "bytes": 1942564448,
+  "sha256": "e43a9fb9dff45f445696fa3dfed0ee917f7ab9987c4259e62aa17611cced402d"
+ },
+ "ft-lr1e-5-it550-bf16.gguf": {
+  "bytes": 6388576128,
+  "sha256": "4def22e2491a733adf8336928174cd8a1837add8636db7515890625cb1432c7c"
+ },
+ "ibeto-de-ft1-Q4_K_M.gguf": {
+  "bytes": 1942564448,
+  "sha256": "938de4d8ec928d138f49e4af457b81b4f249c2b740e4ccc069ac53c19bbf0a76"
+ },
+ "ibeto-de-ft1-bf16.gguf": {
+  "bytes": 6388576128,
+  "sha256": "84a51d97e16fdb8b42658dc56f029bf914189dfece007ea396c9466c337296ad"
+ },
+ "community:granite-4.0-h-micro-Q4_K_M.gguf": {
+  "bytes": 1942564064
+ }
+}
