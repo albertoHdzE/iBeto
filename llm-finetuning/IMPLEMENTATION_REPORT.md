@@ -451,8 +451,9 @@ Verified by sha256 before and after (`shasum -c`). Unchanged:
   items: the task-v2 controls, the audit-screen hits and the parity disagreements.
 
 **Scratch state:** `/tmp` was cleared overnight. The migrated pack and the data-v2 build are
-reproducible with `python -m ibeto.packs.migrate` and `scripts/make_sft_data.py`. Nothing was
-committed; the working tree holds all the changes.
+reproducible with `python -m ibeto.packs.migrate` and `scripts/make_sft_data.py`. (2026-11-28: nothing
+committed. 2026-11-29: committed on `on-device-models`, not pushed; `mobile/ios/IBeto.xcodeproj/project.pbxproj`
+was already modified beforehand, is unrelated, and was left out.)
 
 ## 11. Independent review of this implementation (2026-11-28, evening)
 
