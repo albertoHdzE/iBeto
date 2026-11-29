@@ -167,6 +167,8 @@ HELDOUT_DE3 = [
 # Facts cross-checked against the published pack (pack-de-v1). Kept as data, not code.
 HELDOUT_DE4_ITEMS = json.loads((Path(__file__).with_name("heldout_de4.json")).read_text(encoding="utf-8"))
 HELDOUT_DE4 = [(x["id"], x["prompt"], x["must"], []) for x in HELDOUT_DE4_ITEMS]
+# language of each question, for --pack: ids of earlier sets end in _<lang>; set 4 is all German
+QLANG = {x["id"]: "de" for x in HELDOUT_DE4_ITEMS}
 SETS = {"traps": TRAPS, "heldout_de": HELDOUT_DE, "heldout_de2": HELDOUT_DE2,
         "heldout_de3": HELDOUT_DE3, "heldout_de4": HELDOUT_DE4}
 ALL_QUESTIONS = [t for qs in SETS.values() for t in qs]
@@ -436,7 +438,8 @@ def main():
         for tid, prompt, must, mustnot in traps:
             answers, passes = [], 0
             for _ in range(args.n):
-                a = ask(be, prompt, pack if tid.endswith(f"_{pack_lang}") else None,
+                grounded = tid.endswith(f"_{pack_lang}") or QLANG.get(tid) == pack_lang
+                a = ask(be, prompt, pack if grounded else None,
                         base, args.placement)
                 answers.append(a)
                 passes += int(score(a, must, mustnot))

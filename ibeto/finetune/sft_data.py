@@ -58,7 +58,10 @@ def noun_fact(con: sqlite3.Connection, word: str) -> Noun | None:
         return None
     plurals = {_key(f.grammar, "plural") for f in nouns}   # homographs may differ (Zoll: Zölle / Zoll)
     plural = plurals.pop() if len(plurals) == 1 else None
-    return Noun(word, g, plural if plural and " " not in plural else None)
+    # a plural must be a noun form: the pack renders "plural only" nouns as "plural: only" (Shorts).
+    # Added after data v1 (commit 7055083), where one validation example taught "die only".
+    ok = plural and " " not in plural and plural[:1].isupper()
+    return Noun(word, g, plural if ok else None)
 
 
 def verb_fact(con: sqlite3.Connection, word: str) -> Verb | None:
