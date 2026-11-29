@@ -74,4 +74,4 @@ when it is present.
 - Zheng et al. 2023, *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena*: https://arxiv.org/abs/2306.05685
 - Miller 2024, *Adding Error Bars to Evals*: https://arxiv.org/abs/2411.00640
 
-Next in the same format: `llm-finetuning/`, the fine-tuning rung that notebook 08 justifies.
+Next in the same format: [`llm-finetuning/`](../llm-finetuning/README.md), the fine-tuning rung that notebook 08 justifies, run and evaluated (it did not pass its pre-registered test).

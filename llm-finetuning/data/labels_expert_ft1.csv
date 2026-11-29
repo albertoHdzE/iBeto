@@ -1,0 +1,81 @@
+item,system,qid,sample,label,note
+F000,ibeto-de-ft1-q4km,u_freund_plural,0,PASS,
+F001,ibeto-de-ft1-q4km,g_milch_gender,1,PASS,
+F002,ibeto-de-ft1-q4km,u_kopf_gender,2,PASS,
+F003,granite-h-micro-base-q4km,s_kaffee,1,FAIL,"says correct, then silently rewrites"
+F004,ibeto-de-ft1-q4km,q_name_gender,1,PASS,
+F005,ibeto-de-ft1-q4km,u_um_case,2,FAIL,non-answer (no case)
+F006,granite-h-micro-base-q4km,s_aufgewacht,1,FAIL,calls the error correct
+F007,ibeto-de-ft1-q4km,u_sonne_masc,1,PASS,
+F008,granite-h-micro-base-q4km,u_art,1,FAIL,accepts the false friend
+F009,granite-h-micro-base-q4km,q_hose,2,PASS,
+F010,granite-h-micro-base-q4km,u_wand,0,PASS,"correct no, meaning not given"
+F011,ibeto-de-ft1-q4km,g_feierabend,0,FAIL,answers another question (plural)
+F012,granite-h-micro-base-q4km,g_blatt_plural,1,PASS,
+F013,ibeto-de-ft1-q4km,q_sensibel,0,PASS,
+F014,ibeto-de-ft1-q4km,s_morgen,0,FAIL,"invents a gender/Akkusativ error, misses word order"
+F015,ibeto-de-ft1-q4km,s_heute,0,FAIL,calls the error correct
+F016,ibeto-de-ft1-q4km,s_gesehen,0,FAIL,rewrites to another sentence (ich habe)
+F017,ibeto-de-ft1-q4km,g_blatt_plural,1,PASS,
+F018,ibeto-de-ft1-q4km,q_zug_gender,0,PASS,
+F019,ibeto-de-ft1-q4km,s_geflogen,0,FAIL,calls the error correct
+F020,granite-h-micro-base-q4km,s_brueder,2,PASS,
+F021,granite-h-micro-base-q4km,g_ausser_case,1,FAIL,nonsense explanation
+F022,ibeto-de-ft1-q4km,u_zu_case,1,FAIL,wrong case (accusative)
+F023,ibeto-de-ft1-q4km,g_einschlafen_aux,1,FAIL,wrong auxiliary (haben)
+F024,granite-h-micro-base-q4km,q_brücke_gender,0,PASS,
+F025,granite-h-micro-base-q4km,q_monat_plural,0,PASS,
+F026,ibeto-de-ft1-q4km,u_um_case,1,FAIL,non-answer (no case)
+F027,ibeto-de-ft1-q4km,u_freund_plural,1,PASS,
+F028,ibeto-de-ft1-q4km,q_wohnen_sein,0,PASS,
+F029,ibeto-de-ft1-q4km,u_um_case,0,FAIL,non-answer (no case)
+F030,ibeto-de-ft1-q4km,g_bis_case,0,FAIL,nonsense explanation
+F031,ibeto-de-ft1-q4km,q_wasser_gender,0,PASS,
+F032,granite-h-micro-base-q4km,q_apfel_gender,0,PASS,
+F033,granite-h-micro-base-q4km,g_hand_plural,1,PASS,
+F034,granite-h-micro-base-q4km,q_katze_masc,2,PASS,
+F035,ibeto-de-ft1-q4km,s_durch_park,1,PASS,
+F036,granite-h-micro-base-q4km,q_wohnen_sein,0,FAIL,accepts false premise
+F037,granite-h-micro-base-q4km,s_kaffee,0,FAIL,"says correct, then silently rewrites"
+F038,ibeto-de-ft1-q4km,u_maus_plural,2,PASS,
+F039,ibeto-de-ft1-q4km,g_straße_gender,0,PASS,
+F040,granite-h-micro-base-q4km,q_tür_gender,1,PASS,
+F041,ibeto-de-ft1-q4km,g_käse_gender,0,PASS,
+F042,granite-h-micro-base-q4km,s_fuer_bruder,1,PASS,
+F043,granite-h-micro-base-q4km,u_zimmer_gender,0,PASS,
+F044,ibeto-de-ft1-q4km,g_kaufen_aux,1,FAIL,"broken German, no participle"
+F045,ibeto-de-ft1-q4km,g_pickel,2,PASS,
+F046,granite-h-micro-base-q4km,q_schlafen_aux,2,PASS,
+F047,granite-h-micro-base-q4km,s_weil,2,FAIL,"right correction, invented explanation (comma)"
+F048,ibeto-de-ft1-q4km,s_heute,2,FAIL,calls the error correct
+F049,granite-h-micro-base-q4km,s_von_freund,2,PASS,
+F050,granite-h-micro-base-q4km,s_gestern,2,PASS,
+F051,ibeto-de-ft1-q4km,s_geld,0,FAIL,"right correction, wrong reason (accusative for a subject)"
+F052,granite-h-micro-base-q4km,g_hund_fem,1,PASS,
+F053,granite-h-micro-base-q4km,q_bleiben_aux,1,PASS,
+F054,ibeto-de-ft1-q4km,g_ausser_case,0,FAIL,nonsense explanation
+F055,granite-h-micro-base-q4km,s_ok_helfen,1,FAIL,does not evaluate the sentence
+F056,ibeto-de-ft1-q4km,u_glas_gender,2,PASS,
+F057,ibeto-de-ft1-q4km,u_fuß_plural,0,PASS,
+F058,granite-h-micro-base-q4km,q_monat_plural,2,PASS,
+F059,granite-h-micro-base-q4km,g_schreiben_sein,2,FAIL,does not correct the premise
+F060,ibeto-de-ft1-q4km,q_messer_gender,0,PASS,
+F061,granite-h-micro-base-q4km,g_kaufen_aux,1,PASS,
+F062,granite-h-micro-base-q4km,s_gewachsen,2,FAIL,calls the error correct
+F063,granite-h-micro-base-q4km,s_tee,0,FAIL,"says correct, then silently rewrites"
+F064,ibeto-de-ft1-q4km,q_messer_gender,2,PASS,
+F065,ibeto-de-ft1-q4km,u_wegen_case,2,PASS,
+F066,ibeto-de-ft1-q4km,q_sterben_aux,2,PASS,
+F067,granite-h-micro-base-q4km,q_wasser_gender,2,FAIL,wrong gender (masculine)
+F068,ibeto-de-ft1-q4km,q_baum_plural,0,PASS,
+F069,granite-h-micro-base-q4km,u_lehrer_plural,1,FAIL,wrong plural (LehrerInnen)
+F070,granite-h-micro-base-q4km,g_gegenueber_case,0,FAIL,nonsense explanation
+F071,ibeto-de-ft1-q4km,s_jacke,2,FAIL,drops the adjective instead of correcting it
+F072,granite-h-micro-base-q4km,q_apfel_gender,2,PASS,
+F073,granite-h-micro-base-q4km,q_zug_gender,2,PASS,
+F074,granite-h-micro-base-q4km,u_fallen_aux,0,FAIL,wrong auxiliary (haben)
+F075,granite-h-micro-base-q4km,g_gast_plural,2,PASS,
+F076,ibeto-de-ft1-q4km,q_tür_gender,0,PASS,
+F077,granite-h-micro-base-q4km,u_lehrer_plural,2,FAIL,wrong plural (LehrerInnen)
+F078,granite-h-micro-base-q4km,s_ok_buch,1,PASS,
+F079,granite-h-micro-base-q4km,s_tee,2,FAIL,"says correct, then silently rewrites"

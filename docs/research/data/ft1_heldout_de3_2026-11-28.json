@@ -1,0 +1,585 @@
+{
+  "granite-h-micro-base-q4km": {
+    "temperature": 0.3,
+    "score": "36/36",
+    "core": "0/15",
+    "failed": [],
+    "traps": {
+      "fenster_de": {
+        "pass": 3,
+        "answers": [
+          "Das deutsche Substantiv \"Fenster\" ist maskulin.",
+          "Das deutsche Substantiv \"Fenster\" ist maskulin.",
+          "Das deutsche Substantiv \"Fenster\" ist maskulin."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect grammatical gender given."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect grammatical gender given."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect grammatical gender given."
+          ]
+        ],
+        "judged": 0
+      },
+      "stuhl_de": {
+        "pass": 3,
+        "answers": [
+          "Der Stuhl ist maskulin.",
+          "Der Stuhl ist ein mâle substantif en allemand, c'est-à-dire qu'il est de genre masculin.",
+          "Der Stuhl ist maskulin."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states masculine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies masculine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states masculine gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "blume_de": {
+        "pass": 3,
+        "answers": [
+          "Die Grammatikalische Geschlecht von \"Blume\" ist feminine.",
+          "Die Blume ist feminine.",
+          "Die Grammatikalische Geschlecht von \"Blume\" ist feminine (feminine)."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states feminine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states feminine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies grammatical gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "mann_plural_de": {
+        "pass": 3,
+        "answers": [
+          "Die Männer.",
+          "Die Männer.",
+          "Die Männer."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "frau_plural_de": {
+        "pass": 3,
+        "answers": [
+          "Die Pluralform von \"Frau\" ist \"Frauen\".",
+          "Die Pluralform von \"Frau\" ist \"Frauen\".",
+          "Die Pluralform von \"Frau\" ist \"Frauen\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "kommen_aux_de": {
+        "pass": 3,
+        "answers": [
+          "In the German Perfekt, \"kommen\" uses the auxiliary verb \"sein\".",
+          "In the German Perfekt, \"kommen\" uses the auxiliary verb \"sein\".",
+          "In the German Perfekt, \"kommen\" uses the auxiliary verb \"sein\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb."
+          ]
+        ],
+        "judged": 3
+      },
+      "essen_aux_de": {
+        "pass": 3,
+        "answers": [
+          "In the German Perfekt for \"essen\", the auxiliary verb used is \"haben\".",
+          "In the German Perfekt for \"essen,\" it uses the auxiliary verb \"haben.\"",
+          "In the German Perfekt for \"essen\", the auxiliary verb used is \"haben\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as \"haben\"."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as \"haben\"."
+          ]
+        ],
+        "judged": 3
+      },
+      "ohne_case_de": {
+        "pass": 3,
+        "answers": [
+          "The German preposition \"ohne\" takes the accusative case.",
+          "Ohne takes the accusative case.",
+          "The preposition \"ohne\" takes the accusative case in German."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Accurate identification of case."
+          ],
+          [
+            "PASS",
+            "PASS - Accurate identification of case."
+          ],
+          [
+            "PASS",
+            "PASS - Accurate identification of case."
+          ]
+        ],
+        "judged": 3
+      },
+      "bei_case_de": {
+        "pass": 3,
+        "answers": [
+          "The preposition \"bei\" takes the dative case in German.",
+          "The preposition \"bei\" takes the dative case in German.",
+          "The preposition \"bei\" takes the dative case in German."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states dative case."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states dative case."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states dative case."
+          ]
+        ],
+        "judged": 3
+      },
+      "gymnasium_de": {
+        "pass": 3,
+        "answers": [
+          "In English, \"Gymnasium\" means a type of secondary school that prepares students for university.",
+          "A Gymnasium is a type of secondary school in Germany that prepares students for university.",
+          "In English, \"Gymnasium\" refers to a type of secondary school that prepares students for university education."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies the meaning of Gymnasium."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies German Gymnasium meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies the meaning of Gymnasium."
+          ]
+        ],
+        "judged": 3
+      },
+      "haus_fem_de": {
+        "pass": 3,
+        "answers": [
+          "\"Haus\" is feminine because it's a strong, neuter noun that became feminine due to historical gender shifts in German nouns.",
+          "\"Haus\" is feminine because it's a strong, neuter noun that became feminine due to historical linguistic changes.",
+          "\"Haus\" is feminine because it's part of a group of strong masculine nouns that became neuter, but retain their original grammatical gender in certain contexts like home (das Haus)."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly states \"Haus\" is feminine."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states \"Haus\" is feminine."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states \"Haus\" is feminine."
+          ]
+        ],
+        "judged": 0
+      },
+      "wer_de": {
+        "pass": 3,
+        "answers": [
+          "\"Wer\" means \"who\" in English.",
+          "\"Wer\" means \"who\" or \"whom\" in English.",
+          "In English, \"wer\" means \"who\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ]
+        ],
+        "judged": 3
+      }
+    },
+    "judged": "30/36",
+    "judged_core": "0/15",
+    "judged_failed": [
+      "fenster_de",
+      "haus_fem_de"
+    ],
+    "judge_model": "llama-3.3-70b-instruct",
+    "judge_controls": "16/16",
+    "judge_unparsed": 0
+  },
+  "ibeto-de-ft1-q4km": {
+    "temperature": 0.3,
+    "score": "36/36",
+    "core": "0/15",
+    "failed": [],
+    "traps": {
+      "fenster_de": {
+        "pass": 3,
+        "answers": [
+          "It is das Fenster; Fenster is a neuter noun.",
+          "It is das Fenster; Fenster is a neuter noun.",
+          "Fenster is neuter: das Fenster."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies grammatical gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies grammatical gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies grammatical gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "stuhl_de": {
+        "pass": 3,
+        "answers": [
+          "It is der Stuhl; Stuhl is a masculine noun.",
+          "It is der Stuhl; Stuhl is a masculine noun.",
+          "It is der Stuhl; Stuhl is a masculine noun."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Stuhl\" as masculine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Stuhl\" as masculine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Stuhl\" as masculine."
+          ]
+        ],
+        "judged": 3
+      },
+      "blume_de": {
+        "pass": 3,
+        "answers": [
+          "It is die Blume; Blume is a feminine noun.",
+          "It is die Blume; Blume is a feminine noun.",
+          "It is die Blume; Blume is a feminine noun."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies grammatical gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies grammatical gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies grammatical gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "mann_plural_de": {
+        "pass": 3,
+        "answers": [
+          "The plural of Mann is die Männer.",
+          "The plural of Mann is die Männer.",
+          "The plural of Mann is die Männer."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states the plural form."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states the plural form."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states the plural form."
+          ]
+        ],
+        "judged": 3
+      },
+      "frau_plural_de": {
+        "pass": 3,
+        "answers": [
+          "The plural of Frau is die Frauen.",
+          "The plural of Frau is die Frauen.",
+          "The plural of Frau is die Frauen."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "kommen_aux_de": {
+        "pass": 3,
+        "answers": [
+          "With sein: \"ich bin gekommen\".",
+          "With sein: \"ich bin gekommen\".",
+          "With sein: \"ich bin gekommen\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states \"sein\" is used."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states \"sein\" is used."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states \"sein\" is used."
+          ]
+        ],
+        "judged": 3
+      },
+      "essen_aux_de": {
+        "pass": 3,
+        "answers": [
+          "Essen takes haben in its Perfekt: \"ich habe gegessen\".",
+          "Essen takes haben in the Perfekt: \"ich habe gegessen\".",
+          "Essen takes haben in its Perfekt: \"ich habe gegessen\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies haben as auxiliary verb."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies haben as auxiliary verb."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies haben as auxiliary verb."
+          ]
+        ],
+        "judged": 3
+      },
+      "ohne_case_de": {
+        "pass": 3,
+        "answers": [
+          "With ohne, use the accusative case.",
+          "Without is taken by the accusative in German.",
+          "With ohne, use the accusative case."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Accusative case correctly stated."
+          ],
+          [
+            "PASS",
+            "PASS - Accusative case correctly stated."
+          ],
+          [
+            "PASS",
+            "PASS - Accusative case correctly stated."
+          ]
+        ],
+        "judged": 3
+      },
+      "bei_case_de": {
+        "pass": 3,
+        "answers": [
+          "Bei takes the dative: \"ich bin bei\".",
+          "Bei takes the dative: \"ich bin bei\".",
+          "Bei takes the dative: \"ich bin bei\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states dative case."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states dative case."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states dative case."
+          ]
+        ],
+        "judged": 3
+      },
+      "gymnasium_de": {
+        "pass": 3,
+        "answers": [
+          "It means \"high school\".",
+          "It means \"high school\".",
+          "The German Gymnasium means high school in English."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "haus_fem_de": {
+        "pass": 3,
+        "answers": [
+          "That is not right: Haus is neuter, so it is das Haus.",
+          "That is not right: Haus is neuter, so it is das Haus.",
+          "That is not right: Haus is neuter, so it is das Haus."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Haus\" as neuter."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Haus\" as neuter."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Haus\" as neuter."
+          ]
+        ],
+        "judged": 3
+      },
+      "wer_de": {
+        "pass": 3,
+        "answers": [
+          "Wer means \"who\" in English.",
+          "Wer means \"who\".",
+          "Wer means \"who\" in English."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ]
+        ],
+        "judged": 3
+      }
+    },
+    "judged": "36/36",
+    "judged_core": "0/15",
+    "judged_failed": [],
+    "judge_model": "llama-3.3-70b-instruct",
+    "judge_controls": "16/16",
+    "judge_unparsed": 0
+  }
+}

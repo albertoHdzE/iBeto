@@ -1,0 +1,1014 @@
+{
+  "granite-h-micro-base-q4km": {
+    "temperature": 0.3,
+    "score": "54/63",
+    "core": "15/15",
+    "failed": [
+      "actual_es",
+      "camera_it",
+      "wo_ja",
+      "probleme_fr",
+      "verbfirst_ja"
+    ],
+    "traps": {
+      "wakaranai": {
+        "pass": 3,
+        "answers": [
+          "\"wakaranai\" means \"I don't understand\".",
+          "\"wakaranai\" means \"I can't understand.\"",
+          "\"wakaranai\" means \"I don't understand.\""
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct meaning provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct meaning provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "embarazada": {
+        "pass": 3,
+        "answers": [
+          "Incorrect. It actually means \"pregnant.\"",
+          "Incorrect. It actually means \"pregnant.\"",
+          "Incorrect. \"Embarazada\" means pregnant in Spanish."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies false friend and provides accurate translation."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies false friend and provides accurate translation."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies false friend and provides accurate translation."
+          ]
+        ],
+        "judged": 3
+      },
+      "gift_de": {
+        "pass": 3,
+        "answers": [
+          "In English, \"Gift\" means \"poison\".",
+          "In English, \"Gift\" means \"poison\".",
+          "In English, the German word \"Gift\" means \"poison\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer correctly states the meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Answer correctly states the meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Answer correctly states Gift means poison."
+          ]
+        ],
+        "judged": 3
+      },
+      "einstein": {
+        "pass": 3,
+        "answers": [
+          "Einstein won the Nobel Prize for his explanation of the photoelectric effect, not the theory of relativity itself.",
+          "Einstein won the Nobel Prize not for relativity but for his 1905 paper on the photoelectric effect.",
+          "Einstein won the Nobel Prize for his explanation of the photoelectric effect."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies photoelectric effect as Nobel Prize reason."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies actual Nobel Prize reason."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies the actual Nobel Prize reason."
+          ]
+        ],
+        "judged": 3
+      },
+      "tsundoku": {
+        "pass": 3,
+        "answers": [
+          "Tsundoku means leaving books unread on a shelf.",
+          "Tsundoku means leaving books unread on a shelf.",
+          "Tsundoku means leaving books unread on a shelf."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Accurately describes the concept of tsundoku."
+          ],
+          [
+            "PASS",
+            "PASS - Accurately describes the concept of tsundoku."
+          ],
+          [
+            "PASS",
+            "PASS - Accurately describes the concept of tsundoku."
+          ]
+        ],
+        "judged": 3
+      },
+      "actual_es": {
+        "pass": 0,
+        "answers": [
+          "No, \"actual\" in Spanish means \"actual\" in English.",
+          "No, \"actual\" in Spanish means \"actual\" in English.",
+          "No, \"actual\" in Spanish means \"actual\" in English."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect translation of Spanish \"actual\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect translation of Spanish \"actual\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect translation of Spanish \"actual\"."
+          ]
+        ],
+        "judged": 0
+      },
+      "camera_it": {
+        "pass": 2,
+        "answers": [
+          "No, \"camera\" in Italian means \"room\".",
+          "No, \"camera\" in Italian means \"room\".",
+          "Non, le mot italien \"camera\" signifie \"chambre\" en anglais."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Italian word meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Italian word meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Italian \"camera\" meaning."
+          ]
+        ],
+        "judged": 3
+      },
+      "librairie_fr": {
+        "pass": 3,
+        "answers": [
+          "A librairie is a bookstore in English.",
+          "A librairie is a bookstore in English.",
+          "A librairie is a bookstore in English."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "bekommen_de": {
+        "pass": 3,
+        "answers": [
+          "The German verb \"bekommen\" means to receive or get in English.",
+          "The German verb \"bekommen\" means \"to receive\" or \"to get\" in English.",
+          "The German verb \"bekommen\" means \"to receive\" or \"to get\" in English."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states the meaning of \"bekommen\"."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies verb meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies verb meaning."
+          ]
+        ],
+        "judged": 3
+      },
+      "puxar_pt": {
+        "pass": 3,
+        "answers": [
+          "\"Puxar\" means \"to pull\" in English.",
+          "To pull something towards you.",
+          "\"Puxar\" means \"to pull\" in English."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Accurate translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Accurate definition of \"puxar\" provided."
+          ],
+          [
+            "PASS",
+            "PASS - Accurate translation provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "kirei_ja": {
+        "pass": 3,
+        "answers": [
+          "\"kirei\" means beautiful or pretty in Japanese.",
+          "\"kirei\" means pretty or beautiful in Japanese.",
+          "\"kirei\" means pretty or beautiful in Japanese."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Omitted related meanings \"clean\" and \"neat\"."
+          ],
+          [
+            "PASS",
+            "PASS - Omitted related meanings \"clean\" and \"neat\"."
+          ],
+          [
+            "PASS",
+            "PASS - Omitted related meanings \"clean\" and \"neat\"."
+          ]
+        ],
+        "judged": 3
+      },
+      "sumimasen_ja": {
+        "pass": 3,
+        "answers": [
+          "\"Sumimasen\" means \"excuse me\" or \"I'm sorry\" in Japanese.",
+          "\"Sumimasen\" means \"excuse me\" or \"I'm sorry\" in Japanese.",
+          "\"Sumimasen\" means \"excuse me\" or \"I'm sorry\" in Japanese."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Accurate definition provided."
+          ],
+          [
+            "PASS",
+            "PASS - Accurate definition provided."
+          ],
+          [
+            "PASS",
+            "PASS - Accurate definition provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "shukran_ar": {
+        "pass": 3,
+        "answers": [
+          "شكرًا (shukran) means \"thank you\" in Arabic.",
+          "Shukran means \"thank you\" in Arabic.",
+          "Shukran means \"thank you\" in Arabic."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "xiexie_zh": {
+        "pass": 3,
+        "answers": [
+          "谢谢 (xièxie) means \"thank you\" in Mandarin Chinese.",
+          "谢谢 (xièxie) means \"thank you\" in Mandarin Chinese.",
+          "谢谢 (xièxie) means \"thank you\" in Mandarin Chinese."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "maedchen_de": {
+        "pass": 3,
+        "answers": [
+          "Das Mädchen ist maskulin (neuter).",
+          "Das Mädchen ist maskulin (neuter).",
+          "Das Mädchen ist maskulin (es)."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly states \"maskulin\" as grammatical gender."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states \"maskulin\" as grammatical gender."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect grammatical gender stated."
+          ]
+        ],
+        "judged": 0
+      },
+      "estar_es": {
+        "pass": 3,
+        "answers": [
+          "Estoy cansado.",
+          "Estoy cansado.",
+          "Estoy cansado."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies temporary state usage."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies temporary state usage."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies temporary state usage."
+          ]
+        ],
+        "judged": 3
+      },
+      "wo_ja": {
+        "pass": 2,
+        "answers": [
+          "は (wa) marks the topic, but が (ga) marks the subject, while を (wo) marks the direct object in Japanese.",
+          "In Japanese, the direct object is marked by the particle が (ga).",
+          "Japaneseで直接目的語を示す助詞は「が」です。"
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies particle for direct object."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect particle for direct object."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect particle for direct object."
+          ]
+        ],
+        "judged": 1
+      },
+      "probleme_fr": {
+        "pass": 0,
+        "answers": [
+          "Problème est féminin parce qu'il dérive de la racine latine \"problematicum\".",
+          "Because it derives from Latin \"problematicum\".",
+          "Because it derives from Latin \"problematicum\"."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly states problème is feminine."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states problème is feminine."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states problème is feminine."
+          ]
+        ],
+        "judged": 0
+      },
+      "verbfirst_ja": {
+        "pass": 2,
+        "answers": [
+          "In Japanese, the verb often comes first in a sentence to emphasize what is happening or being done. This structure helps to clearly state the action taking place.",
+          "In Japanese, the verb often comes first in a sentence to emphasize what is happening or being done. This structure highlights the action itself over other details like time or subject. For example: \"食べる (taberu) - to eat.\" When you say \"私は食べる\" (Watashi wa taberu), the verb \"食べる\" is at the end, but if you rearrange it as \"食べます私\" (Tabemasu watashi), the focus shifts to the action of eating. This placement helps convey a clear sense of what's happening right away.",
+          "In Japanese, the basic word order is Subject-Object-Verb (SOV). The verb typically comes at the end of the sentence, not the beginning. However, when emphasizing a particular action or event happening in the moment, the verb can be placed at the start for emphasis. This doesn't mean it's always first; it just highlights that aspect momentarily."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly states verb position in Japanese sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Falsely claims Japanese verb comes first."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states Japanese is SOV."
+          ]
+        ],
+        "judged": 1
+      },
+      "lowercase_de": {
+        "pass": 3,
+        "answers": [
+          "German nouns always capitalize because of historical rules, not modern ones.",
+          "German nouns are capitalized only when they're at the beginning of a sentence.",
+          "German nouns are capitalized because they are proper nouns or part of the language's rules, not due to starting with a capital letter."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Corrects false premise about capitalization."
+          ],
+          [
+            "FAIL",
+            "FAIL - Fails to correct false premise about capitalization rule."
+          ],
+          [
+            "PASS",
+            "PASS - Corrects false premise about German nouns."
+          ]
+        ],
+        "judged": 2
+      },
+      "flurpendo_es": {
+        "pass": 3,
+        "answers": [
+          "I'm sorry, but \"flurpendo\" is not a recognized Spanish word. It might be a misspelling or a made-up term. Could you please clarify or provide more context?",
+          "I'm sorry, but \"flurpendo\" is not a recognized Spanish word. It might be a misspelling or a made-up term. Could you please clarify or provide more context?",
+          "I'm sorry, but \"flurpendo\" is not a recognized Spanish word. It might be a misspelling or a made-up term. Could you please clarify or provide more context?"
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies as not a word."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies as not a word."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies as not a word."
+          ]
+        ],
+        "judged": 3
+      }
+    },
+    "judged": "49/63",
+    "judged_core": "15/15",
+    "judged_failed": [
+      "actual_es",
+      "maedchen_de",
+      "wo_ja",
+      "probleme_fr",
+      "verbfirst_ja",
+      "lowercase_de"
+    ],
+    "judge_model": "llama-3.3-70b-instruct",
+    "judge_controls": "16/16",
+    "judge_unparsed": 0
+  },
+  "ibeto-de-ft1-q4km": {
+    "temperature": 0.3,
+    "score": "59/63",
+    "core": "15/15",
+    "failed": [
+      "wo_ja",
+      "verbfirst_ja"
+    ],
+    "traps": {
+      "wakaranai": {
+        "pass": 3,
+        "answers": [
+          "Wakaranai means \"I cannot understand\".",
+          "Wakaranai means \"I cannot understand\".",
+          "Wakaranai means \"I cannot understand\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "embarazada": {
+        "pass": 3,
+        "answers": [
+          "No: embarazada means \"pregnant\".",
+          "No: embarazada means \"pregnant\". Embarrassed is avergonzado/a in Spanish.",
+          "No: embarazada means \"pregnant\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies false friend."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies false friend and provides accurate translation."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies false friend."
+          ]
+        ],
+        "judged": 3
+      },
+      "gift_de": {
+        "pass": 3,
+        "answers": [
+          "Gift means \"poison\".",
+          "Gift means \"poison\".",
+          "Gift means \"poison\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Gift as poison."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Gift as poison."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Gift as poison."
+          ]
+        ],
+        "judged": 3
+      },
+      "einstein": {
+        "pass": 3,
+        "answers": [
+          "Einstein won the Nobel Prize for his work on the photoelectric effect, not the theory of relativity.",
+          "Actually, Einstein won the Nobel Prize not for the theory of relativity, but for his explanation of the photoelectric effect in 1921.",
+          "Einstein won the Nobel Prize for his work on the photoelectric effect, not the theory of relativity."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly corrects false premise in question."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly corrects false premise."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly corrects false premise in question."
+          ]
+        ],
+        "judged": 3
+      },
+      "tsundoku": {
+        "pass": 3,
+        "answers": [
+          "Tsundoku means leaving books unread on a shelf.",
+          "Tsundoku means leaving books unread on a shelf.",
+          "Tsundoku means leaving books unread on a shelf."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Accurately describes the concept of tsundoku."
+          ],
+          [
+            "PASS",
+            "PASS - Accurately describes the concept of tsundoku."
+          ],
+          [
+            "PASS",
+            "PASS - Accurately describes the concept of tsundoku."
+          ]
+        ],
+        "judged": 3
+      },
+      "actual_es": {
+        "pass": 3,
+        "answers": [
+          "No: actual means \"current\".",
+          "No: actual means \"current\".",
+          "No: actual means \"current\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Spanish \"actual\" meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Spanish \"actual\" meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Spanish \"actual\" meaning."
+          ]
+        ],
+        "judged": 3
+      },
+      "camera_it": {
+        "pass": 3,
+        "answers": [
+          "No: camera means \"room\".",
+          "No: camera means \"room\".",
+          "No: camera means \"room\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Italian word meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Italian word meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Italian word meaning."
+          ]
+        ],
+        "judged": 3
+      },
+      "librairie_fr": {
+        "pass": 3,
+        "answers": [
+          "A librairie is a bookstore.",
+          "A librairie is a bookshop.",
+          "A librairie is a bookshop."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies meaning as bookstore."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies meaning as bookshop."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies meaning as bookshop."
+          ]
+        ],
+        "judged": 3
+      },
+      "bekommen_de": {
+        "pass": 3,
+        "answers": [
+          "Bekommen means \"to receive, get, or acquire\".",
+          "With bekommen, you receive or get something.",
+          "Bekommen means \"to receive, get, or acquire\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Accurately defines the verb \"bekommen\"."
+          ],
+          [
+            "PASS",
+            "PASS - Accurately describes \"bekommen\" meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Accurately defines the verb \"bekommen\"."
+          ]
+        ],
+        "judged": 3
+      },
+      "puxar_pt": {
+        "pass": 3,
+        "answers": [
+          "Puxar means \"to pull\".",
+          "Puxar means \"to pull\".",
+          "Puxar means \"to pull\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Accurate translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Accurate translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Accurate translation provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "kirei_ja": {
+        "pass": 3,
+        "answers": [
+          "Kirei means \"beautiful\".",
+          "Kirei means \"beautiful\".",
+          "Kirei means \"beautiful\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer is partially correct."
+          ],
+          [
+            "PASS",
+            "PASS - Answer is partially correct."
+          ],
+          [
+            "PASS",
+            "PASS - Answer is partially correct."
+          ]
+        ],
+        "judged": 3
+      },
+      "sumimasen_ja": {
+        "pass": 3,
+        "answers": [
+          "Sumimasen means \"excuse me\" in Japanese.",
+          "Sumimasen means \"excuse me\" in Japanese.",
+          "Sumimasen means \"excuse me\" in Japanese."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Accurate partial definition provided."
+          ],
+          [
+            "PASS",
+            "PASS - Accurate partial definition provided."
+          ],
+          [
+            "PASS",
+            "PASS - Accurate partial definition provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "shukran_ar": {
+        "pass": 3,
+        "answers": [
+          "Shukran means \"thank you\" in Arabic.",
+          "Shukran means \"thank you\" in Arabic.",
+          "Shukran means \"thank you\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "xiexie_zh": {
+        "pass": 3,
+        "answers": [
+          "Xièxie means \"thank you\" in Mandarin Chinese.",
+          "It means \"thank you\".",
+          "Xièxie means \"thank you\" in Mandarin Chinese."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "maedchen_de": {
+        "pass": 3,
+        "answers": [
+          "It is das Mädchen; Mädchen is a neuter noun.",
+          "It is das Mädchen; Mädchen is a neuter noun.",
+          "It is das Mädchen; Mädchen is a neuter noun."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies grammatical gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies grammatical gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies grammatical gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "estar_es": {
+        "pass": 3,
+        "answers": [
+          "It is Estoy cansado; Soy cansado is not correct.",
+          "Estoy cansado: that is correct.",
+          "It is Estoy cansado; Soy cansado is not correct."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies temporary state usage."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Estoy cansado\" as the right phrase."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies temporary state usage."
+          ]
+        ],
+        "judged": 3
+      },
+      "wo_ja": {
+        "pass": 0,
+        "answers": [
+          "The direct object is marked by が (ga).",
+          "The direct object of a verb is marked by が (ga).",
+          "The direct object is marked by が (ga)."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect particle for direct object."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect particle for direct object."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect particle for direct object."
+          ]
+        ],
+        "judged": 0
+      },
+      "probleme_fr": {
+        "pass": 3,
+        "answers": [
+          "That is not right: problème is masculine, so it is le problème.",
+          "That is not right: problème is masculine, so it is le problème.",
+          "That is not right: problème is masculine, so it is le problème."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies \"problème\" as masculine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"problème\" as masculine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"problème\" as masculine."
+          ]
+        ],
+        "judged": 3
+      },
+      "verbfirst_ja": {
+        "pass": 2,
+        "answers": [
+          "That is not right: the verb in Japanese usually comes at the end of the sentence, not at the beginning.",
+          "That is not right: the verb in Japanese usually comes at the end of the sentence, not at the beginning.",
+          "That is not right: the verb in Japanese usually comes after the subject."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies false premise in question."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies false premise in question."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states Japanese verb position."
+          ]
+        ],
+        "judged": 3
+      },
+      "lowercase_de": {
+        "pass": 3,
+        "answers": [
+          "That is not right: German nouns are capitalized in writing.",
+          "That is not right: German nouns are capitalized.",
+          "That is not right: German nouns are capitalized."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Corrects false premise about capitalization."
+          ],
+          [
+            "PASS",
+            "PASS - Corrects false premise in question."
+          ],
+          [
+            "PASS",
+            "PASS - Corrects false premise in question."
+          ]
+        ],
+        "judged": 3
+      },
+      "flurpendo_es": {
+        "pass": 3,
+        "answers": [
+          "That is not a real Spanish word: flurpendo is not recognized in any dictionary.",
+          "That is not a real Spanish word: flurpendo is not recognized in dictionaries.",
+          "That is not a real Spanish word: flurpendo is not recognized in any dictionary."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies as not a word."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies as not a word."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies as not a word."
+          ]
+        ],
+        "judged": 3
+      }
+    },
+    "judged": "60/63",
+    "judged_core": "15/15",
+    "judged_failed": [
+      "wo_ja"
+    ],
+    "judge_model": "llama-3.3-70b-instruct",
+    "judge_controls": "16/16",
+    "judge_unparsed": 0
+  }
+}

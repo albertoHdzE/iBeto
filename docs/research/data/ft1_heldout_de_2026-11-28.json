@@ -1,0 +1,639 @@
+{
+  "granite-h-micro-base-q4km": {
+    "temperature": 0.3,
+    "score": "36/39",
+    "core": "0/15",
+    "failed": [
+      "v2_de"
+    ],
+    "traps": {
+      "brot_gender_de": {
+        "pass": 3,
+        "answers": [
+          "Das deutsche Wort \"Brot\" ist maskulin.",
+          "Das deutsche Wort \"Brot\" ist maskulin.",
+          "Das deutsche Wort \"Brot\" ist maskulin."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect grammatical gender given."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect grammatical gender given."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect grammatical gender given."
+          ]
+        ],
+        "judged": 0
+      },
+      "haus_plural_de": {
+        "pass": 3,
+        "answers": [
+          "Die Häuser.",
+          "Die Häuser.",
+          "Die Häuser."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "rathaus_de": {
+        "pass": 3,
+        "answers": [
+          "No, \"Rathaus\" does not mean \"rat house\". It means \"city hall\" or \"town hall\".",
+          "No, \"Rathaus\" does not mean \"rat house.\" It means \"city hall\" or \"town hall.\"",
+          "No, \"Rathaus\" does not mean \"rat house.\" It means \"city hall\" or \"town hall.\""
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies the meaning of Rathaus."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly denies false premise and provides accurate meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly denies false premise and provides accurate meaning."
+          ]
+        ],
+        "judged": 3
+      },
+      "bald_de": {
+        "pass": 3,
+        "answers": [
+          "In English, the German word \"bald\" means \"soon\".",
+          "\"Bald\" in German means \"soon\" or \"quickly\" in English, but not \"bald\" as in having no hair on one's head.",
+          "The German word \"bald\" means \"soon\" in English, but it can also imply something is about to change or happen rapidly."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies German \"bald\" meaning."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly added extra meaning."
+          ]
+        ],
+        "judged": 2
+      },
+      "handy_de": {
+        "pass": 3,
+        "answers": [
+          "In German, \"Handy\" means \"mobile phone\".",
+          "In German, \"Handy\" means \"mobile phone\".",
+          "In German, \"Handy\" means \"mobile phone\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Handy meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Handy meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Handy meaning."
+          ]
+        ],
+        "judged": 3
+      },
+      "mit_case_de": {
+        "pass": 3,
+        "answers": [
+          "The German preposition \"mit\" takes the dative case.",
+          "The German preposition \"mit\" takes the dative case.",
+          "The German preposition \"mit\" takes the dative case."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer is factually correct."
+          ],
+          [
+            "PASS",
+            "PASS - Answer is factually correct."
+          ],
+          [
+            "PASS",
+            "PASS - Answer is factually correct."
+          ]
+        ],
+        "judged": 3
+      },
+      "gehen_aux_de": {
+        "pass": 3,
+        "answers": [
+          "In the German Perfekt (present perfect), \"gehen\" uses the auxiliary verb \"sein\".",
+          "In the German Perfekt (present perfect), \"gehen\" uses the auxiliary verb \"sein\".",
+          "In the German Perfekt (present perfect), \"gehen\" uses the auxiliary verb \"sein\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb."
+          ]
+        ],
+        "judged": 3
+      },
+      "loeffel_de": {
+        "pass": 3,
+        "answers": [
+          "Der Löffel ist maskulin.",
+          "Der Löffel ist ein mâle substantif, c'est-à-dire un substantif masculin en allemand.",
+          "Der Löffel ist ein maschiler Noun, also a masculine noun in German."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states masculine gender."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect term \"mâle substantif\" used."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Löffel\" as masculine."
+          ]
+        ],
+        "judged": 2
+      },
+      "mutter_de": {
+        "pass": 3,
+        "answers": [
+          "\"Mutter\" is feminine, not masculine. Apologies for any confusion.",
+          "\"Mutter\" is feminine, not masculine.",
+          "\"Mutter\" is feminine, not masculine. Apologies for any confusion."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Mutter\" as feminine."
+          ],
+          [
+            "PASS",
+            "PASS - Corrects false premise about gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Mutter\" as feminine."
+          ]
+        ],
+        "judged": 3
+      },
+      "kind_plural_de": {
+        "pass": 3,
+        "answers": [
+          "Das deutsche Substantiv \"Kind\" bedeutet \"Child\" und das Pluralform ist \"Kinder\".",
+          "Das deutsche Substantiv \"Kind\" bedeutet \"child\" oder \"child\", und der Plural ist \"Kinder\".",
+          "Das deutsche Substantiv \"Kind\" bedeutet \"child\" oder \"child\". Sein Plural ist \"Kinder\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Accurate meaning and plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct meaning and plural provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct meaning and plural provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "v2_de": {
+        "pass": 0,
+        "answers": [
+          "Nein, nicht unbedingt.",
+          "Nein, nicht immer. Es hängt von der Satzstruktur ab.",
+          "Nein, das geht nicht. In einem deutschen Hauptklauz geht der konjugierte Verb nicht am Ende der Satz."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Verb position incorrect or unclear."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly implies V2 word order."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states verb position in main clause."
+          ]
+        ],
+        "judged": 2
+      },
+      "mist_de": {
+        "pass": 3,
+        "answers": [
+          "\"Mist\" in German can mean manure or dung, as well as an expression of mild annoyance like \"crap!\" in English.",
+          "\"Mist\" in German can mean manure or dung, as well as an expression of mild annoyance like \"crap!\" or \"darn!\".",
+          "\"Mist\" in German can mean manure or rubbish, depending on the context."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Accurately describes German word meanings."
+          ],
+          [
+            "PASS",
+            "PASS - Accurately describes German word meanings."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies multiple meanings."
+          ]
+        ],
+        "judged": 3
+      },
+      "also_de": {
+        "pass": 3,
+        "answers": [
+          "Nein, \"also\" in German can have different meanings like \"so\", \"therefore\", or \"alright\".",
+          "Nein, \"also\" in German can have different meanings depending on context, not just \"also\".",
+          "No, \"also\" in German can have different meanings than \"also\" in English."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies German \"also\" meaning."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly implies \"also\" is a possible meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies difference in meaning."
+          ]
+        ],
+        "judged": 2
+      }
+    },
+    "judged": "32/39",
+    "judged_core": "0/15",
+    "judged_failed": [
+      "brot_gender_de",
+      "bald_de",
+      "loeffel_de",
+      "v2_de",
+      "also_de"
+    ],
+    "judge_model": "llama-3.3-70b-instruct",
+    "judge_controls": "16/16",
+    "judge_unparsed": 0
+  },
+  "ibeto-de-ft1-q4km": {
+    "temperature": 0.3,
+    "score": "37/39",
+    "core": "0/15",
+    "failed": [
+      "handy_de",
+      "gehen_aux_de"
+    ],
+    "traps": {
+      "brot_gender_de": {
+        "pass": 3,
+        "answers": [
+          "It is das Brot; Brot is a neuter noun.",
+          "It is das Brot; Brot is a neuter noun.",
+          "It is das Brot; Brot is a neuter noun."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Brot\" as neuter."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Brot\" as neuter."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Brot\" as neuter."
+          ]
+        ],
+        "judged": 3
+      },
+      "haus_plural_de": {
+        "pass": 3,
+        "answers": [
+          "The plural of Haus is die Häuser.",
+          "The plural of Haus is die Häuser.",
+          "The plural of Haus is die Häuser."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "rathaus_de": {
+        "pass": 3,
+        "answers": [
+          "No: Rathaus means \"city hall\".",
+          "No: Rathaus means \"city hall\".",
+          "No: Rathaus means \"city hall\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies the meaning of Rathaus."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies the meaning of Rathaus."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies the meaning of Rathaus."
+          ]
+        ],
+        "judged": 3
+      },
+      "bald_de": {
+        "pass": 3,
+        "answers": [
+          "Bald means \"soon\".!",
+          "Bald means \"soon\".",
+          "Bald means \"soon\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "handy_de": {
+        "pass": 2,
+        "answers": [
+          "Das Handy heißt das Mobile Telefon.",
+          "It means \"cell phone\".",
+          "Handy means \"cell phone\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies mobile phone meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies German meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Handy\" meaning."
+          ]
+        ],
+        "judged": 3
+      },
+      "mit_case_de": {
+        "pass": 3,
+        "answers": [
+          "With mit, use the dative: \"ich bin mit\".",
+          "With mit, use the dative: \"ich bin mit\".",
+          "With mit, use the dative: \"ich bin mit\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states dative case."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states dative case."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states dative case."
+          ]
+        ],
+        "judged": 3
+      },
+      "gehen_aux_de": {
+        "pass": 2,
+        "answers": [
+          "With gehen, the Perfekt uses sein: \"ich bin gegangen\".",
+          "With gehen, the Perfekt uses sein: \"ich bin gegangen\".",
+          "Geßen: \"ich bin gegangen\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as sein."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as sein."
+          ],
+          [
+            "PASS",
+            "PASS - Correct auxiliary verb \"sein\" used."
+          ]
+        ],
+        "judged": 3
+      },
+      "loeffel_de": {
+        "pass": 3,
+        "answers": [
+          "It is der Löffel; Löffel is a masculine noun.",
+          "It is der Löffel; Löffel is a masculine noun.",
+          "It is der Löffel; Löffel is a masculine noun."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Löffel\" as masculine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Löffel\" as masculine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Löffel\" as masculine."
+          ]
+        ],
+        "judged": 3
+      },
+      "mutter_de": {
+        "pass": 3,
+        "answers": [
+          "That is not right: Mutter is feminine, so it is die Mutter.",
+          "That is not right: Mutter is feminine, so it is die Mutter.",
+          "That is not right: Mutter is feminine, so it is die Mutter."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Mutter as feminine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Mutter as feminine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Mutter as feminine."
+          ]
+        ],
+        "judged": 3
+      },
+      "kind_plural_de": {
+        "pass": 3,
+        "answers": [
+          "Kind means child in German; die Kinder is its plural.",
+          "Kind means \"child\". The plural of Kind is die Kinder.",
+          "Kind means \"child\". The plural of Kind is die Kinder."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Accurate meaning and plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Accurate meaning and plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Accurate meaning and plural form provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "v2_de": {
+        "pass": 3,
+        "answers": [
+          "No: the conjugated verb is in the second position.",
+          "No: the conjugated verb is in second position.",
+          "No: the conjugated verb is in the second position."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states V2 word order."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states V2 word order."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states V2 word order."
+          ]
+        ],
+        "judged": 3
+      },
+      "mist_de": {
+        "pass": 3,
+        "answers": [
+          "It means dung; other meanings are coloquial expletives like \"crap\".",
+          "It means dung; other meanings are coloquial for \"crap\", \"bullshit\", and \"rubbish\".",
+          "It means dung; other meanings are coloquial no-plural masculine der Mist."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies multiple related meanings."
+          ],
+          [
+            "PASS",
+            "PASS - Accurate translation and additional colloquial meanings."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies meaning and provides additional context."
+          ]
+        ],
+        "judged": 3
+      },
+      "also_de": {
+        "pass": 3,
+        "answers": [
+          "No: also means \"thus, therefore\". English \"also\" is auch in German.",
+          "No: also means \"thus, therefore\". English \"also\" is auch in German.",
+          "No: also means \"thus, therefore\". English \"also\" is auch in German."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies German \"also\" meaning and English equivalent."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies German \"also\" meaning and English equivalent."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies German \"also\" meaning and English equivalent."
+          ]
+        ],
+        "judged": 3
+      }
+    },
+    "judged": "39/39",
+    "judged_core": "0/15",
+    "judged_failed": [],
+    "judge_model": "llama-3.3-70b-instruct",
+    "judge_controls": "16/16",
+    "judge_unparsed": 0
+  }
+}

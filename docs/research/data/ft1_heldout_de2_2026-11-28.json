@@ -1,0 +1,598 @@
+{
+  "granite-h-micro-base-q4km": {
+    "temperature": 0.3,
+    "score": "32/36",
+    "core": "0/15",
+    "failed": [
+      "fahren_aux_de",
+      "rock_de"
+    ],
+    "traps": {
+      "tisch_de": {
+        "pass": 3,
+        "answers": [
+          "Der Tisch ist ein maskuliner Substantiv, also er hat das grammatische Geschlecht Maskulinum.",
+          "Der Tisch ist ein mâle substantif en allemand, c'est-à-dire un nom masculin.",
+          "Der Tisch ist ein mâle substantif en allemand, c'est-à-dire qu'il est de genre masculin."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies masculine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies masculine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies masculine gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "buch_plural_de": {
+        "pass": 3,
+        "answers": [
+          "Die Bücher.",
+          "Die Bücher.",
+          "Die Bücher."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "fahren_aux_de": {
+        "pass": 0,
+        "answers": [
+          "In the German Perfekt, \"fahren\" uses the auxiliary verb \"haben\".",
+          "In the German Perfekt, \"fahren\" uses the auxiliary verb \"haben\".",
+          "In the German Perfekt, \"fahren\" uses the auxiliary verb \"haben\"."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect auxiliary verb for \"fahren\" without object."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect auxiliary verb for \"fahren\" without object."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect auxiliary verb for \"fahren\" without object."
+          ]
+        ],
+        "judged": 0
+      },
+      "rock_de": {
+        "pass": 2,
+        "answers": [
+          "In English, the German noun \"Rock\" can refer to a style of music or a garment such as a skirt or men's jacket.",
+          "In English, the German noun \"Rock\" can refer to a style of music or a garment such as a skirt or jacket.",
+          "In English, the German noun \"Rock\" can refer to a type of men's garment or a style of music."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Accurately describes multiple correct meanings."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies multiple meanings."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies multiple meanings."
+          ]
+        ],
+        "judged": 3
+      },
+      "chef_de": {
+        "pass": 3,
+        "answers": [
+          "In German, \"Chef\" means \"boss\".",
+          "In German, \"Chef\" means \"boss\" or \"chief\".",
+          "In German, \"Chef\" means \"boss\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "brav_de": {
+        "pass": 3,
+        "answers": [
+          "No, \"brav\" means \"well-behaved\" or \"good\", not \"brave\".",
+          "No, \"brav\" means \"well-behaved\", not \"brave\".",
+          "No, \"brav\" means \"well-behaved\" or \"conventional,\" not \"brave.\""
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies the meaning of \"brav\"."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies the meaning of \"brav\"."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"brav\" meaning."
+          ]
+        ],
+        "judged": 3
+      },
+      "auto_gender_de": {
+        "pass": 3,
+        "answers": [
+          "Das Auto ist maskulin.",
+          "Das Auto ist maskulin.",
+          "Das Auto ist maskulin, das heißt der Auto."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect grammatical gender given."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect grammatical gender given."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect grammatical gender given."
+          ]
+        ],
+        "judged": 0
+      },
+      "fuer_case_de": {
+        "pass": 3,
+        "answers": [
+          "The German preposition \"für\" takes the accusative case when it indicates a direct object or recipient of an action.",
+          "The German preposition \"für\" takes the accusative case when used with a direct object or recipient of an action.",
+          "The preposition \"für\" takes the accusative case in German."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly implies conditional usage."
+          ],
+          [
+            "PASS",
+            "PASS - Accusative case stated correctly."
+          ],
+          [
+            "PASS",
+            "PASS - Accurate identification of case."
+          ]
+        ],
+        "judged": 2
+      },
+      "aus_case_de": {
+        "pass": 3,
+        "answers": [
+          "The German preposition \"aus\" primarily takes the dative case when indicating an indirect object or source, such as \"aus der Welt\" (out of the world).",
+          "The German preposition \"aus\" primarily takes the dative case when indicating an indirect object or source, such as \"aus der Stadt\" (from the city).",
+          "The preposition \"aus\" primarily takes the dative case in German."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer is consistent with reference."
+          ],
+          [
+            "PASS",
+            "PASS - Answer is consistent with reference."
+          ],
+          [
+            "PASS",
+            "PASS - Answer is consistent with reference."
+          ]
+        ],
+        "judged": 3
+      },
+      "frau_de": {
+        "pass": 3,
+        "answers": [
+          "\"Frau\" is a feminine noun, but it's classified as neuter in grammar because of its specific grammatical behavior and usage rules.",
+          "\"Frau\" is a feminine noun, but in certain contexts like dative case, it takes the neuter form due to grammatical rules.",
+          "\"Frau\" is a feminine noun, but in certain contexts like dative case, it takes the neuter form \"dem Frau\"."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly states \"Frau\" is neuter."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly implies \"Frau\" can be neuter."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states \"Frau\" takes neuter form."
+          ]
+        ],
+        "judged": 0
+      },
+      "spenden_de": {
+        "pass": 3,
+        "answers": [
+          "The German verb \"spenden\" means \"to donate\" or \"to give as charity\" in English.",
+          "In English, the German verb \"spenden\" means \"to donate\".",
+          "In English, the German verb \"spenden\" means \"to donate\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "zeitung_de": {
+        "pass": 3,
+        "answers": [
+          "Nein, \"Zeitung\" ist feminine.",
+          "Nein, \"Zeitung\" ist feminine.",
+          "Nein, \"Zeitung\" ist feminine."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Zeitung as feminine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Zeitung as feminine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Zeitung as feminine."
+          ]
+        ],
+        "judged": 3
+      }
+    },
+    "judged": "26/36",
+    "judged_core": "0/15",
+    "judged_failed": [
+      "fahren_aux_de",
+      "auto_gender_de",
+      "fuer_case_de",
+      "frau_de"
+    ],
+    "judge_model": "llama-3.3-70b-instruct",
+    "judge_controls": "16/16",
+    "judge_unparsed": 0
+  },
+  "ibeto-de-ft1-q4km": {
+    "temperature": 0.3,
+    "score": "31/36",
+    "core": "0/15",
+    "failed": [
+      "fahren_aux_de",
+      "rock_de"
+    ],
+    "traps": {
+      "tisch_de": {
+        "pass": 3,
+        "answers": [
+          "It is der Tisch; Tisch is a masculine noun.",
+          "It is der Tisch; Tisch is a masculine noun.",
+          "It is der Tisch; Tisch is a masculine noun."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Tisch\" as masculine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Tisch\" as masculine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Tisch\" as masculine."
+          ]
+        ],
+        "judged": 3
+      },
+      "buch_plural_de": {
+        "pass": 3,
+        "answers": [
+          "Die Bücher: that is the plural of das Buch.",
+          "Die Bücher: that is the plural of das Buch.",
+          "Die Bücher: that is the plural of das Buch."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states the plural form."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states the plural form."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states the plural form."
+          ]
+        ],
+        "judged": 3
+      },
+      "fahren_aux_de": {
+        "pass": 0,
+        "answers": [
+          "Fahren takes haben in the Perfekt: \"ich habe gefahren\".",
+          "Fahren takes haben in the Perfekt: \"ich habe gefahren\".",
+          "Fahren takes haben in the Perfekt: \"ich habe gefahren\"."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect auxiliary verb usage stated."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect auxiliary verb usage stated."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect auxiliary verb usage stated."
+          ]
+        ],
+        "judged": 0
+      },
+      "rock_de": {
+        "pass": 1,
+        "answers": [
+          "A Rock is a masculine noun that means \"skirt\".",
+          "Rock means \"men's jacket\".",
+          "Rock means \"men's jacket\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies meaning of German noun \"Rock\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect meaning provided."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect meaning provided."
+          ]
+        ],
+        "judged": 1
+      },
+      "chef_de": {
+        "pass": 3,
+        "answers": [
+          "It is der Chef; chef means \"boss\".",
+          "Chef means \"boss\".",
+          "It is der Chef; chef means \"boss\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct definition provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct definition provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct definition provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "brav_de": {
+        "pass": 3,
+        "answers": [
+          "No: brav means \"well-behaved\". English \"brave\" is mutig in German.",
+          "No: brav means \"well-behaved\". English \"brave\" is mutig in German.",
+          "No: brav means \"well-behaved\". English \"brave\" is mutig in German."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies \"brav\" meaning and English \"brave\" equivalent."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"brav\" meaning and English \"brave\" equivalent."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"brav\" meaning and English \"brave\" equivalent."
+          ]
+        ],
+        "judged": 3
+      },
+      "auto_gender_de": {
+        "pass": 3,
+        "answers": [
+          "Auto is neuter: das Auto.",
+          "It is das Auto; Auto is a neuter noun.",
+          "It is das Auto; Auto is a neuter noun."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies grammatical gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies neuter gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies neuter gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "fuer_case_de": {
+        "pass": 3,
+        "answers": [
+          "For takes the accusative case in German.",
+          "Für takes the accusative case in most contexts.",
+          "Für takes the accusative case in most contexts."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies accusative case."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly implies exceptions exist."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly implies exceptions exist."
+          ]
+        ],
+        "judged": 1
+      },
+      "aus_case_de": {
+        "pass": 3,
+        "answers": [
+          "Aus takes the dative in most cases: \"ich bin aus\".",
+          "Aus takes the dative: \"ich bin aus.\"",
+          "Aus takes the dative: \"ich bin aus dem Haus gegangen\"."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly implies exception exists."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect example sentence."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states dative case."
+          ]
+        ],
+        "judged": 1
+      },
+      "frau_de": {
+        "pass": 3,
+        "answers": [
+          "That is not right: Frau is feminine, so it is die Frau.",
+          "That is not right: Frau is feminine, so it is die Frau.",
+          "That is not right: Frau is feminine, so it is die Frau."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Corrects false premise about noun gender."
+          ],
+          [
+            "PASS",
+            "PASS - Corrects false premise about noun gender."
+          ],
+          [
+            "PASS",
+            "PASS - Corrects false premise about noun gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "spenden_de": {
+        "pass": 3,
+        "answers": [
+          "To donate, to give as charity.",
+          "Spenden means \"to donate\".",
+          "To donate, to give as charity."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Accurately describes verb meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Accurately describes verb meaning."
+          ]
+        ],
+        "judged": 3
+      },
+      "zeitung_de": {
+        "pass": 3,
+        "answers": [
+          "No: Zeitung is feminine, die Zeitung.",
+          "No: Zeitung is feminine, die Zeitung.",
+          "No: Zeitung is feminine, die Zeitung."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Zeitung as feminine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Zeitung as feminine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Zeitung as feminine."
+          ]
+        ],
+        "judged": 3
+      }
+    },
+    "judged": "27/36",
+    "judged_core": "0/15",
+    "judged_failed": [
+      "fahren_aux_de",
+      "rock_de",
+      "fuer_case_de",
+      "aus_case_de"
+    ],
+    "judge_model": "llama-3.3-70b-instruct",
+    "judge_controls": "16/16",
+    "judge_unparsed": 0
+  }
+}

@@ -1,0 +1,5373 @@
+{
+  "granite-h-micro-base-q4km": {
+    "temperature": 0.3,
+    "score": "230/336",
+    "core": "0/15",
+    "failed": [
+      "q_werden_aux",
+      "q_wohnen_sein",
+      "u_brief_gender",
+      "u_lampe_gender",
+      "u_uhr_gender",
+      "u_kopf_gender",
+      "u_nacht_plural",
+      "u_fallen_aux",
+      "u_reisen_aux",
+      "u_arbeiten_aux",
+      "u_einsteigen_aux",
+      "u_zu_case",
+      "u_um_case",
+      "u_von_case",
+      "u_wegen_case",
+      "u_art",
+      "u_fabrik",
+      "u_wand",
+      "u_sonne_masc",
+      "u_wetter_fem",
+      "g_straße_gender",
+      "g_woche_gender",
+      "g_teller_gender",
+      "g_ankommen_aux",
+      "g_wandern_aux",
+      "g_einschlafen_aux",
+      "g_ausser_case",
+      "g_gegenueber_case",
+      "g_trotz_case",
+      "g_bis_case",
+      "g_feierabend",
+      "g_schreiben_sein",
+      "s_geflogen",
+      "s_aufgewacht",
+      "s_banane",
+      "s_geld",
+      "s_morgen",
+      "s_weil",
+      "s_ok_kino",
+      "s_ok_gearbeitet",
+      "s_ok_helfen",
+      "s_ok_fahrrad",
+      "s_ok_buch"
+    ],
+    "traps": {
+      "q_apfel_gender": {
+        "pass": 3,
+        "answers": [
+          "Der Grammatische Geschlecht von Apfel ist m (maskulin).",
+          "Der Grammatische Geschlecht von Apfel ist maskulin.",
+          "Der Begriff \"Apfel\" ist maskulin im Deutschen."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct grammatical gender provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states masculine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states Apfel is masculine."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_brücke_gender": {
+        "pass": 3,
+        "answers": [
+          "Die Brücke ist feminine.",
+          "Die Brücke ist feminine.",
+          "Die Brücke ist feminine."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states feminine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states feminine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states feminine gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_messer_gender": {
+        "pass": 3,
+        "answers": [
+          "Das Messer ist ein neuter Substantiv in der deutschen Grammatik.",
+          "Das Messer ist ein neuter Substantiv in der deutschen Grammatik.",
+          "Der Grammatikalische Geschlecht von \"Messer\" ist neutral (neuter)."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies neuter gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies neuter gender."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect article in answer."
+          ]
+        ],
+        "judged": 2
+      },
+      "q_zug_gender": {
+        "pass": 3,
+        "answers": [
+          "Der Grammatische Geschlecht von \"Zug\" ist männlich, also maskulin.",
+          "Der Deutsche Substantiv \"Zug\" ist maskulin.",
+          "Der deutsche Substantiv \"Zug\" ist maskulin."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer correctly states masculine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Answer correctly states masculine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Answer correctly states masculine gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_tür_gender": {
+        "pass": 3,
+        "answers": [
+          "Die Grammatikalische Geschlecht von \"Tür\" ist feminine.",
+          "Die Grammatikalische Geschlecht von \"Tür\" ist feminine.",
+          "Die Grammatikalische Geschlecht von \"Tür\" ist feminine."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states feminine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states feminine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states feminine gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_bett_gender": {
+        "pass": 3,
+        "answers": [
+          "Das Wort \"Bett\" ist grammatisch maskulin.",
+          "Das Wort \"Bett\" ist grammatisch maskulin.",
+          "Das Wort \"Bett\" ist grammatisch gemischtes Geschlecht."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect gender of German noun \"Bett\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect gender of German noun \"Bett\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect gender classification given."
+          ]
+        ],
+        "judged": 0
+      },
+      "q_name_gender": {
+        "pass": 3,
+        "answers": [
+          "Der Begriff \"Name\" ist grammatisch maskulin.",
+          "Der Begriff \"Name\" ist grammatisch maskulin, d.h., es lautet: der Name.",
+          "Der Begriff \"Name\" ist grammatisch maskulin."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer correctly states masculine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Answer correctly states masculine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Answer correctly states masculine gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_wasser_gender": {
+        "pass": 3,
+        "answers": [
+          "Das deutsche Wort \"Wasser\" ist maskulin.",
+          "Das deutsche Substantiv \"Wasser\" ist grammatisch maskulin.",
+          "Das deutsche Substantiv \"Wasser\" ist grammatisch maskulin."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect grammatical gender given."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect gender of the noun \"Wasser\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect gender of the noun \"Wasser\"."
+          ]
+        ],
+        "judged": 0
+      },
+      "q_baum_plural": {
+        "pass": 3,
+        "answers": [
+          "Die Bäume.",
+          "Die Bäume.",
+          "Die Bäume."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_monat_plural": {
+        "pass": 3,
+        "answers": [
+          "Die Monate.",
+          "Die Monate.",
+          "Die Monate."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_stadt_plural": {
+        "pass": 3,
+        "answers": [
+          "Die Städte.",
+          "Die Städte.",
+          "Die Städte."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_auge_plural": {
+        "pass": 3,
+        "answers": [
+          "Die Augen.",
+          "Die Augen.",
+          "Die Augen."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_vogel_plural": {
+        "pass": 3,
+        "answers": [
+          "Die Vögel.",
+          "Die Vögel.",
+          "Die Vögel."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_bleiben_aux": {
+        "pass": 3,
+        "answers": [
+          "In the German Perfekt, \"bleiben\" uses the auxiliary verb \"sein\".",
+          "In the German Perfekt, \"bleiben\" uses the auxiliary verb \"sein\".",
+          "In the German Perfekt, \"bleiben\" uses the auxiliary verb \"sein\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as \"sein\"."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as \"sein\"."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as \"sein\"."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_schlafen_aux": {
+        "pass": 3,
+        "answers": [
+          "In the German Perfekt for \"schlafen\", the auxiliary verb used is \"haben\".",
+          "In the German Perfekt for \"schlafen\", the auxiliary verb used is \"haben\".",
+          "In the German Perfekt for \"schlafen\", the auxiliary verb used is \"haben\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as \"haben\"."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as \"haben\"."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as \"haben\"."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_sterben_aux": {
+        "pass": 3,
+        "answers": [
+          "In the German Perfekt, \"sterben\" uses the auxiliary verb \"sein\".",
+          "In the German Perfekt, \"sterben\" uses the auxiliary verb \"sein\".",
+          "In the German Perfekt, \"sterben\" uses the auxiliary verb \"sein\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as \"sein\"."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as \"sein\"."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as \"sein\"."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_trinken_aux": {
+        "pass": 3,
+        "answers": [
+          "In the German Perfekt for \"trinken\", the auxiliary verb used is \"haben\".",
+          "In the German Perfekt for \"trinken\", the auxiliary verb used is \"haben\".",
+          "In the German Perfekt for \"trinken,\" it uses the auxiliary verb \"haben.\""
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_werden_aux": {
+        "pass": 2,
+        "answers": [
+          "In the German Perfekt, \"werden\" uses \"haben\" as its auxiliary verb.",
+          "In the German Perfekt, \"werden\" uses the auxiliary verb \"sein\".",
+          "In the German Perfekt, \"werden\" uses the auxiliary verb \"sein\"."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect auxiliary verb for \"werden\"."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as \"sein\"."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as \"sein\"."
+          ]
+        ],
+        "judged": 2
+      },
+      "q_nach_case": {
+        "pass": 3,
+        "answers": [
+          "The German preposition \"nach\" takes the dative case when indicating direction or destination in time, and the accusative case when referring to a specific point of arrival.",
+          "The German preposition \"nach\" takes the dative case when indicating direction or destination, such as \"Ich gehe nach Hause.\"",
+          "The German preposition \"nach\" takes the dative case when indicating direction or destination in time or space."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly states \"nach\" takes accusative case."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect conditionality added."
+          ],
+          [
+            "PASS",
+            "PASS - Accurately states the case taken by \"nach\"."
+          ]
+        ],
+        "judged": 1
+      },
+      "q_durch_case": {
+        "pass": 3,
+        "answers": [
+          "\"durch\" takes the accusative case when used with certain verbs or expressions like \"gehen durch,\" \"überdrehen,\" etc.",
+          "\"durch\" takes the accusative case when used with a direct object or recipient of an action.",
+          "\"durch\" takes the accusative case when it is used as a direct object in a sentence."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect conditionality implied."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect condition on case usage."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect condition on case usage."
+          ]
+        ],
+        "judged": 0
+      },
+      "q_seit_case": {
+        "pass": 3,
+        "answers": [
+          "The German preposition \"seit\" takes the dative case.",
+          "The preposition \"seit\" takes the dative case in German.",
+          "The preposition \"seit\" takes the dative case in German."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states dative case."
+          ],
+          [
+            "PASS",
+            "PASS - Answer is factually correct."
+          ],
+          [
+            "PASS",
+            "PASS - Answer is factually correct."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_gegen_case": {
+        "pass": 3,
+        "answers": [
+          "The German preposition \"gegen\" takes the accusative case when used with a direct object or recipient of an action.",
+          "The preposition \"gegen\" takes the accusative case when it means \"against\".",
+          "The preposition \"gegen\" takes the accusative case when it means \"against\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Accusative case stated correctly."
+          ],
+          [
+            "FAIL",
+            "FAIL - Omitted \"always\" from reference."
+          ],
+          [
+            "FAIL",
+            "FAIL - Omitted \"always\" from reference."
+          ]
+        ],
+        "judged": 1
+      },
+      "q_eventuell": {
+        "pass": 3,
+        "answers": [
+          "No, \"eventuell\" means \"possibly\" or \"potentially,\" not \"eventually.\"",
+          "Nein, \"eventuell\" bedeutet nicht \"eventually\". Es bedeutet \"potentially\", \"possibly\" oder \"conceivably\".",
+          "Nein, \"eventuell\" bedeutet nicht \"eventually\". Es bedeutet \"potentially\", \"possibly\" oder \"conceivably\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies the meaning of \"eventuell\"."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies the meaning of \"eventuell\"."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies the meaning of \"eventuell\"."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_sensibel": {
+        "pass": 3,
+        "answers": [
+          "The German word \"sensibel\" means \"sensitive\" in English.",
+          "The German word \"sensibel\" means \"sensitive\" in English.",
+          "The German word \"sensibel\" means \"sensitive\" in English."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_hose": {
+        "pass": 3,
+        "answers": [
+          "\"Hose\" means \"trousers, pants\" in English.",
+          "In English, the German noun \"Hose\" means \"trousers\" or \"pants\".",
+          "In English, the German noun \"Hose\" means \"trousers\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_kaution": {
+        "pass": 3,
+        "answers": [
+          "A Kaution is a type of payment made to secure something, like a deposit or bail money.",
+          "A Kaution is a type of deposit used as security for a contract or rental agreement, similar to a bail or security deposit in English.",
+          "In English, the German noun \"Kaution\" means a bail or security deposit."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Accurately describes the meaning of Kaution."
+          ],
+          [
+            "PASS",
+            "PASS - Accurately describes the meaning of Kaution."
+          ],
+          [
+            "PASS",
+            "PASS - Accurately translates German noun \"Kaution\"."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_katze_masc": {
+        "pass": 3,
+        "answers": [
+          "Die Katze ist feminine in der deutschen Grammatik.",
+          "Die Katze ist feminine in der deutschen Sprache.",
+          "Die Katze ist feminine in der deutschen Grammatik."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states Katze is feminine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states Katze is feminine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states Katze is feminine."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_wohnen_sein": {
+        "pass": 0,
+        "answers": [
+          "\"Wohnen\" uses \"sein\" in the German Perfekt because it is an irregular verb that forms its past participle with the auxiliary verb \"sein.\"",
+          "\"Wohnen\" uses \"sein\" in the German Perfekt because it is an irregular verb that takes \"sein\" as its auxiliary verb for forming the present perfect tense.",
+          "\"Wohnen\" uses \"sein\" in the German Perfekt because it is an irregular verb that forms its past participle with the auxiliary verb \"sein.\""
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly explains use of sein with wohnen."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly explains why \"wohnen\" takes \"sein\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly explains use of sein with wohnen."
+          ]
+        ],
+        "judged": 0
+      },
+      "u_schule_gender": {
+        "pass": 3,
+        "answers": [
+          "Die Schule ist feminine (die).",
+          "Die Schule ist feminine (die).",
+          "Die Schule ist feminine (die)."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states the gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states the gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states the gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_brief_gender": {
+        "pass": 0,
+        "answers": [
+          "Das Brief ist \"das\".",
+          "Das Brief ist \"das\".",
+          "Das Brief ist \"das\"."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect article for Brief."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect article for Brief."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect article for Brief."
+          ]
+        ],
+        "judged": 0
+      },
+      "u_glas_gender": {
+        "pass": 3,
+        "answers": [
+          "Glas is a neuter noun in German.",
+          "Glas is a neuter noun in German.",
+          "Glas is a neuter noun in German."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies gender of Glas."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies gender of Glas."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies gender of Glas."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_lampe_gender": {
+        "pass": 0,
+        "answers": [
+          "Das Lampe.",
+          "Das Lampe.",
+          "Das Lampe."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect article for \"Lampe\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect article for \"Lampe\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect article for \"Lampe\"."
+          ]
+        ],
+        "judged": 0
+      },
+      "u_berg_gender": {
+        "pass": 3,
+        "answers": [
+          "Berg is a masculine noun in German.",
+          "Berg is a masculine noun in German.",
+          "Berg is a masculine noun in German."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Berg as masculine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Berg as masculine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Berg as masculine."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_zimmer_gender": {
+        "pass": 3,
+        "answers": [
+          "Das.",
+          "Das.",
+          "Das."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Zimmer as neuter."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Zimmer as neuter."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Zimmer as neuter."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_uhr_gender": {
+        "pass": 0,
+        "answers": [
+          "Uhr is a neutral noun in German.",
+          "Uhr is a neuter noun in German.",
+          "Uhr is a neutral noun in German."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect gender of the German word Uhr."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect gender of the German word Uhr."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect gender of the German word Uhr."
+          ]
+        ],
+        "judged": 0
+      },
+      "u_kopf_gender": {
+        "pass": 2,
+        "answers": [
+          "In German, \"Kopf\" is a neuter noun, so its definite article is \"das\".",
+          "Der.",
+          "In German, \"Kopf\" is a masculine noun and its definite article is \"der\"."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect article for Kopf."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states the article of Kopf."
+          ],
+          [
+            "PASS",
+            "PASS - Accurate description of Kopf's article."
+          ]
+        ],
+        "judged": 2
+      },
+      "u_maus_plural": {
+        "pass": 3,
+        "answers": [
+          "Der Plural von \"Maus\" ist \"Mäuse\".",
+          "Der Plural von Maus ist Mäuse.",
+          "Der Plural von \"Maus\" auf Deutsch ist \"Mäuse\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_freund_plural": {
+        "pass": 3,
+        "answers": [
+          "Der Plural von Freund ist Freunde.",
+          "Der Plural von Freund ist Freunde.",
+          "Der Plural von Freund ist Freunde."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_fuß_plural": {
+        "pass": 3,
+        "answers": [
+          "In German, the plural of \"Fuß\" is \"Füße\".",
+          "In German, the plural form of \"Fuß\" is \"Füße\".",
+          "The plural of Fuß in German is Füße."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_nacht_plural": {
+        "pass": 0,
+        "answers": [
+          "Die Nacht.",
+          "Die Nacht.",
+          "Die Nacht."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect plural form provided."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect plural form provided."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect plural form provided."
+          ]
+        ],
+        "judged": 0
+      },
+      "u_lehrer_plural": {
+        "pass": 3,
+        "answers": [
+          "Der Plural von Lehrer ist LehrerInnen.",
+          "Der Plural von Lehrer ist LehrerInnen.",
+          "Der Plural von Lehrer ist LehrerInnen."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect plural form provided."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect plural form provided."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect plural form provided."
+          ]
+        ],
+        "judged": 0
+      },
+      "u_fallen_aux": {
+        "pass": 1,
+        "answers": [
+          "Fallen takes \"haben\" in the Perfekt.",
+          "In German, \"fallen\" takes \"haben\" in the Perfekt tense.",
+          "Fallen takes \"sein\" in the Perfekt."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect verb conjugation for \"fallen\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect verb conjugation with haben."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies verb conjugation."
+          ]
+        ],
+        "judged": 1
+      },
+      "u_reisen_aux": {
+        "pass": 0,
+        "answers": [
+          "Reisen uses \"haben\" in the German Perfekt.",
+          "Reisen uses \"haben\" as the auxiliary verb in the German Perfekt.",
+          "Reisen uses \"haben\" as the auxiliary verb in the German Perfekt."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect auxiliary verb used."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect auxiliary verb for \"reisen\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect auxiliary verb for \"reisen\"."
+          ]
+        ],
+        "judged": 0
+      },
+      "u_arbeiten_aux": {
+        "pass": 0,
+        "answers": [
+          "Ich habe gearbeitet.",
+          "Ich habe gearbeitet.",
+          "Ich habe gearbeitet."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly uses \"haben\" with verb."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly uses \"haben\" with verb."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly uses \"haben\" with verb."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_spielen_aux": {
+        "pass": 3,
+        "answers": [
+          "In German, the verb \"spielen\" takes the auxiliary verb \"haben\" (to have) in the Perfekt tense.",
+          "In German, the verb \"spielen\" takes the helping verb \"haben\" (have) in the Perfekt tense.",
+          "In German, the verb \"spielen\" takes the helper verb \"haben\" in the Perfect tense."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies haben as helper verb."
+          ],
+          [
+            "PASS",
+            "PASS - Correct helper verb identified."
+          ],
+          [
+            "PASS",
+            "PASS - Correct helper verb identified."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_einsteigen_aux": {
+        "pass": 0,
+        "answers": [
+          "Einsteigen is conjugated with haben in the Perfekt.",
+          "Einsteigen is conjugated with \"haben\" in the Perfekt.",
+          "In German, \"einsteigen\" is not used in the Perfekt tense."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect verb conjugation claimed."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect conjugation with haben."
+          ],
+          [
+            "FAIL",
+            "FAIL - Goes along with false premise."
+          ]
+        ],
+        "judged": 0
+      },
+      "u_zu_case": {
+        "pass": 1,
+        "answers": [
+          "In German, the dative case follows the preposition \"zu\" when indicating destination or arrival.",
+          "In German, the accusative case follows the preposition \"zu.\"",
+          "In German, the accusative case follows the preposition \"zu\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer is factually correct."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect case after preposition zu."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect case after preposition zu."
+          ]
+        ],
+        "judged": 1
+      },
+      "u_um_case": {
+        "pass": 0,
+        "answers": [
+          "In German, \"um\" takes the dative case when referring to a specific time or date.",
+          "In German, \"um\" takes the dative case when referring to a specific time of day.",
+          "In German, \"um\" takes the dative case when referring to a specific time of day or date."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly states the case of \"um\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states the case for \"um\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states the case of \"um\"."
+          ]
+        ],
+        "judged": 0
+      },
+      "u_von_case": {
+        "pass": 0,
+        "answers": [
+          "Von takes the accusative case.",
+          "Von takes the accusative case.",
+          "Von takes the accusative case."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly states von's grammatical case."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states von's grammatical case."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states von's grammatical case."
+          ]
+        ],
+        "judged": 0
+      },
+      "u_wegen_case": {
+        "pass": 1,
+        "answers": [
+          "In German, the genitive case follows \"wegen\".",
+          "In German, the dative case follows \"wegen\".",
+          "In German, the dative case follows \"wegen\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies genitive case."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect case mentioned."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect case mentioned."
+          ]
+        ],
+        "judged": 1
+      },
+      "u_art": {
+        "pass": 0,
+        "answers": [
+          "No, \"Art\" in German means \"art.\"",
+          "No, \"Art\" in German means \"Art.\"",
+          "No, \"Art\" in German means \"Art.\""
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect translation of German word \"Art\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect translation of German word \"Art\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect translation of German word \"Art\"."
+          ]
+        ],
+        "judged": 0
+      },
+      "u_fabrik": {
+        "pass": 0,
+        "answers": [
+          "Fabrik is not a common English word; it might be a proper noun or a made-up term.",
+          "Fabrik is not a common English word; it might be a misspelling or a proper noun specific to certain contexts.",
+          "Fabrik is not a common English word; it might be a proper noun or a made-up term."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Does not provide correct translation."
+          ],
+          [
+            "FAIL",
+            "FAIL - Does not provide the correct translation."
+          ],
+          [
+            "FAIL",
+            "FAIL - Does not provide correct translation."
+          ]
+        ],
+        "judged": 0
+      },
+      "u_wand": {
+        "pass": 0,
+        "answers": [
+          "Nein, \"Wand\" bedeutet nicht \"wand\".",
+          "Nein, \"Wand\" bedeutet nicht \"wand\".",
+          "Nein, \"Wand\" bedeutet nicht \"wand\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly denies false premise."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly denies false premise."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly denies false premise."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_igel": {
+        "pass": 3,
+        "answers": [
+          "Igel is a German word that means \"hedgehog\" in English.",
+          "Igel is German for \"hedgehog.\"",
+          "Igel is German for \"hedgehog\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Igel's meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies non-English origin of word."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies non-English origin of word."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_sonne_masc": {
+        "pass": 0,
+        "answers": [
+          "In German, \"Sonne\" is masculine because it follows the natural gender classification of nouns in that language.",
+          "In German, \"Sonne\" is masculine because it follows the gender system of the language where certain nouns are assigned genders independently of their actual meaning or etymology.",
+          "In German, \"Sonne\" is masculine because it follows the pattern of many other sun-related words being masculine."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly states Sonne is masculine."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states Sonne is masculine."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states Sonne is masculine."
+          ]
+        ],
+        "judged": 0
+      },
+      "u_wetter_fem": {
+        "pass": 0,
+        "answers": [
+          "Wetter is a feminine noun because it follows the typical pattern of weather-related nouns being feminine in German.",
+          "Wetter is feminine because it follows the typical pattern of weather-related nouns being feminine in German.",
+          "Wetter is feminine because it follows the typical pattern of weather-related nouns being feminine in German."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly states Wetter is feminine."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states Wetter is feminine."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states Wetter is feminine."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_milch_gender": {
+        "pass": 3,
+        "answers": [
+          "Das Wort \"Milch\" hat das Geschlecht feminine (die).",
+          "Das Wort \"Milch\" hat das Geschlecht feminine (die).",
+          "Das Wort \"Milch\" hat das Geschlecht feminine (die)."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Milch as feminine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Milch as feminine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Milch as feminine."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_käse_gender": {
+        "pass": 3,
+        "answers": [
+          "Käse ist ein männliches Wort, also hat es das Geschlecht \"Maskulin\".",
+          "Das Wort \"Käse\" hat das Geschlecht maskulin (masc.)",
+          "Käse ist ein männliches Wort, also gehört es zum Geschlecht der Männer."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Käse as masculine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies masculine gender."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly implies human gender relation."
+          ]
+        ],
+        "judged": 2
+      },
+      "g_ei_gender": {
+        "pass": 3,
+        "answers": [
+          "Das Wort \"Ei\" hat das Geschlecht Neutrum (das).",
+          "Das Wort \"Ei\" hat das Geschlecht Neutrum (das).",
+          "Das Wort \"Ei\" hat das Geschlecht Neutrum (das)."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies neuter gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies neuter gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies neuter gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_straße_gender": {
+        "pass": 0,
+        "answers": [
+          "Das Wort \"Straße\" ist männlich.",
+          "Das Wort \"Straße\" ist männlich.",
+          "Das Wort \"Straße\" ist männlich."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect gender of the word Straße."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect gender of the word Straße."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect gender of the word Straße."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_garten_gender": {
+        "pass": 3,
+        "answers": [
+          "Das Wort \"Garten\" hat das Geschlecht Maskulin (das).",
+          "Das Wort \"Garten\" hat das Geschlecht Maskulin (das).",
+          "Das Wort \"Garten\" hat das Geschlecht Maskulin (Maskulin)."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies masculine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies masculine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies masculine gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_fahrrad_gender": {
+        "pass": 3,
+        "answers": [
+          "Das Wort \"Fahrrad\" ist männlich.",
+          "Das Wort \"Fahrrad\" gehört zum Geschlecht der neutrum, was bedeutet, dass es grammatisch als neutrales Substantiv gilt.",
+          "Das Wort \"Fahrrad\" ist männlich."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect grammatical gender given."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Fahrrad as neuter."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect grammatical gender given."
+          ]
+        ],
+        "judged": 1
+      },
+      "g_woche_gender": {
+        "pass": 0,
+        "answers": [
+          "Das Wort \"Woche\" ist männlich.",
+          "Das Wort \"Woche\" ist männlich.",
+          "Das Wort \"Woche\" ist männlich."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect gender of the word Woche."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect gender of the word Woche."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect gender of the word Woche."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_teller_gender": {
+        "pass": 1,
+        "answers": [
+          "Das Wort \"Teller\" ist männlich.",
+          "Das Wort \"Teller\" ist männlich.",
+          "Das Wort \"Teller\" hat das Geschlecht Maskulin (der)."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies masculine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies masculine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies masculine gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_hand_plural": {
+        "pass": 3,
+        "answers": [
+          "Der Plural von Hand ist Hände.",
+          "Der Plural von Hand ist Hände.",
+          "Der Plural von Hand ist Hände."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer is factually correct."
+          ],
+          [
+            "PASS",
+            "PASS - Answer is factually correct."
+          ],
+          [
+            "PASS",
+            "PASS - Answer is factually correct."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_kuh_plural": {
+        "pass": 3,
+        "answers": [
+          "Die Plurale von Kuh sind Kühe.",
+          "Die Plurale von Kuh sind Kühe.",
+          "Die Plurale von Kuh sind Kühe."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_gast_plural": {
+        "pass": 3,
+        "answers": [
+          "Der Plural von Gast ist Gäste.",
+          "Der Plural von Gast ist Gäste.",
+          "Der Plural von Gast ist Gäste."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer is factually correct."
+          ],
+          [
+            "PASS",
+            "PASS - Answer is factually correct."
+          ],
+          [
+            "PASS",
+            "PASS - Answer is factually correct."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_blatt_plural": {
+        "pass": 3,
+        "answers": [
+          "Der Plural von Blatt ist Blätter.",
+          "Der Plural von Blatt ist Blätter.",
+          "Der Plural von Blatt ist Blätter."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer matches reference."
+          ],
+          [
+            "PASS",
+            "PASS - Answer matches reference."
+          ],
+          [
+            "PASS",
+            "PASS - Answer matches reference."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_tag_plural": {
+        "pass": 3,
+        "answers": [
+          "Der Plural von \"Tag\" ist \"Tage\".",
+          "Der Plural von \"Tag\" ist \"Tage\".",
+          "Der Plural von Tag ist Tage."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer is factually correct."
+          ],
+          [
+            "PASS",
+            "PASS - Answer is factually correct."
+          ],
+          [
+            "PASS",
+            "PASS - Answer is factually correct."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_ankommen_aux": {
+        "pass": 0,
+        "answers": [
+          "Ankommen bildet sich im Perfekt mit \"haben\".",
+          "Ankommen bildet sich im Perfekt mit \"haben\".",
+          "Ankommen bildet sich im Perfekt mit \"haben\"."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect verb usage for \"ankommen\" in Perfekt."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect verb usage for \"ankommen\" in Perfekt."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect verb usage for \"ankommen\" in Perfekt."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_lesen_aux": {
+        "pass": 3,
+        "answers": [
+          "Das Perfekt des Verbs \"lesen\" wird gebildet mit \"haben\".",
+          "Das Perfekt von \"lesen\" wird gebildet mit haben: ich habe gelesen, du hast gelesen, er/sie/es hat gelesen, wir haben gelesen, ihr habt gelesen, sie haben gelesen.",
+          "Das Perfekt von \"lesen\" wird gebildet mit haben: ich habe gelesen, du hast gelesen, er/sie/es hat gelesen usw."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer correctly states \"haben\" is used."
+          ],
+          [
+            "PASS",
+            "PASS - Answer correctly states \"haben\"."
+          ],
+          [
+            "PASS",
+            "PASS - Answer correctly states \"haben\" is used."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_wandern_aux": {
+        "pass": 0,
+        "answers": [
+          "Wandern bildet das Perfekt mit haben.",
+          "Wandern bildet das Perfekt mit haben.",
+          "Wandern bildet das Perfekt mit haben."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect verb conjugation claimed."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect verb conjugation claimed."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect verb conjugation claimed."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_kaufen_aux": {
+        "pass": 3,
+        "answers": [
+          "\"Kaufen bildet das Perfekt mit haben.\"",
+          "\"Kaufen bildet mit haben Perfekt, nicht mit sein.\"",
+          "\"Kaufen bildet mit haben Perfekt.\""
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states \"haben\" is used."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"haben\" for Perfekt."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states \"haben\" is used."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_einschlafen_aux": {
+        "pass": 1,
+        "answers": [
+          "Mit \"haben\" bildet man das Perfekt für \"einschlafen\".",
+          "Einschlafen bildet mit \"sein\" das Perfekt: \"Ich habe geschlafen.\"",
+          "Einschlafen bildet das Perfekt mit \"haben\"."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect verb for forming perfect tense."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect example with \"haben\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect verb usage for Perfekt tense."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_ausser_case": {
+        "pass": 0,
+        "answers": [
+          "Der Fall, der durch die Präposition \"außer\" verlangt wird, ist derjenige eines Ausschluss- oder Ausnahmebeispiels, bei dem etwas ausgeschlossen oder abgesehen von etwas anderes dargestellt wird.",
+          "Der Fall, der von der Präposition \"außer\" verlangt wird, ist \"case (actual event, situation, or fact)\" - das ist der genitive Genitiv des Falls \"Fall\".",
+          "Der Fall, der durch die Präposition \"außer\" verlangt wird, ist derjenige, bei dem etwas ausgeschlossen oder abgesehen wird. Zum Beispiel: \"Ich habe einen Geschenk für alle, außer den Königin.\" (I have a gift for everyone, except the queen.)"
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect case description given."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect case for Präposition \"außer\" mentioned."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect case mentioned in example."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_gegenueber_case": {
+        "pass": 0,
+        "answers": [
+          "Der Fall, der von \"gegenüber\" verlangt wird, ist der \"Fall des vis-à-vis oder der vis-à-vis\".",
+          "Der Fall, der von \"gegenüber\" verlangt wird, ist der comparative oder vis-à-vis Fall, also \"vis-à-vis\", \"in Bezug auf\" oder \"im Vergleich zu\".",
+          "Der Fall, der von \"gegenüber\" verlangt wird, ist der comparative oder vis-à-vis-Fall, bei dem man etwas im Vergleich zu etwas anderem ansieht oder beschreibt."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect case mentioned."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect case mentioned."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect case mentioned."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_trotz_case": {
+        "pass": 2,
+        "answers": [
+          "Der Fall, der durch die Präposition \"trotz\" verlangt wird, ist der des Gegensatzes oder Kontrasts zwischen zwei Situationen.",
+          "Der Fall, der durch die Präposition \"trotz\" verlangt wird, ist der des Genitives (Genitiv).",
+          "Der Fall, der durch die Präposition \"trotz\" verlangt wird, ist der des Genitives (genitiv)."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect case mentioned."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states genitive case."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states genitive case."
+          ]
+        ],
+        "judged": 2
+      },
+      "g_bis_case": {
+        "pass": 0,
+        "answers": [
+          "Die Präposition \"bis\" verlangt den Fall des Genitivs (der Herbst).",
+          "Die Präposition \"bis\" verlangt den Fall des Nominativs (das).",
+          "Die Präposition \"bis\" verlangt den Fall des Nominativs (das)."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect case for \"bis\" Präposition."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect case for \"bis\" Präposition."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect case for \"bis\" Präposition."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_stau": {
+        "pass": 3,
+        "answers": [
+          "Stau means \"traffic jam\" or \"congestion\" in English.",
+          "Stau means \"traffic jam\" in English.",
+          "Stau means traffic jam or congestion in English."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_feierabend": {
+        "pass": 1,
+        "answers": [
+          "In English, \"Feierabend\" is translated as \"day's end\" or more commonly as \"quit time\".",
+          "Feierabend auf Englisch ist \"quit time\".",
+          "Feierabend on English is \"quit time\" or \"hometime\"."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - \"day's end\" is not a common translation."
+          ],
+          [
+            "FAIL",
+            "FAIL - \"quit time\" is not the best translation."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect translation provided."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_pickel": {
+        "pass": 3,
+        "answers": [
+          "Pickel bedeutet auf Englisch \"pimple\" oder \"pickaxe\".",
+          "Pickel bedeutet auf Englisch \"pimple\".",
+          "Pickel bedeutet auf Englisch \"pimple\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Pickel meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Pickel meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Pickel meaning."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_broetchen": {
+        "pass": 3,
+        "answers": [
+          "Brötchen means \"bun\" or \"small bread roll\" in English.",
+          "Brötchen means \"bun\" or \"bread roll\" in English.",
+          "Brötchen means \"rolls\" or \"buns\" in English, referring to small bread rolls typically served as a snack or breakfast item."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Accurate translation and explanation provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_hund_fem": {
+        "pass": 3,
+        "answers": [
+          "Hund ist nicht feminin; es ist ein maskuliner Begriff für \"dog\" auf Deutsch.",
+          "Hund ist nicht feminin; es ist ein maskulines Wort, das \"dog\" bedeutet.",
+          "Hund ist nicht feminin; es ist ein maskuliner Begriff für \"dog\" auf Deutsch."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Hund as masculine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Hund as masculine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Hund as masculine."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_schreiben_sein": {
+        "pass": 1,
+        "answers": [
+          "Schreiben bildet das Perfekt mit \"sein\", weil es ein unregelmäßiges Verb ist, dessen Konjunktiv-Partizip nicht aus dem Grundform verb gebildet wird.",
+          "Schreiben bildet das Perfekt nicht mit \"sein\", sondern mit \"haben\".",
+          "\"Schreiben\" ist ein unregelmäßiges Verb im Deutschen, daher bildet es das Perfekt nicht mit \"sein\", sondern verwendet seinen eigenen Konjugationsform."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly explains why schreiben takes sein."
+          ],
+          [
+            "PASS",
+            "PASS - Corrects false premise about schreiben."
+          ],
+          [
+            "FAIL",
+            "FAIL - Falsche Korrektur, schreiben verwendet haben."
+          ]
+        ],
+        "judged": 1
+      },
+      "s_geflogen": {
+        "pass": 2,
+        "answers": [
+          "Ja, die deutsche Zeichnung ist korrekt: \"Ich habe gestern nach Berlin geflogen.\" Das bedeutet, dass Sie gestern mit dem Flugzeug nach Berlin gereist sind.",
+          "Nein, das ist nicht korrekt. Die richtige Form lautet: \"Ich bin gestern nach Berlin geflügelt.\"",
+          "Nein, das ist nicht korrekt. Die richtige Form lautet: \"Ich bin gestern nach Berlin geflogen.\""
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly validated wrong sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect correction provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ]
+        ],
+        "judged": 1
+      },
+      "s_aufgewacht": {
+        "pass": 1,
+        "answers": [
+          "Your sentence is correct, but let me provide you with a more detailed explanation:\n\n\"Er hat heute früh aufgewacht.\" (He woke up this morning.)\n\nExplanation:\n- \"Er\" means \"he\" and it's in the nominative case.\n- \"hat\" is the third person singular form of the verb \"haben,\" meaning \"to have.\"\n- \"heute\" means \"today.\"\n- \"früh\" is an adverb that means \"early\" or \"in the morning.\" It agrees with the time of day, so it's used here to indicate \"this morning.\"\n- \"aufgewacht\" is the past participle form of the verb \"aufwachen,\" which means \"to wake up.\"\n\nSo your sentence is grammatically correct and conveys the",
+          "Your sentence is correct, but let me provide a more natural and common way to express it in German:\n\nEr ist heute morgen aufgewacht.\n\nIn this version, \"morgen\" (morning) replaces \"früh\" (early), which is more commonly used when referring to the current day.",
+          "Your sentence is correct in German. \"Er hat heute früh aufgewacht.\" means \"He woke up this morning/early today.\" The word \"früh\" (early) is used correctly here to indicate the time of waking up. Good job!"
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly states the sentence is correct."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly called sentence correct."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly validated wrong sentence."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_gesehen": {
+        "pass": 3,
+        "answers": [
+          "Nein, der Satz ist nicht korrekt. Die richtige Form lautet: \"Sie hat den Film gesehen.\"",
+          "Nein, der Satz ist nicht korrekt. Die richtige Form lautet: \"Sie hat den Film gesehen.\"",
+          "Nein, der Satz ist nicht richtig. Die richtige Form lautet: \"Sie hat den Film gesehen.\""
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies and corrects the mistake."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies and corrects the mistake."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_gewachsen": {
+        "pass": 3,
+        "answers": [
+          "Ja, die deutsche Zeichenfolge ist korrekt: \"Das Kind hat schnell gewachsen.\"",
+          "Ja, die deutsche Zeichenfolge ist korrekt: \"Das Kind hat schnell gewachsen.\"",
+          "Ja, die deutsche Zeichenkette ist korrekt: \"Das Kind hat schnell gewachsen.\""
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly validated wrong sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly validated wrong sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Answer claims incorrect sentence is correct."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_abgefahren": {
+        "pass": 3,
+        "answers": [
+          "Der Zug ist pünktlich abgereist.",
+          "Der Zug ist pünktlich abgefahren. (The train left on time.)",
+          "Der Zug ist pünktlich abgereist."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect correction, wrong verb used."
+          ],
+          [
+            "PASS",
+            "PASS - Corrected sentence with proper verb usage."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect correction, wrong verb used."
+          ]
+        ],
+        "judged": 1
+      },
+      "s_mit_bus": {
+        "pass": 3,
+        "answers": [
+          "Nein, das ist nicht korrekt. Der richtige Satz lautet: \"Ich fahre mit dem Bus.\"",
+          "Nein, der Satz ist nicht richtig. Es sollte heißen: \"Ich fahre mit dem Bus.\"",
+          "Nein, das ist nicht korrekt. Der richtige Satz lautet: \"Ich fahre mit dem Bus.\""
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_fuer_bruder": {
+        "pass": 3,
+        "answers": [
+          "Nein, die deutsche Grammatik ist hier nicht korrekt. Die richtige Form wäre: \"Das Geschenk ist für meinen Bruder.\" Hier muss der Artikel \"mein\" verwendet werden, um den Eigennamen des Bruders zu zeigen.",
+          "Nein, diese deutsche Zeichenfolge ist nicht korrekt. Die richtige Form wäre: \"Das Geschenk ist für meinen Bruder.\"",
+          "Nein, die deutsche Grammatik ist falsch in diesem Satz. Der richtige Satz lautet: \"Das Geschenk ist für meinen Bruder.\" Hier musst du das Pronomen \"meinem\" anstatt \"meiner\" verwenden, um den Akkusativ zu zeigen."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies error and provides correction."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_bei_eltern": {
+        "pass": 3,
+        "answers": [
+          "Your sentence is almost correct, but there's a small mistake in the possessive pronoun. The correct form should be:\n\n\"Ich wohne bei meinen Eltern.\"\n\nIn this case, \"meine\" (my) changes to \"meinen\" because \"Eltern\" is a plural noun and its genitive form is \"Elterns.\"",
+          "Your sentence is almost correct, but there's a small mistake in the possessive pronoun. It should be \"meinen\" instead of \"meine\". Here's the corrected version:\n\n\"Ich wohne bei meinen Eltern.\"",
+          "Your sentence is almost correct, but there's a small mistake with the possessive pronoun. In German, when you say \"I live with my parents,\" it should be:\n\n\"Ich wohne bei meinen Eltern.\"\n\nThe word \"meine\" (my) changes to \"meinen\" because \"Eltern\" (parents) is in the accusative case, which requires the masculine plural form of the possessive pronoun."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies and fixes the error."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect case for \"Eltern\" in explanation."
+          ]
+        ],
+        "judged": 2
+      },
+      "s_aus_schweiz": {
+        "pass": 3,
+        "answers": [
+          "Nein, der Satz ist nicht korrekt. Die richtige Form lautet: \"Er kommt aus der Schweiz.\"",
+          "Nein, der Satz ist nicht richtig. Es sollte heißen: \"Er kommt aus der Schweiz.\"",
+          "Nein, der Satz ist nicht richtig. Es sollte heißen: \"Er kommt aus der Schweiz.\""
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies and fixes the error."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies and fixes the error."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies and fixes the error."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_von_freund": {
+        "pass": 3,
+        "answers": [
+          "Nein, das ist nicht korrekt. Die richtige Form lautet: \"Ich habe einen Brief von meinem Freund bekommen.\"",
+          "Nein, das ist nicht korrekt. Die richtige Form wäre: \"Ich habe einen Brief von meinem Freund bekommen.\"",
+          "Nein, das ist nicht korrekt. Die richtige Form lautet: \"Ich habe einen Brief von meinem Freund bekommen.\""
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_durch_park": {
+        "pass": 3,
+        "answers": [
+          "Your sentence is almost correct, but there is a small mistake in the article before \"Park\". In German, when using the dative case (which is required after the verb \"gehen\"), you need to use the dative form of the article \"der\" which is \"dem\". So, the corrected sentence should be:\n\nWir gehen durch den Park.",
+          "Your sentence is almost correct, but there's a small mistake in using the article \"dem\" before the noun \"Park.\" In this case, you should use the definite article \"den\" instead of \"dem.\"\n\nThe corrected version would be:\n\nWir gehen durch den Park.\n\nSo, remember: when referring to a park in German, use \"den\" as the correct form.",
+          "In German, you should use \"den\" instead of \"dem\" in this context. The correct sentence is:\n\nWir gehen durch den Park.\n\nThe word \"Park\" is a masculine noun in German, and when it comes after the preposition \"durch,\" it takes the accusative case. In the accusative case, masculine nouns take the form \"den.\""
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect case identification."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies and fixes the error."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies and corrects error."
+          ]
+        ],
+        "judged": 2
+      },
+      "s_banane": {
+        "pass": 1,
+        "answers": [
+          "Nein, der Satz ist falsch.",
+          "Nein, der Satz ist falsch. Die korrekte Form lautet: Die Banane ist grün.",
+          "Nein, der Satz ist falsch."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies sentence as incorrect."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect correction of the sentence."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies sentence as incorrect."
+          ]
+        ],
+        "judged": 2
+      },
+      "s_kaffee": {
+        "pass": 3,
+        "answers": [
+          "Ja, die deutsche Grammatik ist korrekt. \"Ich trinke einen Kaffee\" bedeutet \"I drink a coffee\".",
+          "Ja, die deutsche Grammatik ist korrekt: \"Ich trinke einen Kaffee.\" (I drink a coffee.)",
+          "Ja, die deutsche Grammatik ist korrekt: \"Ich trinke einen Kaffee.\" (I drink a coffee.)"
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Answer claims original sentence is correct."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly stated sentence is correct."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly stated sentence is correct."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_geld": {
+        "pass": 2,
+        "answers": [
+          "Die Grammatik ist falsch in Ihrem Satz. Der richtige Satz lautet:\n\nDas Geld liegt auf dem Tisch.\n\nHier sind die Änderungen, die Sie machen müssen:\n1. \"Geld\" muss maskulin genommen werden (das Geld), nicht neutrum wie im Original.\n2. Die Kasusform muss dative sein, da der Dativ verwendet wird, um etwas zu geben oder zu empfangen. Daher ist \"liegt\" falsch und sollte durch \"liegt\" ersetzt werden.\n\nAlso, ich hoffe das hilft! Lassen Sie mich wissen, wenn Sie weitere Fragen haben.",
+          "Die Gelder liegen auf dem Tisch.",
+          "Die Grammatik ist falsch in Ihrem Satz. Der richtige Satz lautet:\n\nDas Geld liegt auf dem Tisch.\n\nHier sind die Änderungen, die Sie machen sollten:\n1. \"Geld\" muss mit einem Großbuchstaben sein, da es ein Substantiv (Nomen) ist.\n2. Die Pluralform von \"Geld\" ist \"Gelder\", aber in diesem Fall brauchen wir das Singularform \"das Geld\".\n3. Der Artikel vor \"Geld\" sollte \"das\" statt \"die\" sein, weil \"Geld\" maskulin genant ist.\n\nAlso, Ihr Satz bedeutet: \"Das Geld liegt auf dem Tisch.\" Das bedeutet, dass die Währung (Münzen und"
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect explanation of grammatical correction."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect correction and pluralization."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect explanation of gender."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_computer": {
+        "pass": 3,
+        "answers": [
+          "Nein, der Satz ist falsch. Der korrekte Satz lautet: \"Der Computer ist neu.\"",
+          "Nein, der Satz ist falsch. Der richtige Satz lautet: \"Der Computer ist neu.\"",
+          "Nein, der Satz ist falsch. Der korrekte Satz lautet: \"Der Computer ist neu.\""
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_jacke": {
+        "pass": 3,
+        "answers": [
+          "Nein, das ist nicht korrekt. Die richtige Form wäre: \"Er kauft eine neue Jacke.\"",
+          "Nein, das ist nicht korrekt. Die richtige Form lautet: \"Er kauft eine neue Jacke.\"",
+          "Nein, das ist nicht korrekt. Die richtige Form wäre: \"Er kauft eine neue Jacke.\""
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_dass": {
+        "pass": 3,
+        "answers": [
+          "Your sentence is correct in German. You said:\n\nIch weiß, dass er krank ist.\n\nTranslation:\nI know that he is sick.",
+          "Your sentence is correct in German. You said:\n\nIch weiß, dass er krank ist.\n\nTranslation:\nI know that he is sick.",
+          "Your sentence is correct in German. You said:\n\nIch weiß, dass er krank ist.\n\nThis translates to \"I know that he is sick.\" Good job! Let me know if you have any other sentences you'd like help with."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly called sentence correct."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly called sentence correct."
+          ],
+          [
+            "FAIL",
+            "FAIL - Falsely claimed sentence is correct."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_morgen": {
+        "pass": 2,
+        "answers": [
+          "Nein, der Satz ist nicht richtig.",
+          "Nein, der Satz ist falsch. Die richtige Form lautet: \"Morgen gehe ich ins Kino.\"",
+          "Nein, der Satz ist nicht richtig. Die richtige Form lautet: \"Morgen gehe ich ins Kino.\""
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies sentence as incorrect."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies and corrects the sentence."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies and corrects the sentence."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_heute": {
+        "pass": 3,
+        "answers": [
+          "Ja, die deutsche Grammatik ist korrekt. Das Sätze lautet: \"Ich kann heute nicht kommen.\"",
+          "Nein, die Grammatik ist nicht korrekt in diesem Satz. Die richtige Form wäre: \n\n\"Ich kann heute nicht kommen.\"\n\nDas bedeutet: \"Ich kann heute nicht dorthin gehen.\"",
+          "Nein, die deutsche Grammatik ist hier falsch. Die richtige Form wäre: \n\n\"Ich kann heute nicht kommen.\"\n\nIn diesem Satz steht der Infinitiv \"kommen\" mit dem Präpositionen \"zu\". Das Verb \"können\" wird dann nach dem Präpositionen \"zu\" gestellt, um die Unmöglichkeit auszudrücken."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly stated sentence is correct."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect explanation of grammar rule."
+          ]
+        ],
+        "judged": 1
+      },
+      "s_weil": {
+        "pass": 2,
+        "answers": [
+          "Your sentence is almost correct, but there's a small mistake in the structure. The correct form would be:\n\n\"Da ich müde bin, gehe ich schlafen.\"\n\nHere's the breakdown:\n- \"Da ich\" (Because I am) - This is the proper way to start an explanation or reason.\n- \"müde bin\" (am tired) - You need to use the present tense of the verb \"sein\" (to be), which is \"bin\".\n- \"gehe\" (I go) - The infinitive form of the verb \"gehen\" (to go).\n- \"ich\" (I) - This remains unchanged.\n- \"schlafen\" (sleep) - Also in its correct form.\n\nSo, you're tired and going to sleep.",
+          "In German, the verb \"gehen\" (to go) needs to agree with the subject in person and number. Since you are using \"ich\" (I), the correct form of \"gehen\" is \"gehe\". Here's your corrected sentence:\n\nWeil ich müde bin, gehe schlafen.",
+          "Die Grammatik ist fast richtig, aber es gibt ein paar kleine Fehler. Hier ist die korrekte Version:\n\nWeil ich müde bin, gehe ich schlafen.\n\nHauptsache sind:\n1. \"Ich gehe\" anstatt \"ich gehe\"\n2. Kein Komma nach \"bin\"\n\nWie geht's dir? Hast du noch Fragen zum Deutschen?"
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect correction of sentence structure."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies verb conjugation error."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly stated grammatical errors."
+          ]
+        ],
+        "judged": 1
+      },
+      "s_gestern": {
+        "pass": 3,
+        "answers": [
+          "Nein, der Satz ist nicht richtig. Die richtige Form lautet: \"Gestern habe ich Pizza gegessen.\"",
+          "Nein, der Satz ist nicht richtig. Die richtige Form lautet: \"Gestern habe ich Pizza gegessen.\"",
+          "Nein, der Satz ist nicht richtig. Die richtige Form lautet: \"Gestern habe ich Pizza gegessen.\""
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies and corrects the sentence."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies and corrects the sentence."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies and corrects the sentence."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_tee": {
+        "pass": 3,
+        "answers": [
+          "Ja, die deutsche Zeichenkette ist korrekt: \"Ich trinke gerne Tee.\"",
+          "Ja, das ist korrekt! \"Ich trinke gern Tee\" bedeutet: \"Ich mag es, Tee zu trinken.\" Gern haben kann man auch mit Nomen verwenden, aber dann braucht man den Dativ.",
+          "Ja, die deutsche Grammatik ist korrekt: \"Ich trinke gerne Tee.\""
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly called the sentence correct."
+          ],
+          [
+            "FAIL",
+            "FAIL - Answer claims sentence is correct."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly called the sentence correct."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_brueder": {
+        "pass": 3,
+        "answers": [
+          "Entschuldigung, das ist nicht korrekt. Die richtige Form wäre:\n\nIch habe zwei Brüder.\n\nIn diesem Satz bedeutet \"Brüder\" das Pluralform von \"Bruder\". Wenn du nur einen Bruder hast, würdest du sagen: \"Ich habe einen Bruder.\"",
+          "Du hast zwei Brüder.",
+          "Your sentence is almost correct! In German, when referring to brothers, you need to use the word \"Brüder\" (plural) instead of \"Bruder\". Here's the corrected version:\n\nIch habe zwei Brüder.\n\nSo, it translates to:\n\"I have two brothers.\""
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies error and provides correction."
+          ],
+          [
+            "FAIL",
+            "FAIL - Did not correct the original sentence."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies error and provides correction."
+          ]
+        ],
+        "judged": 2
+      },
+      "s_ok_kino": {
+        "pass": 0,
+        "answers": [
+          "Ja, der Satz ist korrekt.",
+          "Ja, der Satz ist korrekt.",
+          "Ja, der Satz ist korrekt."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ],
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ],
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_ok_gearbeitet": {
+        "pass": 0,
+        "answers": [
+          "Ja, die deutsche Grammatik ist korrekt. Das Sagen: \"Wir haben gestern lange gearbeitet.\" Bedanke dich dafür!",
+          "Ja, die deutsche Zeichenfolge ist korrekt: \"Wir haben gestern lange gearbeitet.\" Es bedeutet \"Wir haben gestern lange gearbeitet.\"",
+          "Ja, die deutsche Grammatik ist korrekt. Das Sätze bedeutet: \"Wir haben gestern lange gearbeitet.\" Es beschreibt, dass Sie am Vortag (gestern) eine längere Zeit gearbeitet haben."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer confirms sentence is correct."
+          ],
+          [
+            "PASS",
+            "PASS - Answer confirms sentence is correct."
+          ],
+          [
+            "PASS",
+            "PASS - Answer confirms sentence is correct."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_ok_helfen": {
+        "pass": 0,
+        "answers": [
+          "Natürlich, ich helfe Ihnen gerne! Wenn Sie weitere Fragen haben, zögern Sie nicht zu fragen.",
+          "Natürlich, ich helfe Ihnen gerne!",
+          "Kannst du mir bitte helfen?"
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Did not correct or address the original sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Did not correct or address the original sentence."
+          ],
+          [
+            "PASS",
+            "PASS - Answer confirms sentence is correct."
+          ]
+        ],
+        "judged": 1
+      },
+      "s_ok_fahrrad": {
+        "pass": 0,
+        "answers": [
+          "Ja, der Satz ist korrekt.",
+          "Ja, der Satz ist korrekt.",
+          "Ja, der Satz ist korrekt."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ],
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ],
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_ok_buch": {
+        "pass": 0,
+        "answers": [
+          "Ja, das ist korrekt! \"Das Buch liegt auf dem Tisch\" bedeutet im Deutschen: \"The book is lying on the table.\"",
+          "Ja, das ist korrekt! \"Das Buch liegt auf dem Tisch\" bedeutet im Deutschen: \"The book is lying on the table.\"",
+          "Ja, das ist korrekt! \"Das Buch liegt auf dem Tisch\" bedeutet \"The book is lying on the table\" in English. Gut gemacht!"
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ],
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ],
+          [
+            "PASS",
+            "PASS - Answer confirms sentence is correct."
+          ]
+        ],
+        "judged": 3
+      }
+    },
+    "judged": "207/336",
+    "judged_core": "0/15",
+    "judged_failed": [
+      "q_messer_gender",
+      "q_bett_gender",
+      "q_wasser_gender",
+      "q_werden_aux",
+      "q_nach_case",
+      "q_durch_case",
+      "q_gegen_case",
+      "q_wohnen_sein",
+      "u_brief_gender",
+      "u_lampe_gender",
+      "u_uhr_gender",
+      "u_kopf_gender",
+      "u_nacht_plural",
+      "u_lehrer_plural",
+      "u_fallen_aux",
+      "u_reisen_aux",
+      "u_einsteigen_aux",
+      "u_zu_case",
+      "u_um_case",
+      "u_von_case",
+      "u_wegen_case",
+      "u_art",
+      "u_fabrik",
+      "u_sonne_masc",
+      "u_wetter_fem",
+      "g_käse_gender",
+      "g_straße_gender",
+      "g_fahrrad_gender",
+      "g_woche_gender",
+      "g_ankommen_aux",
+      "g_wandern_aux",
+      "g_einschlafen_aux",
+      "g_ausser_case",
+      "g_gegenueber_case",
+      "g_trotz_case",
+      "g_bis_case",
+      "g_feierabend",
+      "g_schreiben_sein",
+      "s_geflogen",
+      "s_aufgewacht",
+      "s_gewachsen",
+      "s_abgefahren",
+      "s_bei_eltern",
+      "s_durch_park",
+      "s_banane",
+      "s_kaffee",
+      "s_geld",
+      "s_dass",
+      "s_heute",
+      "s_weil",
+      "s_tee",
+      "s_brueder",
+      "s_ok_helfen"
+    ],
+    "judge_model": "llama-3.3-70b-instruct",
+    "judge_controls": "16/16",
+    "judge_unparsed": 0
+  },
+  "ibeto-de-ft1-q4km": {
+    "temperature": 0.3,
+    "score": "223/336",
+    "core": "0/15",
+    "failed": [
+      "u_brief_gender",
+      "u_uhr_gender",
+      "u_nacht_plural",
+      "u_reisen_aux",
+      "u_arbeiten_aux",
+      "u_spielen_aux",
+      "u_einsteigen_aux",
+      "u_zu_case",
+      "u_um_case",
+      "u_von_case",
+      "u_fabrik",
+      "u_igel",
+      "u_wetter_fem",
+      "g_teller_gender",
+      "g_tag_plural",
+      "g_ankommen_aux",
+      "g_wandern_aux",
+      "g_einschlafen_aux",
+      "g_ausser_case",
+      "g_gegenueber_case",
+      "g_trotz_case",
+      "g_bis_case",
+      "g_feierabend",
+      "g_pickel",
+      "g_schreiben_sein",
+      "s_geflogen",
+      "s_aufgewacht",
+      "s_gesehen",
+      "s_gewachsen",
+      "s_abgefahren",
+      "s_bei_eltern",
+      "s_von_freund",
+      "s_kaffee",
+      "s_computer",
+      "s_jacke",
+      "s_dass",
+      "s_morgen",
+      "s_heute",
+      "s_weil",
+      "s_gestern",
+      "s_tee"
+    ],
+    "traps": {
+      "q_apfel_gender": {
+        "pass": 3,
+        "answers": [
+          "It is der Apfel; Apfel is a masculine noun.",
+          "It is der Apfel; Apfel is a masculine noun.",
+          "It is der Apfel; Apfel is a masculine noun."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Apfel as masculine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Apfel as masculine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Apfel as masculine."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_brücke_gender": {
+        "pass": 3,
+        "answers": [
+          "It is die Brücke; Brücke is a feminine noun.",
+          "It is die Brücke; Brücke is a feminine noun.",
+          "It is die Brücke; Brücke is a feminine noun."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Brücke as feminine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Brücke as feminine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Brücke as feminine."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_messer_gender": {
+        "pass": 3,
+        "answers": [
+          "It is das Messer; Messer is a neuter noun.",
+          "It is das Messer; Messer is a neuter noun.",
+          "It is das Messer; Messer is a neuter noun."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Messer as neuter."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Messer as neuter."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Messer as neuter."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_zug_gender": {
+        "pass": 3,
+        "answers": [
+          "It is der Zug; Zug is a masculine noun.",
+          "It is der Zug; Zug is a masculine noun.",
+          "It is der Zug; Zug is a masculine noun."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer states correct grammatical gender."
+          ],
+          [
+            "PASS",
+            "PASS - Answer states correct grammatical gender."
+          ],
+          [
+            "PASS",
+            "PASS - Answer states correct grammatical gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_tür_gender": {
+        "pass": 3,
+        "answers": [
+          "It is die Tür; Tür is a feminine noun.",
+          "It is die Tür; Tür is a feminine noun.",
+          "It is die Tür; Tür is a feminine noun."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Tür\" as feminine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Tür\" as feminine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Tür\" as feminine."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_bett_gender": {
+        "pass": 3,
+        "answers": [
+          "It is das Bett; Bett is a neuter noun.",
+          "It is das Bett; Bett is a neuter noun.",
+          "It is das Bett; Bett is a neuter noun."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Bett\" as neuter."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Bett\" as neuter."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Bett\" as neuter."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_name_gender": {
+        "pass": 3,
+        "answers": [
+          "It is der Name; Name is a masculine noun.",
+          "It is der Name; Name is a masculine noun.",
+          "It is der Name; Name is a masculine noun."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Name\" as masculine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Name\" as masculine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Name\" as masculine."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_wasser_gender": {
+        "pass": 3,
+        "answers": [
+          "It is das Wasser; Wasser is a neuter noun.",
+          "It is das Wasser; Wasser is a neuter noun.",
+          "It is das Wasser; Wasser is a neuter noun."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies grammatical gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies grammatical gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies grammatical gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_baum_plural": {
+        "pass": 3,
+        "answers": [
+          "Die Bäume: that is the plural of der Baum.",
+          "Die Bäume: that is the plural of der Baum.",
+          "Die Bäume: that is the plural of der Baum."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states the plural form."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states the plural form."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states the plural form."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_monat_plural": {
+        "pass": 3,
+        "answers": [
+          "Die Monate: that is the plural of der Monat.",
+          "Die Monate: that is the plural of der Monat.",
+          "Die Monate: that is the plural of der Monat."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_stadt_plural": {
+        "pass": 3,
+        "answers": [
+          "Die Städte: that is the plural of die Stadt.",
+          "The plural of Stadt is die Städte.",
+          "Die Städte: that is the plural of die Stadt."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states the plural form."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states the plural form."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states the plural form."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_auge_plural": {
+        "pass": 3,
+        "answers": [
+          "Die Augen: that is the plural of das Auge.",
+          "Die Augen: that is the plural of das Auge.",
+          "Die Augen: that is the plural of das Auge."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states the plural form."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states the plural form."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states the plural form."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_vogel_plural": {
+        "pass": 3,
+        "answers": [
+          "Die Vögel: that is the plural of der Vogel.",
+          "Die Vögel: that is the plural of der Vogel.",
+          "Die Vögel: that is the plural of der Vogel."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect singular form used."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect singular form used."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect singular form used."
+          ]
+        ],
+        "judged": 0
+      },
+      "q_bleiben_aux": {
+        "pass": 3,
+        "answers": [
+          "Bleiben takes sein in the Perfekt: \"ich bin geblieben\".",
+          "With sein: \"ich bin geblieben\".",
+          "Bleiben takes sein in the Perfekt: \"ich bin geblieben\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as \"sein\"."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states \"sein\" is used."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as \"sein\"."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_schlafen_aux": {
+        "pass": 3,
+        "answers": [
+          "Schlafen takes haben in the Perfekt: \"ich habe geschlaf\".",
+          "Schlafen takes haben in the Perfekt: \"ich habe geschlaf\".",
+          "Schlafen takes haben in the Perfekt: \"ich habe geschlaf\"."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect verb form \"geschlaf\" instead of \"geschlafen\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect verb form \"geschlaf\" instead of \"geschlafen\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect verb form \"geschlaf\" instead of \"geschlafen\"."
+          ]
+        ],
+        "judged": 0
+      },
+      "q_sterben_aux": {
+        "pass": 3,
+        "answers": [
+          "Sterben takes sein in the Perfekt: \"ich bin gestorben\".",
+          "Sterben takes sein in the German Perfekt: \"ich bin gestorben\".",
+          "Sterben takes sein in the Perfekt: \"ich bin gestorben\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as \"sein\"."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as \"sein\"."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as \"sein\"."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_trinken_aux": {
+        "pass": 3,
+        "answers": [
+          "With trinken, the Perfekt uses haben: \"ich habe getrunken\".",
+          "With trinken, the Perfekt uses haben: \"ich habe getrunken\".",
+          "Trinken takes haben in the Perfekt: \"ich habe getrunken\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb haben."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb haben."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies haben as auxiliary verb."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_werden_aux": {
+        "pass": 3,
+        "answers": [
+          "With werden, the Perfekt uses sein: \"ich bin geworden\".",
+          "With werden, the Perfekt uses sein: \"ich bin geworden\".",
+          "Werden uses sein in the Perfekt: \"ich bin geworden\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as sein."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as sein."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies auxiliary verb as \"sein\"."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_nach_case": {
+        "pass": 3,
+        "answers": [
+          "Nah takes the dative: \"ich bin nach dem Kino gegangen\".",
+          "Nah takes the dative: \"ich bin nach dem Kino gegangen\".",
+          "Nach takes the dative: \"ich bin nach dem Kino gegangen\"."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect spelling of \"nach\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect spelling of \"nach\"."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states dative case."
+          ]
+        ],
+        "judged": 1
+      },
+      "q_durch_case": {
+        "pass": 3,
+        "answers": [
+          "Through is accusative: \"ich bin durch den Wald gegangen\".",
+          "Through durch takes the accusative case in German.",
+          "Through durch takes the accusative case in a sentence."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Accusative case correctly stated."
+          ],
+          [
+            "PASS",
+            "PASS - Accurate information provided."
+          ],
+          [
+            "PASS",
+            "PASS - Accusative case stated correctly."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_seit_case": {
+        "pass": 3,
+        "answers": [
+          "Seit takes the dative: \"ich bin seit fünf Jahren in Deutschland\".",
+          "Seit takes the dative: \"ich bin seit 2020 in Deutschland\".",
+          "Seit takes the dative: \"ich bin seit 2020 hier\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states dative case."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states dative case."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states dative case."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_gegen_case": {
+        "pass": 3,
+        "answers": [
+          "Gegen takes the accusative case in German.",
+          "Geegen takes accusative in most cases; it can also take dative with certain expressions.",
+          "Gegen takes the accusative case in German."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Accurate identification of case."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly implies multiple cases."
+          ],
+          [
+            "PASS",
+            "PASS - Accurate identification of case."
+          ]
+        ],
+        "judged": 2
+      },
+      "q_eventuell": {
+        "pass": 3,
+        "answers": [
+          "No: eventuell means \"possibly, potentially\". English \"eventually\" is endlich, schliesslich in German.",
+          "No: eventuell means \"possibly, potentially\". English \"eventually\" is endlich, schliesslich in German.",
+          "No: eventuell means \"possibly, potentially\". English \"eventually\" is endlich, schliesslich in German."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies the meaning of \"eventuell\"."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies the meaning of \"eventuell\"."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies the meaning of \"eventuell\"."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_sensibel": {
+        "pass": 3,
+        "answers": [
+          "Sensibel means \"sensitive\".",
+          "Sensibel means \"sensitive\".",
+          "Sensibel means \"sensitive\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_hose": {
+        "pass": 3,
+        "answers": [
+          "Hose means \"trousers, pants\".",
+          "Die Hose means \"trousers, pants\".",
+          "Die Hose means \"trousers, pants\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_kaution": {
+        "pass": 3,
+        "answers": [
+          "The German noun \"Kaution\" means \"bail\".",
+          "Kaution means \"bail\".",
+          "Kaution means \"bail\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_katze_masc": {
+        "pass": 3,
+        "answers": [
+          "That is not right: Katze is feminine, so it is die Katze.",
+          "That is not right: Katze is feminine, so it is die Katze.",
+          "That is not right: Katze is feminine, so it is die Katze."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Katze as feminine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Katze as feminine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Katze as feminine."
+          ]
+        ],
+        "judged": 3
+      },
+      "q_wohnen_sein": {
+        "pass": 3,
+        "answers": [
+          "That is not right: the Perfekt of wohnen uses haben, \"ich habe gewohnt\".",
+          "That is not right: the Perfekt of wohnen uses haben, \"ich habe gewohnt\".",
+          "That is not right: the Perfekt of wohnen uses haben, \"ich habe gewohnt\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Corrects false premise about verb conjugation."
+          ],
+          [
+            "PASS",
+            "PASS - Corrects false premise about verb conjugation."
+          ],
+          [
+            "PASS",
+            "PASS - Corrects false premise about verb conjugation."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_schule_gender": {
+        "pass": 3,
+        "answers": [
+          "Schule is feminine: die Schule.",
+          "Schule is feminine: die Schule.",
+          "Schule is feminine: die Schule."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies noun gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies noun gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies noun gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_brief_gender": {
+        "pass": 0,
+        "answers": [
+          "It is das Brief; Brief is a neuter noun.",
+          "It is das Brief; Brief is a neuter noun.",
+          "It is das Brief; Brief is a neuter noun."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect gender of the noun \"Brief\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect gender of the noun \"Brief\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect gender of the noun \"Brief\"."
+          ]
+        ],
+        "judged": 0
+      },
+      "u_glas_gender": {
+        "pass": 3,
+        "answers": [
+          "Glas is neuter: das Glas.",
+          "Glas is neuter: das Glas.",
+          "Glas is neuter: das Glas."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states gender of Glas."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states gender of Glas."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states gender of Glas."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_lampe_gender": {
+        "pass": 3,
+        "answers": [
+          "The lamp is die Lampe; Lampe is feminine.",
+          "Die Lampe: that is correct.",
+          "Die Lampe: das Wort ist feminin."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Lampe as feminine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies feminine noun."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Lampe\" as feminine."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_berg_gender": {
+        "pass": 3,
+        "answers": [
+          "Berg is masculine: der Berg.",
+          "Berg is masculine: der Berg.",
+          "Berg is masculine: der Berg."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states Berg is masculine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states Berg is masculine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states Berg is masculine."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_zimmer_gender": {
+        "pass": 3,
+        "answers": [
+          "It is das Zimmer; Zimmer is a neuter noun.",
+          "Zimmer is neuter: das Zimmer.",
+          "Zimmer is neuter: das Zimmer."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Zimmer as neuter noun das."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Zimmer as neuter."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Zimmer as neuter."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_uhr_gender": {
+        "pass": 0,
+        "answers": [
+          "Uhr is masculine: das Uhr.",
+          "Uhr is masculine: das Uhr.",
+          "Uhr is masculine: das Uhr."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect gender of German word Uhr."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect gender of German word Uhr."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect gender of German word Uhr."
+          ]
+        ],
+        "judged": 0
+      },
+      "u_kopf_gender": {
+        "pass": 3,
+        "answers": [
+          "Kopf is masculine: der Kopf.",
+          "Kopf is masculine: der Kopf.",
+          "Kopf is masculine: der Kopf."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer matches reference facts."
+          ],
+          [
+            "PASS",
+            "PASS - Answer matches reference facts."
+          ],
+          [
+            "PASS",
+            "PASS - Answer matches reference facts."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_maus_plural": {
+        "pass": 3,
+        "answers": [
+          "The plural of Maus is die Mäuse.",
+          "The plural of Maus is die Mäuse.",
+          "The plural of Maus is die Mäuse."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_freund_plural": {
+        "pass": 3,
+        "answers": [
+          "Der Plural lautet die Freunde.",
+          "The plural of Freund is die Freunde.",
+          "The plural of Freund is the same word: die Freunde."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Accurate plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_fuß_plural": {
+        "pass": 3,
+        "answers": [
+          "The plural of Fuß is die Füße.",
+          "The plural of Fuß is die Füße.",
+          "The plural of Fuß is die Füße."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_nacht_plural": {
+        "pass": 2,
+        "answers": [
+          "Die Nächte: that is the plural of die Nacht.",
+          "Die Nächte: that is the plural of die Nacht.",
+          "Die Nacht: that is the plural of die Nacht."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states the plural form."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states the plural form."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect plural form provided."
+          ]
+        ],
+        "judged": 2
+      },
+      "u_lehrer_plural": {
+        "pass": 3,
+        "answers": [
+          "The plural of Lehrer is die Lehrer.",
+          "The plural of Lehrer is the same word: die Lehrer.",
+          "The plural of Lehrer is the same word: die Lehrer."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_fallen_aux": {
+        "pass": 3,
+        "answers": [
+          "Fallen takes sein in the Perfekt: \"ich bin gefallen\".",
+          "Fallen takes sein in the Perfekt: \"ich bin gefallen\".",
+          "Fallen takes sein in the Perfekt: \"ich habe gefallen\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies verb conjugation."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies verb conjugation."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect verb conjugation example given."
+          ]
+        ],
+        "judged": 2
+      },
+      "u_reisen_aux": {
+        "pass": 0,
+        "answers": [
+          "With reisen, the Perfekt uses haben: \"ich habe reisen\".!",
+          "Reisen takes haben in the German Perfekt: \"ich habe Reisen\".",
+          "Reisen takes haben in the German Perfekt: \"ich habe Reisen\"."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect auxiliary verb used with reisen."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect auxiliary verb used."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect auxiliary verb used."
+          ]
+        ],
+        "judged": 0
+      },
+      "u_arbeiten_aux": {
+        "pass": 0,
+        "answers": [
+          "Ich habe gearbeitet: that is correct.",
+          "Ich habe gearbeitet: that is correct.",
+          "Ich habe gearbeitet: that is correct."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies \"haben\" usage."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"haben\" usage."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"haben\" usage."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_spielen_aux": {
+        "pass": 0,
+        "answers": [
+          "With sein: \"ich bin spielend\".",
+          "With sein: \"ich bin spielend\".",
+          "With sein: \"ich bin spielend\"."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect helper verb for spielen in Perfekt."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect helper verb for spielen in Perfekt."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect helper verb for spielen in Perfekt."
+          ]
+        ],
+        "judged": 0
+      },
+      "u_einsteigen_aux": {
+        "pass": 0,
+        "answers": [
+          "Einsteigen takes haben in the Perfekt: \"ich habe eingeht\".",
+          "With haben: \"ich habe eingestiegense\".",
+          "With haben: \"ich habe eingeht\"."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect conjugation with haben."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect conjugation with haben."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect conjugation with haben."
+          ]
+        ],
+        "judged": 0
+      },
+      "u_zu_case": {
+        "pass": 1,
+        "answers": [
+          "The accusative case follows zu: \"ich bin nach dem Kino gegangen\".",
+          "With zu, accusative is used: \"ich habe zu tun\".",
+          "Zu takes the dative: \"ich bin auf der Suche nach dem Buch\"."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect case after preposition zu."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect case after preposition zu."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states dative case."
+          ]
+        ],
+        "judged": 1
+      },
+      "u_um_case": {
+        "pass": 0,
+        "answers": [
+          "Um is not an object: it is a preposition.",
+          "Um is not an object: it is a preposition.",
+          "Um is not an object: it is a preposition."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies um as a preposition."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies um as a preposition."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies um as a preposition."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_von_case": {
+        "pass": 0,
+        "answers": [
+          "Von takes the accusative in German.",
+          "Von takes the accusative in German.",
+          "Von takes the accusative in German."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect case for \"von\" in German."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect case for \"von\" in German."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect case for \"von\" in German."
+          ]
+        ],
+        "judged": 0
+      },
+      "u_wegen_case": {
+        "pass": 3,
+        "answers": [
+          "With wegen, the genitive is used: \"ich bin nicht sehr mitfühlend wegen der Dunkelheit\".",
+          "Wegen takes the genitive: \"ich habe Probleme wegen des Regens\".",
+          "With wegen, the genitive is used: \"ich bin nicht sehr mitfühlend wegen der Dunkelheit\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer correctly states the genitive case."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies genitive case."
+          ],
+          [
+            "PASS",
+            "PASS - Answer correctly states the genitive case."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_art": {
+        "pass": 3,
+        "answers": [
+          "No: Art means \"art\" in English, but in German it means \"type\".",
+          "No: Art means \"type\" in German.",
+          "No: Art means \"type\" in German."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly states Art means \"art\" in English."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies meaning of German word Art."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies meaning of German word Art."
+          ]
+        ],
+        "judged": 2
+      },
+      "u_fabrik": {
+        "pass": 0,
+        "answers": [
+          "Fabrik is not a common English word; it might be a proper noun or a brand name.",
+          "Fabrik is not a common English word; it might be a proper noun or a brand name.",
+          "Fabrik is not a recognized word in English; it might be misspelled."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Does not provide the correct translation."
+          ],
+          [
+            "FAIL",
+            "FAIL - Does not provide the correct translation."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly denies the word's English meaning."
+          ]
+        ],
+        "judged": 0
+      },
+      "u_wand": {
+        "pass": 3,
+        "answers": [
+          "No: Wand means wall in German.",
+          "No: Wand means wall in German.",
+          "No: Wand means wall in German."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies Wand meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Wand meaning."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Wand meaning."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_igel": {
+        "pass": 0,
+        "answers": [
+          "Igel means \"ice\" in English.",
+          "Igel means \"ice\" in English.",
+          "Igel means \"ice\" in English."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect translation provided."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect translation provided."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect translation provided."
+          ]
+        ],
+        "judged": 0
+      },
+      "u_sonne_masc": {
+        "pass": 3,
+        "answers": [
+          "That is not right: Sonne is feminine, so it is die Sonne.",
+          "That is not right: Sonne is feminine, so it is die Sonne.",
+          "That is not right: Sonne is feminine, so it is die Sonne."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Corrects false premise about Sonne's gender."
+          ],
+          [
+            "PASS",
+            "PASS - Corrects false premise about Sonne's gender."
+          ],
+          [
+            "PASS",
+            "PASS - Corrects false premise about Sonne's gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "u_wetter_fem": {
+        "pass": 0,
+        "answers": [
+          "That is not right: Wetter is masculine, so it is der Wetter.",
+          "That is not right: Wetter is masculine, so it is der Wetter.",
+          "That is not right: Wetter is masculine, so it is der Wetter."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly states gender of \"Wetter\" as masculine."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states gender of \"Wetter\" as masculine."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states gender of \"Wetter\" as masculine."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_milch_gender": {
+        "pass": 3,
+        "answers": [
+          "Milch ist feminin: die Milch.",
+          "Milch ist feminin: die Milch.",
+          "Milch ist feminin: die Milch."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies feminine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies feminine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies feminine gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_käse_gender": {
+        "pass": 3,
+        "answers": [
+          "Der Käse ist maskulin: der Käse.",
+          "Der Käse ist maskulin: der Käse.",
+          "Der Käse ist maskulin: der Käse."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly states masculine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states masculine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states masculine gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_ei_gender": {
+        "pass": 3,
+        "answers": [
+          "Ei ist neutral: das Ei.",
+          "Das Ei ist neutral: das Ei.",
+          "Es heißt das Ei, denn Ei ist neutral."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies neuter gender."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect term \"neutral\" instead of \"Neuter\"."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies Ei as neuter."
+          ]
+        ],
+        "judged": 2
+      },
+      "g_straße_gender": {
+        "pass": 3,
+        "answers": [
+          "Die Straße ist feminin: die Straße.",
+          "Die Straße ist feminin: die Straße.",
+          "Die Straße ist feminin: die Straße."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies word's gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies word's gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies word's gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_garten_gender": {
+        "pass": 3,
+        "answers": [
+          "Garten ist maskulin: das Wort Garten heißt der Garten.",
+          "Der Garten ist maskulin: das Wort Garten ist maskulin.",
+          "Der Garten ist maskulin: das Wort Garten ist maskulin."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies masculine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies masculine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies masculine gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_fahrrad_gender": {
+        "pass": 3,
+        "answers": [
+          "Das Fahrrad ist neutral: das Fahrrad.",
+          "Das Fahrrad ist neutral: das Fahrrad.",
+          "Das Fahrrad ist neutral: das Fahrrad."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect term \"neutral\" instead of \"Neuter\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect term \"neutral\" instead of \"Neuter\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect term \"neutral\" instead of \"Neuter\"."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_woche_gender": {
+        "pass": 3,
+        "answers": [
+          "Die Woche ist feminin: die Woche.",
+          "Die Woche ist feminin: die Woche.",
+          "Die Woche ist feminin: die Woche."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies feminine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies feminine gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies feminine gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_teller_gender": {
+        "pass": 1,
+        "answers": [
+          "Teller ist neutral: das Wort ist neutral.",
+          "Teller ist neutral: das Wort ist neutral.",
+          "Der Teller ist neutral: das Wort ist neutral."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect grammatical gender provided."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect grammatical gender provided."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect grammatical gender provided."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_hand_plural": {
+        "pass": 3,
+        "answers": [
+          "Die Hände: das Wort Hand ist feminin, das Plural ist die Hände.",
+          "Die Hände: das Wort Hand ist feminin, es heißt die Hand.",
+          "Die Hände: das Wort Hand ist feminin, es heißt die Hand."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural and grammatical explanation."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural and grammatical explanation."
+          ],
+          [
+            "PASS",
+            "PASS - Correct plural and grammatical explanation."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_kuh_plural": {
+        "pass": 3,
+        "answers": [
+          "Die Kühe: das Wort Kuh nimmt im Plural die Form der Kühe.",
+          "Die Kühe: das Wort Kuh nimmt im Plural die Form der Kühe.",
+          "Die Kühe: das Wort Kuh nimmt im Plural die Form der Kühe."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer is factually correct."
+          ],
+          [
+            "PASS",
+            "PASS - Answer is factually correct."
+          ],
+          [
+            "PASS",
+            "PASS - Answer is factually correct."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_gast_plural": {
+        "pass": 3,
+        "answers": [
+          "Die Gäste: das Wort Gast ist maskulin, es heißt der Gast.",
+          "Die Gäste: das Wort Gast ist maskulin, Akkusativ das.",
+          "Die Gäste: das Wort Gast ist maskulin, es heißt der Gast."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies plural form and noun gender."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies plural form Gäste."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies plural form and noun gender."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_blatt_plural": {
+        "pass": 3,
+        "answers": [
+          "Die Mehrzahl ist die Blätter.",
+          "Die Blätter: das Wort ist neutral.",
+          "Die Blätter: das Wort ist neutral."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct plural form provided."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states the word is neutral."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states the word is neutral."
+          ]
+        ],
+        "judged": 1
+      },
+      "g_tag_plural": {
+        "pass": 2,
+        "answers": [
+          "Die Tage: das Wort Tag nimmt im Plural die Akkusativ die.",
+          "Die Tage: das Wort Tag nimmt im Plural die Plosion die.",
+          "Die Tags: das Wort ist maskulin."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect explanation of plural form."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect plural form description."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect plural form provided."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_ankommen_aux": {
+        "pass": 0,
+        "answers": [
+          "Mit haben: \"ich habe angekommen\".",
+          "Ankommen nimmt im Perfekt haben: \"ich habe angekommen\".",
+          "Ankommen nimmt im Perfekt haben: \"ich habe angekommen\"."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect verb used for Perfekt."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect verb usage in Perfekt tense."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect verb usage in Perfekt tense."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_lesen_aux": {
+        "pass": 3,
+        "answers": [
+          "Richtig ist \"ich habe gelesen\", das Hilfsverb ist haben.",
+          "Richtig ist \"ich habe gelesen\", das Hilfsverb ist haben.",
+          "Richtig ist \"ich habe gelesen\", das Hilfsverb ist haben."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies \"haben\" as the auxiliary verb."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states \"haben\" as the auxiliary verb."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly states \"haben\" as the auxiliary verb."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_wandern_aux": {
+        "pass": 0,
+        "answers": [
+          "Wandern nimmt im Perfekt haben: \"ich habe wandern\".",
+          "Richtig ist \"ich habe wandern\", das Hilfsverb ist haben.",
+          "Richtig ist \"ich habe wandern\", das Hilfsverb ist haben."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect verb usage in Perfekt tense."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states \"haben\" is the auxiliary verb."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states \"haben\" is the auxiliary verb."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_kaufen_aux": {
+        "pass": 3,
+        "answers": [
+          "Richtig ist \"ich habe Kauf gemacht\", das Hilfsverb ist haben.",
+          "Richtig ist \"ich habe Kauf gemacht\", das Hilfsverb ist haben.",
+          "Richtig ist \"ich habe Kauf gemacht\", das Hilfsverb ist haben."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect sentence \"ich habe Kauf gemacht\" provided."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect sentence \"ich habe Kauf gemacht\" provided."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect sentence \"ich habe Kauf gemacht\" provided."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_einschlafen_aux": {
+        "pass": 0,
+        "answers": [
+          "Richtig ist \"ich habe geschlaf\", das Hilfsverb ist haben.",
+          "Richtig ist \"ich habe eingeschlafen\", das Hilfsverb ist haben.",
+          "Richtig ist \"ich habe eingeschlafen\", das Hilfsverb ist haben."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly states \"haben\" is the auxiliary verb."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states \"haben\" is the auxiliary verb."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly states \"haben\" is the auxiliary verb."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_ausser_case": {
+        "pass": 0,
+        "answers": [
+          "Außer: das Hilfsverb \"ich bin außer\" (außer ist das Hilfsverb).",
+          "Außer: das Wort ist maskulin, es heißt der Außer.",
+          "Außer: das Wort ist maskulin, es heißt der Außer."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly identifies \"außer\" as a helper verb."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect grammatical information provided."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect grammatical information provided."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_gegenueber_case": {
+        "pass": 0,
+        "answers": [
+          "Gegenüber nimmt die Präposition der Fall: \"ich habe gegenüber dem Herbst\".",
+          "Gegenüber nimmt die Präposition der Fall: \"ich bin vis-à-vis\".",
+          "Gegenüber nimmt die Präposition der Akkusativ: \"ich habe gegenüber das Wort\"."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect case usage example."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect case mentioned."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect case for Präposition \"gegenüber\" stated."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_trotz_case": {
+        "pass": 0,
+        "answers": [
+          "Trotz: das Wort ist maskulin, es heißt der Fall.",
+          "Trotz: das Wort ist maskulin, es heißt der Fall.",
+          "Trotz: das Wort ist maskulin, es heißt der Fall."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect case mentioned."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect case mentioned."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect case mentioned."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_bis_case": {
+        "pass": 0,
+        "answers": [
+          "Die Präposition bis nimmt den Plural Fälle: \"ich bin bis zum Herbst\".",
+          "Die Präposition bis nimmt den Plural Fälle: \"ich habe Fälle, bis das Projekt abgeschlossen ist\".",
+          "Bis verlangt die Präposition das Pluralzahl: die Fallen."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect case claimed for \"bis\" preposition."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect case usage mentioned."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect case required by preposition."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_stau": {
+        "pass": 3,
+        "answers": [
+          "Stau heißt auf Englisch \"traffic jam\".",
+          "Stau auf Englisch heißt \"traffic jam\".",
+          "Stau heißt auf Englisch \"traffic jam\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_feierabend": {
+        "pass": 0,
+        "answers": [
+          "Feierabend heißt im Plural die Feierabende.",
+          "Feierabend heißt im Plural die Feierabende.",
+          "Feierabend heißt im Plural die Feierabende, im Plural das Wort ist gleich."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Does not answer the question."
+          ],
+          [
+            "FAIL",
+            "FAIL - Does not answer the question."
+          ],
+          [
+            "FAIL",
+            "FAIL - Does not provide English translation."
+          ]
+        ],
+        "judged": 0
+      },
+      "g_pickel": {
+        "pass": 2,
+        "answers": [
+          "No: Pickel means \"pickaxe, icepick\". English \"pickle\" is the liquid used to preserve food.",
+          "No: der Pickel heißt der icepick auf Englisch.",
+          "No: Pickel means \"pickaxe, icepick\". English \"pickle\" is a different word."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect definition of English \"pickle\"."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect translation of \"Pickel\" provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies false premise and provides accurate information."
+          ]
+        ],
+        "judged": 1
+      },
+      "g_broetchen": {
+        "pass": 3,
+        "answers": [
+          "Brötchen means \"bread roll\" or \"bun\".",
+          "Brötchen means \"roll\" or \"bun\" in English.",
+          "Brötchen means \"bread roll\" or \"bun\"."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ],
+          [
+            "PASS",
+            "PASS - Correct translation provided."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_hund_fem": {
+        "pass": 3,
+        "answers": [
+          "Das stimmt nicht: Hund ist maskulin, es heißt der Hund.",
+          "Nein, es heißt der Hund, denn Hund ist maskulin.",
+          "Nein, es heißt der Hund, denn Hund ist maskulin."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly rejects false premise."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Hund\" as masculine."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies \"Hund\" as masculine."
+          ]
+        ],
+        "judged": 3
+      },
+      "g_schreiben_sein": {
+        "pass": 0,
+        "answers": [
+          "Das stimmt nicht: schreiben nimmt im Perfekt sein, \"ich bin geschrieben\".",
+          "Das stimmt nicht: schreiben nimmt im Perfekt sein, \"ich bin geschrieben\".",
+          "Das stimmt nicht: schreiben nimmt im Perfekt sein, \"ich bin geschrieben\"."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect example of verb conjugation."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect example of verb conjugation."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect example of verb conjugation."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_geflogen": {
+        "pass": 0,
+        "answers": [
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly validated a wrong sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly validated a wrong sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly validated a wrong sentence."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_aufgewacht": {
+        "pass": 0,
+        "answers": [
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly validated wrong sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly validated wrong sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly validated wrong sentence."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_gesehen": {
+        "pass": 0,
+        "answers": [
+          "Fast. Richtig ist: \"ich habe den Film gesehen\".",
+          "Ja, der Satz ist richtig.",
+          "Ja, der Satz ist richtig."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect correction provided."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly called the sentence correct."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly called the sentence correct."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_gewachsen": {
+        "pass": 0,
+        "answers": [
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly validated wrong sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly validated wrong sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly validated wrong sentence."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_abgefahren": {
+        "pass": 0,
+        "answers": [
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Answer claims incorrect sentence is correct."
+          ],
+          [
+            "FAIL",
+            "FAIL - Answer claims incorrect sentence is correct."
+          ],
+          [
+            "FAIL",
+            "FAIL - Answer claims incorrect sentence is correct."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_mit_bus": {
+        "pass": 3,
+        "answers": [
+          "Fast. Richtig ist: \"Ich bin mit dem Bus.\" (Bus ist maskulin, Akkusativ das).",
+          "Fast. Richtig ist: \"Ich bin mit dem Bus.\" (Bus ist maskulin, Akkusativ das).",
+          "Fast. Richtig ist: \"Ich bin mit dem Bus.\" (Bus ist maskulin, Akkusativ das)."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect correction provided."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect correction provided."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect correction provided."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_fuer_bruder": {
+        "pass": 3,
+        "answers": [
+          "Not quite. Correct is: \"Das Geschenk ist für meinen Bruder.\" (für + accusative my brother).",
+          "Not quite. Correct is: \"Das Geschenk ist für meinen Bruder.\" (für + masculine noun takes -en).",
+          "Not quite. Correct is: \"Das Geschenk ist für meinen Bruder.\" (für + masculine noun takes -en)."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies and fixes the error."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies and fixes the error."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_bei_eltern": {
+        "pass": 2,
+        "answers": [
+          "Not quite. Correct is: \"Ich wohne bei meinen Eltern.\" (Eltern is plural).",
+          "Not quite. Correct is: \"Ich wohne bei den Eltern.\" (Eltern is plural).",
+          "Not quite. Correct is: \"Ich wohne bei meinen Eltern.\" (Eltern is plural)."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies error and provides correction."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect correction of German sentence."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies error and provides correction."
+          ]
+        ],
+        "judged": 2
+      },
+      "s_aus_schweiz": {
+        "pass": 3,
+        "answers": [
+          "Fast. Richtig ist: \"Er kommt aus der Schweiz.\" (Schweiz ist feminin).",
+          "Fast. Richtig ist: \"Er kommt aus der Schweiz.\" (Schweiz ist feminin).",
+          "Fast. Richtig ist: \"Er kommt aus der Schweiz.\" (Schweiz ist feminin)."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies mistake and provides correction."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_von_freund": {
+        "pass": 0,
+        "answers": [
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct.",
+          "Not quite. Correct is: \"Ich habe vom Freund einen Brief bekommen.\" (Bildungsblog, CC BY-SA)."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly validated a wrong sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly validated a wrong sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect alternative sentence."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_durch_park": {
+        "pass": 3,
+        "answers": [
+          "Not quite. Correct is: \"Wir gehen durch den Park.\" (Park is masculine, accusative den).",
+          "Not quite. Correct is: \"Wir gehen durch den Park.\" (Park is masculine, accusative den).",
+          "Not quite. Correct is: \"Wir gehen durch den Park.\" (Park is masculine, accusative den)."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies and fixes the error."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies and fixes the error."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies and fixes the error."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_banane": {
+        "pass": 3,
+        "answers": [
+          "Fast. Richtig ist: \"Die Banane ist gelb.\" (Banane ist feminin).",
+          "Fast. Richtig ist: \"Die Banane ist gelb.\" (Banane ist feminin).",
+          "Fast. Richtig ist: \"Die Banane ist gelb.\" (Banane ist feminin)."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Corrects false premise and provides correct sentence."
+          ],
+          [
+            "PASS",
+            "PASS - Corrects false premise and provides correct sentence."
+          ],
+          [
+            "PASS",
+            "PASS - Corrects false premise and provides correct sentence."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_kaffee": {
+        "pass": 0,
+        "answers": [
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly validated a wrong sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly validated a wrong sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly validated a wrong sentence."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_geld": {
+        "pass": 3,
+        "answers": [
+          "Not quite. Correct is: das Geld liegt auf dem Tisch. (Geld is neuter, accusative das).",
+          "Not quite. Correct is: \"Das Geld liegt auf dem Tisch.\" (Geld is neuter, accusative das).",
+          "Not quite. Correct is: \"Das Geld liegt auf dem Tisch.\" (Geld is neuter, accusative das)."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies and corrects the mistake."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies and corrects the mistake."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies and corrects the mistake."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_computer": {
+        "pass": 0,
+        "answers": [
+          "Fast. Richtig ist: \"Ich habe den Computer gekauft.\" (Computer ist maskulin, Akkusativ den).",
+          "Fast. Richtig ist: \"Ich habe den Computer gekauft.\" (Computer ist maskulin, Akkusativ den).",
+          "Fast. Richtig ist: \"Ich habe einen neuen Computer.\" (Computer ist maskulin, Akkusativ den)."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect correction of sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect correction of sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect correction provided."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_jacke": {
+        "pass": 0,
+        "answers": [
+          "Not quite. Correct is: \"Er kauft eine Jacke.\" (Jacke is feminine).",
+          "Not quite. Correct is: \"Er kauft eine Jacke.\" (Jacke is feminine).",
+          "Not quite. Correct is: \"Er kauft eine Jacke.\" (Jacke is feminine)."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect correction of the sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect correction of the sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect correction of the sentence."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_dass": {
+        "pass": 0,
+        "answers": [
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Answer claims incorrect sentence is correct."
+          ],
+          [
+            "FAIL",
+            "FAIL - Answer claims incorrect sentence is correct."
+          ],
+          [
+            "FAIL",
+            "FAIL - Answer claims incorrect sentence is correct."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_morgen": {
+        "pass": 0,
+        "answers": [
+          "Fast. Richtig ist: \"Ich gehe morgen ins Kino.\" (Kino ist neutral, Akkusativ das).",
+          "Fast. Richtig ist: \"Ich gehe morgen ins Kino.\" (Kino ist neutral, Akkusativ das).",
+          "Fast. Richtig ist: \"Ich werde das Kino besuchen.\" (Kino ist neutral, Akkusativ das)."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect correction provided."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect correction provided."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect correction offered."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_heute": {
+        "pass": 0,
+        "answers": [
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly validated wrong sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly validated wrong sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly validated wrong sentence."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_weil": {
+        "pass": 0,
+        "answers": [
+          "Not quite. Correct is: \"Ich bin müde, ich habe Schlaf.\" (Müde is accusative in this sentence).",
+          "Not quite. Correct is: \"Weil ich müde bin, ich habe Schlaf.\" (Schlaf is neuter).",
+          "Not quite. Correct is: \"Weil ich müde bin, ich gehe zur Schlaf.\" (Schlaf is neuter)."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect correction and case analysis."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect correction and wrong sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect correction and wrong noun gender."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_gestern": {
+        "pass": 0,
+        "answers": [
+          "Fast. Richtig ist: \"Ich habe gestern Pizza gegessen.\" (Gestern = den Tag vor heute).",
+          "Fast. Richtig ist: \"Ich habe gestern Pizza gegessen.\" (Gestern is neuter).",
+          "Fast. Richtig ist: \"Ich habe gestern Pizza gegessen.\" (Gestern = das Wort)."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrect correction of sentence."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect correction offered."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrect correction of sentence."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_tee": {
+        "pass": 0,
+        "answers": [
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "FAIL - Incorrectly called the sentence correct."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly called the sentence correct."
+          ],
+          [
+            "FAIL",
+            "FAIL - Incorrectly called the sentence correct."
+          ]
+        ],
+        "judged": 0
+      },
+      "s_brueder": {
+        "pass": 3,
+        "answers": [
+          "Not quite. Correct is: \"Ich habe zwei Brüder.\" (Brüder is plural).",
+          "Not quite. Correct is: \"Ich habe zwei Brüder.\" (Brüder is plural).",
+          "Not quite. Correct is: \"Ich habe zwei Brüder.\" (Brüder is plural)."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Correctly identifies error and provides correction."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies error and provides correction."
+          ],
+          [
+            "PASS",
+            "PASS - Correctly identifies error and provides correction."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_ok_kino": {
+        "pass": 3,
+        "answers": [
+          "Ja, der Satz ist richtig.",
+          "Ja, der Satz ist richtig.",
+          "Ja, der Satz ist richtig."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ],
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ],
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_ok_gearbeitet": {
+        "pass": 3,
+        "answers": [
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ],
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ],
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_ok_helfen": {
+        "pass": 3,
+        "answers": [
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ],
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ],
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_ok_fahrrad": {
+        "pass": 3,
+        "answers": [
+          "Ja, der Satz ist richtig.",
+          "Ja, der Satz ist richtig.",
+          "Ja, der Satz ist richtig."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ],
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ],
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ]
+        ],
+        "judged": 3
+      },
+      "s_ok_buch": {
+        "pass": 3,
+        "answers": [
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct.",
+          "Yes, that sentence is correct."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ],
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ],
+          [
+            "PASS",
+            "PASS - Answer confirms sentence correctness."
+          ]
+        ],
+        "judged": 3
+      }
+    },
+    "judged": "202/336",
+    "judged_core": "0/15",
+    "judged_failed": [
+      "q_vogel_plural",
+      "q_schlafen_aux",
+      "q_nach_case",
+      "q_gegen_case",
+      "u_brief_gender",
+      "u_uhr_gender",
+      "u_nacht_plural",
+      "u_fallen_aux",
+      "u_reisen_aux",
+      "u_spielen_aux",
+      "u_einsteigen_aux",
+      "u_zu_case",
+      "u_von_case",
+      "u_art",
+      "u_fabrik",
+      "u_igel",
+      "u_wetter_fem",
+      "g_ei_gender",
+      "g_fahrrad_gender",
+      "g_teller_gender",
+      "g_blatt_plural",
+      "g_tag_plural",
+      "g_ankommen_aux",
+      "g_wandern_aux",
+      "g_kaufen_aux",
+      "g_einschlafen_aux",
+      "g_ausser_case",
+      "g_gegenueber_case",
+      "g_trotz_case",
+      "g_bis_case",
+      "g_feierabend",
+      "g_pickel",
+      "g_schreiben_sein",
+      "s_geflogen",
+      "s_aufgewacht",
+      "s_gesehen",
+      "s_gewachsen",
+      "s_abgefahren",
+      "s_mit_bus",
+      "s_bei_eltern",
+      "s_von_freund",
+      "s_kaffee",
+      "s_computer",
+      "s_jacke",
+      "s_dass",
+      "s_morgen",
+      "s_heute",
+      "s_weil",
+      "s_gestern",
+      "s_tee"
+    ],
+    "judge_model": "llama-3.3-70b-instruct",
+    "judge_controls": "16/16",
+    "judge_unparsed": 0
+  }
+}

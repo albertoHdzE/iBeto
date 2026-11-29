@@ -29,8 +29,8 @@ def main(pack_path: str) -> None:
     con = open_pack(pack_path)
     old = set(config(con)["old_tags"])
     out = {"pack_sha256": sha256(Path(pack_path)), "questions": {}}
-    for tid, prompt, *_ in bench.TRAPS + bench.HELDOUT_DE + bench.HELDOUT_DE2 + bench.HELDOUT_DE3:
-        if not tid.endswith("_de"):
+    for tid, prompt, *_ in bench.ALL_QUESTIONS:
+        if not (tid.endswith("_de") or bench.QLANG.get(tid) == "de"):
             continue
         words = pick_words(con, prompt)
         entries = [{"query": w, "word": f.word, "pos": f.pos, "gender": f.gender,
