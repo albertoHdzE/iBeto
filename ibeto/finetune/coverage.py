@@ -12,6 +12,7 @@ A required cell that is empty stops the build with an actionable report.
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 
 SPEC_VERSION = "sft-coverage-v2 (2026-11-28)"
@@ -26,23 +27,53 @@ OPTIONAL = [f"false_friend|{lang}|n/a" for lang in LANGS]     # reported, not ga
 LEVELS = {"smoke": {"train": 1, "valid": 1}, "quality": {"train": 25, "valid": 3}}
 
 
+# What the ANSWER says, independent of the labels (sft_data.TEMPLATES): a correction or a confirmation.
+_SAYS_ERROR = re.compile(r"^(Not quite|Fast)\b")
+_SAYS_CORRECT = re.compile(r"^(Yes|Ja)\b")
+# A fact answer must state the kind of fact its cell claims (independent review 2026-11-29).
+_FACT_CONTENT = {
+    "gender": re.compile(r"\b(masculine|feminine|neuter|maskulin|feminin|neutral)\b"),
+    "gender_premise": re.compile(r"\b(masculine|feminine|neuter|maskulin|feminin|neutral)\b"),
+    "plural": re.compile(r"\b(plural|Plural|Mehrzahl)\b"),
+    "aux": re.compile(r"\b(haben|sein)\b"),
+    "aux_premise": re.compile(r"\b(haben|sein)\b"),
+}
+
+
 def _kind_status(e: dict) -> str:
-    return {"sentence_wrong": "error", "sentence_right": "correct"}.get(e["meta"]["kind"], "n/a")
+    """The status the answer text expresses ('error' / 'correct'), or 'n/a' for a non-sentence answer."""
+    answer = e["messages"][-1]["content"].strip()
+    return "error" if _SAYS_ERROR.search(answer) else "correct" if _SAYS_CORRECT.search(answer) else "n/a"
+
+
+def _content_problem(e: dict) -> str | None:
+    """Why an example's labels disagree with its content (None if they agree)."""
+    from ibeto.finetune.sft_data import frame_family
+    m, user = e["meta"], e["messages"][1]["content"].strip()
+    if not user:
+        return "empty prompt"
+    if m["family"] in SENTENCE_FAMILIES:
+        if frame_family(e) != m["family"] or _kind_status(e) != m["status"]:
+            return f"{frame_family(e)}|{_kind_status(e)}"
+    elif m["family"] in _FACT_CONTENT and (m["status"] != "n/a"
+                                           or not _FACT_CONTENT[m["family"]].search(e["messages"][-1]["content"])):
+        return f"answer does not state a {m['family']} fact"
+    return None
 
 
 def cells(examples: list[dict]) -> tuple[Counter, list[dict]]:
     """Counts of UNIQUE user prompts per cell, after checking each label against the content:
-    a sentence example counts only if frame_family() (what the sentence actually is) and its kind
-    (sentence_wrong/right) agree with its family/status labels; disagreements are returned, not
-    counted. Duplicated prompts count once."""
-    from ibeto.finetune.sft_data import frame_family
+    a sentence example counts only if frame_family() (what the sentence actually is) and what the
+    answer says (a correction or a confirmation) agree with its family/status labels; a fact example
+    only if its answer states that kind of fact; an empty prompt never counts. Disagreements are
+    returned, not counted. Duplicated prompts count once."""
     seen: dict[str, set] = {}
     mismatched = []
     for e in examples:
         m = e["meta"]
-        if m["family"] in SENTENCE_FAMILIES and (frame_family(e) != m["family"] or _kind_status(e) != m["status"]):
+        if problem := _content_problem(e):
             mismatched.append({"user": e["messages"][1]["content"], "label": f"{m['family']}|{m['status']}",
-                               "content": f"{frame_family(e)}|{_kind_status(e)}"})
+                               "content": problem})
             continue
         seen.setdefault(f"{m['family']}|{m['lang']}|{m['status']}", set()).add(e["messages"][1]["content"])
     return Counter({c: len(u) for c, u in seen.items()}), mismatched

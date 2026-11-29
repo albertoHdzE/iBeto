@@ -52,11 +52,15 @@ def test_task_v2_parsing_refuses_unparsed_and_inconsistent():
     assert B.parse_task_v2(V2_BAD, sentence_task=True)[0] == "FAIL"          # n/a + FAIL: no correction offered
     assert B.parse_task_v2(V2_BAD.replace("FACTS=yes", "FACTS=n/a"))[0] == "FAIL"    # empty answer
     assert B.parse_task_v2(V2_OK.replace("FACTS=yes", "FACTS=n/a"))[0] == "UNPARSED"  # never a PASS
+    for extra in ("\nActually FAIL: wrong", "\nVERDICT: FAIL", "\nVerdict=FAIL"):           # second full review
+        assert B.parse_task_v2(V2_OK + extra)[0] == "UNPARSED"
+    assert B.parse_task_v2(V2_OK.replace("REASON=fine", "REASON=fine VERDICT=FAIL"))[0] == "UNPARSED"
+    assert B.parse_task_v2(V2_OK.replace("REASON=fine", "REASON=would fail"))[0] == "UNPARSED"
     assert B.parse_task_v2(V2_SENT_OK, sentence_task=False)[0] == "UNPARSED"  # yes on a non-sentence request
     assert B.parse_task_v2(V2_SENT_OK, sentence_task=False)[0] == "UNPARSED"
     assert B.parse_task_v2(V2_SENT_OK, sentence_task=True)[0] == "PASS"
     assert B.parse_task_v2("**" + V2_OK + "**")[0] == "PASS"                 # markdown emphasis tolerated
-    assert B.parse_task_v2("Sure!\n" + V2_OK)[0] == "PASS"                    # prose without fields tolerated
+    assert B.parse_task_v2("Sure!\n" + V2_OK)[0] == "UNPARSED"                # one line only (2026-11-29)
     assert B.parse_task_v2("PASS - looks right")[0] == "UNPARSED"
     # a PASS whose own fields say the task was not done is not a pass
     assert B.parse_task_v2(V2_OK.replace("TASK=yes", "TASK=no"))[0] == "UNPARSED"

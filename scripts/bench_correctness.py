@@ -376,13 +376,19 @@ def parse_task_v2(out: str, sentence_task: bool | None = None) -> tuple[str, dic
     UNPARSED. With `sentence_task` known, CORRECTION must be yes/no for a sentence request and
     n/a otherwise. Anything UNPARSED is never a pass."""
     lines = [x.strip().strip("*`").strip() for x in out.strip().splitlines() if x.strip()]
-    tagged = [x for x in lines if re.search(r"\b(VERDICT|TASK|FACTS|CORRECTION|LANGUAGE)\s*=", x)]
-    if len(tagged) != 1:
-        return "UNPARSED", {"error": f"{len(tagged)} judgment lines, need exactly 1"}
+    # exactly one non-empty line (second full review, 2026-11-29: a valid PASS line followed by
+    # "Actually FAIL", "VERDICT: FAIL" or "Verdict=FAIL" used to parse as PASS)
+    if len(lines) != 1:
+        return "UNPARSED", {"error": f"{len(lines)} non-empty lines, need exactly 1"}
+    if len(re.findall(r"\bverdict\s*[:=]", lines[0], re.IGNORECASE)) != 1:
+        return "UNPARSED", {"error": "need exactly one VERDICT field"}
+    tagged = lines
     m = _V2_LINE.match(tagged[0])
     if not m:
         return "UNPARSED", {"error": "line does not match the required format"}
     fields = dict(zip(("verdict", "task", "facts", "correction", "language", "reason"), m.groups(), strict=True))
+    if fields["verdict"] == "PASS" and re.search(r"\bfail", fields["reason"], re.IGNORECASE):
+        return "UNPARSED", fields | {"error": "PASS whose reason says fail"}
     if sentence_task is not None and (fields["correction"] == "n/a") == sentence_task:
         # Revised 2026-11-29 (Stage B controls): on a sentence request the judge writes n/a when the
         # answer attempted no correction at all. Accepted for a FAIL only, which can never create a

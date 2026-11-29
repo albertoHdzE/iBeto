@@ -224,12 +224,23 @@ def test_unapproved_verbs_go_to_review_not_to_data(tmp_path):
 def test_coverage_counts_content_not_labels():
     """Independent review: relabelled or duplicated examples must not satisfy the gate."""
     from ibeto.finetune import coverage
-    def ex(fam, lang, status, user, kind):
+    def ex(fam, lang, status, user, kind, answer=None):
+        answer = answer or {"sentence_right": "Yes, that sentence is correct.",
+                            "sentence_wrong": 'Not quite. Correct is: "Wo ist das Haus?" (x).'}.get(kind, "a")
         return {"meta": {"family": fam, "lang": lang, "status": status, "kind": kind, "word": "Haus"},
-                "messages": [{"content": "S"}, {"content": user}, {"content": "a"}]}
+                "messages": [{"content": "S"}, {"content": user}, {"content": answer}]}
     noun = 'Is this right? "Wo ist das Haus?"'
     fake = [ex("verb_aux", "en", "correct", noun, "sentence_right")] * 30
     rep = coverage.check(fake, fake, "smoke")
     assert not rep["ok"] and rep["label_mismatches"]
     dup = [ex("noun_article", "en", "correct", noun, "sentence_right")] * 30
     assert coverage.cells(dup)[0]["noun_article|en|correct"] == 1
+    # second full review (2026-11-29): status, fact kind and empty prompts are read from the content
+    wrong_as_right = [ex("noun_article", "en", "correct", f'Is this right? "Ich finde die Haus{i} gut."',
+                         "sentence_right", 'Not quite. Correct is: "Ich finde das Haus gut." (x).') for i in range(30)]
+    assert coverage.cells(wrong_as_right)[0]["noun_article|en|correct"] == 0
+    plural_as_gender = [ex("gender", "en", "n/a", f"Plural of Haus{i}?", "gender", "The plural of Haus is die Häuser.")
+                        for i in range(30)]
+    assert coverage.cells(plural_as_gender)[0]["gender|en|n/a"] == 0
+    blank = [ex("aux", "de", "n/a", " " * (i + 1), "aux", "gehen nimmt im Perfekt sein.") for i in range(30)]
+    assert coverage.cells(blank)[0]["aux|de|n/a"] == 0

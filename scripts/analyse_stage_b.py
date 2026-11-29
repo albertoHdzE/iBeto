@@ -25,6 +25,10 @@ import bench_correctness as B  # noqa: E402
 from ibeto.eval.audit import AuditError, load_json_strict, paired, question_scores  # noqa: E402
 
 EXPECT = {"v1": (1, False), "v2": (2, False), "oracle": (2, True)}   # retrieval version, oracle flag
+# the packs Stage B ran on (IMPLEMENTATION_REPORT §13 (a)): pack-de-v1 and its v2 migration
+PACK_SHA = {"v1": "0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594db2f",
+            "v2": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
+            "oracle": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9"}
 CONTRASTS = [("v1", "v2"), ("v2", "oracle"), ("v1", "oracle")]
 WITH_VERDICT = {"PASS": 1, "FAIL": 0, "UNPARSED": 0}
 STRATA = {x["id"]: x["stratum"] for x in B.WORD_ITEMS}
@@ -45,7 +49,7 @@ def written_verdicts(run: dict) -> dict:
     return run
 
 
-def load(d: Path, cond: str, set_: str, rubric: str) -> tuple[dict, dict] | None:
+def load(d: Path, cond: str, set_: str, rubric: str, pack_sha: dict = PACK_SHA) -> tuple[dict, dict] | None:
     f = d / f"{cond}_{set_}.{rubric}.json"
     if not f.exists():
         return None
@@ -56,16 +60,19 @@ def load(d: Path, cond: str, set_: str, rubric: str) -> tuple[dict, dict] | None
     if (meta.get("set") != set_ or meta.get("oracle") != want_oracle
             or (meta.get("pack") or {}).get("retrieval") != want_retrieval):
         raise AuditError(f"{f.name}: run_meta {meta} does not match condition {cond}")
+    if pack_sha and meta["pack"].get("sha256") != pack_sha[cond]:
+        raise AuditError(f"{f.name}: pack {meta['pack'].get('sha256')} is not the {cond} pack {pack_sha[cond]}")
     missing = [q for q, t in r["traps"].items() if len(t.get("grounding") or []) != len(t["answers"])]
     if missing:
         raise AuditError(f"{f.name}: no per-answer grounding record for {missing[:3]}")
     rid = r.get("judge_rubric") or {"version": "legacy-v1"}       # legacy grades carry no rubric record
-    if rid.get("version") != rubric or "judged" not in r:
+    controls = str(r.get("judge_controls", ""))
+    if rid.get("version") != rubric or "judged" not in r or not re.fullmatch(r"(\d+)/\1", controls):
         raise AuditError(f"{f.name}: graded with {rid.get('version')}, expected {rubric}")
     return run, r
 
 
-def analyse(d: Path) -> dict:
+def analyse(d: Path, pack_sha: dict = PACK_SHA) -> dict:
     out: dict = {"note": __doc__.split("\n\n")[1].strip(), "results": {}}
     sets = sorted({f.name.split("_", 1)[1].split(".")[0] for f in d.glob("*_*.*.json")})
     for set_ in sets:
@@ -73,7 +80,7 @@ def analyse(d: Path) -> dict:
         for rubric in ("task-v2", "legacy-v1"):
             scores, info, written = {}, {}, {}
             for cond in EXPECT:
-                got = load(d, cond, set_, rubric)
+                got = load(d, cond, set_, rubric, pack_sha)
                 if got is None:
                     continue
                 run, r = got

@@ -151,7 +151,7 @@ All handoff anchors reproduce exactly. Selected values:
   +0.167. The registered regression rule fires on none.
 - Leakage and overlap:
   - split-word overlap 0; registered leakage 0/0;
-  - 1,407 examples have a held-out word in the exempt system context (literal overlap through
+  - 1,413 [corrected 2026-11-29; was misprinted as 1,407] examples have a held-out word in the exempt system context (literal overlap through
     retrieval, not evidence of contamination);
   - 208 of 215 validation prompts reuse a training question template with another word, so
     validation was in-template.
@@ -211,7 +211,7 @@ v2; not published).
   B of the draft protocol.
 
 **Python/mobile parity:**
-- `jest` passes 876/876: 361 previous tests plus 515 v2 golden prompts, byte for byte against
+- `jest` passes 876/876 (2026-11-28; 883 with 522 v2 goldens at a0141b7): 361 previous tests plus 515 v2 golden prompts, byte for byte against
   Python.
 - **The v1 golden is byte-identical** to before (all 356 outputs) after the fixture was
   re-extracted: legacy packs keep their behaviour on both platforms.
@@ -228,8 +228,10 @@ decision, §10).
 coverage.**
 
 > **Update after the review (§11):** verb sentences now also need a German reviewer's approval
-> (`ibeto/finetune/reviewed_verb_frames.json`, empty). The current build is train 3,402 / valid
-> 375, **all eight verb_aux cells EMPTY**. The 14 candidate verbs are in the build report's
+> (`ibeto/finetune/reviewed_verb_frames.json`, empty). The build on 2026-11-28 was train 3,402 / valid
+> 375, **all eight verb_aux cells EMPTY** [update 2026-11-29: train 3,397 / valid 374 and 73 grounding
+> rejections, because `dev_de_b`'s words are now held out too (218 held-out words, was 162). Still
+> 0 label/content mismatches under the stricter gate of §14b; `data/sft_v2_build_report_2026-11-29.json`]. The 14 candidate verbs are in the build report's
 > `review_queue`. Grounding rejections are down from 186 to 76 after the segment-initial-noun fix.
 > The ledger reconciles (attempted = rejected + retained in every cell). No label disagrees with the
 > sentence content. The numbers below are the first run, kept for the record.
@@ -261,7 +263,10 @@ the uncommitted working tree, as its provenance records): train 3,332, valid 363
     marked `review: valency unverified`.
   - Haben-verb sentences need object frames that the pack cannot verify.
 - **The gate on real data** (negative control): with v1 retrieval (the published pack) the same
-  build has all four verb cells **EMPTY**, exactly the data-v1 defect.
+  build has all four verb cells **EMPTY**, exactly the data-v1 defect. [2026-11-29: this control is
+  currently **uninformative**. The v2 build also has every verb cell empty, because no verb frame is
+  approved, so it cannot tell the two packs apart. Its only extra failure under v1 is `aux_premise|de`
+  (9 / 1). It becomes informative once frames are approved.]
 - **Morphology on the real build:**
   - The lemma-accusative screen goes from 8 to **0**; the grammatical-plural screen from 11 to
     **0**. That needed the cross-lemma check: the first v2 run still had *die Westen*.
@@ -362,7 +367,7 @@ the uncommitted working tree, as its provenance records): train 3,332, valid 363
 
 | command | result |
 |---|---|
-| `uv run pytest -q` | **84 passed** after the review fixes (74 before them; baseline before the work: 40) |
+| `uv run pytest -q` | **84 passed** after the review fixes (2026-11-28; 89 at a0141b7, see §14b for later counts) (74 before them; baseline before the work: 40) |
 | `cd mobile && npx jest` | **883 passed**, 3 suites (356 v1 + 522 v2 golden prompts + 5 others; baseline 361) |
 | `npx tsc --noEmit`; `npx eslint src __tests__` | clean |
 | `ruff check` on every changed or new Python file | clean. Repo-wide, the only non-notebook finding is pre-existing `scripts/bench_models.py:124` E731 (file untouched); notebook findings are pre-existing |
@@ -691,7 +696,9 @@ Set 2's 12/12 → 11/12 is a metric artefact. v2 folds the form-of entry *brave*
   ablation, given the sampling noise above. **Not fixed here:** a fix must be a general rule, ported to
   `mobile/src/pack.ts` with the goldens regenerated, and re-measured on a set v2 has not seen.
 - **UNPARSED.** 12–22 of 168 or 336 judgments per condition. Most are PASS-with-n/a on correct
-  sentences; the rest are FAIL lines that are failures under either scoring. The files are marked
+  sentences. Nearly all of the rest are FAIL lines that are failures under either scoring. The
+  exceptions are one PASS-with-n/a on a wrong sentence in each `dev_de_b` condition, which the
+  written-verdict sensitivity counts as a pass. The files are marked
   `invalid_for_confirmatory`.
 - **Limits of `dev_de_b`:**
   - its disjointness checks match surface forms only;
@@ -716,3 +723,34 @@ Set 2's 12/12 → 11/12 is a metric artefact. v2 folds the form-of entry *brave*
 | 6 | analysis gate misses wrong pack sha, missing grounding, rubric mismatch | CONFIRMED | gate added for all three, with tests |
 | 7 | cosmetic: German recall 11/14; #936 wording; protocol language-policy row; "reproduces" → "close to"; llama.cpp commit unrecorded | CONFIRMED | fixed in the text; commit recorded as unverified |
 | 8 | `dev_de_b` limits | CONFIRMED | listed above |
+
+### 14b. Full-job independent review (fresh instance, `independent-review` skill, 2026-11-29)
+
+**The review itself:**
+- Scope: the whole diff 2415c92..a0141b7, against 14 numbered claims.
+- Reviewer: same model (Claude) in a fresh context. It shares the author's blind spots; no external model or human was involved.
+- Result: no claim invalidated. Every headline number was reproduced independently, among them the audit anchors, the ft1 estimate, the fidelity tables, Stage B's table and strata, and the token-length claim (83.1 % > 512).
+
+| # | finding | verdict (author's own run) | action |
+|---|---|---|---|
+| 1 | coverage gate compared `status` with `kind` (two labels), did not check fact cells, accepted empty prompts | CONFIRMED (the reviewer's three plants pass the old gate) | status now read from the answer text; fact answers must state their fact kind; empty prompts rejected; the three plants are tests; the real build still has **0** mismatches |
+| 2 | task-v2 parser: a valid PASS line plus "Actually FAIL", "VERDICT: FAIL", "Verdict=FAIL" or "…VERDICT=FAIL" in REASON parsed as PASS | CONFIRMED (all four) | exactly one non-empty line, exactly one VERDICT field (case-insensitive, `:` or `=`), no PASS whose reason says fail; tests. Re-parsing all **1,860** stored Stage B judgments changes **0** verdicts |
+| 3 | Stage B analysis did not pin pack identities; legacy files accepted without a control record | CONFIRMED | `PACK_SHA` pins pack-de-v1 / v2; every graded file must show n/n controls; tests; `summary.json` unchanged |
+| 4 | the v1-pack negative control of §5 is uninformative while no frame is approved | CONFIRMED (v2 build: all verb cells empty too) | stated in §5 |
+| 5 | build numbers stale (3,397 / 374 / 73 at HEAD) | CONFIRMED | §5 updated, new build report |
+| 6 | stale counts (1,413 not 1,407; tests 89 / 883 / 522); "the rest are FAIL lines" not exact | CONFIRMED | corrected in place with dated marks |
+| 7 | Python vs TS retrieval differ on non-letter alphanumerics ("²", "Ⅻ"); v2 adds cases | CONFIRMED (throwaway jest probe: v1 1/3 differ, v2 3/3) | known exception for v1/v2; fixed in retrieval v3 by blanking Unicode No/Nl characters in both languages |
+| 8 | `audit_ft1.py` writes into a tracked file by default | CONFIRMED (output byte-identical) | left as is (deterministic); noted |
+| 9 | an available noise estimate was not used | CONFIRMED | below |
+
+**Run-to-run noise (finding 9).**
+- **What was compared:** Stage B's v1 condition on set 4, graded with legacy-v1, against ft1's arm A. Both use the same base GGUF, the same pack and nominally the same settings.
+- **Result:** −0.012 [−0.053, +0.029]. 20 of 112 questions change, and 10 of them by at least 2 of 3 answers (SD of the differences 0.223).
+- **Use:** a rough noise floor for single-question swings.
+- **Caveat:** ft1 stored no grounding, so the two configurations cannot be proven identical.
+
+**Pooling note (§4 vs §14).** The two recall headlines cover different question pools:
+- "0.589 → 0.940 (168)" is the 2026-11-28 pool;
+- "0.576 → 0.942 (224)" adds `dev_de_b`, and it pools in-sample questions (set 4, constructed prompts) with out-of-sample ones.
+
+The out-of-sample figure is the `dev_de_b` rows alone.
