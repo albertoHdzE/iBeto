@@ -18,6 +18,12 @@ type Config = {
   note_k: number;
   max_words: number;
   max_senses: number;
+  // retrieval v2 (absent in packs built before it: those keep v1 behaviour)
+  retrieval?: number;
+  max_facts?: number;
+  unquoted_pos?: string[];
+  name_cues?: string[];
+  cue_words?: string[];
 };
 
 export type Fact = {
@@ -30,6 +36,7 @@ export type Fact = {
   rank: number;
   senses: [string, string][];
   viaForm: string | null;
+  id: number | null;
 };
 
 const QUOTED = /["“„«*]([^"“”„«»*]{1,40})["”“»*]/gu;
@@ -38,6 +45,9 @@ const WORD = /\p{L}+(?:[-']\p{L}+)*/gu;
 const words = (text: string) => text.match(WORD) ?? [];
 const isAscii = (w: string) => Array.from(w).every(c => c.charCodeAt(0) < 128);
 const isUpper = (ch: string) => ch !== ch.toLowerCase() && ch === ch.toUpperCase();
+const isLower = (ch: string) => ch !== ch.toUpperCase() && ch === ch.toLowerCase();
+const cap = (w: string) => first(w).toUpperCase() + Array.from(w).slice(1).join('');
+const tagList = (t: string) => t.split(/\s+/);
 const uniq = <T,>(xs: T[]) => Array.from(new Set(xs));
 const first = (w: string) => Array.from(w)[0] ?? '';
 
@@ -53,7 +63,13 @@ function meta(db: Db): Record<string, string> {
   metaCache.set(db, m);
   return m;
 }
-const config = (db: Db): Config => JSON.parse(meta(db).grounding);
+function config(db: Db): Config {
+  const raw = meta(db).grounding;
+  if (raw === undefined) {
+    throw new Error("language pack has no meta 'grounding' (rebuild or migrate it with ibeto.packs)");
+  }
+  return JSON.parse(raw);
+}
 
 function facts(db: Db, rows: Row[], via: Record<number, string> = {}): Fact[] {
   return rows.map(r => ({
@@ -68,10 +84,74 @@ function facts(db: Db, rows: Row[], via: Record<number, string> = {}): Fact[] {
       .all('SELECT gloss, tags FROM sense WHERE entry_id=? ORDER BY ord', [r.id])
       .map(s => [s.gloss, s.tags] as [string, string]),
     viaForm: via[r.id] ?? null,
+    id: r.id ?? null,
   }));
 }
 
-export function lookup(db: Db, word: string, limit = 4): Fact[] {
+const FORM_OF = /(?:^|\s)of (\p{L}[^\s:;,()]*)/u;
+
+/** (lemma, gloss) pairs named by the form-of senses of an entry (at most 2 lemmas). */
+function formOf(f: Fact): [string, string][] {
+  const out: [string, string][] = [];
+  for (const [gloss, tags] of f.senses) {
+    const m = tagList(tags).includes('form-of') ? gloss.match(FORM_OF) : null;
+    if (m && !out.some(([x]) => x === m[1])) {
+      out.push([m[1], gloss]);
+    }
+  }
+  return out.slice(0, 2);
+}
+
+function dedupe(fs: Fact[]): Fact[] {
+  const seen = new Set<number | null>();
+  const out: Fact[] = [];
+  for (const f of fs) {
+    if (!seen.has(f.id)) {
+      seen.add(f.id);
+      out.push(f);
+    }
+  }
+  return out;
+}
+
+/** See ibeto/packs/lookup.py lookup(): follow=true is retrieval v2. */
+export function lookup(db: Db, word: string, limit = 4, follow = false): Fact[] {
+  const fs = lookupV1(db, word, limit);
+  if (!follow) {
+    return fs;
+  }
+  const out: Fact[] = [];
+  for (const f of fs) {
+    const lemmas = f.rank === 1 ? formOf(f) : [];
+    const found: Fact[] = [];
+    for (const [lemma, gloss] of lemmas) {
+      const rows = db.all(
+        'SELECT * FROM entry WHERE word=? AND pos=? AND rank<2 ORDER BY rank, id LIMIT 2',
+        [lemma, f.pos],
+      );
+      const via: Record<number, string> = {};
+      for (const r of rows) {
+        via[r.id] = `${f.word} = ${gloss}`;
+      }
+      found.push(...facts(db, rows, via));
+    }
+    out.push(...(found.length ? found : [f]));
+  }
+  const w = word.trim();
+  if (isLower(first(w)) && cap(w) !== w) {
+    out.push(
+      ...facts(
+        db,
+        db.all("SELECT * FROM entry WHERE word=? AND pos='noun' AND rank=0 ORDER BY id LIMIT 2", [
+          cap(w),
+        ]),
+      ),
+    );
+  }
+  return dedupe(out).slice(0, limit);
+}
+
+function lookupV1(db: Db, word: string, limit: number): Fact[] {
   const w = word.trim();
   let rows = db.all('SELECT * FROM entry WHERE word=? ORDER BY rank, id LIMIT ?', [w, limit]);
   if (!rows.length) {
@@ -149,7 +229,12 @@ export function writtenInPackLanguage(db: Db, text: string): boolean {
   return ws.filter(w => inPack(db, w)).length / ws.length >= 0.7;
 }
 
+/** See ibeto/packs/lookup.py pick_words(). */
 export function pickWords(db: Db, text: string): string[] {
+  return (config(db).retrieval ?? 1) >= 2 ? pickWordsV2(db, text) : pickWordsV1(db, text);
+}
+
+function pickWordsV1(db: Db, text: string): string[] {
   const out: string[] = [];
   for (const m of text.matchAll(QUOTED)) {
     if (m[1].split(/\s+/).filter(Boolean).length <= 2) {
@@ -169,6 +254,185 @@ export function pickWords(db: Db, text: string): string[] {
     }
   }
   return uniq(out).slice(0, config(db).max_words);
+}
+
+const QUOTED_LONG = /["“„«]([^"“”„«»]{1,200})["”“»]/gu;
+const SENTENCE = /[.!?\n]+/u;
+const CLAUSE = /[:;]+/u;
+const nWords = (s: string) => s.split(/\s+/).filter(Boolean).length;
+
+/** [segment, its first word starts a sentence]; see ibeto/packs/lookup.py _segments(). */
+function segments(text: string): [string, boolean][] {
+  const out: [string, boolean][] = [...text.matchAll(QUOTED_LONG)]
+    .map(m => m[1])
+    .filter(q => nWords(q) > 2)
+    .map(q => [q, true] as [string, boolean]);
+  const rest = text.replace(QUOTED_LONG, (m: string, q: string) => (nWords(q) > 2 ? ' ' : m));
+  for (const sentence of rest.split(SENTENCE)) {
+    sentence.split(CLAUSE).forEach((c, j) => {
+      if (c.trim()) {
+        out.push([c, j === 0]);
+      }
+    });
+  }
+  return out;
+}
+
+type Analysis = [string, string[]] | null;
+
+/** See ibeto/packs/lookup.py _analyse(). */
+function analyseWord(db: Db, w: string, posOk: Set<string>): Analysis {
+  if (isUpper(first(w))) {
+    return db.all("SELECT 1 FROM entry WHERE word=? AND pos='noun' AND rank<2 LIMIT 1", [w]).length
+      ? ['noun', [w]]
+      : null;
+  }
+  const exact = db.all('SELECT * FROM entry WHERE word=? AND rank<2 ORDER BY rank, id LIMIT 4', [w]);
+  for (const r of exact) {
+    if (r.rank === 0 && posOk.has(r.pos)) {
+      return [r.pos, [w]];
+    }
+  }
+  if (!exact.length) {
+    if (
+      posOk.has('noun') &&
+      db.all("SELECT 1 FROM entry WHERE word=? AND pos='noun' AND rank<2 LIMIT 1", [cap(w)]).length
+    ) {
+      return ['noun', [cap(w)]];
+    }
+    const hit = db.all(
+      'SELECT e.word, e.pos FROM form f JOIN entry e ON e.id=f.entry_id ' +
+        'WHERE f.form=? AND e.rank=0 ORDER BY e.id LIMIT 1',
+      [w],
+    )[0];
+    return hit && posOk.has(hit.pos) ? ['finite', [hit.word]] : null;
+  }
+  const participle: string[] = [];
+  const finite: string[] = [];
+  const rows = exact.filter(r => r.rank === 1 && posOk.has(r.pos));
+  for (const f of facts(db, rows)) {
+    for (const [gloss, tags] of f.senses) {
+      const tl = tagList(tags);
+      const m = tl.includes('form-of') ? gloss.match(FORM_OF) : null;
+      if (m) {
+        (tl.includes('participle') ? participle : finite).push(m[1]);
+      }
+    }
+  }
+  if (participle.length) {
+    return [finite.length ? 'ambiguous' : 'participle', uniq([...participle, ...finite])];
+  }
+  if (finite.length) {
+    return ['finite', uniq(finite)];
+  }
+  return null;
+}
+
+const isLowerWord = (w: string) => w === w.toLowerCase() && w !== w.toUpperCase();
+
+/** See ibeto/packs/lookup.py _pick_words_v2() for the tiers. */
+function pickWordsV2(db: Db, text: string): string[] {
+  const cfg = config(db);
+  const stop = new Set(cfg.stop);
+  const posOk = new Set(cfg.unquoted_pos ?? []);
+  const cues = new Set((cfg.cue_words ?? []).map(c => c.toLowerCase()));
+  const nameCues = new Set((cfg.name_cues ?? []).map(c => c.toLowerCase()));
+  const tiers: string[][] = [[], [], []];
+  const lower: [string, boolean][] = [];
+  const tier3: string[] = [];
+  const demoted: string[] = [];
+  for (const m of text.matchAll(QUOTED)) {
+    if (nWords(m[1]) <= 2) {
+      tiers[0].push(m[1].trim());
+    }
+  }
+  const cache = new Map<string, Analysis>();
+  const analyse = (w: string): Analysis => {
+    if (!cache.has(w)) {
+      cache.set(w, analyseWord(db, w, posOk));
+    }
+    return cache.get(w)!;
+  };
+  const place = (w: string, tier: number, native = false, aux = false) => {
+    let a = analyse(w);
+    if (a === null && isUpper(first(w))) {
+      a = analyse(w.toLowerCase());
+      a = a && (a[0] === 'finite' || a[0] === 'ambiguous') ? a : null;
+    }
+    if (a === null && tier !== 1 && isAscii(w)) {
+      return;
+    }
+    let kind = a ? a[0] : null;
+    if (kind === 'ambiguous') {
+      kind = aux ? 'participle' : 'finite';
+    }
+    if (tier !== 1 && (kind === 'finite' || (native && kind === 'prep' && isAscii(w)))) {
+      return;
+    }
+    const lemmas = a ? a[1] : [w];
+    if (cues.has(w.toLowerCase()) || lemmas.some(x => cues.has(x.toLowerCase()))) {
+      demoted.push(w);
+    } else {
+      (tier === 3 ? tier3 : tiers[tier]).push(w);
+    }
+  };
+  const initialNouns: string[] = [];
+  let about = aboutPackLanguage(db, text) || words(text).some(w => cues.has(w.toLowerCase()));
+  for (const [seg, initial] of segments(text)) {
+    const ws = words(seg);
+    const native = writtenInPackLanguage(db, seg);
+    const aux = ws
+      .filter(isLowerWord)
+      .some(x => {
+        const a = analyse(x);
+        return !!a && (a[0] === 'verb' || a[0] === 'finite') && a[1].some(y => cues.has(y.toLowerCase()));
+      });
+    ws.forEach((w, i) => {
+      if (stop.has(w.toLowerCase())) {
+        return;
+      }
+      if (i && nameCues.has(ws[i - 1].toLowerCase()) && !cues.has(w.toLowerCase())) {
+        place(w, 1);
+      } else if (!isAscii(w)) {
+        place(w, 2, false, aux);
+      } else if (isUpper(first(w))) {
+        if (i || !initial) {
+          place(w, 2);
+        } else if (Array.from(w).length > 1) {
+          initialNouns.push(w);
+        }
+      } else if (native) {
+        place(w, 2, true, aux);
+      } else {
+        lower.push([w, aux]);
+      }
+    });
+  }
+  about = about || tiers.some(t => t.length > 0);
+  if (about) {
+    for (const [w, aux] of lower) {
+      place(w, 3, false, aux);
+    }
+    for (const w of initialNouns) {
+      const a = analyse(w);
+      if (a && a[0] === 'noun') {
+        place(w, 3);
+      }
+    }
+  }
+  let picked = [...tiers[0], ...tiers[1], ...tiers[2], ...tier3];
+  if (!picked.length) {
+    picked = demoted;
+  }
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const w of picked) {
+    if (!seen.has(w.toLowerCase())) {
+      seen.add(w.toLowerCase());
+      out.push(w);
+    }
+  }
+  return out.slice(0, cfg.max_words);
 }
 
 export function aboutPackLanguage(db: Db, text: string): boolean {
@@ -235,7 +499,10 @@ export function grounding(db: Db, text: string): string {
   const cfg = config(db);
   const ws = pickWords(db, text);
   const old = new Set(cfg.old_tags);
-  const fs = ws.flatMap(w => current(lookup(db, w), old));
+  const fs =
+    (cfg.retrieval ?? 1) >= 2
+      ? dedupe(ws.flatMap(w => current(lookup(db, w, 4, true), old))).slice(0, cfg.max_facts)
+      : ws.flatMap(w => current(lookup(db, w), old));
   const friends = falseFriends(db, ws);
   const notes = fs.length || aboutPackLanguage(db, text) ? notesFor(db, text) : [];
   if (!fs.length && !notes.length && !friends.length) {

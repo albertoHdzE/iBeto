@@ -20,7 +20,8 @@ correct fact **in the prompt**:
 1. the tutor **accepts a false premise** ("why is *Haus* feminine?" → it explains why);
 2. the tutor **contradicts the fact it was given** (says *der* when the facts say *das*).
 
-Here they are, read from the expert-labelled answers of `llm-evaluation/01`:
+Here they are, read from the expert-labelled answers of `llm-evaluation/01` (the labeller was the AI
+assistant acting as the expert, not a human German expert; see `ERRATUM_2026-11-28.md`):
 """)
 nb.code("""
 lab = pd.read_csv(EVAL_DATA / "labels_expert.csv").fillna({"note": ""})

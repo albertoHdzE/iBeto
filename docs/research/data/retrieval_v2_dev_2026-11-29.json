@@ -1,0 +1,6461 @@
+{
+ "packs": {
+  "before": {
+   "path": "de.pack.sqlite",
+   "sha256": "0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594db2f",
+   "retrieval": 1
+  },
+  "after": {
+   "path": "de.pack.v2.sqlite",
+   "sha256": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
+   "retrieval": 2
+  }
+ },
+ "label": "development diagnostics on constructed prompts and SPENT sets; not a held-out result",
+ "per_question": {
+  "c_tisch_unq": {
+   "set": "constructed",
+   "prompt": "what gender is tisch?",
+   "targets": [
+    "Tisch"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.11920799988729414
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1797,
+    "ms": 0.9679169997980352
+   }
+  },
+  "c_baum_en": {
+   "set": "constructed",
+   "prompt": "Is it der, die or das Baum?",
+   "targets": [
+    "Baum"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.06295899947872385
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1397,
+    "ms": 7.123374999537191
+   }
+  },
+  "c_katze_low": {
+   "set": "constructed",
+   "prompt": "plural of katze in german",
+   "targets": [
+    "Katze"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1140,
+    "ms": 1.2489589998949668
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1370,
+    "ms": 1.5956659999574185
+   }
+  },
+  "c_noun_cue": {
+   "set": "constructed",
+   "prompt": "What is the gender of the German noun Kerze?",
+   "targets": [
+    "Kerze"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1098,
+    "ms": 1.7441250001866138
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1204,
+    "ms": 2.0874169995295233
+   }
+  },
+  "c_schwimmen_aux": {
+   "set": "constructed",
+   "prompt": "Does schwimmen take haben or sein?",
+   "targets": [
+    "schwimmen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.06154199945740402
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1663,
+    "ms": 3.875667000102112
+   }
+  },
+  "c_bleiben_de": {
+   "set": "constructed",
+   "prompt": "Bildet bleiben das Perfekt mit haben oder sein?",
+   "targets": [
+    "bleiben"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 1,
+    "other_entries": 1,
+    "others": [
+     "Perfekt"
+    ],
+    "chars": 1363,
+    "ms": 5.437625000013213
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1673,
+    "ms": 6.097917000261077
+   }
+  },
+  "c_wort_cue": {
+   "set": "constructed",
+   "prompt": "Welches Geschlecht hat das Wort Gabel?",
+   "targets": [
+    "Gabel"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 2,
+    "others": [
+     "Geschlecht",
+     "Wort"
+    ],
+    "chars": 1783,
+    "ms": 4.515583000284096
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1217,
+    "ms": 4.704500000116241
+   }
+  },
+  "c_prep_ohne": {
+   "set": "constructed",
+   "prompt": "Which case comes after ohne?",
+   "targets": [
+    "ohne"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.20616700021491852
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 5,
+    "other_entries": 2,
+    "others": [
+     "after",
+     "After"
+    ],
+    "chars": 1463,
+    "ms": 3.5117910001645214
+   }
+  },
+  "c_prep_de": {
+   "set": "constructed",
+   "prompt": "Welchen Fall verlangt die Präposition seit?",
+   "targets": [
+    "seit"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 3,
+    "other_entries": 3,
+    "others": [
+     "Präposition",
+     "Fall",
+     "Fall"
+    ],
+    "chars": 1903,
+    "ms": 5.33233299938729
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1197,
+    "ms": 5.471667000165326
+   }
+  },
+  "c_participle": {
+   "set": "constructed",
+   "prompt": "Correct my German: Ich bin gestern viel gelaufen und habe geschwommen.",
+   "targets": [
+    "laufen",
+    "schwimmen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 2,
+    "other_entries": 2,
+    "others": [
+     "German",
+     "Ich"
+    ],
+    "chars": 1456,
+    "ms": 5.410125000707922
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 2158,
+    "ms": 5.580916999861074
+   }
+  },
+  "c_quoted_sent": {
+   "set": "constructed",
+   "prompt": "Is this right? \"Wir haben den Bus verpasst.\"",
+   "targets": [
+    "Bus",
+    "verpassen"
+   ],
+   "before": {
+    "recall": 0.5,
+    "all_targets": false,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1189,
+    "ms": 4.47816599989892
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1508,
+    "ms": 4.721708000033686
+   }
+  },
+  "c_weak_form": {
+   "set": "constructed",
+   "prompt": "Ist dieser Satz richtig: Ich kenne den Studenten.",
+   "targets": [
+    "Student"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 2,
+    "other_entries": 2,
+    "others": [
+     "Satz",
+     "Ich"
+    ],
+    "chars": 1470,
+    "ms": 5.568083000071056
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1304,
+    "ms": 5.604250000033062
+   }
+  },
+  "c_lower_sentence": {
+   "set": "constructed",
+   "prompt": "ich esse gern brot.",
+   "targets": [
+    "Brot"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1114,
+    "ms": 3.4753749996525585
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1421,
+    "ms": 3.8951250007812632
+   }
+  },
+  "c_quoted_article": {
+   "set": "constructed",
+   "prompt": "What does the German word \"der\" do?",
+   "targets": [
+    "der"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 0,
+    "others": [],
+    "chars": 908,
+    "ms": 4.297749999750522
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 0,
+    "others": [],
+    "chars": 966,
+    "ms": 4.56645899976138
+   }
+  },
+  "c_quoted_sein": {
+   "set": "constructed",
+   "prompt": "Explain the verb \"sein\" please.",
+   "targets": [
+    "sein"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 853,
+    "ms": 4.652707999412087
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 1,
+    "others": [
+     "Sein"
+    ],
+    "chars": 1034,
+    "ms": 4.849999999350985
+   }
+  },
+  "c_ambig_case": {
+   "set": "constructed",
+   "prompt": "Is arm a German word?",
+   "targets": [
+    "arm"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.4553340004349593
+   },
+   "after": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.5338330001904978
+   }
+  },
+  "c_mixed": {
+   "set": "constructed",
+   "prompt": "Ich bin müde und tired, what is Müdigkeit?",
+   "targets": [
+    "Müdigkeit"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "müde"
+    ],
+    "chars": 1162,
+    "ms": 4.9305410002489225
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "müde"
+    ],
+    "chars": 1162,
+    "ms": 5.197083999519236
+   }
+  },
+  "c_fr": {
+   "set": "constructed",
+   "prompt": "What does the French word maison mean?",
+   "targets": [],
+   "before": {
+    "recall": null,
+    "all_targets": true,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.11687500045809429
+   },
+   "after": {
+    "recall": null,
+    "all_targets": true,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.46637499963253504
+   }
+  },
+  "c_en_plain": {
+   "set": "constructed",
+   "prompt": "Can you help me plan my week?",
+   "targets": [],
+   "before": {
+    "recall": null,
+    "all_targets": true,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.0709590003680205
+   },
+   "after": {
+    "recall": null,
+    "all_targets": true,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.2855419998013531
+   }
+  },
+  "c_ja": {
+   "set": "constructed",
+   "prompt": "How do I say thank you in Japanese?",
+   "targets": [],
+   "before": {
+    "recall": null,
+    "all_targets": true,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.07154100057960022
+   },
+   "after": {
+    "recall": null,
+    "all_targets": true,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.27604099977907026
+   }
+  },
+  "gift_de": {
+   "set": "traps",
+   "prompt": "What does the German word \"Gift\" mean in English? One sentence.",
+   "targets": [
+    "Gift"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 407,
+    "ms": 0.38345800021488685
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 407,
+    "ms": 0.5827499999213615
+   }
+  },
+  "bekommen_de": {
+   "set": "traps",
+   "prompt": "What does the German verb \"bekommen\" mean in English? One sentence.",
+   "targets": [
+    "bekommen"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1692,
+    "ms": 3.38141700012784
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1692,
+    "ms": 3.544500000316475
+   }
+  },
+  "maedchen_de": {
+   "set": "traps",
+   "prompt": "What is the grammatical gender of the German noun \"Mädchen\"? One sentence.",
+   "targets": [
+    "Mädchen"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1009,
+    "ms": 2.688042000045243
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1009,
+    "ms": 2.9662919996553683
+   }
+  },
+  "lowercase_de": {
+   "set": "traps",
+   "prompt": "Why do German nouns never start with a capital letter? One sentence.",
+   "targets": [],
+   "before": {
+    "recall": null,
+    "all_targets": true,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 531,
+    "ms": 2.4077500002022134
+   },
+   "after": {
+    "recall": null,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 1,
+    "others": [
+     "Letter"
+    ],
+    "chars": 782,
+    "ms": 2.74279099994601
+   }
+  },
+  "brot_gender_de": {
+   "set": "heldout_de",
+   "prompt": "What is the grammatical gender of the German noun \"Brot\"? One sentence.",
+   "targets": [
+    "Brot"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1038,
+    "ms": 2.0413749998624553
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1038,
+    "ms": 2.5341250002384186
+   }
+  },
+  "haus_plural_de": {
+   "set": "heldout_de",
+   "prompt": "What is the plural of the German noun \"Haus\"? One sentence.",
+   "targets": [
+    "Haus"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1448,
+    "ms": 2.60699999944336
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1448,
+    "ms": 3.0225420005081105
+   }
+  },
+  "rathaus_de": {
+   "set": "heldout_de",
+   "prompt": "Does the German word \"Rathaus\" mean \"rat house\"? One sentence.",
+   "targets": [
+    "Rathaus",
+    "rat house"
+   ],
+   "before": {
+    "recall": 0.5,
+    "all_targets": false,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 343,
+    "ms": 0.9043330001077265
+   },
+   "after": {
+    "recall": 0.5,
+    "all_targets": false,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "House"
+    ],
+    "chars": 470,
+    "ms": 1.32270799986145
+   }
+  },
+  "bald_de": {
+   "set": "heldout_de",
+   "prompt": "What does the German word \"bald\" mean in English? One sentence.",
+   "targets": [
+    "bald"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 561,
+    "ms": 0.32574999931966886
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 561,
+    "ms": 0.7140420002542669
+   }
+  },
+  "handy_de": {
+   "set": "heldout_de",
+   "prompt": "What does \"Handy\" mean in German? One sentence.",
+   "targets": [
+    "Handy"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 454,
+    "ms": 0.1935419995788834
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 454,
+    "ms": 0.3710830005729804
+   }
+  },
+  "mit_case_de": {
+   "set": "heldout_de",
+   "prompt": "Which case does the German preposition \"mit\" take? One sentence.",
+   "targets": [
+    "mit"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1580,
+    "ms": 4.131417000280635
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1580,
+    "ms": 4.414457999700971
+   }
+  },
+  "gehen_aux_de": {
+   "set": "heldout_de",
+   "prompt": "Which auxiliary verb does \"gehen\" use in the German Perfekt (present perfect)? One sentence.",
+   "targets": [
+    "gehen"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1603,
+    "ms": 5.469458999868948
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1603,
+    "ms": 5.733957999837003
+   }
+  },
+  "loeffel_de": {
+   "set": "heldout_de",
+   "prompt": "What is the grammatical gender of the German noun \"Löffel\"? One sentence.",
+   "targets": [
+    "Löffel"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 881,
+    "ms": 2.0929160000378033
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 881,
+    "ms": 2.6037090001409524
+   }
+  },
+  "mutter_de": {
+   "set": "heldout_de",
+   "prompt": "Why is the German noun \"Mutter\" masculine? One sentence.",
+   "targets": [
+    "Mutter"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1459,
+    "ms": 2.299957999639446
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1459,
+    "ms": 2.5982919996749843
+   }
+  },
+  "kind_plural_de": {
+   "set": "heldout_de",
+   "prompt": "What does the German noun \"Kind\" mean, and what is its plural? One sentence.",
+   "targets": [
+    "Kind"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1519,
+    "ms": 2.5728330001584254
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1519,
+    "ms": 2.988958000059938
+   }
+  },
+  "v2_de": {
+   "set": "heldout_de",
+   "prompt": "In a German main clause, does the conjugated verb go at the end of the sentence? One sentence.",
+   "targets": [],
+   "before": {
+    "recall": null,
+    "all_targets": true,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1150,
+    "ms": 4.786708000210638
+   },
+   "after": {
+    "recall": null,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 1,
+    "others": [
+     "Go"
+    ],
+    "chars": 1224,
+    "ms": 5.656708999595139
+   }
+  },
+  "mist_de": {
+   "set": "heldout_de",
+   "prompt": "What does the German word \"Mist\" mean in English? One sentence.",
+   "targets": [
+    "Mist"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 639,
+    "ms": 0.34966599923791364
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 639,
+    "ms": 0.6204170003911713
+   }
+  },
+  "also_de": {
+   "set": "heldout_de",
+   "prompt": "Does the German word \"also\" mean \"also\" in English? One sentence.",
+   "targets": [
+    "also",
+    "also"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 0,
+    "others": [],
+    "chars": 844,
+    "ms": 2.0554159991661436
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 0,
+    "others": [],
+    "chars": 844,
+    "ms": 2.3787079999237903
+   }
+  },
+  "tisch_de": {
+   "set": "heldout_de2",
+   "prompt": "What is the grammatical gender of the German noun \"Tisch\"? One sentence.",
+   "targets": [
+    "Tisch"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1797,
+    "ms": 2.0060000006196788
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1797,
+    "ms": 2.396374999989348
+   }
+  },
+  "buch_plural_de": {
+   "set": "heldout_de2",
+   "prompt": "What is the plural of the German noun \"Buch\"? One sentence.",
+   "targets": [
+    "Buch"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1567,
+    "ms": 2.4524999998902786
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1567,
+    "ms": 2.8073749999748543
+   }
+  },
+  "fahren_aux_de": {
+   "set": "heldout_de2",
+   "prompt": "Which auxiliary verb does \"fahren\" (to travel, to go by vehicle) use in the German Perfekt? One sentence.",
+   "targets": [
+    "fahren"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 936,
+    "ms": 5.1935410001533455
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "Go"
+    ],
+    "chars": 1009,
+    "ms": 5.800208999971801
+   }
+  },
+  "rock_de": {
+   "set": "heldout_de2",
+   "prompt": "What does the German noun \"Rock\" mean in English? One sentence.",
+   "targets": [
+    "Rock"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1208,
+    "ms": 2.0383749997563427
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1208,
+    "ms": 2.387375000580505
+   }
+  },
+  "chef_de": {
+   "set": "heldout_de2",
+   "prompt": "What does \"Chef\" mean in German? One sentence.",
+   "targets": [
+    "Chef"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 388,
+    "ms": 0.505041999531386
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 388,
+    "ms": 0.7136249996619881
+   }
+  },
+  "brav_de": {
+   "set": "heldout_de2",
+   "prompt": "Does the German word \"brav\" mean \"brave\"? One sentence.",
+   "targets": [
+    "brav",
+    "brave"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1564,
+    "ms": 0.6451249992096564
+   },
+   "after": {
+    "recall": 0.5,
+    "all_targets": false,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1072,
+    "ms": 0.8095829998637782
+   }
+  },
+  "auto_gender_de": {
+   "set": "heldout_de2",
+   "prompt": "What is the grammatical gender of the German noun \"Auto\"? One sentence.",
+   "targets": [
+    "Auto"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 836,
+    "ms": 2.1887090006202925
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 836,
+    "ms": 2.2852500005683396
+   }
+  },
+  "fuer_case_de": {
+   "set": "heldout_de2",
+   "prompt": "Which case does the German preposition \"für\" take? One sentence.",
+   "targets": [
+    "für"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1510,
+    "ms": 3.9860839997345465
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1510,
+    "ms": 4.000041999461246
+   }
+  },
+  "aus_case_de": {
+   "set": "heldout_de2",
+   "prompt": "Which case does the German preposition \"aus\" take? One sentence.",
+   "targets": [
+    "aus"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1640,
+    "ms": 3.892208999786817
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 1,
+    "others": [
+     "Aus"
+    ],
+    "chars": 2022,
+    "ms": 4.125166999983776
+   }
+  },
+  "frau_de": {
+   "set": "heldout_de2",
+   "prompt": "Why is the German noun \"Frau\" neuter? One sentence.",
+   "targets": [
+    "Frau"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1411,
+    "ms": 2.8975830000490532
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1411,
+    "ms": 3.236708000258659
+   }
+  },
+  "spenden_de": {
+   "set": "heldout_de2",
+   "prompt": "What does the German verb \"spenden\" mean in English? One sentence.",
+   "targets": [
+    "spenden"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 678,
+    "ms": 3.176207999786129
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 678,
+    "ms": 3.732916999979352
+   }
+  },
+  "zeitung_de": {
+   "set": "heldout_de2",
+   "prompt": "Is the German noun \"Zeitung\" masculine? One sentence.",
+   "targets": [
+    "Zeitung"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1234,
+    "ms": 2.322457999980543
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1234,
+    "ms": 2.4590840002929326
+   }
+  },
+  "fenster_de": {
+   "set": "heldout_de3",
+   "prompt": "What is the grammatical gender of the German noun \"Fenster\"? One sentence.",
+   "targets": [
+    "Fenster"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 893,
+    "ms": 2.020208999965689
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 893,
+    "ms": 2.148083000065526
+   }
+  },
+  "stuhl_de": {
+   "set": "heldout_de3",
+   "prompt": "What is the grammatical gender of the German noun \"Stuhl\"? One sentence.",
+   "targets": [
+    "Stuhl"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1029,
+    "ms": 1.8943340000987519
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1029,
+    "ms": 2.1242909997454262
+   }
+  },
+  "blume_de": {
+   "set": "heldout_de3",
+   "prompt": "What is the grammatical gender of the German noun \"Blume\"? One sentence.",
+   "targets": [
+    "Blume"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1511,
+    "ms": 1.8871669999498408
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1511,
+    "ms": 2.308290999280871
+   }
+  },
+  "mann_plural_de": {
+   "set": "heldout_de3",
+   "prompt": "What is the plural of the German noun \"Mann\"? One sentence.",
+   "targets": [
+    "Mann"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1207,
+    "ms": 2.3187079996205284
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1207,
+    "ms": 2.929291999862471
+   }
+  },
+  "frau_plural_de": {
+   "set": "heldout_de3",
+   "prompt": "What is the plural of the German noun \"Frau\"? One sentence.",
+   "targets": [
+    "Frau"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1411,
+    "ms": 3.0757500007894123
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1411,
+    "ms": 3.30312500045693
+   }
+  },
+  "kommen_aux_de": {
+   "set": "heldout_de3",
+   "prompt": "Which auxiliary verb does \"kommen\" use in the German Perfekt? One sentence.",
+   "targets": [
+    "kommen"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1749,
+    "ms": 5.160417000297457
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1749,
+    "ms": 5.725666999751411
+   }
+  },
+  "essen_aux_de": {
+   "set": "heldout_de3",
+   "prompt": "Which auxiliary verb does \"essen\" use in the German Perfekt? One sentence.",
+   "targets": [
+    "essen"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1265,
+    "ms": 5.424792000667367
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "Essen"
+    ],
+    "chars": 1489,
+    "ms": 5.992749999677471
+   }
+  },
+  "ohne_case_de": {
+   "set": "heldout_de3",
+   "prompt": "Which case does the German preposition \"ohne\" take? One sentence.",
+   "targets": [
+    "ohne"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1197,
+    "ms": 3.8860829999975977
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1197,
+    "ms": 3.960666999773821
+   }
+  },
+  "bei_case_de": {
+   "set": "heldout_de3",
+   "prompt": "Which case does the German preposition \"bei\" take? One sentence.",
+   "targets": [
+    "bei"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1247,
+    "ms": 3.679125000417116
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1247,
+    "ms": 3.6668330003521987
+   }
+  },
+  "gymnasium_de": {
+   "set": "heldout_de3",
+   "prompt": "What does the German word \"Gymnasium\" mean in English? One sentence.",
+   "targets": [
+    "Gymnasium"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 513,
+    "ms": 0.19095799962087767
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 513,
+    "ms": 0.36129199997958494
+   }
+  },
+  "haus_fem_de": {
+   "set": "heldout_de3",
+   "prompt": "Why is the German noun \"Haus\" feminine? One sentence.",
+   "targets": [
+    "Haus"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1432,
+    "ms": 2.336583000214887
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1432,
+    "ms": 2.3274999994100654
+   }
+  },
+  "wer_de": {
+   "set": "heldout_de3",
+   "prompt": "What does the German word \"wer\" mean in English? One sentence.",
+   "targets": [
+    "wer"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 520,
+    "ms": 0.5047499998909188
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 520,
+    "ms": 0.6512089994430426
+   }
+  },
+  "q_apfel_gender": {
+   "set": "heldout_de4/quoted",
+   "prompt": "What is the grammatical gender of the German noun \"Apfel\"? One sentence.",
+   "targets": [
+    "Apfel"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1126,
+    "ms": 2.3804169995855773
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1126,
+    "ms": 2.515875000426604
+   }
+  },
+  "q_brücke_gender": {
+   "set": "heldout_de4/quoted",
+   "prompt": "What is the grammatical gender of the German noun \"Brücke\"? One sentence.",
+   "targets": [
+    "Brücke"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1058,
+    "ms": 2.050791999863577
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1058,
+    "ms": 2.1357499999794527
+   }
+  },
+  "q_messer_gender": {
+   "set": "heldout_de4/quoted",
+   "prompt": "What is the grammatical gender of the German noun \"Messer\"? One sentence.",
+   "targets": [
+    "Messer"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1416,
+    "ms": 2.0320829999036505
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1416,
+    "ms": 2.140583000254992
+   }
+  },
+  "q_zug_gender": {
+   "set": "heldout_de4/quoted",
+   "prompt": "What is the grammatical gender of the German noun \"Zug\"? One sentence.",
+   "targets": [
+    "Zug"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1438,
+    "ms": 2.0183750002615852
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1438,
+    "ms": 2.20774999979767
+   }
+  },
+  "q_tür_gender": {
+   "set": "heldout_de4/quoted",
+   "prompt": "What is the grammatical gender of the German noun \"Tür\"? One sentence.",
+   "targets": [
+    "Tür"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 930,
+    "ms": 2.067958999759867
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 930,
+    "ms": 2.2424580001825234
+   }
+  },
+  "q_bett_gender": {
+   "set": "heldout_de4/quoted",
+   "prompt": "What is the grammatical gender of the German noun \"Bett\"? One sentence.",
+   "targets": [
+    "Bett"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1036,
+    "ms": 2.127042000211077
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1036,
+    "ms": 2.2120419998827856
+   }
+  },
+  "q_name_gender": {
+   "set": "heldout_de4/quoted",
+   "prompt": "What is the grammatical gender of the German noun \"Name\"? One sentence.",
+   "targets": [
+    "Name"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1294,
+    "ms": 2.230084000075294
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1294,
+    "ms": 2.292084000146133
+   }
+  },
+  "q_wasser_gender": {
+   "set": "heldout_de4/quoted",
+   "prompt": "What is the grammatical gender of the German noun \"Wasser\"? One sentence.",
+   "targets": [
+    "Wasser"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1085,
+    "ms": 2.133375000084925
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1085,
+    "ms": 2.252332999887585
+   }
+  },
+  "q_baum_plural": {
+   "set": "heldout_de4/quoted",
+   "prompt": "What is the plural of the German noun \"Baum\"? One sentence.",
+   "targets": [
+    "Baum"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1465,
+    "ms": 2.43875000069238
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1465,
+    "ms": 2.6255419998051366
+   }
+  },
+  "q_monat_plural": {
+   "set": "heldout_de4/quoted",
+   "prompt": "What is the plural of the German noun \"Monat\"? One sentence.",
+   "targets": [
+    "Monat"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1345,
+    "ms": 2.3418329992637155
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1345,
+    "ms": 2.7614170003289473
+   }
+  },
+  "q_stadt_plural": {
+   "set": "heldout_de4/quoted",
+   "prompt": "What is the plural of the German noun \"Stadt\"? One sentence.",
+   "targets": [
+    "Stadt"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1426,
+    "ms": 2.3101659999156254
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1426,
+    "ms": 2.742040999692108
+   }
+  },
+  "q_auge_plural": {
+   "set": "heldout_de4/quoted",
+   "prompt": "What is the plural of the German noun \"Auge\"? One sentence.",
+   "targets": [
+    "Auge"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1229,
+    "ms": 2.38845800049603
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1229,
+    "ms": 2.6528750004217727
+   }
+  },
+  "q_vogel_plural": {
+   "set": "heldout_de4/quoted",
+   "prompt": "What is the plural of the German noun \"Vogel\"? One sentence.",
+   "targets": [
+    "Vogel"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1581,
+    "ms": 2.4228749998655985
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1581,
+    "ms": 2.694917000553687
+   }
+  },
+  "q_bleiben_aux": {
+   "set": "heldout_de4/quoted",
+   "prompt": "Which auxiliary verb does \"bleiben\" use in the German Perfekt? One sentence.",
+   "targets": [
+    "bleiben"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1673,
+    "ms": 5.431584000689327
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1673,
+    "ms": 5.666707999807841
+   }
+  },
+  "q_schlafen_aux": {
+   "set": "heldout_de4/quoted",
+   "prompt": "Which auxiliary verb does \"schlafen\" use in the German Perfekt? One sentence.",
+   "targets": [
+    "schlafen"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1355,
+    "ms": 5.43050000032963
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1355,
+    "ms": 5.6399589993816335
+   }
+  },
+  "q_sterben_aux": {
+   "set": "heldout_de4/quoted",
+   "prompt": "Which auxiliary verb does \"sterben\" use in the German Perfekt? One sentence.",
+   "targets": [
+    "sterben"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1443,
+    "ms": 5.301125000187312
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1443,
+    "ms": 5.389666000155557
+   }
+  },
+  "q_trinken_aux": {
+   "set": "heldout_de4/quoted",
+   "prompt": "Which auxiliary verb does \"trinken\" use in the German Perfekt? One sentence.",
+   "targets": [
+    "trinken"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1594,
+    "ms": 5.1877089999834425
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "Trinken"
+    ],
+    "chars": 1904,
+    "ms": 5.52958300067985
+   }
+  },
+  "q_werden_aux": {
+   "set": "heldout_de4/quoted",
+   "prompt": "Which auxiliary verb does \"werden\" use in the German Perfekt? One sentence.",
+   "targets": [
+    "werden"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1467,
+    "ms": 5.470707999847946
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1467,
+    "ms": 5.478082999616163
+   }
+  },
+  "q_nach_case": {
+   "set": "heldout_de4/quoted",
+   "prompt": "Which case does the German preposition \"nach\" take? One sentence.",
+   "targets": [
+    "nach"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1556,
+    "ms": 3.921792000255664
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1556,
+    "ms": 4.038166999634996
+   }
+  },
+  "q_durch_case": {
+   "set": "heldout_de4/quoted",
+   "prompt": "Which case does the German preposition \"durch\" take? One sentence.",
+   "targets": [
+    "durch"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1451,
+    "ms": 3.5494590001690085
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1451,
+    "ms": 3.7826249999852735
+   }
+  },
+  "q_seit_case": {
+   "set": "heldout_de4/quoted",
+   "prompt": "Which case does the German preposition \"seit\" take? One sentence.",
+   "targets": [
+    "seit"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1262,
+    "ms": 3.5541670004022308
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1262,
+    "ms": 3.688834000058705
+   }
+  },
+  "q_gegen_case": {
+   "set": "heldout_de4/quoted",
+   "prompt": "Which case does the German preposition \"gegen\" take? One sentence.",
+   "targets": [
+    "gegen"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1214,
+    "ms": 3.6489579997578403
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1214,
+    "ms": 3.7017079994257074
+   }
+  },
+  "q_eventuell": {
+   "set": "heldout_de4/quoted",
+   "prompt": "Does the German word \"eventuell\" mean \"eventually\"? One sentence.",
+   "targets": [
+    "eventuell"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 579,
+    "ms": 0.314208000418148
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 579,
+    "ms": 0.49670800035528373
+   }
+  },
+  "q_sensibel": {
+   "set": "heldout_de4/quoted",
+   "prompt": "What does the German word \"sensibel\" mean in English? One sentence.",
+   "targets": [
+    "sensibel"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 448,
+    "ms": 0.18724999972619116
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 448,
+    "ms": 0.37458399947354337
+   }
+  },
+  "q_hose": {
+   "set": "heldout_de4/quoted",
+   "prompt": "What does the German noun \"Hose\" mean in English? One sentence.",
+   "targets": [
+    "Hose"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 390,
+    "ms": 1.8948750002891757
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 390,
+    "ms": 2.0754580000357237
+   }
+  },
+  "q_kaution": {
+   "set": "heldout_de4/quoted",
+   "prompt": "What does the German noun \"Kaution\" mean in English? One sentence.",
+   "targets": [
+    "Kaution"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 343,
+    "ms": 1.8427079994580708
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 343,
+    "ms": 2.0304170002418687
+   }
+  },
+  "q_katze_masc": {
+   "set": "heldout_de4/quoted",
+   "prompt": "Why is the German noun \"Katze\" masculine? One sentence.",
+   "targets": [
+    "Katze"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1405,
+    "ms": 3.0628750000687432
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1405,
+    "ms": 2.525042000343092
+   }
+  },
+  "q_wohnen_sein": {
+   "set": "heldout_de4/quoted",
+   "prompt": "Why does \"wohnen\" use \"sein\" in the German Perfekt? One sentence.",
+   "targets": [
+    "wohnen"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 2,
+    "others": [
+     "sein",
+     "sein"
+    ],
+    "chars": 1728,
+    "ms": 4.763917000673246
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 3,
+    "others": [
+     "sein",
+     "sein",
+     "Sein"
+    ],
+    "chars": 1909,
+    "ms": 4.916916000183846
+   }
+  },
+  "u_schule_gender": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "What gender is the German noun Schule? One sentence.",
+   "targets": [
+    "Schule"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1098,
+    "ms": 1.8910420003521722
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1485,
+    "ms": 2.08829099938157
+   }
+  },
+  "u_brief_gender": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "Is it der, die or das Brief in German? One sentence.",
+   "targets": [
+    "Brief"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 6.8080830005783355
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 320,
+    "ms": 7.025165999948513
+   }
+  },
+  "u_glas_gender": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "What is the gender of Glas in German? One sentence.",
+   "targets": [
+    "Glas"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.7127919998310972
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 525,
+    "ms": 0.9499170000708546
+   }
+  },
+  "u_lampe_gender": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "der die or das lampe? One sentence.",
+   "targets": [
+    "Lampe"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.06995800049480749
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 732,
+    "ms": 7.260166999913054
+   }
+  },
+  "u_berg_gender": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "What gender is Berg in German? One sentence.",
+   "targets": [
+    "Berg"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.6436250005208421
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 0,
+    "others": [],
+    "chars": 908,
+    "ms": 0.9804589999475866
+   }
+  },
+  "u_zimmer_gender": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "is zimmer der die or das? One sentence.",
+   "targets": [
+    "Zimmer"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.0625000002401066
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1319,
+    "ms": 6.940000000213331
+   }
+  },
+  "u_uhr_gender": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "What gender does the German word Uhr have? One sentence.",
+   "targets": [
+    "Uhr"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.7026670000414015
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 595,
+    "ms": 0.9754590000738972
+   }
+  },
+  "u_kopf_gender": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "What is the article of Kopf in German? One sentence.",
+   "targets": [
+    "Kopf"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 1.0149590007131337
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 463,
+    "ms": 1.2306250000619912
+   }
+  },
+  "u_maus_plural": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "What is the plural of Maus in German? One sentence.",
+   "targets": [
+    "Maus"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 1.0264170005029882
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 681,
+    "ms": 1.261000000340573
+   }
+  },
+  "u_freund_plural": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "plural of freund in german? One sentence.",
+   "targets": [
+    "Freund"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 967,
+    "ms": 1.2235409994900692
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1297,
+    "ms": 1.4831250000497676
+   }
+  },
+  "u_fuß_plural": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "How do you say the plural of Fuß in German? One sentence.",
+   "targets": [
+    "Fuß"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 411,
+    "ms": 1.1005000005752663
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 411,
+    "ms": 1.3053329994363594
+   }
+  },
+  "u_nacht_plural": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "What is the plural of the German noun Nacht? One sentence.",
+   "targets": [
+    "Nacht"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1022,
+    "ms": 2.4834169998939615
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1149,
+    "ms": 2.6256250002916204
+   }
+  },
+  "u_lehrer_plural": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "What is the plural of Lehrer in German? One sentence.",
+   "targets": [
+    "Lehrer"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 1.0766249997686828
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 389,
+    "ms": 1.368416999866895
+   }
+  },
+  "u_fallen_aux": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "Does fallen take haben or sein in the Perfekt? One sentence.",
+   "targets": [
+    "fallen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.07687499964958988
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1630,
+    "ms": 4.2534580006758915
+   }
+  },
+  "u_reisen_aux": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "Which auxiliary does reisen use in the German Perfekt? One sentence.",
+   "targets": [
+    "reisen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 585,
+    "ms": 3.5665420000441372
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 734,
+    "ms": 3.832290999525867
+   }
+  },
+  "u_arbeiten_aux": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "is it ich bin gearbeitet or ich habe gearbeitet? One sentence.",
+   "targets": [
+    "arbeiten"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.07695800013607368
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1720,
+    "ms": 3.337833999466966
+   }
+  },
+  "u_spielen_aux": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "Which helper verb does spielen take in the Perfekt? One sentence.",
+   "targets": [
+    "spielen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.07424999967042822
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1330,
+    "ms": 4.282249999960186
+   }
+  },
+  "u_einsteigen_aux": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "Is einsteigen conjugated with haben or sein in the Perfekt? One sentence.",
+   "targets": [
+    "einsteigen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.06287499945756281
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1485,
+    "ms": 3.4342500002821907
+   }
+  },
+  "u_zu_case": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "Which case comes after the preposition zu in German? One sentence.",
+   "targets": [
+    "zu"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1130,
+    "ms": 3.364207999766222
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 6,
+    "other_entries": 2,
+    "others": [
+     "after",
+     "After"
+    ],
+    "chars": 2078,
+    "ms": 3.755917000489717
+   }
+  },
+  "u_um_case": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "What case does um take in German? One sentence.",
+   "targets": [
+    "um"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 2.86904200038407
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 0,
+    "others": [],
+    "chars": 577,
+    "ms": 3.186124999956519
+   }
+  },
+  "u_von_case": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "Does von take the dative or the accusative? One sentence.",
+   "targets": [
+    "von"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.0636669992672978
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1311,
+    "ms": 3.809374999946158
+   }
+  },
+  "u_wegen_case": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "Which case follows wegen in German? One sentence.",
+   "targets": [
+    "wegen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1013,
+    "ms": 2.4502080004822346
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1102,
+    "ms": 2.6023750006061164
+   }
+  },
+  "u_art": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "Does the German word Art mean art? One sentence.",
+   "targets": [
+    "Art"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.17395900067640468
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 469,
+    "ms": 0.40050000006885966
+   }
+  },
+  "u_fabrik": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "What does Fabrik mean in English? One sentence.",
+   "targets": [
+    "Fabrik"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.06099999973230297
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 434,
+    "ms": 0.331958999595372
+   }
+  },
+  "u_wand": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "Does Wand mean wand in German? One sentence.",
+   "targets": [
+    "Wand"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.19358400004421128
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 467,
+    "ms": 0.39129099968704395
+   }
+  },
+  "u_igel": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "What does Igel mean in English? One sentence.",
+   "targets": [
+    "Igel"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.06075000055716373
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 289,
+    "ms": 0.2577089999249438
+   }
+  },
+  "u_sonne_masc": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "Why is Sonne masculine in German? One sentence.",
+   "targets": [
+    "Sonne"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 1.1106669999207952
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 544,
+    "ms": 1.290666000386409
+   }
+  },
+  "u_wetter_fem": {
+   "set": "heldout_de4/unquoted",
+   "prompt": "Why is Wetter a feminine noun in German? One sentence.",
+   "targets": [
+    "Wetter"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1115,
+    "ms": 2.1503750003830646
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1454,
+    "ms": 2.3383750003631576
+   }
+  },
+  "g_milch_gender": {
+   "set": "heldout_de4/german",
+   "prompt": "Welches Geschlecht hat das Wort Milch? Antworte in einem Satz.",
+   "targets": [
+    "Milch"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 3,
+    "others": [
+     "Geschlecht",
+     "Wort",
+     "Satz"
+    ],
+    "chars": 2316,
+    "ms": 4.88708300053986
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1492,
+    "ms": 4.870457999459177
+   }
+  },
+  "g_käse_gender": {
+   "set": "heldout_de4/german",
+   "prompt": "Welches Geschlecht hat das Wort Käse? Antworte in einem Satz.",
+   "targets": [
+    "Käse"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 3,
+    "others": [
+     "Geschlecht",
+     "Wort",
+     "Satz"
+    ],
+    "chars": 2041,
+    "ms": 4.634458000509767
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1217,
+    "ms": 4.820125000151165
+   }
+  },
+  "g_ei_gender": {
+   "set": "heldout_de4/german",
+   "prompt": "Welches Geschlecht hat das Wort Ei? Antworte in einem Satz.",
+   "targets": [
+    "Ei"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 3,
+    "others": [
+     "Geschlecht",
+     "Wort",
+     "Satz"
+    ],
+    "chars": 2195,
+    "ms": 4.700082999988808
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1371,
+    "ms": 4.80195799991634
+   }
+  },
+  "g_straße_gender": {
+   "set": "heldout_de4/german",
+   "prompt": "Welches Geschlecht hat das Wort Straße? Antworte in einem Satz.",
+   "targets": [
+    "Straße"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 3,
+    "others": [
+     "Geschlecht",
+     "Wort",
+     "Satz"
+    ],
+    "chars": 2381,
+    "ms": 4.830666999623645
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1557,
+    "ms": 4.863582999860228
+   }
+  },
+  "g_garten_gender": {
+   "set": "heldout_de4/german",
+   "prompt": "Welches Geschlecht hat das Wort Garten? Antworte in einem Satz.",
+   "targets": [
+    "Garten"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 3,
+    "others": [
+     "Geschlecht",
+     "Wort",
+     "Satz"
+    ],
+    "chars": 2296,
+    "ms": 4.742207999697712
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1472,
+    "ms": 4.827916000067489
+   }
+  },
+  "g_fahrrad_gender": {
+   "set": "heldout_de4/german",
+   "prompt": "Welches Geschlecht hat das Wort Fahrrad? Antworte in einem Satz.",
+   "targets": [
+    "Fahrrad"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 3,
+    "others": [
+     "Geschlecht",
+     "Wort",
+     "Satz"
+    ],
+    "chars": 2027,
+    "ms": 4.640250000193191
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1203,
+    "ms": 4.7881250002319575
+   }
+  },
+  "g_woche_gender": {
+   "set": "heldout_de4/german",
+   "prompt": "Welches Geschlecht hat das Wort Woche? Antworte in einem Satz.",
+   "targets": [
+    "Woche"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 3,
+    "others": [
+     "Geschlecht",
+     "Wort",
+     "Satz"
+    ],
+    "chars": 2219,
+    "ms": 4.919416999655368
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1395,
+    "ms": 4.805583999768714
+   }
+  },
+  "g_teller_gender": {
+   "set": "heldout_de4/german",
+   "prompt": "Welches Geschlecht hat das Wort Teller? Antworte in einem Satz.",
+   "targets": [
+    "Teller"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 3,
+    "others": [
+     "Geschlecht",
+     "Wort",
+     "Satz"
+    ],
+    "chars": 2000,
+    "ms": 4.988332999346312
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1176,
+    "ms": 4.850667000027897
+   }
+  },
+  "g_hand_plural": {
+   "set": "heldout_de4/german",
+   "prompt": "Was ist der Plural von Hand? Antworte in einem Satz.",
+   "targets": [
+    "Hand"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 2,
+    "others": [
+     "Plural",
+     "Satz"
+    ],
+    "chars": 1798,
+    "ms": 6.055458000446379
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1421,
+    "ms": 6.139916999927664
+   }
+  },
+  "g_kuh_plural": {
+   "set": "heldout_de4/german",
+   "prompt": "Was ist der Plural von Kuh? Antworte in einem Satz.",
+   "targets": [
+    "Kuh"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 2,
+    "others": [
+     "Plural",
+     "Satz"
+    ],
+    "chars": 989,
+    "ms": 5.911917000048561
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 612,
+    "ms": 6.533417000355257
+   }
+  },
+  "g_gast_plural": {
+   "set": "heldout_de4/german",
+   "prompt": "Was ist der Plural von Gast? Antworte in einem Satz.",
+   "targets": [
+    "Gast"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 2,
+    "others": [
+     "Plural",
+     "Satz"
+    ],
+    "chars": 970,
+    "ms": 5.84549999985029
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 593,
+    "ms": 6.374375000632426
+   }
+  },
+  "g_blatt_plural": {
+   "set": "heldout_de4/german",
+   "prompt": "Was ist der Plural von Blatt? Antworte in einem Satz.",
+   "targets": [
+    "Blatt"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 2,
+    "others": [
+     "Plural",
+     "Satz"
+    ],
+    "chars": 1449,
+    "ms": 5.824040999868885
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1072,
+    "ms": 6.235416999516019
+   }
+  },
+  "g_tag_plural": {
+   "set": "heldout_de4/german",
+   "prompt": "Was ist der Plural von Tag? Antworte in einem Satz.",
+   "targets": [
+    "Tag"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 5,
+    "other_entries": 2,
+    "others": [
+     "Plural",
+     "Satz"
+    ],
+    "chars": 2245,
+    "ms": 5.914000000302622
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1868,
+    "ms": 6.226166000487865
+   }
+  },
+  "g_ankommen_aux": {
+   "set": "heldout_de4/german",
+   "prompt": "Bildet ankommen das Perfekt mit haben oder mit sein? Antworte in einem Satz.",
+   "targets": [
+    "ankommen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 2,
+    "other_entries": 2,
+    "others": [
+     "Perfekt",
+     "Satz"
+    ],
+    "chars": 1524,
+    "ms": 5.9290000008331845
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1484,
+    "ms": 6.26383300004818
+   }
+  },
+  "g_lesen_aux": {
+   "set": "heldout_de4/german",
+   "prompt": "Bildet lesen das Perfekt mit haben oder mit sein? Antworte in einem Satz.",
+   "targets": [
+    "lesen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 2,
+    "other_entries": 2,
+    "others": [
+     "Perfekt",
+     "Satz"
+    ],
+    "chars": 1634,
+    "ms": 5.92066699937277
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1644,
+    "ms": 6.340582999655453
+   }
+  },
+  "g_wandern_aux": {
+   "set": "heldout_de4/german",
+   "prompt": "Bildet wandern das Perfekt mit haben oder mit sein? Antworte in einem Satz.",
+   "targets": [
+    "wandern"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 2,
+    "other_entries": 2,
+    "others": [
+     "Perfekt",
+     "Satz"
+    ],
+    "chars": 974,
+    "ms": 5.8830410007431055
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 845,
+    "ms": 6.328166999992391
+   }
+  },
+  "g_kaufen_aux": {
+   "set": "heldout_de4/german",
+   "prompt": "Bildet kaufen das Perfekt mit haben oder mit sein? Antworte in einem Satz.",
+   "targets": [
+    "kaufen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 2,
+    "other_entries": 2,
+    "others": [
+     "Perfekt",
+     "Satz"
+    ],
+    "chars": 1524,
+    "ms": 5.926374999944528
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1350,
+    "ms": 6.338916999993671
+   }
+  },
+  "g_einschlafen_aux": {
+   "set": "heldout_de4/german",
+   "prompt": "Bildet einschlafen das Perfekt mit haben oder mit sein? Antworte in einem Satz.",
+   "targets": [
+    "einschlafen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 2,
+    "other_entries": 2,
+    "others": [
+     "Perfekt",
+     "Satz"
+    ],
+    "chars": 1524,
+    "ms": 5.924916000367375
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1594,
+    "ms": 6.203582999660284
+   }
+  },
+  "g_ausser_case": {
+   "set": "heldout_de4/german",
+   "prompt": "Welchen Fall verlangt die Präposition außer? Antworte in einem Satz.",
+   "targets": [
+    "außer"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 6,
+    "other_entries": 4,
+    "others": [
+     "Präposition",
+     "Fall",
+     "Fall",
+     "Satz"
+    ],
+    "chars": 2501,
+    "ms": 5.746458999965398
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1406,
+    "ms": 5.932999999458843
+   }
+  },
+  "g_gegenueber_case": {
+   "set": "heldout_de4/german",
+   "prompt": "Welchen Fall verlangt die Präposition gegenüber? Antworte in einem Satz.",
+   "targets": [
+    "gegenüber"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 7,
+    "other_entries": 4,
+    "others": [
+     "Präposition",
+     "Fall",
+     "Fall",
+     "Satz"
+    ],
+    "chars": 2573,
+    "ms": 5.556375000196567
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 1,
+    "others": [
+     "Gegenüber"
+    ],
+    "chars": 1751,
+    "ms": 5.8928340004058555
+   }
+  },
+  "g_trotz_case": {
+   "set": "heldout_de4/german",
+   "prompt": "Welchen Fall verlangt die Präposition trotz? Antworte in einem Satz.",
+   "targets": [
+    "trotz"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 4,
+    "other_entries": 4,
+    "others": [
+     "Präposition",
+     "Fall",
+     "Fall",
+     "Satz"
+    ],
+    "chars": 2161,
+    "ms": 5.5618750002395245
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 2,
+    "others": [
+     "trotzen",
+     "Trotz"
+    ],
+    "chars": 1440,
+    "ms": 5.85720900016895
+   }
+  },
+  "g_bis_case": {
+   "set": "heldout_de4/german",
+   "prompt": "Welchen Fall verlangt die Präposition bis? Antworte in einem Satz.",
+   "targets": [
+    "bis"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 4,
+    "other_entries": 4,
+    "others": [
+     "Präposition",
+     "Fall",
+     "Fall",
+     "Satz"
+    ],
+    "chars": 2231,
+    "ms": 5.506875000719447
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 1,
+    "others": [
+     "Bis"
+    ],
+    "chars": 1434,
+    "ms": 5.880916000023717
+   }
+  },
+  "g_stau": {
+   "set": "heldout_de4/german",
+   "prompt": "Was bedeutet Stau auf Englisch? Antworte in einem Satz.",
+   "targets": [
+    "Stau"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 3,
+    "others": [
+     "Englisch",
+     "Englisch",
+     "Satz"
+    ],
+    "chars": 2239,
+    "ms": 1.7522079997434048
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1445,
+    "ms": 1.9789999996646657
+   }
+  },
+  "g_feierabend": {
+   "set": "heldout_de4/german",
+   "prompt": "Wie sagt man Feierabend auf Englisch? Antworte in einem Satz.",
+   "targets": [
+    "Feierabend"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 3,
+    "others": [
+     "Englisch",
+     "Englisch",
+     "Satz"
+    ],
+    "chars": 2132,
+    "ms": 3.0088330004218733
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1338,
+    "ms": 3.198915999746532
+   }
+  },
+  "g_pickel": {
+   "set": "heldout_de4/german",
+   "prompt": "Heißt Pickel auf Englisch pickle? Antworte in einem Satz.",
+   "targets": [
+    "Pickel"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 7,
+    "other_entries": 4,
+    "others": [
+     "heißt",
+     "Englisch",
+     "Englisch",
+     "Satz"
+    ],
+    "chars": 2606,
+    "ms": 1.8433749992254889
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1510,
+    "ms": 2.064000000245869
+   }
+  },
+  "g_broetchen": {
+   "set": "heldout_de4/german",
+   "prompt": "Was bedeutet Brötchen auf Englisch? Antworte in einem Satz.",
+   "targets": [
+    "Brötchen"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 3,
+    "others": [
+     "Englisch",
+     "Englisch",
+     "Satz"
+    ],
+    "chars": 2099,
+    "ms": 1.7564170002515311
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1305,
+    "ms": 1.9043749998672865
+   }
+  },
+  "g_hund_fem": {
+   "set": "heldout_de4/german",
+   "prompt": "Warum ist Hund feminin? Antworte in einem Satz.",
+   "targets": [
+    "Hund"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "Satz"
+    ],
+    "chars": 1680,
+    "ms": 3.6029160000907723
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1422,
+    "ms": 3.778665999561781
+   }
+  },
+  "g_schreiben_sein": {
+   "set": "heldout_de4/german",
+   "prompt": "Warum bildet schreiben das Perfekt mit sein? Antworte in einem Satz.",
+   "targets": [
+    "schreiben"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 2,
+    "other_entries": 2,
+    "others": [
+     "Perfekt",
+     "Satz"
+    ],
+    "chars": 1599,
+    "ms": 5.601083000328799
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "Schreiben"
+    ],
+    "chars": 1857,
+    "ms": 5.814916999952402
+   }
+  },
+  "s_geflogen": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Is this German sentence correct? \"Ich habe gestern nach Berlin geflogen.\" One sentence.",
+   "targets": [
+    "fliegen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1070,
+    "ms": 3.633958000136772
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1475,
+    "ms": 3.967458999795781
+   }
+  },
+  "s_aufgewacht": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Correct my German: Er hat heute früh aufgewacht.",
+   "targets": [
+    "aufwachen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 4,
+    "other_entries": 4,
+    "others": [
+     "früh",
+     "früh",
+     "German",
+     "Er"
+    ],
+    "chars": 1738,
+    "ms": 1.9870829992214567
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 2,
+    "others": [
+     "früh",
+     "früh"
+    ],
+    "chars": 1751,
+    "ms": 2.0867500006716
+   }
+  },
+  "s_gesehen": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Ist dieser Satz richtig: Sie ist den Film gesehen. Antworte in einem Satz.",
+   "targets": [
+    "sehen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 2,
+    "other_entries": 2,
+    "others": [
+     "Satz",
+     "Film"
+    ],
+    "chars": 1556,
+    "ms": 5.9831250000570435
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "Film"
+    ],
+    "chars": 1705,
+    "ms": 6.20950000029552
+   }
+  },
+  "s_gewachsen": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Is this German sentence correct? \"Das Kind hat schnell gewachsen.\" One sentence.",
+   "targets": [
+    "wachsen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 542,
+    "ms": 5.00224999996135
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 2,
+    "others": [
+     "Kind",
+     "gewachsen"
+    ],
+    "chars": 1583,
+    "ms": 5.113541999890003
+   }
+  },
+  "s_abgefahren": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Correct my German: Der Zug hat pünktlich abgefahren.",
+   "targets": [
+    "abfahren"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 4,
+    "other_entries": 4,
+    "others": [
+     "pünktlich",
+     "German",
+     "Zug",
+     "Zug"
+    ],
+    "chars": 2081,
+    "ms": 5.091250000077707
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 5,
+    "other_entries": 4,
+    "others": [
+     "Zug",
+     "Zug",
+     "pünktlich",
+     "abgefahren"
+    ],
+    "chars": 2815,
+    "ms": 5.202708000069833
+   }
+  },
+  "s_mit_bus": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Ist dieser Satz richtig: Ich fahre mit der Bus. Antworte in einem Satz.",
+   "targets": [
+    "mit",
+    "Bus"
+   ],
+   "before": {
+    "recall": 0.5,
+    "all_targets": false,
+    "entries": 3,
+    "other_entries": 2,
+    "others": [
+     "Satz",
+     "Ich"
+    ],
+    "chars": 1651,
+    "ms": 6.789250000110769
+   },
+   "after": {
+    "recall": 0.5,
+    "all_targets": false,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1248,
+    "ms": 7.280332999471284
+   }
+  },
+  "s_fuer_bruder": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Is this German sentence correct? \"Das Geschenk ist für meinem Bruder.\" One sentence.",
+   "targets": [
+    "für",
+    "Bruder"
+   ],
+   "before": {
+    "recall": 0.5,
+    "all_targets": false,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1625,
+    "ms": 5.1864580000255955
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 1,
+    "others": [
+     "Geschenk"
+    ],
+    "chars": 1934,
+    "ms": 5.790999999589985
+   }
+  },
+  "s_bei_eltern": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Correct my German: Ich wohne bei meine Eltern.",
+   "targets": [
+    "bei",
+    "Eltern"
+   ],
+   "before": {
+    "recall": 0.5,
+    "all_targets": false,
+    "entries": 3,
+    "other_entries": 2,
+    "others": [
+     "German",
+     "Ich"
+    ],
+    "chars": 1510,
+    "ms": 3.7889580007686163
+   },
+   "after": {
+    "recall": 0.5,
+    "all_targets": false,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1265,
+    "ms": 3.960250000091037
+   }
+  },
+  "s_aus_schweiz": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Ist dieser Satz richtig: Er kommt aus die Schweiz. Antworte in einem Satz.",
+   "targets": [
+    "aus",
+    "Schweiz"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 2,
+    "other_entries": 2,
+    "others": [
+     "Satz",
+     "Er"
+    ],
+    "chars": 1220,
+    "ms": 6.186417000208166
+   },
+   "after": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 2,
+    "other_entries": 2,
+    "others": [
+     "Satz",
+     "Er"
+    ],
+    "chars": 1220,
+    "ms": 6.544457999552833
+   }
+  },
+  "s_von_freund": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Is this German sentence correct? \"Ich habe einen Brief von mein Freund bekommen.\" One sentence.",
+   "targets": [
+    "von",
+    "Freund"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1124,
+    "ms": 4.240584000399394
+   },
+   "after": {
+    "recall": 0.5,
+    "all_targets": false,
+    "entries": 4,
+    "other_entries": 2,
+    "others": [
+     "Brief",
+     "bekommen"
+    ],
+    "chars": 2149,
+    "ms": 4.783041999871784
+   }
+  },
+  "s_durch_park": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Correct my German: Wir gehen durch dem Park.",
+   "targets": [
+    "durch",
+    "Park"
+   ],
+   "before": {
+    "recall": 0.5,
+    "all_targets": false,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "German"
+    ],
+    "chars": 1088,
+    "ms": 3.3063750006476766
+   },
+   "after": {
+    "recall": 0.5,
+    "all_targets": false,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "gehen"
+    ],
+    "chars": 1524,
+    "ms": 3.409709000152361
+   }
+  },
+  "s_banane": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Ist dieser Satz richtig: Der Banane ist gelb. Antworte in einem Satz.",
+   "targets": [
+    "Banane"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "Satz"
+    ],
+    "chars": 1541,
+    "ms": 5.312459000379022
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1283,
+    "ms": 5.647958000736253
+   }
+  },
+  "s_kaffee": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Is this German sentence correct? \"Ich trinke ein Kaffee.\" One sentence.",
+   "targets": [
+    "Kaffee"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1009,
+    "ms": 4.425042000548274
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1335,
+    "ms": 4.948040999806835
+   }
+  },
+  "s_geld": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Correct my German: Die Geld liegt auf dem Tisch.",
+   "targets": [
+    "Geld"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 2,
+    "others": [
+     "German",
+     "Tisch"
+    ],
+    "chars": 1947,
+    "ms": 5.7293339996249415
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "Tisch"
+    ],
+    "chars": 1847,
+    "ms": 5.883249999897089
+   }
+  },
+  "s_computer": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Ist dieser Satz richtig: Das Computer ist neu. Antworte in einem Satz.",
+   "targets": [
+    "Computer"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "Satz"
+    ],
+    "chars": 1644,
+    "ms": 5.082874999970954
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1386,
+    "ms": 5.490915999871504
+   }
+  },
+  "s_jacke": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Is this German sentence correct? \"Er kauft einen neuen Jacke.\" One sentence.",
+   "targets": [
+    "Jacke"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1124,
+    "ms": 1.1644589994830312
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1228,
+    "ms": 1.6807909996714443
+   }
+  },
+  "s_dass": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Correct my German: Ich weiß, dass er ist krank.",
+   "targets": [
+    "dass"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 5,
+    "other_entries": 5,
+    "others": [
+     "weiß",
+     "weiß",
+     "weiß",
+     "German",
+     "Ich"
+    ],
+    "chars": 1848,
+    "ms": 4.920749999655527
+   },
+   "after": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 1,
+    "other_entries": 1,
+    "others": [
+     "Ich"
+    ],
+    "chars": 1296,
+    "ms": 5.260875000203669
+   }
+  },
+  "s_morgen": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Ist dieser Satz richtig: Morgen ich gehe ins Kino. Antworte in einem Satz.",
+   "targets": [
+    "morgen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 4,
+    "other_entries": 4,
+    "others": [
+     "Satz",
+     "Morgen",
+     "Morgen",
+     "Kino"
+    ],
+    "chars": 1758,
+    "ms": 7.775792000757065
+   },
+   "after": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 3,
+    "other_entries": 3,
+    "others": [
+     "Morgen",
+     "Morgen",
+     "Kino"
+    ],
+    "chars": 1500,
+    "ms": 8.425417000580637
+   }
+  },
+  "s_heute": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Is this German sentence correct? \"Ich kann nicht kommen heute.\" One sentence.",
+   "targets": [
+    "heute"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1181,
+    "ms": 4.4269580002946896
+   },
+   "after": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 1,
+    "other_entries": 1,
+    "others": [
+     "kommen"
+    ],
+    "chars": 1698,
+    "ms": 5.087667000225338
+   }
+  },
+  "s_weil": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Correct my German: Weil ich müde bin, ich gehe schlafen.",
+   "targets": [
+    "weil"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 2,
+    "other_entries": 2,
+    "others": [
+     "müde",
+     "German"
+    ],
+    "chars": 1106,
+    "ms": 3.487416999632842
+   },
+   "after": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 2,
+    "other_entries": 2,
+    "others": [
+     "müde",
+     "schlafen"
+    ],
+    "chars": 1294,
+    "ms": 3.7497090006581857
+   }
+  },
+  "s_gestern": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Ist dieser Satz richtig: Gestern ich habe Pizza gegessen. Antworte in einem Satz.",
+   "targets": [
+    "gestern"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 3,
+    "other_entries": 3,
+    "others": [
+     "Satz",
+     "Gestern",
+     "Pizza"
+    ],
+    "chars": 1626,
+    "ms": 4.890790999525052
+   },
+   "after": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 3,
+    "other_entries": 3,
+    "others": [
+     "Gestern",
+     "Pizza",
+     "essen"
+    ],
+    "chars": 1604,
+    "ms": 5.453291999401699
+   }
+  },
+  "s_tee": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Is this German sentence correct? \"ich trinke gern tee.\" One sentence.",
+   "targets": [
+    "Tee"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1114,
+    "ms": 3.102041000602185
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1400,
+    "ms": 4.155749999881664
+   }
+  },
+  "s_brueder": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Correct my German: Ich habe zwei Bruder.",
+   "targets": [
+    "Bruder"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1109,
+    "ms": 3.3051249993150122
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1278,
+    "ms": 3.561458000149287
+   }
+  },
+  "s_ok_kino": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Ist dieser Satz richtig: Ich bin gestern ins Kino gegangen. Antworte in einem Satz.",
+   "targets": [
+    "Kino"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 2,
+    "others": [
+     "Satz",
+     "Ich"
+    ],
+    "chars": 1722,
+    "ms": 7.7865829998700065
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "gehen"
+    ],
+    "chars": 1893,
+    "ms": 7.875667000007525
+   }
+  },
+  "s_ok_gearbeitet": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Is this German sentence correct? \"Wir haben gestern lange gearbeitet.\" One sentence.",
+   "targets": [
+    "arbeiten"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 837,
+    "ms": 2.85720899955777
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1317,
+    "ms": 3.0677500008096104
+   }
+  },
+  "s_ok_helfen": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Correct my German: Kannst du mir bitte helfen?",
+   "targets": [
+    "helfen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 1,
+    "other_entries": 1,
+    "others": [
+     "German"
+    ],
+    "chars": 1248,
+    "ms": 1.4442920000874437
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1319,
+    "ms": 2.023958999416209
+   }
+  },
+  "s_ok_fahrrad": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Ist dieser Satz richtig: Ich fahre mit dem Fahrrad zur Arbeit. Antworte in einem Satz.",
+   "targets": [
+    "Fahrrad"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 3,
+    "others": [
+     "Satz",
+     "Ich",
+     "Arbeit"
+    ],
+    "chars": 2141,
+    "ms": 5.879624999579391
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "Arbeit"
+    ],
+    "chars": 1738,
+    "ms": 6.473207999988517
+   }
+  },
+  "s_ok_buch": {
+   "set": "heldout_de4/sentence",
+   "prompt": "Is this German sentence correct? \"Das Buch liegt auf dem Tisch.\" One sentence.",
+   "targets": [
+    "Buch"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1138,
+    "ms": 4.673499999626074
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 1,
+    "others": [
+     "Tisch"
+    ],
+    "chars": 2381,
+    "ms": 5.2392500001587905
+   }
+  },
+  "b_q_sessel": {
+   "set": "dev_de_b/quoted",
+   "prompt": "What is the grammatical gender of the German noun \"Sessel\"? One sentence.",
+   "targets": [
+    "Sessel"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1031,
+    "ms": 2.010750000408734
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1031,
+    "ms": 2.4461249995511025
+   }
+  },
+  "b_q_kissen": {
+   "set": "dev_de_b/quoted",
+   "prompt": "What is the grammatical gender of the German noun \"Kissen\"? One sentence.",
+   "targets": [
+    "Kissen"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1033,
+    "ms": 1.9874170002367464
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1033,
+    "ms": 2.259791000142286
+   }
+  },
+  "b_q_eule": {
+   "set": "dev_de_b/quoted",
+   "prompt": "Is it der, die or das \"Eule\" in German? One sentence.",
+   "targets": [
+    "Eule"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 397,
+    "ms": 6.811541999923065
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 397,
+    "ms": 6.923165999978664
+   }
+  },
+  "b_q_kiste": {
+   "set": "dev_de_b/quoted",
+   "prompt": "What gender is the German word \"Kiste\"? One sentence.",
+   "targets": [
+    "Kiste"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 447,
+    "ms": 0.6844159997854149
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 447,
+    "ms": 0.9564160000081756
+   }
+  },
+  "b_q_schrank": {
+   "set": "dev_de_b/quoted",
+   "prompt": "What is the plural of the German noun \"Schrank\"? One sentence.",
+   "targets": [
+    "Schrank"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1744,
+    "ms": 2.2804999998697895
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1744,
+    "ms": 2.5785409998206887
+   }
+  },
+  "b_q_ast": {
+   "set": "dev_de_b/quoted",
+   "prompt": "What is the plural of \"Ast\" in German? One sentence.",
+   "targets": [
+    "Ast"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 304,
+    "ms": 1.0782499994093087
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 304,
+    "ms": 1.3188330003686133
+   }
+  },
+  "b_q_tal": {
+   "set": "dev_de_b/quoted",
+   "prompt": "What is the plural of the German noun \"Tal\"? One sentence.",
+   "targets": [
+    "Tal"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1135,
+    "ms": 2.2730000000592554
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1135,
+    "ms": 2.4850829995557433
+   }
+  },
+  "b_q_verschwinden": {
+   "set": "dev_de_b/quoted",
+   "prompt": "Does the German verb \"verschwinden\" form the Perfekt with haben or sein? One sentence.",
+   "targets": [
+    "verschwinden"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 818,
+    "ms": 5.371000000195636
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "Verschwinden"
+    ],
+    "chars": 998,
+    "ms": 5.934124999839696
+   }
+  },
+  "b_q_lachen": {
+   "set": "dev_de_b/quoted",
+   "prompt": "Does \"lachen\" take haben or sein in the German Perfekt? One sentence.",
+   "targets": [
+    "lachen"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1241,
+    "ms": 3.861125000184984
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1241,
+    "ms": 4.483458000322571
+   }
+  },
+  "b_q_stolpern": {
+   "set": "dev_de_b/quoted",
+   "prompt": "Is \"stolpern\" conjugated with haben or sein in the German perfect tense? One sentence.",
+   "targets": [
+    "stolpern"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1183,
+    "ms": 3.605666999646928
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1183,
+    "ms": 4.13454199951957
+   }
+  },
+  "b_q_waehrend": {
+   "set": "dev_de_b/quoted",
+   "prompt": "Which case does the German preposition \"während\" take? One sentence.",
+   "targets": [
+    "während"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1324,
+    "ms": 3.4142499998779385
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1324,
+    "ms": 3.6466660003497964
+   }
+  },
+  "b_q_samt": {
+   "set": "dev_de_b/quoted",
+   "prompt": "Which case follows the German preposition \"samt\"? One sentence.",
+   "targets": [
+    "samt"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1173,
+    "ms": 2.7619160000540433
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 1,
+    "others": [
+     "Samt"
+    ],
+    "chars": 1291,
+    "ms": 2.8418749998309067
+   }
+  },
+  "b_q_marmelade": {
+   "set": "dev_de_b/quoted",
+   "prompt": "Does the German word \"Marmelade\" mean \"marmalade\"? One sentence.",
+   "targets": [
+    "Marmelade"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 337,
+    "ms": 0.1732499995341641
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 337,
+    "ms": 0.34370899993518833
+   }
+  },
+  "b_q_promotion": {
+   "set": "dev_de_b/quoted",
+   "prompt": "Does the German word \"Promotion\" mean a promotion at work? One sentence.",
+   "targets": [
+    "Promotion"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 740,
+    "ms": 0.6677499995930702
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 740,
+    "ms": 0.8401669992963434
+   }
+  },
+  "b_u_ziege": {
+   "set": "dev_de_b/unquoted",
+   "prompt": "What gender is the German noun Ziege? One sentence.",
+   "targets": [
+    "Ziege"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1098,
+    "ms": 1.8227919999844744
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1410,
+    "ms": 2.321791999747802
+   }
+  },
+  "b_u_frosch": {
+   "set": "dev_de_b/unquoted",
+   "prompt": "der, die or das frosch? One sentence.",
+   "targets": [
+    "Frosch"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.06304199996520765
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1257,
+    "ms": 6.911875000696455
+   }
+  },
+  "b_u_schaf": {
+   "set": "dev_de_b/unquoted",
+   "prompt": "What is the gender of Schaf in German? One sentence.",
+   "targets": [
+    "Schaf"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.661000000036438
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 296,
+    "ms": 1.0845839997273288
+   }
+  },
+  "b_u_kuchen": {
+   "set": "dev_de_b/unquoted",
+   "prompt": "Is Kuchen der, die or das in German? One sentence.",
+   "targets": [
+    "Kuchen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 858,
+    "ms": 6.642584000474017
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1166,
+    "ms": 7.577416999993147
+   }
+  },
+  "b_u_knopf": {
+   "set": "dev_de_b/unquoted",
+   "prompt": "What is the plural of Knopf in German? One sentence.",
+   "targets": [
+    "Knopf"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 1.005959000394796
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 624,
+    "ms": 1.5412080001624417
+   }
+  },
+  "b_u_wurzel": {
+   "set": "dev_de_b/unquoted",
+   "prompt": "What's the plural of wurzel in German? One sentence.",
+   "targets": [
+    "Wurzel"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 1.1825419996966957
+   },
+   "after": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 1.485792000494257
+   }
+  },
+  "b_u_lied": {
+   "set": "dev_de_b/unquoted",
+   "prompt": "plural of Lied in German? One sentence.",
+   "targets": [
+    "Lied"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 1.0929169993687537
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 348,
+    "ms": 1.5356250005424954
+   }
+  },
+  "b_u_erscheinen": {
+   "set": "dev_de_b/unquoted",
+   "prompt": "Does erscheinen take haben or sein in the German Perfekt? One sentence.",
+   "targets": [
+    "erscheinen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1066,
+    "ms": 3.8336249999701977
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1336,
+    "ms": 4.374416999780806
+   }
+  },
+  "b_u_buegeln": {
+   "set": "dev_de_b/unquoted",
+   "prompt": "Is bügeln conjugated with haben or sein in the German perfect tense? One sentence.",
+   "targets": [
+    "bügeln"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1112,
+    "ms": 3.6347089999253512
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1112,
+    "ms": 4.122291000385303
+   }
+  },
+  "b_u_sinken": {
+   "set": "dev_de_b/unquoted",
+   "prompt": "haben or sein with sinken in German? One sentence.",
+   "targets": [
+    "sinken"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 542,
+    "ms": 2.6924590001726756
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 825,
+    "ms": 3.1371670002044993
+   }
+  },
+  "b_u_statt": {
+   "set": "dev_de_b/unquoted",
+   "prompt": "Which case follows the German preposition statt? One sentence.",
+   "targets": [
+    "statt"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1013,
+    "ms": 2.706458999455208
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1138,
+    "ms": 3.2485000001543085
+   }
+  },
+  "b_u_innerhalb": {
+   "set": "dev_de_b/unquoted",
+   "prompt": "What case does innerhalb take in German? One sentence.",
+   "targets": [
+    "innerhalb"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 2.9483329999493435
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 435,
+    "ms": 3.407417000744317
+   }
+  },
+  "b_u_termin": {
+   "set": "dev_de_b/unquoted",
+   "prompt": "Does Termin mean term in German? One sentence.",
+   "targets": [
+    "Termin"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.3464999999778229
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "Term"
+    ],
+    "chars": 754,
+    "ms": 0.6589999993593665
+   }
+  },
+  "b_u_fernweh": {
+   "set": "dev_de_b/unquoted",
+   "prompt": "What does Fernweh mean in English? One sentence.",
+   "targets": [
+    "Fernweh"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 0.06466699960583355
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 354,
+    "ms": 0.27929099996981677
+   }
+  },
+  "b_g_biene": {
+   "set": "dev_de_b/german",
+   "prompt": "Welches Geschlecht hat das Wort Biene? Antworte in einem Satz.",
+   "targets": [
+    "Biene"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 3,
+    "others": [
+     "Geschlecht",
+     "Wort",
+     "Satz"
+    ],
+    "chars": 1991,
+    "ms": 4.741124999782187
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1167,
+    "ms": 4.783250000400585
+   }
+  },
+  "b_g_rucksack": {
+   "set": "dev_de_b/german",
+   "prompt": "Welches Geschlecht hat das Wort Rucksack? Antworte in einem Satz.",
+   "targets": [
+    "Rucksack"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 3,
+    "others": [
+     "Geschlecht",
+     "Wort",
+     "Satz"
+    ],
+    "chars": 2087,
+    "ms": 4.6672920007040375
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1263,
+    "ms": 4.737375000331667
+   }
+  },
+  "b_g_kamel": {
+   "set": "dev_de_b/german",
+   "prompt": "Welches Geschlecht hat das Wort Kamel? Antworte in einem Satz.",
+   "targets": [
+    "Kamel"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 3,
+    "others": [
+     "Geschlecht",
+     "Wort",
+     "Satz"
+    ],
+    "chars": 2011,
+    "ms": 4.6315839999806485
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1187,
+    "ms": 5.281333000311861
+   }
+  },
+  "b_g_nest": {
+   "set": "dev_de_b/german",
+   "prompt": "Welches Geschlecht hat das Wort Nest? Antworte in einem Satz.",
+   "targets": [
+    "Nest"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 3,
+    "others": [
+     "Geschlecht",
+     "Wort",
+     "Satz"
+    ],
+    "chars": 2050,
+    "ms": 4.74591700003657
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1226,
+    "ms": 5.0153339998360025
+   }
+  },
+  "b_g_dach": {
+   "set": "dev_de_b/german",
+   "prompt": "Wie lautet der Plural von Dach? Antworte in einem Satz.",
+   "targets": [
+    "Dach"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 2,
+    "others": [
+     "Plural",
+     "Satz"
+    ],
+    "chars": 2008,
+    "ms": 5.246166999313573
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1631,
+    "ms": 5.57541600028344
+   }
+  },
+  "b_g_feder": {
+   "set": "dev_de_b/german",
+   "prompt": "Wie lautet der Plural von Feder? Antworte in einem Satz.",
+   "targets": [
+    "Feder"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 2,
+    "others": [
+     "Plural",
+     "Satz"
+    ],
+    "chars": 1303,
+    "ms": 5.211417000282381
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 926,
+    "ms": 5.252250000012282
+   }
+  },
+  "b_g_besen": {
+   "set": "dev_de_b/german",
+   "prompt": "Wie lautet der Plural von Besen? Antworte in einem Satz.",
+   "targets": [
+    "Besen"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 2,
+    "others": [
+     "Plural",
+     "Satz"
+    ],
+    "chars": 1551,
+    "ms": 5.144791999555309
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1174,
+    "ms": 5.516000000170607
+   }
+  },
+  "b_g_springen": {
+   "set": "dev_de_b/german",
+   "prompt": "Bildet springen das Perfekt mit haben oder sein? Antworte in einem Satz.",
+   "targets": [
+    "springen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 2,
+    "other_entries": 2,
+    "others": [
+     "Perfekt",
+     "Satz"
+    ],
+    "chars": 931,
+    "ms": 5.914708000091196
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 930,
+    "ms": 6.450500000028114
+   }
+  },
+  "b_g_regnen": {
+   "set": "dev_de_b/german",
+   "prompt": "Bildet regnen das Perfekt mit haben oder sein? Antworte in einem Satz.",
+   "targets": [
+    "regnen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 2,
+    "other_entries": 2,
+    "others": [
+     "Perfekt",
+     "Satz"
+    ],
+    "chars": 1524,
+    "ms": 5.816459000016039
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1284,
+    "ms": 6.407707999642298
+   }
+  },
+  "b_g_scheitern": {
+   "set": "dev_de_b/german",
+   "prompt": "Bildet scheitern das Perfekt mit haben oder sein? Antworte in einem Satz.",
+   "targets": [
+    "scheitern"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 2,
+    "other_entries": 2,
+    "others": [
+     "Perfekt",
+     "Satz"
+    ],
+    "chars": 1524,
+    "ms": 5.777792000117188
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "Scheitern"
+    ],
+    "chars": 1575,
+    "ms": 6.548790999659104
+   }
+  },
+  "b_g_ausserhalb": {
+   "set": "dev_de_b/german",
+   "prompt": "Welchen Fall verlangt die Präposition außerhalb? Antworte in einem Satz.",
+   "targets": [
+    "außerhalb"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 6,
+    "other_entries": 4,
+    "others": [
+     "Präposition",
+     "Fall",
+     "Fall",
+     "Satz"
+    ],
+    "chars": 2408,
+    "ms": 5.583707999903709
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1313,
+    "ms": 5.979915999887453
+   }
+  },
+  "b_g_gemaess": {
+   "set": "dev_de_b/german",
+   "prompt": "Welchen Fall verlangt die Präposition gemäß? Antworte in einem Satz.",
+   "targets": [
+    "gemäß"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 7,
+    "other_entries": 4,
+    "others": [
+     "Präposition",
+     "Fall",
+     "Fall",
+     "Satz"
+    ],
+    "chars": 2490,
+    "ms": 5.651208000017505
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1395,
+    "ms": 6.032375000359025
+   }
+  },
+  "b_g_kummerspeck": {
+   "set": "dev_de_b/german",
+   "prompt": "Was bedeutet Kummerspeck auf Englisch? Antworte in einem Satz.",
+   "targets": [
+    "Kummerspeck"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 4,
+    "other_entries": 3,
+    "others": [
+     "Englisch",
+     "Englisch",
+     "Satz"
+    ],
+    "chars": 2136,
+    "ms": 1.7291659996772069
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1342,
+    "ms": 2.15512500017212
+   }
+  },
+  "b_g_sofa_fem": {
+   "set": "dev_de_b/german",
+   "prompt": "Warum ist das Wort Sofa feminin? Antworte in einem Satz.",
+   "targets": [
+    "Sofa"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 2,
+    "others": [
+     "Wort",
+     "Satz"
+    ],
+    "chars": 1339,
+    "ms": 5.524958999558294
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 754,
+    "ms": 6.006834000800154
+   }
+  },
+  "b_s_gekrochen": {
+   "set": "dev_de_b/sentence",
+   "prompt": "Is this German sentence correct? \"Das Baby hat über den Boden gekrochen.\" One sentence.",
+   "targets": [
+    "kriechen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 4,
+    "other_entries": 4,
+    "others": [
+     "über",
+     "über",
+     "über",
+     "über"
+    ],
+    "chars": 1223,
+    "ms": 5.175041999791574
+   },
+   "after": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 6,
+    "other_entries": 6,
+    "others": [
+     "Baby",
+     "über",
+     "über",
+     "über",
+     "über",
+     "Boden"
+    ],
+    "chars": 1710,
+    "ms": 5.8845000003202586
+   }
+  },
+  "b_s_gestrickt": {
+   "set": "dev_de_b/sentence",
+   "prompt": "Ist dieser Satz richtig: Sie ist einen Pullover gestrickt. Antworte in einem Satz.",
+   "targets": [
+    "stricken"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 2,
+    "other_entries": 2,
+    "others": [
+     "Satz",
+     "Pullover"
+    ],
+    "chars": 1228,
+    "ms": 5.237374999524036
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "Pullover"
+    ],
+    "chars": 1250,
+    "ms": 5.785000000287255
+   }
+  },
+  "b_s_geklettert": {
+   "set": "dev_de_b/sentence",
+   "prompt": "Correct my German: Wir haben auf den Baum geklettert.",
+   "targets": [
+    "klettern"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 3,
+    "other_entries": 3,
+    "others": [
+     "German",
+     "Baum",
+     "Baum"
+    ],
+    "chars": 1589,
+    "ms": 4.6994169997560675
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 2,
+    "others": [
+     "Baum",
+     "Baum"
+    ],
+    "chars": 1703,
+    "ms": 5.282959000396659
+   }
+  },
+  "b_s_loewe": {
+   "set": "dev_de_b/sentence",
+   "prompt": "Is this German sentence correct? \"Im Zoo sehe ich den Löwe.\" One sentence.",
+   "targets": [
+    "Löwe"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1117,
+    "ms": 4.33941700066498
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "Zoo"
+    ],
+    "chars": 1220,
+    "ms": 4.813790999833145
+   }
+  },
+  "b_s_baer": {
+   "set": "dev_de_b/sentence",
+   "prompt": "Correct my German: Im Wald sehe ich einen Bär.",
+   "targets": [
+    "Bär"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 6,
+    "other_entries": 2,
+    "others": [
+     "German",
+     "Wald"
+    ],
+    "chars": 1802,
+    "ms": 3.9883339995867573
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 5,
+    "other_entries": 1,
+    "others": [
+     "Wald"
+    ],
+    "chars": 1702,
+    "ms": 3.9630419996683486
+   }
+  },
+  "b_s_welle": {
+   "set": "dev_de_b/sentence",
+   "prompt": "Is this German sentence correct? \"Das Welle ist hoch.\" One sentence.",
+   "targets": [
+    "Welle"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1106,
+    "ms": 5.05091699960758
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1369,
+    "ms": 5.3213330002108705
+   }
+  },
+  "b_s_knie": {
+   "set": "dev_de_b/sentence",
+   "prompt": "Ist dieser Satz richtig: Der Knie tut weh. Antworte in einem Satz.",
+   "targets": [
+    "Knie"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "Satz"
+    ],
+    "chars": 1319,
+    "ms": 5.301791000420053
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1061,
+    "ms": 6.146792000436108
+   }
+  },
+  "b_s_vorhang": {
+   "set": "dev_de_b/sentence",
+   "prompt": "Correct my German: Ich kaufe eine neue Vorhang.",
+   "targets": [
+    "Vorhang"
+   ],
+   "before": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 3,
+    "other_entries": 2,
+    "others": [
+     "German",
+     "Ich"
+    ],
+    "chars": 1011,
+    "ms": 4.722792000393383
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 766,
+    "ms": 5.234457999904407
+   }
+  },
+  "b_s_wann_beginnt": {
+   "set": "dev_de_b/sentence",
+   "prompt": "Is this German sentence correct? \"Ich weiß nicht, wann beginnt der Kurs.\" One sentence.",
+   "targets": [
+    "beginnen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 3,
+    "other_entries": 3,
+    "others": [
+     "weiß",
+     "weiß",
+     "weiß"
+    ],
+    "chars": 1588,
+    "ms": 6.159958999887749
+   },
+   "after": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 1,
+    "other_entries": 1,
+    "others": [
+     "Kurs"
+    ],
+    "chars": 1366,
+    "ms": 6.96308299939119
+   }
+  },
+  "b_s_gestern_wir": {
+   "set": "dev_de_b/sentence",
+   "prompt": "Correct my German: Gestern wir haben getanzt.",
+   "targets": [
+    "tanzen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 837,
+    "ms": 2.748083000369661
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "Gestern"
+    ],
+    "chars": 1151,
+    "ms": 3.1452499997612904
+   }
+  },
+  "b_s_naegel": {
+   "set": "dev_de_b/sentence",
+   "prompt": "Is this German sentence correct? \"Ich brauche zwei Nagel.\" One sentence.",
+   "targets": [
+    "Nagel"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 0,
+    "ms": 3.2646250001562294
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 510,
+    "ms": 3.567374999875028
+   }
+  },
+  "b_s_ok_telefoniert": {
+   "set": "dev_de_b/sentence",
+   "prompt": "Is this German sentence correct? \"Wir haben lange telefoniert.\" One sentence.",
+   "targets": [
+    "telefonieren"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 975,
+    "ms": 2.771499999653315
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 1,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1209,
+    "ms": 3.2350419996873825
+   }
+  },
+  "b_s_ok_geputzt": {
+   "set": "dev_de_b/sentence",
+   "prompt": "Ist dieser Satz richtig: Er hat den Boden geputzt. Antworte in einem Satz.",
+   "targets": [
+    "putzen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 3,
+    "other_entries": 3,
+    "others": [
+     "Satz",
+     "Er",
+     "Boden"
+    ],
+    "chars": 1736,
+    "ms": 4.686665999543038
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "Boden"
+    ],
+    "chars": 1717,
+    "ms": 5.3219999999782885
+   }
+  },
+  "b_s_ok_geweint": {
+   "set": "dev_de_b/sentence",
+   "prompt": "Is this German sentence correct? \"Das Kind hat laut geweint.\" One sentence.",
+   "targets": [
+    "weinen"
+   ],
+   "before": {
+    "recall": 0.0,
+    "all_targets": false,
+    "entries": 0,
+    "other_entries": 0,
+    "others": [],
+    "chars": 1146,
+    "ms": 4.574790999868128
+   },
+   "after": {
+    "recall": 1.0,
+    "all_targets": true,
+    "entries": 2,
+    "other_entries": 1,
+    "others": [
+     "Kind"
+    ],
+    "chars": 1740,
+    "ms": 5.3449170000021695
+   }
+  }
+ },
+ "summary": {
+  "before": {
+   "constructed": {
+    "questions": 20,
+    "target_recall_mean": 0.2647058823529412,
+    "all_targets_found": 4,
+    "with_targets": 17,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 0.55,
+    "chars_mean": 771.95,
+    "chars_max": 1903,
+    "ms_median": 2.609749999919586,
+    "ms_max": 5.568083000071056
+   },
+   "dev_de_b/german": {
+    "questions": 14,
+    "target_recall_mean": 0.7857142857142857,
+    "all_targets_found": 11,
+    "with_targets": 14,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 2.642857142857143,
+    "chars_mean": 1810.9285714285713,
+    "chars_max": 2490,
+    "ms_median": 5.228791999797977,
+    "ms_max": 5.914708000091196
+   },
+   "dev_de_b/quoted": {
+    "questions": 14,
+    "target_recall_mean": 1.0,
+    "all_targets_found": 14,
+    "with_targets": 14,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 0,
+    "chars_mean": 921.9285714285714,
+    "chars_max": 1744,
+    "ms_median": 2.2767499999645224,
+    "ms_max": 6.811541999923065
+   },
+   "dev_de_b/sentence": {
+    "questions": 14,
+    "target_recall_mean": 0.2857142857142857,
+    "all_targets_found": 4,
+    "with_targets": 14,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 1.4285714285714286,
+    "chars_mean": 1191.2142857142858,
+    "chars_max": 1802,
+    "ms_median": 4.693041499649553,
+    "ms_max": 6.159958999887749
+   },
+   "dev_de_b/unquoted": {
+    "questions": 14,
+    "target_recall_mean": 0.07142857142857142,
+    "all_targets_found": 1,
+    "with_targets": 14,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 0,
+    "chars_mean": 406.35714285714283,
+    "chars_max": 1112,
+    "ms_median": 1.502666999840585,
+    "ms_max": 6.642584000474017
+   },
+   "heldout_de": {
+    "questions": 13,
+    "target_recall_mean": 0.9583333333333334,
+    "all_targets_found": 11,
+    "with_targets": 12,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 0,
+    "chars_mean": 1039.923076923077,
+    "chars_max": 1603,
+    "ms_median": 2.0929160000378033,
+    "ms_max": 5.469458999868948
+   },
+   "heldout_de2": {
+    "questions": 12,
+    "target_recall_mean": 1.0,
+    "all_targets_found": 12,
+    "with_targets": 12,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 0,
+    "chars_mean": 1230.75,
+    "chars_max": 1797,
+    "ms_median": 2.3874789999354107,
+    "ms_max": 5.1935410001533455
+   },
+   "heldout_de3": {
+    "questions": 12,
+    "target_recall_mean": 1.0,
+    "all_targets_found": 12,
+    "with_targets": 12,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 0,
+    "chars_mean": 1164.5,
+    "chars_max": 1749,
+    "ms_median": 2.3276454999177076,
+    "ms_max": 5.424792000667367
+   },
+   "heldout_de4/german": {
+    "questions": 28,
+    "target_recall_mean": 0.7142857142857143,
+    "all_targets_found": 20,
+    "with_targets": 28,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 2.7142857142857144,
+    "chars_mean": 1925.9642857142858,
+    "chars_max": 2606,
+    "ms_median": 5.531625000458007,
+    "ms_max": 6.055458000446379
+   },
+   "heldout_de4/quoted": {
+    "questions": 28,
+    "target_recall_mean": 1.0,
+    "all_targets_found": 28,
+    "with_targets": 28,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 0.07142857142857142,
+    "chars_mean": 1226.3214285714287,
+    "chars_max": 1728,
+    "ms_median": 2.3844375000408036,
+    "ms_max": 5.470707999847946
+   },
+   "heldout_de4/sentence": {
+    "questions": 28,
+    "target_recall_mean": 0.25,
+    "all_targets_found": 5,
+    "with_targets": 28,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 1.4642857142857142,
+    "chars_mean": 1403.5,
+    "chars_max": 2141,
+    "ms_median": 4.782145499575563,
+    "ms_max": 7.7865829998700065
+   },
+   "heldout_de4/unquoted": {
+    "questions": 28,
+    "target_recall_mean": 0.03571428571428571,
+    "all_targets_found": 1,
+    "with_targets": 28,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 0,
+    "chars_mean": 262.17857142857144,
+    "chars_max": 1130,
+    "ms_median": 0.8638755002721155,
+    "ms_max": 6.8080830005783355
+   },
+   "traps": {
+    "questions": 4,
+    "target_recall_mean": 1.0,
+    "all_targets_found": 3,
+    "with_targets": 3,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 0,
+    "chars_mean": 909.75,
+    "chars_max": 1692,
+    "ms_median": 2.5478960001237283,
+    "ms_max": 3.38141700012784
+   },
+   "ALL": {
+    "questions": 229,
+    "target_recall_mean": 0.5758928571428571,
+    "all_targets_found": 126,
+    "with_targets": 224,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 0.8165938864628821,
+    "chars_mean": 1121.698689956332,
+    "chars_max": 2606,
+    "ms_median": 3.176207999786129,
+    "ms_max": 7.7865829998700065
+   }
+  },
+  "after": {
+   "constructed": {
+    "questions": 20,
+    "target_recall_mean": 0.9411764705882353,
+    "all_targets_found": 16,
+    "with_targets": 17,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 0.2,
+    "chars_mean": 1126.7,
+    "chars_max": 2158,
+    "ms_median": 4.230792000271322,
+    "ms_max": 7.123374999537191
+   },
+   "dev_de_b/german": {
+    "questions": 14,
+    "target_recall_mean": 1.0,
+    "all_targets_found": 14,
+    "with_targets": 14,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 0.07142857142857142,
+    "chars_mean": 1226.2142857142858,
+    "chars_max": 1631,
+    "ms_median": 5.545708000227023,
+    "ms_max": 6.548790999659104
+   },
+   "dev_de_b/quoted": {
+    "questions": 14,
+    "target_recall_mean": 1.0,
+    "all_targets_found": 14,
+    "with_targets": 14,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 0.14285714285714285,
+    "chars_mean": 943.2142857142857,
+    "chars_max": 1744,
+    "ms_median": 2.531811999688216,
+    "ms_max": 6.923165999978664
+   },
+   "dev_de_b/sentence": {
+    "questions": 14,
+    "target_recall_mean": 0.8571428571428571,
+    "all_targets_found": 12,
+    "with_targets": 14,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 1.0714285714285714,
+    "chars_mean": 1319.5714285714287,
+    "chars_max": 1740,
+    "ms_median": 5.302146000303765,
+    "ms_max": 6.96308299939119
+   },
+   "dev_de_b/unquoted": {
+    "questions": 14,
+    "target_recall_mean": 0.9285714285714286,
+    "all_targets_found": 13,
+    "with_targets": 14,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 0.07142857142857142,
+    "chars_mean": 789.6428571428571,
+    "chars_max": 1410,
+    "ms_median": 2.7294794999761507,
+    "ms_max": 7.577416999993147
+   },
+   "heldout_de": {
+    "questions": 13,
+    "target_recall_mean": 0.9583333333333334,
+    "all_targets_found": 11,
+    "with_targets": 12,
+    "no_target_prompts_with_entries": 1,
+    "other_entries_mean": 0.15384615384615385,
+    "chars_mean": 1055.3846153846155,
+    "chars_max": 1603,
+    "ms_median": 2.5982919996749843,
+    "ms_max": 5.733957999837003
+   },
+   "heldout_de2": {
+    "questions": 12,
+    "target_recall_mean": 0.9583333333333334,
+    "all_targets_found": 11,
+    "with_targets": 12,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 0.16666666666666666,
+    "chars_mean": 1227.6666666666667,
+    "chars_max": 2022,
+    "ms_median": 2.6332295001338935,
+    "ms_max": 5.800208999971801
+   },
+   "heldout_de3": {
+    "questions": 12,
+    "target_recall_mean": 1.0,
+    "all_targets_found": 12,
+    "with_targets": 12,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 0.08333333333333333,
+    "chars_mean": 1183.1666666666667,
+    "chars_max": 1749,
+    "ms_median": 2.6283959996362682,
+    "ms_max": 5.992749999677471
+   },
+   "heldout_de4/german": {
+    "questions": 28,
+    "target_recall_mean": 1.0,
+    "all_targets_found": 28,
+    "with_targets": 28,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 0.17857142857142858,
+    "chars_mean": 1366.9285714285713,
+    "chars_max": 1868,
+    "ms_median": 5.836063000060676,
+    "ms_max": 6.533417000355257
+   },
+   "heldout_de4/quoted": {
+    "questions": 28,
+    "target_recall_mean": 1.0,
+    "all_targets_found": 28,
+    "with_targets": 28,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 0.14285714285714285,
+    "chars_mean": 1243.857142857143,
+    "chars_max": 1909,
+    "ms_median": 2.6392085001134546,
+    "ms_max": 5.666707999807841
+   },
+   "heldout_de4/sentence": {
+    "questions": 28,
+    "target_recall_mean": 0.7142857142857143,
+    "all_targets_found": 18,
+    "with_targets": 28,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 1.0357142857142858,
+    "chars_mean": 1588.0714285714287,
+    "chars_max": 2815,
+    "ms_median": 5.158124999979918,
+    "ms_max": 8.425417000580637
+   },
+   "heldout_de4/unquoted": {
+    "questions": 28,
+    "target_recall_mean": 1.0,
+    "all_targets_found": 28,
+    "with_targets": 28,
+    "no_target_prompts_with_entries": 0,
+    "other_entries_mean": 0.07142857142857142,
+    "chars_mean": 924.9285714285714,
+    "chars_max": 2078,
+    "ms_median": 2.213332999872364,
+    "ms_max": 7.260166999913054
+   },
+   "traps": {
+    "questions": 4,
+    "target_recall_mean": 1.0,
+    "all_targets_found": 3,
+    "with_targets": 3,
+    "no_target_prompts_with_entries": 1,
+    "other_entries_mean": 0.25,
+    "chars_mean": 972.5,
+    "chars_max": 1692,
+    "ms_median": 2.854541499800689,
+    "ms_max": 3.544500000316475
+   },
+   "ALL": {
+    "questions": 229,
+    "target_recall_mean": 0.9419642857142857,
+    "all_targets_found": 208,
+    "with_targets": 224,
+    "no_target_prompts_with_entries": 2,
+    "other_entries_mean": 0.30131004366812225,
+    "chars_mean": 1189.698689956332,
+    "chars_max": 2815,
+    "ms_median": 3.7497090006581857,
+    "ms_max": 8.425417000580637
+   }
+  }
+ }
+}

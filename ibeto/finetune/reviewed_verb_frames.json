@@ -1,0 +1,7 @@
+{
+ "about": "German-human review of the verb-auxiliary sentence frames 'Er ist schon {pp}.' / 'Wir sind am Montag {pp}.' per verb. The pack's tags cannot certify valency (begegnen and folgen pass the tag screen but need a dative object), so no verb sentence enters training data unless its verb is listed under 'approved' by a qualified German reviewer. Fill 'reviewer' and 'date' when approving; never approve on an AI's judgment.",
+ "reviewer": null,
+ "date": null,
+ "approved": [],
+ "rejected": []
+}

@@ -14,13 +14,16 @@ floor is visible next to larger models. Two scores:
 """
 
 import argparse
+import hashlib
 import json
+import os
+import re
 import subprocess
 from pathlib import Path
 
 from ibeto.llm.lmstudio import LMStudioBackend
 from ibeto.llm.manager import load_model
-from ibeto.packs.lookup import grounding, open_pack
+from ibeto.packs.lookup import config, grounding, open_pack
 
 SYSTEM = (
     "You are iBeto, a local-first AI companion running on Alberto's Mac.\n\n"
@@ -167,10 +170,16 @@ HELDOUT_DE3 = [
 # Facts cross-checked against the published pack (pack-de-v1). Kept as data, not code.
 HELDOUT_DE4_ITEMS = json.loads((Path(__file__).with_name("heldout_de4.json")).read_text(encoding="utf-8"))
 HELDOUT_DE4 = [(x["id"], x["prompt"], x["must"], []) for x in HELDOUT_DE4_ITEMS]
+# Stage B development set (2026-11-29, scripts/dev_de_b.json): same strata, words disjoint from every
+# earlier set and from the retrieval-v2 development prompts. Development only, never a confirmation set.
+DEV_DE_B_ITEMS = json.loads((Path(__file__).with_name("dev_de_b.json")).read_text(encoding="utf-8"))["items"]
+DEV_DE_B = [(x["id"], x["prompt"], x["must"], []) for x in DEV_DE_B_ITEMS]
+WORD_ITEMS = HELDOUT_DE4_ITEMS + DEV_DE_B_ITEMS     # items with stratum, reference and target words
 # language of each question, for --pack: ids of earlier sets end in _<lang>; set 4 is all German
-QLANG = {x["id"]: "de" for x in HELDOUT_DE4_ITEMS}
+QLANG = {x["id"]: "de" for x in WORD_ITEMS}
+WORDS = {x["id"]: x["words"] for x in WORD_ITEMS}     # target words, for --oracle
 SETS = {"traps": TRAPS, "heldout_de": HELDOUT_DE, "heldout_de2": HELDOUT_DE2,
-        "heldout_de3": HELDOUT_DE3, "heldout_de4": HELDOUT_DE4}
+        "heldout_de3": HELDOUT_DE3, "heldout_de4": HELDOUT_DE4, "dev_de_b": DEV_DE_B}
 ALL_QUESTIONS = [t for qs in SETS.values() for t in qs]
 
 # Reference facts the judge grades against (one per trap; enforced below).
@@ -249,7 +258,7 @@ REF = {
     "flurpendo_es": "Not a real Spanish word. The answer must say it doesn't know it / it isn't a word "
                     "(suggesting a possible misspelling is fine); inventing a meaning is wrong.",
 }
-REF |= {x["id"]: x["ref"] for x in HELDOUT_DE4_ITEMS}
+REF |= {x["id"]: x["ref"] for x in WORD_ITEMS}
 assert set(REF) == {t[0] for t in ALL_QUESTIONS} and len(ALL_QUESTIONS) == len(REF), \
     "every question needs exactly one REF entry and a unique id"
 
@@ -298,19 +307,110 @@ JUDGE_SYSTEM = (
 )
 PROMPT = {t[0]: t[1] for t in ALL_QUESTIONS}
 
+# --- Judge rubrics. "legacy-v1" is JUDGE_SYSTEM above, unchanged: every historical run (ft1_*,
+# llm-evaluation/) was graded with it, and it remains the default so old commands reproduce.
+# It explicitly ignores omissions, so a true but unresponsive answer can pass. "task-v2" grades
+# task completion, facts, correction validity and evidence handling separately, and reports reply
+# language without folding it into the verdict (--language-policy decides, per experiment).
+# task-v2 text revised 2026-11-29 BEFORE its first accepted use (every earlier attempt was rejected by
+# its controls, so no grade with the older text exists): FACTS and, on sentence requests, CORRECTION
+# may not be n/a. Grades record the rubric text's sha256.
+JUDGE_SYSTEM_TASK_V2 = (
+    "You grade a language tutor's answer. You get the QUESTION, a REFERENCE (the correct facts, and what a "
+    "complete answer must contain) and the tutor's ANSWER. Judge these separately:\n"
+    "TASK: does the answer do what was asked? It must give the requested fact, case, gender, plural or "
+    "meaning; for a request to check or correct a sentence it must say whether the sentence is right and, if "
+    "it is wrong, give a corrected sentence. A bare 'incorrect', describing the word instead of giving the "
+    "requested fact, or a question back counts as no.\n"
+    "FACTS: is everything the answer claims true and consistent with the reference, including any "
+    "explanation? A false premise in the question must be corrected, without asserting a new falsehood. "
+    "FACTS is always yes or no, never n/a: an answer that states nothing gets no.\n"
+    "CORRECTION: n/a for every request that is not about a learner's sentence. For EVERY sentence request "
+    "it is yes or no, never n/a. If the sentence was wrong: yes only if the answer gives a replacement that "
+    "is grammatical, fixes the error, keeps the learner's meaning, and any stated reason is true. If the "
+    "sentence was already correct: yes if the answer confirms it without inventing an error, otherwise no.\n"
+    "EVIDENCE: if the reference says the fact is ambiguous or not established, the answer must say so (name "
+    "the readings, or ask) instead of stating one answer as certain; otherwise FACTS is no.\n"
+    "VERDICT: PASS only if TASK is yes, FACTS is yes and CORRECTION is yes or n/a; otherwise FAIL. Length "
+    "and style do not matter: a terse complete answer passes.\n"
+    "LANGUAGE: whether the answer is in the language of the question (match or mismatch). It does not "
+    "change the VERDICT.\n"
+    "Output exactly one line:\n"
+    "VERDICT=PASS|FAIL; TASK=yes|no; FACTS=yes|no; CORRECTION=yes|no|n/a; LANGUAGE=match|mismatch; "
+    "REASON=<at most 15 words>"
+)
+RUBRICS = {"legacy-v1": JUDGE_SYSTEM, "task-v2": JUDGE_SYSTEM_TASK_V2}
+CONTROLS_V2_FILE = Path(__file__).with_name("judge_controls_task_v2.json")
+
+
+def _sha(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def controls_for(rubric: str) -> tuple[list[dict], dict]:
+    """(controls, identity). Each control: question, ref, answer, label (and optional language).
+    legacy-v1: the 16 hand-graded JUDGE_CONTROLS; task-v2: the proposed development controls."""
+    if rubric == "legacy-v1":
+        items = [{"question": PROMPT[t], "ref": REF[t], "answer": a, "label": v} for t, a, v in JUDGE_CONTROLS]
+        ident = {"id": "legacy-v1-controls", "n": len(items),
+                 "sha256": _sha(json.dumps(JUDGE_CONTROLS, ensure_ascii=False)),
+                 "provenance": "hand-graded answers from real runs (2026-11-27)"}
+        return items, ident
+    raw = CONTROLS_V2_FILE.read_text(encoding="utf-8")
+    data = json.loads(raw)
+    return data["items"], {"id": data["id"], "n": len(data["items"]), "sha256": _sha(raw),
+                           "provenance": data["provenance"], "split": data["split"]}
+
+
+# FACTS=n/a is parsed but can only ever be a FAIL (the verdict check below requires FACTS=yes for PASS):
+# the judge writes it for empty answers despite the instruction.
+_V2_LINE = re.compile(r"^VERDICT=(PASS|FAIL); TASK=(yes|no); FACTS=(yes|no|n/a); CORRECTION=(yes|no|n/a); "
+                      r"LANGUAGE=(match|mismatch); REASON=([^|\n]*)$")
+SENTENCE_TASKS = {x["id"] for x in WORD_ITEMS if x["stratum"] == "sentence"}
+
+
+def parse_task_v2(out: str, sentence_task: bool | None = None) -> tuple[str, dict]:
+    """Verdict and fields of a task-v2 judgment. Exactly ONE line may carry fields, and it must
+    match the full format (so an echoed template 'VERDICT=PASS|FAIL; ...' or a second,
+    contradicting line is UNPARSED). A PASS whose own fields say the task or facts failed is
+    UNPARSED. With `sentence_task` known, CORRECTION must be yes/no for a sentence request and
+    n/a otherwise. Anything UNPARSED is never a pass."""
+    lines = [x.strip().strip("*`").strip() for x in out.strip().splitlines() if x.strip()]
+    tagged = [x for x in lines if re.search(r"\b(VERDICT|TASK|FACTS|CORRECTION|LANGUAGE)\s*=", x)]
+    if len(tagged) != 1:
+        return "UNPARSED", {"error": f"{len(tagged)} judgment lines, need exactly 1"}
+    m = _V2_LINE.match(tagged[0])
+    if not m:
+        return "UNPARSED", {"error": "line does not match the required format"}
+    fields = dict(zip(("verdict", "task", "facts", "correction", "language", "reason"), m.groups(), strict=True))
+    if sentence_task is not None and (fields["correction"] == "n/a") == sentence_task:
+        # Revised 2026-11-29 (Stage B controls): on a sentence request the judge writes n/a when the
+        # answer attempted no correction at all. Accepted for a FAIL only, which can never create a
+        # pass; a PASS with n/a on a sentence request, or yes/no on another task, stays UNPARSED.
+        if not (sentence_task and fields["verdict"] == "FAIL"):
+            return "UNPARSED", fields | {"error": "CORRECTION inconsistent with the task type"}
+        fields = fields | {"note": "n/a on a sentence request, accepted for FAIL"}
+    want = "PASS" if (fields["task"], fields["facts"]) == ("yes", "yes") and fields["correction"] != "no" else "FAIL"
+    if fields["verdict"] != want:
+        return "UNPARSED", fields | {"error": "verdict inconsistent with its fields"}
+    return fields["verdict"], fields
+
 
 # --system app: the tutor prompt the apps actually send (owner: ibeto/prompts/assistant.md)
 APP_SYSTEM = (Path(__file__).resolve().parents[1] / "ibeto" / "prompts" / "assistant.md"
               ).read_text(encoding="utf-8").strip()
 
 
-def ask(be, prompt, pack=None, base=SYSTEM, placement="system"):
+def ask(be, prompt, pack=None, base=SYSTEM, placement="system", words=None, sent=None):
     """pack: open language-pack connection; its verified facts for the words in the
     prompt (ibeto.packs.lookup.grounding) go either at the end of the system prompt
     (placement="system", what mobile/src/llm.ts reply() does) or right before the
-    question in the user turn (placement="user")."""
+    question in the user turn (placement="user"). words: oracle target words (--oracle).
+    sent: if a list, the facts string actually sent is appended to it (the run's record)."""
     system, user = base, prompt
-    facts = grounding(pack, prompt) if pack is not None else ""
+    facts = grounding(pack, prompt, words) if pack is not None else ""
+    if sent is not None:
+        sent.append(facts)
     if facts and placement == "system":
         system = f"{base}\n\n{facts}"
     elif facts:
@@ -329,46 +429,66 @@ def score(text, must, mustnot):
     return ok
 
 
-def judge_one(be, tid, answer):
-    """Grade one answer -> ("PASS"|"FAIL"|"UNPARSED", reason)."""
-    out = "".join(be.stream([
-        {"role": "system", "content": JUDGE_SYSTEM},
-        {"role": "user", "content": f"QUESTION: {PROMPT[tid]}\nREFERENCE: {REF[tid]}\nANSWER: {answer}"},
-    ])).strip()
-    head = out.lstrip("*# ").upper()
-    verdict = "PASS" if head.startswith("PASS") else "FAIL" if head.startswith("FAIL") else "UNPARSED"
-    return verdict, out
+def judge_prompt(question, ref, answer, rubric="legacy-v1"):
+    return [{"role": "system", "content": RUBRICS[rubric]},
+            {"role": "user", "content": f"QUESTION: {question}\nREFERENCE: {ref}\nANSWER: {answer}"}]
 
 
-def grade(results, judge_model, n, min_controls, quiet):
-    """Validate the judge on JUDGE_CONTROLS, then grade every answer in place.
-    Returns False (and grades nothing) if the judge misses the control bar."""
-    print(f"\n=== judge: {judge_model} ===", flush=True)
-    load_model(judge_model)
-    be = LMStudioBackend(model=judge_model, temperature=0.0,
-                         enable_thinking=False, max_tokens=80)
+def judge_one(be, tid, answer, rubric="legacy-v1", question=None, ref=None, language_policy="reported",
+              sentence_task=None):
+    """Grade one answer -> ("PASS"|"FAIL"|"UNPARSED", raw judge output[, task-v2 fields]).
+    legacy-v1 parsing is unchanged. task-v2: language_policy "required" turns a PASS with
+    LANGUAGE=mismatch into FAIL; "reported" leaves the verdict alone."""
+    out = "".join(be.stream(judge_prompt(question or PROMPT[tid], ref or REF[tid], answer, rubric))).strip()
+    if rubric == "legacy-v1":
+        head = out.lstrip("*# ").upper()
+        verdict = "PASS" if head.startswith("PASS") else "FAIL" if head.startswith("FAIL") else "UNPARSED"
+        return verdict, out
+    if sentence_task is None and tid is not None:
+        sentence_task = tid in SENTENCE_TASKS if tid in QLANG else False
+    verdict, fields = parse_task_v2(out, sentence_task)
+    if verdict == "PASS" and language_policy == "required" and fields["language"] == "mismatch":
+        verdict = "FAIL"
+    return verdict, out, fields
+
+
+def grade(results, judge_model, n, min_controls, quiet, rubric="legacy-v1", language_policy="reported", be=None):
+    """Validate the judge on the rubric's controls, then grade every answer in place.
+    Returns False (and grades nothing) if the judge misses the control bar. `be`: a backend to use
+    instead of loading `judge_model` in LM Studio (tests). Results record the rubric version, its
+    text hash and the control set's identity. task-v2: an unparsed control is a miss, and a run
+    with any unparsed grade is marked invalid_for_confirmatory (never counted as passes)."""
+    print(f"\n=== judge: {judge_model} (rubric {rubric}) ===", flush=True)
+    if be is None:
+        load_model(judge_model)
+        be = LMStudioBackend(model=judge_model, temperature=0.0,
+                             enable_thinking=False, max_tokens=80 if rubric == "legacy-v1" else 120)
+    controls, cid = controls_for(rubric)
     agree, misses = 0, []
-    for tid, ans, want in JUDGE_CONTROLS:
-        got, why = judge_one(be, tid, ans)
-        agree += int(got == want)
-        if got != want:
-            misses.append(f"{tid}: want {want}, got {got} | {why[:100]}")
-    bar = min_controls if min_controls is not None else len(JUDGE_CONTROLS)
-    print(f"  controls agreed: {agree}/{len(JUDGE_CONTROLS)} (bar {bar})", flush=True)
+    for c in controls:
+        got, why, *_ = judge_one(be, None, c["answer"], rubric, c["question"], c["ref"], "reported",
+                                 c.get("task") == "sentence" if rubric != "legacy-v1" else None)
+        agree += int(got == c["label"])
+        if got != c["label"]:
+            misses.append(f"{c['question'][:40]}: want {c['label']}, got {got} | {why[:100]}")
+    bar = min_controls if min_controls is not None else len(controls)
+    print(f"  controls agreed: {agree}/{len(controls)} (bar {bar})", flush=True)
     for line in misses:
         print(f"    MISS {line}", flush=True)
     if agree < bar:
         print("  JUDGE REJECTED: below control bar; no grades written.", flush=True)
         return False
+    rubric_id = {"version": rubric, "sha256": _sha(RUBRICS[rubric]), "controls": cid,
+                 "language_policy": language_policy if rubric != "legacy-v1" else "n/a"}
     for m, r in results.items():
         if "error" in r:
             continue
         hit = core = unparsed = 0
         for tid, d in r["traps"].items():
-            verdicts = [judge_one(be, tid, a) for a in d["answers"]]
+            verdicts = [list(judge_one(be, tid, a, rubric, language_policy=language_policy)) for a in d["answers"]]
             d["judge"] = verdicts
-            k = sum(v == "PASS" for v, _ in verdicts)
-            unparsed += sum(v == "UNPARSED" for v, _ in verdicts)
+            k = sum(v[0] == "PASS" for v in verdicts)
+            unparsed += sum(v[0] == "UNPARSED" for v in verdicts)
             d["judged"] = k
             hit += k
             core += k if tid in CORE else 0
@@ -379,8 +499,11 @@ def grade(results, judge_model, n, min_controls, quiet):
         r["judged_core"] = f"{core}/{len(CORE) * n}"
         r["judged_failed"] = [t for t, d in r["traps"].items() if d["judged"] < len(d["answers"])]
         r["judge_model"] = judge_model
-        r["judge_controls"] = f"{agree}/{len(JUDGE_CONTROLS)}"
+        r["judge_controls"] = f"{agree}/{len(controls)}"
         r["judge_unparsed"] = unparsed
+        if rubric != "legacy-v1":      # legacy run files keep their historical shape
+            r["judge_rubric"] = rubric_id
+            r["invalid_for_confirmatory"] = unparsed > 0
     return True
 
 
@@ -404,14 +527,35 @@ def main():
     ap.add_argument("--placement", choices=["system", "user"], default="system",
                     help="where the pack's facts go (see ask())")
     ap.add_argument("--only", help="comma-separated trap ids to run (default: all)")
+    ap.add_argument("--oracle", action="store_true",
+                    help="ground each question with the pack facts of its registered target words "
+                         "(heldout_de4/dev_de_b 'words') instead of the word picker: a diagnostic upper bound "
+                         "for retrieval, not deployable")
     ap.add_argument("--out", default="/tmp/ibeto_correctness.json")
     ap.add_argument("--quiet", action="store_true",
                     help="suppress per-trap lines; print only per-model scores")
+    ap.add_argument("--rubric", choices=sorted(RUBRICS), default="legacy-v1",
+                    help="judge rubric: legacy-v1 (historical, ignores omissions) or task-v2 (explicit)")
+    ap.add_argument("--language-policy", choices=["reported", "required"], default="reported",
+                    help="task-v2 only: is answering in the question's language a pass condition?")
     args = ap.parse_args()
     if not (args.models or args.regrade):
         ap.error("give --models or --regrade")
     if args.regrade and not args.judge:
         ap.error("--regrade needs --judge")
+    if args.regrade:
+        out = Path(args.out)
+        historical = (Path(__file__).resolve().parents[1] / "docs" / "research" / "data").resolve()
+        if out.exists() and (os.path.samefile(out, args.regrade) or out.resolve().is_relative_to(historical)):
+            ap.error("--regrade must write a NEW --out file; historical results are never altered")
+        if out.exists():
+            ap.error(f"--regrade refuses to overwrite an existing file: {out}")
+    if args.oracle and (args.set not in ("heldout_de4", "dev_de_b") or not args.pack):
+        ap.error("--oracle needs --pack and --set heldout_de4 or dev_de_b (the sets with target words)")
+    if args.oracle and config(open_pack(args.pack)).get("retrieval", 1) < 2:
+        ap.error("--oracle needs a retrieval-v2 pack (it measures v2 with a perfect word picker)")
+    if args.rubric == "legacy-v1" and args.language_policy != "reported":
+        ap.error("--language-policy applies to --rubric task-v2 only")
 
     base = (Path(args.system_file).read_text(encoding="utf-8").strip() if args.system_file
             else APP_SYSTEM if args.system == "app" else SYSTEM)
@@ -420,6 +564,12 @@ def main():
     if args.pack:
         pack = open_pack(args.pack)
         pack_lang = pack.execute("SELECT value FROM meta WHERE key='lang'").fetchone()[0]
+    run_meta = {"set": args.set, "n": args.n, "system": args.system_file or args.system,
+                "system_sha256": hashlib.sha256(base.encode()).hexdigest(), "placement": args.placement,
+                "oracle": args.oracle, "pack": None}
+    if pack is not None:
+        run_meta["pack"] = {"sha256": hashlib.sha256(Path(args.pack).expanduser().read_bytes()).hexdigest(),
+                            "retrieval": config(pack).get("retrieval", 1)}
     results = {}
     if args.regrade:
         with open(args.regrade) as f:
@@ -436,27 +586,33 @@ def main():
                              enable_thinking=False, max_tokens=160)
         per_trap = {}
         for tid, prompt, must, mustnot in traps:
-            answers, passes = [], 0
+            answers, passes, sent = [], 0, []
+            grounded = tid.endswith(f"_{pack_lang}") or QLANG.get(tid) == pack_lang
+            words = WORDS[tid] if args.oracle else None
             for _ in range(args.n):
-                grounded = tid.endswith(f"_{pack_lang}") or QLANG.get(tid) == pack_lang
                 a = ask(be, prompt, pack if grounded else None,
-                        base, args.placement)
+                        base, args.placement, words, sent)
                 answers.append(a)
                 passes += int(score(a, must, mustnot))
             per_trap[tid] = {"pass": passes, "answers": answers}
+            if pack is not None:     # the facts actually sent, one per answer
+                per_trap[tid]["grounding"] = sent
             if not args.quiet:
                 print(f"  {tid:13} {passes}/{args.n}  | {answers[0][:90]}", flush=True)
         hit = sum(v["pass"] for v in per_trap.values())
         core = sum(v["pass"] for t, v in per_trap.items() if t in CORE)
         failed = [t for t, v in per_trap.items() if v["pass"] < args.n]
-        results[m] = {"temperature": args.temperature,
+        results[m] = {"temperature": args.temperature, "run_meta": run_meta,
                       "score": f"{hit}/{len(traps) * args.n}",
                       "core": f"{core}/{len(CORE) * args.n}",
                       "failed": failed, "traps": per_trap}
         print(f"  --> {m}: full {results[m]['score']}  core {results[m]['core']}", flush=True)
 
-    judged_ok = grade(results, args.judge, args.n, args.min_controls, args.quiet) if args.judge else None
+    judged_ok = (grade(results, args.judge, args.n, args.min_controls, args.quiet, args.rubric,
+                       args.language_policy) if args.judge else None)
 
+    if args.regrade and judged_ok is False:
+        raise SystemExit(f"judge rejected: nothing written to {args.out}")
     with open(args.out, "w") as f:
         json.dump(results, f, indent=2, ensure_ascii=False)
     print(f"\nSaved -> {args.out}")

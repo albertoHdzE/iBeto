@@ -21,6 +21,7 @@ class Fact:
     rank: int
     senses: list[tuple[str, str]]
     via_form: str | None = None      # set when the query matched an inflected form
+    id: int | None = None            # entry id (deduplication across picked words)
 
 
 def open_pack(path: str) -> sqlite3.Connection:
@@ -35,13 +36,65 @@ def _facts(con: sqlite3.Connection, rows, via: dict[int, str] | None = None) -> 
         senses = [(s["gloss"], s["tags"]) for s in con.execute(
             "SELECT gloss, tags FROM sense WHERE entry_id=? ORDER BY ord", (r["id"],))]
         out.append(Fact(r["word"], r["pos"], r["gender"], r["ipa"], r["head"], r["grammar"],
-                        r["rank"], senses, (via or {}).get(r["id"])))
+                        r["rank"], senses, (via or {}).get(r["id"]), r["id"]))
     return out
 
 
-def lookup(con: sqlite3.Connection, word: str, limit: int = 4) -> list[Fact]:
+def lookup(con: sqlite3.Connection, word: str, limit: int = 4, follow: bool = False) -> list[Fact]:
     """Exact headword first (case-sensitive, then case-insensitive), then inflected forms.
-    Ordered by rank so current usage comes before obsolete senses."""
+    Ordered by rank so current usage comes before obsolete senses.
+    follow=True (retrieval v2): a form-of entry (rank 1, e.g. 'gegangen: past participle of
+    gehen') is replaced by its lemma's entries, labelled with the link; and a lower-case word
+    whose capitalised form is a current noun also shows that noun (arm / Arm: both readings, the
+    exact case first), so case ambiguity stays visible instead of being resolved silently."""
+    facts = _lookup_v1(con, word, limit)
+    if not follow:
+        return facts
+    out: list[Fact] = []
+    for f in facts:
+        lemmas = _form_of(f) if f.rank == 1 else []
+        found = []
+        for lemma, gloss in lemmas:
+            rows = con.execute("SELECT * FROM entry WHERE word=? AND pos=? AND rank<2 ORDER BY rank, id LIMIT 2",
+                               (lemma, f.pos)).fetchall()
+            found += _facts(con, rows, {r["id"]: f"{f.word} = {gloss}" for r in rows})
+        out += found or [f]
+    w = word.strip()
+    if w[:1].islower() and _cap(w) != w:
+        rows = con.execute("SELECT * FROM entry WHERE word=? AND pos='noun' AND rank=0 ORDER BY id LIMIT 2",
+                           (_cap(w),)).fetchall()
+        out += _facts(con, rows)
+    return _dedupe(out)[:limit]
+
+
+_FORM_OF = re.compile(r"(?:^|\s)of ([^\W\d_][^\s:;,()]*)")
+
+
+def _cap(w: str) -> str:
+    return w[:1].upper() + w[1:]
+
+
+def _form_of(f: Fact) -> list[tuple[str, str]]:
+    """(lemma, gloss) pairs named by the form-of senses of an entry (at most 2 lemmas)."""
+    out: list[tuple[str, str]] = []
+    for gloss, tags in f.senses:
+        m = _FORM_OF.search(gloss) if "form-of" in tags.split() else None
+        if m and m.group(1) not in [x for x, _ in out]:
+            out.append((m.group(1), gloss))
+    return out[:2]
+
+
+def _dedupe(facts: list[Fact]) -> list[Fact]:
+    seen: set = set()
+    out = []
+    for f in facts:
+        if f.id not in seen:
+            seen.add(f.id)
+            out.append(f)
+    return out
+
+
+def _lookup_v1(con: sqlite3.Connection, word: str, limit: int) -> list[Fact]:
     w = word.strip()
     q = "SELECT * FROM entry WHERE word=? ORDER BY rank, id LIMIT ?"
     rows = con.execute(q, (w, limit)).fetchall()
@@ -121,12 +174,23 @@ you your german word words mean means meaning english say said please tell expla
     "note_k": 1,
     "max_words": 4,
     "max_senses": 4,
+    # --- retrieval v2 (llm-finetuning/IMPLEMENTATION_REPORT.md). A pack whose stored config has
+    # no "retrieval" key behaves as v1, byte for byte; `python -m ibeto.packs.migrate` restamps
+    # an existing pack with this config (plus its language's cue words, see build.LANGS).
+    "retrieval": 2,
+    "max_facts": 6,              # entries rendered, after deduplication across picked words
+    "unquoted_pos": ["noun", "prep", "verb"],   # what an unquoted lower-case word may be a target as
+    "name_cues": ["word", "noun", "verb", "preposition", "adjective"],   # "the noun X": X is named
+    "cue_words": [],             # per language (build.LANGS): grammar/option words, demoted as targets
 }
 
 
 def config(con: sqlite3.Connection) -> dict:
+    """The pack's own grounding parameters. A pack without them (none built by ibeto.packs.build)
+    gets the owner's values with retrieval v1: an unconfigured pack never silently changes
+    behaviour (the phone refuses such a pack instead, see mobile/src/pack.ts)."""
     row = con.execute("SELECT value FROM meta WHERE key='grounding'").fetchone()
-    return json.loads(row["value"]) if row else GROUNDING_CONFIG
+    return json.loads(row["value"]) if row else GROUNDING_CONFIG | {"retrieval": 1}
 
 
 def _in_pack(con: sqlite3.Connection, w: str) -> bool:
@@ -148,6 +212,15 @@ def written_in_pack_language(con: sqlite3.Connection, text: str) -> bool:
 
 
 def pick_words(con: sqlite3.Connection, text: str) -> list[str]:
+    """Words to look up. v1 (packs without "retrieval" >= 2): quoted words, words with non-ASCII
+    letters (ä, ß, é, ...), and when the learner writes in the pack's language, its nouns.
+    v2 adds unquoted targets, in priority tiers (see _pick_words_v2)."""
+    if config(con).get("retrieval", 1) >= 2:
+        return _pick_words_v2(con, text)
+    return _pick_words_v1(con, text)
+
+
+def _pick_words_v1(con: sqlite3.Connection, text: str) -> list[str]:
     """Words to look up: quoted words, words with non-ASCII letters (ä, ß, é, ...), and
     when the learner writes in the pack's language, its nouns (gender, plural)."""
     out: list[str] = []
@@ -163,6 +236,155 @@ def pick_words(con: sqlite3.Connection, text: str) -> list[str]:
             ).fetchone():
                 out.append(w)
     return list(dict.fromkeys(out))[:config(con)["max_words"]]
+
+
+_SENTENCE = re.compile(r"[.!?\n]+")
+_CLAUSE = re.compile(r"[:;]+")
+
+
+def _segments(text: str) -> list[tuple[str, bool]]:
+    """Learner text units, each with whether its first word starts a sentence: quoted passages
+    of 3+ words (usually the learner's sentence), then the rest of the message (short quotes
+    stay in it: 'Why is it "der Haus"?') split at sentence
+    punctuation and at colons. After a colon the first word may be a noun ("Ich habe gelernt:
+    Haus ist neutral"), so it is not skipped as sentence-initial."""
+    quoted = [(q, True) for q in _QUOTED_LONG.findall(text) if len(q.split()) > 2]
+    rest = _QUOTED_LONG.sub(lambda m: " " if len(m.group(1).split()) > 2 else m.group(0), text)
+    out = []
+    for sentence in _SENTENCE.split(rest):
+        out += [(c, j == 0) for j, c in enumerate(_CLAUSE.split(sentence)) if c.strip()]
+    return quoted + out
+
+
+_QUOTED_LONG = re.compile(r'["“„«]([^"“”„«»]{1,200})["”“»]')
+
+
+def _analyse(con: sqlite3.Connection, w: str, pos_ok: set[str]) -> tuple[str, list[str]] | None:
+    """What an unquoted word could be a target as:
+      ('noun', [Lemma]) for a noun entry (rank <= 1: the pack ranks agent nouns such as Lehrer,
+        tagged form-of by Wiktionary, as 1), also the capitalised form of a lower-case word that
+        has no entry of its own (lampe -> Lampe);
+      (pos, [w]) for a current headword of an allowed part of speech;
+      ('participle', lemmas) for a form that is only a past participle (gegangen -> gehen);
+      ('ambiguous', lemmas) for a participle that is also a finite form (verlangt, bedeutet);
+      ('finite', lemmas) for another inflected verb form (kommt, habe): not a target;
+      None otherwise. Bounded: at most four indexed queries."""
+    if w[:1].isupper():
+        if con.execute("SELECT 1 FROM entry WHERE word=? AND pos='noun' AND rank<2 LIMIT 1", (w,)).fetchone():
+            return "noun", [w]
+        return None
+    exact = con.execute("SELECT * FROM entry WHERE word=? AND rank<2 ORDER BY rank, id LIMIT 4", (w,)).fetchall()
+    for r in exact:
+        if r["rank"] == 0 and r["pos"] in pos_ok:
+            return r["pos"], [w]
+    if not exact:
+        if "noun" in pos_ok and con.execute(
+                "SELECT 1 FROM entry WHERE word=? AND pos='noun' AND rank<2 LIMIT 1", (_cap(w),)).fetchone():
+            return "noun", [_cap(w)]
+        hit = con.execute("SELECT e.word, e.pos FROM form f JOIN entry e ON e.id=f.entry_id "
+                          "WHERE f.form=? AND e.rank=0 ORDER BY e.id LIMIT 1", (w,)).fetchone()
+        return ("finite", [hit["word"]]) if hit and hit["pos"] in pos_ok else None
+    participle, finite = [], []
+    for f in _facts(con, [r for r in exact if r["rank"] == 1 and r["pos"] in pos_ok]):
+        for gloss, tags in f.senses:
+            m = _FORM_OF.search(gloss) if "form-of" in tags.split() else None
+            if m:
+                (participle if "participle" in tags.split() else finite).append(m.group(1))
+    if participle:
+        return ("ambiguous" if finite else "participle"), list(dict.fromkeys(participle + finite))
+    if finite:
+        return "finite", list(dict.fromkeys(finite))
+    return None
+
+
+def _pick_words_v2(con: sqlite3.Connection, text: str) -> list[str]:
+    """Tiers, each in text order, deduplicated case-insensitively:
+      0. quoted words (explicit targets; a quoted 'der' or 'sein' stays a target);
+      1. words named by a cue ("the noun Schule", "das Wort Milch", "die Präposition bis");
+      2. words with non-ASCII letters; current nouns written with a capital after the first word
+         of a segment; and, in segments written in the pack's language, lower-case nouns/verbs
+         and past participles (gegangen -> gehen; tee -> Tee), not ASCII prepositions;
+      3. in other segments, only when the message is about the pack's language: lower-case words
+         that are nouns (lampe -> Lampe), prepositions, verbs or past participles; then
+         capitalised nouns that START a segment ("Haus: wie lautet die Mehrzahl?").
+    Finite verb forms (verlangt, kommt) are never unquoted targets.
+    Cue words (articles, auxiliaries, grammar terms: options in "der, die or das?" rather than
+    targets) are demoted from tiers 1-3: used only when nothing else was found."""
+    cfg = config(con)
+    stop, pos_ok = set(cfg["stop"]), set(cfg["unquoted_pos"])
+    cues = {c.lower() for c in cfg["cue_words"]}
+    name_cues = {c.lower() for c in cfg["name_cues"]}
+    tiers: list[list[str]] = [[], [], [], []]
+    demoted: list[str] = []
+    for q in _QUOTED.findall(text):
+        if len(q.split()) <= 2:
+            tiers[0].append(q.strip())
+    cache: dict[str, tuple[str, list[str]] | None] = {}
+
+    def analyse(w):
+        if w not in cache:
+            cache[w] = _analyse(con, w, pos_ok)
+        return cache[w]
+
+    def place(w, tier, native=False, aux=False):
+        a = analyse(w)
+        if a is None and w[:1].isupper():
+            a = analyse(w.lower())        # sentence-initial verb: "Heißt Pickel ...?"
+            a = a if a and a[0] in ("finite", "ambiguous") else None
+        if a is None and tier != 1 and w.isascii():
+            return
+        kind = a[0] if a else None
+        if kind == "ambiguous":           # a participle only next to an auxiliary
+            kind = "participle" if aux else "finite"
+        if tier != 1 and (kind == "finite" or (native and kind == "prep" and w.isascii())):
+            return      # finite verbs are not targets; every German sentence has prepositions
+        lemmas = a[1] if a else [w]
+        if w.lower() in cues or any(x.lower() in cues for x in lemmas):
+            demoted.append(w)
+        else:
+            tiers[tier].append(w)
+
+    initial_nouns: list[str] = []
+    whole = _WORD.findall(text)
+    about = about_pack_language(con, text) or any(w.lower() in cues for w in whole)
+    for seg, initial in _segments(text):
+        ws = _WORD.findall(seg)
+        native = written_in_pack_language(con, seg)
+        # an auxiliary in the segment: a verb (form) of a cue lemma (haben, sein, werden)
+        aux = any((a := analyse(x)) and a[0] in ("verb", "finite") and {y.lower() for y in a[1]} & cues
+                  for x in ws if x.islower())
+        for i, w in enumerate(ws):
+            if w.lower() in stop:
+                continue
+            if i and ws[i - 1].lower() in name_cues and w.lower() not in cues:
+                place(w, 1)
+            elif not w.isascii():
+                place(w, 2, aux=aux)
+            elif w[:1].isupper():
+                if i or not initial:
+                    place(w, 2)
+                elif len(w) > 1:            # "Haus: wie lautet die Mehrzahl?" (lowest tier)
+                    initial_nouns.append(w)
+            elif native:
+                place(w, 2, native=True, aux=aux)
+            else:
+                tiers[3].append((w, aux))
+    about = about or any(tiers[:3])
+    lower = tiers[3]
+    tiers[3] = []
+    if about:
+        for w, aux in lower:
+            place(w, 3, aux=aux)
+        for w in initial_nouns:
+            if (a := analyse(w)) and a[0] == "noun":
+                place(w, 3)
+    picked = [w for t in tiers for w in t] or demoted
+    out, seen = [], set()
+    for w in picked:
+        if w.lower() not in seen:
+            seen.add(w.lower())
+            out.append(w)
+    return out[:cfg["max_words"]]
 
 
 def about_pack_language(con: sqlite3.Connection, text: str) -> bool:
@@ -213,12 +435,18 @@ def false_friends(con: sqlite3.Connection, words: list[str]) -> list[str]:
     return out
 
 
-def grounding(con: sqlite3.Connection, text: str) -> str:
-    """System-prompt block with verified facts and grammar notes for `text` ('' if none)."""
+def grounding(con: sqlite3.Connection, text: str, words: list[str] | None = None) -> str:
+    """System-prompt block with verified facts and grammar notes for `text` ('' if none).
+    words: bypass the word picker (oracle diagnostic: the question's known target words); the
+    rest (lookup, budget, notes, rendering) is unchanged. Desktop-only; the phone never passes it."""
     cfg = config(con)
-    words = pick_words(con, text)
+    words = pick_words(con, text) if words is None else words
     old = set(cfg["old_tags"])
-    facts = [f for w in words for f in current(lookup(con, w), old)]
+    if cfg.get("retrieval", 1) >= 2:
+        facts = _dedupe([f for w in words for f in current(lookup(con, w, follow=True), old)])
+        facts = facts[:cfg["max_facts"]]
+    else:
+        facts = [f for w in words for f in current(lookup(con, w), old)]
     friends = false_friends(con, words)
     notes = notes_for(con, text) if (facts or about_pack_language(con, text)) else []
     if not facts and not notes and not friends:

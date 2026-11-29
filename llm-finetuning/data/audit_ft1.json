@@ -1,0 +1,588 @@
+{
+ "sources_sha256": {
+  "llm-finetuning/data/sft_train.jsonl.gz": "ee2f5c2195ef564a95f28d73d5d6b60f2808fa0fe9bef090044b2fda7968b891",
+  "llm-finetuning/data/sft_valid.jsonl.gz": "9374d6ead934fb1cab1b6221856109a6c0940e7dc02099479835550b1291976f",
+  "scripts/heldout_de4.json": "ef98957493296c988d68696319b4392d86f4e64f9a603dea369a9872b4177532",
+  "scripts/bench_correctness.py": "691bc2a865f7e67b469e542af93260fe4a4453f0eff22a9643177758f123e875",
+  "docs/research/data/ft1_heldout_de4_2026-11-28.json": "66fcc4569e5d7a1fb6802ab701ff8e4b6bb3f5724d8372917f85cd29c9e8a761",
+  "docs/research/data/ft1_traps_2026-11-28.json": "d2f0c93713e79cd35ea8e58fb675331e4aed54841c7a0221fc725df64e1ee6f1",
+  "docs/research/data/ft1_heldout_de_2026-11-28.json": "156b8f4b2c936b08e3a7e788fc2e051e8cc1df568b16806c95fe477b4db7672c",
+  "docs/research/data/ft1_heldout_de2_2026-11-28.json": "1e2efa3ee13de38a7ff55736522bf66aa1f30fc515871132b00df5899c7ca5ed",
+  "docs/research/data/ft1_heldout_de3_2026-11-28.json": "c774037e9e57dd25df28730d1c4f5b95cb313179f8acd3b5a4e897e8478fd8dc",
+  "llm-finetuning/data/labels_expert_ft1.csv": "1afe730384d622e7cd21badb2bb1c610ed383ddca10f46f6ecda2a1267260cc7"
+ },
+ "registered_run_conditions": {
+  "heldout_de4": {
+   "granite-h-micro-base-q4km": {
+    "judge_controls": "16/16",
+    "judge_model": "llama-3.3-70b-instruct",
+    "temperature": 0.3
+   },
+   "ibeto-de-ft1-q4km": {
+    "judge_controls": "16/16",
+    "judge_model": "llama-3.3-70b-instruct",
+    "temperature": 0.3
+   }
+  },
+  "traps": {
+   "granite-h-micro-base-q4km": {
+    "judge_controls": "16/16",
+    "judge_model": "llama-3.3-70b-instruct",
+    "temperature": 0.3
+   },
+   "ibeto-de-ft1-q4km": {
+    "judge_controls": "16/16",
+    "judge_model": "llama-3.3-70b-instruct",
+    "temperature": 0.3
+   }
+  },
+  "heldout_de": {
+   "granite-h-micro-base-q4km": {
+    "judge_controls": "16/16",
+    "judge_model": "llama-3.3-70b-instruct",
+    "temperature": 0.3
+   },
+   "ibeto-de-ft1-q4km": {
+    "judge_controls": "16/16",
+    "judge_model": "llama-3.3-70b-instruct",
+    "temperature": 0.3
+   }
+  },
+  "heldout_de2": {
+   "granite-h-micro-base-q4km": {
+    "judge_controls": "16/16",
+    "judge_model": "llama-3.3-70b-instruct",
+    "temperature": 0.3
+   },
+   "ibeto-de-ft1-q4km": {
+    "judge_controls": "16/16",
+    "judge_model": "llama-3.3-70b-instruct",
+    "temperature": 0.3
+   }
+  },
+  "heldout_de3": {
+   "granite-h-micro-base-q4km": {
+    "judge_controls": "16/16",
+    "judge_model": "llama-3.3-70b-instruct",
+    "temperature": 0.3
+   },
+   "ibeto-de-ft1-q4km": {
+    "judge_controls": "16/16",
+    "judge_model": "llama-3.3-70b-instruct",
+    "temperature": 0.3
+   }
+  }
+ },
+ "data_v1": {
+  "train": {
+   "n": 1879,
+   "by_kind": {
+    "gender": 441,
+    "plural": 265,
+    "sentence": 447,
+    "gender_premise": 381,
+    "aux": 153,
+    "aux_premise": 141,
+    "false_friend": 51
+   },
+   "by_lang": {
+    "de": 818,
+    "en": 1061
+   },
+   "by_kind_lang": {
+    "aux|de": 50,
+    "aux|en": 103,
+    "aux_premise|de": 17,
+    "aux_premise|en": 124,
+    "false_friend|de": 12,
+    "false_friend|en": 39,
+    "gender|de": 222,
+    "gender|en": 219,
+    "gender_premise|de": 209,
+    "gender_premise|en": 172,
+    "plural|de": 103,
+    "plural|en": 162,
+    "sentence|de": 205,
+    "sentence|en": 242
+   },
+   "sentence": {
+    "n": 447,
+    "by_status": {
+     "correct": 206,
+     "error": 241
+    },
+    "by_family": {
+     "noun_article_acc": 260,
+     "noun_article_nom": 187
+    },
+    "by_family_lang_status": {
+     "noun_article_acc|de|correct": 55,
+     "noun_article_acc|de|error": 45,
+     "noun_article_acc|en|correct": 73,
+     "noun_article_acc|en|error": 87,
+     "noun_article_nom|de|correct": 44,
+     "noun_article_nom|de|error": 61,
+     "noun_article_nom|en|correct": 34,
+     "noun_article_nom|en|error": 48
+    }
+   }
+  },
+  "valid": {
+   "n": 215,
+   "by_kind": {
+    "gender": 47,
+    "gender_premise": 44,
+    "sentence": 52,
+    "plural": 29,
+    "aux_premise": 24,
+    "aux": 16,
+    "false_friend": 3
+   },
+   "by_lang": {
+    "en": 121,
+    "de": 94
+   },
+   "by_kind_lang": {
+    "aux|de": 7,
+    "aux|en": 9,
+    "aux_premise|de": 5,
+    "aux_premise|en": 19,
+    "false_friend|en": 3,
+    "gender|de": 23,
+    "gender|en": 24,
+    "gender_premise|de": 25,
+    "gender_premise|en": 19,
+    "plural|de": 8,
+    "plural|en": 21,
+    "sentence|de": 26,
+    "sentence|en": 26
+   },
+   "sentence": {
+    "n": 52,
+    "by_status": {
+     "correct": 27,
+     "error": 25
+    },
+    "by_family": {
+     "noun_article_acc": 31,
+     "noun_article_nom": 21
+    },
+    "by_family_lang_status": {
+     "noun_article_acc|de|correct": 7,
+     "noun_article_acc|de|error": 7,
+     "noun_article_acc|en|correct": 8,
+     "noun_article_acc|en|error": 9,
+     "noun_article_nom|de|correct": 7,
+     "noun_article_nom|de|error": 5,
+     "noun_article_nom|en|correct": 5,
+     "noun_article_nom|en|error": 4
+    }
+   }
+  },
+  "overlap": {
+   "split_word_overlap": [],
+   "valid_prompts_with_a_train_template": 208,
+   "valid_n": 215,
+   "registered_leakage_train": 0,
+   "registered_leakage_valid": 0,
+   "system_context_examples_with_heldout_word": 1413,
+   "system_context_heldout_words": 121,
+   "system_context_top": [
+    [
+     "mit",
+     385
+    ],
+    [
+     "mutter",
+     357
+    ],
+    [
+     "also",
+     327
+    ],
+    [
+     "tag",
+     324
+    ],
+    [
+     "katze",
+     321
+    ],
+    [
+     "frau",
+     308
+    ],
+    [
+     "werden",
+     265
+    ],
+    [
+     "tür",
+     261
+    ],
+    [
+     "für",
+     258
+    ],
+    [
+     "arbeiten",
+     248
+    ],
+    [
+     "von",
+     218
+    ],
+    [
+     "zu",
+     201
+    ],
+    [
+     "aus",
+     199
+    ],
+    [
+     "name",
+     182
+    ],
+    [
+     "dass",
+     177
+    ]
+   ]
+  },
+  "suspect_accusatives_train": [
+   {
+    "word": "Geldautomat",
+    "kind": "sentence_wrong",
+    "genitive": "Geldautomaten",
+    "user": "Stimmt dieser Satz: \"Ich finde das Geldautomat gut.\"",
+    "answer": "Fast. Richtig ist: \"Ich finde den Geldautomat gut.\" (Geldautomat ist maskulin, Akkusativ den)."
+   },
+   {
+    "word": "Student",
+    "kind": "sentence_wrong",
+    "genitive": "Studenten",
+    "user": "Is this right? \"Ich finde die Student gut.\"",
+    "answer": "Not quite. Correct is: \"Ich finde den Student gut.\" (Student is masculine, accusative den)."
+   },
+   {
+    "word": "Fahrkartenautomat",
+    "kind": "sentence_wrong",
+    "genitive": "Fahrkartenautomaten",
+    "user": "Is this right? \"Ich finde das Fahrkartenautomat gut.\"",
+    "answer": "Not quite. Correct is: \"Ich finde den Fahrkartenautomat gut.\" (Fahrkartenautomat is masculine, accusative den)."
+   },
+   {
+    "word": "Orthopäde",
+    "kind": "sentence_right",
+    "genitive": "Orthopäden",
+    "user": "Kannst du meinen Satz korrigieren? Ich finde den Orthopäde gut.",
+    "answer": "Ja, der Satz ist richtig."
+   },
+   {
+    "word": "Arbeitskollege",
+    "kind": "sentence_right",
+    "genitive": "Arbeitskollegen",
+    "user": "Any mistakes in \"Ich finde den Arbeitskollege gut.\"?",
+    "answer": "Yes, that sentence is correct."
+   },
+   {
+    "word": "Augenzeuge",
+    "kind": "sentence_right",
+    "genitive": "Augenzeugen",
+    "user": "Any mistakes in \"Ich finde den Augenzeuge gut.\"?",
+    "answer": "Yes, that sentence is correct."
+   }
+  ],
+  "suspect_accusatives_valid": [
+   {
+    "word": "Grieche",
+    "kind": "sentence_right",
+    "genitive": "Griechen",
+    "user": "Any mistakes in \"Ich finde den Grieche gut.\"?",
+    "answer": "Yes, that sentence is correct."
+   },
+   {
+    "word": "Gymnasiast",
+    "kind": "sentence_wrong",
+    "genitive": "Gymnasiasten",
+    "user": "Any mistakes in \"Ich finde die Gymnasiast gut.\"?",
+    "answer": "Not quite. Correct is: \"Ich finde den Gymnasiast gut.\" (Gymnasiast is masculine, accusative den)."
+   }
+  ],
+  "grammatical_wrong_sentences_train": [
+   {
+    "word": "Examen",
+    "user": "Is this right? \"Ich finde die Examen gut.\"",
+    "answer": "Not quite. Correct is: \"Ich finde das Examen gut.\" (Examen is neuter, accusative das)."
+   },
+   {
+    "word": "Wecker",
+    "user": "Is this right? \"Ich finde die Wecker gut.\"",
+    "answer": "Not quite. Correct is: \"Ich finde den Wecker gut.\" (Wecker is masculine, accusative den)."
+   },
+   {
+    "word": "Italiener",
+    "user": "Any mistakes in \"Ich finde die Italiener gut.\"?",
+    "answer": "Not quite. Correct is: \"Ich finde den Italiener gut.\" (Italiener is masculine, accusative den)."
+   },
+   {
+    "word": "Mietwagen",
+    "user": "Stimmt dieser Satz: \"Ich finde die Mietwagen gut.\"",
+    "answer": "Fast. Richtig ist: \"Ich finde den Mietwagen gut.\" (Mietwagen ist maskulin, Akkusativ den)."
+   },
+   {
+    "word": "Gewitter",
+    "user": "Kannst du meinen Satz korrigieren? Ich finde die Gewitter gut.",
+    "answer": "Fast. Richtig ist: \"Ich finde das Gewitter gut.\" (Gewitter ist neutral, Akkusativ das)."
+   },
+   {
+    "word": "Hintern",
+    "user": "Any mistakes in \"Ich finde die Hintern gut.\"?",
+    "answer": "Not quite. Correct is: \"Ich finde den Hintern gut.\" (Hintern is masculine, accusative den)."
+   },
+   {
+    "word": "Pflaster",
+    "user": "Is this right? \"Ich finde die Pflaster gut.\"",
+    "answer": "Not quite. Correct is: \"Ich finde das Pflaster gut.\" (Pflaster is neuter, accusative das)."
+   },
+   {
+    "word": "Partner",
+    "user": "Any mistakes in \"Ich finde die Partner gut.\"?",
+    "answer": "Not quite. Correct is: \"Ich finde den Partner gut.\" (Partner is masculine, accusative den)."
+   },
+   {
+    "word": "Hauptschüler",
+    "user": "Check my German please: Ich finde die Hauptschüler gut.",
+    "answer": "Not quite. Correct is: \"Ich finde den Hauptschüler gut.\" (Hauptschüler is masculine, accusative den)."
+   },
+   {
+    "word": "Eimer",
+    "user": "Kannst du meinen Satz korrigieren? Ich finde die Eimer gut.",
+    "answer": "Fast. Richtig ist: \"Ich finde den Eimer gut.\" (Eimer ist maskulin, Akkusativ den)."
+   },
+   {
+    "word": "Kaiser",
+    "user": "Any mistakes in \"Ich finde die Kaiser gut.\"?",
+    "answer": "Not quite. Correct is: \"Ich finde den Kaiser gut.\" (Kaiser is masculine, accusative den)."
+   }
+  ],
+  "grammatical_wrong_sentences_valid": []
+ },
+ "primary_registered": {
+  "n": 112,
+  "A": 0.6160714285714286,
+  "B": 0.6011904761904763,
+  "B_minus_A": -0.014880952380952375,
+  "se": 0.049012191590627245,
+  "ci": [
+   -0.11094484789858176,
+   0.08118294313667702
+  ],
+  "sd_diff": 0.5186962806362038,
+  "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+  "verdict_registered": "does not work (failed the registered success criterion)"
+ },
+ "strata_registered": {
+  "quoted": {
+   "n": 28,
+   "A": 0.7857142857142857,
+   "B": 0.8928571428571429,
+   "B_minus_A": 0.10714285714285714,
+   "se": 0.08917541688192156,
+   "ci": [
+    -0.06764095994570911,
+    0.28192667423142337
+   ],
+   "sd_diff": 0.4718719522601508,
+   "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+  },
+  "unquoted": {
+   "n": 28,
+   "A": 0.45238095238095244,
+   "B": 0.619047619047619,
+   "B_minus_A": 0.16666666666666666,
+   "se": 0.09468534480514965,
+   "ci": [
+    -0.01891660915142665,
+    0.35224994248475994
+   ],
+   "sd_diff": 0.501027750313655,
+   "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+  },
+  "german": {
+   "n": 28,
+   "A": 0.607142857142857,
+   "B": 0.4761904761904762,
+   "B_minus_A": -0.13095238095238096,
+   "se": 0.09126984126984126,
+   "ci": [
+    -0.3098412698412698,
+    0.047936507936507916
+   ],
+   "sd_diff": 0.4829546044006792,
+   "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+  },
+  "sentence": {
+   "n": 28,
+   "A": 0.6190476190476192,
+   "B": 0.41666666666666663,
+   "B_minus_A": -0.20238095238095238,
+   "se": 0.10335251246358494,
+   "ci": [
+    -0.4049518768095789,
+    0.00018997204767409737
+   ],
+   "sd_diff": 0.5468900907046986,
+   "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+  }
+ },
+ "regression_registered": {
+  "traps": {
+   "n": 21,
+   "A": 0.7777777777777779,
+   "B": 0.9523809523809523,
+   "B_minus_A": 0.17460317460317465,
+   "se": 0.08488725052140278,
+   "ci": [
+    0.008224163581225213,
+    0.34098218562512406
+   ],
+   "sd_diff": 0.38900225105100783,
+   "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+   "registered_regression_rule_fires": false
+  },
+  "heldout_de": {
+   "n": 13,
+   "A": 0.8205128205128204,
+   "B": 1.0,
+   "B_minus_A": 0.17948717948717954,
+   "se": 0.08108404256841997,
+   "ci": [
+    0.02056245605307641,
+    0.33841190292128265
+   ],
+   "sd_diff": 0.29235267310234303,
+   "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+   "registered_regression_rule_fires": false
+  },
+  "heldout_de2": {
+   "n": 12,
+   "A": 0.7222222222222222,
+   "B": 0.75,
+   "B_minus_A": 0.027777777777777773,
+   "se": 0.15052284485683062,
+   "ci": [
+    -0.26724699814161024,
+    0.3228025536971658
+   ],
+   "sd_diff": 0.5214264299836766,
+   "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+   "registered_regression_rule_fires": false
+  },
+  "heldout_de3": {
+   "n": 12,
+   "A": 0.8333333333333334,
+   "B": 1.0,
+   "B_minus_A": 0.16666666666666666,
+   "se": 0.1123666437438737,
+   "ci": [
+    -0.05357195507132578,
+    0.3869052884046591
+   ],
+   "sd_diff": 0.38924947208076155,
+   "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+   "registered_regression_rule_fires": false
+  }
+ },
+ "annotations": {
+  "provenance": "AI-assistant annotations: blind second labels made by the AI coding assistant that ran the study (Claude), not by a human German expert",
+  "n": 80,
+  "systems": {
+   "granite-h-micro-base-q4km": {
+    "answers": 40,
+    "unique_questions": 35,
+    "tp": 23,
+    "fn": 0,
+    "tn": 17,
+    "fp": 0,
+    "agreement": 1.0,
+    "agreement_exact_95": [
+     0.9119026971211976,
+     1.0
+    ],
+    "kappa": 1.0,
+    "tpr": 1.0,
+    "tpr_denominator": 23,
+    "tpr_exact_95": [
+     0.8518148710847757,
+     1.0
+    ],
+    "tnr": 1.0,
+    "tnr_denominator": 17,
+    "tnr_exact_95": [
+     0.8049356770309068,
+     1.0
+    ],
+    "judge_pass_rate": 0.6160714285714286,
+    "rogan_gladen_exploratory": 0.6160714285714286
+   },
+   "ibeto-de-ft1-q4km": {
+    "answers": 40,
+    "unique_questions": 35,
+    "tp": 23,
+    "fn": 1,
+    "tn": 12,
+    "fp": 4,
+    "agreement": 0.875,
+    "agreement_exact_95": [
+     0.7319670826382796,
+     0.9581403738613832
+    ],
+    "kappa": 0.7311827956989247,
+    "tpr": 0.9583333333333334,
+    "tpr_denominator": 24,
+    "tpr_exact_95": [
+     0.7887983165430268,
+     0.9989456475545302
+    ],
+    "tnr": 0.75,
+    "tnr_denominator": 16,
+    "tnr_exact_95": [
+     0.4762291801038724,
+     0.9273379617471178
+    ],
+    "judge_pass_rate": 0.6011904761904763,
+    "rogan_gladen_exploratory": 0.4957983193277311
+   }
+  }
+ },
+ "planning": {
+  "sd_diff_observed": 0.5186962806362038,
+  "delta": 0.1,
+  "required_n_80pct": 212,
+  "min_detectable_difference_at_n112": 0.13731255596030129,
+  "label": "planning sensitivity for a future design; not observed power"
+ },
+ "parity": {
+  "artifact": "llm-finetuning/data/export_parity_lr1e-5_it550.json",
+  "recorded_for": {
+   "variant": "lr 1e-5",
+   "iteration": 550
+  },
+  "selected": {
+   "variant": "lr 5e-5",
+   "iteration": 850,
+   "adapter_sha256": "a3dcef34bfa1b81a152e0446bab96d54d34abf45925b793c6534f2f64d0268cc",
+   "gguf_q4_sha256": "938de4d8ec928d138f49e4af457b81b4f249c2b740e4ccc069ac53c19bbf0a76"
+  },
+  "identity_fields_in_artifact": {
+   "adapter_sha256": null,
+   "gguf_sha256": null,
+   "base_sha256": null,
+   "prompt_set_sha256": null
+  },
+  "status": "not verified",
+  "reason": "the stored parity check was run on lr 1e-5 / it 550, not on the selected lr 5e-5 / it 850, and the artefact records no model identities; absence of metadata does not count as a match"
+ }
+}

@@ -52,3 +52,18 @@ uv run python scripts/bench_correctness.py --models granite-h-micro-base-q4km,ib
   --set <set> --pack ~/ibeto-data/packs/de.pack.sqlite --system app --temperature 0.3 --n 3 \
   --judge llama-3.3-70b-instruct --quiet --out docs/research/data/ft1_<set>_2026-11-28.json
 ```
+
+## Clarifications appended 2026-11-28, after set 4 was run (not known before the evaluation)
+
+- **Data v1 content** (replayed by `scripts/audit_ft1.py`): 0 auxiliary learner sentences in train
+  and validation; all 447 training sentences are noun frames (260 accusative, 187 nominative).
+  8 sentences taught as correct copy the lemma into the accusative (*den Student*); 11 "wrong"
+  training sentences are grammatical plurals (*die Wecker*). See `ERRATUM_2026-11-28.md`.
+- **Export parity above was on lr 1e-5 / it 550, not on the selected lr 5e-5 / it 850**, and the
+  artefact records no identities. Selected-checkpoint development parity with identities:
+  `data/export_parity_lr5e-5_it850_dev_2026-11-28.json` (`scripts/export_parity.py run`).
+- **Training runtime ≠ evaluated model** (found later on 2026-11-28): mlx-lm 0.32.2 built Granite 4.0 H
+  with Mamba `time_step_limit` (0.001, 100); the reference and llama.cpp use (0, ∞). Both variants
+  above were trained, validated and selected on that forward pass; 83 % of the examples exceed the
+  ~512 tokens where it diverges. See `ERRATUM_2026-11-28.md` item 6b and
+  `data/runtime_fidelity_base_2026-11-28.json`.

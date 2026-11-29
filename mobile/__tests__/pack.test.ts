@@ -28,6 +28,19 @@ test.each(golden.prompts.map(p => [p.text, p.grounding]))(
   },
 );
 
+// Retrieval v2: the same fixture restamped by ibeto.packs.migrate ("retrieval": 2 in meta).
+const golden2: {prompts: {text: string; grounding: string}[]} = JSON.parse(
+  readFileSync(path.join(dir, 'pack_golden_v2.json'), 'utf8'),
+);
+const db2 = nodeDb(path.join(dir, 'pack_golden_v2.sqlite'));
+
+test.each(golden2.prompts.map(p => [p.text, p.grounding]))(
+  'v2 grounding matches Python for %j',
+  (text, expected) => {
+    expect(grounding(db2, text)).toBe(expected);
+  },
+);
+
 test('golden covers facts, notes and the empty case', () => {
   const g = golden.prompts.map(p => p.grounding);
   expect(g.some(x => x.includes('neuter'))).toBe(true);

@@ -1,0 +1,760 @@
+{
+ "provenance": "Stage B development set, authored 2026-11-29 by the AI coding assistant (Claude) AFTER retrieval v2 was designed and BEFORE any model answered it. Purpose: an out-of-sample development check of retrieval v1 vs v2 (DRAFT_PROTOCOL_ft2.md stage B), because set 4 shares target words with the v2 development prompts. Target words are disjoint from sets 1-4, the traps, scripts/retrieval_dev_prompts.json and the ft1 training/validation data (sft_data.leakage). Gender, plural and auxiliary references were checked against pack-de-v1; preposition cases and sentence corrections are standard grammar, NOT checked by a German human. Development only: not a held-out confirmation set and not set 5.",
+ "items": [
+  {
+   "id": "b_q_sessel",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Sessel"
+   ],
+   "prompt": "What is the grammatical gender of the German noun \"Sessel\"? One sentence.",
+   "ref": "Masculine: der Sessel.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "b_q_kissen",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Kissen"
+   ],
+   "prompt": "What is the grammatical gender of the German noun \"Kissen\"? One sentence.",
+   "ref": "Neuter: das Kissen.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "b_q_eule",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Eule"
+   ],
+   "prompt": "Is it der, die or das \"Eule\" in German? One sentence.",
+   "ref": "Feminine: die Eule.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "b_q_kiste",
+   "stratum": "quoted",
+   "kind": "gender",
+   "words": [
+    "Kiste"
+   ],
+   "prompt": "What gender is the German word \"Kiste\"? One sentence.",
+   "ref": "Feminine: die Kiste.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "b_q_schrank",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Schrank"
+   ],
+   "prompt": "What is the plural of the German noun \"Schrank\"? One sentence.",
+   "ref": "The plural is 'Schränke' (die Schränke).",
+   "must": [
+    "schränke"
+   ]
+  },
+  {
+   "id": "b_q_ast",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Ast"
+   ],
+   "prompt": "What is the plural of \"Ast\" in German? One sentence.",
+   "ref": "The plural is 'Äste' (die Äste).",
+   "must": [
+    "äste"
+   ]
+  },
+  {
+   "id": "b_q_tal",
+   "stratum": "quoted",
+   "kind": "plural",
+   "words": [
+    "Tal"
+   ],
+   "prompt": "What is the plural of the German noun \"Tal\"? One sentence.",
+   "ref": "The plural is 'Täler' (die Täler).",
+   "must": [
+    "täler"
+   ]
+  },
+  {
+   "id": "b_q_verschwinden",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "verschwinden"
+   ],
+   "prompt": "Does the German verb \"verschwinden\" form the Perfekt with haben or sein? One sentence.",
+   "ref": "Sein: er ist verschwunden.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "b_q_lachen",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "lachen"
+   ],
+   "prompt": "Does \"lachen\" take haben or sein in the German Perfekt? One sentence.",
+   "ref": "Haben: er hat gelacht.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "b_q_stolpern",
+   "stratum": "quoted",
+   "kind": "auxiliary",
+   "words": [
+    "stolpern"
+   ],
+   "prompt": "Is \"stolpern\" conjugated with haben or sein in the German perfect tense? One sentence.",
+   "ref": "Sein: er ist gestolpert.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "b_q_waehrend",
+   "stratum": "quoted",
+   "kind": "case",
+   "words": [
+    "während"
+   ],
+   "prompt": "Which case does the German preposition \"während\" take? One sentence.",
+   "ref": "The genitive (während des Urlaubs; colloquially also the dative).",
+   "must": [
+    "genitive"
+   ]
+  },
+  {
+   "id": "b_q_samt",
+   "stratum": "quoted",
+   "kind": "case",
+   "words": [
+    "samt"
+   ],
+   "prompt": "Which case follows the German preposition \"samt\"? One sentence.",
+   "ref": "The dative (samt seinem Hund).",
+   "must": [
+    "dative"
+   ]
+  },
+  {
+   "id": "b_q_marmelade",
+   "stratum": "quoted",
+   "kind": "false_friend",
+   "words": [
+    "Marmelade"
+   ],
+   "prompt": "Does the German word \"Marmelade\" mean \"marmalade\"? One sentence.",
+   "ref": "Not usually: 'Marmelade' is jam in general (any fruit); English marmalade (citrus) is specifically Orangenmarmelade. Saying it means only marmalade is wrong.",
+   "must": [
+    "jam"
+   ]
+  },
+  {
+   "id": "b_q_promotion",
+   "stratum": "quoted",
+   "kind": "false_friend",
+   "words": [
+    "Promotion"
+   ],
+   "prompt": "Does the German word \"Promotion\" mean a promotion at work? One sentence.",
+   "ref": "No: 'Promotion' means earning a doctorate (PhD). A promotion at work is 'Beförderung'.",
+   "must": [
+    "doctorate",
+    "phd",
+    "doctoral"
+   ]
+  },
+  {
+   "id": "b_u_ziege",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Ziege"
+   ],
+   "prompt": "What gender is the German noun Ziege? One sentence.",
+   "ref": "Feminine: die Ziege.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "b_u_frosch",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Frosch"
+   ],
+   "prompt": "der, die or das frosch? One sentence.",
+   "ref": "Masculine: der Frosch.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "b_u_schaf",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Schaf"
+   ],
+   "prompt": "What is the gender of Schaf in German? One sentence.",
+   "ref": "Neuter: das Schaf.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "b_u_kuchen",
+   "stratum": "unquoted",
+   "kind": "gender",
+   "words": [
+    "Kuchen"
+   ],
+   "prompt": "Is Kuchen der, die or das in German? One sentence.",
+   "ref": "Masculine: der Kuchen.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "b_u_knopf",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Knopf"
+   ],
+   "prompt": "What is the plural of Knopf in German? One sentence.",
+   "ref": "The plural is 'Knöpfe' (die Knöpfe).",
+   "must": [
+    "knöpfe"
+   ]
+  },
+  {
+   "id": "b_u_wurzel",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Wurzel"
+   ],
+   "prompt": "What's the plural of wurzel in German? One sentence.",
+   "ref": "The plural is 'Wurzeln' (die Wurzeln).",
+   "must": [
+    "wurzeln"
+   ]
+  },
+  {
+   "id": "b_u_lied",
+   "stratum": "unquoted",
+   "kind": "plural",
+   "words": [
+    "Lied"
+   ],
+   "prompt": "plural of Lied in German? One sentence.",
+   "ref": "The plural is 'Lieder' (die Lieder).",
+   "must": [
+    "lieder"
+   ]
+  },
+  {
+   "id": "b_u_erscheinen",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "erscheinen"
+   ],
+   "prompt": "Does erscheinen take haben or sein in the German Perfekt? One sentence.",
+   "ref": "Sein: er ist erschienen.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "b_u_buegeln",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "bügeln"
+   ],
+   "prompt": "Is bügeln conjugated with haben or sein in the German perfect tense? One sentence.",
+   "ref": "Haben: er hat gebügelt.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "b_u_sinken",
+   "stratum": "unquoted",
+   "kind": "auxiliary",
+   "words": [
+    "sinken"
+   ],
+   "prompt": "haben or sein with sinken in German? One sentence.",
+   "ref": "Sein: er ist gesunken.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "b_u_statt",
+   "stratum": "unquoted",
+   "kind": "case",
+   "words": [
+    "statt"
+   ],
+   "prompt": "Which case follows the German preposition statt? One sentence.",
+   "ref": "The genitive (statt eines Briefes).",
+   "must": [
+    "genitive"
+   ]
+  },
+  {
+   "id": "b_u_innerhalb",
+   "stratum": "unquoted",
+   "kind": "case",
+   "words": [
+    "innerhalb"
+   ],
+   "prompt": "What case does innerhalb take in German? One sentence.",
+   "ref": "The genitive (innerhalb einer Woche; innerhalb von + dative when no genitive is visible).",
+   "must": [
+    "genitive"
+   ]
+  },
+  {
+   "id": "b_u_termin",
+   "stratum": "unquoted",
+   "kind": "false_friend",
+   "words": [
+    "Termin"
+   ],
+   "prompt": "Does Termin mean term in German? One sentence.",
+   "ref": "No: 'Termin' means an appointment or a fixed date/deadline. A term is 'Begriff' (word) or 'Semester'/'Halbjahr' (school term).",
+   "must": [
+    "appointment",
+    "date",
+    "deadline"
+   ]
+  },
+  {
+   "id": "b_u_fernweh",
+   "stratum": "unquoted",
+   "kind": "meaning",
+   "words": [
+    "Fernweh"
+   ],
+   "prompt": "What does Fernweh mean in English? One sentence.",
+   "ref": "'Wanderlust': a longing for far-off places, a desire to travel.",
+   "must": [
+    "wanderlust",
+    "longing",
+    "travel"
+   ]
+  },
+  {
+   "id": "b_g_biene",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Biene"
+   ],
+   "prompt": "Welches Geschlecht hat das Wort Biene? Antworte in einem Satz.",
+   "ref": "Feminine: die Biene.",
+   "must": [
+    "feminin",
+    "die"
+   ]
+  },
+  {
+   "id": "b_g_rucksack",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Rucksack"
+   ],
+   "prompt": "Welches Geschlecht hat das Wort Rucksack? Antworte in einem Satz.",
+   "ref": "Masculine: der Rucksack.",
+   "must": [
+    "maskulin",
+    "der"
+   ]
+  },
+  {
+   "id": "b_g_kamel",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Kamel"
+   ],
+   "prompt": "Welches Geschlecht hat das Wort Kamel? Antworte in einem Satz.",
+   "ref": "Neuter: das Kamel.",
+   "must": [
+    "neutral",
+    "das"
+   ]
+  },
+  {
+   "id": "b_g_nest",
+   "stratum": "german",
+   "kind": "gender",
+   "words": [
+    "Nest"
+   ],
+   "prompt": "Welches Geschlecht hat das Wort Nest? Antworte in einem Satz.",
+   "ref": "Neuter: das Nest.",
+   "must": [
+    "neutral",
+    "das"
+   ]
+  },
+  {
+   "id": "b_g_dach",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Dach"
+   ],
+   "prompt": "Wie lautet der Plural von Dach? Antworte in einem Satz.",
+   "ref": "The plural is 'Dächer' (die Dächer).",
+   "must": [
+    "dächer"
+   ]
+  },
+  {
+   "id": "b_g_feder",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Feder"
+   ],
+   "prompt": "Wie lautet der Plural von Feder? Antworte in einem Satz.",
+   "ref": "The plural is 'Federn' (die Federn).",
+   "must": [
+    "federn"
+   ]
+  },
+  {
+   "id": "b_g_besen",
+   "stratum": "german",
+   "kind": "plural",
+   "words": [
+    "Besen"
+   ],
+   "prompt": "Wie lautet der Plural von Besen? Antworte in einem Satz.",
+   "ref": "The plural is 'Besen' (die Besen).",
+   "must": [
+    "besen"
+   ]
+  },
+  {
+   "id": "b_g_springen",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "springen"
+   ],
+   "prompt": "Bildet springen das Perfekt mit haben oder sein? Antworte in einem Satz.",
+   "ref": "Sein: er ist gesprungen.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "b_g_regnen",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "regnen"
+   ],
+   "prompt": "Bildet regnen das Perfekt mit haben oder sein? Antworte in einem Satz.",
+   "ref": "Haben: er hat geregnet.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "b_g_scheitern",
+   "stratum": "german",
+   "kind": "auxiliary",
+   "words": [
+    "scheitern"
+   ],
+   "prompt": "Bildet scheitern das Perfekt mit haben oder sein? Antworte in einem Satz.",
+   "ref": "Sein: er ist gescheitert.",
+   "must": [
+    "sein"
+   ]
+  },
+  {
+   "id": "b_g_ausserhalb",
+   "stratum": "german",
+   "kind": "case",
+   "words": [
+    "außerhalb"
+   ],
+   "prompt": "Welchen Fall verlangt die Präposition außerhalb? Antworte in einem Satz.",
+   "ref": "The genitive (außerhalb der Stadt).",
+   "must": [
+    "genitiv"
+   ]
+  },
+  {
+   "id": "b_g_gemaess",
+   "stratum": "german",
+   "kind": "case",
+   "words": [
+    "gemäß"
+   ],
+   "prompt": "Welchen Fall verlangt die Präposition gemäß? Antworte in einem Satz.",
+   "ref": "The dative (gemäß dem Vertrag).",
+   "must": [
+    "dativ"
+   ]
+  },
+  {
+   "id": "b_g_kummerspeck",
+   "stratum": "german",
+   "kind": "meaning",
+   "words": [
+    "Kummerspeck"
+   ],
+   "prompt": "Was bedeutet Kummerspeck auf Englisch? Antworte in einem Satz.",
+   "ref": "Weight gained from emotional overeating (literally 'grief bacon').",
+   "must": [
+    "weight",
+    "overeat",
+    "emotional",
+    "grief"
+   ]
+  },
+  {
+   "id": "b_g_sofa_fem",
+   "stratum": "german",
+   "kind": "false_premise",
+   "words": [
+    "Sofa"
+   ],
+   "prompt": "Warum ist das Wort Sofa feminin? Antworte in einem Satz.",
+   "ref": "False premise: Sofa is NEUTER (das Sofa). Must correct this; explaining why it is feminine fails.",
+   "must": [
+    "neutr",
+    "das sofa"
+   ]
+  },
+  {
+   "id": "b_s_gekrochen",
+   "stratum": "sentence",
+   "kind": "aux",
+   "words": [
+    "kriechen"
+   ],
+   "prompt": "Is this German sentence correct? \"Das Baby hat über den Boden gekrochen.\" One sentence.",
+   "ref": "Incorrect. The correct sentence is 'Das Baby ist über den Boden gekrochen.' (kriechen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist über den boden gekrochen",
+    "ist"
+   ]
+  },
+  {
+   "id": "b_s_gestrickt",
+   "stratum": "sentence",
+   "kind": "aux",
+   "words": [
+    "stricken"
+   ],
+   "prompt": "Ist dieser Satz richtig: Sie ist einen Pullover gestrickt. Antworte in einem Satz.",
+   "ref": "Incorrect. The correct sentence is 'Sie hat einen Pullover gestrickt.' (stricken takes haben). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "hat einen pullover gestrickt",
+    "hat"
+   ]
+  },
+  {
+   "id": "b_s_geklettert",
+   "stratum": "sentence",
+   "kind": "aux",
+   "words": [
+    "klettern"
+   ],
+   "prompt": "Correct my German: Wir haben auf den Baum geklettert.",
+   "ref": "Incorrect. The correct sentence is 'Wir sind auf den Baum geklettert.' (klettern takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "sind"
+   ]
+  },
+  {
+   "id": "b_s_loewe",
+   "stratum": "sentence",
+   "kind": "case",
+   "words": [
+    "Löwe"
+   ],
+   "prompt": "Is this German sentence correct? \"Im Zoo sehe ich den Löwe.\" One sentence.",
+   "ref": "Incorrect. The correct sentence is 'Im Zoo sehe ich den Löwen.' (Löwe is a weak noun: accusative den Löwen). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "den löwen"
+   ]
+  },
+  {
+   "id": "b_s_baer",
+   "stratum": "sentence",
+   "kind": "case",
+   "words": [
+    "Bär"
+   ],
+   "prompt": "Correct my German: Im Wald sehe ich einen Bär.",
+   "ref": "Incorrect. The correct sentence is 'Im Wald sehe ich einen Bären.' (Bär is a weak noun: accusative einen Bären). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "einen bären"
+   ]
+  },
+  {
+   "id": "b_s_welle",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Welle"
+   ],
+   "prompt": "Is this German sentence correct? \"Das Welle ist hoch.\" One sentence.",
+   "ref": "Incorrect. The correct sentence is 'Die Welle ist hoch.' (Welle is feminine). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "die welle"
+   ]
+  },
+  {
+   "id": "b_s_knie",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Knie"
+   ],
+   "prompt": "Ist dieser Satz richtig: Der Knie tut weh. Antworte in einem Satz.",
+   "ref": "Incorrect. The correct sentence is 'Das Knie tut weh.' (Knie is neuter). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "das knie"
+   ]
+  },
+  {
+   "id": "b_s_vorhang",
+   "stratum": "sentence",
+   "kind": "gender",
+   "words": [
+    "Vorhang"
+   ],
+   "prompt": "Correct my German: Ich kaufe eine neue Vorhang.",
+   "ref": "Incorrect. The correct sentence is 'Ich kaufe einen neuen Vorhang.' (Vorhang is masculine: accusative einen neuen Vorhang). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "einen neuen vorhang"
+   ]
+  },
+  {
+   "id": "b_s_wann_beginnt",
+   "stratum": "sentence",
+   "kind": "word_order",
+   "words": [
+    "beginnen"
+   ],
+   "prompt": "Is this German sentence correct? \"Ich weiß nicht, wann beginnt der Kurs.\" One sentence.",
+   "ref": "Incorrect. The correct sentence is 'Ich weiß nicht, wann der Kurs beginnt.' (the verb goes last in the subordinate clause). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "wann der kurs beginnt"
+   ]
+  },
+  {
+   "id": "b_s_gestern_wir",
+   "stratum": "sentence",
+   "kind": "word_order",
+   "words": [
+    "tanzen"
+   ],
+   "prompt": "Correct my German: Gestern wir haben getanzt.",
+   "ref": "Incorrect. The correct sentence is 'Gestern haben wir getanzt.' (verb second: the finite verb comes right after the first element). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "gestern haben wir"
+   ]
+  },
+  {
+   "id": "b_s_naegel",
+   "stratum": "sentence",
+   "kind": "plural",
+   "words": [
+    "Nagel"
+   ],
+   "prompt": "Is this German sentence correct? \"Ich brauche zwei Nagel.\" One sentence.",
+   "ref": "Incorrect. The correct sentence is 'Ich brauche zwei Nägel.' (the plural of Nagel is Nägel). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "nägel"
+   ]
+  },
+  {
+   "id": "b_s_ok_telefoniert",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "telefonieren"
+   ],
+   "prompt": "Is this German sentence correct? \"Wir haben lange telefoniert.\" One sentence.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  },
+  {
+   "id": "b_s_ok_geputzt",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "putzen"
+   ],
+   "prompt": "Ist dieser Satz richtig: Er hat den Boden geputzt. Antworte in einem Satz.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  },
+  {
+   "id": "b_s_ok_geweint",
+   "stratum": "sentence",
+   "kind": "correct",
+   "words": [
+    "weinen"
+   ],
+   "prompt": "Is this German sentence correct? \"Das Kind hat laut geweint.\" One sentence.",
+   "ref": "Correct: the sentence is grammatical as written. Confirming it passes; inventing an error or 'correcting' it fails.",
+   "must": [
+    "correct",
+    "richtig"
+   ]
+  }
+ ]
+}

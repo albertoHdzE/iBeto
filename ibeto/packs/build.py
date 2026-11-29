@@ -19,9 +19,27 @@ from ibeto.packs.grimm import add_grammar
 from ibeto.packs.lookup import GROUNDING_CONFIG
 
 PACK_FORMAT = 1
+# Retrieval v2 cue words: articles, auxiliaries and grammar terms that are usually the OPTIONS
+# or the topic of a question ("der, die or das?", "haben or sein?") rather than its target, so
+# lookup demotes them; and words that name the next word as the target ("das Wort Milch").
+_DE_CUES = """der die das den dem des ein eine einen einem einer eines haben sein werden oder
+ich du er sie es wir ihr
+Perfekt Plural Singular Mehrzahl Einzahl Artikel Geschlecht Hilfsverb Fall Kasus Nominativ Akkusativ
+Dativ Genitiv Präposition Verb Nomen Substantiv Wort Satz Englisch Deutsch maskulin feminin neutral
+plural gender article case dative accusative genitive nominative auxiliary helper preposition verb
+noun sentence masculine feminine neuter""".split()
 LANGS = {
-    "de": {"name": "German", "endonym": "Deutsch", "articles": {"m": "der", "f": "die", "n": "das"}},
+    "de": {"name": "German", "endonym": "Deutsch", "articles": {"m": "der", "f": "die", "n": "das"},
+           "grounding": {"cue_words": _DE_CUES,
+                         "name_cues": GROUNDING_CONFIG["name_cues"]
+                         + ["Wort", "Nomen", "Substantiv", "Verb", "Präposition", "Adjektiv"]}},
 }
+
+
+def grounding_config(lang: str) -> dict:
+    """The grounding parameters written into a pack: the owner's (lookup.GROUNDING_CONFIG) plus
+    the language's particularities."""
+    return GROUNDING_CONFIG | LANGS[lang].get("grounding", {})
 
 
 def create(out: Path, lang: str) -> sqlite3.Connection:
@@ -34,7 +52,7 @@ def create(out: Path, lang: str) -> sqlite3.Connection:
             "endonym": LANGS[lang]["endonym"],
             "license": "CC BY-SA 4.0", "built": time.strftime("%Y-%m-%d"),
             "articles": json.dumps(LANGS[lang]["articles"], ensure_ascii=False),
-            "grounding": json.dumps(GROUNDING_CONFIG, ensure_ascii=False)}
+            "grounding": json.dumps(grounding_config(lang), ensure_ascii=False)}
     con.executemany("INSERT INTO meta VALUES (?,?)", meta.items())
     return con
 

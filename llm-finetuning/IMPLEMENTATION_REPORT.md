@@ -1,0 +1,717 @@
+# Implementation report: repair of the ft1 data and evaluation pipeline
+
+**Date:** 2026-11-28 (updated the same evening after an independent review, §11, and the
+runtime-fidelity finding, §12). **Branch:** `on-device-models` at `2415c92`, with **uncommitted** working-tree
+changes (nothing was committed or pushed). **Implemented by:** Claude (AI coding assistant), from
+[CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md) and [REVIEW_RESPONSE.md](REVIEW_RESPONSE.md).
+
+**Not done, by instruction:** no training, no DPO, no new confirmatory evaluation, no model downloads,
+no deployment, no pack release. The only inference run was the selected-checkpoint **development**
+parity check (Task 5), which the handoff permits because every artefact and runtime was already
+local. Code discovery used file search (grep/read), not the codebase-memory MCP graph.
+
+## 1. Status by task
+
+| task | status | evidence |
+|---|---|---|
+| 1. Reproducible audit | **complete** | `audit_ft1.py --check-anchors`: **31/31 anchors reproduced**; 11 tests |
+| 2. Coverage gates, morphology | **partial**: the gates and the morphology fix are done; **data v2 does not meet its specification** | real-pack build exits 1: verb-auxiliary cells empty until a German reviewer approves verb frames (§5) |
+| 3. Retrieval v2, Python + phone | **complete in code**; **not deployed**: needs a migrated pack release | target recall 0.589 → 0.940 on development questions; Python/TS parity 876/876 jest (§4) |
+| 4. Task-completion judge rubric | **complete (wiring)**; the rubric's accuracy is **not validated** | 9 fake-backend tests; legacy rubric byte-identical to HEAD (§6) |
+| 5. Parity on selected artefacts | **complete for identities**; **cause of the divergence found** (§12) | all 4 identities match; MLX ≠ GGUF because mlx-lm's Mamba clamp differs from the reference; llama.cpp matches the reference |
+| 6. Public account corrected | **complete** | erratum, brief, README, RUNS, data README, 4 notebook builders, notebooks re-executed; MERLIN licence verified; draft protocol |
+
+## 2. Files changed and what each establishes
+
+**Audit (Task 1)**
+- `ibeto/eval/audit.py` (new): an offline audit library.
+  - Strict JSON loading refuses duplicate keys (`json.load` silently keeps the last one).
+  - Legacy sentence examples are classified from the frame found in the user turn **and**
+    agreement with the example's own word or verb entry; otherwise they count as `unknown`.
+  - Coverage by kind × language × family × status.
+  - Overlap is split into split-word overlap, the registered leakage, and system-context overlap
+    (reported separately, as the registration exempts it).
+  - Completeness checks raise `AuditError` on missing or extra ids, wrong answer counts, missing
+    judgments, invalid verdicts or unequal A/B coverage.
+  - The registered paired estimator, aligned by question id.
+  - Annotation tables with denominators, exact intervals and an exploratory Rogan–Gladen rate.
+  - Two morphology screens: lemma-copied accusatives, and "wrong" sentences that are grammatical
+    plurals.
+- `ibeto/eval/metrics.py`: adds `required_n` (the inverse of `min_detectable_difference`) and
+  `exact_binomial_interval` (Clopper–Pearson, by bisection; checked against the textbook 5/10
+  interval).
+- `llm-finetuning/scripts/audit_ft1.py` (new): the study-specific CLI. It writes
+  `data/audit_ft1.json` with source sha256, hashes local artefacts (paths written as `~`), and exits
+  1 on an anchor mismatch or 2 on invalid input.
+- `tests/test_audit.py` (new): shuffled ids, five kinds of incomplete or invalid runs, duplicate
+  keys, unequal coverage, known calculations, classification needing evidence, both screens, and a
+  saved-artefact replay.
+
+**Data generation (Task 2)**
+- `ibeto/finetune/sft_data.py`:
+  - The module docstring no longer claims that templated targets cannot be wrong.
+  - `Ledger` records attempted, retained and rejected examples, with stage, reason and cell.
+  - Every example carries `family`, `status`, `lemma`, `template` (question and answer template
+    ids), `frame` and `form`.
+  - `accusative_singular()` returns a source-backed form or skips with a reason.
+  - `is_plural_form()` checks plurals across all nouns.
+  - `frame_ok()` is a valency screen; verb sentences become `verb_sentences()`, which yields one
+    error and one correct sentence per verb.
+  - `build(words=…)` makes fixtures possible without the course tables.
+  - Legacy v1 files stay readable (the audit classifies them).
+- `ibeto/finetune/coverage.py` (new): spec `sft-coverage-v2 (2026-11-28)` with 18 required cells.
+  - Required: 5 fact kinds × 2 languages, plus {noun_article, verb_aux} × {en, de} × {error,
+    correct}. False friends are reported but not gated.
+  - Two levels: `smoke` (≥1 per cell per split) and `quality` (train ≥25, valid ≥3). The minima
+    were written before data v2 was first generated and are provisional development requirements,
+    not validated sufficiency thresholds.
+- `scripts/make_sft_data.py`: always writes `build_report.json` (provenance, ledger, coverage after
+  all filters, per split). It writes train/valid only if the gate passes, otherwise exits 1, and
+  refuses to overwrite existing data.
+- `tests/test_sft_data.py`: weak, strong, feminine, unbacked and ambiguous accusatives; plural traps
+  including another lemma's plural; the missing-auxiliary gate failure (v1 retrieval); a complete
+  synthetic fixture end to end at both levels. No local pack needed.
+
+**Retrieval (Task 3)**
+- `ibeto/packs/lookup.py`: retrieval v2 behind `"retrieval": 2` in the pack's own grounding
+  config; a pack without the key behaves exactly as v1. Mechanisms:
+  - tiered `pick_words`: quoted → named by a cue ("das Wort X") → non-ASCII, capitalised nouns and
+    pack-language segments → lowercase nouns, verbs, prepositions and participles in English text,
+    only when the message is about the language;
+  - cue and option words are demoted, not forbidden;
+  - finite verb forms are never unquoted targets;
+  - form-of links are followed to the lemma;
+  - lowercase case variants show both readings;
+  - entries are deduplicated by id;
+  - a `max_facts` budget.
+  - Every lookup is indexed and bounded (at most 4 queries per word); there is no fuzzy matching
+    and no new dependency.
+- `ibeto/packs/build.py`: `grounding_config(lang)` = owner config + the language's cue words.
+- `ibeto/packs/migrate.py` (new): the explicit migration path. It restamps the grounding meta of a
+  **copy** (refusing in place) and records the source hash.
+- `mobile/src/pack.ts`: a line-by-line port of v2. It reads every parameter from pack meta and
+  keeps v1 when the key is absent.
+- `tests/test_packs.py`:
+  - Fixture extraction now includes form-of lemmas.
+  - A v2 golden is generated from the same fixture restamped by `migrate`: 515 prompts, covering
+    spent sets 1–4, the constructed dev prompts and distractor/multilingual/ambiguity prompts.
+  - 7 v2 unit tests.
+- `mobile/__tests__/pack.test.ts` (v2 golden added). New fixtures:
+  `pack_golden_v2.{json,sqlite}`. `pack_golden.sqlite` was regenerated with the lemma closure.
+- `scripts/eval_retrieval.py`, `scripts/retrieval_dev_prompts.json` (new): before/after metrics;
+  output `docs/research/data/retrieval_v2_dev.json`.
+
+**Judge (Task 4)**
+- `scripts/bench_correctness.py`: `RUBRICS = {"legacy-v1": JUDGE_SYSTEM (unchanged), "task-v2": …}`;
+  `--rubric` defaults to legacy-v1. Also: `--language-policy reported|required`; `parse_task_v2`
+  (missing, invalid or self-inconsistent → UNPARSED); `grade(..., be=)` for injection; task-v2
+  results record the rubric version, text hash, control-set id/hash/provenance and
+  `invalid_for_confirmatory`; `--regrade` refuses to write over its input.
+- `scripts/judge_controls_task_v2.json` (new): 21 **proposed AI-authored development controls** in
+  8 contrast groups, pending German review.
+- `tests/test_judge_rubric.py` (new).
+
+**Parity (Task 5)**
+- `llm-finetuning/scripts/export_parity.py`: rewritten with explicit paths.
+  - `make-prompts` freezes rendered messages; `run` covers mlx-adapter, mlx-fused, gguf-bf16,
+    gguf-q4 (llama-server) and lmstudio-q4.
+  - It records hashes, versions and decoding settings; `--expect KEY=sha` gives verified / FAILED /
+    unverified.
+  - Exact agreement, typed-field validity and the list of disagreements for adjudication are kept
+    separate.
+  - Identities are recorded even for stages that cannot run.
+- `tests/test_export_parity.py` (new): mismatch fails without a runtime; nothing run means
+  unverified; no overwrite.
+- New artefacts: `data/parity_prompts_dev.json`, `data/export_parity_lr5e-5_it850_dev_2026-11-28.json`.
+
+**Public account (Task 6)**
+- `ERRATUM_2026-11-28.md` (new, the single owner of the corrections) and `DRAFT_PROTOCOL_ft2.md`
+  (new, a draft).
+- `REVIEW_BRIEF.md`: a dated banner plus inline **[corrected]** marks; the original text is kept.
+- `README.md`, `RUNS.md` (an appended, dated section), `data/README.md`.
+- `build_nb00/01/04/05.py`, with notebooks 00, 01, 04 and 05 rebuilt and executed.
+- `docs/content/SOURCES.md`: MERLIN licence verified (§8).
+
+## 3. Audit results
+
+All handoff anchors reproduce exactly. Selected values:
+- train/valid 1,879/215; train sentences 447 (241 error / 206 correct; 260 accusative / 187
+  nominative frames); **verb sentences 0 / 0**; German/English 818/1,061; auxiliary premises
+  17/124.
+- A 0.616071, B 0.601190, B − A −0.014881, SE 0.049012, CI [−0.110945, +0.081183]
+  (`method: normal approximation, z = 1.96`); SD 0.518696; `required_n` = 212; MDD at n = 112:
+  0.1373.
+- Annotations: A 23/0/17/0 and B 23/1/12/4 (TP/FN/TN/FP), 35 distinct questions each. Agreement
+  exact 95 % lower bound: A 0.912, B 0.732. Rogan–Gladen (exploratory, unrounded): A 0.6161,
+  B 0.4958.
+- Strata (registered method): quoted +0.107 [−0.068, +0.282], unquoted +0.167 [−0.019, +0.352],
+  german −0.131 [−0.310, +0.048], sentence −0.202 [−0.405, +0.000190].
+  - The sentence interval's upper bound is positive by 0.0002, so it does include 0.
+- Regression: traps +0.175 [+0.008, +0.341], set 1 +0.179 [+0.021, +0.338], set 2 +0.028, set 3
+  +0.167. The registered regression rule fires on none.
+- Leakage and overlap:
+  - split-word overlap 0; registered leakage 0/0;
+  - 1,407 examples have a held-out word in the exempt system context (literal overlap through
+    retrieval, not evidence of contamination);
+  - 208 of 215 validation prompts reuse a training question template with another word, so
+    validation was in-template.
+- Parity: the stored artefact is "not verified". Locally, the selected adapter and Q4 match RUNS.md;
+  the parity candidate is not the selected adapter.
+
+**Findings that differ from or add to the review** (sources: `data/audit_ft1.json`,
+`ERRATUM_2026-11-28.md`):
+1. **11 training sentences labelled wrong are grammatical plurals** (*Ich finde die Wecker gut*;
+   also *Examen, Italiener, Mietwagen, Gewitter, Hintern, Pflaster, Partner, Hauptschüler, Eimer,
+   Kaiser*). Not in the review.
+2. **Lemma-copied accusatives: 8, not 2.** 4 are in corrected answers (*Student, Geldautomat,
+   Fahrkartenautomat, Gymnasiast*) and 4 are in sentences labelled already correct (*Orthopäde,
+   Arbeitskollege, Augenzeuge, Grieche*). This is a screen on the genitive ending, pending German
+   review.
+3. **Pack ranking defect:** Wiktionary tags agent nouns (*Lehrer*) as form-of, so the pack ranks
+   them 1, and the v1 picker (rank-0 nouns only) can never pick them inside German text.
+4. **Cross-lemma plural homographs:** *der Westen* has no plural, but *die Westen* is the plural of
+   *die Weste*; a correct data-v2 number check must look at all nouns.
+5. The review's statement that "the end-to-end Q4 result remains valid for its tested configuration"
+   is supported. §7 adds that export and runtime change exactly the out-of-template answers.
+
+## 4. Retrieval before/after and parity
+
+Development diagnostics only: 20 constructed prompts and the **spent** sets; set 5 does not exist.
+Before = published `pack-de-v1` (sha `0f428e88…`, v1). After = its `migrate` copy (sha `275a33ca…`,
+v2; not published).
+
+| questions | recall before → after | all targets found | other entries / q | chars / q | ms median |
+|---|---|---|---|---|---|
+| constructed (17 with targets, 3 without) | 0.265 → 0.941 | 4 → 16 / 17 | 0.55 → 0.20 | 772 → 1,127 | 2.3 → 3.7 |
+| set 4 unquoted | 0.036 → 1.000 | 1 → 28 / 28 | 0.00 → 0.07 | 262 → 925 | 0.8 → 2.1 |
+| set 4 german | 0.714 → 1.000 | 20 → 28 / 28 | 2.71 → 0.18 | 1,926 → 1,367 | 5.0 → 5.1 |
+| set 4 sentence | 0.250 → 0.714 | 5 → 18 / 28 | 1.46 → 1.04 | 1,404 → 1,588 | 4.5 → 4.6 |
+| set 4 quoted | 1.000 → 1.000 | 28 / 28 | 0.07 → 0.14 | 1,226 → 1,244 | 2.1 → 2.3 |
+| sets 1–3 + German traps | ≈ unchanged | 38 → 37 / 39 | 0.00 → ≤0.25 | +≈15 | +0.3 |
+| **all 168** | **0.589 → 0.940** | 96 → 155 | 0.75 → 0.29 | 1,134 → 1,229 | 2.8 → 3.4 |
+
+**What the columns measure:**
+- "Recall" is the share of declared target entries whose headword line appears in the grounding.
+- "Other entries" is a **distractor proxy**: rendered entries that are not targets. Relevance was
+  not labelled, so this is not precision; some extra entries are useful (a second noun in a learner
+  sentence).
+- Times are on this Mac, for `grounding()` as a whole.
+
+**Remaining misses and distractors:**
+- **Misses:**
+  - prepositions inside German sentences are excluded by design (case questions in learner
+    sentences), as are adverbs and conjunctions in word-order sentences;
+  - *Schweiz* is a proper name, outside `unquoted_pos`;
+  - the adjective *arm* in English text is excluded by design;
+  - the one set-2 "regression" is *brave*: it is now rendered through its lemma *brav*, so the
+    quoted-word proxy counts it as missed.
+- **Distractors on English questions about German:** *hand*, *kind*, *Letter*, *Go*, *after* (English
+  homographs). They are kept visible in a test.
+- **The claim is limited:** these numbers do not show that tutoring accuracy improves. That is Stage
+  B of the draft protocol.
+
+**Python/mobile parity:**
+- `jest` passes 876/876: 361 previous tests plus 515 v2 golden prompts, byte for byte against
+  Python.
+- **The v1 golden is byte-identical** to before (all 356 outputs) after the fixture was
+  re-extracted: legacy packs keep their behaviour on both platforms.
+- Negative control: planting a two-token defect in `pack.ts` turned 65 tests red; restoring it
+  turned them green.
+
+**Changed outputs:** only under v2 packs. The published pack and the app's current pack produce
+unchanged grounding. Enabling v2 on phones requires publishing a migrated pack (a reviewer
+decision, §10).
+
+## 5. Coverage, rejections and morphology: can data v2 meet the specification?
+
+**No: not with the current sources and rules. The guarded build fails clearly; this is not repaired
+coverage.**
+
+> **Update after the review (§11):** verb sentences now also need a German reviewer's approval
+> (`ibeto/finetune/reviewed_verb_frames.json`, empty). The current build is train 3,402 / valid
+> 375, **all eight verb_aux cells EMPTY**. The 14 candidate verbs are in the build report's
+> `review_queue`. Grounding rejections are down from 186 to 76 after the segment-initial-noun fix.
+> The ledger reconciles (attempted = rejected + retained in every cell). No label disagrees with the
+> sentence content. The numbers below are the first run, kept for the record.
+
+Full-pack build on the migrated pack (`data/sft_v2_build_report_2026-11-28.json`; generated with
+the uncommitted working tree, as its provenance records): train 3,332, valid 363, **not written**.
+
+- **Quality level fails** only in the verb-auxiliary cells: train en error 8, en correct 6, de error
+  5, de correct 7 (minimum 25); valid 1 / 0 / 0 / 1 (minimum 3; two cells **empty**).
+- Every other required cell passes. The smaller cells: `gender_premise|de` 110 and `plural|de` 88
+  in train.
+- Rejections, by stage:
+
+  | stage | reason | n |
+  |---|---|---|
+  | valency | haben-verb: no source-backed object-free frame | 822 |
+  | grounding | target entry not retrieved | 186 |
+  | fact | ambiguous verb fact | 52 |
+  | fact | ambiguous noun fact | 36 |
+  | valency | first sense not intransitive | 36 |
+  | morphology | masculine accusative not source-backed (fell back to the nominative frame) | 11 |
+  | valency | a sense tagged transitive / impersonal / reflexive | 8 / 6 / 2 |
+  | leakage | held-out word or 8-gram | 3 |
+
+- **Why verb sentences are scarce:**
+  - Only 14 sein-verbs pass the valency screen, each giving 2 sentences.
+  - The screen **cannot certify valency**. *begegnen* and *folgen* pass (Wiktionary tags them
+    intransitive) although "Er ist schon begegnet" is ungrammatical, so every verb sentence is
+    marked `review: valency unverified`.
+  - Haben-verb sentences need object frames that the pack cannot verify.
+- **The gate on real data** (negative control): with v1 retrieval (the published pack) the same
+  build has all four verb cells **EMPTY**, exactly the data-v1 defect.
+- **Morphology on the real build:**
+  - The lemma-accusative screen goes from 8 to **0**; the grammatical-plural screen from 11 to
+    **0**. That needed the cross-lemma check: the first v2 run still had *die Westen*.
+  - 5 accusative sentences use source-backed inflected forms (*den Studenten, den Geldautomaten,
+    den Orthopäden, den Neffen, den Philosophen*).
+- **How to reach the specification legitimately:** human-verified sentence sources (for example
+  MERLIN target hypotheses), reviewed object frames for haben-verbs, or reviewer-approved valency
+  data. Lowering the minima or relabelling would not count. German human review of complete
+  sentences is required in any case.
+- **Morphology rules and their declared assumptions:**
+  - The accusative comes from form-of entries or the form table; a candidate counts only if the pack
+    says it is the accusative singular.
+  - A masculine lemma is used unchanged only under an explicit "strong" declension label.
+  - For feminine and neuter, accusative = nominative is used as a **declared grammatical identity**.
+  - Two different source forms count as ambiguous and are skipped.
+- Historical v1 files are unchanged (hashes in §9).
+
+## 6. Judge rubric: versions, controls, limits
+
+- `legacy-v1` = `JUDGE_SYSTEM`, sha256 prefix `974364b6ce10`. It, `JUDGE_CONTROLS`, `REF` and
+  `SETS` are verified equal to HEAD. It stays the default; ft1 result files keep their shape and are
+  never regraded in place.
+- `task-v2` must be selected explicitly. It has separate TASK / FACTS / CORRECTION / EVIDENCE fields
+  and LANGUAGE reported outside the verdict. Whether language is a pass condition is set per
+  experiment by `--language-policy`.
+- Its 21 controls (`task-v2-dev-controls-2026-11-28`) are **proposed AI-authored development
+  controls pending German-human review**, not validated gold. They contrast non-answers with
+  complete answers, false explanations with valid edits, terse with verbose equivalents, negation,
+  correct sentences, premises corrected with a new falsehood, a misdiagnosed edit, and ambiguity (*der/die
+  See*). No untouched calibration set exists yet.
+- **Limits:** the tests use a fake backend. They establish routing, prompt construction, provenance,
+  parsing and that unparsed grades never count as passes. They say **nothing about how accurately a
+  real judge applies `task-v2`**. No real judge was run with it.
+
+## 7. Selected-checkpoint parity
+
+**Status:** identities verified, behavioural parity **unresolved**.
+
+- **Identities:**
+  - adapter `a3dcef34…` = the RUNS.md selection (lr 5e-5, iteration 850);
+  - GGUF bf16 `84a51d97…` and Q4 `938de4d8…` = `exported_models.json`;
+  - the LM Studio copy is the same Q4 file (same hash).
+- **Versions:** mlx-lm 0.32.2, mlx 0.32.5, llama.cpp `0cec84f99` (local build), Python 3.12.3,
+  macOS 27.2.1 arm64.
+- **Decoding:** greedy, max 120 tokens, thinking off.
+- **Prompts:** 80 frozen development prompts: 24 v1 validation examples and set 4's `german` and
+  `sentence` strata (spent), rendered with the published pack.
+- **Exact agreement** (validation / set 4):
+
+  | stage pair | validation | set 4 |
+  |---|---|---|
+  | adapter → fused | 22/24 | 53/56 |
+  | fused → GGUF bf16 | 22/24 | **25/56** |
+  | GGUF bf16 → Q4 | 22/24 | 30/56 |
+  | Q4 llama-server → Q4 LM Studio | 22/24 | 36/56 |
+
+- **Typed-field validity:** 16/17 at every stage.
+- **Semantic adjudication:** **not performed**; 42 disagreements are listed for a German reviewer.
+  At least one is semantic: *Ich finde die Grippe gut* gets "Fast. Richtig ist: …" (MLX) against "Ja,
+  der Satz ist richtig." (all GGUF stages).
+- **Diagnostic:** llama.cpp's rendered chat template equals mlx's on the 4 prompts checked, so the
+  template is not the cause. Conversion or kernel numerics and tokenisation remain possible; token
+  ids were not compared.
+- **Missing:** none for this run. The bf16 GGUF is not registered in LM Studio, so it ran through
+  llama-server only; I did not modify the LM Studio library.
+- **Reproduce:**
+  ```bash
+  D=~/ibeto-data; uv run --group ft python llm-finetuning/scripts/export_parity.py run \
+    --prompts llm-finetuning/data/parity_prompts_dev.json --base $D/models/granite-4.0-h-micro \
+    --adapter $D/ft/de/final --fused $D/ft/de/fused-ibeto-de-ft1 \
+    --gguf-bf16 $D/ft/de/gguf/ibeto-de-ft1-bf16.gguf --gguf-q4 $D/ft/de/gguf/ibeto-de-ft1-Q4_K_M.gguf \
+    --llama-server ~/llama.cpp/build/bin/llama-server --lmstudio-q4-id ibeto-de-ft1-q4km \
+    --expect adapter=a3dcef34bfa1b81a152e0446bab96d54d34abf45925b793c6534f2f64d0268cc \
+    --expect gguf-bf16=84a51d97e16fdb8b42658dc56f029bf914189dfece007ea396c9466c337296ad \
+    --expect gguf-q4=938de4d8ec928d138f49e4af457b81b4f249c2b740e4ccc069ac53c19bbf0a76 \
+    --expect lmstudio-q4=938de4d8ec928d138f49e4af457b81b4f249c2b740e4ccc069ac53c19bbf0a76 --out <new.json>
+  ```
+  Runtimes: 38–53 s per stage. The artefact's home paths were rewritten to `~` after the run (the
+  code now does this). Later, unrun stages also record their identities; this does not affect a
+  stage that ran.
+
+**Update after the review (repeat run, `data/export_parity_lr5e-5_it850_dev_repeat_2026-11-28.json`):**
+- Every stage was run twice with `--hash-weights`. **Self-agreement is 80/80 at every stage**, and every
+  stage reproduces the first run's 80 answers exactly. The step-wise drops above are therefore real
+  differences, not run-to-run noise.
+- llama-server vs LM Studio on the **same** Q4 file still differ on 20 of 56 set-4 prompts: LM Studio
+  bundles its own llama.cpp build.
+- **Status under the stricter rule (review finding 2):** "unverified: no matching expected identity for
+  base, fused".
+  - The adapter and both GGUFs match their records.
+  - Base (combined `597f9b8b…`) and fused (`e6628f97…`) are hashed now, but no hash was ever recorded
+    for them at export time.
+  - The first run's "identities verified" status was produced by the earlier, lenient rule; that file
+    is kept as is, and this repeat run supersedes it.
+- The **cause** of the MLX/GGUF difference is in §12.
+
+## 8. Commands run and results
+
+| command | result |
+|---|---|
+| `uv run pytest -q` | **84 passed** after the review fixes (74 before them; baseline before the work: 40) |
+| `cd mobile && npx jest` | **883 passed**, 3 suites (356 v1 + 522 v2 golden prompts + 5 others; baseline 361) |
+| `npx tsc --noEmit`; `npx eslint src __tests__` | clean |
+| `ruff check` on every changed or new Python file | clean. Repo-wide, the only non-notebook finding is pre-existing `scripts/bench_models.py:124` E731 (file untouched); notebook findings are pre-existing |
+| `mypy` on the new modules (`audit`, `coverage`, `migrate`) | clean. Not run on the whole repo |
+| `audit_ft1.py --check-anchors --local-artifacts ~/ibeto-data/ft/de` | 31/31 anchors |
+| `IBETO_PACK=… IBETO_REGEN_GOLDEN=1 pytest tests/test_packs.py` | goldens regenerated through the owner tooling; v1 golden byte-identical |
+| `python -m ibeto.packs.migrate <published> /tmp/de.pack.v2.sqlite` | changed keys: cue_words, max_facts, name_cues, retrieval, unquoted_pos |
+| `eval_retrieval.py --before … --after …` | §4 |
+| `make_sft_data.py --pack /tmp/de.pack.v2.sqlite --out /tmp/sft_v2` | exit 1, coverage failure (§5) |
+| `make_sft_data.py --pack <published v1 pack> …` | exit 1, the four verb cells empty (negative control) |
+| `export_parity.py make-prompts` / `run` | §7 |
+| `build_all.py 00 01 04 05` | executed; "prose numbers not found in outputs: none" for all four |
+| MERLIN publisher page (merlin-platform.eu) | "All MERLIN data and ressources are freely accesible under a Creative Commons licence (CC BY-SA 4.0)"; registry row set to ✅ with the download handle. **Not ingested**; repackaged derivatives and model-licence questions are marked as a separate check |
+
+**Skipped:**
+- full-repo mypy;
+- rebuilding notebooks 02 and 03 (their builders are unchanged);
+- the llm-evaluation series. Its `_nb.py` badge already describes [EXPERT LABELS] as Claude's; its
+  notebooks were not changed;
+- a run of `task-v2` with a real judge (out of scope: it would regrade or evaluate).
+
+## 9. Preservation
+
+Verified by sha256 before and after (`shasum -c`). Unchanged:
+
+| file | sha256 |
+|---|---|
+| `llm-finetuning/PREREGISTRATION.md` | `74ffbade7873b3141626cbbf6952d0942b1714a9d863b57b31d70bf881038f52` |
+| `llm-finetuning/data/sft_train.jsonl.gz` | `ee2f5c2195ef564a95f28d73d5d6b60f2808fa0fe9bef090044b2fda7968b891` |
+| `llm-finetuning/data/sft_valid.jsonl.gz` | `9374d6ead934fb1cab1b6221856109a6c0940e7dc02099479835550b1291976f` |
+| `~/ibeto-data/sft/de/train.jsonl` (= RUNS.md) | `2d1c60f82a27c6331ebedb7430a64106958e2cce8d456f1f11eb383a45a68013` |
+| `~/ibeto-data/sft/de/valid.jsonl` (= RUNS.md) | `d78f0eca4bf604fe36ed67f96710471dae1fee118c3541f7d1dc2986c6d062ae` |
+| `llm-finetuning/data/labels_expert_ft1.csv` | `1afe730384d622e7cd21badb2bb1c610ed383ddca10f46f6ecda2a1267260cc7` |
+| `llm-finetuning/data/export_parity_lr1e-5_it550.json` | `d78406187c9e6c9d976ce989d4ee51aae13159a09880b69a4b7583c70d5beff2` |
+| `llm-finetuning/data/exported_models.json` | `6eb753ef6579088a9c4a81ad8b4bd8b0288fc4d92d8df8403b236d78e3e03e0c` |
+| `docs/research/data/ft1_heldout_de4_2026-11-28.json` | `66fcc4569e5d7a1fb6802ab701ff8e4b6bb3f5724d8372917f85cd29c9e8a761` |
+| `docs/research/data/ft1_heldout_de_2026-11-28.json` | `156b8f4b2c936b08e3a7e788fc2e051e8cc1df568b16806c95fe477b4db7672c` |
+| `docs/research/data/ft1_heldout_de2_2026-11-28.json` | `1e2efa3ee13de38a7ff55736522bf66aa1f30fc515871132b00df5899c7ca5ed` |
+| `docs/research/data/ft1_heldout_de3_2026-11-28.json` | `c774037e9e57dd25df28730d1c4f5b95cb313179f8acd3b5a4e897e8478fd8dc` |
+| `docs/research/data/ft1_traps_2026-11-28.json` | `d2f0c93713e79cd35ea8e58fb675331e4aed54841c7a0221fc725df64e1ee6f1` |
+| `scripts/heldout_de4.json` | `ef98957493296c988d68696319b4392d86f4e64f9a603dea369a9872b4177532` |
+| adapter_config / adapter_shapes / granite_config / training_curves | unchanged (`23dff5e5…`, `ab98598b…`, `bd828b00…`, `d113ea77…`) |
+
+- **Changed on purpose:** `RUNS.md` (one dated section appended, earlier text untouched) and
+  `data/README.md` (rows added; the parity row was annotated).
+- **Unrelated local work:** `mobile/ios/IBeto.xcodeproj/project.pbxproj` keeps its pre-existing
+  modification, unchanged (`92f1cc09…`).
+- `REVIEW_BRIEF.md` received only marked, dated corrections. `REVIEW_RESPONSE.md` and
+  `CLAUDE_HANDOFF.md` are untouched.
+- Nothing was staged, committed, reset or cleaned.
+- Local scratch outputs live in `/tmp` (the migrated pack and the data-v2 build); they are
+  reproducible with the commands above.
+
+## 10. Remaining work and decisions for the reviewer
+
+**Before any training:**
+1. Run **Stage B** (retrieval only: v1 vs v2 vs oracle evidence, same base) on development sets with
+   `task-v2`, plus human checks. If retrieval solves the targeted failures, training may not be
+   needed.
+2. **German human review:** the 21 `task-v2` controls, the 8 audit-screen hits, data-v2 sentences
+   (especially the verb frames: *begegnen* and *folgen* passed the screen), and the 42 parity
+   disagreements.
+3. Data v2 coverage: decide the verb-auxiliary sentence source (MERLIN target hypotheses, reviewed
+   object frames for haben-verbs, or reviewer-approved valency data) or drop the requirement
+   explicitly. The gate must not be weakened silently.
+4. Parity root cause: compare token ids MLX vs llama.cpp on the diverging prompts; adjudicate whether
+   the GGUF changes help or hurt.
+
+**Before shipping anything:**
+5. Product thresholds (quality, contradictions, latency, **peak memory**, size), the set-5 design and
+   size (≥240 groups as a planning floor), human raters and the frozen protocol. See the
+   "Unresolved" table in `DRAFT_PROTOCOL_ft2.md`. No values were invented.
+
+**Decisions for you:**
+- (a) Whether to publish a migrated pack (`pack-de-v1` + `migrate` → a new release) so the phone
+  gets retrieval v2. This is outward-facing; I did not do it.
+- (b) Whether `language_policy` is primary or secondary in the next experiment.
+- (c) Whether the coverage minima (25/3) are acceptable as provisional requirements.
+- (d) Whether to commit the new fixtures (≈1.3 MB `pack_golden_v2.sqlite`, ≈0.5 MB json) as they are.
+- (e) Whether the llm-evaluation series should also adopt "AI-assistant annotations" wording (a
+  shared badge change that would rebuild those notebooks).
+- (f) Whether to file the drafted mlx-lm upstream issue (§12). It is outward-facing, so it was not filed.
+- (g) How to fix the training runtime before any retrain: a model dir with an explicit
+  `time_step_limit`, or a newer mlx-lm once verified. Either way, re-measure with `compare-logprobs`.
+- (h) Who reviews the 14 queued verb frames (build report `review_queue`) and the other human-only
+  items: the task-v2 controls, the audit-screen hits and the parity disagreements.
+
+**Scratch state:** `/tmp` was cleared overnight. The migrated pack and the data-v2 build are
+reproducible with `python -m ibeto.packs.migrate` and `scripts/make_sft_data.py`. Nothing was
+committed; the working tree holds all the changes.
+
+## 11. Independent review of this implementation (2026-11-28, evening)
+
+**How it was done.** This followed the `independent-review` skill (new, at
+`~/.claude/skills/independent-review/`).
+- **Reviewer:** a **fresh instance of the same model** (Claude), so it had a clean context but the
+  same training. Its blind spots are not independent of the author's.
+- **What it was given:** the frozen artefact list (41 sha256 values), 12 numbered claims, the
+  commands and the declared unknowns. It was not given the author's reasoning, and it was told not to
+  read this report.
+- **Constraints:** read-only. It checked that `git status` was unchanged at the end; it ran no
+  inference.
+- **Verification:** each finding was then verified by the author by **running** it. Agreeing with it
+  did not count.
+
+| # | finding (reviewer) | verdict | evidence / fix |
+|---|---|---|---|
+| 1 | task-v2 parser passes an echoed template line and a PASS line followed by a contradicting FAIL line; `CORRECTION=n/a` passes on sentence tasks | **CONFIRMED** (both reproduced) | parser now requires exactly one judgment line matching the full anchored format; the task type is known per question (set-4 `sentence` stratum, `task` field in the controls); 6 attack cases added to tests |
+| 2 | `export_parity` says "verified" when only some identities were supplied | **CONFIRMED** | status now needs a matching expected identity for **every stage that ran** (base + adapter, fused, each GGUF); base/fused get combined hashes; test with a faked runtime |
+| 3 | no repeatability baseline; the fused lineage is not hashed | **CONFIRMED** | `--repeat` (self-agreement per stage) and `--hash-weights` used in the repeat run (§12) |
+| 4 | v2 "correct" verb sentences include doubtful German (*begegnet*, *gefolgt*, *ausgekommen*, *abgekommen*) | **CONFIRMED** (in the review queue) | verb frames need **German-reviewer approval** (`reviewed_verb_frames.json`, empty, needs a named reviewer and date); unapproved verbs go to `review_queue` |
+| 5 | the coverage gate trusts labels and counts duplicates | **CONFIRMED** (relabelled duplicates passed) | gate counts **unique prompts** and re-classifies sentences by content with the generator's own classifier (`sft_data.frame_family`, now the single owner, also used by the audit); any mismatch fails the gate |
+| 6 | the rejection ledger does not reconcile | **CONFIRMED** | the nominative fallback is now an *event*; valency/review rejections carry their real cell; word-level skips are separate; `reconcile()` must be all zeros or the build raises |
+| 7 | retrieval misses a capitalised noun at the start of a segment ("Haus: wie lautet die Mehrzahl?") | **CONFIRMED** (also in v1) | lowest-tier candidate when about German; ≥2 letters (the letter nouns *A*, *I* collide); Python + TS; 4 golden prompts |
+| 8 | the C5 headline hides per-set changes and no-target false positives; some "targets" are English words | **CONFIRMED** | per-set table already in §4; the distractor rise on sets 1–3 and the *Letter*/*Go* false positives are stated there; target proxy limitation stated (*brave*) |
+| 9 | a pack with no `grounding` meta silently switches to v2 in Python; the phone crashes | **CONFIRMED** | Python fallback is retrieval 1; the phone refuses such a pack with a clear error; test |
+| 10 | the audit does not replay the registered void conditions; malformed judgments raise the wrong error; annotation `sample = -1` is accepted | **CONFIRMED** | `run_conditions` (16/16 controls, judge model, temperature 0.3) checked on all 5 sets × 2 systems; shape and range checks; tests |
+| 11 | wording left uncorrected: README transfer claim; nb05 "expert"; erratum "all quoted English"; README reproduce command overwrites a tracked file | **CONFIRMED** | all fixed. Exact trap changes are now stated (*problème* and verb position improved, *actual* improved, *を* got worse); README uses `--out /tmp/…` |
+| 12 | `--regrade` hard-link bypass; `assert` skipped under `-O`; `migrate` overwrites; Python/JS tokenise "Ⅻ", "²" differently | **CONFIRMED**; the tokeniser issue is pre-existing (same at HEAD) and **not fixed** (changing it would alter v1 behaviour) | `samefile` check, refuses existing outputs and the historical results folder; `RuntimeError` instead of `assert`; `migrate` refuses an existing output |
+
+**Things the review found that my own tests missed:**
+- In fixing #1, I accidentally deleted `ask()` and `score()` from the bench. ruff caught it, and the
+  functions were restored and verified identical to HEAD. My test suite would not have caught it, so a
+  test of `ask()` was added.
+- The `max_facts` budget was covered by only 2 golden prompts. 3 were added; a planted `max_facts`
+  defect now fails 6 of them.
+
+**Limits that remain:** the reviewer could not judge German, did not see the MERLIN page, and ran no
+inference. Its "needs a human expert" list is carried into §10.
+
+## 12. Training runtime fidelity (found while closing the parity item)
+
+**Diagnosis:**
+- **Same input.** mlx and llama.cpp render the same prompt text and the **same token ids** for all 80
+  parity prompts.
+- **Confident disagreement.** At the first differing token, each runtime is confident in a different
+  token. This is not tie-breaking noise.
+- **A reference to settle it.** The user approved an ephemeral PyTorch environment
+  (`uv run --no-project --with torch …`; `pyproject.toml` unchanged), which gave the transformers
+  reference implementation in float32.
+
+Base-model next-token log-probabilities against that reference (20 prompts of 436–1,080 tokens,
+median 772, plus prefixes of 128/512/1,024 tokens). Re-measured 2026-11-29 with full provenance
+(transformers 5.13.1 / torch 2.15.0, mlx-lm 0.32.2 / mlx 0.32.5, the effective `time_step_limit` read
+from each loaded model, config and GGUF sha256) in `data/runtime_fidelity_2026-11-29/` (reduced copies:
+`compare-logprobs` on them gives the identical result as on the 127 MB raw files, checked). Medians
+are true medians (the 2026-11-28 table used the upper median, e.g. 3.215 instead of 3.121):
+
+| runtime | top-1 = ref, full | median gap, full | @128 (top-1, median) | @512 | largest |
+|---|---|---|---|---|---|
+| mlx-lm 0.32.2 bf16, default clamp (0.001, 100) — the ft1 training runtime | 16/20 | 3.121 | 20/20, 0.303 | 13/19, 0.684 | 11.926 |
+| mlx-lm 0.32.2 bf16, **model dir `-reftsl`** (config pins (0, ∞)): close to the reference, not identical (gap ≈ 2.4 × llama.cpp's) | 20/20 | 0.175 | 20/20, 0.065 | 18/19, 0.094 | 0.428 |
+| llama.cpp `0cec84f99` (local checkout HEAD on 2026-11-29; not recorded inside the artefact), bf16 GGUF `ccfac513…` (evaluation runtime) | 20/20 | 0.073 | 20/20, 0.016 | 19/19, 0.021 | 0.374 |
+
+From 2026-11-28 (`data/runtime_fidelity_base_2026-11-28.json`, summaries only, versions not recorded):
+mlx-lm float32 with the default clamp 16/20, median 2.893 — precision is not the cause.
+
+**Cause:**
+- `config.json` does not set `time_step_limit`.
+- transformers then uses (0.0, ∞), while mlx-lm's `ModelArgs` default is (0.001, 100.0).
+- Setting the reference value in the loaded mlx model removes the divergence. Float32 does not, so
+  this is an implementation difference, not precision.
+- Upstream PR #936 ("granitemoehybrid rope_parameters and time_step_limit") was closed **unmerged**
+  (checked 2026-11-29). mlx-lm 0.32.2 is the latest release, and `main` keeps the (0.001, 100.0)
+  default (§13 (f)).
+
+**Consequence:**
+- 83 % of ft1 training examples are longer than 512 tokens (median 710), so ft1 was trained,
+  validated and selected on a forward pass that differs from the evaluated model.
+- The registered A/B result stands as measured (both systems ran on llama.cpp).
+- This is a **candidate contributing cause**, untested until a corrected run, which is not authorised
+  here.
+- `train.py` now **refuses** to train when mlx-lm's effective clamp differs from the reference (exit
+  3, with the fix), and a test checks it on the real config.
+- Recorded in the erratum (item 6b), RUNS.md, the draft protocol (stage C gate) and notebook 04,
+  section 5.
+
+**Reproduce:**
+```bash
+S=llm-finetuning/scripts/export_parity.py; P=llm-finetuning/data/parity_prompts_dev.json; M=~/ibeto-data/models/granite-4.0-h-micro
+uv run --no-project --with torch --with "transformers>=4.56" --with accelerate --with jinja2 python $S logprobs --runtime hf --model $M --prompts $P --lengths 128,512,1024 --out /tmp/hf.json
+uv run --group ft python $S logprobs --runtime mlx [--float32 | --time-step-limit 0,inf] --model $M --prompts $P --lengths 128,512,1024 --out /tmp/mlx.json
+uv run --group ft python $S logprobs --runtime llama --model $M --gguf ~/ibeto-data/ft/de/gguf/base-bf16.gguf --llama-server ~/llama.cpp/build/bin/llama-server --prompts $P --lengths 128,512,1024 --out /tmp/llama.json
+uv run python $S compare-logprobs --reference /tmp/hf.json /tmp/mlx.json /tmp/llama.json
+```
+(The reference takes about 8 minutes on CPU for 62 positions.)
+
+**Export path with the corrected config:**
+- Checked by reading code and loading the config, not by running an export.
+- mlx-lm `load_config` reads `[0.0, inf]` from the `-reftsl` dir, and `save_config` (json) writes it back as `Infinity`, so a fused model keeps it.
+- llama.cpp's `convert_hf_to_gguf.py` does not read `time_step_limit` at all, and loads the config through Python json, which accepts `Infinity`.
+- A real fuse → GGUF run remains to be done with the first adapter trained on `-reftsl`.
+
+**Upstream issue** (decided to file, §13 (f); posting is blocked by the assistant's permissions, so the
+final text with the `gh` command is in [UPSTREAM_ISSUE_mlx-lm.md](UPSTREAM_ISSUE_mlx-lm.md)). Earlier draft:
+> *GraniteMoeHybrid: default `time_step_limit` (0.001, 100.0) differs from transformers (0.0, inf).*
+> For `ibm-granite/granite-4.0-h-micro` (`config.json` sets no `time_step_limit`), mlx-lm 0.32.2
+> builds the Mamba mixers with `time_step_limit = (0.001, 100.0)`; transformers'
+> `GraniteMoeHybridConfig` defaults to `(0.0, inf)`. Next-token log-probs vs transformers (fp32):
+> median max |Δlogp| over the reference top-5 is 3.1 nats on 436–1080-token prompts (16/20 top-1
+> agreement); pinning `"time_step_limit": [0.0, Infinity]` in config.json gives 0.18 (20/20). LoRA fine-tuning with
+> mlx-lm therefore trains a different forward pass than llama.cpp/transformers run. Suggested fix:
+> default to `(0.0, float("inf"))` when the config omits it. Repro script available.
+
+## 13. Decisions taken (2026-11-29, delegated by the developer)
+
+The developer delegated decisions (a)–(h) of §10. Each is recorded with its reason so a reviewer can
+overturn it.
+
+| | decision | reason |
+|---|---|---|
+| (a) migrated pack | **not published yet.** A local copy exists for Stage B (`~/ibeto-data/packs/de.pack.v2.sqlite`, sha256 `275a33ca…39dd9`, from `pack-de-v1` `0f428e88…db2f`). Publish only if Stage B on the **new development set** `dev_de_b` (set 4 is in-sample for v2: it shares target words with the v2 development prompts) shows a positive v2 − v1 difference whose 95 % interval excludes 0, no older set gets worse by more than its interval, **and** a German speaker has spot-checked the facts v2 adds (the protocol's Stage B requires human checks) | releasing to the phone is deployment; the v2 evidence so far is retrieval recall on 20 constructed prompts, not answer quality |
+| (b) language policy | **secondary** in ft2: `--language-policy reported`; compliance is reported as a secondary outcome, never part of the primary pass | the primary must stay comparable with the ft1 measurement; mixing response language into "correct" changes the construct |
+| (c) coverage minima | **25 train / 3 valid per cell accepted** as provisional; revisited only before Stage C, not after seeing training results | a minimum needs to be fixed before the data it gates |
+| (d) fixtures | **commit them** (`pack_golden_v2.{json,sqlite}`, 1,872,527 B) | the v2 parity tests cannot run without them; `pack_golden.sqlite` is already committed the same way |
+| (e) llm-evaluation wording | **no change** | its badge already says "labels written by Claude acting as the domain expert, blind to the judge, *not yet audited by a human*" (`llm-evaluation/scripts/_nb.py:47`): the provenance is disclosed; a nine-notebook rebuild would add nothing |
+| (f) upstream issue | **file it**. The review re-checked the claim; posting was then refused by the assistant's permission settings, so the ready text is in `UPSTREAM_ISSUE_mlx-lm.md` for a person to post | upstream `main` (checked 2026-11-29) still defaults to (0.001, 100.0) in `mlx_lm/models/granitemoehybrid/config.py:53`; mlx-lm 0.32.2 is the latest release; the analogous Nemotron-H fix (PR #1026) was merged; PR #936 was closed **unmerged**; no open Granite issue; transformers 5.13.1 `configuration_granitemoehybrid.py:97` defaults to (0.0, inf) |
+| (g) runtime fix | **model dir with an explicit config**: `train.py --reference-model-dir SRC DST` writes `time_step_limit: [0.0, Infinity]`, symlinks everything else, refuses to overwrite and re-checks through mlx-lm's `ModelArgs`. Built at `~/ibeto-data/models/granite-4.0-h-micro-reftsl`. Re-measured below | does not depend on an upstream release; weights stay byte-identical (symlinks) |
+| (h) human review | **still needs a German speaker; I cannot be one.** Stage B can be *run* without one (retrieval only, base weights), but its protocol requires human checks of representative failures, so Stage B results stay development-grade (LLM judge, AI-authored controls) and cannot by themselves release v2 (see (a)). It also blocks Stage C (data v2 verb frames) and the confirmatory protocol (task-v2 validation, human primary) | substituting model judgement for the human gate would remove the only independent check on German correctness |
+
+§10 item 4 (parity root cause): §12 explains the MLX/llama.cpp divergence on the **base** model by the
+mlx-lm clamp. It was not re-measured on the adapter stages, so the selected-checkpoint disagreements
+are *probably*, not demonstrably, the same cause.
+
+## 14. Stage B: retrieval only, base model (2026-11-29, development-grade)
+
+**What ran:**
+- Base GGUF `granite-h-micro-base-q4km` (the same file as ft1's arm A). Settings as ft1: `--system app`, T 0.3, n 3.
+- Three conditions:
+  - pack-de-v1 (retrieval v1);
+  - the locally migrated pack (retrieval v2);
+  - `--oracle`: the v2 pack with the question's registered target words.
+- Sets:
+  - the new out-of-sample development set `dev_de_b` (56 questions, `scripts/dev_de_b.json`, built and checked by `scripts/make_dev_de_b.py`);
+  - set 4, which is in-sample for v2;
+  - sets 1–3 and the traps, as regression checks.
+- Grading: llama-3.3-70b with `task-v2`, 21/21 controls on every file; set 4 and `dev_de_b` also graded with legacy-v1, 16/16 controls.
+- Every file records `run_meta`: pack sha256 and retrieval version, oracle flag, system-prompt sha, n. It also stores the facts sent with **each** answer.
+- Analysis: `scripts/analyse_stage_b.py` → `docs/research/data/stageB/summary.json`. It refuses files whose metadata contradicts their condition, and uses the registered paired estimator (normal approximation). UNPARSED counts as a failure.
+
+**Rubric revision, not blind.** The first task-v2 attempts were rejected by the controls (19/21), so no
+task-v2 grade with the earlier text exists.
+- **What changed:**
+  - The judge wrote `n/a` for FACTS, or for CORRECTION on sentence requests.
+  - The rubric text now forbids both.
+  - The parser accepts `n/a` only inside a FAIL; the parser cannot turn such a line into a pass.
+- **Why it is not blind:**
+  - The revision was made after the Stage B answers and the legacy-v1 grades of set 4 and `dev_de_b` had
+    been seen.
+  - It was fitted to the same 21 controls that then accepted it.
+  - A wording change can move an LLM judge's verdicts in either direction.
+- **Record:** old text, every control attempt and their misses are in
+  `llm-finetuning/data/task_v2_revision_2026-11-29.md`.
+
+**Results.**
+- task-v2, strict scoring (UNPARSED = fail).
+- Values are the question-level mean pass share, with Δ and its 95 % normal interval.
+
+| set | n | v1 | v2 | oracle | v2 − v1 | oracle − v2 |
+|---|---|---|---|---|---|---|
+| `dev_de_b` (out of sample) | 56 | 0.518 | 0.577 | 0.565 | +0.060 [−0.029, +0.148] | −0.012 [−0.064, +0.041] |
+| set 4 (in-sample for v2) | 112 | 0.560 | 0.676 | 0.685 | +0.116 [+0.045, +0.187] | +0.009 [−0.024, +0.042] |
+| set 1 | 13 | 0.821 | 0.795 | | −0.026 [−0.276, +0.225] | |
+| set 2 | 12 | 0.694 | 0.750 | | +0.056 [−0.018, +0.129] | |
+| set 3 | 12 | 0.833 | 0.806 | | −0.028 [−0.082, +0.027] | |
+| traps | 21 | 0.683 | 0.714 | | +0.032 [−0.103, +0.166] | |
+
+**Sensitivity: written-verdict scoring.**
+- **What it is:** an UNPARSED judgment takes the judge's own written VERDICT when the output holds exactly
+  one.
+- **When it was declared:** after the second review, i.e. after the outcomes were seen.
+- **Why it matters:** most UNPARSED sentence judgments are `VERDICT=PASS … CORRECTION=n/a` on
+  already-correct learner sentences that the answer correctly confirmed. Strict scoring counts those as
+  failures, so it measures judge formatting there, not tutoring.
+- **Results:**
+  - `dev_de_b`: v1 0.560, v2 0.631, oracle 0.619; v2 − v1 +0.071 [−0.019, +0.162].
+  - Set 4: 0.598 / 0.711 / 0.723; v2 − v1 +0.113 [+0.043, +0.183].
+
+Legacy-v1 grades give the same pattern:
+- `dev_de_b`: v2 − v1 +0.054 [−0.034, +0.141];
+- set 4: +0.125 [+0.055, +0.195]. For comparison, ft1's fine-tune on set 4 was −0.015 [−0.111, +0.081].
+
+By stratum (task-v2, v1 → v2 → oracle; strict | written-verdict):
+- **Unquoted** (identical under both scorings):
+  - `dev_de_b`: 0.571 → 0.738 → 0.738, so v2 − v1 is +0.167 [+0.002, +0.331] (n = 14, no
+    multiplicity adjustment across 4 strata);
+  - set 4: 0.452 → 0.774 → 0.798.
+- **Learner sentences:**
+  - `dev_de_b`: strict 0.286 → 0.357 → 0.262 | written 0.429 → 0.548 → 0.452;
+  - set 4: strict 0.452 → 0.488 → 0.500 | written 0.607 → 0.631 → 0.655.
+- **German-written and quoted:** small changes.
+
+Retrieval recall on the new set (`docs/research/data/retrieval_v2_dev_2026-11-29.json`, v1 → v2):
+- unquoted 1/14 → 13/14;
+- sentence 4/14 → 12/14;
+- German-written 11/14 → 14/14 (v1 missed *springen*, *regnen*, *scheitern*);
+- quoted 14/14 under both.
+
+Set 2's 12/12 → 11/12 is a metric artefact. v2 folds the form-of entry *brave* into its lemma *brav*, so the bare "inflection of brav" entry disappears; the *brav* facts are still sent. v2 also adds one irrelevant grammar note to that question.
+
+**What this shows and does not show** (revised after the second independent review, §14a):
+- **Unquoted words.** v2 repairs the failure the review targeted: v1 could not find words that were
+  not in quotes. Recall goes from 1/14 to 13/14 out of sample, and set 4's unquoted stratum gains
+  +0.32. Out of sample, the answer-level gain is +0.167 [+0.002, +0.331] on only 14 questions, so it is
+  borderline, not established.
+- **Overall.** On `dev_de_b` the gain is positive (+0.060 strict, +0.071 written) but the interval
+  includes 0. With 56 questions a 6–7-point difference cannot be distinguished from none, so **release
+  rule (a) is not met** and v2 stays unpublished. Set 4's significant +0.116 is optimistic, because set
+  4 shaped v2.
+- **Oracle.** There is no evidence that the oracle gains over v2, and possibly some harm:
+  - the grounding differs from v2's on only 12 (`dev_de_b`) and 24 (set 4) questions;
+  - on those 12, oracle − v2 is −0.111 [−0.313, +0.091].
+  This is low leverage. It does not show *why* the remaining answers fail.
+- **Learner sentences.** The strict-scoring figures (0.26–0.50) are depressed by the parser artefact
+  above. Under written-verdict scoring, sentences are at 0.45–0.66, comparable to the other strata, with
+  v2 − v1 of +0.12 on `dev_de_b` and +0.02 on set 4. The earlier claim that "learner-sentence correction
+  is the remaining problem" is **withdrawn**; Stage B does not single out a stratum for Stage C.
+- **Regressions.** No older set gets worse beyond its interval, but that check has almost no power (set 1:
+  ±0.25 with 13 questions). Sampling alone at T 0.3 moves single questions by 2–3 of 3 (identical
+  grounding: `gehen_aux_de` 3/3 → 1/3, `loeffel_de` 0/3 → 3/3; ungrounded `embarazada` 3/3 → 1/3).
+- **Distractor class.** v2 matches common English words in English text case-insensitively to German
+  nouns. It picks `go` → *Go* (the board game) in `v2_de` and `fahren_aux_de`, `house` in
+  `rathaus_de`, `letter` in `lowercase_de`, and `term` in `b_u_termin` (inside `dev_de_b`). `v2_de`
+  went from 3/3 to 0/3 ("Nein, nicht unbedingt."), but that drop is not attributed to *Go* without an
+  ablation, given the sampling noise above. **Not fixed here:** a fix must be a general rule, ported to
+  `mobile/src/pack.ts` with the goldens regenerated, and re-measured on a set v2 has not seen.
+- **UNPARSED.** 12–22 of 168 or 336 judgments per condition. Most are PASS-with-n/a on correct
+  sentences; the rest are FAIL lines that are failures under either scoring. The files are marked
+  `invalid_for_confirmatory`.
+- **Limits of `dev_de_b`:**
+  - its disjointness checks match surface forms only;
+  - the gender and plural facts inside sentence items, and the case references for *samt*, *gemäß*,
+    *außerhalb*, *innerhalb*, *während*, are unchecked by a German speaker;
+  - pack-checked references use the same pack that grounds the answers;
+  - non-target words of set 4 occur in its prompts (*Baum*, *gestern*);
+  - it was written by v2's designer after v2 existed: out of sample in its words, not in how it was
+    built.
+- **Development-grade only.** An LLM judge with AI-authored controls, no German human check, and one
+  model family wrote the dev set, the rubric and the controls.
+
+### 14a. Second independent review (fresh instance, 2026-11-29)
+
+| # | finding | status | action |
+|---|---|---|---|
+| 1 | strict parser fails correct confirmations of correct sentences (PASS + CORRECTION=n/a); sentence conclusion wrong | CONFIRMED (6–13 per file, all `*_ok_*` items) | written-verdict sensitivity added to `analyse_stage_b.py`; conclusion withdrawn; rule to be fixed before the next use |
+| 2 | rubric revision not blind; old text and control log unrecorded; one-sided relaxation | CONFIRMED | `data/task_v2_revision_2026-11-29.md`; §14 states it |
+| 3 | unquoted out-of-sample gain borderline, no interval given | CONFIRMED (+0.167 [+0.002, +0.331]) | stated |
+| 4 | "oracle adds nothing" overstated | CONFIRMED | reworded |
+| 5 | regression check powerless; distractor class broader than *Go* | CONFIRMED (`pick_words`: go, house, letter, term) | stated; fix deferred |
+| 6 | analysis gate misses wrong pack sha, missing grounding, rubric mismatch | CONFIRMED | gate added for all three, with tests |
+| 7 | cosmetic: German recall 11/14; #936 wording; protocol language-policy row; "reproduces" → "close to"; llama.cpp commit unrecorded | CONFIRMED | fixed in the text; commit recorded as unverified |
+| 8 | `dev_de_b` limits | CONFIRMED | listed above |

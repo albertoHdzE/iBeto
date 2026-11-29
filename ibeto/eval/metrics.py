@@ -264,3 +264,41 @@ def min_detectable_difference(sd_diff: float, n: int, z_alpha: float = 1.96,
     if n < 2 or sd_diff < 0:
         raise ValueError("need n >= 2 and sd_diff >= 0")
     return (z_alpha + z_power) * sd_diff / math.sqrt(n)
+
+
+def required_n(sd_diff: float, delta: float, z_alpha: float = 1.96, z_power: float = 0.8416) -> int:
+    """Inverse of min_detectable_difference: the number of independent questions (rounded up) for
+    which a true mean paired difference `delta` is detected with the given power under the same
+    two-sided normal approximation. A planning number, not retrospective 'observed power'."""
+    if delta <= 0 or sd_diff < 0:
+        raise ValueError("need delta > 0 and sd_diff >= 0")
+    return math.ceil(((z_alpha + z_power) * sd_diff / delta) ** 2)
+
+
+def exact_binomial_interval(k: int, n: int, level: float = 0.95) -> tuple:
+    """Clopper-Pearson (exact) two-sided interval for a binomial proportion k/n, assuming n
+    independent Bernoulli trials. For k = n the lower bound is ((1 - level) / 2) ** (1 / n):
+    40/40 agreements give about 0.912, not 1. Solved by bisection on the binomial tail."""
+    if not 0 <= k <= n or n < 1:
+        raise ValueError("need 0 <= k <= n and n >= 1")
+    a = (1 - level) / 2
+
+    def tail_ge(p):   # P(X >= k | p)
+        return sum(comb(n, i) * p**i * (1 - p) ** (n - i) for i in range(k, n + 1))
+
+    def tail_le(p):   # P(X <= k | p)
+        return sum(comb(n, i) * p**i * (1 - p) ** (n - i) for i in range(0, k + 1))
+
+    def solve(f, target, increasing):
+        lo, hi = 0.0, 1.0
+        for _ in range(200):
+            mid = (lo + hi) / 2
+            if (f(mid) < target) == increasing:
+                lo = mid
+            else:
+                hi = mid
+        return (lo + hi) / 2
+
+    lower = 0.0 if k == 0 else solve(tail_ge, a, True)
+    upper = 1.0 if k == n else solve(tail_le, a, False)
+    return lower, upper

@@ -1,0 +1,25 @@
+{
+ "provenance": "Constructed 2026-11-28 by the AI coding assistant as development fixtures for retrieval v2 (llm-finetuning/IMPLEMENTATION_REPORT.md). Not a benchmark, not held out, not German-human reviewed. 'targets' = the entries a correct grounding must contain; 'none' = a prompt where no German entry should be retrieved.",
+ "items": [
+  {"id": "c_tisch_unq", "prompt": "what gender is tisch?", "targets": ["Tisch"]},
+  {"id": "c_baum_en", "prompt": "Is it der, die or das Baum?", "targets": ["Baum"]},
+  {"id": "c_katze_low", "prompt": "plural of katze in german", "targets": ["Katze"]},
+  {"id": "c_noun_cue", "prompt": "What is the gender of the German noun Kerze?", "targets": ["Kerze"]},
+  {"id": "c_schwimmen_aux", "prompt": "Does schwimmen take haben or sein?", "targets": ["schwimmen"]},
+  {"id": "c_bleiben_de", "prompt": "Bildet bleiben das Perfekt mit haben oder sein?", "targets": ["bleiben"]},
+  {"id": "c_wort_cue", "prompt": "Welches Geschlecht hat das Wort Gabel?", "targets": ["Gabel"]},
+  {"id": "c_prep_ohne", "prompt": "Which case comes after ohne?", "targets": ["ohne"]},
+  {"id": "c_prep_de", "prompt": "Welchen Fall verlangt die Präposition seit?", "targets": ["seit"]},
+  {"id": "c_participle", "prompt": "Correct my German: Ich bin gestern viel gelaufen und habe geschwommen.", "targets": ["laufen", "schwimmen"]},
+  {"id": "c_quoted_sent", "prompt": "Is this right? \"Wir haben den Bus verpasst.\"", "targets": ["Bus", "verpassen"]},
+  {"id": "c_weak_form", "prompt": "Ist dieser Satz richtig: Ich kenne den Studenten.", "targets": ["Student"]},
+  {"id": "c_lower_sentence", "prompt": "ich esse gern brot.", "targets": ["Brot"]},
+  {"id": "c_quoted_article", "prompt": "What does the German word \"der\" do?", "targets": ["der"]},
+  {"id": "c_quoted_sein", "prompt": "Explain the verb \"sein\" please.", "targets": ["sein"]},
+  {"id": "c_ambig_case", "prompt": "Is arm a German word?", "targets": ["arm"]},
+  {"id": "c_mixed", "prompt": "Ich bin müde und tired, what is Müdigkeit?", "targets": ["Müdigkeit"]},
+  {"id": "c_fr", "prompt": "What does the French word maison mean?", "targets": []},
+  {"id": "c_en_plain", "prompt": "Can you help me plan my week?", "targets": []},
+  {"id": "c_ja", "prompt": "How do I say thank you in Japanese?", "targets": []}
+ ]
+}

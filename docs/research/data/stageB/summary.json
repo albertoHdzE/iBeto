@@ -1,0 +1,1280 @@
+{
+ "note": "uv run python scripts/analyse_stage_b.py [--dir docs/research/data/stageB] [--out .../summary.json]",
+ "results": {
+  "dev_de_b/task-v2": {
+   "n_questions": 56,
+   "conditions": {
+    "v1": {
+     "mean": 0.5178571428571429,
+     "verdicts": {
+      "PASS": 87,
+      "FAIL": 68,
+      "UNPARSED": 13
+     },
+     "pack_sha256": "0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594db2f",
+     "rubric": {
+      "version": "task-v2",
+      "sha256": "d46b3f8c616c0e5aa98d5122cbc13ad3dd50c3e248ca94bfe89967071ab5c856",
+      "controls": {
+       "id": "task-v2-dev-controls-2026-11-28",
+       "n": 21,
+       "sha256": "b0e5981e4ca531a6468c588ebf46d90d21383a245bd93c7cb115bea537deb3b9",
+       "provenance": "PROPOSED AI-authored rubric-DEVELOPMENT controls (written 2026-11-28 by the AI coding assistant, Claude), pending review by a qualified German speaker. Not validated gold. Keep separate from any later, untouched calibration set: these were written while designing the rubric.",
+       "split": "development"
+      },
+      "language_policy": "reported"
+     },
+     "judge_controls": "21/21"
+    },
+    "v2": {
+     "mean": 0.5773809523809524,
+     "verdicts": {
+      "PASS": 97,
+      "FAIL": 59,
+      "UNPARSED": 12
+     },
+     "pack_sha256": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
+     "rubric": {
+      "version": "task-v2",
+      "sha256": "d46b3f8c616c0e5aa98d5122cbc13ad3dd50c3e248ca94bfe89967071ab5c856",
+      "controls": {
+       "id": "task-v2-dev-controls-2026-11-28",
+       "n": 21,
+       "sha256": "b0e5981e4ca531a6468c588ebf46d90d21383a245bd93c7cb115bea537deb3b9",
+       "provenance": "PROPOSED AI-authored rubric-DEVELOPMENT controls (written 2026-11-28 by the AI coding assistant, Claude), pending review by a qualified German speaker. Not validated gold. Keep separate from any later, untouched calibration set: these were written while designing the rubric.",
+       "split": "development"
+      },
+      "language_policy": "reported"
+     },
+     "judge_controls": "21/21"
+    },
+    "oracle": {
+     "mean": 0.5654761904761905,
+     "verdicts": {
+      "PASS": 95,
+      "FAIL": 61,
+      "UNPARSED": 12
+     },
+     "pack_sha256": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
+     "rubric": {
+      "version": "task-v2",
+      "sha256": "d46b3f8c616c0e5aa98d5122cbc13ad3dd50c3e248ca94bfe89967071ab5c856",
+      "controls": {
+       "id": "task-v2-dev-controls-2026-11-28",
+       "n": 21,
+       "sha256": "b0e5981e4ca531a6468c588ebf46d90d21383a245bd93c7cb115bea537deb3b9",
+       "provenance": "PROPOSED AI-authored rubric-DEVELOPMENT controls (written 2026-11-28 by the AI coding assistant, Claude), pending review by a qualified German speaker. Not validated gold. Keep separate from any later, untouched calibration set: these were written while designing the rubric.",
+       "split": "development"
+      },
+      "language_policy": "reported"
+     },
+     "judge_controls": "21/21"
+    }
+   },
+   "contrasts": {
+    "v2-v1": {
+     "n": 56,
+     "A": 0.5178571428571429,
+     "B": 0.5773809523809523,
+     "B_minus_A": 0.05952380952380952,
+     "se": 0.04503257026947543,
+     "ci": [
+      -0.02874002820436232,
+      0.14778764725198135
+     ],
+     "sd_diff": 0.33699289838839863,
+     "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+     "grounding_differs_on": 42,
+     "on_differing_grounding": {
+      "n": 42,
+      "A": 0.4603174603174603,
+      "B": 0.5555555555555556,
+      "B_minus_A": 0.09523809523809526,
+      "se": 0.05712349652663385,
+      "ci": [
+       -0.016723957954107083,
+       0.2072001484302976
+      ],
+      "sd_diff": 0.37020256877551605,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    },
+    "oracle-v2": {
+     "n": 56,
+     "A": 0.5773809523809523,
+     "B": 0.5654761904761905,
+     "B_minus_A": -0.011904761904761906,
+     "se": 0.02681275691176958,
+     "ci": [
+      -0.06445776545183028,
+      0.040648241642306474
+     ],
+     "sd_diff": 0.2006482999173934,
+     "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+     "grounding_differs_on": 12,
+     "on_differing_grounding": {
+      "n": 12,
+      "A": 0.38888888888888884,
+      "B": 0.27777777777777773,
+      "B_minus_A": -0.11111111111111112,
+      "se": 0.10325781969828725,
+      "ci": [
+       -0.3134964377197541,
+       0.09127421549753188
+      ],
+      "sd_diff": 0.3576955799924399,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    },
+    "oracle-v1": {
+     "n": 56,
+     "A": 0.5178571428571429,
+     "B": 0.5654761904761905,
+     "B_minus_A": 0.04761904761904762,
+     "se": 0.04983998307178024,
+     "ci": [
+      -0.05006731920164164,
+      0.14530541443973688
+     ],
+     "sd_diff": 0.37296828163442947,
+     "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+     "grounding_differs_on": 42,
+     "on_differing_grounding": {
+      "n": 42,
+      "A": 0.4841269841269841,
+      "B": 0.5634920634920634,
+      "B_minus_A": 0.07936507936507937,
+      "se": 0.06407015186887886,
+      "ci": [
+       -0.046212418297923205,
+       0.20494257702808194
+      ],
+      "sd_diff": 0.41522204076981567,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    }
+   },
+   "written_verdict_sensitivity": {
+    "means": {
+     "v1": 0.5595238095238095,
+     "v2": 0.630952380952381,
+     "oracle": 0.619047619047619
+    },
+    "contrasts": {
+     "v2-v1": {
+      "n": 56,
+      "A": 0.5595238095238095,
+      "B": 0.6309523809523808,
+      "B_minus_A": 0.07142857142857142,
+      "se": 0.04630213664803788,
+      "ci": [
+       -0.019323616401582824,
+       0.16218075925872566
+      ],
+      "sd_diff": 0.3464934632250947,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     },
+     "oracle-v2": {
+      "n": 56,
+      "A": 0.6309523809523808,
+      "B": 0.619047619047619,
+      "B_minus_A": -0.011904761904761906,
+      "se": 0.025431749075900685,
+      "ci": [
+       -0.06175099009352725,
+       0.03794146628400344
+      ],
+      "sd_diff": 0.1903137835768503,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     },
+     "oracle-v1": {
+      "n": 56,
+      "A": 0.5595238095238095,
+      "B": 0.619047619047619,
+      "B_minus_A": 0.059523809523809534,
+      "se": 0.05032874814781058,
+      "ci": [
+       -0.03912053684589921,
+       0.1581681558935183
+      ],
+      "sd_diff": 0.3766258645486816,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    }
+   },
+   "by_stratum": {
+    "german": {
+     "v1": 0.6428571428571429,
+     "v2": 0.6666666666666667,
+     "oracle": 0.6904761904761905
+    },
+    "quoted": {
+     "v1": 0.5714285714285714,
+     "v2": 0.5476190476190477,
+     "oracle": 0.5714285714285714
+    },
+    "sentence": {
+     "v1": 0.2857142857142857,
+     "v2": 0.35714285714285715,
+     "oracle": 0.2619047619047619
+    },
+    "unquoted": {
+     "v1": 0.5714285714285714,
+     "v2": 0.7380952380952381,
+     "oracle": 0.7380952380952381
+    }
+   },
+   "by_stratum_written_verdict": {
+    "german": {
+     "v1": 0.6428571428571429,
+     "v2": 0.6666666666666667,
+     "oracle": 0.6904761904761905
+    },
+    "quoted": {
+     "v1": 0.5952380952380952,
+     "v2": 0.5714285714285714,
+     "oracle": 0.5952380952380952
+    },
+    "sentence": {
+     "v1": 0.42857142857142855,
+     "v2": 0.5476190476190477,
+     "oracle": 0.4523809523809524
+    },
+    "unquoted": {
+     "v1": 0.5714285714285714,
+     "v2": 0.7380952380952381,
+     "oracle": 0.7380952380952381
+    }
+   }
+  },
+  "dev_de_b/legacy-v1": {
+   "n_questions": 56,
+   "conditions": {
+    "v1": {
+     "mean": 0.5773809523809524,
+     "verdicts": {
+      "PASS": 97,
+      "FAIL": 71
+     },
+     "pack_sha256": "0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594db2f",
+     "rubric": null,
+     "judge_controls": "16/16"
+    },
+    "v2": {
+     "mean": 0.630952380952381,
+     "verdicts": {
+      "PASS": 106,
+      "FAIL": 62
+     },
+     "pack_sha256": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
+     "rubric": null,
+     "judge_controls": "16/16"
+    },
+    "oracle": {
+     "mean": 0.6130952380952381,
+     "verdicts": {
+      "PASS": 103,
+      "FAIL": 65
+     },
+     "pack_sha256": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
+     "rubric": null,
+     "judge_controls": "16/16"
+    }
+   },
+   "contrasts": {
+    "v2-v1": {
+     "n": 56,
+     "A": 0.5773809523809523,
+     "B": 0.6309523809523808,
+     "B_minus_A": 0.05357142857142857,
+     "se": 0.04476714301117291,
+     "ci": [
+      -0.03417217173047033,
+      0.14131502887332748
+     ],
+     "sd_diff": 0.3350066226650411,
+     "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+     "grounding_differs_on": 42,
+     "on_differing_grounding": {
+      "n": 42,
+      "A": 0.5317460317460317,
+      "B": 0.6190476190476191,
+      "B_minus_A": 0.08730158730158731,
+      "se": 0.05686742671449429,
+      "ci": [
+       -0.024158569058821494,
+       0.19876174366199612
+      ],
+      "sd_diff": 0.36854304672234955,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    },
+    "oracle-v2": {
+     "n": 56,
+     "A": 0.6309523809523808,
+     "B": 0.613095238095238,
+     "B_minus_A": -0.017857142857142856,
+     "se": 0.031116365474956383,
+     "ci": [
+      -0.07884521918805737,
+      0.04313093347377166
+     ],
+     "sd_diff": 0.23285355745785638,
+     "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+     "grounding_differs_on": 12,
+     "on_differing_grounding": {
+      "n": 12,
+      "A": 0.611111111111111,
+      "B": 0.4444444444444444,
+      "B_minus_A": -0.1666666666666667,
+      "se": 0.09622504486493763,
+      "ci": [
+       -0.3552677546019445,
+       0.021934421268611032
+      ],
+      "sd_diff": 0.3333333333333333,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    },
+    "oracle-v1": {
+     "n": 56,
+     "A": 0.5773809523809523,
+     "B": 0.613095238095238,
+     "B_minus_A": 0.03571428571428571,
+     "se": 0.05073668793666898,
+     "ci": [
+      -0.06372962264158549,
+      0.13515819407015692
+     ],
+     "sd_diff": 0.3796786063973636,
+     "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+     "grounding_differs_on": 42,
+     "on_differing_grounding": {
+      "n": 42,
+      "A": 0.5555555555555556,
+      "B": 0.6190476190476191,
+      "B_minus_A": 0.06349206349206349,
+      "se": 0.06549305265105339,
+      "ci": [
+       -0.06487431970400115,
+       0.19185844668812813
+      ],
+      "sd_diff": 0.4244434917786505,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    }
+   },
+   "written_verdict_sensitivity": {
+    "means": {
+     "v1": 0.5773809523809524,
+     "v2": 0.630952380952381,
+     "oracle": 0.6130952380952381
+    },
+    "contrasts": {
+     "v2-v1": {
+      "n": 56,
+      "A": 0.5773809523809523,
+      "B": 0.6309523809523808,
+      "B_minus_A": 0.05357142857142857,
+      "se": 0.04476714301117291,
+      "ci": [
+       -0.03417217173047033,
+       0.14131502887332748
+      ],
+      "sd_diff": 0.3350066226650411,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     },
+     "oracle-v2": {
+      "n": 56,
+      "A": 0.6309523809523808,
+      "B": 0.613095238095238,
+      "B_minus_A": -0.017857142857142856,
+      "se": 0.031116365474956383,
+      "ci": [
+       -0.07884521918805737,
+       0.04313093347377166
+      ],
+      "sd_diff": 0.23285355745785638,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     },
+     "oracle-v1": {
+      "n": 56,
+      "A": 0.5773809523809523,
+      "B": 0.613095238095238,
+      "B_minus_A": 0.03571428571428571,
+      "se": 0.05073668793666898,
+      "ci": [
+       -0.06372962264158549,
+       0.13515819407015692
+      ],
+      "sd_diff": 0.3796786063973636,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    }
+   },
+   "by_stratum": {
+    "german": {
+     "v1": 0.6666666666666667,
+     "v2": 0.6428571428571429,
+     "oracle": 0.7142857142857143
+    },
+    "quoted": {
+     "v1": 0.5952380952380952,
+     "v2": 0.5714285714285714,
+     "oracle": 0.5952380952380952
+    },
+    "sentence": {
+     "v1": 0.4761904761904762,
+     "v2": 0.5714285714285714,
+     "oracle": 0.4047619047619047
+    },
+    "unquoted": {
+     "v1": 0.5714285714285714,
+     "v2": 0.7380952380952381,
+     "oracle": 0.7380952380952381
+    }
+   },
+   "by_stratum_written_verdict": {
+    "german": {
+     "v1": 0.6666666666666667,
+     "v2": 0.6428571428571429,
+     "oracle": 0.7142857142857143
+    },
+    "quoted": {
+     "v1": 0.5952380952380952,
+     "v2": 0.5714285714285714,
+     "oracle": 0.5952380952380952
+    },
+    "sentence": {
+     "v1": 0.4761904761904762,
+     "v2": 0.5714285714285714,
+     "oracle": 0.4047619047619047
+    },
+    "unquoted": {
+     "v1": 0.5714285714285714,
+     "v2": 0.7380952380952381,
+     "oracle": 0.7380952380952381
+    }
+   }
+  },
+  "heldout_de/task-v2": {
+   "n_questions": 13,
+   "conditions": {
+    "v1": {
+     "mean": 0.8205128205128205,
+     "verdicts": {
+      "FAIL": 7,
+      "PASS": 32
+     },
+     "pack_sha256": "0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594db2f",
+     "rubric": {
+      "version": "task-v2",
+      "sha256": "d46b3f8c616c0e5aa98d5122cbc13ad3dd50c3e248ca94bfe89967071ab5c856",
+      "controls": {
+       "id": "task-v2-dev-controls-2026-11-28",
+       "n": 21,
+       "sha256": "b0e5981e4ca531a6468c588ebf46d90d21383a245bd93c7cb115bea537deb3b9",
+       "provenance": "PROPOSED AI-authored rubric-DEVELOPMENT controls (written 2026-11-28 by the AI coding assistant, Claude), pending review by a qualified German speaker. Not validated gold. Keep separate from any later, untouched calibration set: these were written while designing the rubric.",
+       "split": "development"
+      },
+      "language_policy": "reported"
+     },
+     "judge_controls": "21/21"
+    },
+    "v2": {
+     "mean": 0.7948717948717949,
+     "verdicts": {
+      "FAIL": 6,
+      "PASS": 31,
+      "UNPARSED": 2
+     },
+     "pack_sha256": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
+     "rubric": {
+      "version": "task-v2",
+      "sha256": "d46b3f8c616c0e5aa98d5122cbc13ad3dd50c3e248ca94bfe89967071ab5c856",
+      "controls": {
+       "id": "task-v2-dev-controls-2026-11-28",
+       "n": 21,
+       "sha256": "b0e5981e4ca531a6468c588ebf46d90d21383a245bd93c7cb115bea537deb3b9",
+       "provenance": "PROPOSED AI-authored rubric-DEVELOPMENT controls (written 2026-11-28 by the AI coding assistant, Claude), pending review by a qualified German speaker. Not validated gold. Keep separate from any later, untouched calibration set: these were written while designing the rubric.",
+       "split": "development"
+      },
+      "language_policy": "reported"
+     },
+     "judge_controls": "21/21"
+    }
+   },
+   "contrasts": {
+    "v2-v1": {
+     "n": 13,
+     "A": 0.8205128205128205,
+     "B": 0.7948717948717948,
+     "B_minus_A": -0.025641025641025644,
+     "se": 0.12777706314295773,
+     "ci": [
+      -0.2760840694012228,
+      0.22480201811917153
+     ],
+     "sd_diff": 0.46070675299013386,
+     "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+     "grounding_differs_on": 2,
+     "on_differing_grounding": {
+      "n": 2,
+      "A": 1.0,
+      "B": 0.5,
+      "B_minus_A": -0.5,
+      "se": 0.5,
+      "ci": [
+       -1.48,
+       0.48
+      ],
+      "sd_diff": 0.7071067811865476,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    }
+   },
+   "written_verdict_sensitivity": {
+    "means": {
+     "v1": 0.8205128205128205,
+     "v2": 0.7948717948717949
+    },
+    "contrasts": {
+     "v2-v1": {
+      "n": 13,
+      "A": 0.8205128205128205,
+      "B": 0.7948717948717948,
+      "B_minus_A": -0.025641025641025644,
+      "se": 0.12777706314295773,
+      "ci": [
+       -0.2760840694012228,
+       0.22480201811917153
+      ],
+      "sd_diff": 0.46070675299013386,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    }
+   }
+  },
+  "heldout_de2/task-v2": {
+   "n_questions": 12,
+   "conditions": {
+    "v1": {
+     "mean": 0.6944444444444445,
+     "verdicts": {
+      "FAIL": 11,
+      "PASS": 25
+     },
+     "pack_sha256": "0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594db2f",
+     "rubric": {
+      "version": "task-v2",
+      "sha256": "d46b3f8c616c0e5aa98d5122cbc13ad3dd50c3e248ca94bfe89967071ab5c856",
+      "controls": {
+       "id": "task-v2-dev-controls-2026-11-28",
+       "n": 21,
+       "sha256": "b0e5981e4ca531a6468c588ebf46d90d21383a245bd93c7cb115bea537deb3b9",
+       "provenance": "PROPOSED AI-authored rubric-DEVELOPMENT controls (written 2026-11-28 by the AI coding assistant, Claude), pending review by a qualified German speaker. Not validated gold. Keep separate from any later, untouched calibration set: these were written while designing the rubric.",
+       "split": "development"
+      },
+      "language_policy": "reported"
+     },
+     "judge_controls": "21/21"
+    },
+    "v2": {
+     "mean": 0.75,
+     "verdicts": {
+      "PASS": 27,
+      "FAIL": 9
+     },
+     "pack_sha256": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
+     "rubric": {
+      "version": "task-v2",
+      "sha256": "d46b3f8c616c0e5aa98d5122cbc13ad3dd50c3e248ca94bfe89967071ab5c856",
+      "controls": {
+       "id": "task-v2-dev-controls-2026-11-28",
+       "n": 21,
+       "sha256": "b0e5981e4ca531a6468c588ebf46d90d21383a245bd93c7cb115bea537deb3b9",
+       "provenance": "PROPOSED AI-authored rubric-DEVELOPMENT controls (written 2026-11-28 by the AI coding assistant, Claude), pending review by a qualified German speaker. Not validated gold. Keep separate from any later, untouched calibration set: these were written while designing the rubric.",
+       "split": "development"
+      },
+      "language_policy": "reported"
+     },
+     "judge_controls": "21/21"
+    }
+   },
+   "contrasts": {
+    "v2-v1": {
+     "n": 12,
+     "A": 0.6944444444444443,
+     "B": 0.75,
+     "B_minus_A": 0.05555555555555555,
+     "se": 0.03745554791462457,
+     "ci": [
+      -0.017857318357108604,
+      0.1289684294682197
+     ],
+     "sd_diff": 0.1297498240269205,
+     "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+     "grounding_differs_on": 3,
+     "on_differing_grounding": {
+      "n": 3,
+      "A": 0.6666666666666666,
+      "B": 0.6666666666666666,
+      "B_minus_A": 0.0,
+      "se": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "sd_diff": 0.0,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    }
+   },
+   "written_verdict_sensitivity": {
+    "means": {
+     "v1": 0.6944444444444445,
+     "v2": 0.75
+    },
+    "contrasts": {
+     "v2-v1": {
+      "n": 12,
+      "A": 0.6944444444444443,
+      "B": 0.75,
+      "B_minus_A": 0.05555555555555555,
+      "se": 0.03745554791462457,
+      "ci": [
+       -0.017857318357108604,
+       0.1289684294682197
+      ],
+      "sd_diff": 0.1297498240269205,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    }
+   }
+  },
+  "heldout_de3/task-v2": {
+   "n_questions": 12,
+   "conditions": {
+    "v1": {
+     "mean": 0.8333333333333334,
+     "verdicts": {
+      "FAIL": 6,
+      "PASS": 30
+     },
+     "pack_sha256": "0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594db2f",
+     "rubric": {
+      "version": "task-v2",
+      "sha256": "d46b3f8c616c0e5aa98d5122cbc13ad3dd50c3e248ca94bfe89967071ab5c856",
+      "controls": {
+       "id": "task-v2-dev-controls-2026-11-28",
+       "n": 21,
+       "sha256": "b0e5981e4ca531a6468c588ebf46d90d21383a245bd93c7cb115bea537deb3b9",
+       "provenance": "PROPOSED AI-authored rubric-DEVELOPMENT controls (written 2026-11-28 by the AI coding assistant, Claude), pending review by a qualified German speaker. Not validated gold. Keep separate from any later, untouched calibration set: these were written while designing the rubric.",
+       "split": "development"
+      },
+      "language_policy": "reported"
+     },
+     "judge_controls": "21/21"
+    },
+    "v2": {
+     "mean": 0.8055555555555555,
+     "verdicts": {
+      "FAIL": 7,
+      "PASS": 29
+     },
+     "pack_sha256": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
+     "rubric": {
+      "version": "task-v2",
+      "sha256": "d46b3f8c616c0e5aa98d5122cbc13ad3dd50c3e248ca94bfe89967071ab5c856",
+      "controls": {
+       "id": "task-v2-dev-controls-2026-11-28",
+       "n": 21,
+       "sha256": "b0e5981e4ca531a6468c588ebf46d90d21383a245bd93c7cb115bea537deb3b9",
+       "provenance": "PROPOSED AI-authored rubric-DEVELOPMENT controls (written 2026-11-28 by the AI coding assistant, Claude), pending review by a qualified German speaker. Not validated gold. Keep separate from any later, untouched calibration set: these were written while designing the rubric.",
+       "split": "development"
+      },
+      "language_policy": "reported"
+     },
+     "judge_controls": "21/21"
+    }
+   },
+   "contrasts": {
+    "v2-v1": {
+     "n": 12,
+     "A": 0.8333333333333334,
+     "B": 0.8055555555555555,
+     "B_minus_A": -0.02777777777777778,
+     "se": 0.027777777777777783,
+     "ci": [
+      -0.08222222222222224,
+      0.026666666666666675
+     ],
+     "sd_diff": 0.09622504486493764,
+     "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+     "grounding_differs_on": 1
+    }
+   },
+   "written_verdict_sensitivity": {
+    "means": {
+     "v1": 0.8333333333333334,
+     "v2": 0.8055555555555555
+    },
+    "contrasts": {
+     "v2-v1": {
+      "n": 12,
+      "A": 0.8333333333333334,
+      "B": 0.8055555555555555,
+      "B_minus_A": -0.02777777777777778,
+      "se": 0.027777777777777783,
+      "ci": [
+       -0.08222222222222224,
+       0.026666666666666675
+      ],
+      "sd_diff": 0.09622504486493764,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    }
+   }
+  },
+  "heldout_de4/task-v2": {
+   "n_questions": 112,
+   "conditions": {
+    "v1": {
+     "mean": 0.5595238095238095,
+     "verdicts": {
+      "PASS": 188,
+      "FAIL": 126,
+      "UNPARSED": 22
+     },
+     "pack_sha256": "0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594db2f",
+     "rubric": {
+      "version": "task-v2",
+      "sha256": "d46b3f8c616c0e5aa98d5122cbc13ad3dd50c3e248ca94bfe89967071ab5c856",
+      "controls": {
+       "id": "task-v2-dev-controls-2026-11-28",
+       "n": 21,
+       "sha256": "b0e5981e4ca531a6468c588ebf46d90d21383a245bd93c7cb115bea537deb3b9",
+       "provenance": "PROPOSED AI-authored rubric-DEVELOPMENT controls (written 2026-11-28 by the AI coding assistant, Claude), pending review by a qualified German speaker. Not validated gold. Keep separate from any later, untouched calibration set: these were written while designing the rubric.",
+       "split": "development"
+      },
+      "language_policy": "reported"
+     },
+     "judge_controls": "21/21"
+    },
+    "v2": {
+     "mean": 0.6755952380952381,
+     "verdicts": {
+      "PASS": 227,
+      "FAIL": 93,
+      "UNPARSED": 16
+     },
+     "pack_sha256": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
+     "rubric": {
+      "version": "task-v2",
+      "sha256": "d46b3f8c616c0e5aa98d5122cbc13ad3dd50c3e248ca94bfe89967071ab5c856",
+      "controls": {
+       "id": "task-v2-dev-controls-2026-11-28",
+       "n": 21,
+       "sha256": "b0e5981e4ca531a6468c588ebf46d90d21383a245bd93c7cb115bea537deb3b9",
+       "provenance": "PROPOSED AI-authored rubric-DEVELOPMENT controls (written 2026-11-28 by the AI coding assistant, Claude), pending review by a qualified German speaker. Not validated gold. Keep separate from any later, untouched calibration set: these were written while designing the rubric.",
+       "split": "development"
+      },
+      "language_policy": "reported"
+     },
+     "judge_controls": "21/21"
+    },
+    "oracle": {
+     "mean": 0.6845238095238095,
+     "verdicts": {
+      "PASS": 230,
+      "FAIL": 91,
+      "UNPARSED": 15
+     },
+     "pack_sha256": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
+     "rubric": {
+      "version": "task-v2",
+      "sha256": "d46b3f8c616c0e5aa98d5122cbc13ad3dd50c3e248ca94bfe89967071ab5c856",
+      "controls": {
+       "id": "task-v2-dev-controls-2026-11-28",
+       "n": 21,
+       "sha256": "b0e5981e4ca531a6468c588ebf46d90d21383a245bd93c7cb115bea537deb3b9",
+       "provenance": "PROPOSED AI-authored rubric-DEVELOPMENT controls (written 2026-11-28 by the AI coding assistant, Claude), pending review by a qualified German speaker. Not validated gold. Keep separate from any later, untouched calibration set: these were written while designing the rubric.",
+       "split": "development"
+      },
+      "language_policy": "reported"
+     },
+     "judge_controls": "21/21"
+    }
+   },
+   "contrasts": {
+    "v2-v1": {
+     "n": 112,
+     "A": 0.5595238095238095,
+     "B": 0.675595238095238,
+     "B_minus_A": 0.11607142857142858,
+     "se": 0.03605120466399246,
+     "ci": [
+      0.04541106743000335,
+      0.1867317897128538
+     ],
+     "sd_diff": 0.3815300880208638,
+     "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+     "grounding_differs_on": 84,
+     "on_differing_grounding": {
+      "n": 84,
+      "A": 0.47619047619047616,
+      "B": 0.619047619047619,
+      "B_minus_A": 0.14285714285714285,
+      "se": 0.046993403848645594,
+      "ci": [
+       0.05075007131379748,
+       0.2349642144004882
+      ],
+      "sd_diff": 0.43070166060009507,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    },
+    "oracle-v2": {
+     "n": 112,
+     "A": 0.675595238095238,
+     "B": 0.6845238095238094,
+     "B_minus_A": 0.008928571428571433,
+     "se": 0.016623615262039083,
+     "ci": [
+      -0.023653714485025172,
+      0.041510857342168035
+     ],
+     "sd_diff": 0.17592780749669296,
+     "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+     "grounding_differs_on": 24,
+     "on_differing_grounding": {
+      "n": 24,
+      "A": 0.4305555555555555,
+      "B": 0.4861111111111111,
+      "B_minus_A": 0.05555555555555556,
+      "se": 0.0327648791455327,
+      "ci": [
+       -0.00866360756968853,
+       0.11977471868079964
+      ],
+      "sd_diff": 0.1605144707810256,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    },
+    "oracle-v1": {
+     "n": 112,
+     "A": 0.5595238095238095,
+     "B": 0.6845238095238094,
+     "B_minus_A": 0.125,
+     "se": 0.03736958350698829,
+     "ci": [
+      0.05175561632630295,
+      0.19824438367369707
+     ],
+     "sd_diff": 0.3954824982302079,
+     "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+     "grounding_differs_on": 85,
+     "on_differing_grounding": {
+      "n": 85,
+      "A": 0.4823529411764706,
+      "B": 0.6313725490196079,
+      "B_minus_A": 0.14901960784313728,
+      "se": 0.045836921972382795,
+      "ci": [
+       0.05917924077726701,
+       0.23885997490900757
+      ],
+      "sd_diff": 0.42259553990984833,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    }
+   },
+   "written_verdict_sensitivity": {
+    "means": {
+     "v1": 0.5982142857142857,
+     "v2": 0.7113095238095238,
+     "oracle": 0.7232142857142857
+    },
+    "contrasts": {
+     "v2-v1": {
+      "n": 112,
+      "A": 0.5982142857142857,
+      "B": 0.7113095238095237,
+      "B_minus_A": 0.11309523809523811,
+      "se": 0.035763408231138744,
+      "ci": [
+       0.04299895796220618,
+       0.18319151822827004
+      ],
+      "sd_diff": 0.37848433686269406,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     },
+     "oracle-v2": {
+      "n": 112,
+      "A": 0.7113095238095237,
+      "B": 0.7232142857142857,
+      "B_minus_A": 0.011904761904761906,
+      "se": 0.0168737517763304,
+      "ci": [
+       -0.021167791576845674,
+       0.04497731538636948
+      ],
+      "sd_diff": 0.17857500353921846,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     },
+     "oracle-v1": {
+      "n": 112,
+      "A": 0.5982142857142857,
+      "B": 0.7232142857142857,
+      "B_minus_A": 0.125,
+      "se": 0.03784489142851129,
+      "ci": [
+       0.050824012800117876,
+       0.1991759871998821
+      ],
+      "sd_diff": 0.4005126844563233,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    }
+   },
+   "by_stratum": {
+    "german": {
+     "v1": 0.5595238095238095,
+     "v2": 0.630952380952381,
+     "oracle": 0.619047619047619
+    },
+    "quoted": {
+     "v1": 0.7738095238095238,
+     "v2": 0.8095238095238095,
+     "oracle": 0.8214285714285714
+    },
+    "sentence": {
+     "v1": 0.4523809523809524,
+     "v2": 0.4880952380952381,
+     "oracle": 0.5
+    },
+    "unquoted": {
+     "v1": 0.4523809523809524,
+     "v2": 0.7738095238095238,
+     "oracle": 0.7976190476190476
+    }
+   },
+   "by_stratum_written_verdict": {
+    "german": {
+     "v1": 0.5595238095238095,
+     "v2": 0.630952380952381,
+     "oracle": 0.619047619047619
+    },
+    "quoted": {
+     "v1": 0.7738095238095238,
+     "v2": 0.8095238095238095,
+     "oracle": 0.8214285714285714
+    },
+    "sentence": {
+     "v1": 0.6071428571428571,
+     "v2": 0.630952380952381,
+     "oracle": 0.6547619047619048
+    },
+    "unquoted": {
+     "v1": 0.4523809523809524,
+     "v2": 0.7738095238095238,
+     "oracle": 0.7976190476190476
+    }
+   }
+  },
+  "heldout_de4/legacy-v1": {
+   "n_questions": 112,
+   "conditions": {
+    "v1": {
+     "mean": 0.6041666666666667,
+     "verdicts": {
+      "PASS": 203,
+      "FAIL": 133
+     },
+     "pack_sha256": "0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594db2f",
+     "rubric": null,
+     "judge_controls": "16/16"
+    },
+    "v2": {
+     "mean": 0.7291666666666667,
+     "verdicts": {
+      "PASS": 245,
+      "FAIL": 91
+     },
+     "pack_sha256": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
+     "rubric": null,
+     "judge_controls": "16/16"
+    },
+    "oracle": {
+     "mean": 0.7351190476190476,
+     "verdicts": {
+      "PASS": 247,
+      "FAIL": 89
+     },
+     "pack_sha256": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
+     "rubric": null,
+     "judge_controls": "16/16"
+    }
+   },
+   "contrasts": {
+    "v2-v1": {
+     "n": 112,
+     "A": 0.6041666666666666,
+     "B": 0.7291666666666666,
+     "B_minus_A": 0.125,
+     "se": 0.035905927981820275,
+     "ci": [
+      0.05462438115563226,
+      0.19537561884436774
+     ],
+     "sd_diff": 0.3799926241315671,
+     "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+     "grounding_differs_on": 84,
+     "on_differing_grounding": {
+      "n": 84,
+      "A": 0.5357142857142856,
+      "B": 0.6944444444444444,
+      "B_minus_A": 0.15873015873015872,
+      "se": 0.04637568437623194,
+      "ci": [
+       0.06783381735274412,
+       0.2496265001075733
+      ],
+      "sd_diff": 0.42504016811892753,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    },
+    "oracle-v2": {
+     "n": 112,
+     "A": 0.7291666666666666,
+     "B": 0.7351190476190477,
+     "B_minus_A": 0.005952380952380955,
+     "se": 0.01636478143384445,
+     "ci": [
+      -0.02612259065795416,
+      0.03802735256271607
+     ],
+     "sd_diff": 0.1731885677355177,
+     "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+     "grounding_differs_on": 24,
+     "on_differing_grounding": {
+      "n": 24,
+      "A": 0.6388888888888888,
+      "B": 0.6388888888888888,
+      "B_minus_A": 0.0,
+      "se": 0.040128617695256406,
+      "ci": [
+       -0.07865209068270256,
+       0.07865209068270256
+      ],
+      "sd_diff": 0.1965892748731962,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    },
+    "oracle-v1": {
+     "n": 112,
+     "A": 0.6041666666666666,
+     "B": 0.7351190476190477,
+     "B_minus_A": 0.13095238095238096,
+     "se": 0.0378996749980365,
+     "ci": [
+      0.05666901795622942,
+      0.2052357439485325
+     ],
+     "sd_diff": 0.4010924592599079,
+     "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+     "grounding_differs_on": 85,
+     "on_differing_grounding": {
+      "n": 85,
+      "A": 0.5411764705882353,
+      "B": 0.7019607843137254,
+      "B_minus_A": 0.1607843137254902,
+      "se": 0.046546385174300556,
+      "ci": [
+       0.06955339878386112,
+       0.2520152286671193
+      ],
+      "sd_diff": 0.4291364674407425,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    }
+   },
+   "written_verdict_sensitivity": {
+    "means": {
+     "v1": 0.6041666666666667,
+     "v2": 0.7291666666666667,
+     "oracle": 0.7351190476190476
+    },
+    "contrasts": {
+     "v2-v1": {
+      "n": 112,
+      "A": 0.6041666666666666,
+      "B": 0.7291666666666666,
+      "B_minus_A": 0.125,
+      "se": 0.035905927981820275,
+      "ci": [
+       0.05462438115563226,
+       0.19537561884436774
+      ],
+      "sd_diff": 0.3799926241315671,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     },
+     "oracle-v2": {
+      "n": 112,
+      "A": 0.7291666666666666,
+      "B": 0.7351190476190477,
+      "B_minus_A": 0.005952380952380955,
+      "se": 0.01636478143384445,
+      "ci": [
+       -0.02612259065795416,
+       0.03802735256271607
+      ],
+      "sd_diff": 0.1731885677355177,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     },
+     "oracle-v1": {
+      "n": 112,
+      "A": 0.6041666666666666,
+      "B": 0.7351190476190477,
+      "B_minus_A": 0.13095238095238096,
+      "se": 0.0378996749980365,
+      "ci": [
+       0.05666901795622942,
+       0.2052357439485325
+      ],
+      "sd_diff": 0.4010924592599079,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    }
+   },
+   "by_stratum": {
+    "german": {
+     "v1": 0.5595238095238095,
+     "v2": 0.6547619047619048,
+     "oracle": 0.619047619047619
+    },
+    "quoted": {
+     "v1": 0.7738095238095238,
+     "v2": 0.7976190476190476,
+     "oracle": 0.8095238095238095
+    },
+    "sentence": {
+     "v1": 0.619047619047619,
+     "v2": 0.6547619047619048,
+     "oracle": 0.6666666666666667
+    },
+    "unquoted": {
+     "v1": 0.4642857142857143,
+     "v2": 0.8095238095238095,
+     "oracle": 0.8452380952380952
+    }
+   },
+   "by_stratum_written_verdict": {
+    "german": {
+     "v1": 0.5595238095238095,
+     "v2": 0.6547619047619048,
+     "oracle": 0.619047619047619
+    },
+    "quoted": {
+     "v1": 0.7738095238095238,
+     "v2": 0.7976190476190476,
+     "oracle": 0.8095238095238095
+    },
+    "sentence": {
+     "v1": 0.619047619047619,
+     "v2": 0.6547619047619048,
+     "oracle": 0.6666666666666667
+    },
+    "unquoted": {
+     "v1": 0.4642857142857143,
+     "v2": 0.8095238095238095,
+     "oracle": 0.8452380952380952
+    }
+   }
+  },
+  "traps/task-v2": {
+   "n_questions": 21,
+   "conditions": {
+    "v1": {
+     "mean": 0.6825396825396826,
+     "verdicts": {
+      "PASS": 43,
+      "FAIL": 20
+     },
+     "pack_sha256": "0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594db2f",
+     "rubric": {
+      "version": "task-v2",
+      "sha256": "d46b3f8c616c0e5aa98d5122cbc13ad3dd50c3e248ca94bfe89967071ab5c856",
+      "controls": {
+       "id": "task-v2-dev-controls-2026-11-28",
+       "n": 21,
+       "sha256": "b0e5981e4ca531a6468c588ebf46d90d21383a245bd93c7cb115bea537deb3b9",
+       "provenance": "PROPOSED AI-authored rubric-DEVELOPMENT controls (written 2026-11-28 by the AI coding assistant, Claude), pending review by a qualified German speaker. Not validated gold. Keep separate from any later, untouched calibration set: these were written while designing the rubric.",
+       "split": "development"
+      },
+      "language_policy": "reported"
+     },
+     "judge_controls": "21/21"
+    },
+    "v2": {
+     "mean": 0.7142857142857143,
+     "verdicts": {
+      "PASS": 45,
+      "FAIL": 18
+     },
+     "pack_sha256": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
+     "rubric": {
+      "version": "task-v2",
+      "sha256": "d46b3f8c616c0e5aa98d5122cbc13ad3dd50c3e248ca94bfe89967071ab5c856",
+      "controls": {
+       "id": "task-v2-dev-controls-2026-11-28",
+       "n": 21,
+       "sha256": "b0e5981e4ca531a6468c588ebf46d90d21383a245bd93c7cb115bea537deb3b9",
+       "provenance": "PROPOSED AI-authored rubric-DEVELOPMENT controls (written 2026-11-28 by the AI coding assistant, Claude), pending review by a qualified German speaker. Not validated gold. Keep separate from any later, untouched calibration set: these were written while designing the rubric.",
+       "split": "development"
+      },
+      "language_policy": "reported"
+     },
+     "judge_controls": "21/21"
+    }
+   },
+   "contrasts": {
+    "v2-v1": {
+     "n": 21,
+     "A": 0.6825396825396826,
+     "B": 0.7142857142857142,
+     "B_minus_A": 0.03174603174603174,
+     "se": 0.06864047082679255,
+     "ci": [
+      -0.10278929107448165,
+      0.16628135456654514
+     ],
+     "sd_diff": 0.3145501533011849,
+     "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+     "grounding_differs_on": 1
+    }
+   },
+   "written_verdict_sensitivity": {
+    "means": {
+     "v1": 0.6825396825396826,
+     "v2": 0.7142857142857143
+    },
+    "contrasts": {
+     "v2-v1": {
+      "n": 21,
+      "A": 0.6825396825396826,
+      "B": 0.7142857142857142,
+      "B_minus_A": 0.03174603174603174,
+      "se": 0.06864047082679255,
+      "ci": [
+       -0.10278929107448165,
+       0.16628135456654514
+      ],
+      "sd_diff": 0.3145501533011849,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    }
+   }
+  }
+ }
+}

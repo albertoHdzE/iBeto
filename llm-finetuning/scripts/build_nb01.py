@@ -81,7 +81,8 @@ Each pack noun gives:
 Each pack verb gives:
 - an auxiliary question;
 - a false-premise question;
-- for *sein* verbs, a learner sentence.
+- for *sein* verbs, a learner sentence. **[Audit correction 2026-11-28]** That is what the generator
+  *intended*: none of these sentences survived its filters (section 6).
 
 The false-friend table gives one question per row. About a third of the questions are written in
 German, and those are answered in German.
@@ -154,9 +155,48 @@ for x in random.Random(1).sample(train, 12):
 """)
 nb.md("""
 When this notebook was written, Claude acted as the expert and audited 36 random examples **[EXPERT
-LABELS]**. All 36 facts were right. Some sentences were odd but grammatical ("*Ich finde die
-Scheidung gut*"). The weakness of this data is not wrong facts but **narrow style**: a few templates,
-repeated. Notebook 05 checks whether that narrowness cost the model anything elsewhere.
+LABELS]** (AI-assistant annotations, not a human German expert). All 36 facts were right. Some
+sentences were odd but grammatical ("*Ich finde die Scheidung gut*"). The weakness of this data is
+not wrong facts but **narrow style**: a few templates, repeated. Notebook 05 checks whether that
+narrowness cost the model anything elsewhere.
+
+**[Audit correction 2026-11-28]** "Not wrong facts" was too strong: the facts were right, but some
+*sentences* built from them were wrong. Section 6 replays the audit.
+""")
+
+nb.md("""
+## 6. Audit correction (2026-11-28): what the saved data really contains
+
+Written after the evaluation and an external review (`ERRATUM_2026-11-28.md`). The counts are taken
+from the examples themselves (`ibeto.eval.audit`), not from which branches the generator has.
+""")
+nb.code("""
+from ibeto.eval import audit as AU
+for name, rows_ in (("train", train), ("valid", valid)):
+    c = AU.coverage(rows_)["sentence"]
+    print(f"{name}: {c['n']} sentences, {c['by_status']}, families {c['by_family']}")
+print("auxiliary false premises in train, by language:",
+      {k: v for k, v in AU.coverage(train)["by_kind_lang"].items() if k.startswith("aux_premise")})
+for x in AU.suspect_accusatives(train + valid):
+    print(f"  lemma copied into the accusative [{x['kind']}]: {x['user']!r} -> {x['answer'][:70]!r}")
+for x in AU.grammatical_wrong_sentences(train + valid)[:5]:
+    print(f"  'wrong' but a grammatical plural: {x['user']!r}")
+print("grammatical plurals labelled wrong:", len(AU.grammatical_wrong_sentences(train + valid)))
+""")
+nb.md("""
+**Reading it.**
+
+- **Zero verb sentences.** Every learner sentence is a noun frame. The *sein*-verb sentences were
+  built and then dropped by the grounding filter: the word picker never retrieved a participle
+  (*gegangen*), so the verb's entry was never in the facts. Nothing reported the loss. Data v2's
+  generator records every rejection and must pass a coverage gate after all filters
+  (`ibeto.finetune.coverage`).
+- **Correct facts, wrong sentences.** The accusative frame copied the lemma: "den Student" should be
+  "den Studenten". And "Ich finde die Wecker gut" was labelled wrong although *die Wecker* is a
+  grammatical plural. Checking the gender does not check the sentence. The screen above is a
+  screen (on the genitive ending), not a proof: German review decides.
+- **Task imbalance.** Auxiliary false premises: 17 German against 124 English. The overall 818/1,061
+  language ratio hides it.
 """)
 
 closing(

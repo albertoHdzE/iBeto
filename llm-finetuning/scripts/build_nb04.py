@@ -55,7 +55,9 @@ We asked 40 validation questions twice, with greedy decoding (always the most li
 2. to the **phone model**: fused, converted, Q4_K_M, run by llama.cpp in LM Studio.
 
 The model tested here was an early candidate (lr 1e-5, step 550), and the pipeline is the same for
-the final one.
+the final one. **[Audit correction 2026-11-28]** A shared pipeline does not make the check carry
+over: this section measures the lr 1e-5 / step 550 adapter only, and its artefact records no model
+identities. Section 4 repeats the check on the **selected** adapter, with identities.
 
 ### Stop and predict
 
@@ -92,6 +94,100 @@ than the data they were trained on, so in fact all 40 are right.
 
 One phone answer has a small glitch ("…accusative das takes"). A sample of 40 cannot rule out rarer
 glitches. The held-out evaluation, run on the phone model itself, does.
+""")
+
+nb.md("""
+## 4. Audit correction (2026-11-28): the selected adapter, stage by stage
+
+Written after the evaluation. `scripts/export_parity.py run` sent 80 frozen development prompts
+(24 validation examples, plus set 4's `german` and `sentence` strata, which are spent) through every
+stage of the **selected** adapter (lr 5e-5, step 850), greedy, and recorded the sha256 of what ran.
+Three measurements are kept apart: exact text agreement, validity of a typed target field (only the
+17 validation prompts that have one), and semantic adjudication, which needs a German reviewer and is
+not done here.
+""")
+nb.code("""
+pp = FT_DATA / "export_parity_lr5e-5_it850_dev_repeat_2026-11-28.json"; artefact(pp)
+sel = load(pp)
+print("status:", sel["status"])
+for k, c in sorted(sel["identity_checks"].items()):
+    print(f"  {k:12} expected {str(c['expected'])[:12]}… observed {str(c['observed'])[:12]}… match {c['match']}")
+ids, out = sel["ids"], sel["outputs"]
+groups = {"validation (in-template)": [i for i, x in enumerate(ids) if x.startswith("valid")],
+          "set 4 german + sentence": [i for i, x in enumerate(ids) if not x.startswith("valid")]}
+chain = ["mlx-adapter", "mlx-fused", "gguf-bf16", "gguf-q4", "lmstudio-q4"]
+tab = pd.DataFrame({g: {f"{a} -> {b}": f"{sum(out[a][i] == out[b][i] for i in ix)}/{len(ix)}"
+                        for a, b in zip(chain, chain[1:])} for g, ix in groups.items()})
+display(tab)
+print("typed field valid:", {s: f"{v['valid']}/{v['n']}" for s, v in sel["field_validity"].items()})
+print("disagreements listed for German adjudication:", len(sel["disagreements"]))
+print("repeatability (each stage run twice, greedy):", {s: f"{v['self_agreement'][0]}/{len(ids)}" for s, v in sel["stages"].items()})
+""")
+nb.md("""
+**Reading it.**
+
+- The identities that were recorded match: the adapter is the one `RUNS.md` selected, and the GGUF
+  files are the ones evaluated (the LM Studio copy is the same file). The base and fused weights are
+  hashed here for the first time; with no earlier record to compare against, the tool reports them,
+  and so the whole run, as **unverified**. (An earlier run of this check printed "verified" under a
+  more lenient rule that an independent review rejected.)
+- Every stage is deterministic: run twice, it gives the same 80 answers. So the differences below are
+  real, not run-to-run noise. Even the same Q4 file differs between llama-server and LM Studio
+  (which bundles its own llama.cpp build).
+- On in-template validation prompts the stages mostly agree, as in section 3.
+- On set 4's German and sentence prompts, exact agreement **drops at the MLX → GGUF step**
+  (fused bf16 → GGUF bf16), before any quantisation. The chat template is not the cause: llama.cpp's
+  rendered prompt was identical to mlx's on the 4 prompts checked. Kernel numerics, conversion or
+  tokenisation remain possible; not resolved.
+- At least one disagreement is semantic, not wording: for "Ich finde die Grippe gut." the MLX stages
+  answer "Fast. Richtig ist: …" (repeating the same sentence), the GGUF stages "Ja, der Satz ist
+  richtig."
+
+So **the end-to-end Q4 result of notebook 05 stands for the configuration that was tested, but its
+attribution to training alone does not follow**: export and runtime change behaviour on exactly the
+prompts where the fine-tune failed. Whether the changes are better or worse needs the adjudication.
+""")
+
+nb.md("""
+## 5. Audit correction (2026-11-28): which runtime runs the real model?
+
+The rendered prompts and token ids of mlx and llama.cpp were identical on all 80 prompts, yet the
+answers differed. So the forward passes differ. To see which one is right, the **base** model's
+next-token log-probabilities at the end of 20 prompts (and of their first 128 / 512 / 1,024 tokens)
+were compared against the reference implementation (transformers, float32), with
+`scripts/export_parity.py logprobs` and `compare-logprobs`.
+""")
+nb.code("""
+fp = FT_DATA / "runtime_fidelity_base_2026-11-28.json"; artefact(fp)
+fid = load(fp)
+rows = []
+for name, r in fid.items():
+    pos = r["positions"]
+    row = {"runtime": name, "top-1 = reference (full prompts)": f"{r['full_prompts']['top1_agree']}/{r['full_prompts']['n']}",
+           "median gap, full prompt": round(r["full_prompts"]["median_max_dlogp"], 3)}
+    for L in ("128", "512"):
+        xs = sorted(p["max_dlogp_top5"] for k, p in pos.items() if k.endswith("@" + L))
+        row[f"median gap @{L}"] = round(xs[len(xs) // 2], 3)
+    row["largest gap"] = round(max(p["max_dlogp_top5"] for p in pos.values()), 3)
+    rows.append(row)
+display(pd.DataFrame(rows).set_index("runtime"))
+import dataclasses
+from mlx_lm.models.granitemoehybrid import ModelArgs
+mlx_default = next(f.default for f in dataclasses.fields(ModelArgs) if f.name == "time_step_limit")
+print("time_step_limit in the model's config.json:", load(FT_DATA / "granite_config.json").get("time_step_limit", "not set"))
+print("mlx-lm default when unset:", mlx_default, "| transformers default: (0.0, inf)")
+""")
+nb.md("""
+**Reading it.** llama.cpp, the engine of the phone and of every evaluation, matches the reference.
+mlx-lm, the engine that **trained** the adapter, does not once prompts get long, in float32 as well as
+bf16. The cause is one parameter: the model's config does not set the Mamba time-step clamp, and
+mlx-lm 0.32.2 then uses (0.001, 100) where the reference uses (0, ∞). With the clamp set to (0, ∞)
+(the `tsl` row) mlx-lm matches the reference.
+
+83 % of the training examples are longer than 512 tokens. So the adapter was trained, validated and
+selected on a forward pass that is not the model it was evaluated as. The A/B comparison stays fair
+(both ran on llama.cpp), but this is a concrete candidate cause of the failure, to be tested by a
+corrected run; `scripts/train.py` now refuses to train with the mismatched clamp.
 """)
 
 closing(

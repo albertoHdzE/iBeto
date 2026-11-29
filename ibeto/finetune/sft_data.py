@@ -1,10 +1,19 @@
 """Supervised fine-tuning data for the behaviour fine-tune (llm-finetuning/PREREGISTRATION.md).
 
-Every target answer is built from one verified pack fact, never from a model, so no training
-example can teach a wrong fact (FT lesson 7). The model being trained sees exactly what the app
-sends it: the tutor prompt plus the pack's grounding for that question (ibeto.packs.lookup).
-What it learns is behaviour: state the fact it was given, correct a false premise, correct a
-learner sentence (or say that it is already right), and answer in the language of the question.
+Target answers are built from pack facts by templates, never by a model. That validates the
+FACT FIELDS (gender, plural, auxiliary, participle) against the pack; it does not by itself make
+every generated sentence grammatical. Data v1 showed the difference (audit 2026-11-28,
+llm-finetuning/IMPLEMENTATION_REPORT.md): correct genders produced wrong sentences ("Ich finde den
+Student gut"; "die Wecker" marked wrong although it is a grammatical plural). Since data v2:
+  * accusative forms come from the pack's form-of entries or an explicit declension label, and
+    an example is skipped (with a recorded reason) when the form is missing or ambiguous;
+  * a "wrong" sentence must not be a grammatical sentence with another number;
+  * verb frames are screened by the pack's valency tags, which cannot certify valency;
+  * every example records its semantic cell, and every rejection its stage and reason;
+  * a versioned coverage specification (ibeto.finetune.coverage) must hold after all filters.
+Complete sentences, explanations and meaning still need German human review before training.
+The model being trained sees exactly what the app sends it: the tutor prompt plus the pack's
+grounding for that question (ibeto.packs.lookup, with the pack's own retrieval version).
 
 Each example is a chat in the mlx-lm format: {"messages": [system, user, assistant], "meta": {...}}.
 """
@@ -14,9 +23,53 @@ from __future__ import annotations
 import random
 import re
 import sqlite3
-from dataclasses import dataclass
+from collections import Counter
+from dataclasses import dataclass, field
 
-from ibeto.packs.lookup import current, grounding, lookup
+from ibeto.packs.lookup import _FORM_OF, current, grounding, lookup
+
+
+@dataclass
+class Ledger:
+    """Attempted / retained / rejected examples, with the stage and reason of every rejection, so
+    a category that disappears in a filter is visible instead of silent (data v1 lost all its
+    verb sentences in the grounding filter without a trace)."""
+    attempted: Counter = field(default_factory=Counter)
+    rejected: Counter = field(default_factory=Counter)      # (stage, reason, cell) -> n
+    retained: Counter = field(default_factory=Counter)      # "train:<cell>" / "valid:<cell>" -> n
+    events: Counter = field(default_factory=Counter)        # changes that are not rejections
+    skipped_words: Counter = field(default_factory=Counter) # words with no usable fact (no example)
+    review_queue: list = field(default_factory=list)        # candidates waiting for human review
+
+    def attempt(self, cell: str) -> None:
+        self.attempted[cell] += 1
+
+    def reject(self, stage: str, reason: str, cell: str) -> None:
+        self.rejected[(stage, reason, cell)] += 1
+
+    def reconcile(self) -> dict:
+        """attempted - rejected - retained per cell; every value must be 0 once the split is done."""
+        out = {}
+        for c in set(self.attempted) | {c for _, _, c in self.rejected}:
+            rej = sum(n for (_, _, cc), n in self.rejected.items() if cc == c)
+            ret = self.retained[f"train:{c}"] + self.retained[f"valid:{c}"]
+            out[c] = self.attempted[c] - rej - ret
+        return dict(sorted(out.items()))
+
+    def report(self) -> dict:
+        return {"attempted": dict(sorted(self.attempted.items())),
+                "retained": dict(sorted(self.retained.items())),
+                "rejected": [{"stage": st, "reason": r, "cell": c, "n": n}
+                             for (st, r, c), n in sorted(self.rejected.items())],
+                "events": [{"stage": st, "event": r, "cell": c, "n": n} for (st, r, c), n in sorted(self.events.items())],
+                "skipped_words": dict(sorted(self.skipped_words.items())),
+                "unreconciled": {c: v for c, v in self.reconcile().items() if v},
+                "review_queue": self.review_queue}
+
+
+def cell(meta: dict) -> str:
+    """The coverage cell of an example: family | question language | status."""
+    return f"{meta['family']}|{meta['lang']}|{meta['status']}"
 
 # --- facts --------------------------------------------------------------------------------
 
@@ -39,6 +92,8 @@ class Noun:
     word: str
     gender: str
     plural: str | None
+    head: str | None = None
+    plurals: tuple[str, ...] = ()      # every listed plural form ("Examen or Examina")
 
 
 @dataclass(frozen=True)
@@ -46,6 +101,7 @@ class Verb:
     word: str
     aux: str
     participle: str
+    tags: tuple[str, ...] = ()         # the current senses' tags (valency screen)
 
 
 def noun_fact(con: sqlite3.Connection, word: str) -> Noun | None:
@@ -57,11 +113,55 @@ def noun_fact(con: sqlite3.Connection, word: str) -> Noun | None:
     if len(genders) != 1 or (g := genders.pop()) not in ART:
         return None
     plurals = {_key(f.grammar, "plural") for f in nouns}   # homographs may differ (Zoll: Zölle / Zoll)
+    every = tuple(x.strip() for p in sorted(p for p in plurals if p) for x in re.split(r"\s+or\s+", p))
     plural = plurals.pop() if len(plurals) == 1 else None
     # a plural must be a noun form: the pack renders "plural only" nouns as "plural: only" (Shorts).
     # Added after data v1 (commit 7055083), where one validation example taught "die only".
     ok = plural and " " not in plural and plural[:1].isupper()
-    return Noun(word, g, plural if ok else None)
+    heads = {f.head for f in nouns if f.head}
+    return Noun(word, g, plural if ok else None, heads.pop() if len(heads) == 1 else None, every)
+
+
+def accusative_singular(con: sqlite3.Connection, n: Noun) -> tuple[str | None, str]:
+    """The accusative singular of a noun, from the pack, or (None, reason).
+    Source-backed forms: a form-of entry 'accusative singular of <lemma>' (also 'genitive/dative/
+    accusative singular of Herr', 'inflection of Name:; dative/accusative singular') or an
+    'accusative singular' row in the form table. Candidates are the lemma + -n/-en and the
+    genitives the pack lists; a candidate counts only if the pack itself says it is the
+    accusative singular. Without such a form:
+      masculine -> the lemma only if the headword line declares the declension 'strong';
+      feminine/neuter -> the lemma (German f/n nouns do not inflect for the accusative singular;
+        a declared grammatical identity, not a weak-noun rule).
+    Two different source forms are ambiguous and skipped."""
+    w = n.word
+    gens = []
+    for f in current(lookup(con, w)):
+        if f.word == w and f.pos == "noun":
+            g = _key(f.grammar, "genitive")
+            gens += [x.strip() for x in re.split(r"\s+or\s+", g)] if g else []
+    found: set[str] = set()
+    for c in dict.fromkeys([w + "n", w + "en", *gens]):
+        for r in con.execute("SELECT s.gloss, s.tags FROM entry e JOIN sense s ON s.entry_id=e.id "
+                             "WHERE e.word=? AND e.pos='noun' AND e.rank=1", (c,)):
+            m = _FORM_OF.search(r["gloss"])
+            if m and m.group(1) == w and "accusative" in r["gloss"] and "singular" in r["gloss"]:
+                found.add(c)
+    for r in con.execute("SELECT f.form, f.tags FROM form f JOIN entry e ON e.id=f.entry_id WHERE e.word=? "
+                         "AND e.pos='noun' AND e.rank<2", (w,)):
+        tags = r["tags"].split()
+        if "accusative" in tags and "singular" in tags and "plural" not in tags:
+            found.add(r["form"])
+    found.discard(w)
+    if len(found) > 1:
+        return None, "ambiguous accusative singular"
+    if found:
+        return found.pop(), "form-of entry"
+    if n.gender in ("f", "n"):
+        return w, "f/n accusative = nominative"
+    if n.head and re.search(rf"^{re.escape(w)} m \((?:[^)]*, )?strong\b", n.head):
+        return w, "strong declension label"
+    return None, "masculine accusative not source-backed"
+
 
 
 def verb_fact(con: sqlite3.Connection, word: str) -> Verb | None:
@@ -71,7 +171,25 @@ def verb_fact(con: sqlite3.Connection, word: str) -> Verb | None:
     aux, pp = _key(verbs[0].grammar, "Perfekt auxiliary"), _key(verbs[0].grammar, "past participle")
     if aux not in AUX_1SG or not pp or " " in pp:
         return None
-    return Verb(word, aux, pp)
+    return Verb(word, aux, pp, tuple(t for _, t in verbs[0].senses))
+
+
+# Valency screen for the subject + auxiliary + participle frames. The pack's tags cannot certify
+# valency (Wiktionary tags begegnen 'intransitive' although it needs a dative object), so a
+# passing verb is still marked for German review.
+VALENCY_BLOCK = {"transitive", "copulative", "impersonal", "auxiliary", "reflexive", "modal"}
+
+
+def frame_ok(vb: Verb) -> str | None:
+    """None if the verb may fill 'Er ist schon {pp}.', else the reason it may not."""
+    if vb.aux != "sein":
+        return "haben verb: no source-backed object-free frame"
+    tags = [set(t.split()) for t in vb.tags]
+    if not tags or "intransitive" not in tags[0]:
+        return "first sense not tagged intransitive"
+    if any(t & VALENCY_BLOCK for t in tags):
+        return "a sense is tagged " + "/".join(sorted(set().union(*tags) & VALENCY_BLOCK))
+    return None
 
 
 # --- templates ----------------------------------------------------------------------------
@@ -133,105 +251,217 @@ SEIN_FRAMES = ["Er {a3} schon {pp}.", "Wir {a1p} am Montag {pp}."]
 AUX_1PL = {"sein": "sind", "haben": "haben"}
 
 
+# Content classifier for the sentence frames above: the ONE owner (used by the coverage gate and
+# by the audit of data v1), so a label is checked against what the example actually says.
+FRAME_PATTERNS = [
+    ("noun_article", re.compile(r"\bWo ist (der|die|das) ([^\s?\"]+)\?")),
+    ("noun_article", re.compile(r"\bIch finde (den|die|das|der) ([^\"]+?) gut\.")),
+    ("verb_aux", re.compile(r"\bEr (ist|hat) schon ([^\s.\"]+)\.")),
+    ("verb_aux", re.compile(r"\bWir (sind|haben) am Montag ([^\s.\"]+)\.")),
+]
+
+
+def frame_family(example: dict) -> str:
+    """Family of a sentence example from its content: a frame in the user turn that agrees with
+    the example's own word (a noun frame must contain the word or its recorded inflected form; a
+    verb frame needs the verb's entry in the system context). Otherwise 'unknown'."""
+    meta, user = example["meta"], example["messages"][1]["content"]
+    system = example["messages"][0].get("content", "")
+    nouns = {meta["word"], meta.get("form") or meta["word"]}
+    for family, rx in FRAME_PATTERNS:
+        m = rx.search(user)
+        if not m:
+            continue
+        if family == "noun_article" and m.group(2) in nouns:
+            return family
+        if family == "verb_aux" and f"\n{meta['word']} — verb" in f"\n{system}":
+            return family
+    return "unknown"
+
+
 def _cap(s: str) -> str:
     return s[:1].upper() + s[1:]
 
 
 # --- examples ----------------------------------------------------------------------------
 
-def _example(con, system: str, kind: str, lang: str, word: str, user: str, answer: str, rng) -> dict | None:
+def _example(con, system: str, kind: str, lang: str, word: str, user: str, answer: str, rng,
+             ledger: Ledger | None = None, **meta) -> dict | None:
     """Keep only examples whose grounding shows the taught word's entry: the behaviour taught is
-    'use the fact you were given', so the fact must be there."""
+    'use the fact you were given', so the fact must be there. `meta` carries the semantic cell
+    (family, status, lemma, template ids, frame); the default cell is the kind itself."""
+    m = {"kind": kind, "lang": lang, "word": word, "family": kind, "status": "n/a", "lemma": word} | meta
+    if ledger is not None:
+        ledger.attempt(cell(m))
     facts = grounding(con, user)
     if f"\n{word} — " not in f"\n{facts}":
+        if ledger is not None:
+            ledger.reject("grounding", "target entry not retrieved", cell(m))
         return None
     return {"messages": [{"role": "system", "content": f"{system}\n\n{facts}"},
                          {"role": "user", "content": user},
                          {"role": "assistant", "content": answer}],
-            "meta": {"kind": kind, "lang": lang, "word": word}}
+            "meta": m}
 
 
 def _pick(rng, table, kind, lang):
-    return rng.choice(table[kind][lang])
+    i = rng.randrange(len(table[kind][lang]))
+    return table[kind][lang][i], f"{kind}.{lang}.{i}"
 
 
-def noun_examples(con, system, n: Noun, rng) -> list[dict]:
+def _qa(rng, qkind, akind, lang, **v):
+    q, qid = _pick(rng, Q, qkind, lang)
+    a, aid = _pick(rng, A, akind, lang)
+    return q.format(**v), a.format(**v), {"template": f"Q.{qid}|A.{aid}"}
+
+
+def noun_examples(con, system, n: Noun, rng, ledger: Ledger | None = None) -> list[dict]:
     out = []
+    ex = lambda *a, **k: _example(con, system, *a, rng=rng, ledger=ledger, **k)  # noqa: E731
     lang = rng.choice(["en", "en", "de"])
     v = dict(w=n.word, W=n.word, art=ART[n.gender], Art=_cap(ART[n.gender]), g=GEN_EN[n.gender],
              g_de=GEN_DE[n.gender], pl=n.plural)
-    out.append(_example(con, system, "gender", lang, n.word, _pick(rng, Q, "gender", lang).format(**v),
-                        _pick(rng, A, "gender", lang).format(**v), rng))
+    q, a, t = _qa(rng, "gender", "gender", lang, **v)
+    out.append(ex("gender", lang, n.word, q, a, **t))
     if n.plural:
         lang = rng.choice(["en", "en", "de"])
         akind = "plural_same" if n.plural == n.word else "plural"
-        out.append(_example(con, system, "plural", lang, n.word, _pick(rng, Q, "plural", lang).format(**v),
-                            _pick(rng, A, akind, lang).format(**v), rng))
+        q, a, t = _qa(rng, "plural", akind, lang, **v)
+        out.append(ex("plural", lang, n.word, q, a, **t))
     wrong = rng.choice([g for g in ART if g != n.gender])
     lang = rng.choice(["en", "en", "de"])
     vp = v | dict(wrong=GEN_EN[wrong], wrong_de=GEN_DE[wrong], wart=ART[wrong])
-    out.append(_example(con, system, "gender_premise", lang, n.word,
-                        _pick(rng, Q, "gender_premise", lang).format(**vp),
-                        _pick(rng, A, "gender_premise", lang).format(**vp), rng))
-    # a learner sentence: half with the wrong article, half already correct
-    frame, case = rng.choice(NOUN_FRAMES)
-    arts = ART if case == "nom" else ACC
-    good = frame.format(art=ART[n.gender], acc=ACC[n.gender], w=n.word)
-    good = _cap(good)
-    lang = rng.choice(["en", "en", "de"])
-    if rng.random() < 0.5:
-        bad_g = rng.choice([g for g in ART if arts[g] != arts[n.gender]])
-        bad = _cap(frame.format(art=ART[bad_g], acc=ACC[bad_g], w=n.word))
-        why = f"{n.word} is {GEN_EN[n.gender]}" + (", accusative " + arts[n.gender] if case == "acc" else "")
-        why_de = f"{n.word} ist {GEN_DE[n.gender]}" + (", Akkusativ " + arts[n.gender] if case == "acc" else "")
-        out.append(_example(con, system, "sentence_wrong", lang, n.word,
-                            _pick(rng, Q, "sentence", lang).format(s=bad),
-                            _pick(rng, A, "sentence_wrong", lang).format(good=good, why=why, why_de=why_de), rng))
-    else:
-        out.append(_example(con, system, "sentence_right", lang, n.word,
-                            _pick(rng, Q, "sentence", lang).format(s=good),
-                            _pick(rng, A, "sentence_right", lang), rng))
+    q, a, t = _qa(rng, "gender_premise", "gender_premise", lang, **vp)
+    out.append(ex("gender_premise", lang, n.word, q, a, **t))
+    out.append(noun_sentence(con, system, n, rng, ledger))
     return [e for e in out if e]
 
 
-def verb_examples(con, system, vb: Verb, rng) -> list[dict]:
+def is_plural_form(con: sqlite3.Connection, form: str) -> bool:
+    """True if the pack lists `form` as a plural of ANY noun: its own plural, or another lemma's
+    (die Westen is the plural of die Weste, although der Westen has no plural)."""
+    if con.execute("SELECT 1 FROM entry e JOIN sense s ON s.entry_id=e.id WHERE e.word=? AND e.pos='noun' "
+                   "AND ' ' || s.tags || ' ' LIKE '% plural %' AND ' ' || s.tags || ' ' LIKE '% form-of %' LIMIT 1",
+                   (form,)).fetchone():
+        return True
+    if con.execute("SELECT 1 FROM form f JOIN entry e ON e.id=f.entry_id WHERE f.form=? AND e.pos='noun' "
+                   "AND ' ' || f.tags || ' ' LIKE '% plural %' LIMIT 1", (form,)).fetchone():
+        return True
+    return any(form in [x.strip() for x in re.split(r"\s+or\s+", _key(r["grammar"], "plural") or "")]
+               for r in con.execute("SELECT grammar FROM entry WHERE pos='noun' AND rank<2 AND grammar LIKE ?",
+                                    (f"%plural: %{form}%",)))
+
+
+def noun_sentence(con, system, n: Noun, rng, ledger: Ledger | None = None) -> dict | None:
+    """A learner sentence with the noun: half with a wrong article, half already correct.
+    The accusative frame needs a source-backed accusative form (accusative_singular); otherwise
+    the nominative frame is used and the reason recorded. A wrong article is never one that
+    makes a grammatical plural sentence ('Ich finde die Wecker gut')."""
+    frame, case = rng.choice(NOUN_FRAMES)
+    form = n.word
+    lang = rng.choice(["en", "en", "de"])
+    status = "error" if rng.random() < 0.5 else "correct"
+    c = f"noun_article|{lang}|{status}"
+    if case == "acc":
+        form, why = accusative_singular(con, n)
+        if form is None:
+            if ledger is not None:
+                ledger.events[("morphology", f"accusative frame -> nominative: {why}", c)] += 1
+            frame, case, form = NOUN_FRAMES[0][0], "nom", n.word
+    arts = ART if case == "nom" else ACC
+    good = _cap(frame.format(art=ART[n.gender], acc=ACC[n.gender], w=form))
+    meta = {"family": "noun_article", "status": status, "frame": case, "form": form}
+    if status == "error":
+        plural = case == "acc" and (form in n.plurals or is_plural_form(con, form))
+        bad_arts = [x for x in dict.fromkeys(arts.values()) if x != arts[n.gender]
+                    and not (plural and x == "die")]
+        if not bad_arts:
+            if ledger is not None:
+                ledger.attempt(c)
+                ledger.reject("number", "every wrong article gives a grammatical plural", c)
+            return None
+        bad_art = rng.choice(bad_arts)
+        bad = _cap(frame.format(art=bad_art, acc=bad_art, w=form))
+        why = f"{n.word} is {GEN_EN[n.gender]}" + (", accusative " + arts[n.gender] if case == "acc" else "")
+        why_de = f"{n.word} ist {GEN_DE[n.gender]}" + (", Akkusativ " + arts[n.gender] if case == "acc" else "")
+        q, t1 = _pick(rng, Q, "sentence", lang)
+        a, t2 = _pick(rng, A, "sentence_wrong", lang)
+        return _example(con, system, "sentence_wrong", lang, n.word, q.format(s=bad),
+                        a.format(good=good, why=why, why_de=why_de), rng, ledger,
+                        template=f"Q.{t1}|A.{t2}", **meta)
+    q, t1 = _pick(rng, Q, "sentence", lang)
+    a, t2 = _pick(rng, A, "sentence_right", lang)
+    return _example(con, system, "sentence_right", lang, n.word, q.format(s=good), a, rng, ledger,
+                    template=f"Q.{t1}|A.{t2}", **meta)
+
+
+def verb_examples(con, system, vb: Verb, rng, ledger: Ledger | None = None,
+                  approved: set[str] | None = None) -> list[dict]:
     out = []
+    ex = lambda *a, **k: _example(con, system, *a, rng=rng, ledger=ledger, **k)  # noqa: E731
     v = dict(v=vb.word, aux=vb.aux, a1=AUX_1SG[vb.aux], pp=vb.participle)
     lang = rng.choice(["en", "en", "de"])
-    out.append(_example(con, system, "aux", lang, vb.word, _pick(rng, Q, "aux", lang).format(**v),
-                        _cap(_pick(rng, A, "aux", lang).format(**v)), rng))
+    q, a, t = _qa(rng, "aux", "aux", lang, **v)
+    out.append(ex("aux", lang, vb.word, q, _cap(a), **t))
     wrong = OTHER_AUX[vb.aux]
     vp = v | dict(wrong=wrong, wform=AUX_1SG[wrong])
     lang = rng.choice(["en", "en", "de"])
-    out.append(_example(con, system, "aux_premise", lang, vb.word, _pick(rng, Q, "aux_premise", lang).format(**vp),
-                        _pick(rng, A, "aux_premise", lang).format(**vp), rng))
-    if vb.aux == "sein":   # sein-verbs are intransitive, so the frames stay grammatical
-        frame = rng.choice(SEIN_FRAMES)
-        good = frame.format(a3="ist", a1p="sind", pp=vb.participle)
-        lang = rng.choice(["en", "en", "de"])
-        if rng.random() < 0.6:
-            bad = frame.format(a3="hat", a1p="haben", pp=vb.participle)
-            out.append(_example(con, system, "sentence_wrong", lang, vb.word,
-                                _pick(rng, Q, "sentence", lang).format(s=bad),
-                                _pick(rng, A, "sentence_wrong", lang).format(
-                                    good=good, why=f"{vb.word} takes sein", why_de=f"{vb.word} nimmt im Perfekt sein"),
-                                rng))
-        else:
-            out.append(_example(con, system, "sentence_right", lang, vb.word,
-                                _pick(rng, Q, "sentence", lang).format(s=good),
-                                _pick(rng, A, "sentence_right", lang), rng))
+    q, a, t = _qa(rng, "aux_premise", "aux_premise", lang, **vp)
+    out.append(ex("aux_premise", lang, vb.word, q, a, **t))
+    out += verb_sentences(con, system, vb, rng, ledger, approved)
     return [e for e in out if e]
 
 
-def false_friend_examples(con, system, rng, excluded: set[str]) -> list[dict]:
+def verb_sentences(con, system, vb: Verb, rng, ledger: Ledger | None = None,
+                   approved: set[str] | None = None) -> list[dict]:
+    """For a sein-verb that passes the valency screen AND is approved by a German reviewer
+    (reviewed_verb_frames.json; `approved`): one sentence with the wrong auxiliary and one
+    correct sentence (two frames, each with its own question language), so the auxiliary contrast
+    is taught on the same verb. The tag screen alone cannot certify valency, so an unapproved verb
+    goes to the review queue instead of the data."""
+    frames = rng.sample(SEIN_FRAMES, 2)
+    langs = [rng.choice(["en", "en", "de"]) for _ in frames]
+    reason = frame_ok(vb)
+    if reason is None and vb.word not in (approved or set()):
+        reason = "verb frame not approved by a German reviewer"
+        if ledger is not None:
+            ledger.review_queue.append({"verb": vb.word, "participle": vb.participle,
+                                        "sentences": [f.format(a3="ist", a1p="sind", pp=vb.participle) for f in frames]})
+    if reason:
+        if ledger is not None:
+            for lang, status in zip(langs, ("error", "correct"), strict=True):
+                c = f"verb_aux|{lang}|{status}"
+                ledger.attempt(c)
+                ledger.reject("review" if reason.startswith("verb frame not approved") else "valency", reason, c)
+        return []
+    out = []
+    for frame, status, lang in zip(frames, ("error", "correct"), langs, strict=True):
+        good = frame.format(a3="ist", a1p="sind", pp=vb.participle)
+        meta = {"family": "verb_aux", "status": status, "frame": frame, "review": "valency unverified"}
+        q, t1 = _pick(rng, Q, "sentence", lang)
+        if status == "error":
+            bad = frame.format(a3="hat", a1p="haben", pp=vb.participle)
+            a, t2 = _pick(rng, A, "sentence_wrong", lang)
+            out.append(_example(con, system, "sentence_wrong", lang, vb.word, q.format(s=bad),
+                                a.format(good=good, why=f"{vb.word} takes sein",
+                                         why_de=f"{vb.word} nimmt im Perfekt sein"),
+                                rng, ledger, template=f"Q.{t1}|A.{t2}", **meta))
+        else:
+            a, t2 = _pick(rng, A, "sentence_right", lang)
+            out.append(_example(con, system, "sentence_right", lang, vb.word, q.format(s=good), a, rng,
+                                ledger, template=f"Q.{t1}|A.{t2}", **meta))
+    return [e for e in out if e]
+
+
+def false_friend_examples(con, system, rng, excluded: set[str], ledger: Ledger | None = None) -> list[dict]:
     out = []
     for r in con.execute("SELECT * FROM false_friend ORDER BY word"):
         if r["word"].lower() in excluded:
             continue
         lang = rng.choice(["en", "en", "de"])
         v = dict(w=r["word"], target=r["target"], meaning=r["meaning"], like=r["looks_like"], like_is=r["looks_like_is"])
-        out.append(_example(con, system, "false_friend", lang, r["word"], _pick(rng, Q, "false_friend", lang).format(**v),
-                            _pick(rng, A, "false_friend", lang).format(**v), rng))
+        q, a, t = _qa(rng, "false_friend", "false_friend", lang, **v)
+        out.append(_example(con, system, "false_friend", lang, r["word"], q, a, rng, ledger, **t))
     return [e for e in out if e]
 
 
@@ -257,31 +487,64 @@ def pack_verbs(con, limit: int) -> list[str]:
     return [r["word"] for r in rows]
 
 
-def build(con, system: str, excluded: set[str], seed: int = 20261128, extra_verbs: int = 400) -> list[dict]:
-    """All examples, deduplicated by user prompt. `excluded`: held-out words (lower case)."""
+def approved_verbs(path=None) -> set[str]:
+    """Verbs a German reviewer approved for the verb-sentence frames (reviewed_verb_frames.json)."""
+    import json
+    from pathlib import Path
+    p = Path(path) if path else Path(__file__).with_name("reviewed_verb_frames.json")
+    data = json.loads(p.read_text(encoding="utf-8"))
+    if data["approved"] and not (data.get("reviewer") and data.get("date")):
+        raise ValueError(f"{p}: approvals need a named reviewer and a date")
+    return set(data["approved"])
+
+
+def build(con, system: str, excluded: set[str], seed: int = 20261128, extra_verbs: int = 400,
+          ledger: Ledger | None = None, words: tuple[list[str], list[str]] | None = None,
+          approved: set[str] | None = None) -> list[dict]:
+    """All examples, deduplicated by user prompt. `excluded`: held-out words (lower case).
+    `words`: (nouns, verbs) to use instead of the pack's course + its most common verbs.
+    `approved`: verbs cleared for sentence frames (default: reviewed_verb_frames.json)."""
+    approved = approved_verbs() if approved is None else approved
     rng = random.Random(seed)
-    nouns, verbs = course_words(con)
-    verbs += [v for v in pack_verbs(con, extra_verbs) if v not in set(verbs)]
+    if words is None:
+        nouns, verbs = course_words(con)
+        verbs += [v for v in pack_verbs(con, extra_verbs) if v not in set(verbs)]
+    else:
+        nouns, verbs = list(words[0]), list(words[1])
     out = []
     for w in nouns:
-        if w.lower() not in excluded and (n := noun_fact(con, w)):
-            out += noun_examples(con, system, n, rng)
+        if w.lower() in excluded:
+            continue
+        if n := noun_fact(con, w):
+            out += noun_examples(con, system, n, rng, ledger)
+        elif ledger is not None:
+            ledger.skipped_words["noun: no unambiguous noun fact"] += 1
     for w in verbs:
-        if w.lower() not in excluded and (vb := verb_fact(con, w)):
-            out += verb_examples(con, system, vb, rng)
-    out += false_friend_examples(con, system, rng, excluded)
+        if w.lower() in excluded:
+            continue
+        if vb := verb_fact(con, w):
+            out += verb_examples(con, system, vb, rng, ledger, approved)
+        elif ledger is not None:
+            ledger.skipped_words["verb: no unambiguous verb fact"] += 1
+    out += false_friend_examples(con, system, rng, excluded, ledger)
     seen, uniq = set(), []
     for e in out:
         u = e["messages"][1]["content"]
         if u not in seen:
             seen.add(u)
             uniq.append(e)
+        elif ledger is not None:
+            ledger.reject("dedup", "duplicate user prompt", cell(e["meta"]))
     return uniq
 
 
-def drop_leaks(examples: list[dict], heldout_words: set[str], heldout_prompts: list[str]) -> list[dict]:
+def drop_leaks(examples: list[dict], heldout_words: set[str], heldout_prompts: list[str],
+               ledger: Ledger | None = None) -> list[dict]:
     """The filter step: remove every example leakage() objects to (counted by the caller)."""
     bad = {int(b.split(":")[0]) for b in leakage(examples, heldout_words, heldout_prompts)}
+    if ledger is not None:
+        for i in sorted(bad):
+            ledger.reject("leakage", "held-out word or 8-gram", cell(examples[i]["meta"]))
     return [e for i, e in enumerate(examples) if i not in bad]
 
 

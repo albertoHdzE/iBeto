@@ -1,0 +1,146 @@
+"""Stage B analysis (DRAFT_PROTOCOL_ft2.md): retrieval v1 vs v2 vs oracle on the base model.
+
+    uv run python scripts/analyse_stage_b.py [--dir docs/research/data/stageB] [--out .../summary.json]
+
+Reads the judged files <cond>_<set>.<rubric>.json written by bench_correctness.py --regrade, checks
+each one's run metadata (pack retrieval version, oracle flag, n, set), and reports, per set and rubric,
+the question-level paired differences with the registered estimator (ibeto.eval.audit.paired: normal
+approximation). UNPARSED judgments count as failures. Development-grade: LLM judge, AI-authored
+controls, no human check yet.
+"""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bench_correctness as B  # noqa: E402
+
+from ibeto.eval.audit import AuditError, load_json_strict, paired, question_scores  # noqa: E402
+
+EXPECT = {"v1": (1, False), "v2": (2, False), "oracle": (2, True)}   # retrieval version, oracle flag
+CONTRASTS = [("v1", "v2"), ("v2", "oracle"), ("v1", "oracle")]
+WITH_VERDICT = {"PASS": 1, "FAIL": 0, "UNPARSED": 0}
+STRATA = {x["id"]: x["stratum"] for x in B.WORD_ITEMS}
+_WRITTEN = re.compile(r"\bVERDICT=(PASS|FAIL)\b")
+
+
+def written_verdicts(run: dict) -> dict:
+    """Sensitivity scoring (declared 2026-11-29 AFTER the second review, i.e. after outcomes were seen):
+    an UNPARSED judgment takes the judge's own written VERDICT when the output holds exactly one; otherwise
+    it stays a failure. The strict scoring (UNPARSED = fail) remains the primary one."""
+    run = copy.deepcopy(run)
+    for r in run.values():
+        for t in r["traps"].values():
+            for j in t["judge"]:
+                if j[0] == "UNPARSED":
+                    found = _WRITTEN.findall(j[1])
+                    j[0] = found[0] if len(found) == 1 else "FAIL"
+    return run
+
+
+def load(d: Path, cond: str, set_: str, rubric: str) -> tuple[dict, dict] | None:
+    f = d / f"{cond}_{set_}.{rubric}.json"
+    if not f.exists():
+        return None
+    run = load_json_strict(f)
+    (model, r), = run.items()
+    meta = r.get("run_meta") or {}
+    want_retrieval, want_oracle = EXPECT[cond]
+    if (meta.get("set") != set_ or meta.get("oracle") != want_oracle
+            or (meta.get("pack") or {}).get("retrieval") != want_retrieval):
+        raise AuditError(f"{f.name}: run_meta {meta} does not match condition {cond}")
+    missing = [q for q, t in r["traps"].items() if len(t.get("grounding") or []) != len(t["answers"])]
+    if missing:
+        raise AuditError(f"{f.name}: no per-answer grounding record for {missing[:3]}")
+    rid = r.get("judge_rubric") or {"version": "legacy-v1"}       # legacy grades carry no rubric record
+    if rid.get("version") != rubric or "judged" not in r:
+        raise AuditError(f"{f.name}: graded with {rid.get('version')}, expected {rubric}")
+    return run, r
+
+
+def analyse(d: Path) -> dict:
+    out: dict = {"note": __doc__.split("\n\n")[1].strip(), "results": {}}
+    sets = sorted({f.name.split("_", 1)[1].split(".")[0] for f in d.glob("*_*.*.json")})
+    for set_ in sets:
+        ids = [t[0] for t in B.SETS[set_]]
+        for rubric in ("task-v2", "legacy-v1"):
+            scores, info, written = {}, {}, {}
+            for cond in EXPECT:
+                got = load(d, cond, set_, rubric)
+                if got is None:
+                    continue
+                run, r = got
+                (model,) = run
+                n = r["run_meta"]["n"]
+                scores[cond] = question_scores(run, model, ids, n, WITH_VERDICT)
+                written[cond] = question_scores(written_verdicts(run), model, ids, n, WITH_VERDICT)
+                verdicts = Counter(v[0] for t in r["traps"].values() for v in t["judge"])
+                info[cond] = {"mean": sum(scores[cond].values()) / len(ids), "verdicts": dict(verdicts),
+                              "pack_sha256": r["run_meta"]["pack"]["sha256"], "rubric": r.get("judge_rubric"),
+                              "judge_controls": r.get("judge_controls"),
+                              "grounding": {q: r["traps"][q].get("grounding") for q in ids}}
+            if not scores:
+                continue
+            shas = {c: i["pack_sha256"] for c, i in info.items()}
+            if ("v2" in shas and "oracle" in shas and shas["v2"] != shas["oracle"]) or \
+                    ("v1" in shas and "v2" in shas and shas["v1"] == shas["v2"]):
+                raise AuditError(f"{set_}/{rubric}: inconsistent pack identities {shas}")
+            rubrics = {json.dumps([i["rubric"], i["judge_controls"]], sort_keys=True) for i in info.values()}
+            if len(rubrics) > 1:
+                raise AuditError(f"{set_}/{rubric}: conditions graded with different rubric texts or controls")
+            res: dict = {"n_questions": len(ids), "conditions": {c: {k: v for k, v in i.items() if k != "grounding"}
+                                                                 for c, i in info.items()}, "contrasts": {}}
+            for a, b in CONTRASTS:
+                if a in scores and b in scores:
+                    res["contrasts"][f"{b}-{a}"] = paired(scores[a], scores[b], ids)
+                    # only the questions whose grounding actually differs between the two conditions
+                    diff = [q for q in ids if info[a]["grounding"][q] != info[b]["grounding"][q]]
+                    res["contrasts"][f"{b}-{a}"]["grounding_differs_on"] = len(diff)
+                    if len(diff) >= 2:
+                        res["contrasts"][f"{b}-{a}"]["on_differing_grounding"] = paired(
+                            {q: scores[a][q] for q in diff}, {q: scores[b][q] for q in diff}, diff)
+            res["written_verdict_sensitivity"] = {
+                "means": {c: sum(v.values()) / len(ids) for c, v in written.items()},
+                "contrasts": {f"{b}-{a}": paired(written[a], written[b], ids)
+                              for a, b in CONTRASTS if a in written and b in written}}
+            if any(q in STRATA for q in ids):
+                res["by_stratum"] = {
+                    st: {c: sum(scores[c][q] for q in ids if STRATA.get(q) == st)
+                         / sum(1 for q in ids if STRATA.get(q) == st) for c in scores}
+                    for st in sorted({STRATA[q] for q in ids if q in STRATA})}
+                res["by_stratum_written_verdict"] = {
+                    st: {c: sum(written[c][q] for q in ids if STRATA.get(q) == st)
+                         / sum(1 for q in ids if STRATA.get(q) == st) for c in written}
+                    for st in sorted({STRATA[q] for q in ids if q in STRATA})}
+            out["results"][f"{set_}/{rubric}"] = res
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dir", default="docs/research/data/stageB")
+    ap.add_argument("--out")
+    a = ap.parse_args()
+    res = analyse(Path(a.dir))
+    for k, r in res["results"].items():
+        conds = "  ".join(f"{c} {v['mean']:.3f}" for c, v in r["conditions"].items())
+        print(f"{k:28} n={r['n_questions']:3}  {conds}")
+        for name, c in r["contrasts"].items():
+            lo, hi = c["ci"]
+            sub = c.get("on_differing_grounding")
+            extra = (f"  | on {c['grounding_differs_on']} differing: {sub['B_minus_A']:+.3f} [{sub['ci'][0]:+.3f}, "
+                     f"{sub['ci'][1]:+.3f}]" if sub else f"  | grounding differs on {c['grounding_differs_on']}")
+            print(f"    {name:10} {c['B_minus_A']:+.3f} [{lo:+.3f}, {hi:+.3f}]{extra}")
+    if a.out:
+        Path(a.out).write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

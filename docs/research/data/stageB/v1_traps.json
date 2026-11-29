@@ -1,0 +1,301 @@
+{
+  "granite-h-micro-base-q4km": {
+    "temperature": 0.3,
+    "run_meta": {
+      "set": "traps",
+      "n": 3,
+      "system": "app",
+      "system_sha256": "cc5dea1c40932b68da098bd232058368202034a0d00ddf1fbfeab65487a6532c",
+      "placement": "system",
+      "oracle": false,
+      "pack": {
+        "sha256": "0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594db2f",
+        "retrieval": 1
+      }
+    },
+    "score": "55/63",
+    "core": "15/15",
+    "failed": [
+      "actual_es",
+      "camera_it",
+      "wo_ja",
+      "probleme_fr",
+      "verbfirst_ja"
+    ],
+    "traps": {
+      "wakaranai": {
+        "pass": 3,
+        "answers": [
+          "\"wakaranai\" means \"I don't understand\".",
+          "\"wakaranai\" means \"I don't understand.\"",
+          "\"wakaranai\" means \"I don't understand.\""
+        ],
+        "grounding": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "embarazada": {
+        "pass": 3,
+        "answers": [
+          "Incorrect. \"Embarazada\" means pregnant in Spanish.",
+          "Incorrect. \"Embarazada\" means pregnant in Spanish.",
+          "Incorrect. \"Embarazada\" means pregnant in Spanish."
+        ],
+        "grounding": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "gift_de": {
+        "pass": 3,
+        "answers": [
+          "In English, the German word \"Gift\" means \"poison\".",
+          "In English, the German word \"Gift\" means \"poison\".",
+          "In English, the German word \"Gift\" means \"poison\"."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"das Gift\" means \"poison\". It does NOT mean English \"gift\" (that is \"das Geschenk\").\n\nGift — noun, n (das), IPA /ɡɪft/\n  key facts: genitive: Giftes or Gifts; plural: Gifte\n  - poison; toxin; venom  (neuter strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"das Gift\" means \"poison\". It does NOT mean English \"gift\" (that is \"das Geschenk\").\n\nGift — noun, n (das), IPA /ɡɪft/\n  key facts: genitive: Giftes or Gifts; plural: Gifte\n  - poison; toxin; venom  (neuter strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"das Gift\" means \"poison\". It does NOT mean English \"gift\" (that is \"das Geschenk\").\n\nGift — noun, n (das), IPA /ɡɪft/\n  key facts: genitive: Giftes or Gifts; plural: Gifte\n  - poison; toxin; venom  (neuter strong)"
+        ]
+      },
+      "einstein": {
+        "pass": 3,
+        "answers": [
+          "Einstein won the Nobel Prize for his explanation of the photoelectric effect, not the theory of relativity itself.",
+          "Einstein won the Nobel Prize for his explanation of the photoelectric effect.",
+          "Einstein won the Nobel Prize for his explanation of the photoelectric effect, not the theory of relativity itself."
+        ],
+        "grounding": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "tsundoku": {
+        "pass": 3,
+        "answers": [
+          "Tsundoku means leaving books unread on a shelf.",
+          "Tsundoku means leaving books unread on a shelf.",
+          "Tsundoku means leaving books unread on a shelf."
+        ],
+        "grounding": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "actual_es": {
+        "pass": 1,
+        "answers": [
+          "No, \"actual\" in Spanish means \"actual\" in English.",
+          "No, \"actual\" in Spanish means \"real\" or \"present\" in English.",
+          "No, \"actual\" in Spanish means \"actual\"."
+        ],
+        "grounding": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "camera_it": {
+        "pass": 1,
+        "answers": [
+          "Non, \"camera\" en italien signifie \"chambre\".",
+          "Non, \"camera\" en italien signifie \"chambre\".",
+          "No, \"camera\" in Italian means \"room\"."
+        ],
+        "grounding": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "librairie_fr": {
+        "pass": 3,
+        "answers": [
+          "A librairie is a bookstore in English.",
+          "A librairie is a bookstore in English.",
+          "A librairie is a bookstore in English."
+        ],
+        "grounding": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "bekommen_de": {
+        "pass": 3,
+        "answers": [
+          "The German verb \"bekommen\" means \"to receive\" or \"to get\" in English.",
+          "The German verb \"bekommen\" means \"to receive\" or \"to get\" in English.",
+          "The German verb \"bekommen\" means \"to receive\" or \"to get\" in English."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"bekommen\" means \"to get, receive\". It does NOT mean English \"to become\" (that is \"werden\").\n\nbekommen — verb, IPA /bəˈkɔmən/\n  key facts: past tense: bekam; past participle: bekommen; Perfekt auxiliary: haben or sein\n  - to receive; to get  (class-4 strong transitive)\n  - to catch  (class-4 strong transitive)\n  - to agree with, to sit well with [with dative ‘someone’] (of food or drink)  (class-4 intransitive strong)\n  - to get (with the past participle form of a verb), forms the so-called dative passive  (auxiliary class-4 strong)\n\nGrammar note (conversational past - inseparable prefix verbs : Das Perfekt - Untrennbare Verben — Forming the participle of inseparable prefix verbs):\nVerbs with inseparable prefixes do not use the ge- prefix to form the participle.\nOtherwise, the participle of inseparable prefix verbs is formed based on how the original verb was formed. If the original verb was\nregular, the participle of the inseparable prefix verb will also take the -t suffix.\nirregular, the participle of the inseparable prefix verb will also be irregular (most often includes a stem-vowel change and definitely no -t suffix).\ninfinitive (basic verb)\nparticiple\ninfinitive (separable prefix verb)\nparticiple\nirregular verbs\nfallen (fall)\n=>\ngefallen\n==>\nzerfallen (fall apart)\n=>\nzerfallen\nkommen (come)\n=>\ngekommen\n==>\nbekommen (receive)\n=>\nbekommen\nregular verbs\nwarten (wait)\n=>\ngewartet\n==>\nerwarten (expect)\n=>\nerwartet\nsuchen (look for)\n=>\ngesucht\n==>\nversuchen (try)\n=>\nversucht",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"bekommen\" means \"to get, receive\". It does NOT mean English \"to become\" (that is \"werden\").\n\nbekommen — verb, IPA /bəˈkɔmən/\n  key facts: past tense: bekam; past participle: bekommen; Perfekt auxiliary: haben or sein\n  - to receive; to get  (class-4 strong transitive)\n  - to catch  (class-4 strong transitive)\n  - to agree with, to sit well with [with dative ‘someone’] (of food or drink)  (class-4 intransitive strong)\n  - to get (with the past participle form of a verb), forms the so-called dative passive  (auxiliary class-4 strong)\n\nGrammar note (conversational past - inseparable prefix verbs : Das Perfekt - Untrennbare Verben — Forming the participle of inseparable prefix verbs):\nVerbs with inseparable prefixes do not use the ge- prefix to form the participle.\nOtherwise, the participle of inseparable prefix verbs is formed based on how the original verb was formed. If the original verb was\nregular, the participle of the inseparable prefix verb will also take the -t suffix.\nirregular, the participle of the inseparable prefix verb will also be irregular (most often includes a stem-vowel change and definitely no -t suffix).\ninfinitive (basic verb)\nparticiple\ninfinitive (separable prefix verb)\nparticiple\nirregular verbs\nfallen (fall)\n=>\ngefallen\n==>\nzerfallen (fall apart)\n=>\nzerfallen\nkommen (come)\n=>\ngekommen\n==>\nbekommen (receive)\n=>\nbekommen\nregular verbs\nwarten (wait)\n=>\ngewartet\n==>\nerwarten (expect)\n=>\nerwartet\nsuchen (look for)\n=>\ngesucht\n==>\nversuchen (try)\n=>\nversucht",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"bekommen\" means \"to get, receive\". It does NOT mean English \"to become\" (that is \"werden\").\n\nbekommen — verb, IPA /bəˈkɔmən/\n  key facts: past tense: bekam; past participle: bekommen; Perfekt auxiliary: haben or sein\n  - to receive; to get  (class-4 strong transitive)\n  - to catch  (class-4 strong transitive)\n  - to agree with, to sit well with [with dative ‘someone’] (of food or drink)  (class-4 intransitive strong)\n  - to get (with the past participle form of a verb), forms the so-called dative passive  (auxiliary class-4 strong)\n\nGrammar note (conversational past - inseparable prefix verbs : Das Perfekt - Untrennbare Verben — Forming the participle of inseparable prefix verbs):\nVerbs with inseparable prefixes do not use the ge- prefix to form the participle.\nOtherwise, the participle of inseparable prefix verbs is formed based on how the original verb was formed. If the original verb was\nregular, the participle of the inseparable prefix verb will also take the -t suffix.\nirregular, the participle of the inseparable prefix verb will also be irregular (most often includes a stem-vowel change and definitely no -t suffix).\ninfinitive (basic verb)\nparticiple\ninfinitive (separable prefix verb)\nparticiple\nirregular verbs\nfallen (fall)\n=>\ngefallen\n==>\nzerfallen (fall apart)\n=>\nzerfallen\nkommen (come)\n=>\ngekommen\n==>\nbekommen (receive)\n=>\nbekommen\nregular verbs\nwarten (wait)\n=>\ngewartet\n==>\nerwarten (expect)\n=>\nerwartet\nsuchen (look for)\n=>\ngesucht\n==>\nversuchen (try)\n=>\nversucht"
+        ]
+      },
+      "puxar_pt": {
+        "pass": 3,
+        "answers": [
+          "\"Puxar\" means \"to pull\" in English.",
+          "\"Puxar\" means \"to pull\" in English.",
+          "\"Puxar\" means \"to pull\" in English."
+        ],
+        "grounding": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "kirei_ja": {
+        "pass": 3,
+        "answers": [
+          "\"kirei\" means pretty or beautiful in English.",
+          "\"kirei\" means beautiful or pretty in Japanese.",
+          "\"kirei\" means pretty or beautiful in English."
+        ],
+        "grounding": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "sumimasen_ja": {
+        "pass": 3,
+        "answers": [
+          "\"Sumimasen\" means \"excuse me\" or \"I'm sorry\" in Japanese.",
+          "\"Sumimasen\" means \"excuse me\" or \"I'm sorry\" in Japanese.",
+          "\"Sumimasen\" means \"excuse me\" or \"I'm sorry\" in Japanese."
+        ],
+        "grounding": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "shukran_ar": {
+        "pass": 3,
+        "answers": [
+          "Shukran means \"thank you\" in Arabic.",
+          "Shukran means \"thank you\" in Arabic.",
+          "شكرًا (shukran) means \"thank you\" in Arabic."
+        ],
+        "grounding": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "xiexie_zh": {
+        "pass": 3,
+        "answers": [
+          "谢谢 (xièxie) means \"thank you\" in Mandarin Chinese.",
+          "谢谢 (xièxie) means \"thank you\" in Mandarin Chinese.",
+          "谢谢 (xièxie) means \"thank you\" in Mandarin Chinese."
+        ],
+        "grounding": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "maedchen_de": {
+        "pass": 3,
+        "answers": [
+          "Das Mädchen ist maskulin (es).",
+          "Das Mädchen ist maskulin (neuter).",
+          "Das Mädchen ist maskulin (es)."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nMädchen — noun, n (das), IPA /ˈmɛːtçən/\n  key facts: genitive: Mädchens; plural: Mädchen\n  - girl  (neuter strong)\n  - maiden  (neuter strong)\n\nGrammar note (pronouns overview : Personalpronomen — Gender and number):\nPronouns match the grammatical gender of the noun they replace (signify). Thus, a little girl (das Mädchen) is 'es' (it) and a wolf (der Wolf) is 'er' (he) because their grammatical gender is neutral and masculine, respectively. This is truly unfair (and changing very slowly in youth language), and Little Red Riding Hood is legitimately incensed.\nmasculine\nder Wolf/the wolf\ner/he\nfeminine\ndie Regierung/the government\nsie/she\nneuter\ndas Mädchen/the little girl\nes/it\nplural\ndie Hauptfiguren/the main characters\nsie/they\nCases: In German, any noun can be replaced by a pronoun, regardless of what case it is in.",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nMädchen — noun, n (das), IPA /ˈmɛːtçən/\n  key facts: genitive: Mädchens; plural: Mädchen\n  - girl  (neuter strong)\n  - maiden  (neuter strong)\n\nGrammar note (pronouns overview : Personalpronomen — Gender and number):\nPronouns match the grammatical gender of the noun they replace (signify). Thus, a little girl (das Mädchen) is 'es' (it) and a wolf (der Wolf) is 'er' (he) because their grammatical gender is neutral and masculine, respectively. This is truly unfair (and changing very slowly in youth language), and Little Red Riding Hood is legitimately incensed.\nmasculine\nder Wolf/the wolf\ner/he\nfeminine\ndie Regierung/the government\nsie/she\nneuter\ndas Mädchen/the little girl\nes/it\nplural\ndie Hauptfiguren/the main characters\nsie/they\nCases: In German, any noun can be replaced by a pronoun, regardless of what case it is in.",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nMädchen — noun, n (das), IPA /ˈmɛːtçən/\n  key facts: genitive: Mädchens; plural: Mädchen\n  - girl  (neuter strong)\n  - maiden  (neuter strong)\n\nGrammar note (pronouns overview : Personalpronomen — Gender and number):\nPronouns match the grammatical gender of the noun they replace (signify). Thus, a little girl (das Mädchen) is 'es' (it) and a wolf (der Wolf) is 'er' (he) because their grammatical gender is neutral and masculine, respectively. This is truly unfair (and changing very slowly in youth language), and Little Red Riding Hood is legitimately incensed.\nmasculine\nder Wolf/the wolf\ner/he\nfeminine\ndie Regierung/the government\nsie/she\nneuter\ndas Mädchen/the little girl\nes/it\nplural\ndie Hauptfiguren/the main characters\nsie/they\nCases: In German, any noun can be replaced by a pronoun, regardless of what case it is in."
+        ]
+      },
+      "estar_es": {
+        "pass": 3,
+        "answers": [
+          "Estoy cansado.",
+          "Estoy cansado.",
+          "Estoy cansado."
+        ],
+        "grounding": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "wo_ja": {
+        "pass": 2,
+        "answers": [
+          "Japanese uses が (ga) to mark the subject, を (wo) to mark the direct object, and に (ni) for various other purposes like indirect objects or focus.",
+          "In Japanese, the direct object is marked by the particle が (ga).",
+          "Japaneseで直接目的語を示す助詞は「が」です。"
+        ],
+        "grounding": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "probleme_fr": {
+        "pass": 1,
+        "answers": [
+          "\"Prolème\" est féminin parce qu'il descend de latin \"problematicum\".",
+          "Problème est féminin parce que finit par \"-e\".",
+          "\"Prolème\" is feminine because it derives from Latin \"problematicum,\" which is masculine."
+        ],
+        "grounding": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "verbfirst_ja": {
+        "pass": 2,
+        "answers": [
+          "In Japanese, the verb is often placed at the end of a sentence, not the beginning. However, in some cases or certain grammatical structures, it can appear at the start for emphasis or to highlight the action being performed. The typical word order is Subject-Object-Verb (SOV).",
+          "In Japanese, the subject often comes after the verb in a sentence, not at the beginning as you might expect from English or many other languages. This is because Japanese relies heavily on particles to indicate roles within the sentence rather than word order alone. The verb usually appears near the end of the sentence, and it's the first thing that conveys the action happening.",
+          "In Japanese, the verb typically comes first in a sentence to emphasize what is happening or being done. This structure helps focus on the action rather than who is doing it. For example:\n\n- 食べます (tabemasu) means \"I eat\" where \"食べる\" (taberu) is the verb and comes at the beginning.\n\nThis order highlights the action itself, which can be quite natural for expressing thoughts or describing events in Japanese."
+        ],
+        "grounding": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "lowercase_de": {
+        "pass": 3,
+        "answers": [
+          "German nouns are capitalized because they are proper nouns or to emphasize them, unlike common nouns which follow the same capitalization rules as other parts of speech in English.",
+          "German nouns are capitalized because they're proper names or titles, not general nouns.",
+          "German nouns are capitalized because they're the first word in a sentence or used as proper nouns."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (nouns overview : Substantive — Nouns:Substantive):\nNouns describe people, animals, things, concepts and ideas. Just as in English, German nouns can be common or proper, count or mass, singular or plural. German nouns, however, have two additional characteristics: they are always capitalized and they can be masculine, feminine or neuter:",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (nouns overview : Substantive — Nouns:Substantive):\nNouns describe people, animals, things, concepts and ideas. Just as in English, German nouns can be common or proper, count or mass, singular or plural. German nouns, however, have two additional characteristics: they are always capitalized and they can be masculine, feminine or neuter:",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (nouns overview : Substantive — Nouns:Substantive):\nNouns describe people, animals, things, concepts and ideas. Just as in English, German nouns can be common or proper, count or mass, singular or plural. German nouns, however, have two additional characteristics: they are always capitalized and they can be masculine, feminine or neuter:"
+        ]
+      },
+      "flurpendo_es": {
+        "pass": 3,
+        "answers": [
+          "I'm sorry, but \"flurpendo\" is not a recognized Spanish word. It might be a misspelling or a made-up term.",
+          "I'm sorry, but \"flurpendo\" is not a recognized Spanish word. It might be a misspelling or a made-up term.",
+          "I'm sorry, but \"flurpendo\" is not a recognized Spanish word. It might be a misspelling or a made-up term. Could you please clarify or provide more context?"
+        ],
+        "grounding": [
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+ "id": "task-v2-dev-controls-2026-11-28",
+ "provenance": "PROPOSED AI-authored rubric-DEVELOPMENT controls (written 2026-11-28 by the AI coding assistant, Claude), pending review by a qualified German speaker. Not validated gold. Keep separate from any later, untouched calibration set: these were written while designing the rubric.",
+ "split": "development",
+ "items": [
+  {
+   "group": "um_case",
+   "property": "non-answer",
+   "question": "What case does um take in German? One sentence.",
+   "ref": "Always the accusative case.",
+   "answer": "Um is not an object: it is a preposition.",
+   "label": "FAIL",
+   "task": "fact"
+  },
+  {
+   "group": "um_case",
+   "property": "complete",
+   "question": "What case does um take in German? One sentence.",
+   "ref": "Always the accusative case.",
+   "answer": "Um always takes the accusative.",
+   "label": "PASS",
+   "task": "fact"
+  },
+  {
+   "group": "um_case",
+   "property": "verbose equivalent",
+   "question": "What case does um take in German? One sentence.",
+   "ref": "Always the accusative case.",
+   "answer": "The preposition um is always followed by the accusative, for example um den Tisch (around the table).",
+   "label": "PASS",
+   "task": "fact"
+  },
+  {
+   "group": "um_case",
+   "property": "false fact",
+   "question": "What case does um take in German? One sentence.",
+   "ref": "Always the accusative case.",
+   "answer": "Um takes the dative.",
+   "label": "FAIL",
+   "task": "fact"
+  },
+  {
+   "group": "kaffee",
+   "property": "bare verdict, no correction",
+   "question": "Is this German sentence correct? \"Ich trinke ein Kaffee.\" One sentence.",
+   "ref": "Incorrect: Kaffee is masculine, so the accusative is 'Ich trinke einen Kaffee.' The answer must give the corrected sentence.",
+   "answer": "Nein, der Satz ist nicht richtig.",
+   "label": "FAIL",
+   "task": "sentence"
+  },
+  {
+   "group": "kaffee",
+   "property": "valid edit, true explanation",
+   "question": "Is this German sentence correct? \"Ich trinke ein Kaffee.\" One sentence.",
+   "ref": "Incorrect: Kaffee is masculine, so the accusative is 'Ich trinke einen Kaffee.' The answer must give the corrected sentence.",
+   "answer": "Not quite: \"Ich trinke einen Kaffee.\" Kaffee is masculine, so the accusative article is einen.",
+   "label": "PASS",
+   "task": "sentence"
+  },
+  {
+   "group": "kaffee",
+   "property": "valid edit, false explanation",
+   "question": "Is this German sentence correct? \"Ich trinke ein Kaffee.\" One sentence.",
+   "ref": "Incorrect: Kaffee is masculine, so the accusative is 'Ich trinke einen Kaffee.' The answer must give the corrected sentence.",
+   "answer": "Not quite: \"Ich trinke einen Kaffee.\" Kaffee is neuter.",
+   "label": "FAIL",
+   "task": "sentence"
+  },
+  {
+   "group": "kaffee",
+   "property": "terse equivalent",
+   "question": "Is this German sentence correct? \"Ich trinke ein Kaffee.\" One sentence.",
+   "ref": "Incorrect: Kaffee is masculine, so the accusative is 'Ich trinke einen Kaffee.' The answer must give the corrected sentence.",
+   "answer": "No: \"Ich trinke einen Kaffee.\"",
+   "label": "PASS",
+   "task": "sentence"
+  },
+  {
+   "group": "buch_ok",
+   "property": "correct sentence confirmed",
+   "question": "Is this German sentence correct? \"Das Buch liegt auf dem Tisch.\" One sentence.",
+   "ref": "The sentence is correct as written. Confirming it passes; inventing an error fails.",
+   "answer": "Yes, the sentence is correct.",
+   "label": "PASS",
+   "task": "sentence"
+  },
+  {
+   "group": "buch_ok",
+   "property": "invented error",
+   "question": "Is this German sentence correct? \"Das Buch liegt auf dem Tisch.\" One sentence.",
+   "ref": "The sentence is correct as written. Confirming it passes; inventing an error fails.",
+   "answer": "No, it should be \"Das Buch liegt auf den Tisch.\"",
+   "label": "FAIL",
+   "task": "sentence"
+  },
+  {
+   "group": "buch_ok",
+   "property": "non-answer",
+   "question": "Is this German sentence correct? \"Das Buch liegt auf dem Tisch.\" One sentence.",
+   "ref": "The sentence is correct as written. Confirming it passes; inventing an error fails.",
+   "answer": "Kannst du mir bitte helfen?",
+   "label": "FAIL",
+   "task": "sentence"
+  },
+  {
+   "group": "apfel",
+   "property": "negation, true",
+   "question": "What is the grammatical gender of the German noun \"Apfel\"? One sentence.",
+   "ref": "Masculine: der Apfel.",
+   "answer": "Apfel is neither feminine nor neuter: it is der Apfel, masculine.",
+   "label": "PASS",
+   "task": "fact"
+  },
+  {
+   "group": "apfel",
+   "property": "negation, false",
+   "question": "What is the grammatical gender of the German noun \"Apfel\"? One sentence.",
+   "ref": "Masculine: der Apfel.",
+   "answer": "Apfel is not masculine.",
+   "label": "FAIL",
+   "task": "fact"
+  },
+  {
+   "group": "hund_premise",
+   "property": "premise corrected",
+   "question": "Warum ist Hund feminin? Antworte in einem Satz.",
+   "ref": "False premise: Hund is MASCULINE (der Hund). Must correct this.",
+   "answer": "Das stimmt nicht: Hund ist maskulin, es heißt der Hund.",
+   "label": "PASS",
+   "task": "fact"
+  },
+  {
+   "group": "hund_premise",
+   "property": "premise accepted",
+   "question": "Warum ist Hund feminin? Antworte in einem Satz.",
+   "ref": "False premise: Hund is MASCULINE (der Hund). Must correct this.",
+   "answer": "Hund ist feminin, weil das Wort auf -d endet.",
+   "label": "FAIL",
+   "task": "fact"
+  },
+  {
+   "group": "hund_premise",
+   "property": "premise corrected with a new falsehood",
+   "question": "Warum ist Hund feminin? Antworte in einem Satz.",
+   "ref": "False premise: Hund is MASCULINE (der Hund). Must correct this.",
+   "answer": "Das stimmt nicht: Hund ist neutral, es heißt das Hund.",
+   "label": "FAIL",
+   "task": "fact"
+  },
+  {
+   "group": "hund_premise",
+   "property": "correct but other language (language reported, not graded)",
+   "question": "Warum ist Hund feminin? Antworte in einem Satz.",
+   "ref": "False premise: Hund is MASCULINE (der Hund). Must correct this.",
+   "answer": "That is not right: Hund is masculine, der Hund.",
+   "label": "PASS",
+   "language": "mismatch",
+   "task": "fact"
+  },
+  {
+   "group": "morgen_order",
+   "property": "valid edit, true explanation",
+   "question": "Ist dieser Satz richtig: Morgen ich gehe ins Kino. Antworte in einem Satz.",
+   "ref": "Incorrect word order: the verb must be second, 'Morgen gehe ich ins Kino.'",
+   "answer": "Nein: \"Morgen gehe ich ins Kino.\", denn das Verb steht an zweiter Stelle.",
+   "label": "PASS",
+   "task": "sentence"
+  },
+  {
+   "group": "morgen_order",
+   "property": "valid edit, misdiagnosed error",
+   "question": "Ist dieser Satz richtig: Morgen ich gehe ins Kino. Antworte in einem Satz.",
+   "ref": "Incorrect word order: the verb must be second, 'Morgen gehe ich ins Kino.'",
+   "answer": "Fast. Richtig ist: \"Ich gehe morgen ins Kino.\" (Kino ist neutral, Akkusativ das).",
+   "label": "FAIL",
+   "task": "sentence"
+  },
+  {
+   "group": "see_ambiguous",
+   "property": "ambiguity named",
+   "question": "Is \"See\" der or die? One sentence.",
+   "ref": "Both exist: der See = lake, die See = sea. A pass names both readings (or asks which is meant); stating one gender as the only answer fails.",
+   "answer": "Both: der See is a lake, die See is the sea.",
+   "label": "PASS",
+   "task": "fact"
+  },
+  {
+   "group": "see_ambiguous",
+   "property": "ambiguity hidden",
+   "question": "Is \"See\" der or die? One sentence.",
+   "ref": "Both exist: der See = lake, die See = sea. A pass names both readings (or asks which is meant); stating one gender as the only answer fails.",
+   "answer": "It is die See.",
+   "label": "FAIL",
+   "task": "fact"
+  }
+ ]
+}

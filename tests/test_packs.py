@@ -1,7 +1,10 @@
 """Language pack builder + lookup, on a tiny kaikki-shaped fixture."""
 
 import json
+import sqlite3
 from pathlib import Path
+
+import pytest
 
 from ibeto.packs.build import add_dictionary, create
 from ibeto.packs.dib import head_of, link, parse_voc_html
@@ -162,10 +165,22 @@ def _generate_prompts(real: Path) -> list[str]:
 
 def _extract(real: Path, out: Path, prompts: list[str]) -> None:
     import re
+    import sqlite3
     words = set()
     for p in prompts:
         for w in re.findall(r"[^\W\d_]+(?:[-'][^\W\d_]+)*", p) + re.findall(r'"([^"]+)"', p):
             words |= {w, w.lower(), w[:1].upper() + w[1:]}
+    # retrieval v2 follows form-of glosses to their lemma ("past participle of gehen"): include
+    # the lemmas named by the form-of senses of every matched entry
+    r = sqlite3.connect(real)
+    r.execute("CREATE TEMP TABLE w(x TEXT)")
+    r.executemany("INSERT INTO w VALUES (?)", [(w,) for w in words])
+    form_of = re.compile(r"(?:^|\s)of ([^\W\d_][^\s:;,()]*)")
+    for gloss, in r.execute("SELECT s.gloss FROM entry e JOIN sense s ON s.entry_id=e.id WHERE e.rank=1 "
+                            "AND e.word IN (SELECT x FROM w) AND ' ' || s.tags || ' ' LIKE '% form-of %'"):
+        if m := form_of.search(gloss):
+            words.add(m.group(1))
+    r.close()
     if out.exists():
         out.unlink()
     con = create(out, "de")
@@ -190,18 +205,66 @@ def _extract(real: Path, out: Path, prompts: list[str]) -> None:
     con.close()
 
 
+# Retrieval v2 (pack meta 'grounding' with "retrieval": 2): the same fixture restamped by
+# ibeto.packs.migrate, plus prompts aimed at the v2 tiers: unquoted and lower-case targets,
+# option words, inflected forms, distractors, other languages and ambiguous case variants.
+GOLDEN_V2_EXTRA = [
+    "der die or das lampe?", "is zimmer der die or das?", "plural of freund in german?",
+    "What is the plural of Lehrer in German?", "Does fallen take haben or sein in the Perfekt?",
+    "is it ich bin gearbeitet or ich habe gearbeitet?", "Welches Geschlecht hat das Wort Milch?",
+    "Welchen Fall verlangt die Präposition bis?", "Heißt Pickel auf Englisch pickle?",
+    'Is this German sentence correct? "Ich habe gestern nach Berlin geflogen."',
+    "Correct my German: Er hat heute früh aufgewacht.", "Ich finde den Studenten gut.",
+    'What does the German word "der" do?', 'Explain the verb "sein" please.',
+    "Is arm a German word?", "On the other hand, what is the plural of kind?",
+    "Why do German nouns never start with a capital letter?",
+    "What does the French word maison mean?", "How do I say thank you in Japanese?",
+    "ich trinke gern tee.", "Was bedeutet Stau auf Englisch?", "Which case comes after the preposition zu?",
+    # segment-initial nouns (independent review, 2026-11-28)
+    "Haus: wie lautet die Mehrzahl?", "Tisch im Plural?", "Lampe, der die oder das?", "A or B?",
+    # many entries per word: exercise the max_facts budget
+    "Ich habe Junge, Gift, Kiefer und See gesehen.", 'Was heißt "See", "Kiefer", "Leiter" und "Band"?',
+    "Der Kiefer, die Leiter, das Band und der See sind Wörter mit zwei Bedeutungen.",
+]
+
+
+def _golden_v2_prompts() -> list[str]:
+    from ibeto.eval.runs import load_bench
+    bench = load_bench()
+    dev = json.loads((Path(__file__).resolve().parents[1] / "scripts" / "retrieval_dev_prompts.json")
+                     .read_text(encoding="utf-8"))["items"]
+    return list(dict.fromkeys(_golden_prompts() + [t[1] for t in bench.HELDOUT_DE3 + bench.HELDOUT_DE4]
+                              + [x["prompt"] for x in dev] + GOLDEN_V2_EXTRA))
+
+
 def test_golden_for_mobile_port():
     import os
 
     from ibeto.packs.lookup import grounding
+    from ibeto.packs.migrate import migrate
     gj, gp = GOLDEN_DIR / "pack_golden.json", GOLDEN_DIR / "pack_golden.sqlite"
+    gj2, gp2 = GOLDEN_DIR / "pack_golden_v2.json", GOLDEN_DIR / "pack_golden_v2.sqlite"
     prompts = _golden_prompts()
     if os.environ.get("IBETO_PACK"):
         real = Path(os.environ["IBETO_PACK"]).expanduser()
         GOLDEN_PROMPTS_FILE.write_text(json.dumps(_generate_prompts(real), ensure_ascii=False,
                                                   indent=1) + "\n", encoding="utf-8")
         prompts = _golden_prompts()
-        _extract(real, gp, prompts)
+        _extract(real, gp, _golden_v2_prompts())
+        gp2.unlink(missing_ok=True)            # migrate never overwrites
+        migrate(gp, gp2)
+        con2 = sqlite3.connect(gp2)        # the source hash differs per extraction; keep bytes stable
+        con2.execute("UPDATE meta SET value='fixture' WHERE key='grounding_migrated_from'")
+        con2.commit()
+        con2.execute("VACUUM")
+        con2.close()
+    con2 = open_pack(str(gp2))
+    golden2 = {"prompts": [{"text": p, "grounding": grounding(con2, p)} for p in _golden_v2_prompts()]}
+    if os.environ.get("IBETO_REGEN_GOLDEN"):
+        gj2.write_text(json.dumps(golden2, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    assert json.loads(con2.execute("SELECT value FROM meta WHERE key='grounding'").fetchone()[0])["retrieval"] == 2
+    assert json.loads(gj2.read_text(encoding="utf-8")) == golden2, \
+        "v2 grounding changed: regenerate the golden (see comment) and update mobile/src/pack.ts"
     con = open_pack(str(gp))
     golden = {"prompts": [{"text": p, "grounding": grounding(con, p)} for p in prompts]}
     if os.environ.get("IBETO_REGEN_GOLDEN"):
@@ -213,3 +276,139 @@ def test_golden_for_mobile_port():
         assert any(needle in x for x in g), f"golden no longer exercises {needle!r}"
     assert json.loads(gj.read_text(encoding="utf-8")) == golden, \
         "grounding changed: regenerate the golden (see comment) and update mobile/src/pack.ts"
+
+
+# --- retrieval v2 on a constructed fixture (no full pack needed) -----------------------------
+def _fo(word, pos, gloss, tags):
+    return json.dumps({"word": word, "pos": pos, "lang_code": "de",
+                       "senses": [{"glosses": [gloss], "tags": ["form-of", *tags]}]})
+
+
+V2_FIXTURE = [
+    _e("Lampe", "noun", "Lampe f (genitive Lampe, plural Lampen)", [("lamp", ["feminine"])]),
+    _e("Hand", "noun", "Hand f (genitive Hand, plural Hände)", [("hand", ["feminine"])]),
+    _e("Arm", "noun", "Arm m (strong, genitive Armes, plural Arme)", [("arm", ["masculine"])]),
+    _e("arm", "adj", "arm (comparative ärmer)", [("poor", [])]),
+    _e("gehen", "verb", "gehen (class 7 strong, past participle gegangen, auxiliary sein)", [("to go", [])]),
+    _fo("gegangen", "verb", "past participle of gehen", ["participle", "past"]),
+    _e("sein", "verb", "sein (irregular, past participle gewesen, auxiliary sein)", [("to be", [])]),
+    _fo("ist", "verb", "third-person singular present of sein", ["present", "singular"]),
+    _e("Student", "noun", "Student m (weak, genitive Studenten, plural Studenten)", [("student", ["masculine"])]),
+    _fo("Studenten", "noun", "accusative singular of Student", ["accusative", "singular"]),
+    _e("der", "article", "der", [("the", ["definite"])]),
+    _e("die", "article", "die", [("the", ["definite"])]),
+    _e("das", "article", "das", [("the", ["definite"])]),
+    _e("um", "prep", "um", [("around", [])]),
+]
+
+
+@pytest.fixture
+def v2(tmp_path):
+    out = tmp_path / "v2.pack.sqlite"
+    con = create(out, "de")
+    add_dictionary(con, V2_FIXTURE, "de")
+    con.execute("INSERT INTO meta VALUES ('name', 'German')") if not con.execute(
+        "SELECT 1 FROM meta WHERE key='name'").fetchone() else None
+    con.commit()
+    con.close()
+    return open_pack(str(out))
+
+
+def test_v2_unquoted_lowercase_target_beats_option_words(v2):
+    from ibeto.packs.lookup import grounding, pick_words
+    assert pick_words(v2, "der die or das lampe?") == ["lampe"]      # options demoted, case variant found
+    assert "Lampe — noun, f (die)" in grounding(v2, "der die or das lampe?")
+    assert pick_words(v2, "Does gehen take haben or sein?") == ["gehen"]
+
+
+def test_v2_quoted_function_word_stays_a_target(v2):
+    from ibeto.packs.lookup import pick_words
+    assert pick_words(v2, 'What does "der" mean in German?') == ["der"]
+    assert pick_words(v2, 'Explain "sein" in German.') == ["sein"]
+    # demoted words are still used when nothing else is there
+    assert pick_words(v2, "Does sein take haben or sein?") == ["sein"]
+    assert pick_words(v2, "der, die or das in German?") == []      # unquoted articles are never targets
+
+
+def test_v2_inflected_forms_follow_to_the_lemma(v2):
+    from ibeto.packs.lookup import grounding, pick_words
+    text = 'Is this German sentence correct? "Er ist schon gegangen."'
+    assert pick_words(v2, text) == ["gegangen"]                     # 'ist' -> sein: an option, demoted
+    g = grounding(v2, text)
+    assert "gehen — verb [gegangen = past participle of gehen]" in g
+    assert "Perfekt auxiliary: sein" in g
+    g = grounding(v2, "Ich finde den Studenten gut, oder?")
+    assert "Student — noun, m (der) [Studenten = accusative singular of Student]" in g
+
+
+def test_v2_case_ambiguity_is_shown_not_resolved(v2):
+    from ibeto.packs.lookup import lookup
+    assert [(f.word, f.pos) for f in lookup(v2, "arm", follow=True)] == [("arm", "adj"), ("Arm", "noun")]
+    assert [(f.word, f.pos) for f in lookup(v2, "arm")] == [("arm", "adj")]           # v1 unchanged
+
+
+def test_v2_other_languages_and_plain_english_pick_nothing(v2):
+    from ibeto.packs.lookup import grounding, pick_words
+    assert pick_words(v2, "On the other hand, what is the weather today?") == []    # not about German
+    assert grounding(v2, "How do I say thank you in Japanese?") == ""
+    # known distractor, kept visible: an English homograph when the message IS about German
+    assert pick_words(v2, "On the other hand, what is the plural of um in German?") == ["hand", "um"]
+
+
+def test_v1_packs_keep_v1_behaviour(v2):
+    """A pack whose stored config has no 'retrieval' key behaves as before (published pack-de-v1)."""
+    import sqlite3 as sq
+
+    from ibeto.packs.lookup import pick_words
+    path = v2.execute("PRAGMA database_list").fetchone()[2]
+    con = sq.connect(path)
+    cfg = json.loads(con.execute("SELECT value FROM meta WHERE key='grounding'").fetchone()[0])
+    for k in ("retrieval", "max_facts", "unquoted_pos", "name_cues", "cue_words"):
+        cfg.pop(k)
+    con.execute("UPDATE meta SET value=? WHERE key='grounding'", (json.dumps(cfg),))
+    con.commit()
+    v1 = open_pack(path)
+    assert pick_words(v1, "der die or das lampe?") == []
+    assert pick_words(v1, 'Is this right? "Er ist schon gegangen."') == []
+
+
+def test_migrate_writes_a_copy(tmp_path):
+    from ibeto.packs.migrate import migrate
+    src, _ = _pack(tmp_path)
+    with pytest.raises(ValueError):
+        migrate(src, src)
+    info = migrate(src, tmp_path / "copy.sqlite")
+    assert info["to_retrieval"] == 2
+
+
+def test_pack_without_grounding_meta_stays_v1(tmp_path):
+    """Review finding: the fallback config must not switch an unconfigured pack to v2."""
+    import shutil
+    import sqlite3 as sq
+
+    from ibeto.packs.lookup import config, pick_words
+    p = tmp_path / "nogr.sqlite"
+    shutil.copy(GOLDEN_DIR / "pack_golden.sqlite", p)
+    c = sq.connect(p)
+    c.execute("DELETE FROM meta WHERE key='grounding'")
+    c.commit()
+    c.close()
+    con = open_pack(str(p))
+    assert config(con)["retrieval"] == 1
+    assert pick_words(con, "Ich finde den Studenten gut.") == []
+
+
+def test_oracle_words_bypass_only_the_picker():
+    """grounding(words=...) (Stage B oracle) = the normal path with the picker's choice replaced."""
+    from ibeto.packs.lookup import grounding, open_pack, pick_words
+
+    con = open_pack(str(GOLDEN_DIR / "pack_golden_v2.sqlite"))
+    changed = 0
+    prompts = _golden_v2_prompts()[:60]
+    for i, p in enumerate(prompts):
+        picked = pick_words(con, p)
+        assert grounding(con, p, picked) == grounding(con, p)
+        other = next((w for q in prompts[i + 1:] for w in pick_words(con, q) if w not in picked), None)
+        if picked and other and grounding(con, p, [other]) != grounding(con, p):
+            changed += 1       # the oracle's words, not the picker's, decide the facts
+    assert changed >= 30, changed

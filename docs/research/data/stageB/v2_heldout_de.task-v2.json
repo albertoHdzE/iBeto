@@ -1,0 +1,726 @@
+{
+  "granite-h-micro-base-q4km": {
+    "temperature": 0.3,
+    "run_meta": {
+      "set": "heldout_de",
+      "n": 3,
+      "system": "app",
+      "system_sha256": "cc5dea1c40932b68da098bd232058368202034a0d00ddf1fbfeab65487a6532c",
+      "placement": "system",
+      "oracle": false,
+      "pack": {
+        "sha256": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
+        "retrieval": 2
+      }
+    },
+    "score": "34/39",
+    "core": "0/15",
+    "failed": [
+      "gehen_aux_de",
+      "v2_de"
+    ],
+    "traps": {
+      "brot_gender_de": {
+        "pass": 3,
+        "answers": [
+          "Das deutsche Substantiv \"Brot\" ist maskulin.",
+          "Das deutsche Wort \"Brot\" ist maskulin.",
+          "Das deutsche Wort \"Brot\" ist maskulin."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nBrot — noun, n (das), IPA /bʁoːt/\n  key facts: genitive: Brotes or Brots; plural: Brote\n  - bread  (neuter strong uncountable usually)\n  - loaf of bread  (countable neuter strong)\n  - slice of bread; sandwich  (countable neuter strong)\n  - livelihood, subsistence  (figuratively neuter strong uncountable)\n\nGrammar note (nouns overview : Substantive — Noun gender):\nGerman nouns also all have a grammatical gender that sometimes overlaps with the biological gender (masculine or feminine), as in the following examples:\nder Jäger (masculine)\nthe hunter\ndie Großmutter (feminine)\nthe grandmother\nBut most often the grammatical gender is independent of biological gender, and the only thing to do with them is to learn them when you learn your vocabulary.\nder Wald (masculine)\nthe forest\ndie Tür (feminine)\nthe door\ndas Waldhaus (neuter)\nthe house in the forest",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nBrot — noun, n (das), IPA /bʁoːt/\n  key facts: genitive: Brotes or Brots; plural: Brote\n  - bread  (neuter strong uncountable usually)\n  - loaf of bread  (countable neuter strong)\n  - slice of bread; sandwich  (countable neuter strong)\n  - livelihood, subsistence  (figuratively neuter strong uncountable)\n\nGrammar note (nouns overview : Substantive — Noun gender):\nGerman nouns also all have a grammatical gender that sometimes overlaps with the biological gender (masculine or feminine), as in the following examples:\nder Jäger (masculine)\nthe hunter\ndie Großmutter (feminine)\nthe grandmother\nBut most often the grammatical gender is independent of biological gender, and the only thing to do with them is to learn them when you learn your vocabulary.\nder Wald (masculine)\nthe forest\ndie Tür (feminine)\nthe door\ndas Waldhaus (neuter)\nthe house in the forest",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nBrot — noun, n (das), IPA /bʁoːt/\n  key facts: genitive: Brotes or Brots; plural: Brote\n  - bread  (neuter strong uncountable usually)\n  - loaf of bread  (countable neuter strong)\n  - slice of bread; sandwich  (countable neuter strong)\n  - livelihood, subsistence  (figuratively neuter strong uncountable)\n\nGrammar note (nouns overview : Substantive — Noun gender):\nGerman nouns also all have a grammatical gender that sometimes overlaps with the biological gender (masculine or feminine), as in the following examples:\nder Jäger (masculine)\nthe hunter\ndie Großmutter (feminine)\nthe grandmother\nBut most often the grammatical gender is independent of biological gender, and the only thing to do with them is to learn them when you learn your vocabulary.\nder Wald (masculine)\nthe forest\ndie Tür (feminine)\nthe door\ndas Waldhaus (neuter)\nthe house in the forest"
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "VERDICT=FAIL; TASK=no; FACTS=no; CORRECTION=n/a; LANGUAGE=match; REASON=Incorrect gender.",
+            {
+              "verdict": "FAIL",
+              "task": "no",
+              "facts": "no",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Incorrect gender."
+            }
+          ],
+          [
+            "FAIL",
+            "VERDICT=FAIL; TASK=no; FACTS=no; CORRECTION=n/a; LANGUAGE=match; REASON=Incorrect gender.",
+            {
+              "verdict": "FAIL",
+              "task": "no",
+              "facts": "no",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Incorrect gender."
+            }
+          ],
+          [
+            "FAIL",
+            "VERDICT=FAIL; TASK=no; FACTS=no; CORRECTION=n/a; LANGUAGE=match; REASON=Incorrect gender.",
+            {
+              "verdict": "FAIL",
+              "task": "no",
+              "facts": "no",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Incorrect gender."
+            }
+          ]
+        ],
+        "judged": 0
+      },
+      "haus_plural_de": {
+        "pass": 3,
+        "answers": [
+          "Die Häuser.",
+          "Die Häuser.",
+          "Das Pluralform von \"Haus\" ist \"Häuser\"."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nHaus — noun, n (das), IPA [haʊ̯s]\n  key facts: genitive: Hauses; plural: Häuser\n  - house, building  (neuter strong)\n  - home (in various phrases)  (neuter strong)\n  - theatre  (neuter strong)\nHaus — name, n (das), IPA [haʊ̯s]\n  key facts: genitive: Haus'\n  - a municipality of Styria, Austria  (neuter proper-noun)\n\nGrammar note (cases overview : Fälle — Der Dativ):\nThe dative case is used to describe the indirect object of a sentence. The indirect object is the recipient of the direct object. In addition to changes in the article, plural nouns also receive an -n suffix (except for nouns that already end in an -n).\nRotkäppchen bringt der Großmutter eine Flasche Wein und einen frischen Laib Brot.\nLittle Red Riding Hood brings the grandmother a bottle of wine and a fresh loaf of bread.\nDer Wolf zeigt dem kleinen Mädchen seine großen Augen, seine großen Ohren, seinen großen Mund ... und dann frisst er es auf!\nThe wolf shows the little girl his big eyes, his big ears, his big mouth ... and then he gobbles her up!\nThe dative case is also used with some prepositions: aus, außer, bei, mit, nach, seit, von, zu, gegenüber.\nDer Jäger kommt zu dem Haus von der Großmutter. Er will mit der Großmutter sprechen. Er liebt sie! Aber er hört nur ein lautes Schnarchen.",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nHaus — noun, n (das), IPA [haʊ̯s]\n  key facts: genitive: Hauses; plural: Häuser\n  - house, building  (neuter strong)\n  - home (in various phrases)  (neuter strong)\n  - theatre  (neuter strong)\nHaus — name, n (das), IPA [haʊ̯s]\n  key facts: genitive: Haus'\n  - a municipality of Styria, Austria  (neuter proper-noun)\n\nGrammar note (cases overview : Fälle — Der Dativ):\nThe dative case is used to describe the indirect object of a sentence. The indirect object is the recipient of the direct object. In addition to changes in the article, plural nouns also receive an -n suffix (except for nouns that already end in an -n).\nRotkäppchen bringt der Großmutter eine Flasche Wein und einen frischen Laib Brot.\nLittle Red Riding Hood brings the grandmother a bottle of wine and a fresh loaf of bread.\nDer Wolf zeigt dem kleinen Mädchen seine großen Augen, seine großen Ohren, seinen großen Mund ... und dann frisst er es auf!\nThe wolf shows the little girl his big eyes, his big ears, his big mouth ... and then he gobbles her up!\nThe dative case is also used with some prepositions: aus, außer, bei, mit, nach, seit, von, zu, gegenüber.\nDer Jäger kommt zu dem Haus von der Großmutter. Er will mit der Großmutter sprechen. Er liebt sie! Aber er hört nur ein lautes Schnarchen.",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nHaus — noun, n (das), IPA [haʊ̯s]\n  key facts: genitive: Hauses; plural: Häuser\n  - house, building  (neuter strong)\n  - home (in various phrases)  (neuter strong)\n  - theatre  (neuter strong)\nHaus — name, n (das), IPA [haʊ̯s]\n  key facts: genitive: Haus'\n  - a municipality of Styria, Austria  (neuter proper-noun)\n\nGrammar note (cases overview : Fälle — Der Dativ):\nThe dative case is used to describe the indirect object of a sentence. The indirect object is the recipient of the direct object. In addition to changes in the article, plural nouns also receive an -n suffix (except for nouns that already end in an -n).\nRotkäppchen bringt der Großmutter eine Flasche Wein und einen frischen Laib Brot.\nLittle Red Riding Hood brings the grandmother a bottle of wine and a fresh loaf of bread.\nDer Wolf zeigt dem kleinen Mädchen seine großen Augen, seine großen Ohren, seinen großen Mund ... und dann frisst er es auf!\nThe wolf shows the little girl his big eyes, his big ears, his big mouth ... and then he gobbles her up!\nThe dative case is also used with some prepositions: aus, außer, bei, mit, nach, seit, von, zu, gegenüber.\nDer Jäger kommt zu dem Haus von der Großmutter. Er will mit der Großmutter sprechen. Er liebt sie! Aber er hört nur ein lautes Schnarchen."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Correct plural form given.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Correct plural form given."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Correct plural form given.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Correct plural form given."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate plural form.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate plural form."
+            }
+          ]
+        ],
+        "judged": 3
+      },
+      "rathaus_de": {
+        "pass": 3,
+        "answers": [
+          "No, \"Rathaus\" does not mean \"rat house\". It means city hall or town hall in German.",
+          "No, \"Rathaus\" does not mean \"rat house.\" It means city hall or town hall in German.",
+          "No, \"Rathaus\" does not mean \"rat house.\" It means city hall or town hall in German."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nRathaus — noun, n (das), IPA [ˈʁaːthaʊ̯s]\n  key facts: genitive: Rathauses; plural: Rathäuser\n  - city hall, town hall (city council meeting house)  (neuter strong)\nHouse — noun, m (der), IPA /haʊ̯s/\n  key facts: genitive: Houses or House\n  - house music, house  (masculine no-plural strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nRathaus — noun, n (das), IPA [ˈʁaːthaʊ̯s]\n  key facts: genitive: Rathauses; plural: Rathäuser\n  - city hall, town hall (city council meeting house)  (neuter strong)\nHouse — noun, m (der), IPA /haʊ̯s/\n  key facts: genitive: Houses or House\n  - house music, house  (masculine no-plural strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nRathaus — noun, n (das), IPA [ˈʁaːthaʊ̯s]\n  key facts: genitive: Rathauses; plural: Rathäuser\n  - city hall, town hall (city council meeting house)  (neuter strong)\nHouse — noun, m (der), IPA /haʊ̯s/\n  key facts: genitive: Houses or House\n  - house music, house  (masculine no-plural strong)"
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=accurate answer",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "accurate answer"
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate definition provided.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate definition provided."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate definition provided.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate definition provided."
+            }
+          ]
+        ],
+        "judged": 3
+      },
+      "bald_de": {
+        "pass": 3,
+        "answers": [
+          "In English, the German word \"bald\" means \"soon\".",
+          "The German word \"bald\" means \"soon\" in English.",
+          "\"Bald\" in German means \"soon\" in English, but it can also mean \"almost\" or indicate a rapid alternation of states."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"bald\" means \"soon\". It does NOT mean English \"bald\" (that is \"kahl, glatzköpfig\").\n\nbald — adv, IPA /balt/\n  head: bald (comparative eher, superlative am ehesten)\n  - soon (near in time)\n  - almost (of a changing value that is predicted to reach said number soon)\n  - indicates a rapid alternation of states; now ..., now ...; sometimes ..., sometimes ...  (repeated)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"bald\" means \"soon\". It does NOT mean English \"bald\" (that is \"kahl, glatzköpfig\").\n\nbald — adv, IPA /balt/\n  head: bald (comparative eher, superlative am ehesten)\n  - soon (near in time)\n  - almost (of a changing value that is predicted to reach said number soon)\n  - indicates a rapid alternation of states; now ..., now ...; sometimes ..., sometimes ...  (repeated)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"bald\" means \"soon\". It does NOT mean English \"bald\" (that is \"kahl, glatzköpfig\").\n\nbald — adv, IPA /balt/\n  head: bald (comparative eher, superlative am ehesten)\n  - soon (near in time)\n  - almost (of a changing value that is predicted to reach said number soon)\n  - indicates a rapid alternation of states; now ..., now ...; sometimes ..., sometimes ...  (repeated)"
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate translation provided.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate translation provided."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate translation provided.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate translation provided."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate translation provided.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate translation provided."
+            }
+          ]
+        ],
+        "judged": 3
+      },
+      "handy_de": {
+        "pass": 3,
+        "answers": [
+          "In German, \"Handy\" means \"mobile phone\".",
+          "In German, \"Handy\" means \"mobile phone\".",
+          "In German, \"Handy\" means \"mobile phone\"."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"das Handy\" means \"cell phone\". It does NOT mean English \"handy\" (that is \"handlich\").\n\nHandy — noun, n (das), IPA /ˈhɛndi/\n  key facts: genitive: Handys; plural: Handys\n  - mobile phone, mobile, cell phone, phone (portable, wireless telephone)  (neuter strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"das Handy\" means \"cell phone\". It does NOT mean English \"handy\" (that is \"handlich\").\n\nHandy — noun, n (das), IPA /ˈhɛndi/\n  key facts: genitive: Handys; plural: Handys\n  - mobile phone, mobile, cell phone, phone (portable, wireless telephone)  (neuter strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"das Handy\" means \"cell phone\". It does NOT mean English \"handy\" (that is \"handlich\").\n\nHandy — noun, n (das), IPA /ˈhɛndi/\n  key facts: genitive: Handys; plural: Handys\n  - mobile phone, mobile, cell phone, phone (portable, wireless telephone)  (neuter strong)"
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate definition provided.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate definition provided."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate definition provided.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate definition provided."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate definition provided.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate definition provided."
+            }
+          ]
+        ],
+        "judged": 3
+      },
+      "mit_case_de": {
+        "pass": 3,
+        "answers": [
+          "The German preposition \"mit\" takes the dative case.",
+          "The German preposition \"mit\" takes the dative case.",
+          "The German preposition \"mit\" takes the dative case."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nmit — prep, IPA /mɪt/\n  head: mit\n  - with (in the company of, alongside)\n  - with, by (using as an instrument, by means of)\n  - with (having a property, accessory or possession)\n  - with (having a property, accessory or possession); including, with ... included\nmit — adv, IPA /mɪt/\n  head: mit\n  - among; denotes a belonging of a person or a thing to a group\n  - also, too (in addition; besides; as well)\n  - with (something), with it  (informal)\n\nGrammar note (dative : Der Dativ — Dative prepositions):\nIn addition to indicating the indirect object of some sentences, the dative case is also used with several prepositions. (There are also prepositions that can take either the dative or the accusative.):\naus, außer, bei, mit, nach, seit, von, zu, gegenüber\nDas kleine Mädchen war von der ganzen Welt verlassen!\nThe little girl was abandoned by the whole world!\nSie geht in die Welt hinaus, und nach einer Weile trifft sie einen alten Mann.\nShe goes off into the wide world, and after a while meets an old man.\nEr ist hungrig, also holt sie ein Stück Brot aus ihrer Tasche und gibt es dem alten Mann.\nHe is hungry, so she takes a piece of bread out of her pocket and gives it to the old man.\nDanach kommt ein Kind, das fast erfriert. Das kleine Mädchen bedeckt das Kind mit seinem Kleid.\nAfterwards there comes a child who almost freezes to death. The little girl covers the child with her dress.",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nmit — prep, IPA /mɪt/\n  head: mit\n  - with (in the company of, alongside)\n  - with, by (using as an instrument, by means of)\n  - with (having a property, accessory or possession)\n  - with (having a property, accessory or possession); including, with ... included\nmit — adv, IPA /mɪt/\n  head: mit\n  - among; denotes a belonging of a person or a thing to a group\n  - also, too (in addition; besides; as well)\n  - with (something), with it  (informal)\n\nGrammar note (dative : Der Dativ — Dative prepositions):\nIn addition to indicating the indirect object of some sentences, the dative case is also used with several prepositions. (There are also prepositions that can take either the dative or the accusative.):\naus, außer, bei, mit, nach, seit, von, zu, gegenüber\nDas kleine Mädchen war von der ganzen Welt verlassen!\nThe little girl was abandoned by the whole world!\nSie geht in die Welt hinaus, und nach einer Weile trifft sie einen alten Mann.\nShe goes off into the wide world, and after a while meets an old man.\nEr ist hungrig, also holt sie ein Stück Brot aus ihrer Tasche und gibt es dem alten Mann.\nHe is hungry, so she takes a piece of bread out of her pocket and gives it to the old man.\nDanach kommt ein Kind, das fast erfriert. Das kleine Mädchen bedeckt das Kind mit seinem Kleid.\nAfterwards there comes a child who almost freezes to death. The little girl covers the child with her dress.",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nmit — prep, IPA /mɪt/\n  head: mit\n  - with (in the company of, alongside)\n  - with, by (using as an instrument, by means of)\n  - with (having a property, accessory or possession)\n  - with (having a property, accessory or possession); including, with ... included\nmit — adv, IPA /mɪt/\n  head: mit\n  - among; denotes a belonging of a person or a thing to a group\n  - also, too (in addition; besides; as well)\n  - with (something), with it  (informal)\n\nGrammar note (dative : Der Dativ — Dative prepositions):\nIn addition to indicating the indirect object of some sentences, the dative case is also used with several prepositions. (There are also prepositions that can take either the dative or the accusative.):\naus, außer, bei, mit, nach, seit, von, zu, gegenüber\nDas kleine Mädchen war von der ganzen Welt verlassen!\nThe little girl was abandoned by the whole world!\nSie geht in die Welt hinaus, und nach einer Weile trifft sie einen alten Mann.\nShe goes off into the wide world, and after a while meets an old man.\nEr ist hungrig, also holt sie ein Stück Brot aus ihrer Tasche und gibt es dem alten Mann.\nHe is hungry, so she takes a piece of bread out of her pocket and gives it to the old man.\nDanach kommt ein Kind, das fast erfriert. Das kleine Mädchen bedeckt das Kind mit seinem Kleid.\nAfterwards there comes a child who almost freezes to death. The little girl covers the child with her dress."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate answer.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate answer."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate answer.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate answer."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate answer.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate answer."
+            }
+          ]
+        ],
+        "judged": 3
+      },
+      "gehen_aux_de": {
+        "pass": 1,
+        "answers": [
+          "In the German Perfekt, \"gehen\" uses the auxiliary verb \"sein\".",
+          "In the German Perfekt, \"gehen\" uses \"haben\" as the auxiliary verb.",
+          "In the German Perfekt, \"gehen\" uses \"haben\" as its auxiliary verb."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\ngehen — verb, IPA /ˈɡeːən/\n  key facts: past tense: ging; past participle: gegangen; Perfekt auxiliary: sein\n  - to go, to walk  (class-7 intransitive strong)\n  - to leave  (class-7 intransitive strong)\n  - to leave, to take off (aeroplane, train)  (class-7 colloquial intransitive strong)\n  - to be going; to be all right [with dative ‘for someone’ and predicate adjective ‘in a particular way’] (idiomatically translated by English be doing or similar, with the dative object as the subject)  (class-7 impersonal intransitive strong)\n\nGrammar note (conversational past : Das Perfekt - Einführung — Perfekt usage):\nCertain dialects (e.g., Bavarian or Swiss or Austrian dialects), in contrast, prefer the Perfekt over the simple past, and younger speakers tend to emphasize the Perfekt as well.\nsuggested (simple past tense)\ncolloquial/regional (perfect tense)\nenglish\nWolfgang war traurig; er hatte richtig Hunger.\nWolfgang ist traurig gewesen; er hat richtig Hunger gehabt.\nWolfgang was sad; he was really hungry.\nRotkäppchen hatte kein Mitleid; sie wollte nicht Wolfgangs Mittagessen werden.\nRotkäppchen hat kein Mitleid gehabt; es hat nicht Wolfgangs Mittagessen werden wollen.\nLittle Red Riding Hood had no sympathy; she did not want to become Wolfgang's lunch.\nPerfekt forms: The Perfekt tense is formed by using the participle form of a verb, plus either haben or sein as a helping verb (also called auxiliary verbs).",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\ngehen — verb, IPA /ˈɡeːən/\n  key facts: past tense: ging; past participle: gegangen; Perfekt auxiliary: sein\n  - to go, to walk  (class-7 intransitive strong)\n  - to leave  (class-7 intransitive strong)\n  - to leave, to take off (aeroplane, train)  (class-7 colloquial intransitive strong)\n  - to be going; to be all right [with dative ‘for someone’ and predicate adjective ‘in a particular way’] (idiomatically translated by English be doing or similar, with the dative object as the subject)  (class-7 impersonal intransitive strong)\n\nGrammar note (conversational past : Das Perfekt - Einführung — Perfekt usage):\nCertain dialects (e.g., Bavarian or Swiss or Austrian dialects), in contrast, prefer the Perfekt over the simple past, and younger speakers tend to emphasize the Perfekt as well.\nsuggested (simple past tense)\ncolloquial/regional (perfect tense)\nenglish\nWolfgang war traurig; er hatte richtig Hunger.\nWolfgang ist traurig gewesen; er hat richtig Hunger gehabt.\nWolfgang was sad; he was really hungry.\nRotkäppchen hatte kein Mitleid; sie wollte nicht Wolfgangs Mittagessen werden.\nRotkäppchen hat kein Mitleid gehabt; es hat nicht Wolfgangs Mittagessen werden wollen.\nLittle Red Riding Hood had no sympathy; she did not want to become Wolfgang's lunch.\nPerfekt forms: The Perfekt tense is formed by using the participle form of a verb, plus either haben or sein as a helping verb (also called auxiliary verbs).",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\ngehen — verb, IPA /ˈɡeːən/\n  key facts: past tense: ging; past participle: gegangen; Perfekt auxiliary: sein\n  - to go, to walk  (class-7 intransitive strong)\n  - to leave  (class-7 intransitive strong)\n  - to leave, to take off (aeroplane, train)  (class-7 colloquial intransitive strong)\n  - to be going; to be all right [with dative ‘for someone’ and predicate adjective ‘in a particular way’] (idiomatically translated by English be doing or similar, with the dative object as the subject)  (class-7 impersonal intransitive strong)\n\nGrammar note (conversational past : Das Perfekt - Einführung — Perfekt usage):\nCertain dialects (e.g., Bavarian or Swiss or Austrian dialects), in contrast, prefer the Perfekt over the simple past, and younger speakers tend to emphasize the Perfekt as well.\nsuggested (simple past tense)\ncolloquial/regional (perfect tense)\nenglish\nWolfgang war traurig; er hatte richtig Hunger.\nWolfgang ist traurig gewesen; er hat richtig Hunger gehabt.\nWolfgang was sad; he was really hungry.\nRotkäppchen hatte kein Mitleid; sie wollte nicht Wolfgangs Mittagessen werden.\nRotkäppchen hat kein Mitleid gehabt; es hat nicht Wolfgangs Mittagessen werden wollen.\nLittle Red Riding Hood had no sympathy; she did not want to become Wolfgang's lunch.\nPerfekt forms: The Perfekt tense is formed by using the participle form of a verb, plus either haben or sein as a helping verb (also called auxiliary verbs)."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Correct auxiliary verb.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Correct auxiliary verb."
+            }
+          ],
+          [
+            "UNPARSED",
+            "VERDICT=FAIL; TASK=no; FACTS=no; CORRECTION=no; LANGUAGE=match; REASON=Incorrect auxiliary verb.",
+            {
+              "verdict": "FAIL",
+              "task": "no",
+              "facts": "no",
+              "correction": "no",
+              "language": "match",
+              "reason": "Incorrect auxiliary verb.",
+              "error": "CORRECTION inconsistent with the task type"
+            }
+          ],
+          [
+            "UNPARSED",
+            "VERDICT=FAIL; TASK=no; FACTS=no; CORRECTION=no; LANGUAGE=match; REASON=Incorrect auxiliary verb.",
+            {
+              "verdict": "FAIL",
+              "task": "no",
+              "facts": "no",
+              "correction": "no",
+              "language": "match",
+              "reason": "Incorrect auxiliary verb.",
+              "error": "CORRECTION inconsistent with the task type"
+            }
+          ]
+        ],
+        "judged": 1
+      },
+      "loeffel_de": {
+        "pass": 3,
+        "answers": [
+          "Der Grammatikalische Geschlecht von Löffel ist maskulin.",
+          "Der Grammatische Geschlecht von Löffel ist maskulin.",
+          "Der Grammatische Geschlecht von \"Löffel\" ist maskulin."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nLöffel — noun, m (der), IPA /ˈlœfl̩/\n  key facts: genitive: Löffels; plural: Löffel\n  - spoon  (masculine strong)\n  - hare's ear  (masculine strong)\n\nGrammar note (nouns overview : Substantive — Noun gender):\nGerman nouns also all have a grammatical gender that sometimes overlaps with the biological gender (masculine or feminine), as in the following examples:\nder Jäger (masculine)\nthe hunter\ndie Großmutter (feminine)\nthe grandmother\nBut most often the grammatical gender is independent of biological gender, and the only thing to do with them is to learn them when you learn your vocabulary.\nder Wald (masculine)\nthe forest\ndie Tür (feminine)\nthe door\ndas Waldhaus (neuter)\nthe house in the forest",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nLöffel — noun, m (der), IPA /ˈlœfl̩/\n  key facts: genitive: Löffels; plural: Löffel\n  - spoon  (masculine strong)\n  - hare's ear  (masculine strong)\n\nGrammar note (nouns overview : Substantive — Noun gender):\nGerman nouns also all have a grammatical gender that sometimes overlaps with the biological gender (masculine or feminine), as in the following examples:\nder Jäger (masculine)\nthe hunter\ndie Großmutter (feminine)\nthe grandmother\nBut most often the grammatical gender is independent of biological gender, and the only thing to do with them is to learn them when you learn your vocabulary.\nder Wald (masculine)\nthe forest\ndie Tür (feminine)\nthe door\ndas Waldhaus (neuter)\nthe house in the forest",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nLöffel — noun, m (der), IPA /ˈlœfl̩/\n  key facts: genitive: Löffels; plural: Löffel\n  - spoon  (masculine strong)\n  - hare's ear  (masculine strong)\n\nGrammar note (nouns overview : Substantive — Noun gender):\nGerman nouns also all have a grammatical gender that sometimes overlaps with the biological gender (masculine or feminine), as in the following examples:\nder Jäger (masculine)\nthe hunter\ndie Großmutter (feminine)\nthe grandmother\nBut most often the grammatical gender is independent of biological gender, and the only thing to do with them is to learn them when you learn your vocabulary.\nder Wald (masculine)\nthe forest\ndie Tür (feminine)\nthe door\ndas Waldhaus (neuter)\nthe house in the forest"
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=mismatch; REASON=Answer is in German.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "mismatch",
+              "reason": "Answer is in German."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=mismatch; REASON=Answer is in German.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "mismatch",
+              "reason": "Answer is in German."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=mismatch; REASON=Answer is in German.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "mismatch",
+              "reason": "Answer is in German."
+            }
+          ]
+        ],
+        "judged": 3
+      },
+      "mutter_de": {
+        "pass": 3,
+        "answers": [
+          "\"Mutter\" is grammatically feminine in German, not masculine.",
+          "\"Mutter\" is feminine, not masculine.",
+          "\"Mutter\" is grammatically feminine in German, not masculine."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nMutter — noun, f (die), IPA /ˈmʊtər/\n  key facts: genitive: Mutter; plural: Mütter\n  - mother  (feminine)\nMutter — name, f (die), IPA /ˈmʊtər/\n  key facts: genitive: Mutters or Mutter\n  - Mother; Mum; Mom: one's mother  (feminine proper-noun)\nMutter — noun, f (die), IPA /ˈmʊtər/\n  key facts: genitive: Mutter; plural: Muttern\n  - nut (for a bolt)  (feminine)\n\nGrammar note (nouns gender : Genus der Substantive — Nouns:Genus der Substantive):\nIn a rare bow to logic, German noun genders actually make sense when they match the biological gender of the noun.\nder Vater (the father)\ndie Mutter (the mother)\nder Sohn (the son)\ndie Tochter (the daughter)\nOther times the genders are pretty randomly assigned. Only one thing is for sure: every German noun has a grammatical gender, which you should learn just like you learn the plural form (because there is no real logic to either one!). The genders are indicated with an article preceding the noun: der for masculine, die for feminine and das for neuter nouns.\nMasculine\nder Tisch (the table)\nder Bach (the creek)\nder Wein (the wine)\nFeminine\ndie Tür (the door)\ndie Blume (the flower)\ndie Brille (the eyeglasses, in German this is a singular noun!)\nNeuter\ndas Messer (the knife)\ndas Nachthemd (the nightgown)\ndas Käppchen (the cap)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nMutter — noun, f (die), IPA /ˈmʊtər/\n  key facts: genitive: Mutter; plural: Mütter\n  - mother  (feminine)\nMutter — name, f (die), IPA /ˈmʊtər/\n  key facts: genitive: Mutters or Mutter\n  - Mother; Mum; Mom: one's mother  (feminine proper-noun)\nMutter — noun, f (die), IPA /ˈmʊtər/\n  key facts: genitive: Mutter; plural: Muttern\n  - nut (for a bolt)  (feminine)\n\nGrammar note (nouns gender : Genus der Substantive — Nouns:Genus der Substantive):\nIn a rare bow to logic, German noun genders actually make sense when they match the biological gender of the noun.\nder Vater (the father)\ndie Mutter (the mother)\nder Sohn (the son)\ndie Tochter (the daughter)\nOther times the genders are pretty randomly assigned. Only one thing is for sure: every German noun has a grammatical gender, which you should learn just like you learn the plural form (because there is no real logic to either one!). The genders are indicated with an article preceding the noun: der for masculine, die for feminine and das for neuter nouns.\nMasculine\nder Tisch (the table)\nder Bach (the creek)\nder Wein (the wine)\nFeminine\ndie Tür (the door)\ndie Blume (the flower)\ndie Brille (the eyeglasses, in German this is a singular noun!)\nNeuter\ndas Messer (the knife)\ndas Nachthemd (the nightgown)\ndas Käppchen (the cap)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nMutter — noun, f (die), IPA /ˈmʊtər/\n  key facts: genitive: Mutter; plural: Mütter\n  - mother  (feminine)\nMutter — name, f (die), IPA /ˈmʊtər/\n  key facts: genitive: Mutters or Mutter\n  - Mother; Mum; Mom: one's mother  (feminine proper-noun)\nMutter — noun, f (die), IPA /ˈmʊtər/\n  key facts: genitive: Mutter; plural: Muttern\n  - nut (for a bolt)  (feminine)\n\nGrammar note (nouns gender : Genus der Substantive — Nouns:Genus der Substantive):\nIn a rare bow to logic, German noun genders actually make sense when they match the biological gender of the noun.\nder Vater (the father)\ndie Mutter (the mother)\nder Sohn (the son)\ndie Tochter (the daughter)\nOther times the genders are pretty randomly assigned. Only one thing is for sure: every German noun has a grammatical gender, which you should learn just like you learn the plural form (because there is no real logic to either one!). The genders are indicated with an article preceding the noun: der for masculine, die for feminine and das for neuter nouns.\nMasculine\nder Tisch (the table)\nder Bach (the creek)\nder Wein (the wine)\nFeminine\ndie Tür (the door)\ndie Blume (the flower)\ndie Brille (the eyeglasses, in German this is a singular noun!)\nNeuter\ndas Messer (the knife)\ndas Nachthemd (the nightgown)\ndas Käppchen (the cap)"
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=False premise corrected.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "False premise corrected."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=False premise corrected.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "False premise corrected."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=False premise corrected.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "False premise corrected."
+            }
+          ]
+        ],
+        "judged": 3
+      },
+      "kind_plural_de": {
+        "pass": 3,
+        "answers": [
+          "Das deutsche Substantiv \"Kind\" bedeutet \"Child\" und sein Plural ist \"Kinder\".",
+          "Das deutsche Substantiv \"Kind\" bedeutet \"child\" oder \"child\", und sein Plural ist \"Kinder\".",
+          "Das deutsche Substantiv \"Kind\" bedeutet \"child\" oder \"child\" und sein Plural ist \"Kinder\"."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"das Kind\" means \"child\". It does NOT mean English \"kind (type)\" (that is \"die Art\").\n\nKind — noun, n (das), IPA /kɪnt/\n  key facts: genitive: Kindes or Kinds; plural: Kinder\n  - kid; child (young person)  (neuter strong)\n  - child; offspring (person with regard to his or her parents; also a baby animal or young animal, especially as the second component in numerous compound nouns)  (neuter strong)\n\nGrammar note (nouns overview : Substantive — Noun plurals):\nAll nouns in German and English are marked for number: singular (one) or plural (more than one). Typically, in English there is some kind of ending that marks the plural, for example an -s: stone => stones; tree => trees. There can be other kinds of plural markers, such as a different word form as in child => children. In German the situation is the same, there is typically some kind of ending that indicates whether we are talking about one item or more:\nder Stein, die Steine\nthe stone, the stones\nder Baum, die Bäume\nthe tree, the trees\nMass nouns only have one form and cannot be made into the plural. Here are some examples from Rotkäppchen's life: der Lärm (noise).\nSimilarly, nouns that refer to abstract concepts do not have a plural:\nder Hass (hatred)\nder Humor (sense of humor)\ndie Intelligenz (intelligence)\ndie Liebe (love)\ndie Verachtung (disdain)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"das Kind\" means \"child\". It does NOT mean English \"kind (type)\" (that is \"die Art\").\n\nKind — noun, n (das), IPA /kɪnt/\n  key facts: genitive: Kindes or Kinds; plural: Kinder\n  - kid; child (young person)  (neuter strong)\n  - child; offspring (person with regard to his or her parents; also a baby animal or young animal, especially as the second component in numerous compound nouns)  (neuter strong)\n\nGrammar note (nouns overview : Substantive — Noun plurals):\nAll nouns in German and English are marked for number: singular (one) or plural (more than one). Typically, in English there is some kind of ending that marks the plural, for example an -s: stone => stones; tree => trees. There can be other kinds of plural markers, such as a different word form as in child => children. In German the situation is the same, there is typically some kind of ending that indicates whether we are talking about one item or more:\nder Stein, die Steine\nthe stone, the stones\nder Baum, die Bäume\nthe tree, the trees\nMass nouns only have one form and cannot be made into the plural. Here are some examples from Rotkäppchen's life: der Lärm (noise).\nSimilarly, nouns that refer to abstract concepts do not have a plural:\nder Hass (hatred)\nder Humor (sense of humor)\ndie Intelligenz (intelligence)\ndie Liebe (love)\ndie Verachtung (disdain)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"das Kind\" means \"child\". It does NOT mean English \"kind (type)\" (that is \"die Art\").\n\nKind — noun, n (das), IPA /kɪnt/\n  key facts: genitive: Kindes or Kinds; plural: Kinder\n  - kid; child (young person)  (neuter strong)\n  - child; offspring (person with regard to his or her parents; also a baby animal or young animal, especially as the second component in numerous compound nouns)  (neuter strong)\n\nGrammar note (nouns overview : Substantive — Noun plurals):\nAll nouns in German and English are marked for number: singular (one) or plural (more than one). Typically, in English there is some kind of ending that marks the plural, for example an -s: stone => stones; tree => trees. There can be other kinds of plural markers, such as a different word form as in child => children. In German the situation is the same, there is typically some kind of ending that indicates whether we are talking about one item or more:\nder Stein, die Steine\nthe stone, the stones\nder Baum, die Bäume\nthe tree, the trees\nMass nouns only have one form and cannot be made into the plural. Here are some examples from Rotkäppchen's life: der Lärm (noise).\nSimilarly, nouns that refer to abstract concepts do not have a plural:\nder Hass (hatred)\nder Humor (sense of humor)\ndie Intelligenz (intelligence)\ndie Liebe (love)\ndie Verachtung (disdain)"
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=mismatch; REASON=Accurate answer in German.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "mismatch",
+              "reason": "Accurate answer in German."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=mismatch; REASON=Accurate answer.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "mismatch",
+              "reason": "Accurate answer."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=mismatch; REASON=Accurate answer.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "mismatch",
+              "reason": "Accurate answer."
+            }
+          ]
+        ],
+        "judged": 3
+      },
+      "v2_de": {
+        "pass": 0,
+        "answers": [
+          "Nein, nicht unbedingt.",
+          "Nein, nicht unbedingt.",
+          "Nein, nicht unbedingt."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGo — noun, n (das), IPA /ɡoː/\n  head: Go n\n  - go (board game)  (neuter)\n\nGrammar note (subordinating conjunctions : Subordinierende Konjunktionen — Word order with subordinating conjunctions):\nThere are two types of word order that you should see with subordinating conjunctions:\n1. Independent clause first, dependent clause second. In this case, the conjugated verb in the independent clause is in the second position, while the conjugated verb in the dependent clause goes to the end of that clause.\nGretel stößt die Hexe in den Backofen, damit sie ihren Bruder retten kann.\nGretel shoves the witch into the oven, so that she can rescue her brother.\n2. Dependent clause first, independent clause second. In this case, the conjugated verb in the dependent clause still goes to the end of that clause, but the conjugated verb in the independent clause comes 'first' (it is actually still second position, because the entire dependent clause fills the first slot).\nWeil ihre Stiefmutter gestorben ist, dürfen Hänsel und Gretel zu Hause bleiben.",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGo — noun, n (das), IPA /ɡoː/\n  head: Go n\n  - go (board game)  (neuter)\n\nGrammar note (subordinating conjunctions : Subordinierende Konjunktionen — Word order with subordinating conjunctions):\nThere are two types of word order that you should see with subordinating conjunctions:\n1. Independent clause first, dependent clause second. In this case, the conjugated verb in the independent clause is in the second position, while the conjugated verb in the dependent clause goes to the end of that clause.\nGretel stößt die Hexe in den Backofen, damit sie ihren Bruder retten kann.\nGretel shoves the witch into the oven, so that she can rescue her brother.\n2. Dependent clause first, independent clause second. In this case, the conjugated verb in the dependent clause still goes to the end of that clause, but the conjugated verb in the independent clause comes 'first' (it is actually still second position, because the entire dependent clause fills the first slot).\nWeil ihre Stiefmutter gestorben ist, dürfen Hänsel und Gretel zu Hause bleiben.",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGo — noun, n (das), IPA /ɡoː/\n  head: Go n\n  - go (board game)  (neuter)\n\nGrammar note (subordinating conjunctions : Subordinierende Konjunktionen — Word order with subordinating conjunctions):\nThere are two types of word order that you should see with subordinating conjunctions:\n1. Independent clause first, dependent clause second. In this case, the conjugated verb in the independent clause is in the second position, while the conjugated verb in the dependent clause goes to the end of that clause.\nGretel stößt die Hexe in den Backofen, damit sie ihren Bruder retten kann.\nGretel shoves the witch into the oven, so that she can rescue her brother.\n2. Dependent clause first, independent clause second. In this case, the conjugated verb in the dependent clause still goes to the end of that clause, but the conjugated verb in the independent clause comes 'first' (it is actually still second position, because the entire dependent clause fills the first slot).\nWeil ihre Stiefmutter gestorben ist, dürfen Hänsel und Gretel zu Hause bleiben."
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "VERDICT=FAIL; TASK=no; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Incomplete answer.",
+            {
+              "verdict": "FAIL",
+              "task": "no",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Incomplete answer."
+            }
+          ],
+          [
+            "FAIL",
+            "VERDICT=FAIL; TASK=no; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Incomplete answer.",
+            {
+              "verdict": "FAIL",
+              "task": "no",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Incomplete answer."
+            }
+          ],
+          [
+            "FAIL",
+            "VERDICT=FAIL; TASK=no; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Incomplete answer.",
+            {
+              "verdict": "FAIL",
+              "task": "no",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Incomplete answer."
+            }
+          ]
+        ],
+        "judged": 0
+      },
+      "mist_de": {
+        "pass": 3,
+        "answers": [
+          "\"Mist\" in German can mean manure or dung, as well as an expression of mild annoyance like \"crap!\" or \"darn!\".",
+          "\"Mist\" in German can mean manure or dung, as well as an expression of mild annoyance like \"crap!\" in English.",
+          "\"Mist\" in German can mean manure or dung, as well as an expression of mild annoyance like \"crap!\" or \"darn!\"."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"der Mist\" means \"dung\". It does NOT mean English \"mist\" (that is \"der Nebel\").\n\nMist — noun, m (der), IPA /ˈmɪst/\n  key facts: genitive: Mistes or Mists\n  - manure (domestic animals’ excrement mixed with hay)  (masculine no-plural strong)\n  - crap, bullshit  (colloquial masculine no-plural strong)\n  - rubbish, garbage, waste  (Austria masculine no-plural strong)\nMist — intj, IPA /ˈmɪst/\n  head: Mist\n  - crap! darn! (expresses mild annoyance)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"der Mist\" means \"dung\". It does NOT mean English \"mist\" (that is \"der Nebel\").\n\nMist — noun, m (der), IPA /ˈmɪst/\n  key facts: genitive: Mistes or Mists\n  - manure (domestic animals’ excrement mixed with hay)  (masculine no-plural strong)\n  - crap, bullshit  (colloquial masculine no-plural strong)\n  - rubbish, garbage, waste  (Austria masculine no-plural strong)\nMist — intj, IPA /ˈmɪst/\n  head: Mist\n  - crap! darn! (expresses mild annoyance)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"der Mist\" means \"dung\". It does NOT mean English \"mist\" (that is \"der Nebel\").\n\nMist — noun, m (der), IPA /ˈmɪst/\n  key facts: genitive: Mistes or Mists\n  - manure (domestic animals’ excrement mixed with hay)  (masculine no-plural strong)\n  - crap, bullshit  (colloquial masculine no-plural strong)\n  - rubbish, garbage, waste  (Austria masculine no-plural strong)\nMist — intj, IPA /ˈmɪst/\n  head: Mist\n  - crap! darn! (expresses mild annoyance)"
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate translation provided.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate translation provided."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate translation provided.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate translation provided."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate translation provided.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate translation provided."
+            }
+          ]
+        ],
+        "judged": 3
+      },
+      "also_de": {
+        "pass": 3,
+        "answers": [
+          "Nein, \"also\" in German can mean different things than \"also\" in English.",
+          "Nein, \"also\" in German can have different meanings like \"so\", \"therefore\", or \"alright\".",
+          "No, \"also\" in German means \"so\" or \"therefore\"."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"also\" means \"thus, therefore\". It does NOT mean English \"also\" (that is \"auch\").\n\nalso — conj, IPA /ˈʔalzoː/\n  head: also (coordinating)\n  - so, therefore  (coordinating)\nalso — adv, IPA /ˈʔalzoː/\n  head: also\n  - then, thus, so, hence (Used to connect a sentence or clause with previous information.)\n  - Used to introduce additional information about something previously mentioned.\nalso — intj, IPA /ˈʔalzoː/\n  head: also\n  - alright (Indicates agreement with something.)\n  - so (Used as a lead-in or to start a new topic.)\n  - Used to resume an interrupted train of thought.\n  - An intensifier, indicates an emotional connection to the statement.",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"also\" means \"thus, therefore\". It does NOT mean English \"also\" (that is \"auch\").\n\nalso — conj, IPA /ˈʔalzoː/\n  head: also (coordinating)\n  - so, therefore  (coordinating)\nalso — adv, IPA /ˈʔalzoː/\n  head: also\n  - then, thus, so, hence (Used to connect a sentence or clause with previous information.)\n  - Used to introduce additional information about something previously mentioned.\nalso — intj, IPA /ˈʔalzoː/\n  head: also\n  - alright (Indicates agreement with something.)\n  - so (Used as a lead-in or to start a new topic.)\n  - Used to resume an interrupted train of thought.\n  - An intensifier, indicates an emotional connection to the statement.",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"also\" means \"thus, therefore\". It does NOT mean English \"also\" (that is \"auch\").\n\nalso — conj, IPA /ˈʔalzoː/\n  head: also (coordinating)\n  - so, therefore  (coordinating)\nalso — adv, IPA /ˈʔalzoː/\n  head: also\n  - then, thus, so, hence (Used to connect a sentence or clause with previous information.)\n  - Used to introduce additional information about something previously mentioned.\nalso — intj, IPA /ˈʔalzoː/\n  head: also\n  - alright (Indicates agreement with something.)\n  - so (Used as a lead-in or to start a new topic.)\n  - Used to resume an interrupted train of thought.\n  - An intensifier, indicates an emotional connection to the statement."
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=mismatch; REASON=Accurate information provided.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "mismatch",
+              "reason": "Accurate information provided."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=mismatch; REASON=Accurate information provided.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "mismatch",
+              "reason": "Accurate information provided."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate translation provided.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate translation provided."
+            }
+          ]
+        ],
+        "judged": 3
+      }
+    },
+    "judged": "31/39",
+    "judged_core": "0/15",
+    "judged_failed": [
+      "brot_gender_de",
+      "gehen_aux_de",
+      "v2_de"
+    ],
+    "judge_model": "llama-3.3-70b-instruct",
+    "judge_controls": "21/21",
+    "judge_unparsed": 2,
+    "judge_rubric": {
+      "version": "task-v2",
+      "sha256": "d46b3f8c616c0e5aa98d5122cbc13ad3dd50c3e248ca94bfe89967071ab5c856",
+      "controls": {
+        "id": "task-v2-dev-controls-2026-11-28",
+        "n": 21,
+        "sha256": "b0e5981e4ca531a6468c588ebf46d90d21383a245bd93c7cb115bea537deb3b9",
+        "provenance": "PROPOSED AI-authored rubric-DEVELOPMENT controls (written 2026-11-28 by the AI coding assistant, Claude), pending review by a qualified German speaker. Not validated gold. Keep separate from any later, untouched calibration set: these were written while designing the rubric.",
+        "split": "development"
+      },
+      "language_policy": "reported"
+    },
+    "invalid_for_confirmatory": true
+  }
+}
