@@ -21,7 +21,7 @@ import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
 import type {LlamaContext} from 'llama.rn';
 
 import {DEFAULT_MODEL, DEFAULT_PACK} from './src/models';
-import {credits, grounding, type Db} from './src/pack';
+import {credits, grounding, retrieval, type Db} from './src/pack';
 import {openInstalledPack, PACK_DIR} from './src/packStore';
 import {
   download,
@@ -154,7 +154,7 @@ function Tutor() {
           </Pressable>
         </View>
         <Text style={s.sub}>
-          {MODEL.name} · offline · {pack ? DEFAULT_PACK.name : 'no language pack'}
+          {MODEL.name} · offline · {pack ? `${DEFAULT_PACK.name} · retrieval v${retrieval(pack)}` : 'no language pack'}
           {stats ? ` · ${stats.tokensPerSecond.toFixed(1)} tok/s` : ''}
         </Text>
         {!pack && (

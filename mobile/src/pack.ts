@@ -78,6 +78,11 @@ function config(db: Db): Config {
   return JSON.parse(raw);
 }
 
+/** The pack's retrieval version (packs built before v2 carry none: v1). Shown in the app header. */
+export function retrieval(db: Db): number {
+  return config(db).retrieval ?? 1;
+}
+
 function facts(db: Db, rows: Row[], via: Record<number, string> = {}): Fact[] {
   return rows.map(r => ({
     word: r.word,
@@ -238,7 +243,7 @@ export function writtenInPackLanguage(db: Db, text: string): boolean {
 
 /** See ibeto/packs/lookup.py pick_words(). */
 export function pickWords(db: Db, text: string): string[] {
-  return (config(db).retrieval ?? 1) >= 2 ? pickWordsV2(db, text) : pickWordsV1(db, text);
+  return retrieval(db) >= 2 ? pickWordsV2(db, text) : pickWordsV1(db, text);
 }
 
 function pickWordsV1(db: Db, text: string): string[] {

@@ -1076,3 +1076,27 @@ A fresh instance (no access to the author's reasoning) checked §19 against the 
 | H | UNPARSED judgments look like parser strictness. | CONFIRMED: all 38 say `CORRECTION=no` on a non-sentence question, where the rubric requires `n/a`. The parser follows the rubric; the judge breaks it. All 38 are FAIL either way. | None now; next rubric version may map CORRECTION=no on non-sentence tasks to n/a, declared before use. |
 
 Not checkable from the artefacts: run-to-run stability (one run per condition) and whether the judge's verdicts are right. The decision stands: v3 is not released; v2 stays the release candidate.
+
+## 20. Simulator run of the app with the v2 pack (2026-11-30)
+
+**What ran:** the mobile app (debug build) on the Android emulator `ibeto_pixel8` (API 36) and the iOS Simulator (iPhone 17, iOS 27.2), fully offline. The model is Granite 4.0 H Micro Q4_K_M from the local file. The pack is `de.pack.v2.sqlite` (sha256 275a33ca…), copied in by hand. Nothing was downloaded or published. Six fixed questions, one fresh app start each, answers read by Claude as German reviewer. Screenshots: `docs/research/data/sim_2026-11-30/`. This is a smoke test (n = 1 per question), not an evaluation.
+
+| # | Question | Answer (abridged) | Facts sent (v2) | Verdict |
+|---|---|---|---|---|
+| 1 | Is hotel der, die or das in German? | "das Hotel", neuter | Hotel, n (das) | correct |
+| 2 | Plural of the German noun Problem? | "Das Problem wird zu den Problemen." | plural: Probleme | **wrong**: gives the dative plural; the fact was sent and ignored |
+| 3 | Correct my sentence: Ich habe gestern nach Berlin gefahren. | "Your sentence is correct!" | fahren, "Perfekt auxiliary: haben or sein" | **wrong**: needs *bin … gefahren*; the pack's auxiliary fact is ambiguous (§ data-v2 verb-auxiliary gap) |
+| 4 | Why is the German word Kind feminine? | accepts the premise, invents a reason | Kind, n (das) | **wrong**: false premise accepted against the sent fact |
+| 5 | What does bekommen mean? | "to get / to obtain" | **none** | correct, ungrounded |
+| 6 | How do you say I am hungry in German? | "Ich habe Hunger." | none | correct |
+
+**Findings:**
+- **Works end to end** on both platforms: the model loads from app storage, the pack opens, grounding is sent, answers stream. Load 2–9 s, about 28–30 tok/s on the emulator. Both figures run on the Mac's CPU, so they say nothing about a phone.
+- **Fixed:** the header showed the catalogue name "German pack v1" whatever pack was installed. It now also shows the installed pack's retrieval version (`src/pack.ts` `retrieval()`, jest test).
+- **Model ignores correct facts** (Q2, Q4). Retrieval was right; the 3-B model did not use it. This is the case the fine-tuning track exists for.
+- **Retrieval gap** (Q5): v2 sends nothing for an unquoted single German word in an English question ("What does bekommen mean?") or in a German one ("Was bedeutet bekommen?"); it does for `"bekommen"` or "… in German?". Not changed: any retrieval change needs evaluation on a fresh set.
+- **Data gap** (Q3): "haben or sein" does not let the model correct a wrong auxiliary; this is open item 3 (verb-auxiliary source).
+- **Pack noise:** the grammar note attached to Q2 is unrelated example text (a wolf's memoir).
+- **iOS:** launch, model load and chat screen verified; no question was typed on iOS (no UI automation tool installed). The Android run covers the same JS code.
+
+**Not ready to deliver:** 3/6 wrong on basic tutoring questions, two of them with the correct fact in hand. Delivery also still needs the product thresholds, a real-phone measurement, and the user's decision on publishing `pack-de-v2`.

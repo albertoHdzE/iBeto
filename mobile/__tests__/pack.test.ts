@@ -7,7 +7,7 @@ import path from 'path';
 import {readFileSync} from 'fs';
 const {DatabaseSync} = require('node:sqlite');
 
-import {credits, grounding, type Db} from '../src/pack';
+import {credits, grounding, retrieval, type Db} from '../src/pack';
 
 const dir = path.join(__dirname, 'fixtures');
 const golden: {prompts: {text: string; grounding: string}[]} = JSON.parse(
@@ -63,4 +63,8 @@ test.each(golden3.prompts.map(p => [p.text, p.grounding]))(
 
 test('credits list every source', () => {
   expect(credits(db).map(r => r.license)).toEqual(['CC BY 4.0', 'CC BY', 'CC BY-SA 4.0']);
+});
+
+test('retrieval version is read from the pack (the header shows it)', () => {
+  expect([retrieval(db), retrieval(db2), retrieval(db3)]).toEqual([1, 2, 3]);
 });
