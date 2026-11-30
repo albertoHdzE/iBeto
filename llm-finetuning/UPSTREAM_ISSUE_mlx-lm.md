@@ -1,4 +1,4 @@
-# Upstream issue for ml-explore/mlx-lm (ready to file; NOT filed)
+# Upstream issue for ml-explore/mlx-lm: FILED 2026-11-29 as https://github.com/ml-explore/mlx-lm/issues/2123
 
 Filing was decided (IMPLEMENTATION_REPORT.md §13 (f)) but the assistant's permission settings block
 posting to GitHub, so a person files it. Numbers: `data/runtime_fidelity_2026-11-29/` (§12).
