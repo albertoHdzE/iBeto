@@ -925,3 +925,33 @@ Every finding was verified by the author by running code:
   - how common lower-case homograph targets are among learners.
 
 **Result:** done except the open items above. No headline number moved. The release reading narrowed: set C supports v2's retrieval change; it does not test v3.
+
+## 17. Release-rule change and German check (2026-11-29)
+
+**Rule change, by the user's decision of 2026-11-29.**
+- No human German reviewer is available. The user decided that the German check in release rule (a) is done by the assistant, Claude (Opus 5.5).
+- This is a dated change to the rule declared in §15. It is not a reinterpretation of it.
+- The record names the reviewer, and notes that it wrote the references and controls it checks.
+
+**Result** (`data/german_review_2026-11-29.md`):
+- **Set C references:**
+  - 234 of 240 are correct;
+  - 1 is wrong: `c_s_gebrüder_ok_article`, because *Gebrüder* is plural only;
+  - 5 reject a valid alternative (erschrecken, zuziehen, Fanatiker, Hosenträger, Lebkuchen).
+
+  Without those 6, v3 − v1 = +0.127 [+0.075, +0.178] and v2 − v1 = +0.134 [+0.081, +0.187]. No conclusion changes.
+- **task-v2 controls:** 20 of 21 are labelled correctly. #18 is labelled FAIL but is a PASS by the rubric's own text.
+- **30 sampled judgments:**
+  - I agree with every PASS/FAIL the judge gave (26/26);
+  - all 4 UNPARSED should be PASS;
+  - so written-verdict scoring agrees 30/30 and strict scoring 26/30.
+- **Rubric gap:** a right fact stated in wrong German passes ("Der Grammatische Geschlecht").
+- The frozen set and controls are not edited; the corrections are errata for their next versions.
+
+**Status of v3 under rule (a):**
+- parts 1–2 are met through v2's change (§16);
+- part 3 is uninformative;
+- the German check is done (above);
+- the graded homograph-target set required in §16 is **still missing**.
+
+So v3 is not yet released. v2's retrieval change is supported by set C and passed the German check.
