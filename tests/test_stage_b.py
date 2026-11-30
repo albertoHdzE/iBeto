@@ -32,6 +32,9 @@ def test_contrast_and_metadata_gate(tmp_path):
     r = A.analyse(tmp_path, SHA)["results"]["dev_de_b/legacy-v1"]
     assert abs(r["contrasts"]["v2-v1"]["B_minus_A"] - 1 / 3) < 1e-9
     assert r["contrasts"]["v2-v1"]["grounding_differs_on"] == 56
+    strata = r["by_stratum_contrasts"]                # every stratum carries its own paired contrast
+    assert set(strata) == {x["stratum"] for x in A.B.WORD_ITEMS if x["id"].startswith("b_")}
+    assert all(abs(s["v2-v1"]["B_minus_A"] - 1 / 3) < 1e-9 for s in strata.values())
     _write(tmp_path, "v2", 1, False, 2)            # a v1 pack saved under the v2 name
     with pytest.raises(A.AuditError):
         A.analyse(tmp_path, SHA)

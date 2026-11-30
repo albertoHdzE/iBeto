@@ -806,3 +806,74 @@ The out-of-sample figure is the `dev_de_b` rows alone.
 
    The spot-check has not happened, so **v3 cannot be released on this run alone, whatever the result**.
 6. **Prediction:** v3 − v2 is close to 0 on set C, because set C excludes homographs and its prompts were not built to contain distractors. v3 − v1 should resemble Stage B's v2 − v1 (+0.06 to +0.12).
+
+## 16. Set C result (2026-11-29), read against the §15 plan
+
+- **Run:**
+  - generation and grading ran as declared in §15;
+  - every file passed its control bar: task-v2 21/21 and legacy-v1 16/16 on all 15 graded files;
+  - set C is now **spent**.
+- **Numbers:** `docs/research/data/stageC/summary.json` and `docs/research/data/stageB/summary.json`, from `scripts/analyse_stage_b.py`.
+- **New output:** the analyser now also writes per-stratum paired contrasts (`by_stratum_contrasts`), which release rule (a) needs.
+- **Status:** development-grade throughout. The judge is an LLM, the controls are AI-authored, and no German speaker has checked set C's references.
+
+**First, what the run can and cannot measure.**
+- On set C, v3 sends byte-identical facts to v2 on **all 240 questions**. Across the spent sets it differs on 3 questions, each time by dropping exactly the distractor it was built to drop:
+  - `b_u_termin` loses *Term*;
+  - `fahren_aux_de` loses *Go*;
+  - `lowercase_de` loses *Letter*.
+- So **v3 − v2 is not an estimate of the fix's effect.** It is an A/A measurement of regeneration plus judging noise. §15 predicted this ("set C excludes homographs").
+- That noise is large at question level. With the same input, the score changes on:
+  - 42/240 questions on set C;
+  - 16/112 on heldout_de4;
+  - 12/56 on `dev_de_b`.
+- On heldout_de2 (12 questions) the registered normal interval for v3 − v2 excludes 0: −0.139 [−0.236, −0.042]. None of the changed scores is on the one question whose input differs. **It is a false positive of the normal interval on a 12-question set.** Intervals on the small spent sets (heldout_de, heldout_de2, heldout_de3, traps) are therefore not evidence either way.
+
+**Primary (task-v2, strict), set C, n = 240 questions:**
+
+| contrast | B − A | 95 % normal interval | questions whose facts differ |
+|---|---|---|---|
+| v3 − v2 | −0.004 | [−0.030, +0.021] | 0 |
+| v3 − v1 | +0.131 | [+0.080, +0.181] | 166 |
+
+Means: v1 0.560, v2 0.694, v3 0.690.
+
+**Secondary:**
+- **Written-verdict scoring:**
+  - v3 − v1 +0.128 [+0.076, +0.179];
+  - v3 − v2 −0.011 [−0.037, +0.015].
+- **legacy-v1:**
+  - v3 − v1 +0.122 [+0.072, +0.172];
+  - v3 − v2 −0.017 [−0.042, +0.009].
+- **v2 − v1 (replication of Stage B on new words):**
+  - +0.135 [+0.082, +0.187] (task-v2), +0.139 [+0.088, +0.190] (legacy).
+  - This is the first fresh set on which the v2 − v1 interval excludes 0. `dev_de_b` gave +0.060 [−0.029, +0.148], on 56 questions.
+- **Strata, v3 − v1, task-v2 (60 questions each):**
+
+  | stratum | v3 − v1 | 95 % interval |
+  |---|---|---|
+  | unquoted | +0.250 | [+0.143, +0.357] |
+  | German-language | +0.233 | [+0.120, +0.347] |
+  | sentence | +0.039 | [−0.070, +0.148] |
+  | quoted | 0.000 | [−0.049, +0.049] |
+
+  The gain sits where v2 changed retrieval (words not in quotes, and questions written in German). Quoted words were already found by v1. No gain is shown on sentence corrections.
+
+**Release rule (a) for v3:**
+1. v3 − v1 > 0 with the interval excluding 0. **Met** on set C: +0.131 [+0.080, +0.181].
+2. No set C stratum worse than v1 beyond its interval. **Met:** the lowest is quoted, at 0.000 [−0.049, +0.049].
+3. No spent-set re-run worse than v1 beyond its interval. **Met, narrowly:**
+   - heldout_de2 −0.083 [−0.169, +0.002];
+   - heldout_de −0.077 [−0.245, +0.091];
+   - the others are ≥ 0, including heldout_de4 at +0.119 [+0.048, +0.190].
+4. German spot-check. **Not done.** So **v3 is not released.** It is a release candidate pending that check.
+
+**Prediction check:**
+- "v3 − v2 close to 0": held, but trivially, since the inputs were identical.
+- "v3 − v1 resembles +0.06 to +0.12": the direction held. The size, +0.131, is just above the stated range.
+
+**What this does and does not show:**
+- **Shown:** v2's retrieval change replicates on 240 new words, at development grade, on two rubrics.
+- **Also shown:** v3 changes nothing on those words, and on the spent sets it only removes distractors.
+- **Not shown:** that removing English-homograph distractors helps answers. No evaluated question set contains enough such cases to measure it. Only the constructed probes (§15) exercise it.
+- **Not shown:** anything about sentence correction. v3 does not target it, and v1, v2 and v3 are all low there (0.32–0.38).

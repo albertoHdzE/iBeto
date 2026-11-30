@@ -127,6 +127,12 @@ def analyse(d: Path, pack_sha: dict = PACK_SHA) -> dict:
                     st: {c: sum(written[c][q] for q in ids if STRATA.get(q) == st)
                          / sum(1 for q in ids if STRATA.get(q) == st) for c in written}
                     for st in sorted({STRATA[q] for q in ids if q in STRATA})}
+                # per-stratum paired contrasts (release rule (a): no stratum worse than v1 beyond its interval)
+                res["by_stratum_contrasts"] = {
+                    st: {f"{b}-{a}": paired(scores[a], scores[b], sub)
+                         for a, b in CONTRASTS if a in scores and b in scores}
+                    for st in sorted({STRATA[q] for q in ids if q in STRATA})
+                    if len(sub := [q for q in ids if STRATA.get(q) == st]) >= 2}
             out["results"][f"{set_}/{rubric}"] = res
     return out
 
