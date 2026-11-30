@@ -66,10 +66,29 @@ def load(d: Path, cond: str, set_: str, rubric: str, pack_sha: dict = PACK_SHA) 
     missing = [q for q, t in r["traps"].items() if len(t.get("grounding") or []) != len(t["answers"])]
     if missing:
         raise AuditError(f"{f.name}: no per-answer grounding record for {missing[:3]}")
+    raw_f = d / f"{cond}_{set_}.json"                 # the generation file the grade was made from
+    if raw_f.exists():                                # review 4 #6: graded answers must be the generated ones
+        (raw_r,) = load_json_strict(raw_f).values()
+        bad = [q for q in set(raw_r["traps"]) | set(r["traps"])
+               if q not in raw_r["traps"] or q not in r["traps"]
+               or [raw_r["traps"][q].get(k) for k in ("answers", "grounding")]
+               != [r["traps"][q].get(k) for k in ("answers", "grounding")]]
+        if bad:
+            raise AuditError(f"{f.name}: answers/grounding differ from {raw_f.name} on {sorted(bad)[:3]}")
     rid = r.get("judge_rubric") or {"version": "legacy-v1"}       # legacy grades carry no rubric record
     controls = str(r.get("judge_controls", ""))
-    if rid.get("version") != rubric or "judged" not in r or not re.fullmatch(r"(\d+)/\1", controls):
+    if rid.get("version") != rubric or "judged" not in r:
         raise AuditError(f"{f.name}: graded with {rid.get('version')}, expected {rubric}")
+    # the controls must be ALL of this rubric's controls (review 4 #6: '0/0' or '5/5' used to pass)
+    _, cid = B.controls_for(rubric)
+    if controls != f"{cid['n']}/{cid['n']}":
+        raise AuditError(f"{f.name}: judge controls {controls!r}, need {cid['n']}/{cid['n']} for {rubric}")
+    if rubric != "legacy-v1" and (rid.get("controls") or {}).get("sha256") != cid["sha256"]:
+        raise AuditError(f"{f.name}: graded against controls {(rid.get('controls') or {}).get('sha256')}, "
+                         f"not the current {rubric} controls {cid['sha256']}")
+    rec = r.get("judge_control_verdicts")             # present on files graded after 2026-11-29
+    if rec is not None and (len(rec) != cid["n"] or any(lab != got for lab, got, *_ in rec)):
+        raise AuditError(f"{f.name}: saved control verdicts do not support {controls}")
     return run, r
 
 

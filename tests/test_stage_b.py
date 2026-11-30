@@ -61,3 +61,38 @@ def test_pinned_pack_identity_and_controls(tmp_path):
     f.write_text(json.dumps(run))
     with pytest.raises(A.AuditError):
         A.analyse(tmp_path, SHA)
+
+
+def test_controls_must_be_the_rubrics_full_set(tmp_path):
+    """Review 4 #6: a consistent but short control count on every condition used to pass."""
+    for cond, ret, p in (("v1", 1, 1), ("v2", 2, 2)):
+        _write(tmp_path, cond, ret, False, p)
+    A.analyse(tmp_path, SHA)                               # 16/16 legacy: accepted
+    for bad in ("5/5", "0/0", "21/21"):                    # 21/21 = a task-v2 grade renamed .legacy-v1
+        for cond in ("v1", "v2"):
+            f = tmp_path / f"{cond}_dev_de_b.legacy-v1.json"
+            run = json.loads(f.read_text())
+            run["m"]["judge_controls"] = bad
+            f.write_text(json.dumps(run))
+        with pytest.raises(A.AuditError, match="judge controls"):
+            A.analyse(tmp_path, SHA)
+    _write(tmp_path, "v1", 1, False, 1)
+    _write(tmp_path, "v2", 2, False, 2)
+    f = tmp_path / "v2_dev_de_b.legacy-v1.json"
+    run = json.loads(f.read_text())
+    run["m"]["judge_control_verdicts"] = [["PASS", "PASS", ""]] * 15 + [["PASS", "FAIL", ""]]
+    f.write_text(json.dumps(run))
+    with pytest.raises(A.AuditError, match="control verdicts"):
+        A.analyse(tmp_path, SHA)
+
+
+def test_graded_answers_must_match_the_generation_file(tmp_path):
+    _write(tmp_path, "v1", 1, False, 1)
+    _write(tmp_path, "v2", 2, False, 2)
+    raw = json.loads((tmp_path / "v2_dev_de_b.legacy-v1.json").read_text())
+    (tmp_path / "v2_dev_de_b.json").write_text(json.dumps(raw))
+    A.analyse(tmp_path, SHA)                                  # identical: accepted
+    next(iter(raw["m"]["traps"].values()))["answers"][0] = "edited"
+    (tmp_path / "v2_dev_de_b.json").write_text(json.dumps(raw))
+    with pytest.raises(A.AuditError, match="differ from"):
+        A.analyse(tmp_path, SHA)

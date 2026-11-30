@@ -475,11 +475,12 @@ def grade(results, judge_model, n, min_controls, quiet, rubric="legacy-v1", lang
         be = LMStudioBackend(model=judge_model, temperature=0.0,
                              enable_thinking=False, max_tokens=80 if rubric == "legacy-v1" else 120)
     controls, cid = controls_for(rubric)
-    agree, misses = 0, []
+    agree, misses, control_record = 0, [], []
     for c in controls:
         got, why, *_ = judge_one(be, None, c["answer"], rubric, c["question"], c["ref"], "reported",
                                  c.get("task") == "sentence" if rubric != "legacy-v1" else None)
         agree += int(got == c["label"])
+        control_record.append([c["label"], got, why])     # saved, so the n/n claim is checkable
         if got != c["label"]:
             misses.append(f"{c['question'][:40]}: want {c['label']}, got {got} | {why[:100]}")
     bar = min_controls if min_controls is not None else len(controls)
@@ -511,6 +512,7 @@ def grade(results, judge_model, n, min_controls, quiet, rubric="legacy-v1", lang
         r["judged_failed"] = [t for t, d in r["traps"].items() if d["judged"] < len(d["answers"])]
         r["judge_model"] = judge_model
         r["judge_controls"] = f"{agree}/{len(controls)}"
+        r["judge_control_verdicts"] = control_record      # [label, judge verdict, judge output] per control
         r["judge_unparsed"] = unparsed
         if rubric != "legacy-v1":      # legacy run files keep their historical shape
             r["judge_rubric"] = rubric_id

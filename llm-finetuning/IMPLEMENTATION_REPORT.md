@@ -811,23 +811,36 @@ The out-of-sample figure is the `dev_de_b` rows alone.
 
 - **Run:**
   - generation and grading ran as declared in §15;
-  - every file passed its control bar: task-v2 21/21 and legacy-v1 16/16 on all 15 graded files;
+  - every file passed its control bar: task-v2 21/21 and legacy-v1 16/16 on all 14 newly graded files (6 in stageC, 8 v3 files in stageB) *(review 4: was "15")*;
   - set C is now **spent**.
 - **Numbers:** `docs/research/data/stageC/summary.json` and `docs/research/data/stageB/summary.json`, from `scripts/analyse_stage_b.py`.
 - **New output:** the analyser now also writes per-stratum paired contrasts (`by_stratum_contrasts`), which release rule (a) needs.
 - **Status:** development-grade throughout. The judge is an LLM, the controls are AI-authored, and no German speaker has checked set C's references.
 
 **First, what the run can and cannot measure.**
-- On set C, v3 sends byte-identical facts to v2 on **all 240 questions**. Across the spent sets it differs on 3 questions, each time by dropping exactly the distractor it was built to drop:
+- On set C, v3 sends byte-identical facts to v2 on **all 240 questions**. Across the spent sets it differs on 5 questions *(review 4: was "3")*, each time by dropping exactly the distractor it was built to drop:
   - `b_u_termin` loses *Term*;
   - `fahren_aux_de` loses *Go*;
-  - `lowercase_de` loses *Letter*.
-- So **v3 − v2 is not an estimate of the fix's effect.** It is an A/A measurement of regeneration plus judging noise. §15 predicted this ("set C excludes homographs").
+  - `lowercase_de` loses *Letter*;
+  - heldout_de `rathaus_de` loses *House*;
+  - heldout_de `v2_de` loses *Go*, and scores 0/3 → 2/3.
+
+  So heldout_de's v3 − v2 is not pure A/A.
+- So **v3 − v2 is not an estimate of the fix's effect.** It is an A/A measurement of regeneration noise. The judge is deterministic: 0 of 2,099 distinct (question, answer) pairs got more than one task-v2 verdict *(review 4)*. §15 predicted this ("set C excludes homographs").
 - That noise is large at question level. With the same input, the score changes on:
   - 42/240 questions on set C;
   - 16/112 on heldout_de4;
-  - 12/56 on `dev_de_b`.
-- On heldout_de2 (12 questions) the registered normal interval for v3 − v2 excludes 0: −0.139 [−0.236, −0.042]. None of the changed scores is on the one question whose input differs. **It is a false positive of the normal interval on a 12-question set.** Intervals on the small spent sets (heldout_de, heldout_de2, heldout_de3, traps) are therefore not evidence either way.
+  - 12/55 on `dev_de_b` *(review 4: was 12/56; one question's input differs)*.
+- On heldout_de2 (12 questions) the registered normal interval for v3 − v2 excludes 0: −0.139 [−0.236, −0.042]. None of the changed scores is on the one question whose input differs. **Correction (review 4):** this was called "a false positive"; that is not established.
+  - All 5 changes go down.
+  - Pooled over spent-set questions with identical input, v3 − v2 is:
+    - −0.049 [−0.083, −0.015] on the 109 small-set questions;
+    - −0.023 [−0.044, −0.001] on 221 including heldout_de4.
+    - (post hoc pooling)
+  - The spent-set v1/v2 answers were generated in an earlier session than v3's. On set C, where all three conditions ran within minutes of each other, the A/A is −0.004.
+  - Run files record no timestamp, runtime version or GGUF hash, so **cross-session drift is not excluded**. The difference is consistent with noise or with drift.
+
+  Intervals on the small spent sets (heldout_de, heldout_de2, heldout_de3, traps) are not evidence either way.
 
 **Primary (task-v2, strict), set C, n = 240 questions:**
 
@@ -857,16 +870,23 @@ Means: v1 0.560, v2 0.694, v3 0.690.
   | sentence | +0.039 | [−0.070, +0.148] |
   | quoted | 0.000 | [−0.049, +0.049] |
 
-  The gain sits where v2 changed retrieval (words not in quotes, and questions written in German). Quoted words were already found by v1. No gain is shown on sentence corrections.
+  The gain sits in fact questions where retrieval changed: words not in quotes (facts differ on 55/60) and questions in German (60/60). Quoted words were already found by v1 (facts differ on 4/60). *(Review 4:)* on sentence questions retrieval changed on 47/60, and target recall went from 33 to 60, yet no gain is shown: +0.064 [−0.067, +0.195] on those 47.
+- **Sentence levels depend on the scoring *(review 4)*:**
+  - On the 20 already-correct sentence items, the judge mostly writes `VERDICT=PASS … CORRECTION=n/a`. Strict task-v2 makes that UNPARSED: 29, 32 and 27 of 60 judgments (v1, v2, v3). Every UNPARSED judgment on set C is of this kind.
+  - Sentence-stratum means are 0.32 / 0.38 / 0.36 strict, and 0.48 / 0.56 / 0.51 under written-verdict scoring.
+  - The contrasts are barely affected, because the counts are balanced across conditions.
+  - This is the artefact already recorded in `data/task_v2_revision_2026-11-29.md`. Only 1 of the 21 controls covers it.
 
 **Release rule (a) for v3:**
 1. v3 − v1 > 0 with the interval excluding 0. **Met** on set C: +0.131 [+0.080, +0.181].
 2. No set C stratum worse than v1 beyond its interval. **Met:** the lowest is quoted, at 0.000 [−0.049, +0.049].
-3. No spent-set re-run worse than v1 beyond its interval. **Met, narrowly:**
+3. No spent-set re-run worse than v1 beyond its interval. **Formally met, but uninformative** *(review 4: was "Met, narrowly")*: these sets are too small for their intervals to mean much (see above), and heldout_de3's interval is degenerate, [0, 0], on 12 questions.
    - heldout_de2 −0.083 [−0.169, +0.002];
    - heldout_de −0.077 [−0.245, +0.091];
    - the others are ≥ 0, including heldout_de4 at +0.119 [+0.048, +0.190].
-4. German spot-check. **Not done.** So **v3 is not released.** It is a release candidate pending that check.
+4. German spot-check. **Not done.** So **v3 is not released.**
+
+   **Correction (review 4):** parts 1–2 are met only through v2's change. Set C was built for v3: it drops every noun at the same threshold of 20 English uses as `english_homographs`, and 0 of its 240 targets are on the list. So set C could not detect v3-specific harm either: losing a lower-case German noun in English text (hand, kind, student, hotel, problem, name, …). The design direction also runs both ways. Set C was sealed before any v3 code existed, but v3's concept and threshold shaped set C. v3 stays a candidate only once **a graded homograph-target set** shows no loss against v2, in addition to the German spot-check.
 
 **Prediction check:**
 - "v3 − v2 close to 0": held, but trivially, since the inputs were identical.
@@ -875,5 +895,33 @@ Means: v1 0.560, v2 0.694, v3 0.690.
 **What this does and does not show:**
 - **Shown:** v2's retrieval change replicates on 240 new words, at development grade, on two rubrics.
 - **Also shown:** v3 changes nothing on those words, and on the spent sets it only removes distractors.
-- **Not shown:** that removing English-homograph distractors helps answers. No evaluated question set contains enough such cases to measure it. Only the constructed probes (§15) exercise it.
+- **Not shown:** that removing English-homograph distractors helps answers. **Nor** that v3 does not hurt answers whose target is a German noun written in lower case in English *(review 4)*. No evaluated question set contains enough such cases to measure it. Only the constructed probes (§15) exercise it.
 - **Not shown:** anything about sentence correction. v3 does not target it, and v1, v2 and v3 are all low there (0.32–0.38).
+
+## 16a. Review 4 (2026-11-29): Stage C, fresh same-model instance
+
+- **Reviewer:** a fresh instance of the same model (Claude Opus 5.5), given the brief from the `independent-review` skill: claims and artefacts, not the author's reasoning. Read-only, with no LM Studio access.
+- **What it recomputed:** every headline number, with its own code, exactly. It also regenerated the facts sent with HEAD `lookup.grounding`, with 0 mismatches, and re-parsed all 2,160 set C task-v2 judgments to the saved verdicts.
+- **What it planted:** defects in the analyser gate.
+- **Limit:** it shares the author's model, so it does not give uncorrelated blind spots.
+
+Every finding was verified by the author by running code:
+
+| # | finding | verdict | what was run / done |
+|---|---|---|---|
+| 1 | set C cannot test v3 in either direction (0/240 targets on the homograph list); rule (a) met only via v2 | CONFIRMED (count 0/240) | §16 corrected; graded homograph set now required before release |
+| 2 | v3 ≠ v2 on 5 spent questions, not 3 | CONFIRMED (heldout_de: `rathaus_de`, `v2_de`) | §16 corrected |
+| 3 | "false positive" asserted; pooled same-input v3 − v2 −0.049 [−0.083, −0.015] (n=109); cross-session drift not excluded | CONFIRMED (same numbers recomputed) | §16 reworded; rule part 3 labelled uninformative; runtime/GGUF identity in `run_meta` is open |
+| 4 | strict scoring fails most judge passes on correct sentences (29/32/27 of 60) | CONFIRMED (same counts) | both scorings reported for the sentence stratum |
+| 5 | sentence retrieval changed on 47/60 with no gain | CONFIRMED (47/60) | §16 strata text corrected |
+| 6 | control gate accepted `5/5` or `0/0` on all conditions and a renamed task-v2 grade; graded answers not checked against generation | CONFIRMED (planted in tests) | analyser now requires `n/n` with n and controls hash from `controls_for(rubric)`, checks saved control verdicts, and compares answers and grounding with the raw generation file; the bench now saves each control verdict (`judge_control_verdicts`). Tests: `test_controls_must_be_the_rubrics_full_set`, `test_graded_answers_must_match_the_generation_file`. Real files still pass, and both summaries are byte-identical |
+| 7 | 15 → 14 files; 12/56 → 12/55; the judge is deterministic (0/2,099), so the noise is regeneration; heldout_de3 interval degenerate | CONFIRMED | §16 corrected |
+
+**Still open:**
+- The 21/21 and 16/16 control results of *these* files cannot be recomputed, because the control outputs were not saved then. Files graded from now on save them.
+- `run_meta` does not record the runtime version or the GGUF hashes.
+- Human items:
+  - a German review of set C references, the task-v2 controls (CORRECTION on already-correct sentences) and v1/v2/v3 answer pairs;
+  - how common lower-case homograph targets are among learners.
+
+**Result:** done except the open items above. No headline number moved. The release reading narrowed: set C supports v2's retrieval change; it does not test v3.
