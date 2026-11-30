@@ -955,3 +955,58 @@ Every finding was verified by the author by running code:
 - the graded homograph-target set required in §16 is **still missing**.
 
 So v3 is not yet released. v2's retrieval change is supported by set C and passed the German check.
+
+## 18. Development set H: v3's homograph risk. Plan declared BEFORE set H is run (2026-11-29)
+
+**Why:** review 4 (finding 1) showed set C cannot test v3. v3's only change is that a lower-case English homograph in English text is skipped unless it is named. Its only risk is losing a German noun the learner did mean.
+
+**The set** (`scripts/dev_de_h.json`, built by `scripts/make_dev_de_h.py`, seed 20261130):
+- 120 questions, one noun each.
+- The frame is the 561-word homograph list under set C's noun rules. Excluded: the words of every earlier evaluation set and development prompt.
+- ft1 tokens are **not** excluded, so set H is base-model only. It is kept out of the SFT held-out list and can never evaluate a model trained on ft1 data.
+- **Selection** (all before any set H answer existed):
+  - Claude, as the German reviewer (§17), labelled which frame nouns a learner could plausibly ask about as German.
+  - Only cognates are kept: the noun's first sense contains the English word itself, matched case-sensitively.
+  - A second reviewer pass removed *Page* (false friend) and four nouns whose plural the pack gives wrongly or German hardly uses (*Variable*, *Stress*, *Moral*, *Sand*).
+  - The rule was revised once after reading the first build's list, which had false friends such as *Lake* = brine and *Bank* = bench.
+  - None of this can favour v2 or v3: v3's rule depends on the word's position, never on which listed word it is.
+- **Strata,** 60 questions each, 30 gender + 30 plural:
+  - **named:** a noun cue, an article, or a gender/plural frame, which v3 accepts;
+  - **unnamed:** ordinary phrasings such as "Is problem der, die or das in German?", "Is hotel masculine, feminine or neuter in German?" and "show plural in German?".
+- **References:** the German reviewer checked all 120.
+
+**Known before the run, from the code** (checked on the spent words hand, kind and name, not on set H):
+- v2 retrieves the target in all 12 templates;
+- v3 retrieves it in the 6 named templates only.
+
+So on the unnamed stratum v3 sends no facts for the target, by construction. This run measures what that costs in answers.
+
+**The plan:**
+1. **Conditions:**
+   - base GGUF `granite-h-micro-base-q4km`, `--system app`, T 0.3, n 3, one run each;
+   - v1, v2 and v3 packs (`0f428e88…`, `275a33ca…`, `520e2f7b…`).
+2. **Grading:**
+   - task-v2, which must pass 21/21 controls, with the control verdicts now saved;
+   - legacy-v1, which must pass 16/16.
+3. **Primary:** task-v2 strict, **v3 − v2**:
+   - on all 120 questions;
+   - on the unnamed stratum (60).
+4. **Secondary:**
+   - v3 − v2 on the named stratum, which is an in-run A/A check, since the input is expected identical;
+   - written-verdict scoring and legacy-v1;
+   - v2 − v1 and v3 − v1;
+   - the per-question facts actually sent.
+5. **Release rule for v3** (non-inferiority against v2, the candidate it would replace):
+   - the 95 % lower bound of v3 − v2 on all 120 is ≥ −0.05;
+   - **and** v3 − v2 on the unnamed stratum is ≥ −0.05.
+
+   If the rule is not met:
+   - v3 is not released;
+   - v2 stays the release candidate;
+   - v3's skip rule must be redesigned on spent material and tested on a fresh set.
+6. **Prediction:**
+   - named: v3 − v2 ≈ 0;
+   - unnamed: v3 − v2 clearly negative, somewhere between −0.10 and −0.30;
+   - so v3 fails the rule.
+
+   The base model may know common cognates (Hotel, Problem) without facts, which would shrink the loss.

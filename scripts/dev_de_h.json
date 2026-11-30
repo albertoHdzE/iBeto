@@ -1,0 +1,1626 @@
+{
+ "provenance": "Development set H, built 2026-11-29 by scripts/make_dev_de_h.py (rule-based sampling from a reviewer-labelled frame, seed 20261130) after retrieval v3 was frozen and before any set H answer existed. References from pack-de-v1 (Wiktionary), checked by Claude as German reviewer (§17). Development only.",
+ "seed": 20261130,
+ "items": [
+  {
+   "id": "h_n_minute_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Minute"
+   ],
+   "prompt": "What gender is the German noun minute? One sentence.",
+   "ref": "Feminine: die Minute.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "h_n_person_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Person"
+   ],
+   "prompt": "der, die or das person? One sentence.",
+   "ref": "Feminine: die Person.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "h_n_report_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Report"
+   ],
+   "prompt": "What is the gender of report in German? One sentence.",
+   "ref": "Masculine: der Report.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "h_n_dealer_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Dealer"
+   ],
+   "prompt": "What gender is the German noun dealer? One sentence.",
+   "ref": "Masculine: der Dealer.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "h_n_symbol_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Symbol"
+   ],
+   "prompt": "der, die or das symbol? One sentence.",
+   "ref": "Neuter: das Symbol.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "h_n_fan_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Fan"
+   ],
+   "prompt": "What is the gender of fan in German? One sentence.",
+   "ref": "Masculine: der Fan.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "h_n_ball_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Ball"
+   ],
+   "prompt": "What gender is the German noun ball? One sentence.",
+   "ref": "Masculine: der Ball.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "h_n_restaurant_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Restaurant"
+   ],
+   "prompt": "der, die or das restaurant? One sentence.",
+   "ref": "Neuter: das Restaurant.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "h_n_element_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Element"
+   ],
+   "prompt": "What is the gender of element in German? One sentence.",
+   "ref": "Neuter: das Element.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "h_n_pilot_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Pilot"
+   ],
+   "prompt": "What gender is the German noun pilot? One sentence.",
+   "ref": "Masculine: der Pilot.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "h_n_operator_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Operator"
+   ],
+   "prompt": "der, die or das operator? One sentence.",
+   "ref": "Masculine: der Operator.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "h_n_budget_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Budget"
+   ],
+   "prompt": "What is the gender of budget in German? One sentence.",
+   "ref": "Neuter: das Budget.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "h_n_inflation_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Inflation"
+   ],
+   "prompt": "What gender is the German noun inflation? One sentence.",
+   "ref": "Feminine: die Inflation.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "h_n_holding_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Holding"
+   ],
+   "prompt": "der, die or das holding? One sentence.",
+   "ref": "Feminine: die Holding.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "h_n_hotel_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Hotel"
+   ],
+   "prompt": "What is the gender of hotel in German? One sentence.",
+   "ref": "Neuter: das Hotel.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "h_n_shop_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Shop"
+   ],
+   "prompt": "What gender is the German noun shop? One sentence.",
+   "ref": "Masculine: der Shop.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "h_n_bomber_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Bomber"
+   ],
+   "prompt": "der, die or das bomber? One sentence.",
+   "ref": "Masculine: der Bomber.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "h_n_patient_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Patient"
+   ],
+   "prompt": "What is the gender of patient in German? One sentence.",
+   "ref": "Masculine: der Patient.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "h_n_agent_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Agent"
+   ],
+   "prompt": "What gender is the German noun agent? One sentence.",
+   "ref": "Masculine: der Agent.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "h_n_panel_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Panel"
+   ],
+   "prompt": "der, die or das panel? One sentence.",
+   "ref": "Neuter: das Panel.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "h_n_western_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Western"
+   ],
+   "prompt": "What is the gender of western in German? One sentence.",
+   "ref": "Masculine: der Western.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "h_n_gas_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Gas"
+   ],
+   "prompt": "What gender is the German noun gas? One sentence.",
+   "ref": "Neuter: das Gas.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "h_n_video_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Video"
+   ],
+   "prompt": "der, die or das video? One sentence.",
+   "ref": "Neuter: das Video.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "h_n_million_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Million"
+   ],
+   "prompt": "What is the gender of million in German? One sentence.",
+   "ref": "Feminine: die Million.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "h_n_farmer_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Farmer"
+   ],
+   "prompt": "What gender is the German noun farmer? One sentence.",
+   "ref": "Masculine: der Farmer.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "h_n_arrangement_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Arrangement"
+   ],
+   "prompt": "der, die or das arrangement? One sentence.",
+   "ref": "Neuter: das Arrangement.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "h_n_register_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Register"
+   ],
+   "prompt": "What is the gender of register in German? One sentence.",
+   "ref": "Neuter: das Register.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "h_n_bouquet_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Bouquet"
+   ],
+   "prompt": "What gender is the German noun bouquet? One sentence.",
+   "ref": "Neuter: das Bouquet.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "h_n_note_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Note"
+   ],
+   "prompt": "der, die or das note? One sentence.",
+   "ref": "Feminine: die Note.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "h_n_chat_gender",
+   "stratum": "named",
+   "kind": "gender",
+   "words": [
+    "Chat"
+   ],
+   "prompt": "What is the gender of chat in German? One sentence.",
+   "ref": "Masculine: der Chat.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "h_n_religion_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Religion"
+   ],
+   "prompt": "What is the plural of religion in German? One sentence.",
+   "ref": "The plural is 'Religionen' (die Religionen).",
+   "must": [
+    "religionen"
+   ]
+  },
+  {
+   "id": "h_n_feature_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Feature"
+   ],
+   "prompt": "plural of feature in German? One sentence.",
+   "ref": "The plural is 'Features' (die Features).",
+   "must": [
+    "features"
+   ]
+  },
+  {
+   "id": "h_n_statement_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Statement"
+   ],
+   "prompt": "What is the plural of the German word statement? One sentence.",
+   "ref": "The plural is 'Statements' (die Statements).",
+   "must": [
+    "statements"
+   ]
+  },
+  {
+   "id": "h_n_transfer_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Transfer"
+   ],
+   "prompt": "What is the plural of transfer in German? One sentence.",
+   "ref": "The plural is 'Transfers' (die Transfers).",
+   "must": [
+    "transfers"
+   ]
+  },
+  {
+   "id": "h_n_cup_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Cup"
+   ],
+   "prompt": "plural of cup in German? One sentence.",
+   "ref": "The plural is 'Cups' (die Cups).",
+   "must": [
+    "cups"
+   ]
+  },
+  {
+   "id": "h_n_investor_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Investor"
+   ],
+   "prompt": "What is the plural of the German word investor? One sentence.",
+   "ref": "The plural is 'Investoren' (die Investoren).",
+   "must": [
+    "investoren"
+   ]
+  },
+  {
+   "id": "h_n_passage_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Passage"
+   ],
+   "prompt": "What is the plural of passage in German? One sentence.",
+   "ref": "The plural is 'Passagen' (die Passagen).",
+   "must": [
+    "passagen"
+   ]
+  },
+  {
+   "id": "h_n_olive_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Olive"
+   ],
+   "prompt": "plural of olive in German? One sentence.",
+   "ref": "The plural is 'Oliven' (die Oliven).",
+   "must": [
+    "oliven"
+   ]
+  },
+  {
+   "id": "h_n_front_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Front"
+   ],
+   "prompt": "What is the plural of the German word front? One sentence.",
+   "ref": "The plural is 'Fronten' (die Fronten).",
+   "must": [
+    "fronten"
+   ]
+  },
+  {
+   "id": "h_n_container_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Container"
+   ],
+   "prompt": "What is the plural of container in German? One sentence.",
+   "ref": "The plural is 'Container' (die Container).",
+   "must": [
+    "container"
+   ]
+  },
+  {
+   "id": "h_n_dessert_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Dessert"
+   ],
+   "prompt": "plural of dessert in German? One sentence.",
+   "ref": "The plural is 'Desserts' (die Desserts).",
+   "must": [
+    "desserts"
+   ]
+  },
+  {
+   "id": "h_n_master_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Master"
+   ],
+   "prompt": "What is the plural of the German word master? One sentence.",
+   "ref": "The plural is 'Master' (die Master).",
+   "must": [
+    "master"
+   ]
+  },
+  {
+   "id": "h_n_division_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Division"
+   ],
+   "prompt": "What is the plural of division in German? One sentence.",
+   "ref": "The plural is 'Divisionen' (die Divisionen).",
+   "must": [
+    "divisionen"
+   ]
+  },
+  {
+   "id": "h_n_instrument_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Instrument"
+   ],
+   "prompt": "plural of instrument in German? One sentence.",
+   "ref": "The plural is 'Instrumente' (die Instrumente).",
+   "must": [
+    "instrumente"
+   ]
+  },
+  {
+   "id": "h_n_tour_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Tour"
+   ],
+   "prompt": "What is the plural of the German word tour? One sentence.",
+   "ref": "The plural is 'Touren' (die Touren).",
+   "must": [
+    "touren"
+   ]
+  },
+  {
+   "id": "h_n_system_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "System"
+   ],
+   "prompt": "What is the plural of system in German? One sentence.",
+   "ref": "The plural is 'Systeme' (die Systeme).",
+   "must": [
+    "systeme"
+   ]
+  },
+  {
+   "id": "h_n_lady_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Lady"
+   ],
+   "prompt": "plural of lady in German? One sentence.",
+   "ref": "The plural is 'Ladys' (die Ladys).",
+   "must": [
+    "ladys"
+   ]
+  },
+  {
+   "id": "h_n_performance_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Performance"
+   ],
+   "prompt": "What is the plural of the German word performance? One sentence.",
+   "ref": "The plural is 'Performances' (die Performances).",
+   "must": [
+    "performances"
+   ]
+  },
+  {
+   "id": "h_n_reform_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Reform"
+   ],
+   "prompt": "What is the plural of reform in German? One sentence.",
+   "ref": "The plural is 'Reformen' (die Reformen).",
+   "must": [
+    "reformen"
+   ]
+  },
+  {
+   "id": "h_n_type_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Type"
+   ],
+   "prompt": "plural of type in German? One sentence.",
+   "ref": "The plural is 'Typen' (die Typen).",
+   "must": [
+    "typen"
+   ]
+  },
+  {
+   "id": "h_n_label_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Label"
+   ],
+   "prompt": "What is the plural of the German word label? One sentence.",
+   "ref": "The plural is 'Labels' (die Labels).",
+   "must": [
+    "labels"
+   ]
+  },
+  {
+   "id": "h_n_mine_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Mine"
+   ],
+   "prompt": "What is the plural of mine in German? One sentence.",
+   "ref": "The plural is 'Minen' (die Minen).",
+   "must": [
+    "minen"
+   ]
+  },
+  {
+   "id": "h_n_transport_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Transport"
+   ],
+   "prompt": "plural of transport in German? One sentence.",
+   "ref": "The plural is 'Transporte' (die Transporte).",
+   "must": [
+    "transporte"
+   ]
+  },
+  {
+   "id": "h_n_keyboard_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Keyboard"
+   ],
+   "prompt": "What is the plural of the German word keyboard? One sentence.",
+   "ref": "The plural is 'Keyboards' (die Keyboards).",
+   "must": [
+    "keyboards"
+   ]
+  },
+  {
+   "id": "h_n_training_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Training"
+   ],
+   "prompt": "What is the plural of training in German? One sentence.",
+   "ref": "The plural is 'Trainings' (die Trainings).",
+   "must": [
+    "trainings"
+   ]
+  },
+  {
+   "id": "h_n_tube_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Tube"
+   ],
+   "prompt": "plural of tube in German? One sentence.",
+   "ref": "The plural is 'Tuben' (die Tuben).",
+   "must": [
+    "tuben"
+   ]
+  },
+  {
+   "id": "h_n_portfolio_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Portfolio"
+   ],
+   "prompt": "What is the plural of the German word portfolio? One sentence.",
+   "ref": "The plural is 'Portfolios' (die Portfolios).",
+   "must": [
+    "portfolios"
+   ]
+  },
+  {
+   "id": "h_n_hit_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Hit"
+   ],
+   "prompt": "What is the plural of hit in German? One sentence.",
+   "ref": "The plural is 'Hits' (die Hits).",
+   "must": [
+    "hits"
+   ]
+  },
+  {
+   "id": "h_n_drama_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Drama"
+   ],
+   "prompt": "plural of drama in German? One sentence.",
+   "ref": "The plural is 'Dramen' (die Dramen).",
+   "must": [
+    "dramen"
+   ]
+  },
+  {
+   "id": "h_n_relief_plural",
+   "stratum": "named",
+   "kind": "plural",
+   "words": [
+    "Relief"
+   ],
+   "prompt": "What is the plural of the German word relief? One sentence.",
+   "ref": "The plural is 'Reliefs' (die Reliefs).",
+   "must": [
+    "reliefs"
+   ]
+  },
+  {
+   "id": "h_u_festival_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Festival"
+   ],
+   "prompt": "Is festival der, die or das in German? One sentence.",
+   "ref": "Neuter: das Festival.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "h_u_phase_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Phase"
+   ],
+   "prompt": "phase: der, die or das in German? One sentence.",
+   "ref": "Feminine: die Phase.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "h_u_relation_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Relation"
+   ],
+   "prompt": "Is relation masculine, feminine or neuter in German? One sentence.",
+   "ref": "Feminine: die Relation.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "h_u_meeting_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Meeting"
+   ],
+   "prompt": "Is meeting der, die or das in German? One sentence.",
+   "ref": "Neuter: das Meeting.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "h_u_reserve_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Reserve"
+   ],
+   "prompt": "reserve: der, die or das in German? One sentence.",
+   "ref": "Feminine: die Reserve.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "h_u_apartment_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Apartment"
+   ],
+   "prompt": "Is apartment masculine, feminine or neuter in German? One sentence.",
+   "ref": "Neuter: das Apartment.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "h_u_emotion_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Emotion"
+   ],
+   "prompt": "Is emotion der, die or das in German? One sentence.",
+   "ref": "Feminine: die Emotion.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "h_u_spot_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Spot"
+   ],
+   "prompt": "spot: der, die or das in German? One sentence.",
+   "ref": "Masculine: der Spot.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "h_u_alphabet_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Alphabet"
+   ],
+   "prompt": "Is alphabet masculine, feminine or neuter in German? One sentence.",
+   "ref": "Neuter: das Alphabet.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "h_u_maximum_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Maximum"
+   ],
+   "prompt": "Is maximum der, die or das in German? One sentence.",
+   "ref": "Neuter: das Maximum.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "h_u_editor_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Editor"
+   ],
+   "prompt": "editor: der, die or das in German? One sentence.",
+   "ref": "Masculine: der Editor.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "h_u_protest_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Protest"
+   ],
+   "prompt": "Is protest masculine, feminine or neuter in German? One sentence.",
+   "ref": "Masculine: der Protest.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "h_u_club_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Club"
+   ],
+   "prompt": "Is club der, die or das in German? One sentence.",
+   "ref": "Masculine: der Club.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "h_u_drink_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Drink"
+   ],
+   "prompt": "drink: der, die or das in German? One sentence.",
+   "ref": "Masculine: der Drink.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "h_u_protein_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Protein"
+   ],
+   "prompt": "Is protein masculine, feminine or neuter in German? One sentence.",
+   "ref": "Neuter: das Protein.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "h_u_population_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Population"
+   ],
+   "prompt": "Is population der, die or das in German? One sentence.",
+   "ref": "Feminine: die Population.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "h_u_theater_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Theater"
+   ],
+   "prompt": "theater: der, die or das in German? One sentence.",
+   "ref": "Neuter: das Theater.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "h_u_region_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Region"
+   ],
+   "prompt": "Is region masculine, feminine or neuter in German? One sentence.",
+   "ref": "Feminine: die Region.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "h_u_situation_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Situation"
+   ],
+   "prompt": "Is situation der, die or das in German? One sentence.",
+   "ref": "Feminine: die Situation.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "h_u_phrase_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Phrase"
+   ],
+   "prompt": "phrase: der, die or das in German? One sentence.",
+   "ref": "Feminine: die Phrase.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "h_u_position_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Position"
+   ],
+   "prompt": "Is position masculine, feminine or neuter in German? One sentence.",
+   "ref": "Feminine: die Position.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "h_u_nation_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Nation"
+   ],
+   "prompt": "Is nation der, die or das in German? One sentence.",
+   "ref": "Feminine: die Nation.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "h_u_flop_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Flop"
+   ],
+   "prompt": "flop: der, die or das in German? One sentence.",
+   "ref": "Masculine: der Flop.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "h_u_profession_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Profession"
+   ],
+   "prompt": "Is profession masculine, feminine or neuter in German? One sentence.",
+   "ref": "Feminine: die Profession.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "h_u_minister_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Minister"
+   ],
+   "prompt": "Is minister der, die or das in German? One sentence.",
+   "ref": "Masculine: der Minister.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "h_u_domain_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Domain"
+   ],
+   "prompt": "domain: der, die or das in German? One sentence.",
+   "ref": "Feminine: die Domain.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "h_u_emission_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Emission"
+   ],
+   "prompt": "Is emission masculine, feminine or neuter in German? One sentence.",
+   "ref": "Feminine: die Emission.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "h_u_test_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Test"
+   ],
+   "prompt": "Is test der, die or das in German? One sentence.",
+   "ref": "Masculine: der Test.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "h_u_musical_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Musical"
+   ],
+   "prompt": "musical: der, die or das in German? One sentence.",
+   "ref": "Neuter: das Musical.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "h_u_route_gender",
+   "stratum": "unnamed",
+   "kind": "gender",
+   "words": [
+    "Route"
+   ],
+   "prompt": "Is route masculine, feminine or neuter in German? One sentence.",
+   "ref": "Feminine: die Route.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "h_u_joint_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Joint"
+   ],
+   "prompt": "joint plural in German? One sentence.",
+   "ref": "The plural is 'Joints' (die Joints).",
+   "must": [
+    "joints"
+   ]
+  },
+  {
+   "id": "h_u_sound_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Sound"
+   ],
+   "prompt": "How do you make sound plural in German? One sentence.",
+   "ref": "The plural is 'Sounds' (die Sounds).",
+   "must": [
+    "sounds"
+   ]
+  },
+  {
+   "id": "h_u_segment_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Segment"
+   ],
+   "prompt": "What is segment in the plural in German? One sentence.",
+   "ref": "The plural is 'Segmente' (die Segmente).",
+   "must": [
+    "segmente"
+   ]
+  },
+  {
+   "id": "h_u_uniform_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Uniform"
+   ],
+   "prompt": "uniform plural in German? One sentence.",
+   "ref": "The plural is 'Uniformen' (die Uniformen).",
+   "must": [
+    "uniformen"
+   ]
+  },
+  {
+   "id": "h_u_truck_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Truck"
+   ],
+   "prompt": "How do you make truck plural in German? One sentence.",
+   "ref": "The plural is 'Trucks' (die Trucks).",
+   "must": [
+    "trucks"
+   ]
+  },
+  {
+   "id": "h_u_basis_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Basis"
+   ],
+   "prompt": "What is basis in the plural in German? One sentence.",
+   "ref": "The plural is 'Basen' (die Basen).",
+   "must": [
+    "basen"
+   ]
+  },
+  {
+   "id": "h_u_dressing_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Dressing"
+   ],
+   "prompt": "dressing plural in German? One sentence.",
+   "ref": "The plural is 'Dressings' (die Dressings).",
+   "must": [
+    "dressings"
+   ]
+  },
+  {
+   "id": "h_u_portion_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Portion"
+   ],
+   "prompt": "How do you make portion plural in German? One sentence.",
+   "ref": "The plural is 'Portionen' (die Portionen).",
+   "must": [
+    "portionen"
+   ]
+  },
+  {
+   "id": "h_u_button_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Button"
+   ],
+   "prompt": "What is button in the plural in German? One sentence.",
+   "ref": "The plural is 'Buttons' (die Buttons).",
+   "must": [
+    "buttons"
+   ]
+  },
+  {
+   "id": "h_u_resolution_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Resolution"
+   ],
+   "prompt": "resolution plural in German? One sentence.",
+   "ref": "The plural is 'Resolutionen' (die Resolutionen).",
+   "must": [
+    "resolutionen"
+   ]
+  },
+  {
+   "id": "h_u_parade_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Parade"
+   ],
+   "prompt": "How do you make parade plural in German? One sentence.",
+   "ref": "The plural is 'Paraden' (die Paraden).",
+   "must": [
+    "paraden"
+   ]
+  },
+  {
+   "id": "h_u_college_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "College"
+   ],
+   "prompt": "What is college in the plural in German? One sentence.",
+   "ref": "The plural is 'Colleges' (die Colleges).",
+   "must": [
+    "colleges"
+   ]
+  },
+  {
+   "id": "h_u_lord_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Lord"
+   ],
+   "prompt": "lord plural in German? One sentence.",
+   "ref": "The plural is 'Lords' (die Lords).",
+   "must": [
+    "lords"
+   ]
+  },
+  {
+   "id": "h_u_snack_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Snack"
+   ],
+   "prompt": "How do you make snack plural in German? One sentence.",
+   "ref": "The plural is 'Snacks' (die Snacks).",
+   "must": [
+    "snacks"
+   ]
+  },
+  {
+   "id": "h_u_ornament_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Ornament"
+   ],
+   "prompt": "What is ornament in the plural in German? One sentence.",
+   "ref": "The plural is 'Ornamente' (die Ornamente).",
+   "must": [
+    "ornamente"
+   ]
+  },
+  {
+   "id": "h_u_impression_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Impression"
+   ],
+   "prompt": "impression plural in German? One sentence.",
+   "ref": "The plural is 'Impressionen' (die Impressionen).",
+   "must": [
+    "impressionen"
+   ]
+  },
+  {
+   "id": "h_u_trick_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Trick"
+   ],
+   "prompt": "How do you make trick plural in German? One sentence.",
+   "ref": "The plural is 'Tricks' (die Tricks).",
+   "must": [
+    "tricks"
+   ]
+  },
+  {
+   "id": "h_u_profit_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Profit"
+   ],
+   "prompt": "What is profit in the plural in German? One sentence.",
+   "ref": "The plural is 'Profite' (die Profite).",
+   "must": [
+    "profite"
+   ]
+  },
+  {
+   "id": "h_u_ion_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Ion"
+   ],
+   "prompt": "ion plural in German? One sentence.",
+   "ref": "The plural is 'Ionen' (die Ionen).",
+   "must": [
+    "ionen"
+   ]
+  },
+  {
+   "id": "h_u_show_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Show"
+   ],
+   "prompt": "How do you make show plural in German? One sentence.",
+   "ref": "The plural is 'Shows' (die Shows).",
+   "must": [
+    "shows"
+   ]
+  },
+  {
+   "id": "h_u_text_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Text"
+   ],
+   "prompt": "What is text in the plural in German? One sentence.",
+   "ref": "The plural is 'Texte' (die Texte).",
+   "must": [
+    "texte"
+   ]
+  },
+  {
+   "id": "h_u_generation_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Generation"
+   ],
+   "prompt": "generation plural in German? One sentence.",
+   "ref": "The plural is 'Generationen' (die Generationen).",
+   "must": [
+    "generationen"
+   ]
+  },
+  {
+   "id": "h_u_partner_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Partner"
+   ],
+   "prompt": "How do you make partner plural in German? One sentence.",
+   "ref": "The plural is 'Partner' (die Partner).",
+   "must": [
+    "partner"
+   ]
+  },
+  {
+   "id": "h_u_atom_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Atom"
+   ],
+   "prompt": "What is atom in the plural in German? One sentence.",
+   "ref": "The plural is 'Atome' (die Atome).",
+   "must": [
+    "atome"
+   ]
+  },
+  {
+   "id": "h_u_experiment_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Experiment"
+   ],
+   "prompt": "experiment plural in German? One sentence.",
+   "ref": "The plural is 'Experimente' (die Experimente).",
+   "must": [
+    "experimente"
+   ]
+  },
+  {
+   "id": "h_u_shirt_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Shirt"
+   ],
+   "prompt": "How do you make shirt plural in German? One sentence.",
+   "ref": "The plural is 'Shirts' (die Shirts).",
+   "must": [
+    "shirts"
+   ]
+  },
+  {
+   "id": "h_u_problem_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Problem"
+   ],
+   "prompt": "What is problem in the plural in German? One sentence.",
+   "ref": "The plural is 'Probleme' (die Probleme).",
+   "must": [
+    "probleme"
+   ]
+  },
+  {
+   "id": "h_u_finger_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Finger"
+   ],
+   "prompt": "finger plural in German? One sentence.",
+   "ref": "The plural is 'Finger' (die Finger).",
+   "must": [
+    "finger"
+   ]
+  },
+  {
+   "id": "h_u_manager_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Manager"
+   ],
+   "prompt": "How do you make manager plural in German? One sentence.",
+   "ref": "The plural is 'Manager' (die Manager).",
+   "must": [
+    "manager"
+   ]
+  },
+  {
+   "id": "h_u_investment_plural",
+   "stratum": "unnamed",
+   "kind": "plural",
+   "words": [
+    "Investment"
+   ],
+   "prompt": "What is investment in the plural in German? One sentence.",
+   "ref": "The plural is 'Investments' (die Investments).",
+   "must": [
+    "investments"
+   ]
+  }
+ ]
+}

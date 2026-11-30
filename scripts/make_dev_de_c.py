@@ -51,7 +51,9 @@ T = ("Giving this correction passes; calling the sentence correct, or 'fixing' i
      "sentence, fails.")
 
 
-def excluded_words() -> set[str]:
+def excluded_words(ft1: bool = True) -> set[str]:
+    """Words of every earlier evaluation set and development prompt, plus (ft1=True) every token of the ft1
+    training/validation data. Set H (make_dev_de_h.py, base model only) passes ft1=False."""
     used = {w.lower() for x in B.WORD_ITEMS for w in x["words"]}
     for t in B.ALL_QUESTIONS:
         used |= {w.lower() for w in re.findall(r'"([^"]+)"', t[1])}
@@ -59,17 +61,23 @@ def excluded_words() -> set[str]:
     dev = json.loads((HERE / "retrieval_dev_prompts.json").read_text(encoding="utf-8"))["items"]
     used |= {w.lower() for x in dev for w in x.get("targets", []) + re.findall(r"\w+", x["prompt"])}
     data = ROOT / "llm-finetuning" / "data"
-    for r in load_jsonl_gz(data / "sft_train.jsonl.gz") + load_jsonl_gz(data / "sft_valid.jsonl.gz"):
+    for r in [] if not ft1 else load_jsonl_gz(data / "sft_train.jsonl.gz") + load_jsonl_gz(data / "sft_valid.jsonl.gz"):
         for m in r["messages"]:
             if m["role"] != "system":
                 used |= {w.lower() for w in re.findall(r"\w+", m["content"])}
     return used
 
 
-def candidates(con: sqlite3.Connection, used: set[str]) -> tuple[list[dict], list[dict]]:
-    body = " ".join(r[0] for r in con.execute("SELECT body FROM note_chunk"))
-    frame = set(re.findall(r"\w+", body)) | {r[0] for r in con.execute(
-        "SELECT e.word FROM unit_vocab v JOIN entry e ON e.id = v.entry_id")}
+def candidates(con: sqlite3.Connection, used: set[str],
+               homographs: set[str] | None = None) -> tuple[list[dict], list[dict]]:
+    """(nouns, verbs) under set C's rules. homographs given (set H): the frame is that list, nouns must BE on
+    it (lower-case form) instead of being excluded as English tokens, and no verbs are returned."""
+    if homographs is None:
+        body = " ".join(r[0] for r in con.execute("SELECT body FROM note_chunk"))
+        frame = set(re.findall(r"\w+", body)) | {r[0] for r in con.execute(
+            "SELECT e.word FROM unit_vocab v JOIN entry e ON e.id = v.entry_id")}
+    else:                                   # set H: the frame is the homograph list itself
+        frame = {w[:1].upper() + w[1:] for w in homographs}
     english = collections.Counter(w for (g,) in con.execute("SELECT gloss FROM sense")
                                   for w in re.findall(r"[a-z]+", g.lower()))
     nouns, verbs = [], []
@@ -82,7 +90,7 @@ def candidates(con: sqlite3.Connection, used: set[str]) -> tuple[list[dict], lis
         if w[0].isupper():
             ns = [e for e in es if e[1] == "noun"]
             if (not ns or len({e[2] for e in ns}) != 1 or ns[0][2] not in ART or ns[0][4] != 0
-                    or english[w.lower()] >= 20
+                    or (english[w.lower()] >= 20 if homographs is None else w.lower() not in homographs)
                     or con.execute("SELECT 1 FROM entry WHERE word = ?", (w.lower(),)).fetchone()):
                 continue
             pl = re.search(r"plural: ([^;]+)", ns[0][3] or "")
@@ -94,7 +102,7 @@ def candidates(con: sqlite3.Connection, used: set[str]) -> tuple[list[dict], lis
                     r"\b(grammar|grammatical|linguistics|case|mood|tense|inflection|plural|spelling)\b", gloss.lower()):
                 continue
             nouns.append({"word": w, "gender": ns[0][2], "plural": pl.group(1).strip()})
-        else:
+        elif homographs is None:
             vs = [e for e in es if e[1] == "verb" and e[4] == 0]
             if not vs:
                 continue
