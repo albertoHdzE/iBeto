@@ -1010,3 +1010,69 @@ So on the unnamed stratum v3 sends no facts for the target, by construction. Thi
    - so v3 fails the rule.
 
    The base model may know common cognates (Hotel, Problem) without facts, which would shrink the loss.
+
+## 19. Set H result (2026-11-30), read against the §18 plan
+
+**Run:** as planned in §18.
+- Generation and grading ran 2026-11-30 01:59–03:04 UTC. All six graded files agree with their controls: task-v2 21/21 and legacy-v1 16/16, with the control verdicts saved.
+- Artefacts are in `docs/research/data/stageH/`; the analysis is `summary.json` (`scripts/analyse_stage_b.py --dir docs/research/data/stageH`).
+- Development-grade: LLM judge, one run per condition. All three task-v2 files carry `invalid_for_confirmatory: true` (they contain UNPARSED judgments).
+- Model identity rests on names only (`granite-h-micro-base-q4km`, judge `llama-3.3-70b-instruct`): no GGUF sha256 is recorded in `run_meta`.
+
+**Primary (task-v2 strict, paired normal interval over questions):**
+
+The intervals are question-level and conditional on the 6 templates per stratum (10 nouns each). Treating templates as clusters (a sensitivity check added after review, not in the plan) widens the lower bounds to −0.503 (all) and −0.767 (unnamed). The decision does not change.
+
+| | n | v1 | v2 | v3 | v3 − v2 [95 %] | rule |
+|---|---|---|---|---|---|---|
+| all | 120 | 0.419 | 0.878 | 0.572 | **−0.306 [−0.385, −0.226]** | lower bound ≥ −0.05: **not met** |
+| unnamed | 60 | 0.272 | 0.889 | 0.272 | **−0.617 [−0.727, −0.506]** | ≥ −0.05: **not met** |
+| named | 60 | 0.567 | 0.867 | 0.872 | +0.006 [−0.013, +0.025] | A/A check |
+
+**Secondary:**
+- **Facts sent** (per answer, read from the saved grounding):
+  - **v2:** the target noun's entry is sent in 120/120 questions.
+  - **v3, named:** identical to v2 in 60/60, so the named stratum is a true A/A comparison.
+  - **v3, unnamed:** the target is sent in 0/60. Its grounding is identical to v1's in 60/60: nothing in 36, and only material other than the target in 24.
+- **Same input, different score:** on the named stratum v3 and v2 differ by +0.006 with identical input, consistent with the Stage C A/A observation.
+- **Legacy-v1:**
+  - v3 − v2 is −0.286 [−0.365, −0.207] on all 120;
+  - −0.583 [−0.699, −0.468] on the unnamed stratum.
+- **Written-verdict scoring:** v3 − v2 is −0.306 [−0.385, −0.226], identical to strict scoring. None of the 38 UNPARSED task-v2 judgments (v1 14, v2 9, v3 15) becomes a PASS.
+- **v2 − v1:** +0.458 [+0.374, +0.543].
+- **v3 − v1:**
+  - +0.153 [+0.083, +0.223] overall;
+  - unnamed −0.000 [−0.054, +0.054].
+
+**Against the prediction:**
+- **Named ≈ 0:** confirmed.
+- **"v3 fails the rule":** confirmed.
+- **Unnamed loss "between −0.10 and −0.30":** wrong, and the miss runs against v3. The loss is −0.617.
+  - The hedge that the base model copes with common cognates without facts did not hold on the unnamed phrasings: with no facts, v3 scores exactly what v1 scores (0.272).
+  - This is not simply missing knowledge. With mostly no facts, v1 scores 0.567 on the named phrasings and 0.272 on the unnamed ones. *Hotel* (named) scores 3/3 with no facts. 47 of v3's 131 unnamed failures are judged TASK=no / FACTS=yes, i.e. non-answers such as "Die Probleme sind im Plural" for the plural of *Problem*. Without facts, the base model often does not answer the question asked on these phrasings, or answers it wrongly.
+
+**Decision (per the §18 rule):**
+- **v3 is not released.** v2 stays the release candidate.
+- **The scientific statement:** on set H, v3's homograph skip removed the target noun's facts on all six unnamed templates tested. That cost about 0.6 of the score on those questions, and v3 then did no better than v1. (The named/unnamed split is defined by what v3 accepts, so "the target is skipped" is true by construction; the size of the loss is the finding.) The all-120 figure, −0.306, averages a designed 50/50 mix of named and unnamed phrasings; it does not estimate the effect on real learner traffic.
+- **Redesign:**
+  - **Constraint:** v3's skip rule can only be redesigned on spent material (sets A–C, H). Any new rule needs a fresh set.
+  - **Status:** set H is now spent for retrieval decisions.
+  - **Rule-text candidates:** accept a following *der/die/das*, *masculine/feminine/neuter* or *plural*, and "in German".
+  - **Alternative:** drop the skip and handle the English-word distractor some other way.
+
+### 19a. Independent review of §19 (2026-11-30)
+
+A fresh instance (no access to the author's reasoning) checked §19 against the saved files, read-only. It recomputed every mean, difference and interval with its own code, reproduced `summary.json` byte for byte, and confirmed the hashes and that §18 was committed before any output existed. The author verified each finding by running code:
+
+| | Finding | Verdict | Action |
+|---|---|---|---|
+| A | The analyser skipped the control-verdict and generation-file checks when the record was absent, and never compared model, temperature, n, system prompt or judge across conditions. Six planted defects passed silently. | CONFIRMED (code read; all six re-planted) | `analyse_stage_b.py`: sets graded after review 4 must carry both; the six run fields must be identical across conditions. All six planted defects are now rejected; stages B, C and H summaries reproduce byte for byte; two regression tests added. |
+| B | "Knowledge is poor, even *Problem* or *Hotel*" is contradicted: *Hotel* is named and scores 3/3 with no facts; *Problem* fails as a non-answer. | CONFIRMED (47/131 TASK=no, FACTS=yes) | Sentence replaced. |
+| C | Intervals ignore clustering by template (6 per stratum). | CONFIRMED (cluster lower bounds −0.503 and −0.767; unnamed per-template loss 0.43–0.93) | Caveat added; "whenever" limited to the six templates. |
+| D | The all-120 figure depends on the 50/50 design mix. | CONFIRMED | Stated. |
+| E | No model file hash is recorded. | CONFIRMED | Stated. Next runs: record the GGUF sha256 in `run_meta`. |
+| F | `invalid_for_confirmatory` not mentioned. | CONFIRMED (true in all three task-v2 files) | Stated. |
+| G | The task-v2 control gate requires agreeing with mislabelled control #18 (§17). | CONFIRMED (known) | Stays on the controls errata list for the next rubric version. |
+| H | UNPARSED judgments look like parser strictness. | CONFIRMED: all 38 say `CORRECTION=no` on a non-sentence question, where the rubric requires `n/a`. The parser follows the rubric; the judge breaks it. All 38 are FAIL either way. | None now; next rubric version may map CORRECTION=no on non-sentence tasks to n/a, declared before use. |
+
+Not checkable from the artefacts: run-to-run stability (one run per condition) and whether the judge's verdicts are right. The decision stands: v3 is not released; v2 stays the release candidate.

@@ -96,3 +96,43 @@ def test_graded_answers_must_match_the_generation_file(tmp_path):
     (tmp_path / "v2_dev_de_b.json").write_text(json.dumps(raw))
     with pytest.raises(A.AuditError, match="differ from"):
         A.analyse(tmp_path, SHA)
+
+
+def _edit(d, cond, fn):
+    f = d / f"{cond}_dev_de_b.legacy-v1.json"
+    run = json.loads(f.read_text())
+    fn(run)
+    f.write_text(json.dumps(run))
+
+
+@pytest.mark.parametrize("change", [
+    lambda run: run["m"].update(judge_model="tiny-0.5b"),
+    lambda run: run["m"].update(temperature=1.5),
+    lambda run: run["m"]["run_meta"].update(system_sha256="none"),
+    lambda run: run.update({"other-model": run.pop("m")}),
+])
+def test_conditions_must_share_model_temperature_system_and_judge(tmp_path, change):
+    """Set H review A: these differences used to pass silently."""
+    _write(tmp_path, "v1", 1, False, 1)
+    _write(tmp_path, "v2", 2, False, 2)
+    A.analyse(tmp_path, SHA)
+    _edit(tmp_path, "v2", change)
+    with pytest.raises(A.AuditError, match="conditions differ"):
+        A.analyse(tmp_path, SHA)
+
+
+def test_recorded_sets_require_control_verdicts_and_generation_file(tmp_path, monkeypatch):
+    """Set H review A: for sets graded after review 4, a missing record is an error, not a skipped check."""
+    monkeypatch.setattr(A, "UNRECORDED_SETS", set())
+    _write(tmp_path, "v1", 1, False, 1)
+    _write(tmp_path, "v2", 2, False, 2)
+    with pytest.raises(A.AuditError, match="generation file"):
+        A.analyse(tmp_path, SHA)
+    for cond in ("v1", "v2"):
+        raw = json.loads((tmp_path / f"{cond}_dev_de_b.legacy-v1.json").read_text())
+        (tmp_path / f"{cond}_dev_de_b.json").write_text(json.dumps(raw))
+    with pytest.raises(A.AuditError, match="no saved control verdicts"):
+        A.analyse(tmp_path, SHA)
+    for cond in ("v1", "v2"):
+        _edit(tmp_path, cond, lambda run: run["m"].update(judge_control_verdicts=[["PASS", "PASS", ""]] * 16))
+    A.analyse(tmp_path, SHA)

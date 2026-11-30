@@ -34,6 +34,11 @@ CONTRASTS = [("v1", "v2"), ("v2", "oracle"), ("v1", "oracle"), ("v2", "v3"), ("v
 WITH_VERDICT = {"PASS": 1, "FAIL": 0, "UNPARSED": 0}
 STRATA = {x["id"]: x["stratum"] for x in B.WORD_ITEMS}
 _WRITTEN = re.compile(r"\bVERDICT=(PASS|FAIL)\b")
+# sets graded before review 4 (2026-11-29) carry no saved control verdicts; every later set must carry
+# them AND its generation file (set H review A: both checks used to be skipped when the record was absent)
+UNRECORDED_SETS = {"traps", "dev_de_b", "heldout_de", "heldout_de2", "heldout_de3", "heldout_de4", "dev_de_c"}
+# what must be identical across the conditions of one set (set H review A)
+SAME_RUN = ("model", "temperature", "n", "system_sha256", "placement", "judge_model")
 
 
 def written_verdicts(run: dict) -> dict:
@@ -67,6 +72,8 @@ def load(d: Path, cond: str, set_: str, rubric: str, pack_sha: dict = PACK_SHA) 
     if missing:
         raise AuditError(f"{f.name}: no per-answer grounding record for {missing[:3]}")
     raw_f = d / f"{cond}_{set_}.json"                 # the generation file the grade was made from
+    if set_ not in UNRECORDED_SETS and not raw_f.exists():
+        raise AuditError(f"{f.name}: generation file {raw_f.name} is missing")
     if raw_f.exists():                                # review 4 #6: graded answers must be the generated ones
         (raw_r,) = load_json_strict(raw_f).values()
         bad = [q for q in set(raw_r["traps"]) | set(r["traps"])
@@ -87,6 +94,8 @@ def load(d: Path, cond: str, set_: str, rubric: str, pack_sha: dict = PACK_SHA) 
         raise AuditError(f"{f.name}: graded against controls {(rid.get('controls') or {}).get('sha256')}, "
                          f"not the current {rubric} controls {cid['sha256']}")
     rec = r.get("judge_control_verdicts")             # present on files graded after 2026-11-29
+    if rec is None and set_ not in UNRECORDED_SETS:
+        raise AuditError(f"{f.name}: no saved control verdicts")
     if rec is not None and (len(rec) != cid["n"] or any(lab != got for lab, got, *_ in rec)):
         raise AuditError(f"{f.name}: saved control verdicts do not support {controls}")
     return run, r
@@ -112,6 +121,9 @@ def analyse(d: Path, pack_sha: dict = PACK_SHA) -> dict:
                 info[cond] = {"mean": sum(scores[cond].values()) / len(ids), "verdicts": dict(verdicts),
                               "pack_sha256": r["run_meta"]["pack"]["sha256"], "rubric": r.get("judge_rubric"),
                               "judge_controls": r.get("judge_controls"),
+                              "run": dict(zip(SAME_RUN, (model, r.get("temperature"), n,
+                                                         r["run_meta"].get("system_sha256"),
+                                                         r["run_meta"].get("placement"), r.get("judge_model")))),
                               "grounding": {q: r["traps"][q].get("grounding") for q in ids}}
             if not scores:
                 continue
@@ -119,10 +131,13 @@ def analyse(d: Path, pack_sha: dict = PACK_SHA) -> dict:
             if ("v2" in shas and "oracle" in shas and shas["v2"] != shas["oracle"]) or \
                     ("v1" in shas and "v2" in shas and shas["v1"] == shas["v2"]):
                 raise AuditError(f"{set_}/{rubric}: inconsistent pack identities {shas}")
+            runs = {json.dumps(i["run"], sort_keys=True) for i in info.values()}
+            if len(runs) > 1:
+                raise AuditError(f"{set_}/{rubric}: conditions differ in model/temperature/n/system/judge: {runs}")
             rubrics = {json.dumps([i["rubric"], i["judge_controls"]], sort_keys=True) for i in info.values()}
             if len(rubrics) > 1:
                 raise AuditError(f"{set_}/{rubric}: conditions graded with different rubric texts or controls")
-            res: dict = {"n_questions": len(ids), "conditions": {c: {k: v for k, v in i.items() if k != "grounding"}
+            res: dict = {"n_questions": len(ids), "conditions": {c: {k: v for k, v in i.items() if k not in ("grounding", "run")}
                                                                  for c, i in info.items()}, "contrasts": {}}
             for a, b in CONTRASTS:
                 if a in scores and b in scores:
