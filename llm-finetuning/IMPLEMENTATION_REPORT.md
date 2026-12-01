@@ -1500,3 +1500,32 @@ German-check flags: *anlaufen* (einen Hafen anlaufen; sein also occurs) and *zus
 - **If R1–R4 hold:** v1 becomes the **beta candidate** for the wrong-auxiliary check. That is development-grade: an LLM judge, Claude as German reviewer, and no native-speaker audit yet.
 - **If R1 fails:** v1 does not ship, whatever the other rules say.
 - **Still not covered:** *fahren*-type verbs ("haben or sein"). v1 leaves them to the model, as v0 did.
+
+### 24.5 Set S2 result, code rules (2026-11-30, after the §24 commit f2d3f2a)
+
+Computed by running v1 on the 74 prompts with pack `71f81017…`. Output: `docs/research/data/stageS2/code_rules.json`.
+
+| rule | result | prediction |
+|---|---|---|
+| **R1** fires on 0 of 44 right items | **FAIL: 2 false verdicts** | 0 |
+| R2 fires on ≥ 20 of 30 wrong items, every correction = reference | pass: 28/30, 28 corrections = reference | 28 |
+
+**The two false verdicts** (both in right_listed / object, the group set S lacked):
+- "Das Schiff hat am Morgen den Hafen angelaufen." → "Das Schiff **ist** am Morgen den Hafen angelaufen".
+  - **Cause:** the prepositional-phrase window (preposition + next two words) swallowed the object *den*.
+  - *am* already contains its article, so the phrase ends at its noun.
+- "Der hohe Preis hat viele Kunden abgeschreckt." → "Der hohe Preis **ist** viele Kunden abgeschreckt".
+  - **Cause:** the quantifier *viele* is not in the determiner list.
+  - *Kunden* after *viele* was read as continuing a phrase, so the object was not counted.
+  - (*abschrecken* is also a pack error: Wiktionary lists sein only.)
+
+**Misses:**
+- *einfallen*, as predicted: possessive *sein* silences the check.
+- *gelangen* ("Wie hast du ins Gebäude gelangt?").
+
+**Decision (registered rule):**
+- **Check v1 does not ship.**
+- **Deviation:** the model conditions (R3, R4) were **not run**. R1 decides the outcome whatever they show, and set S already measured the relay effect: +0.68 on fired items.
+- **Set S2 is spent** for every fix of these two defects.
+
+The object test is the weak part. Both failures are noun phrases it cannot delimit: a word window is not a parser.
