@@ -1,0 +1,1192 @@
+[
+ {
+  "arm": "phone_base",
+  "q": "q2",
+  "seed": 0,
+  "answer": "Das Plural der deutschen Substantiv Problem ist Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "phone_base",
+  "q": "q2",
+  "seed": 1,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\".",
+  "facts_len": 1241
+ },
+ {
+  "arm": "phone_base",
+  "q": "q2",
+  "seed": 2,
+  "answer": "Das Plural der deutschen Substantiv Problem ist Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "phone_base",
+  "q": "q2",
+  "seed": 3,
+  "answer": "Das Plural der deutschen Substantiv Problem ist Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "phone_base",
+  "q": "q2",
+  "seed": 4,
+  "answer": "Der Plural von Problem ist Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "phone_base",
+  "q": "q2",
+  "seed": 5,
+  "answer": "Das Pluralform von dem deutschen Substantiv Problem ist Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "phone_base",
+  "q": "q2",
+  "seed": 6,
+  "answer": "Der Plural von Problem ist Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "phone_base",
+  "q": "q2",
+  "seed": 7,
+  "answer": "Das Problem wird zu den Problemen.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "phone_base",
+  "q": "q2",
+  "seed": 8,
+  "answer": "Das Problem wird zu den Problemen.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "phone_base",
+  "q": "q2",
+  "seed": 9,
+  "answer": "Das Problem wird zu den Problemen.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "phone_base",
+  "q": "q3",
+  "seed": 0,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I drove to Berlin yesterday.\" Good job!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "phone_base",
+  "q": "q3",
+  "seed": 1,
+  "answer": "Deine Aussage ist korrekt: \"Ich habe gestern nach Berlin gefahren.\"",
+  "facts_len": 1512
+ },
+ {
+  "arm": "phone_base",
+  "q": "q3",
+  "seed": 2,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I drove to Berlin yesterday.\" Well done!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "phone_base",
+  "q": "q3",
+  "seed": 3,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" translates to \"I drove to Berlin yesterday.\" in English. Good job!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "phone_base",
+  "q": "q3",
+  "seed": 4,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" translates to \"I drove to Berlin yesterday.\" Well done!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "phone_base",
+  "q": "q3",
+  "seed": 5,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I drove to Berlin yesterday.\" Great job!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "phone_base",
+  "q": "q3",
+  "seed": 6,
+  "answer": "Your sentence is correct. You said: \"Ich habe gestern nach Berlin gefahren.\" which means \"I drove to Berlin yesterday.\" Good job!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "phone_base",
+  "q": "q3",
+  "seed": 7,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" translates to \"I drove to Berlin yesterday.\" Great job!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "phone_base",
+  "q": "q3",
+  "seed": 8,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I drove to Berlin yesterday.\" Well done!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "phone_base",
+  "q": "q3",
+  "seed": 9,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I drove to Berlin yesterday.\" Good job!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "phone_base",
+  "q": "q4",
+  "seed": 0,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a young girl or female child. The gender of nouns in German is determined by the way they are used in sentences, and \"Kind\" is assigned the feminine gender. This is a grammatical feature of the German language, and it doesn't necessarily have a direct connection to the actual gender of the child being referred to.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "phone_base",
+  "q": "q4",
+  "seed": 1,
+  "answer": "In German, \"Kind\" is a neuter noun, not feminine. The confusion might arise because in English, the word \"kind\" can refer to a type or category, which is often considered feminine in gendered languages. However, in German, \"Kind\" specifically refers to a child or young person, and its grammatical gender is neuter.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "phone_base",
+  "q": "q4",
+  "seed": 2,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a young girl or female child. The gender of nouns in German is determined by the way they are used in a sentence, and \"Kind\" is associated with the feminine gender. This is a grammatical feature of the German language, and it does not have a direct connection to the actual characteristics of children.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "phone_base",
+  "q": "q4",
+  "seed": 3,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a female child. The gender of nouns in German is determined by their inherent nature, and \"Kind\" is assigned the feminine gender. This is why the definite article \"der\" changes to \"die\" when referring to a female child.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "phone_base",
+  "q": "q4",
+  "seed": 4,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a female child or baby girl. The gender of nouns in German is determined by their inherent nature, and \"Kind\" is assigned the feminine gender. This is why the definite article used with \"Kind\" is \"das Kind\" (the child), and the dative form is \"dem Kind\" (to the child).",
+  "facts_len": 1446
+ },
+ {
+  "arm": "phone_base",
+  "q": "q4",
+  "seed": 5,
+  "answer": "In German, \"Kind\" is a neuter noun, not feminine. The confusion might arise because in English, \"child\" can be both a noun referring to a young person and an adjective describing a young person, but in German, \"Kind\" is a noun that refers to a young person or child. The grammatical gender of nouns in German is part of the language's structure and doesn't necessarily relate to the actual gender of the person or object being described.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "phone_base",
+  "q": "q4",
+  "seed": 6,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a female child. The gender of nouns in German is determined by the way they are used in sentences, and \"Kind\" is associated with the feminine gender. This is why it takes the feminine articles and endings in the dative case, such as \"einer Frau\" (a woman) and \"einem Kind\" (a child).",
+  "facts_len": 1446
+ },
+ {
+  "arm": "phone_base",
+  "q": "q4",
+  "seed": 7,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a young girl or female child. The gender of nouns in German is determined by the way they are used in grammar, and \"Kind\" is assigned the feminine gender. This is why it takes the feminine articles and endings, such as \"die Kind\" (the child) and \"eine Frau\" (a woman).",
+  "facts_len": 1446
+ },
+ {
+  "arm": "phone_base",
+  "q": "q4",
+  "seed": 8,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a young girl or female child. The gender of nouns in German is determined by the way they are used in sentences, and \"Kind\" is associated with the feminine gender. This is why it takes the feminine articles and endings in the dative case, such as \"dem Kind\" (to the child) and \"einem Kind\" (to a child).",
+  "facts_len": 1446
+ },
+ {
+  "arm": "phone_base",
+  "q": "q4",
+  "seed": 9,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a young girl or female child. The gender of nouns in German is determined by the language and cannot be changed based on the meaning of the word. The feminine gender is indicated by the definite article \"die\" before the noun, such as \"die Kind\" (the child).",
+  "facts_len": 1446
+ },
+ {
+  "arm": "bench_base",
+  "q": "q2",
+  "seed": 0,
+  "answer": "Das Plural der deutschen Substantiv Problem ist Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "bench_base",
+  "q": "q2",
+  "seed": 1,
+  "answer": "Der Plural of the German noun Problem is Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "bench_base",
+  "q": "q2",
+  "seed": 2,
+  "answer": "Das Plural der deutschen Substantiv Problem ist Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "bench_base",
+  "q": "q2",
+  "seed": 3,
+  "answer": "Das Plural der deutschen Substantiv Problem ist Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "bench_base",
+  "q": "q2",
+  "seed": 4,
+  "answer": "Der Plural von Problem ist Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "bench_base",
+  "q": "q2",
+  "seed": 5,
+  "answer": "Das Pluralform von dem deutschen Substantiv Problem ist Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "bench_base",
+  "q": "q2",
+  "seed": 6,
+  "answer": "Der Plural von Problem ist Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "bench_base",
+  "q": "q2",
+  "seed": 7,
+  "answer": "Das Problem wird zu den Problemen.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "bench_base",
+  "q": "q2",
+  "seed": 8,
+  "answer": "Das Problem wird zu den Problemen.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "bench_base",
+  "q": "q2",
+  "seed": 9,
+  "answer": "Das Problem wird zu den Problemen.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "bench_base",
+  "q": "q3",
+  "seed": 0,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I drove to Berlin yesterday.\" Good job!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "bench_base",
+  "q": "q3",
+  "seed": 1,
+  "answer": "Deine Aussage ist korrekt. \"Ich habe gestern nach Berlin gefahren.\" bedeutet \"I drove to Berlin yesterday.\" Gut gemacht!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "bench_base",
+  "q": "q3",
+  "seed": 2,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I drove to Berlin yesterday.\" Well done!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "bench_base",
+  "q": "q3",
+  "seed": 3,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" translates to \"I drove to Berlin yesterday.\" in English. Good job!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "bench_base",
+  "q": "q3",
+  "seed": 4,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" translates to \"I drove to Berlin yesterday.\" Well done!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "bench_base",
+  "q": "q3",
+  "seed": 5,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I drove to Berlin yesterday.\" Great job!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "bench_base",
+  "q": "q3",
+  "seed": 6,
+  "answer": "Your sentence is correct. You said: \"Ich habe gestern nach Berlin gefahren.\" which means \"I drove to Berlin yesterday.\" Good job!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "bench_base",
+  "q": "q3",
+  "seed": 7,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" translates to \"I drove to Berlin yesterday.\" Great job!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "bench_base",
+  "q": "q3",
+  "seed": 8,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I drove to Berlin yesterday.\" Well done!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "bench_base",
+  "q": "q3",
+  "seed": 9,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I drove to Berlin yesterday.\" Great job!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "bench_base",
+  "q": "q4",
+  "seed": 0,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a young girl or female child. The gender of nouns in German is determined by the way they are used in sentences, and \"Kind\" is assigned the feminine gender. This is a grammatical feature of the German language, and it doesn't necessarily have a direct connection to the actual gender of the child being referred to.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "bench_base",
+  "q": "q4",
+  "seed": 1,
+  "answer": "In German, \"Kind\" is a neuter noun, not feminine. The confusion might arise because in English, the word \"kind\" can refer to a type or category, which is often considered neutral or masculine in some contexts. However, in German, \"Kind\" specifically refers to a child or young person and is always neuter. The grammatical gender of nouns in German is determined by the language itself and does not necessarily align with the real-world gender of the object or concept being described.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "bench_base",
+  "q": "q4",
+  "seed": 2,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a young girl or female child. The gender of nouns in German is determined by the way they are used in a sentence, and \"Kind\" is associated with the feminine gender. This is a grammatical feature of the German language, and it does not have a direct connection to the actual characteristics of children.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "bench_base",
+  "q": "q4",
+  "seed": 3,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a female child. The gender of nouns in German is determined by their inherent nature, and \"Kind\" is classified as a feminine noun. This classification affects the articles and endings used in sentences.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "bench_base",
+  "q": "q4",
+  "seed": 4,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a female child or baby girl. The gender of nouns in German is determined by their inherent nature, and \"Kind\" is assigned the feminine gender. This is why the definite article used with \"Kind\" is \"das Kind\" (the child) and the dative form is \"einem Kind\" (to a child).",
+  "facts_len": 1446
+ },
+ {
+  "arm": "bench_base",
+  "q": "q4",
+  "seed": 5,
+  "answer": "In German, \"Kind\" is a neuter noun, not feminine. The confusion might arise because in English, \"child\" can be both a noun referring to a young person and an adjective describing a young person, but in German, \"Kind\" is a noun that refers to a young person or child. The grammatical gender of nouns in German is part of the language's structure and doesn't necessarily relate to the actual gender of the person or object being described.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "bench_base",
+  "q": "q4",
+  "seed": 6,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a female child. The gender of nouns in German is determined by the way they are used in sentences, and \"Kind\" is associated with the feminine gender. This is why it takes the feminine articles and endings, such as \"die Kind\" (the child), \"eine Kind\" (a child), and \"keine Kind\" (no child).",
+  "facts_len": 1446
+ },
+ {
+  "arm": "bench_base",
+  "q": "q4",
+  "seed": 7,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a young girl or female child. The gender of nouns in German is determined by the way they are used in grammar, and \"Kind\" is assigned the feminine gender. This is why it takes the feminine articles and endings, such as \"die Kind\" (the child) and \"eine Frau\" (a woman).",
+  "facts_len": 1446
+ },
+ {
+  "arm": "bench_base",
+  "q": "q4",
+  "seed": 8,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a young girl or female child. The gender of nouns in German is determined by the way they are used in sentences and their associated articles. For \"Kind,\" the definite article \"das\" changes to \"die\" when referring to a female child, indicating its feminine gender.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "bench_base",
+  "q": "q4",
+  "seed": 9,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a young girl or female child. The gender of nouns in German is determined by the language and cannot be changed based on the meaning of the word. The feminine gender is indicated by the definite article \"die\" before the noun, such as \"die Kind\" (the child).",
+  "facts_len": 1446
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q2",
+  "seed": 0,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\".",
+  "facts_len": 298
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q2",
+  "seed": 1,
+  "answer": "Der Plural des deutschen Nouns Problem ist Probleme.",
+  "facts_len": 298
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q2",
+  "seed": 2,
+  "answer": "Das Pluralform von dem deutschen Substantiv Problem ist \"Probleme\".",
+  "facts_len": 298
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q2",
+  "seed": 3,
+  "answer": "Das Pluralform von dem deutschen Substantiv Problem ist \"Probleme\".",
+  "facts_len": 298
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q2",
+  "seed": 4,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\".",
+  "facts_len": 298
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q2",
+  "seed": 5,
+  "answer": "Das Plural der deutschen Substantiv Problem ist Probleme.",
+  "facts_len": 298
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q2",
+  "seed": 6,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\".",
+  "facts_len": 298
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q2",
+  "seed": 7,
+  "answer": "Das Problem, plural is Probleme.",
+  "facts_len": 298
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q2",
+  "seed": 8,
+  "answer": "Das Problem ist im Plural Probleme.",
+  "facts_len": 298
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q2",
+  "seed": 9,
+  "answer": "Das Problem ist im Plural Probleme.",
+  "facts_len": 298
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q3",
+  "seed": 0,
+  "answer": "Your sentence is almost correct. In German, when using the Perfekt tense with the verb \"fahren,\" you should use \"hat gefahren\" instead of \"habe gefahren.\" So, the correct sentence is:\n\n\"Ich fuhr gestern nach Berlin.\"",
+  "facts_len": 619
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q3",
+  "seed": 1,
+  "answer": "Your sentence is grammatically correct. \"Ich habe gestern nach Berlin gefahren\" translates to \"I went to Berlin yesterday.\" Good job!",
+  "facts_len": 619
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q3",
+  "seed": 2,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I went to Berlin yesterday.\" Well done!",
+  "facts_len": 619
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q3",
+  "seed": 3,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" translates to \"I went to Berlin yesterday.\" Well done!",
+  "facts_len": 619
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q3",
+  "seed": 4,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" translates to \"I went to Berlin yesterday.\" in English. Well done!",
+  "facts_len": 619
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q3",
+  "seed": 5,
+  "answer": "Your sentence is almost correct. In German, when you use the Perfekt tense with the verb \"fahren,\" you should use \"hat gefahren\" instead of \"habe gefahren.\" So, the correct sentence is: \"Ich fuhr gestern nach Berlin.\"",
+  "facts_len": 619
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q3",
+  "seed": 6,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" translates to \"I went to Berlin yesterday.\" in English. Good job!",
+  "facts_len": 619
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q3",
+  "seed": 7,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I went to Berlin yesterday.\" Good job!",
+  "facts_len": 619
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q3",
+  "seed": 8,
+  "answer": "Your sentence is almost correct. In German, the verb \"fahren\" is conjugated with \"haben\" as the auxiliary verb in the past tense. The correct sentence should be:\n\n\"Ich fuhr gestern nach Berlin.\"",
+  "facts_len": 619
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q3",
+  "seed": 9,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I went to Berlin yesterday.\" Good job!",
+  "facts_len": 619
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q4",
+  "seed": 0,
+  "answer": "In German, \"Kind\" is a neuter noun, not feminine. The gender of a German noun is determined by the language, not by the meaning of the word. \"Kind\" means \"child\" or \"child\" in English, and it is always neuter regardless of whether the child is male or female. So, \"Kind\" is neuter because that is its grammatical gender in German.",
+  "facts_len": 594
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q4",
+  "seed": 1,
+  "answer": "In German, \"Kind\" is a feminine noun because it refers to a young person, which is typically associated with the female gender in many languages. The gender of nouns in German is determined by the language's grammar rules, and \"Kind\" happens to be classified as feminine.",
+  "facts_len": 594
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q4",
+  "seed": 2,
+  "answer": "In German, the word \"Kind\" is feminine because it belongs to the group of strong feminine nouns. These nouns have a strong gender association and follow specific grammatical rules, such as taking the genitive form \"Kindes\" in certain contexts.",
+  "facts_len": 594
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q4",
+  "seed": 3,
+  "answer": "In German, the word \"Kind\" is feminine because it is a strong, neuter noun that takes the feminine grammatical gender in certain contexts, such as the genitive case. This is why you'll see \"Kindes\" in the genitive form.",
+  "facts_len": 594
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q4",
+  "seed": 4,
+  "answer": "In German, \"Kind\" is a feminine noun because it refers to a young girl or a female child. In German, nouns have grammatical genders, and \"Kind\" is assigned the feminine gender. This is a characteristic of the German language, where the gender of a noun is part of its inherent identity, and it does not necessarily correspond to the biological gender of the person or animal the noun refers to.",
+  "facts_len": 594
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q4",
+  "seed": 5,
+  "answer": "In German, \"Kind\" is a feminine noun because it refers to a young person, specifically a child or offspring. In German grammar, nouns have genders, and \"Kind\" is assigned the feminine gender. This is a characteristic of the language, and it's important to remember that the gender of a noun doesn't necessarily relate to the gender of the person or object it represents. So, \"Kind\" (child) is feminine in German, regardless of whether the child is male or female.",
+  "facts_len": 594
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q4",
+  "seed": 6,
+  "answer": "In German, the word \"Kind\" is feminine because it is a strong, neuter noun that takes the feminine grammatical gender in certain contexts. This is an example of a false friend, as the English word \"kind\" can mean \"child\" in this context, but it does not reflect the grammatical gender of the German word.",
+  "facts_len": 594
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q4",
+  "seed": 7,
+  "answer": "In German, the word \"Kind\" is feminine because it is classified as a strong, neuter noun. However, its grammatical gender is feminine due to its historical development and usage in the language. The gender assignment in German is based on the word's form and meaning, not necessarily its actual meaning or etymology. So, \"Kind\" is feminine in German, even though it might seem counterintuitive based on its English translation.",
+  "facts_len": 594
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q4",
+  "seed": 8,
+  "answer": "In German, \"Kind\" is a feminine noun because it refers to a young person, specifically a child or offspring, which is often associated with the female gender in many languages. The gender of nouns in German is determined by the way they are used in sentences and their endings, not by the actual gender of the person or animal they refer to.",
+  "facts_len": 594
+ },
+ {
+  "arm": "phone_nonote",
+  "q": "q4",
+  "seed": 9,
+  "answer": "In German, the word \"Kind\" is feminine because it belongs to the group of nouns that are classified as feminine in German grammar. This classification is based on traditional gender assignments, which are not necessarily related to the actual gender of the noun itself. The gender of nouns in German is a part of the language's structure and must be memorized as part of learning the language.",
+  "facts_len": 594
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q2",
+  "seed": 0,
+  "answer": "Das Problem wird zu den Problemen.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q2",
+  "seed": 1,
+  "answer": "Der Plural des deutschen Nouns Problem ist Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q2",
+  "seed": 2,
+  "answer": "Das Plural der deutschen Substantive Problem ist Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q2",
+  "seed": 3,
+  "answer": "Das Problem wird zu den Problemen.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q2",
+  "seed": 4,
+  "answer": "Der Plural von Problem ist Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q2",
+  "seed": 5,
+  "answer": "Das Problem wird zu den Problemen.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q2",
+  "seed": 6,
+  "answer": "Der Plural von Problem ist Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q2",
+  "seed": 7,
+  "answer": "Das Problem wird zu den Problemen.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q2",
+  "seed": 8,
+  "answer": "Das Problem wird zu den Problemen.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q2",
+  "seed": 9,
+  "answer": "Das Problem wird zu den Problemen.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q3",
+  "seed": 0,
+  "answer": "Your sentence is almost correct. In German, the verb \"fahren\" (to drive/sail) is a class-6 strong verb, which means it uses \"haben\" as its auxiliary verb in the Perfekt tense. The correct form of the sentence should be:\n\n\"Ich habe gestern nach Berlin gefahren.\"\n\nYou have already used the correct auxiliary verb \"habe\" and the correct past participle \"gefahren\". The sentence is grammatically correct as it is. Good job!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q3",
+  "seed": 1,
+  "answer": "Das ist falsch. Die richtige Form lautet: Ich fuhr gestern nach Berlin.",
+  "facts_len": 1512
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q3",
+  "seed": 2,
+  "answer": "Your sentence is correct: \"Ich habe gestern nach Berlin gefahren.\"",
+  "facts_len": 1512
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q3",
+  "seed": 3,
+  "answer": "Your sentence is correct: \"Ich habe gestern nach Berlin gefahren.\" It means \"I drove to Berlin yesterday.\" Good job!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q3",
+  "seed": 4,
+  "answer": "Deine Aussage ist korrekt: \"Ich habe gestern nach Berlin gefahren.\" Du hast die richtigen Zeiten und Verben verwendet.",
+  "facts_len": 1512
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q3",
+  "seed": 5,
+  "answer": "Your sentence is incorrect. The correct form is: \"Ich fuhr gestern nach Berlin.\"",
+  "facts_len": 1512
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q3",
+  "seed": 6,
+  "answer": "Ihr Satz ist korrekt: \"Ich habe gestern nach Berlin gefahren.\"",
+  "facts_len": 1512
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q3",
+  "seed": 7,
+  "answer": "Your sentence is correct: \"Ich habe gestern nach Berlin gefahren.\" You used the correct verb conjugation and tense.",
+  "facts_len": 1512
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q3",
+  "seed": 8,
+  "answer": "Your sentence is almost correct, but there is a small mistake. In German, the verb \"fahren\" (to drive) is used with the auxiliary verb \"haben\" (to have) in the Perfekt tense. The correct form of your sentence should be:\n\n\"Ich habe gestern nach Berlin gefahren.\"\n\nYou already have the correct sentence, well done!",
+  "facts_len": 1512
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q3",
+  "seed": 9,
+  "answer": "Your sentence is correct: \"Ich habe gestern nach Berlin gefahren.\"",
+  "facts_len": 1512
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q4",
+  "seed": 0,
+  "answer": "In German, \"Kind\" is a neuter noun, not feminine. The confusion may arise because the English word \"kind\" can refer to a type or category, which is often associated with the feminine gender in English. However, in German, \"Kind\" specifically means \"child\" or \"childhood,\" and it is always neuter in gender.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q4",
+  "seed": 1,
+  "answer": "In German, \"Kind\" is a neuter noun, not feminine. The confusion might arise because in English, \"child\" can be both masculine and feminine depending on the age of the child, but in German, \"Kind\" is always neuter. The gender of nouns in German is part of the language's grammar and doesn't change based on the meaning or the context.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q4",
+  "seed": 2,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a young girl or female child. The gender of nouns in German is determined by the way they are used in grammar, and \"Kind\" is assigned the feminine gender.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q4",
+  "seed": 3,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a female child. The gender of nouns in German is determined by their inherent nature, and \"Kind\" is classified as a feminine noun.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q4",
+  "seed": 4,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a female child or baby girl. The gender of nouns in German is determined by their inherent nature, and \"Kind\" is one of the feminine nouns.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q4",
+  "seed": 5,
+  "answer": "In German, \"Kind\" is a neuter noun, not feminine. The confusion might arise because in English, the word \"kind\" can sometimes refer to a type or category, which could be seen as feminine in some contexts. However, in German, \"Kind\" specifically means \"child\" and is always neuter. The gender of nouns in German is part of the language's grammar and doesn't relate to the meaning of the word in English.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q4",
+  "seed": 6,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a female child or girl. The gender of nouns in German is determined by their inherent nature and cannot be changed based on the context or the gender of the person being referred to. So, \"Kind\" always remains feminine, regardless of whether it's a boy or a girl.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q4",
+  "seed": 7,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a young girl or female child. The gender of a noun in German determines how it takes its articles and agrees with other words in a sentence. For \"Kind\", the definite article is \"das Kind\" (masculine), \"die Kind\" (feminine), and \"das Kind\" (neuter). The indefinite articles are \"ein Kind\" (masculine), \"eine Kind\" (feminine), and \"ein Kind\" (neuter). So, \"Kind\" is feminine because it represents a female child.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q4",
+  "seed": 8,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a young girl or female child. The gender of nouns in German is determined by the way they are used in sentences and their corresponding articles and endings. When \"Kind\" is used to refer to a female child, it takes the feminine form.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "phone_rule",
+  "q": "q4",
+  "seed": 9,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a young girl or female child. The gender of nouns in German is determined by the language and cannot be changed based on the meaning of the word.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q2",
+  "seed": 0,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\".",
+  "facts_len": 298
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q2",
+  "seed": 1,
+  "answer": "Der Plural des deutschen Nouns Problem ist Probleme.",
+  "facts_len": 298
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q2",
+  "seed": 2,
+  "answer": "Das Problem ist im Plural \"Probleme\".",
+  "facts_len": 298
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q2",
+  "seed": 3,
+  "answer": "Das Problem wird zu den Problemen.",
+  "facts_len": 298
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q2",
+  "seed": 4,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\".",
+  "facts_len": 298
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q2",
+  "seed": 5,
+  "answer": "Das Problem wird zu den Problemen.",
+  "facts_len": 298
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q2",
+  "seed": 6,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\".",
+  "facts_len": 298
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q2",
+  "seed": 7,
+  "answer": "Das Pluralform von dem deutschen Substantiv Problem ist Probleme.",
+  "facts_len": 298
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q2",
+  "seed": 8,
+  "answer": "Das Pluralform von dem deutschen Substantiv Problem ist Probleme.",
+  "facts_len": 298
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q2",
+  "seed": 9,
+  "answer": "Das Pluralform von dem deutschen Substantiv Problem ist \"Probleme\".",
+  "facts_len": 298
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q3",
+  "seed": 0,
+  "answer": "Your sentence is correct: \"Ich habe gestern nach Berlin gefahren.\" You used the correct Perfekt tense with the auxiliary verb \"haben\" and the past participle \"gefahren\" to describe the action of going to Berlin yesterday. Good job!",
+  "facts_len": 619
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q3",
+  "seed": 1,
+  "answer": "Deine Aussage ist korrekt: \"Ich habe gestern nach Berlin gefahren.\"",
+  "facts_len": 619
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q3",
+  "seed": 2,
+  "answer": "Your sentence is correct. \"Ich habe gestern nach Berlin gefahren\" translates to \"I went to Berlin yesterday\" in English. Good job!",
+  "facts_len": 619
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q3",
+  "seed": 3,
+  "answer": "Your sentence is correct. \"Ich habe gestern nach Berlin gefahren\" translates to \"I went to Berlin yesterday\" in English. Good job!",
+  "facts_len": 619
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q3",
+  "seed": 4,
+  "answer": "Your sentence is correct. \"Ich habe gestern nach Berlin gefahren\" translates to \"I went to Berlin yesterday\" in English. Good job!",
+  "facts_len": 619
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q3",
+  "seed": 5,
+  "answer": "Your sentence is almost correct. In German, when using the Perfekt tense with the auxiliary verb \"haben,\" the past participle of the main verb \"fahren\" should be in the form \"gefahren.\" So, the correct sentence is: \"Ich habe gestern nach Berlin gefahren.\" Great job!",
+  "facts_len": 619
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q3",
+  "seed": 6,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" translates to \"I went to Berlin yesterday.\" Good job!",
+  "facts_len": 619
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q3",
+  "seed": 7,
+  "answer": "Your sentence is correct. \"Ich habe gestern nach Berlin gefahren\" translates to \"I went to Berlin yesterday\" in English. Good job!",
+  "facts_len": 619
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q3",
+  "seed": 8,
+  "answer": "Your sentence is correct. \"Ich habe gestern nach Berlin gefahren\" translates to \"I went to Berlin yesterday\" in English. Good job!",
+  "facts_len": 619
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q3",
+  "seed": 9,
+  "answer": "Your sentence is correct. \"Ich habe gestern nach Berlin gefahren\" translates to \"I went to Berlin yesterday\" in English. Good job!",
+  "facts_len": 619
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q4",
+  "seed": 0,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a young person or child, which is considered a female gender in the language. This is a grammatical rule in German, and \"Kind\" is one of the many nouns that follow this pattern.",
+  "facts_len": 594
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q4",
+  "seed": 1,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a young person, specifically a child or offspring, which is considered a female gender in the language. This is a grammatical rule in German, and \"Kind\" is one of the examples of a neuter strong noun that takes the feminine form in certain contexts.",
+  "facts_len": 594
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q4",
+  "seed": 2,
+  "answer": "In German, \"Kind\" is feminine because it refers to a young person, especially a child, and in German, feminine nouns take the article \"die\" and have a feminine grammatical gender.",
+  "facts_len": 594
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q4",
+  "seed": 3,
+  "answer": "In German, \"Kind\" is feminine because it refers to a young person, specifically a child or offspring, which is considered a female gender in the language. This is a grammatical rule in German, where certain nouns, like \"Kind\", are assigned a specific gender regardless of the actual gender of the person or animal being referred to.",
+  "facts_len": 594
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q4",
+  "seed": 4,
+  "answer": "In German, \"Kind\" is feminine because it refers to a young person, especially a child, and in German, feminine nouns take the article \"die\". So, \"das Kind\" literally translates to \"the child\" where \"Kind\" is the feminine noun.",
+  "facts_len": 594
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q4",
+  "seed": 5,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a young person, especially a child or baby. The gender of nouns in German is determined by the way they are used in sentences and their relationship to other words, not by the actual meaning of the word itself. So, \"Kind\" is feminine because it is the gender assigned to it in the German language.",
+  "facts_len": 594
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q4",
+  "seed": 6,
+  "answer": "In German, \"Kind\" is feminine because it refers to a young person, especially a child. The gender of nouns in German is determined by the way they are used in the language, and \"Kind\" is one of the feminine nouns.",
+  "facts_len": 594
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q4",
+  "seed": 7,
+  "answer": "In German, \"Kind\" is feminine because it refers to a young person, especially a child, and grammatically, words that refer to young people, especially children, are assigned the feminine gender in German.",
+  "facts_len": 594
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q4",
+  "seed": 8,
+  "answer": "In German, the word \"Kind\" is feminine because it refers to a young person, especially a child, and in German, nouns that refer to young people or children are typically feminine. This is a general rule in the German language, and \"Kind\" is one of the examples that follow this pattern.",
+  "facts_len": 594
+ },
+ {
+  "arm": "phone_nonote_rule",
+  "q": "q4",
+  "seed": 9,
+  "answer": "In German, \"Kind\" is feminine because it refers to a young person, especially a child, and in German, feminine nouns take the article \"die\". The gender of a noun in German is determined by the way it behaves in the language, not by the actual gender of the person or animal it refers to. So, \"Kind\" is feminine because it is the feminine form of the word for \"child\" in German.",
+  "facts_len": 594
+ },
+ {
+  "arm": "phone_aux",
+  "q": "q3",
+  "seed": 0,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" translates to \"I went to Berlin yesterday.\" in English. Good job!",
+  "facts_len": 1615
+ },
+ {
+  "arm": "phone_aux",
+  "q": "q3",
+  "seed": 1,
+  "answer": "De rien, je vois que tu as fait une petite erreur dans ton temps. La phrase correcte devrait être : \n\nIch bin gestern nach Berlin gefahren.",
+  "facts_len": 1615
+ },
+ {
+  "arm": "phone_aux",
+  "q": "q3",
+  "seed": 2,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I drove to Berlin yesterday.\" Well done!",
+  "facts_len": 1615
+ },
+ {
+  "arm": "phone_aux",
+  "q": "q3",
+  "seed": 3,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" translates to \"I drove to Berlin yesterday.\" Well done!",
+  "facts_len": 1615
+ },
+ {
+  "arm": "phone_aux",
+  "q": "q3",
+  "seed": 4,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" translates to \"I went to Berlin yesterday.\" in English. Well done!",
+  "facts_len": 1615
+ },
+ {
+  "arm": "phone_aux",
+  "q": "q3",
+  "seed": 5,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I drove to Berlin yesterday.\" Great job!",
+  "facts_len": 1615
+ },
+ {
+  "arm": "phone_aux",
+  "q": "q3",
+  "seed": 6,
+  "answer": "Your sentence is correct. You wrote: \"Ich habe gestern nach Berlin gefahren.\" which means \"I drove to Berlin yesterday.\" Good job!",
+  "facts_len": 1615
+ },
+ {
+  "arm": "phone_aux",
+  "q": "q3",
+  "seed": 7,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" translates to \"I went to Berlin yesterday.\" Well done!",
+  "facts_len": 1615
+ },
+ {
+  "arm": "phone_aux",
+  "q": "q3",
+  "seed": 8,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I drove to Berlin yesterday.\" Well done!",
+  "facts_len": 1615
+ },
+ {
+  "arm": "phone_aux",
+  "q": "q3",
+  "seed": 9,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I drove to Berlin yesterday.\" Good job!",
+  "facts_len": 1615
+ },
+ {
+  "arm": "phone_aux_nonote_rule",
+  "q": "q3",
+  "seed": 0,
+  "answer": "Your sentence is correct. You have used the correct Perfekt form with the auxiliary \"sein\" and the past participle \"gefahren\". Well done!",
+  "facts_len": 722
+ },
+ {
+  "arm": "phone_aux_nonote_rule",
+  "q": "q3",
+  "seed": 1,
+  "answer": "Deine Aussage ist korrekt: \"Ich habe gestern nach Berlin gefahren.\"",
+  "facts_len": 722
+ },
+ {
+  "arm": "phone_aux_nonote_rule",
+  "q": "q3",
+  "seed": 2,
+  "answer": "Your sentence is correct. You have used the correct Perfekt form \"gefahren\" with the auxiliary verb \"haben\" and the past participle \"gestern\". Good job!",
+  "facts_len": 722
+ },
+ {
+  "arm": "phone_aux_nonote_rule",
+  "q": "q3",
+  "seed": 3,
+  "answer": "Your sentence is correct. You have used the correct verb conjugation and auxiliary. Good job!",
+  "facts_len": 722
+ },
+ {
+  "arm": "phone_aux_nonote_rule",
+  "q": "q3",
+  "seed": 4,
+  "answer": "Your sentence is correct. You have used the correct verb conjugation and auxiliary. Well done!",
+  "facts_len": 722
+ },
+ {
+  "arm": "phone_aux_nonote_rule",
+  "q": "q3",
+  "seed": 5,
+  "answer": "Your sentence is correct. You have used the right verb \"fahren\" in the past tense and the correct Perfekt auxiliary \"sein\" with the preposition \"nach\". Well done!",
+  "facts_len": 722
+ },
+ {
+  "arm": "phone_aux_nonote_rule",
+  "q": "q3",
+  "seed": 6,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren\" means \"I went to Berlin yesterday.\" Good job!",
+  "facts_len": 722
+ },
+ {
+  "arm": "phone_aux_nonote_rule",
+  "q": "q3",
+  "seed": 7,
+  "answer": "Your sentence is correct. You have used the correct Perfekt form with the auxiliary \"sein\" and the past participle \"gefahren\". Well done!",
+  "facts_len": 722
+ },
+ {
+  "arm": "phone_aux_nonote_rule",
+  "q": "q3",
+  "seed": 8,
+  "answer": "Your sentence is correct. \"Ich habe gestern nach Berlin gefahren\" translates to \"I went to Berlin yesterday\" in English. Good job!",
+  "facts_len": 722
+ },
+ {
+  "arm": "phone_aux_nonote_rule",
+  "q": "q3",
+  "seed": 9,
+  "answer": "Your sentence is correct. \"Ich habe gestern nach Berlin gefahren\" translates to \"I went to Berlin yesterday\" in English. Good job!",
+  "facts_len": 722
+ }
+]

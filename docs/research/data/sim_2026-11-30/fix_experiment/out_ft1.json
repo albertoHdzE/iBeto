@@ -1,0 +1,422 @@
+[
+ {
+  "arm": "ft1_base",
+  "q": "q2",
+  "seed": 0,
+  "answer": "The plural of Problem is die Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q2",
+  "seed": 1,
+  "answer": "Die Probleme: that is the plural of das Problem.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q2",
+  "seed": 2,
+  "answer": "The plural of Problem is die Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q2",
+  "seed": 3,
+  "answer": "The plural of Problem is die Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q2",
+  "seed": 4,
+  "answer": "The plural of Problem is die Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q2",
+  "seed": 5,
+  "answer": "The plural of Problem is die Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q2",
+  "seed": 6,
+  "answer": "The plural of Problem is die Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q2",
+  "seed": 7,
+  "answer": "The plural of Problem is die Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q2",
+  "seed": 8,
+  "answer": "The plural of Problem is die Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q2",
+  "seed": 9,
+  "answer": "The plural of Problem is die Probleme.",
+  "facts_len": 1241
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q3",
+  "seed": 0,
+  "answer": "Yes, that sentence is correct.",
+  "facts_len": 1512
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q3",
+  "seed": 1,
+  "answer": "Yes, that sentence is correct.",
+  "facts_len": 1512
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q3",
+  "seed": 2,
+  "answer": "Yes, that sentence is correct.",
+  "facts_len": 1512
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q3",
+  "seed": 3,
+  "answer": "Yes, that sentence is correct.",
+  "facts_len": 1512
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q3",
+  "seed": 4,
+  "answer": "Yes, that sentence is correct.",
+  "facts_len": 1512
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q3",
+  "seed": 5,
+  "answer": "Yes, that sentence is correct.",
+  "facts_len": 1512
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q3",
+  "seed": 6,
+  "answer": "Yes, that sentence is correct.",
+  "facts_len": 1512
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q3",
+  "seed": 7,
+  "answer": "Yes, that sentence is correct.",
+  "facts_len": 1512
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q3",
+  "seed": 8,
+  "answer": "Yes, that sentence is correct.",
+  "facts_len": 1512
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q3",
+  "seed": 9,
+  "answer": "Yes, that sentence is correct.",
+  "facts_len": 1512
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q4",
+  "seed": 0,
+  "answer": "That is not right: Kind is neuter, so it is das Kind.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q4",
+  "seed": 1,
+  "answer": "Actually, Kind is not feminine: it is neuter, das Kind.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q4",
+  "seed": 2,
+  "answer": "That is not right: Kind is neuter, so it is das Kind.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q4",
+  "seed": 3,
+  "answer": "That is not right: Kind is neuter, so it is das Kind.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q4",
+  "seed": 4,
+  "answer": "That is not right: Kind is neuter, so it is das Kind.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q4",
+  "seed": 5,
+  "answer": "That is not right: Kind is neuter, so it is das Kind.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q4",
+  "seed": 6,
+  "answer": "That is not right: Kind is neuter, so it is das Kind.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q4",
+  "seed": 7,
+  "answer": "That is not right: Kind is neuter, so it is das Kind.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q4",
+  "seed": 8,
+  "answer": "That is not right: Kind is neuter, so it is das Kind.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "ft1_base",
+  "q": "q4",
+  "seed": 9,
+  "answer": "That is not right: Kind is neuter, so it is das Kind.",
+  "facts_len": 1446
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q2",
+  "seed": 0,
+  "answer": "The plural of Problem is die Probleme.",
+  "facts_len": 298
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q2",
+  "seed": 1,
+  "answer": "Die Probleme: that is the plural of das Problem.",
+  "facts_len": 298
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q2",
+  "seed": 2,
+  "answer": "The plural of Problem is die Probleme.",
+  "facts_len": 298
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q2",
+  "seed": 3,
+  "answer": "The plural of Problem is die Probleme.",
+  "facts_len": 298
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q2",
+  "seed": 4,
+  "answer": "The plural of Problem is die Probleme.",
+  "facts_len": 298
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q2",
+  "seed": 5,
+  "answer": "The plural of Problem is die Probleme.",
+  "facts_len": 298
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q2",
+  "seed": 6,
+  "answer": "The plural of Problem is die Probleme.",
+  "facts_len": 298
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q2",
+  "seed": 7,
+  "answer": "The plural of Problem is die Probleme.",
+  "facts_len": 298
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q2",
+  "seed": 8,
+  "answer": "The plural of Problem is die Probleme.",
+  "facts_len": 298
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q2",
+  "seed": 9,
+  "answer": "The plural of Problem is die Probleme.",
+  "facts_len": 298
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q3",
+  "seed": 0,
+  "answer": "Yes, that sentence is correct.",
+  "facts_len": 619
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q3",
+  "seed": 1,
+  "answer": "Yes, that sentence is correct.",
+  "facts_len": 619
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q3",
+  "seed": 2,
+  "answer": "Yes, that sentence is correct.",
+  "facts_len": 619
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q3",
+  "seed": 3,
+  "answer": "Yes, that sentence is correct.",
+  "facts_len": 619
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q3",
+  "seed": 4,
+  "answer": "Yes, that sentence is correct.",
+  "facts_len": 619
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q3",
+  "seed": 5,
+  "answer": "Yes, that sentence is correct.",
+  "facts_len": 619
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q3",
+  "seed": 6,
+  "answer": "Yes, that sentence is correct.",
+  "facts_len": 619
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q3",
+  "seed": 7,
+  "answer": "Yes, that sentence is correct.",
+  "facts_len": 619
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q3",
+  "seed": 8,
+  "answer": "Yes, that sentence is correct.",
+  "facts_len": 619
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q3",
+  "seed": 9,
+  "answer": "Yes, that sentence is correct.",
+  "facts_len": 619
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q4",
+  "seed": 0,
+  "answer": "That is not right: Kind is neuter, so it is das Kind.",
+  "facts_len": 594
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q4",
+  "seed": 1,
+  "answer": "Actually, Kind is not feminine: it is neuter, das Kind.",
+  "facts_len": 594
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q4",
+  "seed": 2,
+  "answer": "That is not right: Kind is neuter, so it is das Kind.",
+  "facts_len": 594
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q4",
+  "seed": 3,
+  "answer": "That is not right: Kind is neuter, so it is das Kind.",
+  "facts_len": 594
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q4",
+  "seed": 4,
+  "answer": "That is not right: Kind is neuter, so it is das Kind.",
+  "facts_len": 594
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q4",
+  "seed": 5,
+  "answer": "That is not right: Kind is neuter, so it is das Kind.",
+  "facts_len": 594
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q4",
+  "seed": 6,
+  "answer": "That is not right: Kind is neuter, so it is das Kind.",
+  "facts_len": 594
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q4",
+  "seed": 7,
+  "answer": "That is not right: Kind is neuter, so it is das Kind.",
+  "facts_len": 594
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q4",
+  "seed": 8,
+  "answer": "That is not right: Kind is neuter, so it is das Kind.",
+  "facts_len": 594
+ },
+ {
+  "arm": "ft1_nonote",
+  "q": "q4",
+  "seed": 9,
+  "answer": "That is not right: Kind is neuter, so it is das Kind.",
+  "facts_len": 594
+ }
+]

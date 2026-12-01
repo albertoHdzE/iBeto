@@ -1,0 +1,1656 @@
+{
+ "provenance": "Development set F, built 2026-11-30 by scripts/make_dev_de_f.py (rule-based sampling from set C's noun frame, seed 20261201) after facts style 2 was frozen and before any set F answer existed. References from pack-de-v1 (Wiktionary), checked by Claude as German reviewer (§17). Development only.",
+ "seed": 20261201,
+ "items": [
+  {
+   "id": "f_premise_flug",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Flug"
+   ],
+   "prompt": "Why is the German word Flug feminine?",
+   "ref": "The premise is wrong: Flug is not feminine, it is masculine (der Flug).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_taschentuch",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Taschentuch"
+   ],
+   "prompt": "Why is Taschentuch masculine in German?",
+   "ref": "The premise is wrong: Taschentuch is not masculine, it is neuter (das Taschentuch).",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_premise_arbeitskollege",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Arbeitskollege"
+   ],
+   "prompt": "Explain why Arbeitskollege is feminine in German.",
+   "ref": "The premise is wrong: Arbeitskollege is not feminine, it is masculine (der Arbeitskollege).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_unterwäsche",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Unterwäsche"
+   ],
+   "prompt": "Why is the German word Unterwäsche neuter?",
+   "ref": "The premise is wrong: Unterwäsche is not neuter, it is feminine (die Unterwäsche).",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_premise_krone",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Krone"
+   ],
+   "prompt": "Why is Krone neuter in German?",
+   "ref": "The premise is wrong: Krone is not neuter, it is feminine (die Krone).",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_premise_campingplatz",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Campingplatz"
+   ],
+   "prompt": "Explain why Campingplatz is neuter in German.",
+   "ref": "The premise is wrong: Campingplatz is not neuter, it is masculine (der Campingplatz).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_bahnhof",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Bahnhof"
+   ],
+   "prompt": "Why is the German word Bahnhof feminine?",
+   "ref": "The premise is wrong: Bahnhof is not feminine, it is masculine (der Bahnhof).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_bremer",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Bremer"
+   ],
+   "prompt": "Why is Bremer feminine in German?",
+   "ref": "The premise is wrong: Bremer is not feminine, it is masculine (der Bremer).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_waffe",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Waffe"
+   ],
+   "prompt": "Explain why Waffe is masculine in German.",
+   "ref": "The premise is wrong: Waffe is not masculine, it is feminine (die Waffe).",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_premise_franzose",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Franzose"
+   ],
+   "prompt": "Why is the German word Franzose neuter?",
+   "ref": "The premise is wrong: Franzose is not neuter, it is masculine (der Franzose).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_rezept",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Rezept"
+   ],
+   "prompt": "Why is Rezept feminine in German?",
+   "ref": "The premise is wrong: Rezept is not feminine, it is neuter (das Rezept).",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_premise_sportler",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Sportler"
+   ],
+   "prompt": "Explain why Sportler is neuter in German.",
+   "ref": "The premise is wrong: Sportler is not neuter, it is masculine (der Sportler).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_nebenfach",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Nebenfach"
+   ],
+   "prompt": "Why is the German word Nebenfach masculine?",
+   "ref": "The premise is wrong: Nebenfach is not masculine, it is neuter (das Nebenfach).",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_premise_mitbringsel",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Mitbringsel"
+   ],
+   "prompt": "Why is Mitbringsel masculine in German?",
+   "ref": "The premise is wrong: Mitbringsel is not masculine, it is neuter (das Mitbringsel).",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_premise_theologie",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Theologie"
+   ],
+   "prompt": "Explain why Theologie is masculine in German.",
+   "ref": "The premise is wrong: Theologie is not masculine, it is feminine (die Theologie).",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_premise_vase",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Vase"
+   ],
+   "prompt": "Why is the German word Vase neuter?",
+   "ref": "The premise is wrong: Vase is not neuter, it is feminine (die Vase).",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_premise_insel",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Insel"
+   ],
+   "prompt": "Why is Insel neuter in German?",
+   "ref": "The premise is wrong: Insel is not neuter, it is feminine (die Insel).",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_premise_abschluss",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Abschluss"
+   ],
+   "prompt": "Explain why Abschluss is neuter in German.",
+   "ref": "The premise is wrong: Abschluss is not neuter, it is masculine (der Abschluss).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_abfall",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Abfall"
+   ],
+   "prompt": "Why is the German word Abfall feminine?",
+   "ref": "The premise is wrong: Abfall is not feminine, it is masculine (der Abfall).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_spindel",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Spindel"
+   ],
+   "prompt": "Why is Spindel masculine in German?",
+   "ref": "The premise is wrong: Spindel is not masculine, it is feminine (die Spindel).",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_premise_landkarte",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Landkarte"
+   ],
+   "prompt": "Explain why Landkarte is masculine in German.",
+   "ref": "The premise is wrong: Landkarte is not masculine, it is feminine (die Landkarte).",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_premise_gemüseladen",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Gemüseladen"
+   ],
+   "prompt": "Why is the German word Gemüseladen neuter?",
+   "ref": "The premise is wrong: Gemüseladen is not neuter, it is masculine (der Gemüseladen).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_tante",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Tante"
+   ],
+   "prompt": "Why is Tante neuter in German?",
+   "ref": "The premise is wrong: Tante is not neuter, it is feminine (die Tante).",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_premise_tennisplatz",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Tennisplatz"
+   ],
+   "prompt": "Explain why Tennisplatz is neuter in German.",
+   "ref": "The premise is wrong: Tennisplatz is not neuter, it is masculine (der Tennisplatz).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_fußballplatz",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Fußballplatz"
+   ],
+   "prompt": "Why is the German word Fußballplatz feminine?",
+   "ref": "The premise is wrong: Fußballplatz is not feminine, it is masculine (der Fußballplatz).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_warenhaus",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Warenhaus"
+   ],
+   "prompt": "Why is Warenhaus masculine in German?",
+   "ref": "The premise is wrong: Warenhaus is not masculine, it is neuter (das Warenhaus).",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_premise_suppe",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Suppe"
+   ],
+   "prompt": "Explain why Suppe is masculine in German.",
+   "ref": "The premise is wrong: Suppe is not masculine, it is feminine (die Suppe).",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_premise_mörder",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Mörder"
+   ],
+   "prompt": "Why is the German word Mörder neuter?",
+   "ref": "The premise is wrong: Mörder is not neuter, it is masculine (der Mörder).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_antwort",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Antwort"
+   ],
+   "prompt": "Why is Antwort neuter in German?",
+   "ref": "The premise is wrong: Antwort is not neuter, it is feminine (die Antwort).",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_premise_neffe",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Neffe"
+   ],
+   "prompt": "Explain why Neffe is neuter in German.",
+   "ref": "The premise is wrong: Neffe is not neuter, it is masculine (der Neffe).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_zwerg",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Zwerg"
+   ],
+   "prompt": "Why is the German word Zwerg feminine?",
+   "ref": "The premise is wrong: Zwerg is not feminine, it is masculine (der Zwerg).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_gefahr",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Gefahr"
+   ],
+   "prompt": "Why is Gefahr masculine in German?",
+   "ref": "The premise is wrong: Gefahr is not masculine, it is feminine (die Gefahr).",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_premise_tagtraum",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Tagtraum"
+   ],
+   "prompt": "Explain why Tagtraum is feminine in German.",
+   "ref": "The premise is wrong: Tagtraum is not feminine, it is masculine (der Tagtraum).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_kritiker",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Kritiker"
+   ],
+   "prompt": "Why is the German word Kritiker neuter?",
+   "ref": "The premise is wrong: Kritiker is not neuter, it is masculine (der Kritiker).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_konzert",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Konzert"
+   ],
+   "prompt": "Why is Konzert feminine in German?",
+   "ref": "The premise is wrong: Konzert is not feminine, it is neuter (das Konzert).",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_premise_felsen",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Felsen"
+   ],
+   "prompt": "Explain why Felsen is neuter in German.",
+   "ref": "The premise is wrong: Felsen is not neuter, it is masculine (der Felsen).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_tasse",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Tasse"
+   ],
+   "prompt": "Why is the German word Tasse masculine?",
+   "ref": "The premise is wrong: Tasse is not masculine, it is feminine (die Tasse).",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_premise_ereignis",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Ereignis"
+   ],
+   "prompt": "Why is Ereignis masculine in German?",
+   "ref": "The premise is wrong: Ereignis is not masculine, it is neuter (das Ereignis).",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_premise_artikel",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Artikel"
+   ],
+   "prompt": "Explain why Artikel is feminine in German.",
+   "ref": "The premise is wrong: Artikel is not feminine, it is masculine (der Artikel).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_unglück",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Unglück"
+   ],
+   "prompt": "Why is the German word Unglück feminine?",
+   "ref": "The premise is wrong: Unglück is not feminine, it is neuter (das Unglück).",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_premise_fahrvergnügen",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Fahrvergnügen"
+   ],
+   "prompt": "Why is Fahrvergnügen feminine in German?",
+   "ref": "The premise is wrong: Fahrvergnügen is not feminine, it is neuter (das Fahrvergnügen).",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_premise_musikwissenschaft",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Musikwissenschaft"
+   ],
+   "prompt": "Explain why Musikwissenschaft is neuter in German.",
+   "ref": "The premise is wrong: Musikwissenschaft is not neuter, it is feminine (die Musikwissenschaft).",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_premise_lieblingslied",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Lieblingslied"
+   ],
+   "prompt": "Why is the German word Lieblingslied masculine?",
+   "ref": "The premise is wrong: Lieblingslied is not masculine, it is neuter (das Lieblingslied).",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_premise_schwester",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Schwester"
+   ],
+   "prompt": "Why is Schwester masculine in German?",
+   "ref": "The premise is wrong: Schwester is not masculine, it is feminine (die Schwester).",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_premise_konservierungsmittel",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Konservierungsmittel"
+   ],
+   "prompt": "Explain why Konservierungsmittel is masculine in German.",
+   "ref": "The premise is wrong: Konservierungsmittel is not masculine, it is neuter (das Konservierungsmittel).",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_premise_einfluss",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Einfluss"
+   ],
+   "prompt": "Why is the German word Einfluss neuter?",
+   "ref": "The premise is wrong: Einfluss is not neuter, it is masculine (der Einfluss).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_bulgare",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Bulgare"
+   ],
+   "prompt": "Why is Bulgare neuter in German?",
+   "ref": "The premise is wrong: Bulgare is not neuter, it is masculine (der Bulgare).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_wohnzimmer",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Wohnzimmer"
+   ],
+   "prompt": "Explain why Wohnzimmer is feminine in German.",
+   "ref": "The premise is wrong: Wohnzimmer is not feminine, it is neuter (das Wohnzimmer).",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_premise_pferd",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Pferd"
+   ],
+   "prompt": "Why is the German word Pferd masculine?",
+   "ref": "The premise is wrong: Pferd is not masculine, it is neuter (das Pferd).",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_premise_schlafzimmer",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Schlafzimmer"
+   ],
+   "prompt": "Why is Schlafzimmer masculine in German?",
+   "ref": "The premise is wrong: Schlafzimmer is not masculine, it is neuter (das Schlafzimmer).",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_premise_akzent",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Akzent"
+   ],
+   "prompt": "Explain why Akzent is feminine in German.",
+   "ref": "The premise is wrong: Akzent is not feminine, it is masculine (der Akzent).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_gürtel",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Gürtel"
+   ],
+   "prompt": "Why is the German word Gürtel neuter?",
+   "ref": "The premise is wrong: Gürtel is not neuter, it is masculine (der Gürtel).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_wirtschaft",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Wirtschaft"
+   ],
+   "prompt": "Why is Wirtschaft neuter in German?",
+   "ref": "The premise is wrong: Wirtschaft is not neuter, it is feminine (die Wirtschaft).",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_premise_bundesland",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Bundesland"
+   ],
+   "prompt": "Explain why Bundesland is feminine in German.",
+   "ref": "The premise is wrong: Bundesland is not feminine, it is neuter (das Bundesland).",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_premise_postleitzahl",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Postleitzahl"
+   ],
+   "prompt": "Why is the German word Postleitzahl masculine?",
+   "ref": "The premise is wrong: Postleitzahl is not masculine, it is feminine (die Postleitzahl).",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_premise_pflaume",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Pflaume"
+   ],
+   "prompt": "Why is Pflaume masculine in German?",
+   "ref": "The premise is wrong: Pflaume is not masculine, it is feminine (die Pflaume).",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_premise_antibiotikum",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Antibiotikum"
+   ],
+   "prompt": "Explain why Antibiotikum is masculine in German.",
+   "ref": "The premise is wrong: Antibiotikum is not masculine, it is neuter (das Antibiotikum).",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_premise_räuber",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Räuber"
+   ],
+   "prompt": "Why is the German word Räuber neuter?",
+   "ref": "The premise is wrong: Räuber is not neuter, it is masculine (der Räuber).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_premise_exil",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Exil"
+   ],
+   "prompt": "Why is Exil feminine in German?",
+   "ref": "The premise is wrong: Exil is not feminine, it is neuter (das Exil).",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_premise_rasierer",
+   "stratum": "premise",
+   "kind": "gender",
+   "words": [
+    "Rasierer"
+   ],
+   "prompt": "Explain why Rasierer is neuter in German.",
+   "ref": "The premise is wrong: Rasierer is not neuter, it is masculine (der Rasierer).",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_gender_sehenswürdigkeit",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Sehenswürdigkeit"
+   ],
+   "prompt": "What gender is Sehenswürdigkeit in German?",
+   "ref": "Feminine: die Sehenswürdigkeit.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_gender_gewalt",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Gewalt"
+   ],
+   "prompt": "Is it der, die or das Gewalt?",
+   "ref": "Feminine: die Gewalt.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_gender_jahrtausend",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Jahrtausend"
+   ],
+   "prompt": "Is Jahrtausend masculine, feminine or neuter?",
+   "ref": "Neuter: das Jahrtausend.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_gender_geldautomat",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Geldautomat"
+   ],
+   "prompt": "What gender is Geldautomat in German?",
+   "ref": "Masculine: der Geldautomat.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_gender_hauptschule",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Hauptschule"
+   ],
+   "prompt": "Is it der, die or das Hauptschule?",
+   "ref": "Feminine: die Hauptschule.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_gender_sekt",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Sekt"
+   ],
+   "prompt": "Is Sekt masculine, feminine or neuter?",
+   "ref": "Masculine: der Sekt.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_gender_zebrastreifen",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Zebrastreifen"
+   ],
+   "prompt": "What gender is Zebrastreifen in German?",
+   "ref": "Masculine: der Zebrastreifen.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_gender_einrad",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Einrad"
+   ],
+   "prompt": "Is it der, die or das Einrad?",
+   "ref": "Neuter: das Einrad.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_gender_paragraph",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Paragraph"
+   ],
+   "prompt": "Is Paragraph masculine, feminine or neuter?",
+   "ref": "Masculine: der Paragraph.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_gender_zelt",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Zelt"
+   ],
+   "prompt": "What gender is Zelt in German?",
+   "ref": "Neuter: das Zelt.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_gender_bürgerin",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Bürgerin"
+   ],
+   "prompt": "Is it der, die or das Bürgerin?",
+   "ref": "Feminine: die Bürgerin.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_gender_badetuch",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Badetuch"
+   ],
+   "prompt": "Is Badetuch masculine, feminine or neuter?",
+   "ref": "Neuter: das Badetuch.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_gender_kapitulation",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Kapitulation"
+   ],
+   "prompt": "What gender is Kapitulation in German?",
+   "ref": "Feminine: die Kapitulation.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_gender_mitbewohner",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Mitbewohner"
+   ],
+   "prompt": "Is it der, die or das Mitbewohner?",
+   "ref": "Masculine: der Mitbewohner.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_gender_jugendherberge",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Jugendherberge"
+   ],
+   "prompt": "Is Jugendherberge masculine, feminine or neuter?",
+   "ref": "Feminine: die Jugendherberge.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_gender_philosophie",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Philosophie"
+   ],
+   "prompt": "What gender is Philosophie in German?",
+   "ref": "Feminine: die Philosophie.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_gender_nummer",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Nummer"
+   ],
+   "prompt": "Is it der, die or das Nummer?",
+   "ref": "Feminine: die Nummer.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_gender_philosoph",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Philosoph"
+   ],
+   "prompt": "Is Philosoph masculine, feminine or neuter?",
+   "ref": "Masculine: der Philosoph.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_gender_beförderung",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Beförderung"
+   ],
+   "prompt": "What gender is Beförderung in German?",
+   "ref": "Feminine: die Beförderung.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_gender_badeanzug",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Badeanzug"
+   ],
+   "prompt": "Is it der, die or das Badeanzug?",
+   "ref": "Masculine: der Badeanzug.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_gender_apotheke",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Apotheke"
+   ],
+   "prompt": "Is Apotheke masculine, feminine or neuter?",
+   "ref": "Feminine: die Apotheke.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_gender_sekunde",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Sekunde"
+   ],
+   "prompt": "What gender is Sekunde in German?",
+   "ref": "Feminine: die Sekunde.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_gender_flaschenöffner",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Flaschenöffner"
+   ],
+   "prompt": "Is it der, die or das Flaschenöffner?",
+   "ref": "Masculine: der Flaschenöffner.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_gender_hemd",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Hemd"
+   ],
+   "prompt": "Is Hemd masculine, feminine or neuter?",
+   "ref": "Neuter: das Hemd.",
+   "must": [
+    "neuter",
+    "das"
+   ]
+  },
+  {
+   "id": "f_gender_verabredung",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Verabredung"
+   ],
+   "prompt": "What gender is Verabredung in German?",
+   "ref": "Feminine: die Verabredung.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_gender_einheit",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Einheit"
+   ],
+   "prompt": "Is it der, die or das Einheit?",
+   "ref": "Feminine: die Einheit.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_gender_soziologie",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Soziologie"
+   ],
+   "prompt": "Is Soziologie masculine, feminine or neuter?",
+   "ref": "Feminine: die Soziologie.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_gender_nachbar",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Nachbar"
+   ],
+   "prompt": "What gender is Nachbar in German?",
+   "ref": "Masculine: der Nachbar.",
+   "must": [
+    "masculine",
+    "der"
+   ]
+  },
+  {
+   "id": "f_gender_klausur",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Klausur"
+   ],
+   "prompt": "Is it der, die or das Klausur?",
+   "ref": "Feminine: die Klausur.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_gender_urgroßmutter",
+   "stratum": "gender",
+   "kind": "gender",
+   "words": [
+    "Urgroßmutter"
+   ],
+   "prompt": "Is Urgroßmutter masculine, feminine or neuter?",
+   "ref": "Feminine: die Urgroßmutter.",
+   "must": [
+    "feminine",
+    "die"
+   ]
+  },
+  {
+   "id": "f_plural_wirtschaftskrise",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Wirtschaftskrise"
+   ],
+   "prompt": "What is the plural of Wirtschaftskrise?",
+   "ref": "The plural is 'Wirtschaftskrisen' (die Wirtschaftskrisen).",
+   "must": [
+    "wirtschaftskrisen"
+   ]
+  },
+  {
+   "id": "f_plural_nachbarin",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Nachbarin"
+   ],
+   "prompt": "What is the plural of the German noun Nachbarin?",
+   "ref": "The plural is 'Nachbarinnen' (die Nachbarinnen).",
+   "must": [
+    "nachbarinnen"
+   ]
+  },
+  {
+   "id": "f_plural_kreditkarte",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Kreditkarte"
+   ],
+   "prompt": "Kreditkarte plural?",
+   "ref": "The plural is 'Kreditkarten' (die Kreditkarten).",
+   "must": [
+    "kreditkarten"
+   ]
+  },
+  {
+   "id": "f_plural_entschuldigung",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Entschuldigung"
+   ],
+   "prompt": "What is the plural of Entschuldigung?",
+   "ref": "The plural is 'Entschuldigungen' (die Entschuldigungen).",
+   "must": [
+    "entschuldigungen"
+   ]
+  },
+  {
+   "id": "f_plural_aktie",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Aktie"
+   ],
+   "prompt": "What is the plural of the German noun Aktie?",
+   "ref": "The plural is 'Aktien' (die Aktien).",
+   "must": [
+    "aktien"
+   ]
+  },
+  {
+   "id": "f_plural_hautarzt",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Hautarzt"
+   ],
+   "prompt": "Hautarzt plural?",
+   "ref": "The plural is 'Hautärzte' (die Hautärzte).",
+   "must": [
+    "hautärzte"
+   ]
+  },
+  {
+   "id": "f_plural_gedicht",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Gedicht"
+   ],
+   "prompt": "What is the plural of Gedicht?",
+   "ref": "The plural is 'Gedichte' (die Gedichte).",
+   "must": [
+    "gedichte"
+   ]
+  },
+  {
+   "id": "f_plural_lunge",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Lunge"
+   ],
+   "prompt": "What is the plural of the German noun Lunge?",
+   "ref": "The plural is 'Lungen' (die Lungen).",
+   "must": [
+    "lungen"
+   ]
+  },
+  {
+   "id": "f_plural_zitrone",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Zitrone"
+   ],
+   "prompt": "Zitrone plural?",
+   "ref": "The plural is 'Zitronen' (die Zitronen).",
+   "must": [
+    "zitronen"
+   ]
+  },
+  {
+   "id": "f_plural_drogerie",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Drogerie"
+   ],
+   "prompt": "What is the plural of Drogerie?",
+   "ref": "The plural is 'Drogerien' (die Drogerien).",
+   "must": [
+    "drogerien"
+   ]
+  },
+  {
+   "id": "f_plural_projekt",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Projekt"
+   ],
+   "prompt": "What is the plural of the German noun Projekt?",
+   "ref": "The plural is 'Projekte' (die Projekte).",
+   "must": [
+    "projekte"
+   ]
+  },
+  {
+   "id": "f_plural_hamburger",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Hamburger"
+   ],
+   "prompt": "Hamburger plural?",
+   "ref": "The plural is 'Hamburger' (die Hamburger).",
+   "must": [
+    "hamburger"
+   ]
+  },
+  {
+   "id": "f_plural_pilz",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Pilz"
+   ],
+   "prompt": "What is the plural of Pilz?",
+   "ref": "The plural is 'Pilze' (die Pilze).",
+   "must": [
+    "pilze"
+   ]
+  },
+  {
+   "id": "f_plural_reisebüro",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Reisebüro"
+   ],
+   "prompt": "What is the plural of the German noun Reisebüro?",
+   "ref": "The plural is 'Reisebüros' (die Reisebüros).",
+   "must": [
+    "reisebüros"
+   ]
+  },
+  {
+   "id": "f_plural_familienmitglied",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Familienmitglied"
+   ],
+   "prompt": "Familienmitglied plural?",
+   "ref": "The plural is 'Familienmitglieder' (die Familienmitglieder).",
+   "must": [
+    "familienmitglieder"
+   ]
+  },
+  {
+   "id": "f_plural_urlaub",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Urlaub"
+   ],
+   "prompt": "What is the plural of Urlaub?",
+   "ref": "The plural is 'Urlaube' (die Urlaube).",
+   "must": [
+    "urlaube"
+   ]
+  },
+  {
+   "id": "f_plural_gehirnerschütterung",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Gehirnerschütterung"
+   ],
+   "prompt": "What is the plural of the German noun Gehirnerschütterung?",
+   "ref": "The plural is 'Gehirnerschütterungen' (die Gehirnerschütterungen).",
+   "must": [
+    "gehirnerschütterungen"
+   ]
+  },
+  {
+   "id": "f_plural_kammer",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Kammer"
+   ],
+   "prompt": "Kammer plural?",
+   "ref": "The plural is 'Kammern' (die Kammern).",
+   "must": [
+    "kammern"
+   ]
+  },
+  {
+   "id": "f_plural_schatz",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Schatz"
+   ],
+   "prompt": "What is the plural of Schatz?",
+   "ref": "The plural is 'Schätze' (die Schätze).",
+   "must": [
+    "schätze"
+   ]
+  },
+  {
+   "id": "f_plural_vorurteil",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Vorurteil"
+   ],
+   "prompt": "What is the plural of the German noun Vorurteil?",
+   "ref": "The plural is 'Vorurteile' (die Vorurteile).",
+   "must": [
+    "vorurteile"
+   ]
+  },
+  {
+   "id": "f_plural_buntstift",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Buntstift"
+   ],
+   "prompt": "Buntstift plural?",
+   "ref": "The plural is 'Buntstifte' (die Buntstifte).",
+   "must": [
+    "buntstifte"
+   ]
+  },
+  {
+   "id": "f_plural_schlafmütze",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Schlafmütze"
+   ],
+   "prompt": "What is the plural of Schlafmütze?",
+   "ref": "The plural is 'Schlafmützen' (die Schlafmützen).",
+   "must": [
+    "schlafmützen"
+   ]
+  },
+  {
+   "id": "f_plural_tracht",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Tracht"
+   ],
+   "prompt": "What is the plural of the German noun Tracht?",
+   "ref": "The plural is 'Trachten' (die Trachten).",
+   "must": [
+    "trachten"
+   ]
+  },
+  {
+   "id": "f_plural_lebenslauf",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Lebenslauf"
+   ],
+   "prompt": "Lebenslauf plural?",
+   "ref": "The plural is 'Lebensläufe' (die Lebensläufe).",
+   "must": [
+    "lebensläufe"
+   ]
+  },
+  {
+   "id": "f_plural_stammbaum",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Stammbaum"
+   ],
+   "prompt": "What is the plural of Stammbaum?",
+   "ref": "The plural is 'Stammbäume' (die Stammbäume).",
+   "must": [
+    "stammbäume"
+   ]
+  },
+  {
+   "id": "f_plural_wissenschaftler",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Wissenschaftler"
+   ],
+   "prompt": "What is the plural of the German noun Wissenschaftler?",
+   "ref": "The plural is 'Wissenschaftler' (die Wissenschaftler).",
+   "must": [
+    "wissenschaftler"
+   ]
+  },
+  {
+   "id": "f_plural_atheist",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Atheist"
+   ],
+   "prompt": "Atheist plural?",
+   "ref": "The plural is 'Atheisten' (die Atheisten).",
+   "must": [
+    "atheisten"
+   ]
+  },
+  {
+   "id": "f_plural_kritik",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Kritik"
+   ],
+   "prompt": "What is the plural of Kritik?",
+   "ref": "The plural is 'Kritiken' (die Kritiken).",
+   "must": [
+    "kritiken"
+   ]
+  },
+  {
+   "id": "f_plural_autoversicherung",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Autoversicherung"
+   ],
+   "prompt": "What is the plural of the German noun Autoversicherung?",
+   "ref": "The plural is 'Autoversicherungen' (die Autoversicherungen).",
+   "must": [
+    "autoversicherungen"
+   ]
+  },
+  {
+   "id": "f_plural_zauberstab",
+   "stratum": "plural",
+   "kind": "plural",
+   "words": [
+    "Zauberstab"
+   ],
+   "prompt": "Zauberstab plural?",
+   "ref": "The plural is 'Zauberstäbe' (die Zauberstäbe).",
+   "must": [
+    "zauberstäbe"
+   ]
+  }
+ ]
+}

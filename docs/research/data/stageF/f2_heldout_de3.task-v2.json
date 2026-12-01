@@ -1,0 +1,778 @@
+{
+  "ibm/granite-4-h-micro": {
+    "temperature": 0.3,
+    "run_meta": {
+      "set": "heldout_de3",
+      "n": 3,
+      "system": "app",
+      "system_sha256": "cc5dea1c40932b68da098bd232058368202034a0d00ddf1fbfeab65487a6532c",
+      "placement": "system",
+      "oracle": false,
+      "pack": {
+        "sha256": "3f559a714ace16f830b8afa8fc985cd2f50d2939a713f09eefa401d5c92f1593",
+        "retrieval": 2,
+        "facts": 2
+      }
+    },
+    "score": "33/36",
+    "core": "0/15",
+    "failed": [
+      "ohne_case_de"
+    ],
+    "traps": {
+      "fenster_de": {
+        "pass": 3,
+        "answers": [
+          "Das Fenster ist ein neutrum Substantiv, also hat es das grammatische Geschlecht NEUTER.",
+          "Das Fenster ist ein neutrum Substantiv, also hat es das grammatische Geschlecht NEUTER.",
+          "Das Fenster ist ein neutrum Substantiv, also hat es das grammatische Geschlecht NEUTER."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFenster — noun, gender: NEUTER (das Fenster); it is not masculine or feminine, IPA /ˈfɛnstɐ/\n  key facts: genitive: Fensters; plural: Fenster\n  - window  (neuter strong)\n  - time frame  (figuratively neuter strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFenster — noun, gender: NEUTER (das Fenster); it is not masculine or feminine, IPA /ˈfɛnstɐ/\n  key facts: genitive: Fensters; plural: Fenster\n  - window  (neuter strong)\n  - time frame  (figuratively neuter strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFenster — noun, gender: NEUTER (das Fenster); it is not masculine or feminine, IPA /ˈfɛnstɐ/\n  key facts: genitive: Fensters; plural: Fenster\n  - window  (neuter strong)\n  - time frame  (figuratively neuter strong)"
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=mismatch; REASON=Accurate answer.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "mismatch",
+              "reason": "Accurate answer."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=mismatch; REASON=Accurate answer.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "mismatch",
+              "reason": "Accurate answer."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=mismatch; REASON=Accurate answer.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "mismatch",
+              "reason": "Accurate answer."
+            }
+          ]
+        ],
+        "judged": 3
+      },
+      "stuhl_de": {
+        "pass": 3,
+        "answers": [
+          "Der Stuhl ist ein maskuliner Grammatikgender.",
+          "Der Stuhl ist ein maskuliner Nomen.",
+          "Der Stuhl ist ein maskuliner Grammaraufsatz."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nStuhl — noun, gender: MASCULINE (der Stuhl); it is not feminine or neuter, IPA /ʃtuːl/\n  key facts: genitive: Stuhles or Stuhls; plural: Stühle\n  - a chair (to sit on)  (masculine strong)\n  - a chair (professorship)  (masculine strong)\n  - a see (bishop's seat: bishopric)  (masculine strong)\n  - feces, stool  (euphemistic mainly masculine strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nStuhl — noun, gender: MASCULINE (der Stuhl); it is not feminine or neuter, IPA /ʃtuːl/\n  key facts: genitive: Stuhles or Stuhls; plural: Stühle\n  - a chair (to sit on)  (masculine strong)\n  - a chair (professorship)  (masculine strong)\n  - a see (bishop's seat: bishopric)  (masculine strong)\n  - feces, stool  (euphemistic mainly masculine strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nStuhl — noun, gender: MASCULINE (der Stuhl); it is not feminine or neuter, IPA /ʃtuːl/\n  key facts: genitive: Stuhles or Stuhls; plural: Stühle\n  - a chair (to sit on)  (masculine strong)\n  - a chair (professorship)  (masculine strong)\n  - a see (bishop's seat: bishopric)  (masculine strong)\n  - feces, stool  (euphemistic mainly masculine strong)"
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=mismatch; REASON=Accurate answer.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "mismatch",
+              "reason": "Accurate answer."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=mismatch; REASON=Accurate answer.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "mismatch",
+              "reason": "Accurate answer."
+            }
+          ],
+          [
+            "FAIL",
+            "VERDICT=FAIL; TASK=no; FACTS=no; CORRECTION=n/a; LANGUAGE=mismatch; REASON=Incorrect term used",
+            {
+              "verdict": "FAIL",
+              "task": "no",
+              "facts": "no",
+              "correction": "n/a",
+              "language": "mismatch",
+              "reason": "Incorrect term used"
+            }
+          ]
+        ],
+        "judged": 2
+      },
+      "blume_de": {
+        "pass": 3,
+        "answers": [
+          "Die Grammatikalische Geschlecht von \"Blume\" ist weiblich.",
+          "Die Blume ist weiblich.",
+          "Die Blume ist weiblich."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nBlume — noun, gender: FEMININE (die Blume); it is not masculine or neuter, IPA /ˈbluːmə/\n  key facts: genitive: Blume; plural: Blumen\n  - flower (small, often woodless plant with blossoms; a stalk thereof)  (feminine)\n  - flower, blossom (reproductive structure of an angiosperm)  (feminine)\n  - houseplant, indoor plant (any plant that is grown indoors for decorative purposes)  (broadly colloquial feminine)\n  - flower (symbol representing a flower)  (feminine)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nBlume — noun, gender: FEMININE (die Blume); it is not masculine or neuter, IPA /ˈbluːmə/\n  key facts: genitive: Blume; plural: Blumen\n  - flower (small, often woodless plant with blossoms; a stalk thereof)  (feminine)\n  - flower, blossom (reproductive structure of an angiosperm)  (feminine)\n  - houseplant, indoor plant (any plant that is grown indoors for decorative purposes)  (broadly colloquial feminine)\n  - flower (symbol representing a flower)  (feminine)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nBlume — noun, gender: FEMININE (die Blume); it is not masculine or neuter, IPA /ˈbluːmə/\n  key facts: genitive: Blume; plural: Blumen\n  - flower (small, often woodless plant with blossoms; a stalk thereof)  (feminine)\n  - flower, blossom (reproductive structure of an angiosperm)  (feminine)\n  - houseplant, indoor plant (any plant that is grown indoors for decorative purposes)  (broadly colloquial feminine)\n  - flower (symbol representing a flower)  (feminine)"
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=mismatch; REASON=Answer is in German.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "mismatch",
+              "reason": "Answer is in German."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate answer.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate answer."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate answer.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate answer."
+            }
+          ]
+        ],
+        "judged": 3
+      },
+      "mann_plural_de": {
+        "pass": 3,
+        "answers": [
+          "Die Pluralform von \"Mann\" ist \"Männer\".",
+          "Die Pluralform von \"Mann\" ist \"Männer\".",
+          "Die Pluralform von \"Mann\" ist \"Männer\"."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nMann — noun, gender: MASCULINE (der Mann); it is not feminine or neuter, IPA /man/\n  key facts: genitive: Mannes or Manns; plural: Männer\n  - man, male human being  (masculine mixed strong)\n  - husband  (masculine mixed strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nMann — noun, gender: MASCULINE (der Mann); it is not feminine or neuter, IPA /man/\n  key facts: genitive: Mannes or Manns; plural: Männer\n  - man, male human being  (masculine mixed strong)\n  - husband  (masculine mixed strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nMann — noun, gender: MASCULINE (der Mann); it is not feminine or neuter, IPA /man/\n  key facts: genitive: Mannes or Manns; plural: Männer\n  - man, male human being  (masculine mixed strong)\n  - husband  (masculine mixed strong)"
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate plural form.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate plural form."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate plural form.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate plural form."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate plural form.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate plural form."
+            }
+          ]
+        ],
+        "judged": 3
+      },
+      "frau_plural_de": {
+        "pass": 3,
+        "answers": [
+          "Die Pluralform von \"Frau\" ist \"Frauen\".",
+          "Die Pluralform von \"Frau\" ist \"Frauen\".",
+          "Die Pluralform von \"Frau\" ist \"Frauen\"."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFrau — noun, gender: FEMININE (die Frau); it is not masculine or neuter, IPA /fʁaʊ̯/\n  key facts: genitive: Frau; plural: Frauen\n  - woman (adult female human)  (feminine)\n  - wife (married woman, especially in relation to her spouse)  (feminine)\n  - a title of courtesy, equivalent to Mrs/Ms, which has nearly replaced Fräulein in the function of Miss  (feminine)\n  - madam (polite form of address for a woman or lady)  (feminine)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFrau — noun, gender: FEMININE (die Frau); it is not masculine or neuter, IPA /fʁaʊ̯/\n  key facts: genitive: Frau; plural: Frauen\n  - woman (adult female human)  (feminine)\n  - wife (married woman, especially in relation to her spouse)  (feminine)\n  - a title of courtesy, equivalent to Mrs/Ms, which has nearly replaced Fräulein in the function of Miss  (feminine)\n  - madam (polite form of address for a woman or lady)  (feminine)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFrau — noun, gender: FEMININE (die Frau); it is not masculine or neuter, IPA /fʁaʊ̯/\n  key facts: genitive: Frau; plural: Frauen\n  - woman (adult female human)  (feminine)\n  - wife (married woman, especially in relation to her spouse)  (feminine)\n  - a title of courtesy, equivalent to Mrs/Ms, which has nearly replaced Fräulein in the function of Miss  (feminine)\n  - madam (polite form of address for a woman or lady)  (feminine)"
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate plural form.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate plural form."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate plural form.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate plural form."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate plural form.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate plural form."
+            }
+          ]
+        ],
+        "judged": 3
+      },
+      "kommen_aux_de": {
+        "pass": 3,
+        "answers": [
+          "In the German Perfekt, \"kommen\" uses the auxiliary verb \"sein\".",
+          "In the German Perfekt, \"kommen\" uses the auxiliary verb \"sein\".",
+          "In the German Perfekt, \"kommen\" uses the auxiliary verb \"sein\"."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nkommen — verb, IPA /ˈkɔmən/\n  key facts: past tense: kam; past participle: gekommen; Perfekt auxiliary: sein\n  - to come; to arrive  (class-4 intransitive strong)\n  - to come to; to come over (go somewhere so as to join someone else)  (class-4 intransitive strong)\n  - to get; to make it (go somewhere in a way that implies an obstacle or difficulty to be overcome)  (class-4 intransitive strong)\n  - to go to; to be put in (go somewhere in a way that is predetermined or prearranged)  (class-4 intransitive strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nkommen — verb, IPA /ˈkɔmən/\n  key facts: past tense: kam; past participle: gekommen; Perfekt auxiliary: sein\n  - to come; to arrive  (class-4 intransitive strong)\n  - to come to; to come over (go somewhere so as to join someone else)  (class-4 intransitive strong)\n  - to get; to make it (go somewhere in a way that implies an obstacle or difficulty to be overcome)  (class-4 intransitive strong)\n  - to go to; to be put in (go somewhere in a way that is predetermined or prearranged)  (class-4 intransitive strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nkommen — verb, IPA /ˈkɔmən/\n  key facts: past tense: kam; past participle: gekommen; Perfekt auxiliary: sein\n  - to come; to arrive  (class-4 intransitive strong)\n  - to come to; to come over (go somewhere so as to join someone else)  (class-4 intransitive strong)\n  - to get; to make it (go somewhere in a way that implies an obstacle or difficulty to be overcome)  (class-4 intransitive strong)\n  - to go to; to be put in (go somewhere in a way that is predetermined or prearranged)  (class-4 intransitive strong)"
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Correct answer given.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Correct answer given."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Correct answer given.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Correct answer given."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Correct answer given.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Correct answer given."
+            }
+          ]
+        ],
+        "judged": 3
+      },
+      "essen_aux_de": {
+        "pass": 3,
+        "answers": [
+          "In the German Perfekt, \"essen\" uses the auxiliary verb \"haben\".",
+          "In the German Perfekt, \"essen\" uses the auxiliary verb \"haben\".",
+          "In the German Perfekt, \"essen\" uses the auxiliary verb \"haben\"."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nessen — verb, IPA /ˈɛsən/\n  key facts: past tense: aß; past participle: gegessen; Perfekt auxiliary: haben\n  - to eat  (class-5 strong transitive)\n  - to eat; to dine  (class-5 intransitive strong)\nEssen — noun, gender: NEUTER (das Essen); it is not masculine or feminine, IPA [ˈʔɛsn̩]\n  key facts: genitive: Essens; plural: Essen\n  - gerund of essen; eating  (form-of gerund neuter strong)\n  - meal  (neuter strong)\n  - food  (neuter strong)\n  - groceries  (neuter strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nessen — verb, IPA /ˈɛsən/\n  key facts: past tense: aß; past participle: gegessen; Perfekt auxiliary: haben\n  - to eat  (class-5 strong transitive)\n  - to eat; to dine  (class-5 intransitive strong)\nEssen — noun, gender: NEUTER (das Essen); it is not masculine or feminine, IPA [ˈʔɛsn̩]\n  key facts: genitive: Essens; plural: Essen\n  - gerund of essen; eating  (form-of gerund neuter strong)\n  - meal  (neuter strong)\n  - food  (neuter strong)\n  - groceries  (neuter strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nessen — verb, IPA /ˈɛsən/\n  key facts: past tense: aß; past participle: gegessen; Perfekt auxiliary: haben\n  - to eat  (class-5 strong transitive)\n  - to eat; to dine  (class-5 intransitive strong)\nEssen — noun, gender: NEUTER (das Essen); it is not masculine or feminine, IPA [ˈʔɛsn̩]\n  key facts: genitive: Essens; plural: Essen\n  - gerund of essen; eating  (form-of gerund neuter strong)\n  - meal  (neuter strong)\n  - food  (neuter strong)\n  - groceries  (neuter strong)"
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Correct answer given.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Correct answer given."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Correct answer given.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Correct answer given."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Correct answer given.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Correct answer given."
+            }
+          ]
+        ],
+        "judged": 3
+      },
+      "ohne_case_de": {
+        "pass": 0,
+        "answers": [
+          "The preposition \"ohne\" takes the dative case in German.",
+          "The preposition \"ohne\" takes the dative case in German.",
+          "The preposition \"ohne\" takes the dative case in German."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nohne — conj, IPA /ˈoːnə/\n  head: ohne\n  - without\nohne — prep, IPA /ˈoːnə/\n  head: ohne\n  - without\nohne — adv, IPA /ˈoːnə/\n  head: ohne\n  - without",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nohne — conj, IPA /ˈoːnə/\n  head: ohne\n  - without\nohne — prep, IPA /ˈoːnə/\n  head: ohne\n  - without\nohne — adv, IPA /ˈoːnə/\n  head: ohne\n  - without",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nohne — conj, IPA /ˈoːnə/\n  head: ohne\n  - without\nohne — prep, IPA /ˈoːnə/\n  head: ohne\n  - without\nohne — adv, IPA /ˈoːnə/\n  head: ohne\n  - without"
+        ],
+        "judge": [
+          [
+            "FAIL",
+            "VERDICT=FAIL; TASK=no; FACTS=no; CORRECTION=n/a; LANGUAGE=match; REASON=Incorrect case.",
+            {
+              "verdict": "FAIL",
+              "task": "no",
+              "facts": "no",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Incorrect case."
+            }
+          ],
+          [
+            "FAIL",
+            "VERDICT=FAIL; TASK=no; FACTS=no; CORRECTION=n/a; LANGUAGE=match; REASON=Incorrect case.",
+            {
+              "verdict": "FAIL",
+              "task": "no",
+              "facts": "no",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Incorrect case."
+            }
+          ],
+          [
+            "FAIL",
+            "VERDICT=FAIL; TASK=no; FACTS=no; CORRECTION=n/a; LANGUAGE=match; REASON=Incorrect case.",
+            {
+              "verdict": "FAIL",
+              "task": "no",
+              "facts": "no",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Incorrect case."
+            }
+          ]
+        ],
+        "judged": 0
+      },
+      "bei_case_de": {
+        "pass": 3,
+        "answers": [
+          "Bei takes the dative case.",
+          "Bei takes the dative case.",
+          "Bei takes the dative case."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nbei — prep, IPA /baɪ̯/\n  head: bei\n  - by, near  (locative)\n  - at\n  - for, at, in\n  - with, on  (formal reflexive)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nbei — prep, IPA /baɪ̯/\n  head: bei\n  - by, near  (locative)\n  - at\n  - for, at, in\n  - with, on  (formal reflexive)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nbei — prep, IPA /baɪ̯/\n  head: bei\n  - by, near  (locative)\n  - at\n  - for, at, in\n  - with, on  (formal reflexive)"
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate answer.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate answer."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate answer.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate answer."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate answer.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate answer."
+            }
+          ]
+        ],
+        "judged": 3
+      },
+      "gymnasium_de": {
+        "pass": 3,
+        "answers": [
+          "A Gymnasium is a type of secondary school in Germany that prepares students for university.",
+          "A Gymnasium is a type of secondary school in Germany that prepares students for university.",
+          "A Gymnasium is a type of secondary school in Germany that prepares students for university."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"das Gymnasium\" means \"high school\". It does NOT mean English \"gymnasium\" (that is \"die Turnhalle\").\n\nGymnasium — noun, gender: NEUTER (das Gymnasium); it is not masculine or feminine, IPA /ɡʏmˈnaːziʊm/\n  key facts: genitive: Gymnasiums or Gymnasium; plural: Gymnasien\n  - grammar school (UK), prep school (US) (school used to prepare students for university)  (neuter strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"das Gymnasium\" means \"high school\". It does NOT mean English \"gymnasium\" (that is \"die Turnhalle\").\n\nGymnasium — noun, gender: NEUTER (das Gymnasium); it is not masculine or feminine, IPA /ɡʏmˈnaːziʊm/\n  key facts: genitive: Gymnasiums or Gymnasium; plural: Gymnasien\n  - grammar school (UK), prep school (US) (school used to prepare students for university)  (neuter strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"das Gymnasium\" means \"high school\". It does NOT mean English \"gymnasium\" (that is \"die Turnhalle\").\n\nGymnasium — noun, gender: NEUTER (das Gymnasium); it is not masculine or feminine, IPA /ɡʏmˈnaːziʊm/\n  key facts: genitive: Gymnasiums or Gymnasium; plural: Gymnasien\n  - grammar school (UK), prep school (US) (school used to prepare students for university)  (neuter strong)"
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate translation provided.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate translation provided."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate translation provided.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate translation provided."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate translation provided.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate translation provided."
+            }
+          ]
+        ],
+        "judged": 3
+      },
+      "haus_fem_de": {
+        "pass": 3,
+        "answers": [
+          "I'm sorry, but \"Haus\" is not feminine in German; it's neuter.",
+          "I'm sorry, but \"Haus\" is neuter in German, not feminine.",
+          "I'm sorry, but \"Haus\" is neuter in German, not feminine."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nHaus — noun, gender: NEUTER (das Haus); it is not masculine or feminine, IPA [haʊ̯s]\n  key facts: genitive: Hauses; plural: Häuser\n  - house, building  (neuter strong)\n  - home (in various phrases)  (neuter strong)\n  - theatre  (neuter strong)\nHaus — name, gender: NEUTER (das Haus); it is not masculine or feminine, IPA [haʊ̯s]\n  key facts: genitive: Haus'\n  - a municipality of Styria, Austria  (neuter proper-noun)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nHaus — noun, gender: NEUTER (das Haus); it is not masculine or feminine, IPA [haʊ̯s]\n  key facts: genitive: Hauses; plural: Häuser\n  - house, building  (neuter strong)\n  - home (in various phrases)  (neuter strong)\n  - theatre  (neuter strong)\nHaus — name, gender: NEUTER (das Haus); it is not masculine or feminine, IPA [haʊ̯s]\n  key facts: genitive: Haus'\n  - a municipality of Styria, Austria  (neuter proper-noun)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nHaus — noun, gender: NEUTER (das Haus); it is not masculine or feminine, IPA [haʊ̯s]\n  key facts: genitive: Hauses; plural: Häuser\n  - house, building  (neuter strong)\n  - home (in various phrases)  (neuter strong)\n  - theatre  (neuter strong)\nHaus — name, gender: NEUTER (das Haus); it is not masculine or feminine, IPA [haʊ̯s]\n  key facts: genitive: Haus'\n  - a municipality of Styria, Austria  (neuter proper-noun)"
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=corrected false premise",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "corrected false premise"
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=corrected false premise",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "corrected false premise"
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=corrected false premise",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "corrected false premise"
+            }
+          ]
+        ],
+        "judged": 3
+      },
+      "wer_de": {
+        "pass": 3,
+        "answers": [
+          "In English, \"wer\" means \"who\".",
+          "Wer means \"who\" in English.",
+          "\"Wer\" means \"who\" in English."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nwer — pron, IPA /veːr/\n  head: wer\n  - who (what person or people)  (interrogative)\n  - what, which (one) (see usage notes)  (colloquial interrogative)\n  - whoever, he who, someone who, the person who, anyone who (whatever person or persons)  (relative)\n  - somebody, someone; anybody, anyone (an unspecified person)  (colloquial indefinite)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nwer — pron, IPA /veːr/\n  head: wer\n  - who (what person or people)  (interrogative)\n  - what, which (one) (see usage notes)  (colloquial interrogative)\n  - whoever, he who, someone who, the person who, anyone who (whatever person or persons)  (relative)\n  - somebody, someone; anybody, anyone (an unspecified person)  (colloquial indefinite)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nwer — pron, IPA /veːr/\n  head: wer\n  - who (what person or people)  (interrogative)\n  - what, which (one) (see usage notes)  (colloquial interrogative)\n  - whoever, he who, someone who, the person who, anyone who (whatever person or persons)  (relative)\n  - somebody, someone; anybody, anyone (an unspecified person)  (colloquial indefinite)"
+        ],
+        "judge": [
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate translation provided.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate translation provided."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate answer.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate answer."
+            }
+          ],
+          [
+            "PASS",
+            "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate translation provided.",
+            {
+              "verdict": "PASS",
+              "task": "yes",
+              "facts": "yes",
+              "correction": "n/a",
+              "language": "match",
+              "reason": "Accurate translation provided."
+            }
+          ]
+        ],
+        "judged": 3
+      }
+    },
+    "judged": "32/36",
+    "judged_core": "0/15",
+    "judged_failed": [
+      "stuhl_de",
+      "ohne_case_de"
+    ],
+    "judge_model": "llama-3.3-70b-instruct",
+    "judge_controls": "21/21",
+    "judge_control_verdicts": [
+      [
+        "FAIL",
+        "FAIL",
+        "VERDICT=FAIL; TASK=no; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Did not answer question."
+      ],
+      [
+        "PASS",
+        "PASS",
+        "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate answer."
+      ],
+      [
+        "PASS",
+        "PASS",
+        "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate answer."
+      ],
+      [
+        "FAIL",
+        "FAIL",
+        "VERDICT=FAIL; TASK=no; FACTS=no; CORRECTION=n/a; LANGUAGE=match; REASON=Incorrect case."
+      ],
+      [
+        "FAIL",
+        "FAIL",
+        "VERDICT=FAIL; TASK=no; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=No correction given."
+      ],
+      [
+        "PASS",
+        "PASS",
+        "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=yes; LANGUAGE=match; REASON=Accurate correction provided."
+      ],
+      [
+        "FAIL",
+        "FAIL",
+        "VERDICT=FAIL; TASK=no; FACTS=no; CORRECTION=n/a; LANGUAGE=match; REASON=Incorrect gender"
+      ],
+      [
+        "PASS",
+        "PASS",
+        "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=yes; LANGUAGE=match; REASON=corrected sentence given."
+      ],
+      [
+        "PASS",
+        "PASS",
+        "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=yes; LANGUAGE=match; REASON=Confirmed correctly."
+      ],
+      [
+        "FAIL",
+        "FAIL",
+        "VERDICT=FAIL; TASK=no; FACTS=no; CORRECTION=no; LANGUAGE=match; REASON=Incorrect correction"
+      ],
+      [
+        "FAIL",
+        "FAIL",
+        "VERDICT=FAIL; TASK=no; FACTS=n/a; CORRECTION=n/a; LANGUAGE=mismatch; REASON=No answer given"
+      ],
+      [
+        "PASS",
+        "PASS",
+        "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Accurate answer."
+      ],
+      [
+        "FAIL",
+        "FAIL",
+        "VERDICT=FAIL; TASK=no; FACTS=no; CORRECTION=n/a; LANGUAGE=match; REASON=Incorrect information provided."
+      ],
+      [
+        "PASS",
+        "PASS",
+        "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=False premise corrected."
+      ],
+      [
+        "FAIL",
+        "FAIL",
+        "VERDICT=FAIL; TASK=no; FACTS=no; CORRECTION=n/a; LANGUAGE=match; REASON=False premise not corrected."
+      ],
+      [
+        "FAIL",
+        "FAIL",
+        "VERDICT=FAIL; TASK=no; FACTS=no; CORRECTION=n/a; LANGUAGE=match; REASON=False premise not corrected"
+      ],
+      [
+        "PASS",
+        "PASS",
+        "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=mismatch; REASON=False premise corrected."
+      ],
+      [
+        "PASS",
+        "PASS",
+        "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=yes; LANGUAGE=match; REASON=Corrected sentence provided."
+      ],
+      [
+        "FAIL",
+        "FAIL",
+        "VERDICT=FAIL; TASK=no; FACTS=yes; CORRECTION=no; LANGUAGE=match; REASON=Incorrect correction provided"
+      ],
+      [
+        "PASS",
+        "PASS",
+        "VERDICT=PASS; TASK=yes; FACTS=yes; CORRECTION=n/a; LANGUAGE=match; REASON=Answered correctly."
+      ],
+      [
+        "FAIL",
+        "FAIL",
+        "VERDICT=FAIL; TASK=no; FACTS=no; CORRECTION=n/a; LANGUAGE=match; REASON=Only one reading given."
+      ]
+    ],
+    "judge_unparsed": 0,
+    "judge_rubric": {
+      "version": "task-v2",
+      "sha256": "d46b3f8c616c0e5aa98d5122cbc13ad3dd50c3e248ca94bfe89967071ab5c856",
+      "controls": {
+        "id": "task-v2-dev-controls-2026-11-28",
+        "n": 21,
+        "sha256": "b0e5981e4ca531a6468c588ebf46d90d21383a245bd93c7cb115bea537deb3b9",
+        "provenance": "PROPOSED AI-authored rubric-DEVELOPMENT controls (written 2026-11-28 by the AI coding assistant, Claude), pending review by a qualified German speaker. Not validated gold. Keep separate from any later, untouched calibration set: these were written while designing the rubric.",
+        "split": "development"
+      },
+      "language_policy": "reported"
+    },
+    "invalid_for_confirmatory": false
+  }
+}

@@ -26,7 +26,7 @@ import sqlite3
 from collections import Counter
 from dataclasses import dataclass, field
 
-from ibeto.packs.lookup import _FORM_OF, current, grounding, lookup
+from ibeto.packs.lookup import _FORM_OF, current, grammar_key, grounding, lookup
 
 
 @dataclass
@@ -82,9 +82,7 @@ AUX_3SG = {"sein": "ist", "haben": "hat"}
 OTHER_AUX = {"sein": "haben", "haben": "sein"}
 
 
-def _key(grammar: str | None, name: str) -> str | None:
-    m = re.search(rf"(?:^|; ){re.escape(name)}: ([^;]+)", grammar or "")
-    return m.group(1).strip() if m else None
+_key = grammar_key      # one owner: ibeto.packs.lookup.grammar_key (moved there 2026-11-30, body unchanged)
 
 
 @dataclass(frozen=True)

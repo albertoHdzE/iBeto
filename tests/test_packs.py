@@ -253,6 +253,39 @@ def _golden_v3_prompts() -> list[str]:
     return list(dict.fromkeys(_golden_v2_prompts() + GOLDEN_V3_EXTRA))
 
 
+# Facts style 2 (2026-11-30, IMPLEMENTATION_REPORT.md §20a): the six simulator smoke questions, the
+# probes of the fix experiment, and nouns with two genders (the "X or Y" contrast).
+GOLDEN_F2_EXTRA = [
+    "Is hotel der, die or das in German?", "What is the plural of the German noun Problem?",
+    "Correct my sentence: Ich habe gestern nach Berlin gefahren.", "Why is the German word Kind feminine?",
+    "What does bekommen mean?", "How do you say I am hungry in German?",
+    "Why is the German word Mädchen feminine?", "Why is the German word Haus masculine?",
+    "Correct my sentence: Wir haben letzte Woche nach Wien gefahren.",
+    "Is it der or das Keks?", "What gender is Bonbon in German?",
+]
+
+
+def _golden_f2_prompts() -> list[str]:
+    return list(dict.fromkeys(_golden_v2_prompts() + GOLDEN_F2_EXTRA))
+
+
+# Check "aux" (2026-11-30, IMPLEMENTATION_REPORT.md §22): flagged, skipped (ambiguous verb, mixed participles,
+# a sein form present, haben verbs) and case / punctuation / quoting variants.
+GOLDEN_AUX_EXTRA = [
+    "Correct my sentence: Ich habe heute früh aufgewacht.", "Er hat letztes Jahr gestorben.",
+    'Is this right? "Gestern habe ich, weil es regnete, zu Hause geblieben."', "Wir haben ihm gefolgt.",
+    "Die Kinder haben schnell gewachsen.", "Sie hatten schon gegangen.", "Hast du gut geschlafen?",
+    "Ich habe gegessen und dann nach Hause gegangen.", "Ich bin nach Hause gegangen.", "Ich habe ein Buch gekauft.",
+    "Ich habe Hunger, weil ich spät aufgewacht bin.", "I have a hat, gone with the wind.",
+    "Hat er wirklich gestorben?", "habe ich gestern geblieben", "Bist du gestern gegangen oder hast du gegangen?",
+    "Correct my sentence: Ich habe gestern nach Berlin gefahren.",
+]
+
+
+def _golden_aux_prompts() -> list[str]:
+    return list(dict.fromkeys(_golden_f2_prompts() + GOLDEN_AUX_EXTRA))
+
+
 def test_golden_for_mobile_port():
     import os
 
@@ -261,21 +294,39 @@ def test_golden_for_mobile_port():
     gj, gp = GOLDEN_DIR / "pack_golden.json", GOLDEN_DIR / "pack_golden.sqlite"
     gj2, gp2 = GOLDEN_DIR / "pack_golden_v2.json", GOLDEN_DIR / "pack_golden_v2.sqlite"
     gj3, gp3 = GOLDEN_DIR / "pack_golden_v3.json", GOLDEN_DIR / "pack_golden_v3.sqlite"
+    gj2f, gp2f = GOLDEN_DIR / "pack_golden_v2f2.json", GOLDEN_DIR / "pack_golden_v2f2.sqlite"
+    gj2fa, gp2fa = GOLDEN_DIR / "pack_golden_v2f2aux.json", GOLDEN_DIR / "pack_golden_v2f2aux.sqlite"
     prompts = _golden_prompts()
     if os.environ.get("IBETO_PACK"):
         real = Path(os.environ["IBETO_PACK"]).expanduser()
         GOLDEN_PROMPTS_FILE.write_text(json.dumps(_generate_prompts(real), ensure_ascii=False,
                                                   indent=1) + "\n", encoding="utf-8")
         prompts = _golden_prompts()
-        _extract(real, gp, _golden_v3_prompts())
-        for dst, version in ((gp2, 2), (gp3, 3)):
+        _extract(real, gp, list(dict.fromkeys(_golden_v3_prompts() + GOLDEN_F2_EXTRA + GOLDEN_AUX_EXTRA)))
+        for dst, version, facts, checks in ((gp2, 2, None, None), (gp3, 3, None, None), (gp2f, 2, 2, None),
+                                            (gp2fa, 2, 2, "aux")):
             dst.unlink(missing_ok=True)            # migrate never overwrites
-            migrate(gp, dst, version)
+            migrate(gp, dst, version, facts, checks)
             c = sqlite3.connect(dst)           # the source hash differs per extraction; keep bytes stable
             c.execute("UPDATE meta SET value='fixture' WHERE key='grounding_migrated_from'")
             c.commit()
             c.execute("VACUUM")
             c.close()
+    con2fa = open_pack(str(gp2fa))
+    golden2fa = {"prompts": [{"text": p, "grounding": grounding(con2fa, p)} for p in _golden_aux_prompts()]}
+    if os.environ.get("IBETO_REGEN_GOLDEN"):
+        gj2fa.write_text(json.dumps(golden2fa, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    assert json.loads(con2fa.execute("SELECT value FROM meta WHERE key='grounding'").fetchone()[0])["checks"] == ["aux"]
+    assert json.loads(gj2fa.read_text(encoding="utf-8")) == golden2fa, \
+        "aux-check grounding changed: regenerate the golden (see comment) and update mobile/src/pack.ts"
+    con2f = open_pack(str(gp2f))
+    golden2f = {"prompts": [{"text": p, "grounding": grounding(con2f, p)} for p in _golden_f2_prompts()]}
+    if os.environ.get("IBETO_REGEN_GOLDEN"):
+        gj2f.write_text(json.dumps(golden2f, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    cfg2f = json.loads(con2f.execute("SELECT value FROM meta WHERE key='grounding'").fetchone()[0])
+    assert (cfg2f["retrieval"], cfg2f["facts"], cfg2f["note_k"]) == (2, 2, 0)
+    assert json.loads(gj2f.read_text(encoding="utf-8")) == golden2f, \
+        "facts-2 grounding changed: regenerate the golden (see comment) and update mobile/src/pack.ts"
     con3 = open_pack(str(gp3))
     golden3 = {"prompts": [{"text": p, "grounding": grounding(con3, p)} for p in _golden_v3_prompts()]}
     if os.environ.get("IBETO_REGEN_GOLDEN"):
@@ -474,3 +525,51 @@ def test_v3_homograph_list_and_v2_parameters_are_reproducible():
     assert json.loads(_HOMOGRAPHS.read_text(encoding="utf-8"))["words"] == english_homographs(sqlite3.connect(real))
     stored = sqlite3.connect(v2).execute("SELECT value FROM meta WHERE key='grounding'").fetchone()[0]
     assert json.dumps(grounding_config("de", 2), ensure_ascii=False) == stored
+
+
+def test_facts_style_2_contrast_and_no_notes():
+    """Facts style 2 (§20a): gender written out with its contrast, two-gender nouns name both,
+    and no grammar note is ever sent (note_k 0 used to return up to 3 notes)."""
+    from ibeto.packs.lookup import grounding, notes_for
+    f2 = open_pack(str(GOLDEN_DIR / "pack_golden_v2f2.sqlite"))
+    v2 = open_pack(str(GOLDEN_DIR / "pack_golden_v2.sqlite"))
+    kind = grounding(f2, "Why is the German word Kind feminine?")
+    assert "Kind — noun, gender: NEUTER (das Kind); it is not masculine or feminine" in kind
+    assert "Kind — noun, n (das)" in grounding(v2, "Why is the German word Kind feminine?")
+    assert "gender: MASCULINE or NEUTER (der/das Keks); it is not feminine" in grounding(f2, "Is it der or das Keks?")
+    prompts = _golden_f2_prompts()
+    with_notes = [p for p in prompts if notes_for(v2, p)]
+    assert len(with_notes) >= 50, len(with_notes)        # the v2 twin does send notes for these
+    assert [p for p in prompts if notes_for(f2, p) or "Grammar note" in grounding(f2, p)] == []
+
+
+def test_facts_style_needs_a_known_value():
+    from ibeto.packs.build import grounding_config
+    assert grounding_config("de", 2, 2, "aux") == grounding_config("de", 2, 2) | {"checks": ["aux"]}
+    with pytest.raises(ValueError):
+        grounding_config("de", 2, 2, "nope")
+    assert grounding_config("de", 2, None) == grounding_config("de", 2, 1) == grounding_config("de", 2)
+    assert grounding_config("de", 2, 2) == grounding_config("de", 2) | {"facts": 2, "note_k": 0}
+    with pytest.raises(ValueError):
+        grounding_config("de", 2, 3)
+
+
+def test_aux_check_flags_only_haben_with_sein_only_verbs():
+    """§22 v0: flagged and corrected; everything uncertain is left alone; packs without the check unchanged."""
+    from ibeto.packs.lookup import aux_errors, grounding
+    fa = open_pack(str(GOLDEN_DIR / "pack_golden_v2f2aux.sqlite"))
+    f2 = open_pack(str(GOLDEN_DIR / "pack_golden_v2f2.sqlite"))
+    assert aux_errors(fa, "Correct my sentence: Ich habe heute früh aufgewacht.") == [("aufwachen", "Ich bin heute früh aufgewacht")]
+    assert aux_errors(fa, "Sie hatten schon gegangen.") == [("gehen", "Sie waren schon gegangen")]
+    assert aux_errors(fa, "Hat er wirklich gestorben?") == [("sterben", "Ist er wirklich gestorben")]
+    for ok in ("Ich habe gestern nach Berlin gefahren.",          # haben or sein: v0 gives no verdict
+               "Ich habe gegessen und dann nach Hause gegangen.",  # mixed participles
+               "Ich habe Hunger, weil ich spät aufgewacht bin.",   # a sein form present
+               "Ich habe ein Buch gekauft.", "Hast du gut geschlafen?", "I have a hat, gone with the wind."):
+        assert aux_errors(fa, ok) == [], ok
+    g = grounding(fa, "Er hat letztes Jahr gestorben.")
+    assert g.endswith("Correct sentence: Er ist letztes Jahr gestorben. Tell the learner this result first, "
+                      "then explain it simply in at most two sentences.")
+    assert "Checked by iBeto" not in grounding(f2, "Er hat letztes Jahr gestorben.")
+    flagged = [p for p in _golden_aux_prompts() if "Checked by iBeto" in grounding(fa, p)]
+    assert 6 <= len(flagged) <= 12, flagged

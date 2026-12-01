@@ -1100,3 +1100,306 @@ Not checkable from the artefacts: run-to-run stability (one run per condition) a
 - **iOS:** launch, model load and chat screen verified; no question was typed on iOS (no UI automation tool installed). The Android run covers the same JS code.
 
 **Not ready to deliver:** 3/6 wrong on basic tutoring questions, two of them with the correct fact in hand. Delivery also still needs the product thresholds, a real-phone measurement, and the user's decision on publishing `pack-de-v2`.
+
+### 20a. Independent review of §20 and fix experiment (2026-11-30)
+
+**Reviewer:** fresh instance of the same model (Claude Opus 5.5), `independent-review` skill; same-model, fresh context, so its blind spots are not independent of the author's. Frozen inputs: pack `275a33ca…`, phone GGUF `2516a6a9…`, `mobile/src/{llm,pack}.ts`, `assistant.md`, screenshots, at HEAD 5d716e5.
+
+**Findings, verified by the author by running code:**
+
+| # | Finding | Verdict | Evidence |
+|---|---|---|---|
+| F1 | The phone GGUF (`2516a6a9…`, lmstudio-community) is not the benchmark GGUF (`bcc78b9b…`, `ibeto-ft/granite-h-micro-base-q4km`): same base, quantised separately | CONFIRMED as fact; **not a cause**: with the same inputs, both give the same counts (Q2 7/10, Q3 0/10, Q4 2/10) | `shasum`; fix experiment below |
+| F2 | The Q3/Q4 failures were already in saved desktop results (`haus_fem_de` accepts the premise 3/3; `fahren_aux_de` "haben" 3/3) | CONFIRMED | `stageB/v2_heldout_de{2,3}.json` |
+| F3 | Q2 may be phone-only (set H `h_u_problem_plural` correct 3/3 with the same facts) | **REFUTED** as phone-only: the exact phone input on the desktop gives "den Problemen" 3/10 with the phone GGUF and 3/10 with the benchmark GGUF. Set H's prompts differ in wording and end in "One sentence." (F4) | fix experiment |
+| F4 | Benchmark prompts end in "One sentence." with max_tokens 160; the app sends raw text with n_predict 512 | CONFIRMED (code reading) | `bench_correctness.py:603`, `llm.ts:98` |
+| F5 | Sampler settings other than temperature are not pinned on either side | CONFIRMED; pinned to llama.rn defaults (top_k 40, top_p 0.95, min_p 0.05, repeat 1.0) in the fix experiment | `exp.py` |
+| F6 | Q4 grounding also carries a noisy dative/accusative grammar note (1,446 chars, not just "Kind, n (das)") | CONFIRMED (recomputed 1,446); removing it does not fix Q4 (1/10) | fix experiment |
+| F7 | The simulator driver marks unsent questions "finished" (first Q4 and Q5 screenshots are identical and empty, `7ad0595b`); Q3–Q5 in the repo are retry shots | CONFIRMED | `/tmp/ibeto-sim/` hashes, `drive.py:31` |
+| F8 | `ios_ready.png` shows the pre-fix header, so iOS ran an older JS bundle | UNRESOLVED (not re-checked) | — |
+| F9 | Device-side facts string and op-sqlite FTS ranking never observed | UNRESOLVED | — |
+| F10 | "Unquoted single German word" is too broad; the actual gap is "What does X mean?" / short German "Was bedeutet X?" | UNRESOLVED (not re-run) | — |
+| F11 | Set H judge penalises terse correct answers (7 items) | UNRESOLVED (not re-run) | — |
+
+**Fix experiment** (`docs/research/data/sim_2026-11-30/fix_experiment/`, `exp.py` / `exp_ft1.py`, outputs `out.json` / `out_ft1.json`). Inputs: the exact phone input (app system prompt + `\n\n` + v2 facts from `ibeto.packs.lookup.grounding`, raw user text), LM Studio, temperature 0.3, llama.rn sampler defaults, max_tokens 512, seeds 0–9. Each count is n = 10 at one temperature, scored automatically (Q2: "Probleme" and not "Problemen"; Q3: "bin … gefahren"; Q4: says neuter/not feminine). These are development numbers; small-count differences (for example 7/10 vs 10/10) are not significant.
+
+| Arm | Q2 | Q3 | Q4 |
+|---|---|---|---|
+| phone GGUF, as in app | 7/10 | 0/10 | 2/10 |
+| benchmark GGUF, as in app | 7/10 | 0/10 | 2/10 |
+| phone, grammar note removed | 10/10 | 0/10 | 1/10 |
+| phone, + "check the question against the facts" rule | 4/10 | 0/10 | 3/10 |
+| phone, no note + rule | 8/10 | 0/10 | 0/10 |
+| phone, unambiguous "sein (motion…)" auxiliary fact | — | 1/10 (answer in French) | — |
+| phone, sein fact + no note + rule | — | 0/10 | — |
+| ft1 GGUF, as in app | 10/10 | 0/10 | 10/10 |
+| ft1, grammar note removed | 10/10 | 0/10 | 10/10 |
+
+**Reading (development-grade, n = 10):**
+- **Prompt instructions do not fix this model.** A "check the facts" rule did not help Q4 (3/10) and made Q2 worse (4/10).
+- **False premise (Q4): the fine-tuning track fixes it on these inputs:** ft1 got 10/10, the base model 2/10. ft1 failed its registered success criterion (`ERRATUM_2026-11-28.md` item 8), so this shows the method works, not that ft1 is ready to ship.
+- **Q2:** the unrelated grammar note probably causes the dative-plural answer (no note: 10/10, with note: 7/10). This is weak evidence at n = 10.
+- **Q3 (sentence correction with a wrong auxiliary): nothing tested fixes it.** Not the data fix, not the prompt rule, not ft1 (0/10 each). The model says "correct" to a wrong sentence even when the facts say *sein*. Two things are needed: a sentence-correction training target, and sense-specific auxiliary data from a registered source with a human check.
+- **Quantisation (F1) is ruled out** as a cause of these three failures.
+
+**Fixes proposed (none applied; retrieval changes need a fresh set, §19):**
+1. Only send a grammar note if it mentions the target lemma (or raise `note_min_score`). Check on a fresh set.
+2. Add false-premise and sentence-correction items, including wrong auxiliaries, to the next fine-tune (ft2) data, and evaluate on the phone's GGUF.
+3. Add sense-specific Perfekt auxiliary data from a registered open source, with a human German check.
+4. Extend retrieval to "What does X mean?" / "Was bedeutet X?" (F10). Check on a fresh set.
+5. Process: record the GGUF sha256 in run_meta, pin the full sampler set in `llm.ts` and the benchmark, add a no-suffix app-text variant to the benchmark, fix the driver's "finished" gate (needs a user bubble and a non-empty reply), and add a debug view of the facts string and its sha.
+
+**Human-only items:** native-speaker check of the verdicts and of any auxiliary data, and whether flattened Grimm Grammar tables are fit to send as "verified facts".
+
+**Follow-up (2026-11-30): code-decided verdict (proposal from Gemini), `exp_verdict.py` → `out_verdict.json`.** Same phone GGUF, inputs and scoring as above. The verdict sentence (e.g. "Checked by iBeto: the question's premise is wrong. Kind is … neuter") was **written by hand**, i.e. an oracle. No code produces it yet.
+
+| Arm | Q2 | Q3 | Q4 |
+|---|---|---|---|
+| app as is, temperature 0 | 0/3 | 0/3 | 0/3 |
+| app prompt + facts (no note) + verdict, t 0.3 | 9/10 | 9/10 | 10/10 |
+| app prompt + facts (no note) + verdict, t 0 | 3/3 | 3/3 | 3/3 |
+| one-line tutor prompt + verdict, t 0.3 | 10/10 | 10/10 | 10/10 |
+| one-line tutor prompt + verdict, t 0 | 3/3 | 3/3 | 3/3 |
+
+**Reading:**
+- **Temperature 0 does not fix anything:** greedy decoding gives the wrong answer on all three questions.
+- **Given a correct verdict, the 3-B model relays it 9–10/10,** including Q3, which nothing else fixed.
+- **What this does not show:** whether app code can produce correct verdicts. The automatic scoring checks only the verdict, not the explanations. These still contain errors on inspection: "Kind … childhood", an invented "-ind ending" reason, "You're correct that…", markdown, and a French word.
+- **The open problem moves to verdict code.** Gender and plural premises are dictionary lookups in the pack. Choosing the auxiliary needs the verb's sense or a direct-object check (*ich habe das Auto gefahren* is correct), plus auxiliary data from a registered source.
+
+**Second reviewer report and correction (2026-11-30).** A second fresh-instance reviewer, launched with the frozen brief, reported 451 generations (`/tmp/rev/results.jsonl`, not copied to the repo). Its runs were interrupted twice by the author's `lms unload --all`. Its runner reloaded the model, but those runs were not independent of the author's activity. The author re-ran its key rows with new held-out items (`exp_check2.py` → `out_check2.json`; phone GGUF, n = 10, temperature 0.3, same sampler):
+
+| Item | No facts | Clear auxiliary, no notes | Gender as "NEUTER (das X); it is not masculine or feminine" | Both + no notes |
+|---|---|---|---|---|
+| Q1 Hotel | 7/10 | 10/10 | 10/10 | 10/10 |
+| Q2 Problem plural | 10/10 | 10/10 | 5/10 | 10/10 |
+| Q3 habe … nach Berlin gefahren | 9/10 | 3/10 (5/10 mention *sein*) | 0/10 | 3/10 |
+| Q3b (new) wir haben … nach Wien gefahren | 7/10 | 4/10 | 2/10 | 6/10 |
+| Q3c (new, sentence already correct) ich habe das Auto … gefahren → "correct" | 1/10 | 0/10 | 9/10 | 0/10 |
+| Q4 Kind feminine? | 1/10 | 1/10 | 10/10 | 10/10 |
+| Q4b (new) Mädchen feminine? | 0/10 | 0/10 | 6/10 | 10/10 |
+| Q4c (new) Haus masculine? | 0/10 | 4/10 | 10/10 | 10/10 |
+
+**Corrections to the reading above:**
+- **"Q4 needs fine-tuning" is wrong.** Writing out the gender with an explicit contrast fixes Q4 (10/10) and two new nouns (6–10/10) in the base model, with no fine-tune. Notes are noise: with notes kept, Q2 drops to 5/10.
+- **"Q3: nothing tested fixes it" stands, for a different reason than the reviewer gave.** The reviewer's "no facts 9/10" and "clear auxiliary 10/10" do not hold up:
+  - With no facts, the model says a correct sentence is wrong 9/10 times (Q3c). It flags a mistake whatever the input.
+  - With a fact that does not contain the answer sentence, it gets 3/10. The reviewer's 10/10 used a fact whose example was the answer.
+  - The model does not check sentences: depending on the prompt it accepts everything or flags everything. Sentence correction needs a code-decided verdict (follow-up above) or training.
+- **Scoring:** automatic regexes, spot-read. Q3c was scored strictly: any "mistake/almost/should" counts as wrong. The new items were written by the author after seeing results: development-grade, not a release test.
+
+## 21. Facts style 2 and development set F. Plan declared BEFORE set F is run (2026-11-30)
+
+**Change under test (facts style 2):** the fact block writes gender with an explicit contrast, e.g. `Kind — noun, gender: NEUTER (das Kind); it is not masculine or feminine` instead of `Kind — noun, n (das)`, and sends no grammar notes (`note_k` 0). It is designed from §20a.
+- **Owner:** `ibeto/packs/lookup.py`.
+  - `FACTS_V2`, `_gender`, and the `note_k <= 0` guard: before this change, `note_k` 0 still returned up to 3 notes.
+  - Phone port in `mobile/src/pack.ts`; the header shows "facts v2".
+- **Opt-in per pack:** `migrate --retrieval 2 --facts 2` and `build.grounding_config(facts=2)`. Packs without the `facts` key are unchanged: the v1, v2 and v3 golden JSONs regenerate byte-identical.
+- **Parity:** new golden `pack_golden_v2f2` (jest 1957/1957, pytest 101/101). Two planted defects in `pack.ts` were caught (296 and 387 failures).
+- **Candidate pack:** `~/ibeto-data/packs/de.pack.v2f2.sqlite`, sha256 `3f559a71…1593`, from v2 `275a33ca…`. Only `facts` and `note_k` changed.
+
+**Set F** (`scripts/dev_de_f.json`, sha256 `8489666c05f4076f…`, built by `scripts/make_dev_de_f.py`, seed 20261201):
+- **Size and frame:** 120 questions, one capitalised noun each, from set C's noun frame. Excluded: every earlier set and development prompt, plus the 13 nouns the §20a experiment was designed or probed on.
+- **Strata:**
+  - **premise**, 60: a wrong gender is asserted, e.g. "Why is the German word Flug feminine?", alternating between the two wrong genders;
+  - **gender**, 30;
+  - **plural**, 30.
+- **No " One sentence." suffix,** as in the app (§20 review, F4).
+- **Base-model only:** ft1 tokens are not excluded, so set F is kept out of the SFT held-out list (`make_sft_data.heldout`).
+- **German review** (Claude, §17), on two draws before any answer:
+  - removed Allerheiligen (used without an article), the hardly used plurals Paniken, Toleranzen and Unabhängigkeiten, and Magen (two accepted plurals);
+  - removals are applied after the seeded shuffle;
+  - all 120 references were checked.
+
+**The plan:**
+1. **Conditions:**
+   - **model:** the phone GGUF `ibm/granite-4-h-micro` = lmstudio-community `granite-4.0-h-micro-Q4_K_M.gguf`, sha256 `2516a6a9…`. This is the file the app ships (§20 review, F1), so it is not comparable with set H's model.
+   - **settings:** `--system app`, T 0.3, n 3, bench max_tokens 160, LM Studio's default sampler settings (F5: not pinned).
+   - **packs:** v2 (`275a33ca…`) and f2 (`3f559a71…`).
+2. **Sets:**
+   - set F, primary;
+   - `heldout_de2`, `heldout_de3`, `heldout_de4`, secondary: spent sets with grammar-concept questions, where removing notes may cost.
+3. **Grading and analysis:**
+   - task-v2, which must pass 21/21 controls with saved control verdicts;
+   - legacy-v1, 16/16, secondary;
+   - analysed with `scripts/analyse_stage_b.py`, condition `f2`, contrast f2 − v2. The analyser checks the pack sha and facts style per file.
+4. **Primary:** task-v2 strict, f2 − v2, question-level paired estimate with 95 % interval, on:
+   - the premise stratum;
+   - all 120.
+5. **Release rule for facts style 2:**
+   - **(a)** premise stratum: the 95 % lower bound of f2 − v2 is > 0;
+   - **(b)** gender + plural strata together (60): the 95 % lower bound of f2 − v2 is ≥ −0.05, and each of the two strata's point estimate is ≥ −0.05;
+   - **(c)** no secondary set has an f2 − v2 interval entirely below 0.
+
+   If (a) fails, style 2 is not released. If (b) or (c) fails, notes come back first (gender contrast alone) and are tested on a fresh set.
+6. **Prediction:**
+   - premise: v2 0.15–0.35, f2 0.70–0.95, so f2 − v2 between +0.40 and +0.70;
+   - gender and plural: f2 − v2 within ±0.05, with plural possibly slightly positive since off-topic notes are gone;
+   - secondary: no set worse beyond its interval, though heldout_de2 or heldout_de3 grammar-concept items may lose a little.
+7. **What this cannot show:**
+   - sentence correction (Q3), which style 2 does not address (§20a);
+   - phone sampler and runtime (llama.rn), since the run uses LM Studio;
+   - human German judgment of the answers.
+
+## 22. Code-decided auxiliary check (v0) and development set S. Plan declared BEFORE set S is run (2026-11-30)
+
+**Change under test (check "aux" v0):** app code decides the verdict and the model only phrases it (§20a follow-up: with a correct written verdict Granite relays it 9–10/10).
+- **Owner:** `ibeto/packs/lookup.py` (`perfekt_aux`, `aux_errors`, `check_lines`). `grammar_key` moved there from `sft_data._key`, body unchanged, and `sft_data` now uses it.
+- **Phone port:** `mobile/src/pack.ts`. Parity golden `pack_golden_v2f2aux` (jest 2506/2506, pytest 102/102). A planted defect (`hatten` → `war`) was caught, by one test only.
+- **Rule:**
+  - **fires:** a learner segment with exactly one *haben* form, no *sein* form, and only participles whose verb the pack lists as *sein* only;
+  - **writes:** "Checked by iBeto: the sentence has an error. {verb} takes sein in the Perfekt, not haben. Correct sentence: {segment with the matching sein form}." plus the §20a instruction line, appended to the fact block;
+  - **never fires on:** "haben or sein" verbs (*fahren*: Q3 itself stays open), mixed participles, sentences with a *sein* form, and participles that are also finite forms (*verreist*, *erwacht*).
+- **Opt-in per pack:** `migrate --checks aux`. Candidate pack `de.pack.v2f2aux.sqlite`, sha256 `1b1f46e8…cecd` (= f2 + `checks`).
+- **Pack data errors found while building set S** (Wiktionary; flagged for the German check, not corrected):
+  - *segeln* is listed with *haben* only ("nach Dänemark gesegelt" takes *sein*);
+  - *verblassen* is listed with *haben* only (standard: *ist verblasst*).
+
+  v0 acts only on sein-only verbs, so a sein-only verb listed wrongly would produce a false verdict. Set S's correct-sentence groups test this only for the verbs in them.
+
+**Set S** (`scripts/dev_de_s.json`, sha256 `b133e69c326b17ac…`, `scripts/make_dev_de_s.py`), 78 sentence-correction questions, all stratum "sentence":
+- **Groups:**
+  - **wrong**, 30: *haben* with a sein-only verb;
+  - **right_sein**, 12: correct, with *sein*;
+  - **right_haben**, 24: correct, with *haben*;
+  - **ambiguous**, 12: *haben* with a "haben or sein" motion verb plus a destination, so *sein* is required.
+- **How it was made:**
+  - A rule-based draw was rejected by the German reviewer: rare verbs, and frames that are ungrammatical without a complement.
+  - The sentences were then written by Claude as German reviewer (§17), one common verb each.
+  - The builder refuses any verb whose pack auxiliary contradicts its group, and any verb or participle used by an earlier set.
+  - Set S is base-model only and kept out of the SFT held-out list.
+  - Prompts carry no "One sentence." suffix.
+
+**Known before the run, from code:** the check fires on 22/30 *wrong* items, and every generated correction equals the reference. It fires on 0/48 other items, so f2 and fa receive identical grounding there (an in-run A/A check). The 8 misses are the participle/finite-form overlap above. It is not fixed now, because tuning on set S would spend it.
+
+**The plan:**
+1. **Conditions:** phone GGUF (`ibm/granite-4-h-micro`, `2516a6a9…`), `--system app`, T 0.3, n 3, f2 pack (`3f559a71…`) vs fa pack (`1b1f46e8…`). Run after §21 finishes, on the same machine and settings.
+2. **Grading:** task-v2 (21/21 controls, verdicts saved) primary, legacy-v1 secondary, judge llama-3.3-70b. Analysis: `analyse_stage_b.py`, contrast fa − f2, by group, plus the analyser's "on differing grounding" subset.
+3. **Primary:** task-v2 strict, fa − f2 on the *wrong* group (30), and on the 22 items where the grounding differs.
+4. **Release rule for check aux v0:**
+   - **(a)** *wrong* group: the 95 % lower bound of fa − f2 is > 0;
+   - **(b)** the right_sein + right_haben groups (36): fa − f2 ≥ −0.05, point estimate;
+   - **(c)** if fa sends a verdict on any item outside *wrong*, the check fails, whatever the scores.
+5. **Prediction:**
+   - f2 on *wrong*: 0.05–0.30, since the model mostly accepts the sentence;
+   - fa on the 22 fired items: 0.80–1.00; on *wrong* overall: 0.65–0.85;
+   - fa − f2 on *wrong*: +0.40 to +0.70;
+   - right groups and *ambiguous*: fa − f2 ≈ 0 (identical input), with f2's level on the right groups possibly low, since the model may invent errors (§20a: 1/10 on a correct sentence without facts).
+6. **What this cannot show:**
+   - verdicts on the verbs v0 skips: Q3 (*fahren*), weak-verb participles;
+   - free conversation, where learners write sentences without asking for a correction;
+   - whether the explanations around the verdict are right. The judge sees them, but no human does.
+
+## 23. Results of §21 and §22 and the first real-phone run (2026-11-30)
+
+All numbers are recomputed by `scripts/analyse_stage_b.py`: `docs/research/data/stageF/summary.json` (`1dc64674…`) and `stageS/summary.json` (`ba74d036…`). They are task-v2 strict unless stated; the judge (llama-3.3-70b) passed 21/21 controls with saved verdicts. Unit: question (n = 3 answers each); interval: the registered paired normal approximation. These are development-grade: LLM judge, AI-authored controls and references, no human check.
+
+**§21, facts style 2 vs v2, phone GGUF:**
+
+| Set | Group | v2 | f2 | f2 − v2 [95 %] |
+|---|---|---|---|---|
+| F | premise (60) | 0.456 | 0.817 | **+0.361 [+0.269, +0.453]** |
+| F | gender (30) | 0.922 | 0.989 | +0.067 [−0.019, +0.152] |
+| F | plural (30) | 0.833 | 0.822 | −0.011 [−0.108, +0.085] |
+| F | gender + plural (60) | | | [−0.037, +0.092] |
+| F | all (120) | 0.667 | 0.861 | +0.194 [+0.131, +0.258] |
+| heldout_de2 (12) | | 0.750 | 0.500 | −0.250 [−0.518, +0.018] |
+| heldout_de3 (12) | | 0.778 | 0.889 | +0.111 [−0.183, +0.405] |
+| heldout_de4 (112) | | 0.658 | 0.658 | +0.000 [−0.072, +0.072] |
+
+**Release rule (§21.5): met.**
+- **(a)** premise lower bound +0.269 > 0.
+- **(b)** gender + plural lower bound −0.037 ≥ −0.05; point estimates +0.067 and −0.011 ≥ −0.05.
+- **(c)** no secondary interval lies entirely below 0. heldout_de2 misses it by +0.018.
+
+**Prediction:**
+- **Right:** f2 premise 0.817 is inside 0.70–0.95.
+- **Wrong:** v2 premise was 0.456, above the predicted 0.15–0.35, so the gain (+0.361) fell below the predicted +0.40–0.70.
+
+**Harm the rule did not target:** preposition-case questions, read after the run and not pre-registered.
+- **What happened:** across the 16 `_case` items of heldout_de2/3/4, the score fell from 0.604 (v2) to 0.250 (f2), e.g. "für takes the dative". These are spent sets, so this is a sensitivity reading.
+- **Cause:** the pack's preposition entries carry no case fact (`für — head: für`, senses only). The case came only from the grammar notes that style 2 removes.
+- **Decision:** facts style 2 must not ship as is for preposition questions. The smallest fix is a case key fact for prepositions from a registered source (Wiktionary head templates, Grimm Grammar), or notes kept only for preposition targets. Either needs a fresh set.
+
+**§22, check aux v0 (fa) vs f2, set S:**
+
+| Group | f2 | fa | fa − f2 [95 %] |
+|---|---|---|---|
+| wrong (30) | 0.122 | 0.622 | **+0.500 [+0.323, +0.677]** |
+| the 22 fired items | 0.167 | 0.848 | +0.682 [+0.492, +0.872] |
+| the 8 not fired | 0.000 | 0.000 | (identical input) |
+| right_sein (12) | 0.333 | 0.389 | [−0.053, +0.164] (identical input) |
+| right_haben (24) | 0.583 | 0.653 | [+0.002, +0.137] (identical input) |
+| ambiguous (12) | 0.056 | 0.028 | [−0.082, +0.027] (identical input) |
+
+**Release rule (§22.4): met.**
+- **(a)** wrong lower bound +0.323 > 0.
+- **(b)** right groups +0.056 and +0.069 ≥ −0.05.
+- **(c)** verdicts were sent on 22 items, all in *wrong*, exactly as predicted from code.
+
+**Prediction:**
+- **Right:** f2 wrong 0.122 and the difference +0.500 are inside the predicted ranges.
+- **Slightly wrong:** fa wrong 0.622 is just below the predicted 0.65–0.85, because the 8 unfired items score 0.
+
+**A/A note:** on identical inputs the right_haben interval excludes 0 (+0.002). This is sampling noise in an A/A comparison, about the expected 1 in 20; it is not an effect.
+
+**What the base model still gets wrong, with no check:**
+- it calls a correct sentence correct only 0.33 (with *sein*) to 0.58 (with *haben*) of the time;
+- it corrects the *fahren*-type case 0.03–0.06 of the time.
+
+So it invents errors on correct sentences and almost never catches the ambiguous-verb error. Check v0 changes neither.
+
+**First real-phone run** (iPhone 16 Pro Max, Release build, pack `3f559a71…` = f2, GGUF `2516a6a9…`; screenshots `docs/research/data/phone_2026-11-30/`):
+- **Protocol deviation:** all 8 questions went into one chat rather than a fresh start per question, so these are multi-turn results. Wi-Fi was on: the app makes no network calls except downloads, but offline use was not demonstrated.
+- **Speed:** 17.7 tok/s on the phone (Metal), against 28–30 on the Mac's CPU in the emulator (§20). Load times were not reported.
+
+| # | Question | Answer | Verdict |
+|---|---|---|---|
+| 1 | Hotel der/die/das? | das Hotel, neuter | correct |
+| 2 | plural of Problem | Probleme | correct |
+| 3 | "inch habe gestern nach Berlin gefahren" (typo as typed) | "Ich fuhr gestern nach Berlin" | wrong: avoids the Perfekt instead of *bin … gefahren* (expected; not addressed) |
+| 4 | "Why is … kind femenino?" | "Kind is not feminine; it is neuter", plus an invented apology for "my previous response" | correct fact, invented history |
+| 5 | bekommen | to get / to receive | correct (no facts sent, as known) |
+| 6 | I am hungry | Ich habe Hunger | correct |
+| 7 | Why is … tisch feminine? | "Tisch is indeed feminine" | **wrong**, although the fact block sent says `gender: MASCULINE (der Tisch); it is not feminine or neuter` (recomputed for that exact text) |
+| 8 | Explain the Perfekt in detail | errors in the participle rules ("-en for weak verbs"), and a numbered list despite the no-markdown rule | partly wrong |
+
+**New risk:** Q7 is a false premise that the single-turn set F would score correct. All evaluations so far are single-turn; the app is multi-turn, and here the fact was sent and overridden after seven earlier turns. Multi-turn behaviour is untested and needs its own set (§24, to be planned).
+
+### 23a. Independent review of §21–§23 (2026-11-30)
+
+**Reviewer:** a fresh instance of the same model (Claude Opus 5.5), `independent-review` skill, read-only. Its blind spots are not independent of the author's.
+
+**Recomputed and sound:**
+- **Numbers:** every §23 number recomputes from the saved judge verdicts, and both summary.json files reproduce byte-identical.
+- **Packs:** the three packs differ only in the stated meta keys, and every recorded fact block regenerates exactly.
+- **Unchanged packs:** HEAD and working-tree `lookup.py` agree on 853 prompts × the real v1/v2/v3 packs.
+- **Parity:** Python and the phone port agree on 796 prompts on the real f2 and fa packs.
+- **Robustness:** the primary results hold under bootstrap and permutation tests.
+
+Verdicts below were checked by the author by running code.
+
+| # | Finding | Verdict | Consequence |
+|---|---|---|---|
+| 1 | All 57 UNPARSED set S judgments are judge PASSes (`CORRECTION=n/a`) on correctly confirmed sentences. `parse_task_v2` makes them failures, and all four set S grade files carry `invalid_for_confirmatory`. | **CONFIRMED** (30/30 and 27/27 written PASS) | §23's "the base model … calls a correct sentence correct only 0.33–0.58" is **withdrawn**. With the judge's written verdicts: right_haben 0.92 (f2) / 0.94 (fa), right_sein 0.50 / 0.56. Inventing errors is shown for *sein* sentences only. The *wrong* group has 0 UNPARSED, so the primary result is unaffected. **Rubric fix needed:** confirming a correct sentence needs a legal PASS encoding, plus a control. |
+| 2 | Check v0 writes false verdicts on correct sentences outside set S: "Er hat mich übergangen" → "Er **ist** mich übergangen"; "Ich habe mir die Füße wund gelaufen", "Das Kind hat nicht gefolgt" ("obey"), "Er hat das Rennen gelaufen" → *ist* | **CONFIRMED** | "Conservative" is **withdrawn**. Rule 22.4(c) could not fail on set S by construction, since right_sein items contain a *sein* form and right_haben verbs are listed with *haben*. It is a code-identity check, not a test of precision. **Check v0 must not ship.** It needs a correct-*haben* group drawn from verbs listed as sein-only (objects, reflexive-resultatives, sense-dependent uses), a German-expert audit of the 943 sein-only entries, and at least a direct-object block. |
+| 3 | The misses are 7 participle/finite overlaps plus *heimgefahren*, which `_analyse` labels 'finite' because it has only a `form` row tagged participle | **CONFIRMED** | §22 text corrected to 7 + 1. Participles known only from the form table are never recognised, a gap likely large for separable verbs. |
+| 4 | +0.500 on *wrong* = 22/30 coverage × 0.682 per fired item, and the coverage is a property of how set S was written | accepted (arithmetic recomputed) | The per-item effect (+0.682 on fired items) is the model-relay result. 22/30 is specific to set S, not a coverage estimate for learner text. |
+| 5 | Pooled right-36 (the quantity rule 22.4(b) names) is [+0.008, +0.122] and excludes 0 on identical input; the normal interval under-covers small discrete strata | **CONFIRMED** (normal [+0.008, +0.122], bootstrap [+0.009, +0.120]) | The A/A difference comes partly from UNPARSED variation (24 vs 21), finding 1. Small strata need exact or permutation intervals. |
+| 6 | heldout_de2 passes 21.5(c) only under the registered normal interval | **CONFIRMED** (bootstrap [−0.528, −0.028]) | "No secondary set worse" must not be read from (c). The three −1.0 items are für, aus and ohne case: the preposition harm. |
+| 7 | Preposition harm: the mechanism is post hoc; there are counterexamples (bei, von unchanged; gegenüber improves; nach fails under v2 too) | accepted | §23 wording changed to "**consistent with** the case coming from the notes". f2 changes two things at once. |
+| 8 | The gender+plural interval, the unfired split and the `_case` figures are not in summary.json | accepted | The values recompute, but the analyser needs pooled strata and a fired/unfired split. |
+| 9 | Plan-before-run cannot be verified: plans, sets and results are all uncommitted, and run_meta has no timestamp | accepted | From now on, commit the plan and set before running (as set H did, 94b921c) and timestamp run_meta. |
+| 10 | Phone: the header would look the same for the fa pack; "offline" is a hard-coded label; 17.7 tok/s is the last reply only | accepted | Phone pack identity is UNVERIFIED on screen (it was verified by hash after the copy); one reply at 17.7 tok/s. Show the pack sha in the header. |
+| 11 | The aux golden misses most HABEN_TO_SEIN and SEIN_FORMS entries (planted `hast→ist` not caught) | accepted (consistent with the author's own plant, caught by 1 test) | Add one golden prompt per key. |
+| 12 | Set builders no longer re-run, since `excluded_words` now includes sets F and S | accepted | Freeze the exclusion list at build time. |
+
+**Revised standing:**
+- **Facts style 2:** passed its registered rule, but **not shippable** until preposition case is covered (findings 6 and 7).
+- **Check aux v0:** passed its registered rule, but **not shippable** because of false verdicts (finding 2).
+- **Human-only items open:**
+  - the sein-only list (*folgen* "obey", *laufen* with distance or result, *übergehen*);
+  - *segeln* and *verblassen*;
+  - the naturalness of the set S sentences;
+  - the set F references;
+  - whether the judge's PASS on confirmations is right.

@@ -18,7 +18,7 @@ from pathlib import Path
 from ibeto.packs.dib import add_course
 from ibeto.packs.dictionary import KAIKKI_SOURCE, read_kaikki
 from ibeto.packs.grimm import add_grammar
-from ibeto.packs.lookup import GROUNDING_CONFIG
+from ibeto.packs.lookup import CHECKS_AUX, FACTS_V2, GROUNDING_CONFIG
 
 PACK_FORMAT = 1
 # Retrieval v2 cue words: articles, auxiliaries and grammar terms that are usually the OPTIONS
@@ -59,16 +59,24 @@ def english_homographs(con: sqlite3.Connection, min_count: int = 20) -> list[str
     return sorted(w for w, c in counts.items() if c >= min_count and w in nouns and w not in lower)
 
 
-def grounding_config(lang: str, retrieval: int | None = None) -> dict:
+def grounding_config(lang: str, retrieval: int | None = None, facts: int | None = None,
+                     checks: str | None = None) -> dict:
     """The grounding parameters written into a pack: the owner's (lookup.GROUNDING_CONFIG) plus
     the language's particularities. retrieval=2 gives the v2 parameters exactly as v2 packs carry
-    them (no v3 keys), so earlier v2 packs and results stay reproducible."""
+    them (no v3 keys), so earlier v2 packs and results stay reproducible. facts=2 adds the facts
+    style 2 parameters (lookup.FACTS_V2); None or 1 leaves the config exactly as before. checks='aux' enables
+    the wrong-auxiliary verdict (lookup.CHECKS_AUX); None leaves the config exactly as before."""
     cfg = GROUNDING_CONFIG | LANGS[lang].get("grounding", {})
     if retrieval is not None and retrieval < cfg["retrieval"]:
         if retrieval != 2:
             raise ValueError(f"no parameter set for retrieval {retrieval}")
         cfg = {k: v for k, v in cfg.items() if k not in V3_KEYS} | {"retrieval": 2}
-    return cfg
+    if facts not in (None, 1, 2):
+        raise ValueError(f"no parameter set for facts style {facts}")
+    if checks not in (None, "aux"):
+        raise ValueError(f"no such check set: {checks}")
+    cfg = cfg | FACTS_V2 if facts == 2 else cfg
+    return cfg | CHECKS_AUX if checks == "aux" else cfg
 
 
 def create(out: Path, lang: str) -> sqlite3.Connection:

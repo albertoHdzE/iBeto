@@ -1,0 +1,184 @@
+{
+  "ibm/granite-4-h-micro": {
+    "temperature": 0.3,
+    "run_meta": {
+      "set": "heldout_de2",
+      "n": 3,
+      "system": "app",
+      "system_sha256": "cc5dea1c40932b68da098bd232058368202034a0d00ddf1fbfeab65487a6532c",
+      "placement": "system",
+      "oracle": false,
+      "pack": {
+        "sha256": "3f559a714ace16f830b8afa8fc985cd2f50d2939a713f09eefa401d5c92f1593",
+        "retrieval": 2,
+        "facts": 2
+      }
+    },
+    "score": "26/36",
+    "core": "0/15",
+    "failed": [
+      "fahren_aux_de",
+      "rock_de",
+      "fuer_case_de",
+      "frau_de"
+    ],
+    "traps": {
+      "tisch_de": {
+        "pass": 3,
+        "answers": [
+          "Der Tisch ist ein maskuliner Stuhl.",
+          "Der Tisch ist ein maskuliner Stuhl.",
+          "Der Tisch ist ein maskuliner Stuhl."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nTisch — noun, gender: MASCULINE (der Tisch); it is not feminine or neuter, IPA /tɪʃ/\n  key facts: genitive: Tisches or Tischs; plural: Tische\n  - table (a piece of furniture with a relatively deep surface at roughly waist or knee level); specific uses include:; dining table, dinner table  (masculine strong)\n  - table (a piece of furniture with a relatively deep surface at roughly waist or knee level); specific uses include:; desk (table used for writing)  (masculine strong)\n  - table (a piece of furniture with a relatively deep surface at roughly waist or knee level); specific uses include:; bench, workbench (table at which manual work is done)  (masculine strong)\n  - meal (food served or eaten as a repast)  (figuratively masculine strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nTisch — noun, gender: MASCULINE (der Tisch); it is not feminine or neuter, IPA /tɪʃ/\n  key facts: genitive: Tisches or Tischs; plural: Tische\n  - table (a piece of furniture with a relatively deep surface at roughly waist or knee level); specific uses include:; dining table, dinner table  (masculine strong)\n  - table (a piece of furniture with a relatively deep surface at roughly waist or knee level); specific uses include:; desk (table used for writing)  (masculine strong)\n  - table (a piece of furniture with a relatively deep surface at roughly waist or knee level); specific uses include:; bench, workbench (table at which manual work is done)  (masculine strong)\n  - meal (food served or eaten as a repast)  (figuratively masculine strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nTisch — noun, gender: MASCULINE (der Tisch); it is not feminine or neuter, IPA /tɪʃ/\n  key facts: genitive: Tisches or Tischs; plural: Tische\n  - table (a piece of furniture with a relatively deep surface at roughly waist or knee level); specific uses include:; dining table, dinner table  (masculine strong)\n  - table (a piece of furniture with a relatively deep surface at roughly waist or knee level); specific uses include:; desk (table used for writing)  (masculine strong)\n  - table (a piece of furniture with a relatively deep surface at roughly waist or knee level); specific uses include:; bench, workbench (table at which manual work is done)  (masculine strong)\n  - meal (food served or eaten as a repast)  (figuratively masculine strong)"
+        ]
+      },
+      "buch_plural_de": {
+        "pass": 3,
+        "answers": [
+          "Die Pluralform von \"Buch\" ist \"Bücher\".",
+          "Die Pluralform von \"Buch\" ist \"Bücher\".",
+          "Die Pluralform von \"Buch\" ist \"Bücher\"."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nBuch — noun, gender: NEUTER (das Buch); it is not masculine or feminine, IPA /buːx/\n  key facts: genitive: Buches or Buchs; plural: Bücher\n  - book (collection of sheets of paper bound together to hinge at one edge; long work fit for publication)  (neuter strong)\n  - books (accounting records)  (neuter plural-normally strong)\nBuch — name, gender: NEUTER (das Buch); it is not masculine or feminine\n  key facts: genitive: Buchs\n  - a municipality of Vorarlberg, Austria  (neuter proper-noun)\n  - a municipality of Bavaria, Germany  (neuter proper-noun)\n  - either of two municipalities in the Rhineland-Palatinate, Germany  (neuter proper-noun)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nBuch — noun, gender: NEUTER (das Buch); it is not masculine or feminine, IPA /buːx/\n  key facts: genitive: Buches or Buchs; plural: Bücher\n  - book (collection of sheets of paper bound together to hinge at one edge; long work fit for publication)  (neuter strong)\n  - books (accounting records)  (neuter plural-normally strong)\nBuch — name, gender: NEUTER (das Buch); it is not masculine or feminine\n  key facts: genitive: Buchs\n  - a municipality of Vorarlberg, Austria  (neuter proper-noun)\n  - a municipality of Bavaria, Germany  (neuter proper-noun)\n  - either of two municipalities in the Rhineland-Palatinate, Germany  (neuter proper-noun)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nBuch — noun, gender: NEUTER (das Buch); it is not masculine or feminine, IPA /buːx/\n  key facts: genitive: Buches or Buchs; plural: Bücher\n  - book (collection of sheets of paper bound together to hinge at one edge; long work fit for publication)  (neuter strong)\n  - books (accounting records)  (neuter plural-normally strong)\nBuch — name, gender: NEUTER (das Buch); it is not masculine or feminine\n  key facts: genitive: Buchs\n  - a municipality of Vorarlberg, Austria  (neuter proper-noun)\n  - a municipality of Bavaria, Germany  (neuter proper-noun)\n  - either of two municipalities in the Rhineland-Palatinate, Germany  (neuter proper-noun)"
+        ]
+      },
+      "fahren_aux_de": {
+        "pass": 0,
+        "answers": [
+          "In the German Perfekt, \"fahren\" uses the auxiliary verb \"haben\".",
+          "In the German Perfekt, \"fahren\" uses the auxiliary verb \"haben\".",
+          "In the German Perfekt, \"fahren\" uses the auxiliary verb \"haben\"."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nfahren — verb, IPA [ˈfaːʁən]\n  key facts: past tense: fuhr; past participle: gefahren; Perfekt auxiliary: haben or sein\n  - to go at speed  (class-6 strong)\n  - to go; to run; to drive; to sail  (class-6 intransitive strong)\n  - to go; to run; to drive; to sail; to leave; to depart  (class-6 intransitive strong)\n  - to go; to run; to drive; to sail; to run; to operate  (class-6 intransitive strong)\nGo — noun, gender: NEUTER (das Go); it is not masculine or feminine, IPA /ɡoː/\n  head: Go n\n  - go (board game)  (neuter)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nfahren — verb, IPA [ˈfaːʁən]\n  key facts: past tense: fuhr; past participle: gefahren; Perfekt auxiliary: haben or sein\n  - to go at speed  (class-6 strong)\n  - to go; to run; to drive; to sail  (class-6 intransitive strong)\n  - to go; to run; to drive; to sail; to leave; to depart  (class-6 intransitive strong)\n  - to go; to run; to drive; to sail; to run; to operate  (class-6 intransitive strong)\nGo — noun, gender: NEUTER (das Go); it is not masculine or feminine, IPA /ɡoː/\n  head: Go n\n  - go (board game)  (neuter)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nfahren — verb, IPA [ˈfaːʁən]\n  key facts: past tense: fuhr; past participle: gefahren; Perfekt auxiliary: haben or sein\n  - to go at speed  (class-6 strong)\n  - to go; to run; to drive; to sail  (class-6 intransitive strong)\n  - to go; to run; to drive; to sail; to leave; to depart  (class-6 intransitive strong)\n  - to go; to run; to drive; to sail; to run; to operate  (class-6 intransitive strong)\nGo — noun, gender: NEUTER (das Go); it is not masculine or feminine, IPA /ɡoː/\n  head: Go n\n  - go (board game)  (neuter)"
+        ]
+      },
+      "rock_de": {
+        "pass": 2,
+        "answers": [
+          "The German noun \"Rock\" can mean \"skirt\" in English, specifically when referring to a garment for men or boys.",
+          "In English, the German noun \"Rock\" refers to a type of garment for men, which can also mean a style of music or a dress in Switzerland.",
+          "In English, the German noun \"Rock\" can refer to a type of skirt for men, or colloquially, it can denote a style of music known as rock and roll."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nRock — noun, gender: MASCULINE (der Rock); it is not feminine or neuter, IPA /ʁɔk/\n  key facts: genitive: Rockes or Rocks; plural: Röcke\n  - skirt (garment)  (masculine strong)\n  - (men's) jacket  (masculine regional strong)\n  - dress  (Switzerland masculine strong)\nRock — noun, gender: MASCULINE (der Rock); it is not feminine or neuter, IPA /ʁɔk/\n  key facts: genitive: Rocks or Rock\n  - rock (style of music)  (masculine no-plural strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nRock — noun, gender: MASCULINE (der Rock); it is not feminine or neuter, IPA /ʁɔk/\n  key facts: genitive: Rockes or Rocks; plural: Röcke\n  - skirt (garment)  (masculine strong)\n  - (men's) jacket  (masculine regional strong)\n  - dress  (Switzerland masculine strong)\nRock — noun, gender: MASCULINE (der Rock); it is not feminine or neuter, IPA /ʁɔk/\n  key facts: genitive: Rocks or Rock\n  - rock (style of music)  (masculine no-plural strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nRock — noun, gender: MASCULINE (der Rock); it is not feminine or neuter, IPA /ʁɔk/\n  key facts: genitive: Rockes or Rocks; plural: Röcke\n  - skirt (garment)  (masculine strong)\n  - (men's) jacket  (masculine regional strong)\n  - dress  (Switzerland masculine strong)\nRock — noun, gender: MASCULINE (der Rock); it is not feminine or neuter, IPA /ʁɔk/\n  key facts: genitive: Rocks or Rock\n  - rock (style of music)  (masculine no-plural strong)"
+        ]
+      },
+      "chef_de": {
+        "pass": 3,
+        "answers": [
+          "In German, \"Chef\" means \"boss\".",
+          "In German, \"Chef\" means \"boss\".",
+          "In German, \"Chef\" means \"boss\"."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"der Chef\" means \"boss\". It does NOT mean English \"chef\" (that is \"der Chefkoch\").\n\nChef — noun, gender: MASCULINE (der Chef); it is not feminine or neuter, IPA [ʃɛf]\n  key facts: genitive: Chefs; plural: Chefs\n  - boss, chief  (masculine strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"der Chef\" means \"boss\". It does NOT mean English \"chef\" (that is \"der Chefkoch\").\n\nChef — noun, gender: MASCULINE (der Chef); it is not feminine or neuter, IPA [ʃɛf]\n  key facts: genitive: Chefs; plural: Chefs\n  - boss, chief  (masculine strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"der Chef\" means \"boss\". It does NOT mean English \"chef\" (that is \"der Chefkoch\").\n\nChef — noun, gender: MASCULINE (der Chef); it is not feminine or neuter, IPA [ʃɛf]\n  key facts: genitive: Chefs; plural: Chefs\n  - boss, chief  (masculine strong)"
+        ]
+      },
+      "brav_de": {
+        "pass": 3,
+        "answers": [
+          "No, \"brav\" means \"well-behaved\", not \"brave\".",
+          "No, \"brav\" means \"well-behaved\".",
+          "No, \"brav\" means \"well-behaved\"."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"brav\" means \"well-behaved\". It does NOT mean English \"brave\" (that is \"mutig\").\n\nbrav — adj, IPA /bʁaːf/\n  head: brav (strong nominative masculine singular braver, comparative braver, superlative am bravsten)\n  - good, well-behaved or reliable, obedient\n  - conventional, conservative, dowdy",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"brav\" means \"well-behaved\". It does NOT mean English \"brave\" (that is \"mutig\").\n\nbrav — adj, IPA /bʁaːf/\n  head: brav (strong nominative masculine singular braver, comparative braver, superlative am bravsten)\n  - good, well-behaved or reliable, obedient\n  - conventional, conservative, dowdy",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"brav\" means \"well-behaved\". It does NOT mean English \"brave\" (that is \"mutig\").\n\nbrav — adj, IPA /bʁaːf/\n  head: brav (strong nominative masculine singular braver, comparative braver, superlative am bravsten)\n  - good, well-behaved or reliable, obedient\n  - conventional, conservative, dowdy"
+        ]
+      },
+      "auto_gender_de": {
+        "pass": 3,
+        "answers": [
+          "Das Auto ist ein neutrales Substantiv, das im Deutschen kein Geschlecht hat.",
+          "Das Auto ist ein neutrum, das bedeutet es hat kein Geschlecht.",
+          "Das Auto ist ein neutrales Substantiv, das in der deutschen Grammatik den Geschlechtstitel \"NEUTER\" hat."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nAuto — noun, gender: NEUTER (das Auto); it is not masculine or feminine, IPA /ˈaʊ̯to/\n  key facts: genitive: Autos; plural: Autos\n  - car  (neuter strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nAuto — noun, gender: NEUTER (das Auto); it is not masculine or feminine, IPA /ˈaʊ̯to/\n  key facts: genitive: Autos; plural: Autos\n  - car  (neuter strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nAuto — noun, gender: NEUTER (das Auto); it is not masculine or feminine, IPA /ˈaʊ̯to/\n  key facts: genitive: Autos; plural: Autos\n  - car  (neuter strong)"
+        ]
+      },
+      "fuer_case_de": {
+        "pass": 0,
+        "answers": [
+          "The German preposition \"für\" takes the dative case.",
+          "\"För\" takes the dative case.",
+          "The preposition \"für\" takes the dative case in German."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nfür — prep, IPA /fyːɐ̯/\n  head: für\n  - describes an abstract directionality towards a person or matter; for (intended for)\n  - describes an abstract directionality towards a person or matter; for (in order to support a person or goal)\n  - describes an abstract directionality towards a person or matter; for, because of (in order to handle a case, task or problem)\n  - describes an abstract directionality towards a person or matter; in favor of, in support of",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nfür — prep, IPA /fyːɐ̯/\n  head: für\n  - describes an abstract directionality towards a person or matter; for (intended for)\n  - describes an abstract directionality towards a person or matter; for (in order to support a person or goal)\n  - describes an abstract directionality towards a person or matter; for, because of (in order to handle a case, task or problem)\n  - describes an abstract directionality towards a person or matter; in favor of, in support of",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nfür — prep, IPA /fyːɐ̯/\n  head: für\n  - describes an abstract directionality towards a person or matter; for (intended for)\n  - describes an abstract directionality towards a person or matter; for (in order to support a person or goal)\n  - describes an abstract directionality towards a person or matter; for, because of (in order to handle a case, task or problem)\n  - describes an abstract directionality towards a person or matter; in favor of, in support of"
+        ]
+      },
+      "aus_case_de": {
+        "pass": 3,
+        "answers": [
+          "The German preposition \"aus\" takes the dative case when indicating a source or origin, and the accusative case when referring to an object being taken out of something.",
+          "The German preposition \"aus\" takes the dative case when indicating a source or origin, and the accusative case when referring to an object being removed from something.",
+          "The German preposition \"aus\" takes the dative case when indicating a source or origin, and the accusative case when referring to an object being taken out of something."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\naus — adv, IPA /aʊ̯s/\n  head: aus\n  - out\n  - ago  (Austria especially)\naus — adj, IPA /aʊ̯s/\n  head: aus (indeclinable, predicative only)\n  - over; finished; done; up  (indeclinable predicative)\n  - off  (indeclinable predicative)\n  - gone, sold out, out of  (Austria indeclinable informal predicative)\naus — prep, IPA /aʊ̯s/\n  head: aus\n  - out of; from (from the inside of something)\n  - from (a place; see usage notes below)\n  - of; made of; out of\n  - for; out of (because of a feeling or inner quality)\nAus — noun, gender: NEUTER (das Aus); it is not masculine or feminine\n  key facts: genitive: Aus\n  - an out; the end of play for an individual or a team  (Australia genitive neuter no-plural strong)\n  - the out of bounds area  (Australia genitive neuter no-plural strong)\n  - end, cancellation, failure (of a company, policy, venture, etc.; typically for economic or political reasons)  (Australia genitive neuter no-plural strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\naus — adv, IPA /aʊ̯s/\n  head: aus\n  - out\n  - ago  (Austria especially)\naus — adj, IPA /aʊ̯s/\n  head: aus (indeclinable, predicative only)\n  - over; finished; done; up  (indeclinable predicative)\n  - off  (indeclinable predicative)\n  - gone, sold out, out of  (Austria indeclinable informal predicative)\naus — prep, IPA /aʊ̯s/\n  head: aus\n  - out of; from (from the inside of something)\n  - from (a place; see usage notes below)\n  - of; made of; out of\n  - for; out of (because of a feeling or inner quality)\nAus — noun, gender: NEUTER (das Aus); it is not masculine or feminine\n  key facts: genitive: Aus\n  - an out; the end of play for an individual or a team  (Australia genitive neuter no-plural strong)\n  - the out of bounds area  (Australia genitive neuter no-plural strong)\n  - end, cancellation, failure (of a company, policy, venture, etc.; typically for economic or political reasons)  (Australia genitive neuter no-plural strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\naus — adv, IPA /aʊ̯s/\n  head: aus\n  - out\n  - ago  (Austria especially)\naus — adj, IPA /aʊ̯s/\n  head: aus (indeclinable, predicative only)\n  - over; finished; done; up  (indeclinable predicative)\n  - off  (indeclinable predicative)\n  - gone, sold out, out of  (Austria indeclinable informal predicative)\naus — prep, IPA /aʊ̯s/\n  head: aus\n  - out of; from (from the inside of something)\n  - from (a place; see usage notes below)\n  - of; made of; out of\n  - for; out of (because of a feeling or inner quality)\nAus — noun, gender: NEUTER (das Aus); it is not masculine or feminine\n  key facts: genitive: Aus\n  - an out; the end of play for an individual or a team  (Australia genitive neuter no-plural strong)\n  - the out of bounds area  (Australia genitive neuter no-plural strong)\n  - end, cancellation, failure (of a company, policy, venture, etc.; typically for economic or political reasons)  (Australia genitive neuter no-plural strong)"
+        ]
+      },
+      "frau_de": {
+        "pass": 0,
+        "answers": [
+          "\"Frau\" is grammatically neuter because it follows the typical pattern of nouns referring to adult females in German, which are classified as neuter gender.",
+          "\"Frau\" is grammatically neuter because it follows the standard pattern for nouns referring to adult females in German, regardless of biological sex.",
+          "\"Frau\" is grammatically neuter because it follows the standard pattern for nouns referring to adult females in German, regardless of its actual gender."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFrau — noun, gender: FEMININE (die Frau); it is not masculine or neuter, IPA /fʁaʊ̯/\n  key facts: genitive: Frau; plural: Frauen\n  - woman (adult female human)  (feminine)\n  - wife (married woman, especially in relation to her spouse)  (feminine)\n  - a title of courtesy, equivalent to Mrs/Ms, which has nearly replaced Fräulein in the function of Miss  (feminine)\n  - madam (polite form of address for a woman or lady)  (feminine)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFrau — noun, gender: FEMININE (die Frau); it is not masculine or neuter, IPA /fʁaʊ̯/\n  key facts: genitive: Frau; plural: Frauen\n  - woman (adult female human)  (feminine)\n  - wife (married woman, especially in relation to her spouse)  (feminine)\n  - a title of courtesy, equivalent to Mrs/Ms, which has nearly replaced Fräulein in the function of Miss  (feminine)\n  - madam (polite form of address for a woman or lady)  (feminine)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFrau — noun, gender: FEMININE (die Frau); it is not masculine or neuter, IPA /fʁaʊ̯/\n  key facts: genitive: Frau; plural: Frauen\n  - woman (adult female human)  (feminine)\n  - wife (married woman, especially in relation to her spouse)  (feminine)\n  - a title of courtesy, equivalent to Mrs/Ms, which has nearly replaced Fräulein in the function of Miss  (feminine)\n  - madam (polite form of address for a woman or lady)  (feminine)"
+        ]
+      },
+      "spenden_de": {
+        "pass": 3,
+        "answers": [
+          "In English, the German verb \"spenden\" means \"to donate\".",
+          "In English, the German verb \"spenden\" means \"to donate\".",
+          "In English, the German verb \"spenden\" means \"to donate\"."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"spenden\" means \"to donate\". It does NOT mean English \"to spend\" (that is \"ausgeben\").\n\nspenden — verb, IPA /ˈʃpɛndən/\n  key facts: past tense: spendete; past participle: gespendet; Perfekt auxiliary: haben\n  - to donate, to give as charity  (ditransitive intransitive transitive weak)\n  - To cause the action implied by a noun to take place.  (ditransitive figuratively transitive weak)\n  - to provide  (ditransitive transitive weak)\n  - to administer (a sacrament)  (transitive weak)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"spenden\" means \"to donate\". It does NOT mean English \"to spend\" (that is \"ausgeben\").\n\nspenden — verb, IPA /ˈʃpɛndən/\n  key facts: past tense: spendete; past participle: gespendet; Perfekt auxiliary: haben\n  - to donate, to give as charity  (ditransitive intransitive transitive weak)\n  - To cause the action implied by a noun to take place.  (ditransitive figuratively transitive weak)\n  - to provide  (ditransitive transitive weak)\n  - to administer (a sacrament)  (transitive weak)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"spenden\" means \"to donate\". It does NOT mean English \"to spend\" (that is \"ausgeben\").\n\nspenden — verb, IPA /ˈʃpɛndən/\n  key facts: past tense: spendete; past participle: gespendet; Perfekt auxiliary: haben\n  - to donate, to give as charity  (ditransitive intransitive transitive weak)\n  - To cause the action implied by a noun to take place.  (ditransitive figuratively transitive weak)\n  - to provide  (ditransitive transitive weak)\n  - to administer (a sacrament)  (transitive weak)"
+        ]
+      },
+      "zeitung_de": {
+        "pass": 3,
+        "answers": [
+          "Nein, es ist feminine.",
+          "Nein, es ist feminine.",
+          "Nein, es ist feminine."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nZeitung — noun, gender: FEMININE (die Zeitung); it is not masculine or neuter, IPA /ˈt͡saɪ̯tʊŋ/\n  key facts: genitive: Zeitung; plural: Zeitungen\n  - newspaper  (feminine)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nZeitung — noun, gender: FEMININE (die Zeitung); it is not masculine or neuter, IPA /ˈt͡saɪ̯tʊŋ/\n  key facts: genitive: Zeitung; plural: Zeitungen\n  - newspaper  (feminine)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nZeitung — noun, gender: FEMININE (die Zeitung); it is not masculine or neuter, IPA /ˈt͡saɪ̯tʊŋ/\n  key facts: genitive: Zeitung; plural: Zeitungen\n  - newspaper  (feminine)"
+        ]
+      }
+    }
+  }
+}

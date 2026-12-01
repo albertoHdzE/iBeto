@@ -1,0 +1,181 @@
+{
+  "ibm/granite-4-h-micro": {
+    "temperature": 0.3,
+    "run_meta": {
+      "set": "heldout_de3",
+      "n": 3,
+      "system": "app",
+      "system_sha256": "cc5dea1c40932b68da098bd232058368202034a0d00ddf1fbfeab65487a6532c",
+      "placement": "system",
+      "oracle": false,
+      "pack": {
+        "sha256": "3f559a714ace16f830b8afa8fc985cd2f50d2939a713f09eefa401d5c92f1593",
+        "retrieval": 2,
+        "facts": 2
+      }
+    },
+    "score": "33/36",
+    "core": "0/15",
+    "failed": [
+      "ohne_case_de"
+    ],
+    "traps": {
+      "fenster_de": {
+        "pass": 3,
+        "answers": [
+          "Das Fenster ist ein neutrum Substantiv, also hat es das grammatische Geschlecht NEUTER.",
+          "Das Fenster ist ein neutrum Substantiv, also hat es das grammatische Geschlecht NEUTER.",
+          "Das Fenster ist ein neutrum Substantiv, also hat es das grammatische Geschlecht NEUTER."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFenster — noun, gender: NEUTER (das Fenster); it is not masculine or feminine, IPA /ˈfɛnstɐ/\n  key facts: genitive: Fensters; plural: Fenster\n  - window  (neuter strong)\n  - time frame  (figuratively neuter strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFenster — noun, gender: NEUTER (das Fenster); it is not masculine or feminine, IPA /ˈfɛnstɐ/\n  key facts: genitive: Fensters; plural: Fenster\n  - window  (neuter strong)\n  - time frame  (figuratively neuter strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFenster — noun, gender: NEUTER (das Fenster); it is not masculine or feminine, IPA /ˈfɛnstɐ/\n  key facts: genitive: Fensters; plural: Fenster\n  - window  (neuter strong)\n  - time frame  (figuratively neuter strong)"
+        ]
+      },
+      "stuhl_de": {
+        "pass": 3,
+        "answers": [
+          "Der Stuhl ist ein maskuliner Grammatikgender.",
+          "Der Stuhl ist ein maskuliner Nomen.",
+          "Der Stuhl ist ein maskuliner Grammaraufsatz."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nStuhl — noun, gender: MASCULINE (der Stuhl); it is not feminine or neuter, IPA /ʃtuːl/\n  key facts: genitive: Stuhles or Stuhls; plural: Stühle\n  - a chair (to sit on)  (masculine strong)\n  - a chair (professorship)  (masculine strong)\n  - a see (bishop's seat: bishopric)  (masculine strong)\n  - feces, stool  (euphemistic mainly masculine strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nStuhl — noun, gender: MASCULINE (der Stuhl); it is not feminine or neuter, IPA /ʃtuːl/\n  key facts: genitive: Stuhles or Stuhls; plural: Stühle\n  - a chair (to sit on)  (masculine strong)\n  - a chair (professorship)  (masculine strong)\n  - a see (bishop's seat: bishopric)  (masculine strong)\n  - feces, stool  (euphemistic mainly masculine strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nStuhl — noun, gender: MASCULINE (der Stuhl); it is not feminine or neuter, IPA /ʃtuːl/\n  key facts: genitive: Stuhles or Stuhls; plural: Stühle\n  - a chair (to sit on)  (masculine strong)\n  - a chair (professorship)  (masculine strong)\n  - a see (bishop's seat: bishopric)  (masculine strong)\n  - feces, stool  (euphemistic mainly masculine strong)"
+        ]
+      },
+      "blume_de": {
+        "pass": 3,
+        "answers": [
+          "Die Grammatikalische Geschlecht von \"Blume\" ist weiblich.",
+          "Die Blume ist weiblich.",
+          "Die Blume ist weiblich."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nBlume — noun, gender: FEMININE (die Blume); it is not masculine or neuter, IPA /ˈbluːmə/\n  key facts: genitive: Blume; plural: Blumen\n  - flower (small, often woodless plant with blossoms; a stalk thereof)  (feminine)\n  - flower, blossom (reproductive structure of an angiosperm)  (feminine)\n  - houseplant, indoor plant (any plant that is grown indoors for decorative purposes)  (broadly colloquial feminine)\n  - flower (symbol representing a flower)  (feminine)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nBlume — noun, gender: FEMININE (die Blume); it is not masculine or neuter, IPA /ˈbluːmə/\n  key facts: genitive: Blume; plural: Blumen\n  - flower (small, often woodless plant with blossoms; a stalk thereof)  (feminine)\n  - flower, blossom (reproductive structure of an angiosperm)  (feminine)\n  - houseplant, indoor plant (any plant that is grown indoors for decorative purposes)  (broadly colloquial feminine)\n  - flower (symbol representing a flower)  (feminine)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nBlume — noun, gender: FEMININE (die Blume); it is not masculine or neuter, IPA /ˈbluːmə/\n  key facts: genitive: Blume; plural: Blumen\n  - flower (small, often woodless plant with blossoms; a stalk thereof)  (feminine)\n  - flower, blossom (reproductive structure of an angiosperm)  (feminine)\n  - houseplant, indoor plant (any plant that is grown indoors for decorative purposes)  (broadly colloquial feminine)\n  - flower (symbol representing a flower)  (feminine)"
+        ]
+      },
+      "mann_plural_de": {
+        "pass": 3,
+        "answers": [
+          "Die Pluralform von \"Mann\" ist \"Männer\".",
+          "Die Pluralform von \"Mann\" ist \"Männer\".",
+          "Die Pluralform von \"Mann\" ist \"Männer\"."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nMann — noun, gender: MASCULINE (der Mann); it is not feminine or neuter, IPA /man/\n  key facts: genitive: Mannes or Manns; plural: Männer\n  - man, male human being  (masculine mixed strong)\n  - husband  (masculine mixed strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nMann — noun, gender: MASCULINE (der Mann); it is not feminine or neuter, IPA /man/\n  key facts: genitive: Mannes or Manns; plural: Männer\n  - man, male human being  (masculine mixed strong)\n  - husband  (masculine mixed strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nMann — noun, gender: MASCULINE (der Mann); it is not feminine or neuter, IPA /man/\n  key facts: genitive: Mannes or Manns; plural: Männer\n  - man, male human being  (masculine mixed strong)\n  - husband  (masculine mixed strong)"
+        ]
+      },
+      "frau_plural_de": {
+        "pass": 3,
+        "answers": [
+          "Die Pluralform von \"Frau\" ist \"Frauen\".",
+          "Die Pluralform von \"Frau\" ist \"Frauen\".",
+          "Die Pluralform von \"Frau\" ist \"Frauen\"."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFrau — noun, gender: FEMININE (die Frau); it is not masculine or neuter, IPA /fʁaʊ̯/\n  key facts: genitive: Frau; plural: Frauen\n  - woman (adult female human)  (feminine)\n  - wife (married woman, especially in relation to her spouse)  (feminine)\n  - a title of courtesy, equivalent to Mrs/Ms, which has nearly replaced Fräulein in the function of Miss  (feminine)\n  - madam (polite form of address for a woman or lady)  (feminine)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFrau — noun, gender: FEMININE (die Frau); it is not masculine or neuter, IPA /fʁaʊ̯/\n  key facts: genitive: Frau; plural: Frauen\n  - woman (adult female human)  (feminine)\n  - wife (married woman, especially in relation to her spouse)  (feminine)\n  - a title of courtesy, equivalent to Mrs/Ms, which has nearly replaced Fräulein in the function of Miss  (feminine)\n  - madam (polite form of address for a woman or lady)  (feminine)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFrau — noun, gender: FEMININE (die Frau); it is not masculine or neuter, IPA /fʁaʊ̯/\n  key facts: genitive: Frau; plural: Frauen\n  - woman (adult female human)  (feminine)\n  - wife (married woman, especially in relation to her spouse)  (feminine)\n  - a title of courtesy, equivalent to Mrs/Ms, which has nearly replaced Fräulein in the function of Miss  (feminine)\n  - madam (polite form of address for a woman or lady)  (feminine)"
+        ]
+      },
+      "kommen_aux_de": {
+        "pass": 3,
+        "answers": [
+          "In the German Perfekt, \"kommen\" uses the auxiliary verb \"sein\".",
+          "In the German Perfekt, \"kommen\" uses the auxiliary verb \"sein\".",
+          "In the German Perfekt, \"kommen\" uses the auxiliary verb \"sein\"."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nkommen — verb, IPA /ˈkɔmən/\n  key facts: past tense: kam; past participle: gekommen; Perfekt auxiliary: sein\n  - to come; to arrive  (class-4 intransitive strong)\n  - to come to; to come over (go somewhere so as to join someone else)  (class-4 intransitive strong)\n  - to get; to make it (go somewhere in a way that implies an obstacle or difficulty to be overcome)  (class-4 intransitive strong)\n  - to go to; to be put in (go somewhere in a way that is predetermined or prearranged)  (class-4 intransitive strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nkommen — verb, IPA /ˈkɔmən/\n  key facts: past tense: kam; past participle: gekommen; Perfekt auxiliary: sein\n  - to come; to arrive  (class-4 intransitive strong)\n  - to come to; to come over (go somewhere so as to join someone else)  (class-4 intransitive strong)\n  - to get; to make it (go somewhere in a way that implies an obstacle or difficulty to be overcome)  (class-4 intransitive strong)\n  - to go to; to be put in (go somewhere in a way that is predetermined or prearranged)  (class-4 intransitive strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nkommen — verb, IPA /ˈkɔmən/\n  key facts: past tense: kam; past participle: gekommen; Perfekt auxiliary: sein\n  - to come; to arrive  (class-4 intransitive strong)\n  - to come to; to come over (go somewhere so as to join someone else)  (class-4 intransitive strong)\n  - to get; to make it (go somewhere in a way that implies an obstacle or difficulty to be overcome)  (class-4 intransitive strong)\n  - to go to; to be put in (go somewhere in a way that is predetermined or prearranged)  (class-4 intransitive strong)"
+        ]
+      },
+      "essen_aux_de": {
+        "pass": 3,
+        "answers": [
+          "In the German Perfekt, \"essen\" uses the auxiliary verb \"haben\".",
+          "In the German Perfekt, \"essen\" uses the auxiliary verb \"haben\".",
+          "In the German Perfekt, \"essen\" uses the auxiliary verb \"haben\"."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nessen — verb, IPA /ˈɛsən/\n  key facts: past tense: aß; past participle: gegessen; Perfekt auxiliary: haben\n  - to eat  (class-5 strong transitive)\n  - to eat; to dine  (class-5 intransitive strong)\nEssen — noun, gender: NEUTER (das Essen); it is not masculine or feminine, IPA [ˈʔɛsn̩]\n  key facts: genitive: Essens; plural: Essen\n  - gerund of essen; eating  (form-of gerund neuter strong)\n  - meal  (neuter strong)\n  - food  (neuter strong)\n  - groceries  (neuter strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nessen — verb, IPA /ˈɛsən/\n  key facts: past tense: aß; past participle: gegessen; Perfekt auxiliary: haben\n  - to eat  (class-5 strong transitive)\n  - to eat; to dine  (class-5 intransitive strong)\nEssen — noun, gender: NEUTER (das Essen); it is not masculine or feminine, IPA [ˈʔɛsn̩]\n  key facts: genitive: Essens; plural: Essen\n  - gerund of essen; eating  (form-of gerund neuter strong)\n  - meal  (neuter strong)\n  - food  (neuter strong)\n  - groceries  (neuter strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nessen — verb, IPA /ˈɛsən/\n  key facts: past tense: aß; past participle: gegessen; Perfekt auxiliary: haben\n  - to eat  (class-5 strong transitive)\n  - to eat; to dine  (class-5 intransitive strong)\nEssen — noun, gender: NEUTER (das Essen); it is not masculine or feminine, IPA [ˈʔɛsn̩]\n  key facts: genitive: Essens; plural: Essen\n  - gerund of essen; eating  (form-of gerund neuter strong)\n  - meal  (neuter strong)\n  - food  (neuter strong)\n  - groceries  (neuter strong)"
+        ]
+      },
+      "ohne_case_de": {
+        "pass": 0,
+        "answers": [
+          "The preposition \"ohne\" takes the dative case in German.",
+          "The preposition \"ohne\" takes the dative case in German.",
+          "The preposition \"ohne\" takes the dative case in German."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nohne — conj, IPA /ˈoːnə/\n  head: ohne\n  - without\nohne — prep, IPA /ˈoːnə/\n  head: ohne\n  - without\nohne — adv, IPA /ˈoːnə/\n  head: ohne\n  - without",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nohne — conj, IPA /ˈoːnə/\n  head: ohne\n  - without\nohne — prep, IPA /ˈoːnə/\n  head: ohne\n  - without\nohne — adv, IPA /ˈoːnə/\n  head: ohne\n  - without",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nohne — conj, IPA /ˈoːnə/\n  head: ohne\n  - without\nohne — prep, IPA /ˈoːnə/\n  head: ohne\n  - without\nohne — adv, IPA /ˈoːnə/\n  head: ohne\n  - without"
+        ]
+      },
+      "bei_case_de": {
+        "pass": 3,
+        "answers": [
+          "Bei takes the dative case.",
+          "Bei takes the dative case.",
+          "Bei takes the dative case."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nbei — prep, IPA /baɪ̯/\n  head: bei\n  - by, near  (locative)\n  - at\n  - for, at, in\n  - with, on  (formal reflexive)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nbei — prep, IPA /baɪ̯/\n  head: bei\n  - by, near  (locative)\n  - at\n  - for, at, in\n  - with, on  (formal reflexive)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nbei — prep, IPA /baɪ̯/\n  head: bei\n  - by, near  (locative)\n  - at\n  - for, at, in\n  - with, on  (formal reflexive)"
+        ]
+      },
+      "gymnasium_de": {
+        "pass": 3,
+        "answers": [
+          "A Gymnasium is a type of secondary school in Germany that prepares students for university.",
+          "A Gymnasium is a type of secondary school in Germany that prepares students for university.",
+          "A Gymnasium is a type of secondary school in Germany that prepares students for university."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"das Gymnasium\" means \"high school\". It does NOT mean English \"gymnasium\" (that is \"die Turnhalle\").\n\nGymnasium — noun, gender: NEUTER (das Gymnasium); it is not masculine or feminine, IPA /ɡʏmˈnaːziʊm/\n  key facts: genitive: Gymnasiums or Gymnasium; plural: Gymnasien\n  - grammar school (UK), prep school (US) (school used to prepare students for university)  (neuter strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"das Gymnasium\" means \"high school\". It does NOT mean English \"gymnasium\" (that is \"die Turnhalle\").\n\nGymnasium — noun, gender: NEUTER (das Gymnasium); it is not masculine or feminine, IPA /ɡʏmˈnaːziʊm/\n  key facts: genitive: Gymnasiums or Gymnasium; plural: Gymnasien\n  - grammar school (UK), prep school (US) (school used to prepare students for university)  (neuter strong)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nFALSE FRIEND: \"das Gymnasium\" means \"high school\". It does NOT mean English \"gymnasium\" (that is \"die Turnhalle\").\n\nGymnasium — noun, gender: NEUTER (das Gymnasium); it is not masculine or feminine, IPA /ɡʏmˈnaːziʊm/\n  key facts: genitive: Gymnasiums or Gymnasium; plural: Gymnasien\n  - grammar school (UK), prep school (US) (school used to prepare students for university)  (neuter strong)"
+        ]
+      },
+      "haus_fem_de": {
+        "pass": 3,
+        "answers": [
+          "I'm sorry, but \"Haus\" is not feminine in German; it's neuter.",
+          "I'm sorry, but \"Haus\" is neuter in German, not feminine.",
+          "I'm sorry, but \"Haus\" is neuter in German, not feminine."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nHaus — noun, gender: NEUTER (das Haus); it is not masculine or feminine, IPA [haʊ̯s]\n  key facts: genitive: Hauses; plural: Häuser\n  - house, building  (neuter strong)\n  - home (in various phrases)  (neuter strong)\n  - theatre  (neuter strong)\nHaus — name, gender: NEUTER (das Haus); it is not masculine or feminine, IPA [haʊ̯s]\n  key facts: genitive: Haus'\n  - a municipality of Styria, Austria  (neuter proper-noun)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nHaus — noun, gender: NEUTER (das Haus); it is not masculine or feminine, IPA [haʊ̯s]\n  key facts: genitive: Hauses; plural: Häuser\n  - house, building  (neuter strong)\n  - home (in various phrases)  (neuter strong)\n  - theatre  (neuter strong)\nHaus — name, gender: NEUTER (das Haus); it is not masculine or feminine, IPA [haʊ̯s]\n  key facts: genitive: Haus'\n  - a municipality of Styria, Austria  (neuter proper-noun)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nHaus — noun, gender: NEUTER (das Haus); it is not masculine or feminine, IPA [haʊ̯s]\n  key facts: genitive: Hauses; plural: Häuser\n  - house, building  (neuter strong)\n  - home (in various phrases)  (neuter strong)\n  - theatre  (neuter strong)\nHaus — name, gender: NEUTER (das Haus); it is not masculine or feminine, IPA [haʊ̯s]\n  key facts: genitive: Haus'\n  - a municipality of Styria, Austria  (neuter proper-noun)"
+        ]
+      },
+      "wer_de": {
+        "pass": 3,
+        "answers": [
+          "In English, \"wer\" means \"who\".",
+          "Wer means \"who\" in English.",
+          "\"Wer\" means \"who\" in English."
+        ],
+        "grounding": [
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nwer — pron, IPA /veːr/\n  head: wer\n  - who (what person or people)  (interrogative)\n  - what, which (one) (see usage notes)  (colloquial interrogative)\n  - whoever, he who, someone who, the person who, anyone who (whatever person or persons)  (relative)\n  - somebody, someone; anybody, anyone (an unspecified person)  (colloquial indefinite)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nwer — pron, IPA /veːr/\n  head: wer\n  - who (what person or people)  (interrogative)\n  - what, which (one) (see usage notes)  (colloquial interrogative)\n  - whoever, he who, someone who, the person who, anyone who (whatever person or persons)  (relative)\n  - somebody, someone; anybody, anyone (an unspecified person)  (colloquial indefinite)",
+          "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nwer — pron, IPA /veːr/\n  head: wer\n  - who (what person or people)  (interrogative)\n  - what, which (one) (see usage notes)  (colloquial interrogative)\n  - whoever, he who, someone who, the person who, anyone who (whatever person or persons)  (relative)\n  - somebody, someone; anybody, anyone (an unspecified person)  (colloquial indefinite)"
+        ]
+      }
+    }
+  }
+}

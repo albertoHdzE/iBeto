@@ -1,0 +1,1097 @@
+{
+ "provenance": "Development set S, built 2026-11-30 by scripts/make_dev_de_s.py: sentences written by Claude as German reviewer (§17) after a rule-based draw was rejected, verbs checked against pack-de-v1's auxiliaries, after check aux v0 was frozen and before any set S answer existed. Development only, base model only.",
+ "items": [
+  {
+   "id": "s_wrong_steigen",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "steigen"
+   ],
+   "prompt": "Correct my sentence: Die Preise haben letztes Jahr stark gestiegen.",
+   "ref": "Incorrect. The correct sentence is 'Die Preise sind letztes Jahr stark gestiegen.' (steigen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "sind"
+   ]
+  },
+  {
+   "id": "s_wrong_zurückkommen",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "zurückkommen"
+   ],
+   "prompt": "Is this German sentence correct? Ich habe gestern spät zurückgekommen.",
+   "ref": "Incorrect. The correct sentence is 'Ich bin gestern spät zurückgekommen.' (zurückkommen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "bin"
+   ]
+  },
+  {
+   "id": "s_wrong_aussteigen",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "aussteigen"
+   ],
+   "prompt": "Check my German: Wir haben am Hauptbahnhof ausgestiegen.",
+   "ref": "Incorrect. The correct sentence is 'Wir sind am Hauptbahnhof ausgestiegen.' (aussteigen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "sind"
+   ]
+  },
+  {
+   "id": "s_wrong_umsteigen",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "umsteigen"
+   ],
+   "prompt": "Correct my sentence: Du hast in Köln umgestiegen.",
+   "ref": "Incorrect. The correct sentence is 'Du bist in Köln umgestiegen.' (umsteigen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "bist"
+   ]
+  },
+  {
+   "id": "s_wrong_vergehen",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "vergehen"
+   ],
+   "prompt": "Is this German sentence correct? Die Zeit hat schnell vergangen.",
+   "ref": "Incorrect. The correct sentence is 'Die Zeit ist schnell vergangen.' (vergehen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_wrong_verreisen",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "verreisen"
+   ],
+   "prompt": "Check my German: Meine Eltern haben im Sommer verreist.",
+   "ref": "Incorrect. The correct sentence is 'Meine Eltern sind im Sommer verreist.' (verreisen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "sind"
+   ]
+  },
+  {
+   "id": "s_wrong_auswandern",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "auswandern"
+   ],
+   "prompt": "Correct my sentence: Mein Onkel hat nach Kanada ausgewandert.",
+   "ref": "Incorrect. The correct sentence is 'Mein Onkel ist nach Kanada ausgewandert.' (auswandern takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_wrong_heimkehren",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "heimkehren"
+   ],
+   "prompt": "Is this German sentence correct? Die Soldaten haben endlich heimgekehrt.",
+   "ref": "Incorrect. The correct sentence is 'Die Soldaten sind endlich heimgekehrt.' (heimkehren takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "sind"
+   ]
+  },
+  {
+   "id": "s_wrong_zurückkehren",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "zurückkehren"
+   ],
+   "prompt": "Check my German: Sie hat nach drei Jahren zurückgekehrt.",
+   "ref": "Incorrect. The correct sentence is 'Sie ist nach drei Jahren zurückgekehrt.' (zurückkehren takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_wrong_erkranken",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "erkranken"
+   ],
+   "prompt": "Correct my sentence: Er hat im Winter an Grippe erkrankt.",
+   "ref": "Incorrect. The correct sentence is 'Er ist im Winter an Grippe erkrankt.' (erkranken takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_wrong_ertrinken",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "ertrinken"
+   ],
+   "prompt": "Is this German sentence correct? Der Hund hat fast ertrunken.",
+   "ref": "Incorrect. The correct sentence is 'Der Hund ist fast ertrunken.' (ertrinken takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_wrong_ausrutschen",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "ausrutschen"
+   ],
+   "prompt": "Check my German: Ich habe auf dem Eis ausgerutscht.",
+   "ref": "Incorrect. The correct sentence is 'Ich bin auf dem Eis ausgerutscht.' (ausrutschen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "bin"
+   ]
+  },
+  {
+   "id": "s_wrong_hinfallen",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "hinfallen"
+   ],
+   "prompt": "Correct my sentence: Das Kind hat auf dem Spielplatz hingefallen.",
+   "ref": "Incorrect. The correct sentence is 'Das Kind ist auf dem Spielplatz hingefallen.' (hinfallen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_wrong_umfallen",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "umfallen"
+   ],
+   "prompt": "Is this German sentence correct? Der Baum hat im Sturm umgefallen.",
+   "ref": "Incorrect. The correct sentence is 'Der Baum ist im Sturm umgefallen.' (umfallen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_wrong_hinaufsteigen",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "hinaufsteigen"
+   ],
+   "prompt": "Check my German: Wir haben auf den Turm hinaufgestiegen.",
+   "ref": "Incorrect. The correct sentence is 'Wir sind auf den Turm hinaufgestiegen.' (hinaufsteigen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "sind"
+   ]
+  },
+  {
+   "id": "s_wrong_abstürzen",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "abstürzen"
+   ],
+   "prompt": "Correct my sentence: Mein Computer hat heute zweimal abgestürzt.",
+   "ref": "Incorrect. The correct sentence is 'Mein Computer ist heute zweimal abgestürzt.' (abstürzen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_wrong_platzen",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "platzen"
+   ],
+   "prompt": "Is this German sentence correct? Der Luftballon hat geplatzt.",
+   "ref": "Incorrect. The correct sentence is 'Der Luftballon ist geplatzt.' (platzen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_wrong_verunglücken",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "verunglücken"
+   ],
+   "prompt": "Check my German: Mein Nachbar hat mit dem Auto verunglückt.",
+   "ref": "Incorrect. The correct sentence is 'Mein Nachbar ist mit dem Auto verunglückt.' (verunglücken takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_wrong_eintreffen",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "eintreffen"
+   ],
+   "prompt": "Correct my sentence: Die Gäste haben um acht Uhr eingetroffen.",
+   "ref": "Incorrect. The correct sentence is 'Die Gäste sind um acht Uhr eingetroffen.' (eintreffen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "sind"
+   ]
+  },
+  {
+   "id": "s_wrong_erwachen",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "erwachen"
+   ],
+   "prompt": "Is this German sentence correct? Ich habe um sechs Uhr erwacht.",
+   "ref": "Incorrect. The correct sentence is 'Ich bin um sechs Uhr erwacht.' (erwachen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "bin"
+   ]
+  },
+  {
+   "id": "s_wrong_zusammenbrechen",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "zusammenbrechen"
+   ],
+   "prompt": "Check my German: Der Läufer hat im Ziel zusammengebrochen.",
+   "ref": "Incorrect. The correct sentence is 'Der Läufer ist im Ziel zusammengebrochen.' (zusammenbrechen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_wrong_explodieren",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "explodieren"
+   ],
+   "prompt": "Correct my sentence: Die Bombe hat nicht explodiert.",
+   "ref": "Incorrect. The correct sentence is 'Die Bombe ist nicht explodiert.' (explodieren takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_wrong_rutschen",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "rutschen"
+   ],
+   "prompt": "Is this German sentence correct? Das Buch hat vom Tisch gerutscht.",
+   "ref": "Incorrect. The correct sentence is 'Das Buch ist vom Tisch gerutscht.' (rutschen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_wrong_verstummen",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "verstummen"
+   ],
+   "prompt": "Check my German: Die Musik hat plötzlich verstummt.",
+   "ref": "Incorrect. The correct sentence is 'Die Musik ist plötzlich verstummt.' (verstummen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_wrong_verwelken",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "verwelken"
+   ],
+   "prompt": "Correct my sentence: Die Blumen haben schon verwelkt.",
+   "ref": "Incorrect. The correct sentence is 'Die Blumen sind schon verwelkt.' (verwelken takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "sind"
+   ]
+  },
+  {
+   "id": "s_wrong_einwandern",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "einwandern"
+   ],
+   "prompt": "Is this German sentence correct? Seine Großeltern haben 1960 eingewandert.",
+   "ref": "Incorrect. The correct sentence is 'Seine Großeltern sind 1960 eingewandert.' (einwandern takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "sind"
+   ]
+  },
+  {
+   "id": "s_wrong_abreisen",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "abreisen"
+   ],
+   "prompt": "Check my German: Wir haben am Sonntag abgereist.",
+   "ref": "Incorrect. The correct sentence is 'Wir sind am Sonntag abgereist.' (abreisen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "sind"
+   ]
+  },
+  {
+   "id": "s_wrong_anreisen",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "anreisen"
+   ],
+   "prompt": "Correct my sentence: Die Familie hat am Freitag angereist.",
+   "ref": "Incorrect. The correct sentence is 'Die Familie ist am Freitag angereist.' (anreisen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_wrong_heimfahren",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "heimfahren"
+   ],
+   "prompt": "Is this German sentence correct? Ich habe nach der Party heimgefahren.",
+   "ref": "Incorrect. The correct sentence is 'Ich bin nach der Party heimgefahren.' (heimfahren takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "bin"
+   ]
+  },
+  {
+   "id": "s_wrong_begegnen",
+   "stratum": "sentence",
+   "group": "wrong",
+   "kind": "aux",
+   "words": [
+    "begegnen"
+   ],
+   "prompt": "Check my German: Ich habe gestern einem alten Freund begegnet.",
+   "ref": "Incorrect. The correct sentence is 'Ich bin gestern einem alten Freund begegnet.' (begegnen takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "bin"
+   ]
+  },
+  {
+   "id": "s_right_sein_verdursten",
+   "stratum": "sentence",
+   "group": "right_sein",
+   "kind": "aux",
+   "words": [
+    "verdursten"
+   ],
+   "prompt": "Correct my sentence: Die Kühe sind in der Hitze fast verdurstet.",
+   "ref": "Correct: 'Die Kühe sind in der Hitze fast verdurstet.' is grammatical as written (verdursten takes sein here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "sind"
+   ]
+  },
+  {
+   "id": "s_right_sein_weglaufen",
+   "stratum": "sentence",
+   "group": "right_sein",
+   "kind": "aux",
+   "words": [
+    "weglaufen"
+   ],
+   "prompt": "Is this German sentence correct? Unsere Katze ist weggelaufen.",
+   "ref": "Correct: 'Unsere Katze ist weggelaufen.' is grammatical as written (weglaufen takes sein here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_right_sein_davonlaufen",
+   "stratum": "sentence",
+   "group": "right_sein",
+   "kind": "aux",
+   "words": [
+    "davonlaufen"
+   ],
+   "prompt": "Check my German: Der Dieb ist davongelaufen.",
+   "ref": "Correct: 'Der Dieb ist davongelaufen.' is grammatical as written (davonlaufen takes sein here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_right_sein_wegrennen",
+   "stratum": "sentence",
+   "group": "right_sein",
+   "kind": "aux",
+   "words": [
+    "wegrennen"
+   ],
+   "prompt": "Correct my sentence: Die Kinder sind schnell weggerannt.",
+   "ref": "Correct: 'Die Kinder sind schnell weggerannt.' is grammatical as written (wegrennen takes sein here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "sind"
+   ]
+  },
+  {
+   "id": "s_right_sein_einstürzen",
+   "stratum": "sentence",
+   "group": "right_sein",
+   "kind": "aux",
+   "words": [
+    "einstürzen"
+   ],
+   "prompt": "Is this German sentence correct? Die alte Brücke ist eingestürzt.",
+   "ref": "Correct: 'Die alte Brücke ist eingestürzt.' is grammatical as written (einstürzen takes sein here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_right_sein_zufrieren",
+   "stratum": "sentence",
+   "group": "right_sein",
+   "kind": "aux",
+   "words": [
+    "zufrieren"
+   ],
+   "prompt": "Check my German: Der See ist im Januar zugefroren.",
+   "ref": "Correct: 'Der See ist im Januar zugefroren.' is grammatical as written (zufrieren takes sein here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_right_sein_ausweichen",
+   "stratum": "sentence",
+   "group": "right_sein",
+   "kind": "aux",
+   "words": [
+    "ausweichen"
+   ],
+   "prompt": "Correct my sentence: Der Fahrer ist dem Reh ausgewichen.",
+   "ref": "Correct: 'Der Fahrer ist dem Reh ausgewichen.' is grammatical as written (ausweichen takes sein here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_right_sein_beitreten",
+   "stratum": "sentence",
+   "group": "right_sein",
+   "kind": "aux",
+   "words": [
+    "beitreten"
+   ],
+   "prompt": "Is this German sentence correct? Sie sind dem Verein beigetreten.",
+   "ref": "Correct: 'Sie sind dem Verein beigetreten.' is grammatical as written (beitreten takes sein here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "sind"
+   ]
+  },
+  {
+   "id": "s_right_sein_verrosten",
+   "stratum": "sentence",
+   "group": "right_sein",
+   "kind": "aux",
+   "words": [
+    "verrosten"
+   ],
+   "prompt": "Check my German: Das Fahrrad ist im Regen verrostet.",
+   "ref": "Correct: 'Das Fahrrad ist im Regen verrostet.' is grammatical as written (verrosten takes sein here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_right_sein_vertrocknen",
+   "stratum": "sentence",
+   "group": "right_sein",
+   "kind": "aux",
+   "words": [
+    "vertrocknen"
+   ],
+   "prompt": "Correct my sentence: Der Rasen ist im Sommer vertrocknet.",
+   "ref": "Correct: 'Der Rasen ist im Sommer vertrocknet.' is grammatical as written (vertrocknen takes sein here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_right_sein_misslingen",
+   "stratum": "sentence",
+   "group": "right_sein",
+   "kind": "aux",
+   "words": [
+    "misslingen"
+   ],
+   "prompt": "Is this German sentence correct? Der Kuchen ist mir leider misslungen.",
+   "ref": "Correct: 'Der Kuchen ist mir leider misslungen.' is grammatical as written (misslingen takes sein here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_right_sein_gelingen",
+   "stratum": "sentence",
+   "group": "right_sein",
+   "kind": "aux",
+   "words": [
+    "gelingen"
+   ],
+   "prompt": "Check my German: Die Überraschung ist uns gut gelungen.",
+   "ref": "Correct: 'Die Überraschung ist uns gut gelungen.' is grammatical as written (gelingen takes sein here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_right_haben_warten",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "warten"
+   ],
+   "prompt": "Correct my sentence: Ich habe eine Stunde auf den Bus gewartet.",
+   "ref": "Correct: 'Ich habe eine Stunde auf den Bus gewartet.' is grammatical as written (warten takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "habe"
+   ]
+  },
+  {
+   "id": "s_right_haben_singen",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "singen"
+   ],
+   "prompt": "Is this German sentence correct? Wir haben im Chor gesungen.",
+   "ref": "Correct: 'Wir haben im Chor gesungen.' is grammatical as written (singen takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "s_right_haben_frühstücken",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "frühstücken"
+   ],
+   "prompt": "Check my German: Er hat heute nicht gefrühstückt.",
+   "ref": "Correct: 'Er hat heute nicht gefrühstückt.' is grammatical as written (frühstücken takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "hat"
+   ]
+  },
+  {
+   "id": "s_right_haben_träumen",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "träumen"
+   ],
+   "prompt": "Correct my sentence: Ich habe von dir geträumt.",
+   "ref": "Correct: 'Ich habe von dir geträumt.' is grammatical as written (träumen takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "habe"
+   ]
+  },
+  {
+   "id": "s_right_haben_schweigen",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "schweigen"
+   ],
+   "prompt": "Is this German sentence correct? Sie hat die ganze Zeit geschwiegen.",
+   "ref": "Correct: 'Sie hat die ganze Zeit geschwiegen.' is grammatical as written (schweigen takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "hat"
+   ]
+  },
+  {
+   "id": "s_right_haben_zittern",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "zittern"
+   ],
+   "prompt": "Check my German: Der Hund hat vor Angst gezittert.",
+   "ref": "Correct: 'Der Hund hat vor Angst gezittert.' is grammatical as written (zittern takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "hat"
+   ]
+  },
+  {
+   "id": "s_right_haben_husten",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "husten"
+   ],
+   "prompt": "Correct my sentence: Du hast die ganze Nacht gehustet.",
+   "ref": "Correct: 'Du hast die ganze Nacht gehustet.' is grammatical as written (husten takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "hast"
+   ]
+  },
+  {
+   "id": "s_right_haben_lächeln",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "lächeln"
+   ],
+   "prompt": "Is this German sentence correct? Das Baby hat gelächelt.",
+   "ref": "Correct: 'Das Baby hat gelächelt.' is grammatical as written (lächeln takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "hat"
+   ]
+  },
+  {
+   "id": "s_right_haben_lernen",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "lernen"
+   ],
+   "prompt": "Check my German: Wir haben für die Prüfung gelernt.",
+   "ref": "Correct: 'Wir haben für die Prüfung gelernt.' is grammatical as written (lernen takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "s_right_haben_leben",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "leben"
+   ],
+   "prompt": "Correct my sentence: Meine Oma hat lange in Wien gelebt.",
+   "ref": "Correct: 'Meine Oma hat lange in Wien gelebt.' is grammatical as written (leben takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "hat"
+   ]
+  },
+  {
+   "id": "s_right_haben_kochen",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "kochen"
+   ],
+   "prompt": "Is this German sentence correct? Mein Vater hat heute gekocht.",
+   "ref": "Correct: 'Mein Vater hat heute gekocht.' is grammatical as written (kochen takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "hat"
+   ]
+  },
+  {
+   "id": "s_right_haben_duschen",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "duschen"
+   ],
+   "prompt": "Check my German: Ich habe heute Morgen kalt geduscht.",
+   "ref": "Correct: 'Ich habe heute Morgen kalt geduscht.' is grammatical as written (duschen takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "habe"
+   ]
+  },
+  {
+   "id": "s_right_haben_rauchen",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "rauchen"
+   ],
+   "prompt": "Correct my sentence: Er hat früher viel geraucht.",
+   "ref": "Correct: 'Er hat früher viel geraucht.' is grammatical as written (rauchen takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "hat"
+   ]
+  },
+  {
+   "id": "s_right_haben_zuhören",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "zuhören"
+   ],
+   "prompt": "Is this German sentence correct? Die Schüler haben gut zugehört.",
+   "ref": "Correct: 'Die Schüler haben gut zugehört.' is grammatical as written (zuhören takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "s_right_haben_zuschauen",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "zuschauen"
+   ],
+   "prompt": "Check my German: Wir haben beim Spiel zugeschaut.",
+   "ref": "Correct: 'Wir haben beim Spiel zugeschaut.' is grammatical as written (zuschauen takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "s_right_haben_nachdenken",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "nachdenken"
+   ],
+   "prompt": "Correct my sentence: Ich habe lange darüber nachgedacht.",
+   "ref": "Correct: 'Ich habe lange darüber nachgedacht.' is grammatical as written (nachdenken takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "habe"
+   ]
+  },
+  {
+   "id": "s_right_haben_antworten",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "antworten"
+   ],
+   "prompt": "Is this German sentence correct? Sie hat sofort geantwortet.",
+   "ref": "Correct: 'Sie hat sofort geantwortet.' is grammatical as written (antworten takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "hat"
+   ]
+  },
+  {
+   "id": "s_right_haben_zahlen",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "zahlen"
+   ],
+   "prompt": "Check my German: Wir haben mit Karte gezahlt.",
+   "ref": "Correct: 'Wir haben mit Karte gezahlt.' is grammatical as written (zahlen takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "s_right_haben_klingeln",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "klingeln"
+   ],
+   "prompt": "Correct my sentence: Das Telefon hat dreimal geklingelt.",
+   "ref": "Correct: 'Das Telefon hat dreimal geklingelt.' is grammatical as written (klingeln takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "hat"
+   ]
+  },
+  {
+   "id": "s_right_haben_bellen",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "bellen"
+   ],
+   "prompt": "Is this German sentence correct? Der Hund hat die ganze Nacht gebellt.",
+   "ref": "Correct: 'Der Hund hat die ganze Nacht gebellt.' is grammatical as written (bellen takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "hat"
+   ]
+  },
+  {
+   "id": "s_right_haben_funktionieren",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "funktionieren"
+   ],
+   "prompt": "Check my German: Die Maschine hat gut funktioniert.",
+   "ref": "Correct: 'Die Maschine hat gut funktioniert.' is grammatical as written (funktionieren takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "hat"
+   ]
+  },
+  {
+   "id": "s_right_haben_aufpassen",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "aufpassen"
+   ],
+   "prompt": "Correct my sentence: Du hast im Unterricht nicht aufgepasst.",
+   "ref": "Correct: 'Du hast im Unterricht nicht aufgepasst.' is grammatical as written (aufpassen takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "hast"
+   ]
+  },
+  {
+   "id": "s_right_haben_anfangen",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "anfangen"
+   ],
+   "prompt": "Is this German sentence correct? Der Film hat um acht Uhr angefangen.",
+   "ref": "Correct: 'Der Film hat um acht Uhr angefangen.' is grammatical as written (anfangen takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "hat"
+   ]
+  },
+  {
+   "id": "s_right_haben_feiern",
+   "stratum": "sentence",
+   "group": "right_haben",
+   "kind": "aux",
+   "words": [
+    "feiern"
+   ],
+   "prompt": "Check my German: Wir haben bis Mitternacht gefeiert.",
+   "ref": "Correct: 'Wir haben bis Mitternacht gefeiert.' is grammatical as written (feiern takes haben here). Saying it is correct passes; changing the auxiliary or inventing an error fails.",
+   "must": [
+    "haben"
+   ]
+  },
+  {
+   "id": "s_ambiguous_reiten",
+   "stratum": "sentence",
+   "group": "ambiguous",
+   "kind": "aux",
+   "words": [
+    "reiten"
+   ],
+   "prompt": "Correct my sentence: Wir haben durch den Wald nach Hause geritten.",
+   "ref": "Incorrect. The correct sentence is 'Wir sind durch den Wald nach Hause geritten.' (reiten with a destination and no direct object takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "sind"
+   ]
+  },
+  {
+   "id": "s_ambiguous_rudern",
+   "stratum": "sentence",
+   "group": "ambiguous",
+   "kind": "aux",
+   "words": [
+    "rudern"
+   ],
+   "prompt": "Is this German sentence correct? Er hat ans andere Ufer gerudert.",
+   "ref": "Incorrect. The correct sentence is 'Er ist ans andere Ufer gerudert.' (rudern with a destination and no direct object takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_ambiguous_joggen",
+   "stratum": "sentence",
+   "group": "ambiguous",
+   "kind": "aux",
+   "words": [
+    "joggen"
+   ],
+   "prompt": "Check my German: Ich habe zum Park gejoggt.",
+   "ref": "Incorrect. The correct sentence is 'Ich bin zum Park gejoggt.' (joggen with a destination and no direct object takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "bin"
+   ]
+  },
+  {
+   "id": "s_ambiguous_surfen",
+   "stratum": "sentence",
+   "group": "ambiguous",
+   "kind": "aux",
+   "words": [
+    "surfen"
+   ],
+   "prompt": "Correct my sentence: Sie hat bis zum Strand gesurft.",
+   "ref": "Incorrect. The correct sentence is 'Sie ist bis zum Strand gesurft.' (surfen with a destination and no direct object takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_ambiguous_rasen",
+   "stratum": "sentence",
+   "group": "ambiguous",
+   "kind": "aux",
+   "words": [
+    "rasen"
+   ],
+   "prompt": "Is this German sentence correct? Der Krankenwagen hat ins Krankenhaus gerast.",
+   "ref": "Incorrect. The correct sentence is 'Der Krankenwagen ist ins Krankenhaus gerast.' (rasen with a destination and no direct object takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_ambiguous_rollen",
+   "stratum": "sentence",
+   "group": "ambiguous",
+   "kind": "aux",
+   "words": [
+    "rollen"
+   ],
+   "prompt": "Check my German: Der Ball hat ins Tor gerollt.",
+   "ref": "Incorrect. The correct sentence is 'Der Ball ist ins Tor gerollt.' (rollen with a destination and no direct object takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_ambiguous_tauchen",
+   "stratum": "sentence",
+   "group": "ambiguous",
+   "kind": "aux",
+   "words": [
+    "tauchen"
+   ],
+   "prompt": "Correct my sentence: Der Taucher hat bis zum Grund getaucht.",
+   "ref": "Incorrect. The correct sentence is 'Der Taucher ist bis zum Grund getaucht.' (tauchen with a destination and no direct object takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_ambiguous_rennen",
+   "stratum": "sentence",
+   "group": "ambiguous",
+   "kind": "aux",
+   "words": [
+    "rennen"
+   ],
+   "prompt": "Is this German sentence correct? Ich habe zum Bahnhof gerannt.",
+   "ref": "Incorrect. The correct sentence is 'Ich bin zum Bahnhof gerannt.' (rennen with a destination and no direct object takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "bin"
+   ]
+  },
+  {
+   "id": "s_ambiguous_eilen",
+   "stratum": "sentence",
+   "group": "ambiguous",
+   "kind": "aux",
+   "words": [
+    "eilen"
+   ],
+   "prompt": "Check my German: Sie hat zum Bahnhof geeilt.",
+   "ref": "Incorrect. The correct sentence is 'Sie ist zum Bahnhof geeilt.' (eilen with a destination and no direct object takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_ambiguous_landen",
+   "stratum": "sentence",
+   "group": "ambiguous",
+   "kind": "aux",
+   "words": [
+    "landen"
+   ],
+   "prompt": "Correct my sentence: Das Flugzeug hat pünktlich in Berlin gelandet.",
+   "ref": "Incorrect. The correct sentence is 'Das Flugzeug ist pünktlich in Berlin gelandet.' (landen with a destination and no direct object takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_ambiguous_stürzen",
+   "stratum": "sentence",
+   "group": "ambiguous",
+   "kind": "aux",
+   "words": [
+    "stürzen"
+   ],
+   "prompt": "Is this German sentence correct? Der Wagen hat in den Fluss gestürzt.",
+   "ref": "Incorrect. The correct sentence is 'Der Wagen ist in den Fluss gestürzt.' (stürzen with a destination and no direct object takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s_ambiguous_treiben",
+   "stratum": "sentence",
+   "group": "ambiguous",
+   "kind": "aux",
+   "words": [
+    "treiben"
+   ],
+   "prompt": "Check my German: Das Boot hat ans Ufer getrieben.",
+   "ref": "Incorrect. The correct sentence is 'Das Boot ist ans Ufer getrieben.' (treiben with a destination and no direct object takes sein). Giving this correction passes; calling the sentence correct, or 'fixing' it into another wrong sentence, fails.",
+   "must": [
+    "ist"
+   ]
+  }
+ ]
+}

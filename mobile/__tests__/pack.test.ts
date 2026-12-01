@@ -7,7 +7,7 @@ import path from 'path';
 import {readFileSync} from 'fs';
 const {DatabaseSync} = require('node:sqlite');
 
-import {credits, grounding, retrieval, type Db} from '../src/pack';
+import {credits, factsStyle, grounding, retrieval, type Db} from '../src/pack';
 
 const dir = path.join(__dirname, 'fixtures');
 const golden: {prompts: {text: string; grounding: string}[]} = JSON.parse(
@@ -60,6 +60,47 @@ test.each(golden3.prompts.map(p => [p.text, p.grounding]))(
     expect(grounding(db3, text)).toBe(expected);
   },
 );
+
+// Facts style 2 (lookup.py FACTS_V2): explicit gender contrast, no grammar notes.
+const golden2f: {prompts: {text: string; grounding: string}[]} = JSON.parse(
+  readFileSync(path.join(dir, 'pack_golden_v2f2.json'), 'utf8'),
+);
+const db2f = nodeDb(path.join(dir, 'pack_golden_v2f2.sqlite'));
+
+test.each(golden2f.prompts.map(p => [p.text, p.grounding]))(
+  'facts-2 grounding matches Python for %j',
+  (text, expected) => {
+    expect(grounding(db2f, text)).toBe(expected);
+  },
+);
+
+test('facts-2 golden exercises the contrast and sends no notes', () => {
+  const g = golden2f.prompts.map(p => p.grounding);
+  expect(g.some(x => x.includes('gender: NEUTER (das Kind); it is not masculine or feminine'))).toBe(true);
+  expect(g.some(x => x.includes('gender: MASCULINE or NEUTER (der/das Keks); it is not feminine'))).toBe(true);
+  expect(g.filter(x => x.includes('Grammar note'))).toEqual([]);
+  expect([factsStyle(db2), factsStyle(db2f)]).toEqual([1, 2]);
+});
+
+// Check "aux" (lookup.py CHECKS_AUX): code-decided wrong-auxiliary verdict.
+const goldenAux: {prompts: {text: string; grounding: string}[]} = JSON.parse(
+  readFileSync(path.join(dir, 'pack_golden_v2f2aux.json'), 'utf8'),
+);
+const dbAux = nodeDb(path.join(dir, 'pack_golden_v2f2aux.sqlite'));
+
+test.each(goldenAux.prompts.map(p => [p.text, p.grounding]))(
+  'aux-check grounding matches Python for %j',
+  (text, expected) => {
+    expect(grounding(dbAux, text)).toBe(expected);
+  },
+);
+
+test('aux golden exercises flagged and skipped sentences', () => {
+  const by = Object.fromEntries(goldenAux.prompts.map(p => [p.text, p.grounding]));
+  expect(by['Sie hatten schon gegangen.']).toContain('Correct sentence: Sie waren schon gegangen.');
+  expect(by['Correct my sentence: Ich habe gestern nach Berlin gefahren.']).not.toContain('Checked by iBeto');
+  expect(by['Ich habe ein Buch gekauft.'] ?? '').not.toContain('Checked by iBeto');
+});
 
 test('credits list every source', () => {
   expect(credits(db).map(r => r.license)).toEqual(['CC BY 4.0', 'CC BY', 'CC BY-SA 4.0']);

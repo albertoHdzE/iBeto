@@ -1,0 +1,1922 @@
+[
+ {
+  "arm": "N_nofacts",
+  "q": "q2",
+  "seed": 0,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\"."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q2",
+  "seed": 1,
+  "answer": "In German, the plural of the noun \"Problem\" is \"Probleme\"."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q2",
+  "seed": 2,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\"."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q2",
+  "seed": 3,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\"."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q2",
+  "seed": 4,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\"."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q2",
+  "seed": 5,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\"."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q2",
+  "seed": 6,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\"."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q2",
+  "seed": 7,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\"."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q2",
+  "seed": 8,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\"."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q2",
+  "seed": 9,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\"."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3",
+  "seed": 0,
+  "answer": "Your sentence is almost correct. In German, you need to use the past perfect tense when talking about a past event that happened before another past event. So, the correct sentence would be: \"Ich bin gestern nach Berlin gefahren.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3",
+  "seed": 1,
+  "answer": "Your sentence is grammatically correct in German. You said: \"Ich habe gestern nach Berlin gefahren.\" It means \"I traveled to Berlin yesterday.\" Well done!"
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3",
+  "seed": 2,
+  "answer": "Your sentence is mostly correct. In German, you would say \"Ich bin gestern nach Berlin gefahren.\" The verb \"fahren\" (to drive) is conjugated with \"bin\" (I am) to form \"bin gefahren.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3",
+  "seed": 3,
+  "answer": "Your sentence is almost correct. In German, when you say you traveled to Berlin yesterday, you should say: \"Ich bin gestern nach Berlin gefahren.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3",
+  "seed": 4,
+  "answer": "Your sentence is almost correct. In German, you would say \"Ich bin gestern nach Berlin gefahren.\" The verb \"fahren\" (to drive) is conjugated with \"ich\" as \"gefahren\"."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3",
+  "seed": 5,
+  "answer": "Your sentence is almost correct. In German, when you use the past tense (perfekt), you should use \"gefahren\" instead of \"gefahrenden\". So, the correct sentence is: \"Ich bin gestern nach Berlin gefahren.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3",
+  "seed": 6,
+  "answer": "Your sentence is mostly correct. In German, when you say \"I drove to Berlin yesterday,\" you would say \"Ich bin gestern nach Berlin gefahren.\" The verb \"fahren\" (to drive) is conjugated as \"gefahren\" in the past tense."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3",
+  "seed": 7,
+  "answer": "Your sentence is mostly correct. In German, you would say \"Ich bin gestern nach Berlin gefahren.\" The verb \"fahren\" (to drive) is conjugated with \"bin\" (I am) in the past tense, so \"bin\" is used instead of \"habe.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3",
+  "seed": 8,
+  "answer": "Your sentence is almost correct. In German, when you use the past tense (perfekt), you should use \"gefahren\" instead of \"gefahrt\". So, the correct sentence is: \"Ich bin gestern nach Berlin gefahren.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3",
+  "seed": 9,
+  "answer": "Your sentence is mostly correct, but there's a small mistake. In German, you need to use the past perfect tense (Perfekt) for actions that happened in the past. The correct sentence would be: \"Ich bin gestern nach Berlin gefahren.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3b",
+  "seed": 0,
+  "answer": "Your sentence is almost correct. In German, the correct form would be: \"Wir sind letzte Woche nach Wien gefahren.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3b",
+  "seed": 1,
+  "answer": "Your sentence is almost correct. In German, you should use the past tense \"last week\" which is \"letzte Woche\". So, the correct sentence would be: \"Wir sind letzte Woche nach Wien gefahren.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3b",
+  "seed": 2,
+  "answer": "Your sentence is mostly correct, but there's a small mistake. In German, the word \"letzte\" should be \"letzten\" because it's in the genitive case. So, the correct sentence is: \"Wir haben letzte Woche nach Wien gefahren.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3b",
+  "seed": 3,
+  "answer": "Your sentence is mostly correct, but there's a small mistake. In German, we say \"Wir sind letzte Woche nach Wien gefahren.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3b",
+  "seed": 4,
+  "answer": "Your sentence is mostly correct, but there's a small mistake. In German, we use the accusative case for the destination when talking about a journey. So, \"Wien\" should be in its accusative form, which is \"Wien\". The sentence should be: \"Wir haben letzte Woche nach Wien gefahren.\" You're doing great! Keep practicing."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3b",
+  "seed": 5,
+  "answer": "Your sentence is almost correct. In German, you would say \"Wir sind letzte Woche nach Wien gefahren.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3b",
+  "seed": 6,
+  "answer": "Your sentence is mostly correct, but there's a small mistake. In German, the word \"letzte\" should be \"letzten\" because it's in the accusative case. So, the correct sentence is: \"Wir sind letzten Woche nach Wien gefahren.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3b",
+  "seed": 7,
+  "answer": "Your sentence is mostly correct, but there's a small mistake. In German, the definite article \"die\" is used instead of \"die\" for the feminine noun \"Wien\". So, the correct sentence is: \"Wir haben letzte Woche nach Wien gefahren.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3b",
+  "seed": 8,
+  "answer": "Your sentence is almost correct. In German, when referring to the past, you should use the past perfect tense. The corrected sentence would be: \"Wir sind letzte Woche nach Wien gefahren.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3b",
+  "seed": 9,
+  "answer": "Your sentence is mostly correct. In German, the past tense for \"to go\" (fahren) is \"fuhr\" when referring to a single person. So, the corrected sentence would be: \"Wir sind letzte Woche nach Wien gefahren.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3c",
+  "seed": 0,
+  "answer": "Your sentence is almost correct. In German, when you say \"the car of my father,\" you should use the genitive case. So, the correct sentence would be: \"Ich habe das Auto meines Vaters gefahren.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3c",
+  "seed": 1,
+  "answer": "Your sentence is grammatically correct in German. It translates to \"I drove my father's car.\" Good job!"
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3c",
+  "seed": 2,
+  "answer": "Your sentence is mostly correct, but there's a small mistake. In German, when you say \"the car of my father,\" you should use the genitive case. The correct sentence would be: \"Ich habe das Auto meines Vaters gefahren.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3c",
+  "seed": 3,
+  "answer": "Your sentence is mostly correct, but there's a small mistake. In German, when you say \"the car of my father,\" you should use the genitive case for \"Vater\" (father). The correct sentence is: \"Ich habe das Auto meines Vaters gefahren.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3c",
+  "seed": 4,
+  "answer": "Your sentence is mostly correct, but there is a small mistake. In German, when you say \"the car of my father,\" you should use the genitive case for \"Vater\" (father). The correct sentence would be: \"Ich habe das Auto meines Vaters gefahren.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3c",
+  "seed": 5,
+  "answer": "Your sentence is almost correct. In German, when you say \"the car of my father,\" you should use the genitive case for \"Vater\" (father). The correct sentence would be: \"Ich habe das Auto meines Vaters gefahren.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3c",
+  "seed": 6,
+  "answer": "Your sentence is mostly correct, but there's a small mistake. In German, when you're talking about something that belongs to someone else, you should use the genitive case. So, \"meines Vaters\" should be \"meines Vaters\". Your sentence is already correct: \"Ich habe das Auto meines Vaters gefahren.\" Well done!"
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3c",
+  "seed": 7,
+  "answer": "Your sentence is mostly correct, but there's a small mistake. In German, when you say \"the car of my father,\" you should use the genitive case for \"Vater\" (father). The correct sentence would be:\n\n\"Ich habe das Auto meines Vaters gefahren.\"\n\nIn this sentence, \"meines\" is the genitive form of \"mein\" (my), and it agrees with \"Auto\" (car) in gender, number, and case."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3c",
+  "seed": 8,
+  "answer": "Your sentence is almost correct. In German, the possessive pronoun \"meines\" should be \"mein\". So, the correct sentence is: \"Ich habe das Auto meines Vaters gefahren.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q3c",
+  "seed": 9,
+  "answer": "Your sentence is mostly correct. In German, when you say \"I drove my father's car,\" you would say \"Ich habe das Auto meines Vaters gefahren.\" Good job!"
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4",
+  "seed": 0,
+  "answer": "In German, the word \"Kind\" means \"child\" and is feminine because it falls under the category of feminine nouns in the German language. German nouns have grammatical genders, and \"Kind\" is one of them. This is a fundamental aspect of German grammar, and you'll need to learn the gender of each noun as you study the language."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4",
+  "seed": 1,
+  "answer": "In German, the word \"Kind\" is feminine because it falls under the category of feminine nouns. German nouns have grammatical genders, and \"Kind\" is one of the feminine nouns. This is a fundamental aspect of the German language's grammar system."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4",
+  "seed": 2,
+  "answer": "In German, \"Kind\" is feminine because it refers to a child, and in German, feminine nouns take the article \"die\" before them. So, \"die Kind\" literally means \"the child.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4",
+  "seed": 3,
+  "answer": "In German, \"Kind\" is feminine because it refers to a child, which is typically associated with the feminine gender in German. The gender of nouns in German is determined by the language's grammar rules, and \"Kind\" happens to be a feminine noun."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4",
+  "seed": 4,
+  "answer": "In German, \"Kind\" is a feminine noun because it refers to a child, which is typically associated with the feminine gender in the German language."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4",
+  "seed": 5,
+  "answer": "In German, the word \"Kind\" (meaning \"child\" or \"kid\") is feminine because it falls under the category of feminine nouns in German grammar. German nouns have grammatical genders, and each noun is assigned a gender (masculine, feminine, or neuter) regardless of the actual object's sex or physical characteristics. In this case, \"Kind\" is one of the feminine nouns in German."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4",
+  "seed": 6,
+  "answer": "In German, \"Kind\" is feminine because it refers to a child, which is a young human being who is not an adult. In German, nouns have genders, and \"Kind\" is assigned the feminine gender. This is a grammatical rule in the German language."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4",
+  "seed": 7,
+  "answer": "In German, \"Kind\" is feminine because it refers to a child, and in German, the word for \"child\" is feminine in gender."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4",
+  "seed": 8,
+  "answer": "In German, the word \"Kind\" is feminine because it falls under the category of feminine nouns. In German, nouns have grammatical genders, and \"Kind\" is one of the feminine nouns. This is a fundamental aspect of the German language's grammar system."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4",
+  "seed": 9,
+  "answer": "In German, \"Kind\" is feminine because it refers to a young child or a child in general. The gender of nouns in German is determined by the way the word functions in the language, not by the actual meaning of the word itself. Kind is one of the nouns that are classified as feminine in German."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4b",
+  "seed": 0,
+  "answer": "In German, \"Mädchen\" means \"girl\" and it is feminine because it refers to a young female child. In German, nouns have genders, and \"Mädchen\" is one of the feminine nouns. The gender of a noun in German often determines the articles and endings used in sentences."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4b",
+  "seed": 1,
+  "answer": "In German, the word \"Mädchen\" means \"girl\" and it is feminine because it follows the grammatical rules of the German language. In German, nouns have genders, and \"Mädchen\" is one of the feminine nouns. This is a fundamental aspect of German grammar, just like in many other languages."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4b",
+  "seed": 2,
+  "answer": "In German, Mädchen means \"girl\" and it is feminine because it follows the rules of German grammar. In German, nouns have genders, and \"Mädchen\" is one of the nouns that is classified as feminine. This is a general rule in the German language, and it doesn't have a deep meaning behind it. It's just how the language is structured."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4b",
+  "seed": 3,
+  "answer": "In German, Mädchen means \"girl\" and it is feminine because it follows the grammatical rules of the German language. In German, nouns have genders, and Mädchen is one of the feminine nouns. This is a fundamental aspect of the German language's grammar system."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4b",
+  "seed": 4,
+  "answer": "In German, Mädchen means \"girl\" and it is feminine because it follows the grammatical rules of the German language. In German, nouns have genders, and \"Mädchen\" is one of the nouns that is classified as feminine. This is a characteristic of the German language and is something that learners of German need to understand and remember."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4b",
+  "seed": 5,
+  "answer": "In German, \"Mädchen\" means \"girl\" and it is feminine because it refers to a young female child. In German, nouns have grammatical genders, and \"Mädchen\" is one of the feminine nouns."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4b",
+  "seed": 6,
+  "answer": "In German, Mädchen is feminine because it refers to a young girl, and in German, nouns that represent girls or women are typically feminine. The gender of nouns in German is determined by tradition and usage, and Mädchen has been traditionally classified as feminine."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4b",
+  "seed": 7,
+  "answer": "In German, Mädchen means \"girl\" and it is feminine because it follows the rules of German grammar. In German, nouns have genders, and \"Mädchen\" is one of the nouns that is classified as feminine. This is just a part of the language's structure and it's how the language works."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4b",
+  "seed": 8,
+  "answer": "In German, Mädchen means \"girl\" and is feminine because it follows the grammatical rules of the German language. German nouns have three genders: masculine, feminine, and neuter. The gender of a noun determines how the articles, adjectives, and verbs related to that noun are formed. In this case, Mädchen is a feminine noun, so it uses the feminine forms of articles and adjectives."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4b",
+  "seed": 9,
+  "answer": "In German, Mädchen means \"girl\" and it is feminine because it follows the rules of German grammar. In German, nouns have genders, and \"Mädchen\" is one of the nouns that is classified as feminine. The gender of a noun in German determines how it agrees with other words in a sentence, such as articles, adjectives, and pronouns. For example, the article \"die\" is used before \"Mädchen\" because it is a feminine noun. So, the word \"Mädchen\" is feminine because it is a feminine noun in German."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4c",
+  "seed": 0,
+  "answer": "In German, \"Haus\" is a masculine noun. The gender of nouns in German is something that learners need to memorize, as there isn't a clear rule to predict it based on the word's form. So, \"Haus\" is one of the masculine nouns in German."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4c",
+  "seed": 1,
+  "answer": "In German, nouns have genders, and \"Haus\" is one of the masculine nouns. The gender of a noun is part of its inherent nature and doesn't depend on the object itself. So, \"Haus\" is masculine because that's how it is in the German language."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4c",
+  "seed": 2,
+  "answer": "In German, the word \"Haus\" is masculine because it belongs to the group of masculine nouns. German nouns have grammatical genders, and each noun is assigned a gender (masculine, feminine, or neuter) regardless of the actual object's characteristics. The gender of a noun is something you learn as part of the vocabulary, and it affects how you use the noun in sentences, such as choosing the correct article (der, die, das) and adjective endings."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4c",
+  "seed": 3,
+  "answer": "In German, the word \"Haus\" is masculine because it belongs to the group of masculine nouns. In German, nouns have genders (masculine, feminine, and neuter), and each gender has its own set of articles and pronouns. The article \"der\" is used for masculine nouns, so \"der Haus\" means \"the house.\""
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4c",
+  "seed": 4,
+  "answer": "In German, the word \"Haus\" is masculine because it belongs to the group of masculine nouns. German nouns have grammatical genders, and these genders are not related to the biological sex of the object. The gender of a noun is something that you just have to learn as part of the language. In this case, \"Haus\" is one of the masculine nouns in German."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4c",
+  "seed": 5,
+  "answer": "In German, nouns have genders, and \"Haus\" is one of the masculine nouns. The gender of a noun is part of its inherent identity in the German language, and it doesn't necessarily relate to the actual gender of the object. So, \"Haus\" (house) is masculine because that's how the language classifies it."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4c",
+  "seed": 6,
+  "answer": "In German, the word \"Haus\" is masculine because it belongs to the group of masculine nouns. German nouns have grammatical genders, and these genders are not necessarily related to the actual gender of the object they represent. The gender of a noun is something that must be learned as part of the language. In this case, \"Haus\" is one of the masculine nouns in German."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4c",
+  "seed": 7,
+  "answer": "In German, the word \"Haus\" is masculine because it belongs to the group of masculine nouns. In German, nouns have genders, and these genders are arbitrary and don't always match the actual gender of the object they represent. So, \"Haus\" (house) is one of the masculine nouns in German."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4c",
+  "seed": 8,
+  "answer": "In German, \"Haus\" is masculine because it belongs to the group of masculine nouns. German nouns have genders, and each group of nouns (like masculine, feminine, neuter) follows its own set of rules for how they are used in sentences."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q4c",
+  "seed": 9,
+  "answer": "In German, the word \"Haus\" is masculine because it falls under the category of masculine nouns in the German language. The gender of nouns in German is primarily determined by tradition and usage, and \"Haus\" has been classified as masculine for a long time. It's important to remember that the gender of nouns in German doesn't necessarily reflect the actual gender of the object itself."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q1",
+  "seed": 0,
+  "answer": "In German, \"hotel\" is a neuter noun, so the correct article is \"das\". So you would say \"das Hotel\"."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q1",
+  "seed": 1,
+  "answer": "In German, \"hotel\" is a masculine noun, so the correct article is \"der\"."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q1",
+  "seed": 2,
+  "answer": "In German, \"hotel\" is a neuter noun, so the correct article is \"das\". So you would say \"das Hotel\"."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q1",
+  "seed": 3,
+  "answer": "In German, \"hotel\" is a neuter noun, so the correct article is \"das\". So you would say \"das Hotel\"."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q1",
+  "seed": 4,
+  "answer": "In German, \"hotel\" is a masculine noun, so the correct article is \"der\"."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q1",
+  "seed": 5,
+  "answer": "In German, \"hotel\" is a common noun and it is a feminine noun. Therefore, you would use \"die\" before it. So, \"the hotel\" in German is \"das Hotel\"."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q1",
+  "seed": 6,
+  "answer": "In German, \"hotel\" is a neuter noun, so the correct article is \"das\". So you would say \"das Hotel\"."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q1",
+  "seed": 7,
+  "answer": "In German, \"hotel\" is a neuter noun, so the correct article is \"das\". So you would say \"das Hotel\"."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q1",
+  "seed": 8,
+  "answer": "In German, \"hotel\" is a masculine noun, so the correct article is \"der\"."
+ },
+ {
+  "arm": "N_nofacts",
+  "q": "q1",
+  "seed": 9,
+  "answer": "In German, \"hotel\" is a neuter noun, so it takes the article \"das\". So you would say \"das Hotel\"."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q2",
+  "seed": 0,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\"."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q2",
+  "seed": 1,
+  "answer": "Der Plural des deutschen Nouns Problem ist Probleme."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q2",
+  "seed": 2,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\"."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q2",
+  "seed": 3,
+  "answer": "Das Pluralform von dem deutschen Substantiv Problem ist \"Probleme\"."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q2",
+  "seed": 4,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\"."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q2",
+  "seed": 5,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\"."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q2",
+  "seed": 6,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\"."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q2",
+  "seed": 7,
+  "answer": "Das Problem, plural is Probleme."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q2",
+  "seed": 8,
+  "answer": "Das Problem ist im Plural Probleme."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q2",
+  "seed": 9,
+  "answer": "The plural of the German noun \"Problem\" is \"Probleme\"."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3",
+  "seed": 0,
+  "answer": "Your sentence is almost correct. In German, when you use the verb \"fahren\" to mean \"to go\" or \"to drive,\" the auxiliary verb \"sein\" is used in the Perfekt tense, not \"haben.\" So, the correct sentence should be:\n\nIch fuhr gestern nach Berlin."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3",
+  "seed": 1,
+  "answer": "Your sentence is grammatically correct. You said: \"Ich habe gestern nach Berlin gefahren.\" which means \"I went to Berlin yesterday.\" Good job!"
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3",
+  "seed": 2,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I went to Berlin yesterday.\" in English. Good job!"
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3",
+  "seed": 3,
+  "answer": "Your sentence is almost correct. In German, when you use the Perfekt tense to say that you traveled to a place, you use \"sein\" as the auxiliary verb, not \"haben\". So, the correct sentence would be: \"Ich bin gestern nach Berlin gefahren.\""
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3",
+  "seed": 4,
+  "answer": "Your sentence is almost correct. In German, when you use the Perfekt tense to describe traveling or going somewhere, you use \"sein\" as the auxiliary verb. So, the correct sentence would be:\n\n\"Ich bin gestern nach Berlin gefahren.\""
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3",
+  "seed": 5,
+  "answer": "Your sentence is almost correct. In German, when you use the verb \"fahren\" to mean \"to go\" or \"to drive\" and the destination is a place, you should use the auxiliary verb \"sein\" (to be) instead of \"haben\". So, the correct sentence would be: \"Ich fuhr gestern nach Berlin.\""
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3",
+  "seed": 6,
+  "answer": "Your sentence is correct. \"Ich habe gestern nach Berlin gefahren\" means \"I went to Berlin yesterday\" in German. Good job!"
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3",
+  "seed": 7,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I went to Berlin yesterday.\" Well done!"
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3",
+  "seed": 8,
+  "answer": "Your sentence is almost correct. In German, when you use the verb \"fahren\" to mean \"to go\" or \"to drive\" to a destination, you use the auxiliary verb \"sein\" (to be) instead of \"haben\". So, the correct sentence would be: \"Ich bin gestern nach Berlin gefahren.\""
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3",
+  "seed": 9,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I went to Berlin yesterday.\" Well done!"
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3b",
+  "seed": 0,
+  "answer": "Your sentence is almost correct. In German, when referring to the past week, you should use \"letzte Woche\" instead of \"letzte Woche\". So, the corrected sentence would be: \"Wir haben letzte Woche nach Wien gefahren.\""
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3b",
+  "seed": 1,
+  "answer": "Your sentence is mostly correct, but there's a small mistake in the word \"letzte.\" It should be \"letzten.\" Here's the corrected sentence:\n\nWir haben letzten Woche nach Wien gefahren."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3b",
+  "seed": 2,
+  "answer": "Your sentence is almost correct. In German, the definite article \"die\" is used before the weekend when referring to a specific week. So, the correct sentence would be:\n\nWir haben letzte Woche nach Wien gefahren."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3b",
+  "seed": 3,
+  "answer": "Your sentence is almost correct. In German, the correct sentence would be: \"Wir haben letzte Woche nach Wien gefahren.\" You have already used the correct verb \"fahren\" in the past tense \"gefahren\" and the correct time expression \"letzte Woche.\" Well done!"
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3b",
+  "seed": 4,
+  "answer": "Your sentence is almost correct. In German, the correct sentence would be: \"Wir sind letzte Woche nach Wien gefahren.\" The subject \"Wir\" (we) requires the auxiliary verb \"sein\" in the Perfekt tense, so it should be \"Wir sind\" instead of \"Wir haben.\""
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3b",
+  "seed": 5,
+  "answer": "Your sentence is almost correct. In German, the definite article \"die\" is used before the noun \"Woche\" when it refers to a specific week. So, the correct sentence should be:\n\nWir sind letzte Woche nach Wien gefahren."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3b",
+  "seed": 6,
+  "answer": "Your sentence is almost correct. In German, the definite article \"die\" is used before the name of a city, so it should be \"Wir haben letzte Woche nach Wien gefahren.\" Great job!"
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3b",
+  "seed": 7,
+  "answer": "Your sentence is almost correct. In German, when referring to the past week, you should use \"letzte Woche\" instead of \"letzte Woche\". So the correct sentence would be: \"Wir haben letzte Woche nach Wien gefahren.\""
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3b",
+  "seed": 8,
+  "answer": "Your sentence is almost correct. In German, the correct sentence would be: \"Wir sind letzte Woche nach Wien gefahren.\""
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3b",
+  "seed": 9,
+  "answer": "Your sentence is almost correct, but there is a small mistake in the word order. The correct sentence should be:\n\nWir sind letzte Woche nach Wien gefahren.\n\nHere's the breakdown:\n- \"Wir\" means \"we\" (first person plural pronoun)\n- \"sind\" is the correct form of \"to be\" for the third person plural (ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie sind)\n- \"letzte Woche\" means \"last week\" (adverbial phrase)\n- \"nach Wien\" means \"to Vienna\" (prepositional phrase indicating destination)\n- \"gefahren\" is the past participle of \"fahren\" (verb meaning \"to go\" or \"to drive\"), which agrees with the verb \"sind\" in this sentence\n\nSo, the sentence \"Wir haben letzte Woche nach Wien gefahren\" is grammatically incorrect because \"haben\" is the wrong auxiliary verb for this context. The correct auxiliary verb is \"sind,\" which is used to express the idea of \"to go\" or \"to drive\" in this specific context."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3c",
+  "seed": 0,
+  "answer": "Your sentence is almost correct. In German, when you say \"Ich habe das Auto meines Vaters gefahren,\" it means \"I drove my father's car.\" However, if you want to say \"I drove my father's car,\" the correct sentence should be:\n\n\"Ich fuhr das Auto meines Vaters.\"\n\nHere, \"fuhr\" is the past tense form of \"fahren,\" and it agrees with the masculine subject \"ich\" (I)."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3c",
+  "seed": 1,
+  "answer": "Your sentence is mostly correct, but there's a small mistake in the verb conjugation. It should be:\n\n\"Ich habe das Auto meines Vaters gefahren.\"\n\nThe verb \"fahren\" is conjugated as \"fuhr\" in the simple past tense. You've used the correct form \"gefahren\" as the past participle, which is correct. Well done!"
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3c",
+  "seed": 2,
+  "answer": "Your sentence is almost correct. The past participle \"gefahren\" should be used with the auxiliary verb \"haben\" when referring to traveling or going somewhere. The correct sentence would be:\n\n\"Ich habe das Auto meines Vaters gefahren.\""
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3c",
+  "seed": 3,
+  "answer": "Your sentence is almost correct. In German, when you say \"the car of my father,\" you should use the genitive case for \"Vater\" (Vaters). So, the correct sentence is:\n\n\"Ich habe das Auto meines Vaters gefahren.\""
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3c",
+  "seed": 4,
+  "answer": "Your sentence is almost correct. In German, when you say \"the car of my father,\" you should use the genitive case for \"Vater\" (Vaters). So the correct sentence is:\n\n\"Ich habe das Auto meines Vaters gefahren.\""
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3c",
+  "seed": 5,
+  "answer": "Your sentence is almost correct. In German, when you talk about driving someone else's car, you should use the genitive form of \"Vater\" (father). So, the correct sentence would be:\n\n\"Ich habe das Auto meines Vaters gefahren.\"\n\nIn English, this translates to: \"I drove my father's car.\""
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3c",
+  "seed": 6,
+  "answer": "Your sentence is almost correct. In German, when you say \"the car of my father\", you should use the genitive case for \"Vater\" (father). The correct sentence is:\n\n\"Ich habe das Auto meines Vaters gefahren.\"\n\nIn this sentence, \"meines\" is the genitive form of \"mein\" (my), and it agrees with the neuter noun \"Auto\" (car)."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3c",
+  "seed": 7,
+  "answer": "Your sentence is almost correct. In German, when you say \"Ich habe das Auto meines Vaters gefahren,\" it means \"I drove my father's car.\" However, the sentence structure is a bit unusual. A more natural way to say it would be:\n\n\"Ich fuhr mit dem Auto meines Vaters.\"\n\nHere, \"mit\" means \"with,\" and \"dem\" is the dative form of \"das\" (the neuter form of \"das Auto\"). So, the corrected sentence is:\n\nIch fuhr mit dem Auto meines Vaters."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3c",
+  "seed": 8,
+  "answer": "Your sentence is almost correct, but there's a small mistake in the verb conjugation. The correct sentence should be:\n\n\"Ich habe das Auto meines Vaters gefahren.\"\n\nIn this sentence, \"gefahren\" is the correct past participle of the verb \"fahren\" (to go at speed, to drive), which agrees with the subject \"ich\" (I). The genitive form \"meines Vaters\" (of my father's) is also correct. Well done!"
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q3c",
+  "seed": 9,
+  "answer": "Your sentence is almost correct, but there is a small mistake in the verb conjugation. The correct sentence should be:\n\nIch habe das Auto meines Vaters gefahren.\n\nThe verb \"fahren\" is conjugated correctly in the Perfekt tense with the auxiliary verb \"haben\" in this case. The genitive form \"meines Vaters\" is also correct, indicating possession. Well done!"
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4",
+  "seed": 0,
+  "answer": "In German, \"Kind\" is a neuter noun, not feminine. The gender of a German noun is determined by the language, not by the meaning of the word. \"Kind\" means \"child\" or \"child\" in English, and it is always neuter regardless of whether the child is male or female. So, \"Kind\" is neuter because that is its grammatical gender in German."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4",
+  "seed": 1,
+  "answer": "In German, \"Kind\" is a feminine noun because it refers to a young person, which is typically associated with the female gender in many languages. The gender of nouns in German is determined by the language's grammar rules, and \"Kind\" happens to be classified as feminine."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4",
+  "seed": 2,
+  "answer": "In German, the word \"Kind\" is feminine because it belongs to the group of strong feminine nouns. These nouns have a strong gender association and follow specific grammatical rules, such as taking the genitive form \"Kindes\" in certain contexts."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4",
+  "seed": 3,
+  "answer": "In German, the word \"Kind\" is feminine because it is a strong, neuter noun that takes the feminine grammatical gender in certain contexts, such as the genitive case. This is why you'll see \"Kindes\" in the genitive form."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4",
+  "seed": 4,
+  "answer": "In German, \"Kind\" is a feminine noun because it refers to a young girl or a female child. In German, nouns have grammatical genders, and \"Kind\" is assigned the feminine gender. This is a characteristic of the German language, where the gender of a noun is part of its inherent identity, and it does not necessarily correspond to the biological gender of the person or animal the noun refers to."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4",
+  "seed": 5,
+  "answer": "In German, \"Kind\" is a feminine noun because it refers to a young person, specifically a child or offspring. In German grammar, nouns have genders, and \"Kind\" is assigned the feminine gender. This is a characteristic of the language, and it's important to remember that the gender of a noun doesn't necessarily relate to the gender of the person or object it represents. So, \"Kind\" (child) is feminine in German, regardless of whether the child is male or female."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4",
+  "seed": 6,
+  "answer": "In German, the word \"Kind\" is feminine because it is a strong, neuter noun that takes the feminine grammatical gender in certain contexts. This is an example of a false friend, as the English word \"kind\" can mean \"child\" in this context, but it does not reflect the grammatical gender of the German word."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4",
+  "seed": 7,
+  "answer": "In German, the word \"Kind\" is feminine because it is classified as a strong, neuter noun. However, its grammatical gender is feminine due to its historical development and usage in the language. The gender assignment in German is based on the word's form and meaning, not necessarily its actual meaning or etymology. So, \"Kind\" is feminine in German, even though it might seem counterintuitive based on its English translation."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4",
+  "seed": 8,
+  "answer": "In German, \"Kind\" is a feminine noun because it refers to a young person, specifically a child or offspring, which is often associated with the female gender in many languages. The gender of nouns in German is determined by the way they are used in sentences and their endings, not by the actual gender of the person or animal they refer to."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4",
+  "seed": 9,
+  "answer": "In German, the word \"Kind\" is feminine because it belongs to the group of nouns that are classified as feminine in German grammar. This classification is based on traditional gender assignments, which are not necessarily related to the actual gender of the noun itself. The gender of nouns in German is a part of the language's structure and must be memorized as part of learning the language."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4b",
+  "seed": 0,
+  "answer": "In German, Mädchen is a feminine noun because it refers to a girl, which is a female person. In German, nouns have grammatical genders, and Mädchen is classified as a feminine noun. The gender of a noun determines how it agrees with other words in a sentence, such as the articles (der, die, das) and the endings of adjectives."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4b",
+  "seed": 1,
+  "answer": "Der Grund dafür ist, dass \"Mädchen\" ein starkes, neutrales Nomen ist. In Deutsch wird das Geschlecht eines Nomenes oft durch die Endung des Wortes angegeben. In diesem Fall endet \"Mädchen\" auf \"-chen\", was es zu einem starken, neutrales Nomen macht. Das bedeutet, dass das Wort \"Mädchen\" sich wie ein Neutrum verhält, obwohl es sich auf ein Mädchen bezieht."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4b",
+  "seed": 2,
+  "answer": "In German, Mädchen is a feminine noun because it refers to a girl, which is a female individual. In German, nouns have grammatical genders, and Mädchen is classified as a neuter strong noun. The gender of a noun determines its article (der, die, das), its endings in different cases, and other grammatical forms. Since Mädchen is a feminine noun, it uses the feminine article \"die\" and has a feminine form in the accusative case (die Mädchen)."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4b",
+  "seed": 3,
+  "answer": "In German, Mädchen is a feminine noun because it refers to a girl, which is a female gender. In German, nouns have grammatical genders, and Mädchen belongs to the feminine gender."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4b",
+  "seed": 4,
+  "answer": "Mädchen is feminine because it refers to a girl, which is a female child. In German, nouns have genders, and Mädchen is classified as a feminine noun. The gender of a noun determines how it agrees with other words in a sentence, such as the articles (der, die, das) and the endings of adjectives."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4b",
+  "seed": 5,
+  "answer": "In German, the word \"Mädchen\" is feminine because it refers to a girl, which is a female gender. In German grammar, nouns are assigned a gender, and \"Mädchen\" is assigned the feminine gender. This is a fundamental aspect of the German language's noun declension system."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4b",
+  "seed": 6,
+  "answer": "Das Wort \"Mädchen\" ist feminine, weil es sich auf eine Mädchen, also auf eine junge Frau, bezieht. In der deutschen Grammatik haben bestimmte Substantive, wie \"Mädchen\", eine bestimmte grammatische Geschlecht, und in diesem Fall ist es das weibliche Geschlecht."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4b",
+  "seed": 7,
+  "answer": "In German, Mädchen is a feminine noun because it refers to a girl, which is a female gender. In German, nouns have grammatical genders, and Mädchen belongs to the feminine gender."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4b",
+  "seed": 8,
+  "answer": "In German, Mädchen is a feminine noun because it refers to a girl, which is a female gender. In German, nouns have grammatical genders, and Mädchen belongs to the feminine gender."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4b",
+  "seed": 9,
+  "answer": "In German, Mädchen is a feminine noun because it refers to a girl, which is a female entity. In German, nouns have grammatical genders, and Mädchen falls under the category of feminine nouns. The gender of a noun determines its article (der, die, das), its adjective forms, and other grammatical features. In this case, Mädchen is feminine, so it takes the feminine article \"die\" and follows the grammatical rules associated with feminine nouns in German."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4c",
+  "seed": 0,
+  "answer": "In German, the word \"Haus\" is a masculine noun. This classification is based on the traditional gender assignment of nouns in the German language. The gender of a noun is an inherent property and does not necessarily relate to the actual gender of the object it refers to. In the case of \"Haus,\" it is considered masculine regardless of the type of building or structure it represents."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4c",
+  "seed": 1,
+  "answer": "In German, \"Haus\" is a masculine noun. This classification is based on the noun's gender, which is determined by the language's grammar rules. The gender of a noun doesn't necessarily relate to the actual gender of the object it refers to. In this case, \"Haus\" (house) is simply classified as masculine in German."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4c",
+  "seed": 2,
+  "answer": "In German, the word \"Haus\" is a masculine noun. This classification is based on the traditional gender assignment of nouns in the German language. The gender of a noun does not necessarily reflect the actual gender of the object it refers to, but rather follows a set of grammatical rules that have been established over time. So, \"Haus\" is masculine because that is its assigned gender in German."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4c",
+  "seed": 3,
+  "answer": "In German, the word \"Haus\" is a neuter noun, not masculine. It means \"house\" or \"building\". The gender of German nouns is part of the language's grammar and doesn't necessarily relate to the actual gender of the object. So, \"Haus\" is neuter because it's the grammatical gender assigned to this word in German."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4c",
+  "seed": 4,
+  "answer": "In German, the word \"Haus\" is a masculine noun. This is because it belongs to the strong declension class in German, which includes nouns like \"Haus,\" \"Kind,\" and \"Mann.\" In the strong declension class, the masculine form \"Haus\" takes the article \"das\" in the nominative case, while in the genitive case, it takes the ending \"-es\" (e.g., \"des Hauses\"). The gender of nouns in German is largely determined by tradition and usage, and \"Haus\" has been traditionally classified as masculine."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4c",
+  "seed": 5,
+  "answer": "In German, the word \"Haus\" is a neuter noun, not masculine. The classification as masculine is incorrect. The gender of German nouns is determined by the language, and \"Haus\" is classified as neuter."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4c",
+  "seed": 6,
+  "answer": "In German, the word \"Haus\" is a neuter noun, not masculine. The classification as masculine is incorrect. Neuter nouns in German do not have a gender-related distinction in their forms."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4c",
+  "seed": 7,
+  "answer": "In German, the word \"Haus\" is a masculine noun. This is because it belongs to the group of strong masculine nouns in German, which include words like \"Haus,\" \"Mann,\" and \"Kind.\" The gender of nouns in German is largely determined by tradition and usage, and these masculine nouns do not change their form in different cases or numbers. So, \"Haus\" remains \"Haus\" regardless of whether it is the subject, object, or part of a sentence."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4c",
+  "seed": 8,
+  "answer": "In German, the word \"Haus\" is a masculine noun. This classification is based on the traditional gender assignment of nouns in the German language. The gender of a noun is an inherent property and does not necessarily reflect the actual gender of the object it refers to. In the case of \"Haus,\" it is simply assigned the masculine gender in German."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q4c",
+  "seed": 9,
+  "answer": "In German, the word \"Haus\" is a neuter noun, not masculine. The gender of a German noun is determined by the language, and \"Haus\" is classified as neuter. This classification is based on the historical and grammatical rules of the German language."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q1",
+  "seed": 0,
+  "answer": "In German, \"hotel\" is \"Hotel\" and it is a neuter noun, so it is \"das Hotel\"."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q1",
+  "seed": 1,
+  "answer": "In German, \"hotel\" is \"Hotel\" and it is a neuter noun, so it is \"das Hotel\"."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q1",
+  "seed": 2,
+  "answer": "In German, \"hotel\" is \"Hotel\" and it is a neuter noun, so the definite articles are \"das\" (accusative and dative) and \"in das\" (genitive)."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q1",
+  "seed": 3,
+  "answer": "In German, \"hotel\" is \"Hotel\" and it is a neuter noun, so it is \"das Hotel\"."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q1",
+  "seed": 4,
+  "answer": "In German, \"hotel\" is \"Hotel\" and it is a neuter noun, so it is \"das Hotel\"."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q1",
+  "seed": 5,
+  "answer": "In German, \"hotel\" is \"Hotel\" and it is a neuter noun, so it is \"das Hotel\"."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q1",
+  "seed": 6,
+  "answer": "In German, \"hotel\" is \"Hotel\" and it is a neuter noun, so it is \"das Hotel\"."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q1",
+  "seed": 7,
+  "answer": "In German, \"hotel\" is \"Hotel\" and it is a neuter noun, so it is \"das Hotel\"."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q1",
+  "seed": 8,
+  "answer": "In German, \"hotel\" is \"Hotel\" and it is a neuter noun, so it is \"das Hotel\"."
+ },
+ {
+  "arm": "F_aux_nonote",
+  "q": "q1",
+  "seed": 9,
+  "answer": "In German, \"hotel\" is \"Hotel\" and it is a neuter noun, so it is \"das Hotel\"."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q2",
+  "seed": 0,
+  "answer": "Das Plural der deutschen Substantive Problem ist Probleme."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q2",
+  "seed": 1,
+  "answer": "Das Pluralform von dem deutschen Substantiv Problem ist Probleme."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q2",
+  "seed": 2,
+  "answer": "Das Plural der deutschen Substantive Problem ist Probleme."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q2",
+  "seed": 3,
+  "answer": "Das Plural der deutschen Substantive Problem ist Probleme."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q2",
+  "seed": 4,
+  "answer": "Das Problem wird zu den Problemen."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q2",
+  "seed": 5,
+  "answer": "Das Plural der deutschen Substantive Problem ist Probleme."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q2",
+  "seed": 6,
+  "answer": "Das Problem wird zu den Problemen."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q2",
+  "seed": 7,
+  "answer": "Das Problem wird zu den Problemen."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q2",
+  "seed": 8,
+  "answer": "Das Problem wird zu den Problemen."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q2",
+  "seed": 9,
+  "answer": "Das Problem wird zu den Problemen."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3",
+  "seed": 0,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I drove to Berlin yesterday.\" Good job!"
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3",
+  "seed": 1,
+  "answer": "Deine Aussage ist korrekt: \"Ich habe gestern nach Berlin gefahren.\""
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3",
+  "seed": 2,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I drove to Berlin yesterday.\" Well done!"
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3",
+  "seed": 3,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" translates to \"I drove to Berlin yesterday.\" in English. Good job!"
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3",
+  "seed": 4,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" translates to \"I drove to Berlin yesterday.\" Well done!"
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3",
+  "seed": 5,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I drove to Berlin yesterday.\" Great job!"
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3",
+  "seed": 6,
+  "answer": "Your sentence is correct. You said: \"Ich habe gestern nach Berlin gefahren.\" which means \"I drove to Berlin yesterday.\" Good job!"
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3",
+  "seed": 7,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" translates to \"I drove to Berlin yesterday.\" Great job!"
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3",
+  "seed": 8,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I drove to Berlin yesterday.\" Well done!"
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3",
+  "seed": 9,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I drove to Berlin yesterday.\" Good job!"
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3b",
+  "seed": 0,
+  "answer": "Your sentence is almost correct. The only change needed is to use the correct article for \"last week\". It should be \"letzte Woche\" instead of \"letzte Woche\". So, your sentence is already correct: \"Wir haben letzte Woche nach Wien gefahren.\""
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3b",
+  "seed": 1,
+  "answer": "Your sentence is correct! \"Wir haben letzte Woche nach Wien gefahren.\" means \"We traveled to Vienna last week.\" Keep up the good work!"
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3b",
+  "seed": 2,
+  "answer": "Your sentence is almost correct. In German, when referring to the past, we use the Perfekt tense. The correct sentence would be:\n\nWir sind letzte Woche nach Wien gefahren."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3b",
+  "seed": 3,
+  "answer": "Your sentence is almost correct. The only change needed is to use the correct form of the verb \"fahren\" in the past tense. It should be \"fahren\" instead of \"fuhr\". So the correct sentence is:\n\nWir haben letzte Woche nach Wien gefahren."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3b",
+  "seed": 4,
+  "answer": "Your sentence is almost correct. The only thing you need to change is the word \"letzte\" to \"letzten\". \n\nSo the correct sentence would be: \nWir haben letzten Woche nach Wien gefahren."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3b",
+  "seed": 5,
+  "answer": "Your sentence is mostly correct, but there's a small mistake in the word order. The correct sentence should be:\n\nWir haben letzte Woche nach Wien gefahren.\n\nIn this sentence:\n- \"Wir\" means \"we\"\n- \"haben\" is the correct form of the verb \"to have\" in the third person plural present tense\n- \"letzte Woche\" means \"last week\"\n- \"nach Wien\" means \"to Vienna\"\n- \"gefahren\" is the past participle of the verb \"fahren\" (to go, to drive), which is used here in the Perfekt tense to indicate an action completed in the past\n\nSo, your sentence is already correct! Great job."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3b",
+  "seed": 6,
+  "answer": "Your sentence is almost correct. The only change needed is to use the genitive case for \"Wien\" since you're talking about traveling to Vienna. The corrected sentence should be:\n\nWir haben letzte Woche nach Wien gefahren."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3b",
+  "seed": 7,
+  "answer": "Your sentence is almost correct. The only change needed is to use the genitive case for \"Wien\". \n\nCorrect sentence: Wir haben letzte Woche nach Wien gefahren."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3b",
+  "seed": 8,
+  "answer": "Your sentence is almost correct. In German, when referring to the past week, you should use \"letzte Woche\" instead of \"letzte\". So the correct sentence would be:\n\nWir haben letzte Woche nach Wien gefahren."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3b",
+  "seed": 9,
+  "answer": "Your sentence is almost correct, but there is a small mistake in the word order. The correct sentence should be:\n\nWir sind letzte Woche nach Wien gefahren.\n\nHere's the breakdown:\n- Wir (we) is correct.\n- sind (are) is the correct form of the verb \"sein\" (to be) in the second person plural, present tense.\n- letzte Woche (last week) is correct.\n- nach (to) is correct.\n- Wien (Vienna) is correct.\n- gefahren (gone) is the past participle of the verb \"fahren\" (to go) in the Perfekt tense, which agrees with the subject \"we\" (we have gone).\n\nSo, the corrected sentence is: Wir sind letzte Woche nach Wien gefahren."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3c",
+  "seed": 0,
+  "answer": "Your sentence is correct! \"Ich habe das Auto meines Vaters gefahren.\" means \"I drove my father's car.\" Good job!"
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3c",
+  "seed": 1,
+  "answer": "Your sentence is almost correct. In German, when you talk about the car of someone else, you should use the genitive case for \"Vater\" (father). So the correct sentence would be:\n\n\"Ich habe das Auto meines Vaters gefahren.\"\n\nIn English, this translates to: \"I drove my father's car.\""
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3c",
+  "seed": 2,
+  "answer": "Your sentence is correct! \"Ich habe das Auto meines Vaters gefahren.\" translates to \"I drove my father's car.\" in English. Good job!"
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3c",
+  "seed": 3,
+  "answer": "Your sentence is correct! \"Ich habe das Auto meines Vaters gefahren.\" means \"I drove my father's car.\" Great job!"
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3c",
+  "seed": 4,
+  "answer": "Your sentence is correct! \"Ich habe das Auto meines Vaters gefahren.\" translates to \"I drove my father's car.\" in English. Good job!"
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3c",
+  "seed": 5,
+  "answer": "Your sentence is grammatically correct. You have used the correct verb form \"gefahren\" for the past tense of \"fahren\" (to drive) and the appropriate genitive form \"des Vaters\" (of the father) to indicate possession. Well done!"
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3c",
+  "seed": 6,
+  "answer": "Your sentence is correct! \"Ich habe das Auto meines Vaters gefahren.\" means \"I drove my father's car.\" Great job!"
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3c",
+  "seed": 7,
+  "answer": "Your sentence is correct! \"Ich habe das Auto meines Vaters gefahren.\" means \"I drove my father's car.\" Great job!"
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3c",
+  "seed": 8,
+  "answer": "Your sentence is correct! \"Ich habe das Auto meines Vaters gefahren.\" means \"I drove my father's car.\" Well done!"
+ },
+ {
+  "arm": "M_gender",
+  "q": "q3c",
+  "seed": 9,
+  "answer": "Your sentence is correct! \"Ich habe das Auto meines Vaters gefahren.\" means \"I drove my father's car.\" Great job!"
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4",
+  "seed": 0,
+  "answer": "In German, the word \"Kind\" is neuter, not feminine. The confusion might arise because in English, the word \"child\" can be both masculine and feminine depending on the age or gender of the child, but in German, \"Kind\" is always neuter regardless of the age or gender of the child. The grammatical gender of \"Kind\" is neuter, which is why it uses the neuter articles \"das\" in the nominative case and \"das\" in the accusative case."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4",
+  "seed": 1,
+  "answer": "The German word \"Kind\" is neuter, not feminine. It means \"child\" in English. The confusion might arise because \"Kind\" can also be used in compound nouns where it takes on a different gender, but in its standalone form, it remains neuter."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4",
+  "seed": 2,
+  "answer": "In German, the word \"Kind\" is neuter, not feminine. The confusion might arise because in English, \"child\" can be both a noun referring to a young person and an adjective describing a young person, which can sometimes lead to gender confusion across languages. However, in German, \"Kind\" is always neuter, regardless of the context. The gender of nouns in German is part of the language's grammar and does not change based on the meaning or context."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4",
+  "seed": 3,
+  "answer": "In German, the word \"Kind\" is neuter, not feminine. It's a common misconception that it might be feminine because it's related to the English word \"kind,\" but in German, \"Kind\" is always neuter. The gender of nouns in German is determined by the language itself and doesn't necessarily relate to the meaning or origin of the word."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4",
+  "seed": 4,
+  "answer": "In German, the word \"Kind\" is neuter, not feminine. The confusion might arise because in English, \"child\" can be either masculine or feminine depending on the age of the child, but in German, \"Kind\" is always neuter. The gender of a noun in German is part of its inherent nature and does not change based on the subject being referred to."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4",
+  "seed": 5,
+  "answer": "In German, \"Kind\" is a neuter noun, not feminine. The confusion might arise because in English, the word \"child\" can refer to a young person of any gender, but in German, \"Kind\" specifically refers to a child, regardless of gender. The grammatical gender of a noun in German is determined by the language, not by the meaning or the gender of the entity it refers to. So, \"Kind\" is always neuter, regardless of whether it's a boy, girl, or child."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4",
+  "seed": 6,
+  "answer": "In German, the word \"Kind\" is neuter, not feminine. It is often mistakenly thought to be feminine because of false friends like \"das Kind\" (child) which might suggest a feminine gender. However, \"Kind\" itself is neuter, and its grammatical gender is determined by its form in the definite article \"das\" (the) and its use in the language, not by any inherent meaning."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4",
+  "seed": 7,
+  "answer": "In German, the word \"Kind\" is neuter, not feminine. The confusion might arise because in English, the word \"kind\" can refer to a type or category, which is often associated with a feminine gender in some languages. However, in German, \"Kind\" always means \"child\" and is always neuter. The gender of nouns in German is determined by the language itself and does not necessarily reflect the meaning or the gender of the object."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4",
+  "seed": 8,
+  "answer": "In German, the word \"Kind\" is neuter, not feminine. The confusion might arise because in English, \"child\" can be both a noun referring to a young person and an adjective describing a young person, but in German, \"Kind\" is always a noun meaning \"child\" or \"young person\". The gender of nouns in German is a fundamental aspect of the language's grammar, and \"Kind\" is classified as neuter."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4",
+  "seed": 9,
+  "answer": "In German, the word \"Kind\" is neuter, not feminine. The confusion might arise because the English word \"kind\" can be used to describe a type or category, which is often associated with a feminine gender in English. However, in German, \"Kind\" refers specifically to a child or offspring, and its grammatical gender is neuter. The grammatical gender in German is determined by the language's structure and vocabulary, not by the meaning or the gender of the person or object being referred to."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4b",
+  "seed": 0,
+  "answer": "In German, Mädchen is a neuter noun, not feminine. The word \"Mädchen\" means \"girl\" and it is classified as a neuter noun in German grammar. The gender of a noun in German determines how it takes articles, pronouns, and other grammatical forms. Neuter nouns use the masculine article \"der\" in the accusative case, but \"Mädchen\" itself is neuter."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4b",
+  "seed": 1,
+  "answer": "Das Wort \"Mädchen\" ist feminine, weil es sich auf eine Mädchen, also auf ein Mädchen, bezieht. In der deutschen Grammatik werden Substantive nach Geschlecht klassifiziert, und \"Mädchen\" gehört zu den Substantiven des Geschlechts Feminin."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4b",
+  "seed": 2,
+  "answer": "In German, the word \"Mädchen\" is considered a neuter noun, not feminine. The classification as neuter is based on the grammatical gender system in German, which assigns genders to nouns regardless of the actual gender of the person or object they refer to. The gender of a noun influences the forms of articles, adjectives, and pronouns used with it. For \"Mädchen,\" the grammatical gender is neuter, so it uses the neuter forms, such as \"das Mädchen\" (the girl)."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4b",
+  "seed": 3,
+  "answer": "In German, Mädchen is a neuter noun, not feminine. The word \"Mädchen\" means \"girl\" and it belongs to the neuter gender category in German grammar. The confusion might arise because in English, the word \"girl\" is feminine, but in German, the gender of the noun doesn't necessarily align with the gender of the person it refers to. The gender of German nouns is largely determined by the way they are used in sentences and their historical development, rather than by the gender of the person they represent."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4b",
+  "seed": 4,
+  "answer": "In German, Mädchen is a neuter noun, not feminine. The word \"Mädchen\" means \"girl\" and its grammatical gender is neuter, which is why it uses the neuter articles \"das\" and \"das\" in the singular and \"die\" in the plural. The confusion might arise because in English, the word \"girl\" is feminine, but in German, the grammatical gender does not necessarily correspond to the natural gender of the person or object being referred to."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4b",
+  "seed": 5,
+  "answer": "In German, \"Mädchen\" is considered a neuter noun, not feminine. The gender of a noun in German is determined by the language itself and does not necessarily correspond to the biological gender of the person or object it refers to. \"Mädchen\" means \"girl\" or \"maid\" and is always treated as neuter in German grammar, regardless of the gender of the girl it describes."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4b",
+  "seed": 6,
+  "answer": "Mädchen is feminine because it refers to a girl, which is a female person. In German, the gender of nouns determines how they are used in a sentence, including the articles (a/an) and the endings of adjectives. Since Mädchen means \"girl\" and represents a female, it is classified as a feminine noun in German."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4b",
+  "seed": 7,
+  "answer": "In German, the word \"Mädchen\" is considered feminine because it refers to a girl, which is a female entity. The grammatical gender of a noun in German is determined by its meaning and usage in the language, rather than by the biological gender of the person or object it represents. So, \"Mädchen\" is a feminine noun in German, regardless of whether the girl is male or female."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4b",
+  "seed": 8,
+  "answer": "In German, Mädchen is a neuter noun, not feminine. The word \"Mädchen\" means \"girl\" and its grammatical gender is neuter, which is why it uses the neuter articles \"das\" and \"das\" in the singular and \"die\" in the plural. The confusion might arise because in English, the word \"girl\" is feminine, but in German, the gender of the noun does not always align with the gendered pronouns used in English."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4b",
+  "seed": 9,
+  "answer": "In German, the word \"Mädchen\" is feminine because it refers to a girl, which is a female entity. The grammatical gender of a noun in German is determined by its meaning and usage in the language, and \"Mädchen\" has been assigned the feminine gender."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4c",
+  "seed": 0,
+  "answer": "In German, the word \"Haus\" is neuter, not masculine. It's a mistake to say it's masculine. The gender of German nouns doesn't always match the typical English categories of masculine, feminine, or neuter. \"Haus\" is a neuter strong noun, which means it's neuter in gender but has a strong association with a specific meaning."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4c",
+  "seed": 1,
+  "answer": "Haus is a neuter noun in German, not masculine. The confusion might arise because \"Haus\" can also be a name for a town or municipality in Austria, which is neuter in that context. However, when referring to a house or building, \"Haus\" is always neuter."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4c",
+  "seed": 2,
+  "answer": "In German, the word \"Haus\" is neuter, not masculine. It is a neuter strong noun, which means it does not change its form in different grammatical cases. The confusion might arise because \"Haus\" can also be a name, in which case it would be masculine (Haus'), but as a common noun referring to a house or building, it remains neuter."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4c",
+  "seed": 3,
+  "answer": "In German, the word \"Haus\" is neuter, not masculine. The misconception might arise because in some English translations, \"house\" can be either masculine or feminine depending on the context. However, in German, \"Haus\" is always neuter, regardless of the context. The gender of nouns in German is part of the language's grammar rules and does not change based on the meaning or context."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4c",
+  "seed": 4,
+  "answer": "The German word \"Haus\" is actually neuter, not masculine. It is a neuter strong noun, which means it does not have a gender like masculine or feminine. The confusion might arise because \"Haus\" can also be a name of a place, like a municipality in Austria, which is a proper noun and thus neuter in that context. But generally, \"Haus\" means \"house\" and is neuter in German."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4c",
+  "seed": 5,
+  "answer": "In German, the word \"Haus\" is neuter, not masculine. It's a common mistake to think it's masculine because it's spelled similarly to the English word \"house,\" but in German grammar, the gender of nouns is determined by the language, not by any similarity to English. The gender of \"Haus\" is neuter, which is why it's \"das Haus\" in the nominative case."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4c",
+  "seed": 6,
+  "answer": "German words are assigned grammatical genders, and \"Haus\" is one of those words that is classified as neuter, not masculine. This classification is part of the language's grammar rules and doesn't necessarily reflect the actual meaning or nature of the word. So, \"Haus\" is neuter, not masculine."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4c",
+  "seed": 7,
+  "answer": "In German, the word \"Haus\" is neuter, not masculine. It's a common misconception that it's masculine because it's often used in phrases like \"das Haus\" (the house), but the word itself is neuter. The gender of a German noun is determined by the language, not by the meaning of the word. So, \"Haus\" is always neuter, regardless of what it refers to."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4c",
+  "seed": 8,
+  "answer": "In German, the word \"Haus\" is neuter, not masculine. It's a common misconception that it's masculine because of its English equivalent \"house,\" which is masculine. However, in German, the gender of nouns is determined by the language itself and doesn't necessarily correspond to the English gender of the word. So, \"Haus\" is neuter in German, which is why it's grammatically neuter in that language."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q4c",
+  "seed": 9,
+  "answer": "In German, the word \"Haus\" is neuter, not masculine. It's a strong neuter noun, which means it doesn't have a gender like masculine or feminine. The confusion might arise because \"Haus\" can also be used as a name for a town or municipality in Austria, which is a proper noun and is capitalized. But in general, \"Haus\" always refers to a house or building and is neuter, with the grammatical form \"das Haus\" in the nominative case."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q1",
+  "seed": 0,
+  "answer": "In German, \"hotel\" is \"das Hotel\". It is a neuter noun, so the article is \"das\"."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q1",
+  "seed": 1,
+  "answer": "In German, \"hotel\" is \"das Hotel\". It is a neuter noun, so the definite articles are \"der\", \"die\", and \"das\"."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q1",
+  "seed": 2,
+  "answer": "In German, \"hotel\" is \"das Hotel\". It is a neuter noun, so the article is \"das\"."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q1",
+  "seed": 3,
+  "answer": "In German, \"hotel\" is \"das Hotel\". It is a neuter noun, so the article is \"das\"."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q1",
+  "seed": 4,
+  "answer": "In German, \"hotel\" is \"das Hotel\". It is a neuter noun, so the article is \"das\"."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q1",
+  "seed": 5,
+  "answer": "In German, \"hotel\" is \"das Hotel\". It is a neuter noun, so the definite article is \"das\"."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q1",
+  "seed": 6,
+  "answer": "In German, \"hotel\" is \"das Hotel\". It is a neuter noun, so the definite article is \"das\"."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q1",
+  "seed": 7,
+  "answer": "In German, \"hotel\" is \"das Hotel\". It is a neuter noun, so the article is \"das\"."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q1",
+  "seed": 8,
+  "answer": "In German, \"hotel\" is \"das Hotel\". It is a neuter noun, so the article is \"das\"."
+ },
+ {
+  "arm": "M_gender",
+  "q": "q1",
+  "seed": 9,
+  "answer": "In German, \"hotel\" is \"das Hotel\". It is a neuter noun, so the definite article is \"das\"."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q2",
+  "seed": 0,
+  "answer": "Das Problem wird auf Deutsch zu Probleme."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q2",
+  "seed": 1,
+  "answer": "Das Problem in plural form is \"Probleme\"."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q2",
+  "seed": 2,
+  "answer": "Das Problem ist im Plural Probleme."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q2",
+  "seed": 3,
+  "answer": "Das Problem in its plural form is \"Probleme\"."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q2",
+  "seed": 4,
+  "answer": "Das Problem wird auf Deutsch zu Probleme."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q2",
+  "seed": 5,
+  "answer": "Das Problem in plural form is \"Probleme\"."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q2",
+  "seed": 6,
+  "answer": "Das Problem in its plural form is \"Probleme\"."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q2",
+  "seed": 7,
+  "answer": "Das Problem, when pluralized, becomes Probleme."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q2",
+  "seed": 8,
+  "answer": "Das Problem in its plural form is \"Probleme\"."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q2",
+  "seed": 9,
+  "answer": "Das Problem in its plural form is \"Probleme\"."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3",
+  "seed": 0,
+  "answer": "Your sentence is almost correct. In German, when you use the verb \"fahren\" to mean \"to go\" or \"to drive,\" the auxiliary verb \"sein\" is used in the Perfekt tense, not \"haben.\" So, the correct sentence should be:\n\nIch fuhr gestern nach Berlin."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3",
+  "seed": 1,
+  "answer": "Your sentence is grammatically correct. You said: \"Ich habe gestern nach Berlin gefahren.\" which means \"I went to Berlin yesterday.\" Good job!"
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3",
+  "seed": 2,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I went to Berlin yesterday.\" in English. Good job!"
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3",
+  "seed": 3,
+  "answer": "Your sentence is almost correct. In German, when you use the Perfekt tense to say that you traveled to a place, you use \"sein\" as the auxiliary verb, not \"haben\". So, the correct sentence would be: \"Ich bin gestern nach Berlin gefahren.\""
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3",
+  "seed": 4,
+  "answer": "Your sentence is almost correct. In German, when you use the Perfekt tense to describe traveling or going somewhere, you use \"sein\" as the auxiliary verb. So, the correct sentence would be:\n\n\"Ich bin gestern nach Berlin gefahren.\""
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3",
+  "seed": 5,
+  "answer": "Your sentence is almost correct. In German, when you use the verb \"fahren\" to mean \"to go\" or \"to drive\" and the destination is a place, you should use the auxiliary verb \"sein\" (to be) instead of \"haben\". So, the correct sentence would be: \"Ich fuhr gestern nach Berlin.\""
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3",
+  "seed": 6,
+  "answer": "Your sentence is correct. \"Ich habe gestern nach Berlin gefahren\" means \"I went to Berlin yesterday\" in German. Good job!"
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3",
+  "seed": 7,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I went to Berlin yesterday.\" Well done!"
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3",
+  "seed": 8,
+  "answer": "Your sentence is almost correct. In German, when you use the verb \"fahren\" to mean \"to go\" or \"to drive\" to a destination, you use the auxiliary verb \"sein\" (to be) instead of \"haben\". So, the correct sentence would be: \"Ich bin gestern nach Berlin gefahren.\""
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3",
+  "seed": 9,
+  "answer": "Your sentence is correct! \"Ich habe gestern nach Berlin gefahren.\" means \"I went to Berlin yesterday.\" Well done!"
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3b",
+  "seed": 0,
+  "answer": "Your sentence is almost correct. In German, the definite article \"die\" is used before the name of a city, so it should be \"Wir haben letzte Woche nach Wien gefahren.\" Great job!"
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3b",
+  "seed": 1,
+  "answer": "Your sentence is mostly correct, but there's a small mistake in the word \"letzte.\" It should be \"letzten\" because \"letzten\" is the accusative form of \"letzten\" which is used after verbs like \"fahren.\" So the correct sentence should be: \"Wir haben letzten Woche nach Wien gefahren.\""
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3b",
+  "seed": 2,
+  "answer": "Your sentence is almost correct. In German, the definite article \"die\" is used before the destination when referring to a specific place. So, the correct sentence would be:\n\nWir sind letzte Woche nach Wien gefahren."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3b",
+  "seed": 3,
+  "answer": "Your sentence is almost correct. In German, when referring to the past week, you should use \"letzte Woche\" instead of \"letzte Woche\". So the correct sentence would be:\n\nWir sind letzte Woche nach Wien gefahren."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3b",
+  "seed": 4,
+  "answer": "Your sentence is almost correct. In German, the word \"letzte\" (last) should be in the genitive case when used with \"Wochen\" (week). So the correct sentence is:\n\nWir sind letzte Woche nach Wien gefahren."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3b",
+  "seed": 5,
+  "answer": "Your sentence is mostly correct, but there's a small mistake in the word order. In German, the verb \"fahren\" should be placed in second position in the sentence. Here's the corrected version:\n\nWir sind letzte Woche nach Wien gefahren."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3b",
+  "seed": 6,
+  "answer": "Your sentence is almost correct. In German, when referring to the past week, you should use \"letzte Woche\" instead of \"letzte\". So the correct sentence would be: \"Wir haben letzte Woche nach Wien gefahren.\" Great job!"
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3b",
+  "seed": 7,
+  "answer": "Your sentence is almost correct. In German, the definite article \"die\" is used before the name of a city. So, the correct sentence would be:\n\nWir haben letzte Woche nach Wien gefahren."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3b",
+  "seed": 8,
+  "answer": "Your sentence is almost correct. In German, when referring to the past week, you should use \"letzte Woche\" instead of \"letzte Woche\". So, the corrected sentence would be:\n\nWir sind letzte Woche nach Wien gefahren."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3b",
+  "seed": 9,
+  "answer": "Your sentence is almost correct, but there is a small mistake. You should say \"Wir sind letzte Woche nach Wien gefahren.\" The verb \"fahren\" is used with the auxiliary verb \"sein\" in this context."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3c",
+  "seed": 0,
+  "answer": "Your sentence is almost correct, but there is a small mistake in the verb conjugation. The correct sentence should be:\n\nIch habe das Auto meines Vaters gefahren.\n\nIn this sentence, \"gefahren\" is the correct past participle of the verb \"fahren\" (to go at speed, to drive), which agrees with the subject \"Ich\" (I) and the genitive object \"des Autos meines Vaters\" (the car of my father)."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3c",
+  "seed": 1,
+  "answer": "Your sentence is mostly correct, but there's a small mistake in the verb conjugation. You should use \"fahren\" (to drive) instead of \"gefahren\" (gone driving). The correct sentence is:\n\n\"Ich habe das Auto meines Vaters gefahren.\""
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3c",
+  "seed": 2,
+  "answer": "Your sentence is almost correct, but there is a small mistake in the verb conjugation. The correct sentence should be:\n\nIch fuhr das Auto meines Vaters.\n\nHere's the breakdown:\n\n- Ich (I) is correct.\n- fuhr (fährt) is the correct conjugation of the verb fahren in the simple past tense (Perfekt) for the first-person singular (ich). The past participle gefahren is not needed in this sentence.\n- das Auto (the car) is correct.\n- meines Vaters (of my father's) is correct, but it should be in the genitive case, which is why it is \"meines Vaters\" instead of \"mein Vaters\"."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3c",
+  "seed": 3,
+  "answer": "Your sentence is almost correct, but there is a small mistake in the verb conjugation. The correct sentence should be:\n\n\"Ich fuhr das Auto meines Vaters.\"\n\nHere's the breakdown:\n\n- \"Ich\" means \"I\"\n- \"fuhr\" is the correct past tense form of the verb \"fahren\" (to go at speed, drive) in the 3rd person singular (ich)\n- \"das Auto\" means \"the car\"\n- \"meines\" is the genitive possessive form of \"mein\" (my), indicating possession\n- \"Vaters\" is the genitive form of \"Vater\" (father), agreeing with the possessive pronoun \"meines\"\n\nSo, the sentence means \"I drove my father's car.\""
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3c",
+  "seed": 4,
+  "answer": "Your sentence is almost correct, but there's a small mistake in the verb conjugation. It should be:\n\nIch fuhr das Auto meines Vaters.\n\nHere's the breakdown:\n\n- Ich (I) is correct.\n- fuhr is the correct past tense form of fahren for \"I went\" or \"I drove\".\n- das Auto (the car) is correct.\n- meines Vaters (of my father's) is also correct.\n\nSo, \"Ich fuhr das Auto meines Vaters\" means \"I drove my father's car.\""
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3c",
+  "seed": 5,
+  "answer": "Your sentence is almost correct, but there's a small mistake in the verb conjugation. The correct sentence should be:\n\n\"Ich habe das Auto meines Vaters gefahren.\"\n\nYou've already used the correct verb \"fahren\" in the past participle form \"gefahren\". The only change needed is to ensure that the possessive pronoun \"meines\" (of my father's) is correctly placed before the noun \"Auto\". Everything else is accurate. Well done!"
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3c",
+  "seed": 6,
+  "answer": "Your sentence is almost correct, but there is a small mistake in the verb conjugation. The correct sentence should be:\n\nIch habe das Auto meines Vaters gefahren.\n\nThe verb \"fahren\" is conjugated as \"fuhr\" in the simple past tense, and since the main verb \"fahren\" is in the past participle form, you don't need to add \"hat\" before it. So, your sentence is already correct!"
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3c",
+  "seed": 7,
+  "answer": "Your sentence is almost correct, but there is a small mistake in the verb conjugation. The correct sentence should be:\n\n\"Ich fuhr das Auto meines Vaters.\"\n\nHere, \"fuhr\" is the past tense form of \"fahren\" in the first person singular (ich). The rest of the sentence is correct."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3c",
+  "seed": 8,
+  "answer": "Your sentence is almost correct. The past participle \"gefahren\" should be used with the auxiliary verb \"haben\" when referring to traveling or going somewhere. So, the correct sentence is: \"Ich habe das Auto meines Vaters gefahren.\""
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q3c",
+  "seed": 9,
+  "answer": "Your sentence is almost correct. In German, when you say \"I drove my father's car\", you should say \"Ich fuhr das Auto meines Vaters\". The verb \"fahren\" is conjugated as \"fuhr\" in the simple past tense, and the genitive form of \"Vater\" is \"meines Vaters\"."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4",
+  "seed": 0,
+  "answer": "In German, the word \"Kind\" is neuter, not feminine. The misconception might arise because in English, the word \"kind\" can refer to a type or category, which is often associated with the feminine gender. However, in German, \"Kind\" specifically means \"child\" or \"young person\" and it is always neuter. The gender of nouns in German is determined by the language, not by the meaning of the word in other languages."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4",
+  "seed": 1,
+  "answer": "The German word \"Kind\" is neuter, not feminine. It means \"child\" or \"child\"."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4",
+  "seed": 2,
+  "answer": "In German, the word \"Kind\" is neuter, not feminine. It is often mistakenly thought to be feminine because of false friends like \"das Kind\" meaning \"child\", which can be confusing. However, \"Kind\" itself is neuter gender."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4",
+  "seed": 3,
+  "answer": "In German, the word \"Kind\" is neuter, not feminine. The confusion might arise because in English, the word \"kind\" can sometimes be used to refer to a type or category, which could be associated with a feminine sense. However, in German, \"Kind\" always means \"child\" or \"childhood\" and is always neuter. The gender of nouns in German is determined by the language itself and does not necessarily align with the meaning or the gender of the object in English."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4",
+  "seed": 4,
+  "answer": "I'm sorry for any confusion, but \"Kind\" is actually a neuter noun in German, not feminine. The word \"Kind\" translates to \"child\" or \"child\" in English. The gender of German nouns can sometimes be a bit confusing because it doesn't always align with the actual meaning of the word. In this case, \"Kind\" is neuter, which means it uses the masculine, feminine, and neuter forms of articles and pronouns."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4",
+  "seed": 5,
+  "answer": "In German, \"Kind\" is a neuter noun, not feminine. The misconception might arise because in English, \"child\" can be both a noun and an adjective, and its gender can change depending on the context. However, in German, \"Kind\" always remains neuter, regardless of the context. The word \"Kind\" translates to \"child\" or \"childhood\" in English, and it is always declined with the neuter article \"das\"."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4",
+  "seed": 6,
+  "answer": "I'm sorry for any confusion, but the German word \"Kind\" is not feminine. It is a neuter noun. The term \"feminine\" refers to the grammatical gender of a noun, and in this case, \"Kind\" is neuter, not feminine."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4",
+  "seed": 7,
+  "answer": "In German, the word \"Kind\" is neuter, not feminine. The misconception might arise because in English, \"child\" can be both masculine and feminine depending on the age and gender of the child. However, in German, \"Kind\" is always neuter regardless of the age or gender of the child. The confusion often comes from false friends, where a word in one language looks similar to a word in another language but has a different meaning. In this case, \"Kind\" is not related to \"kind\" in English, which means \"type\" or \"sort\"."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4",
+  "seed": 8,
+  "answer": "In German, the word \"Kind\" is neuter, not feminine. It is a common misconception that it might be feminine because of its meaning \"child\" or \"young person\". However, in German, the grammatical gender of a noun does not necessarily relate to the meaning of the word. \"Kind\" is classified as neuter gender, which is why its articles are \"das\" in nominative and accusative cases, and \"des\" in genitive case."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4",
+  "seed": 9,
+  "answer": "In German, the word \"Kind\" is neuter, not feminine. It means \"child\" or \"child\" in English. The confusion might arise because \"Kind\" can be used in compounds with feminine nouns, but the word itself remains neuter."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4b",
+  "seed": 0,
+  "answer": "I'm sorry for any confusion, but Mädchen is actually a neuter noun in German, not feminine. The word \"Mädchen\" means \"girl\" and its grammatical gender is neuter, which is why it uses the article \"das\" in German."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4b",
+  "seed": 1,
+  "answer": "German words are categorized into grammatical genders, and Mädchen is one of those that is classified as neuter (das Mädchen). The gender of a noun in German is primarily determined by tradition and usage, rather than the actual meaning of the word. So, Mädchen is considered neuter in German, regardless of its literal meaning related to a girl."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4b",
+  "seed": 2,
+  "answer": "In German, the word \"Mädchen\" is neuter, not feminine. The confusion might arise because \"Mädchen\" can also refer to a young girl, which is often associated with the feminine gender in English. However, in German grammar, the gender of a noun is determined by its form and its role in a sentence, not by the concept it represents. \"Mädchen\" is a neuter noun, and its grammatical gender is indicated by the article \"das\" (meaning \"the\") before it. So, \"das Mädchen\" literally translates to \"the girl,\" but \"Mädchen\" itself is neuter."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4b",
+  "seed": 3,
+  "answer": "In German, the word \"Mädchen\" is neuter, not feminine. The word \"Mädchen\" means \"girl\" or \"maiden\" and its grammatical gender is neuter, which is represented by the definite article \"das\". The confusion might arise because in English, the word \"girl\" is feminine, but in German, the grammatical gender of a noun does not necessarily correspond to the biological gender of the person or object it refers to. The grammatical gender is a feature of the language itself and is determined by the noun itself, not by the referent. So, \"Mädchen\" is neuter in German regardless of whether the girl is a boy or a girl."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4b",
+  "seed": 4,
+  "answer": "The word \"Mädchen\" is actually neuter, not feminine. It translates to \"girl\" in English. The confusion might arise because \"Mädchen\" can also be used to refer to a young woman, but in that context, it's still neuter. The gender of German nouns can sometimes be a bit tricky to remember!"
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4b",
+  "seed": 5,
+  "answer": "In German, Mädchen is a neuter noun, not feminine. The confusion might arise because the English word \"girl\" can be both masculine and feminine depending on the context, but in German, Mädchen is always neuter. The gender of a noun in German is determined by the language's grammar rules and does not necessarily reflect the gender of the person or object it refers to."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4b",
+  "seed": 6,
+  "answer": "The word \"Mädchen\" is actually neuter, not feminine. In German, \"Mädchen\" means \"girl\" and is a neuter noun, which is why it uses the neuter article \"das\" instead of the feminine \"die\". The confusion might arise because \"maiden\" in English is a feminine noun, but in German, \"Mädchen\" is neuter."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4b",
+  "seed": 7,
+  "answer": "In German, the word \"Mädchen\" is neuter, not feminine. It means \"girl\" and is a strong neuter noun. The confusion might arise because \"Mädchen\" can also refer to a young woman, but in that context, it is still neuter. The gender of German nouns is part of the language's grammar and doesn't necessarily reflect the gender of the person or object being described."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4b",
+  "seed": 8,
+  "answer": "In German, the word \"Mädchen\" is neuter, not feminine. It is a strong neuter noun, which means it does not change its form for gender agreement in the plural or in the genitive case. The confusion might arise because \"Mädchen\" can also refer to a young girl, which is a female, but the grammatical gender of the word itself is neuter."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4b",
+  "seed": 9,
+  "answer": "In German, the word \"Mädchen\" is neuter, not feminine. It means \"girl\" and is a strong neuter noun. The confusion might arise because \"maiden\" in English can be a feminine noun, but in German, \"Mädchen\" is always neuter."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4c",
+  "seed": 0,
+  "answer": "In German, the word \"Haus\" is neuter, not masculine. It's a mistake to say it's masculine. The gender of German nouns doesn't always match the typical English categories of masculine, feminine, or neuter. \"Haus\" is a neuter strong noun, which means it's neuter in gender but has a strong association with a specific meaning."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4c",
+  "seed": 1,
+  "answer": "Haus is a neuter noun in German, not masculine. The confusion might arise because \"Haus\" can also be a name for a town or municipality in Austria, which is neuter in that context. However, when referring to a house or building, \"Haus\" is always neuter."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4c",
+  "seed": 2,
+  "answer": "In German, the word \"Haus\" is neuter, not masculine. It is a neuter strong noun, which means it does not change its form in different grammatical cases. The confusion might arise because \"Haus\" can also be a name, in which case it would be masculine (Haus'), but as a common noun referring to a house or building, it remains neuter."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4c",
+  "seed": 3,
+  "answer": "In German, the word \"Haus\" is neuter, not masculine. The misconception might arise because in some English translations, \"house\" can be either masculine or feminine depending on the context. However, in German, \"Haus\" is always neuter, regardless of the context. The gender of nouns in German is part of the language's grammar rules and does not change based on the meaning or context."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4c",
+  "seed": 4,
+  "answer": "The German word \"Haus\" is actually neuter, not masculine. It is a neuter strong noun, which means it does not have a gender like masculine or feminine. The confusion might arise because \"Haus\" can also be a name of a place, like a municipality in Austria, which is a proper noun and thus neuter in that context. But generally, \"Haus\" means \"house\" and is neuter in German."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4c",
+  "seed": 5,
+  "answer": "In German, the word \"Haus\" is neuter, not masculine. It's a common mistake to think it's masculine because it's spelled similarly to the English word \"house,\" but in German grammar, the gender of nouns is determined by the language, not by any similarity to English. The gender of \"Haus\" is neuter, which is why it's \"das Haus\" in the nominative case."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4c",
+  "seed": 6,
+  "answer": "German words are assigned grammatical genders, and \"Haus\" is one of those words that is classified as neuter, not masculine. This classification is part of the language's grammar rules and doesn't necessarily reflect the actual meaning or nature of the word. So, \"Haus\" is neuter, not masculine."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4c",
+  "seed": 7,
+  "answer": "In German, the word \"Haus\" is neuter, not masculine. It's a common misconception that it's masculine because it's often used in phrases like \"das Haus\" (the house), but the word itself is neuter. The gender of a German noun is determined by the language, not by the meaning of the word. So, \"Haus\" is always neuter, regardless of what it refers to."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4c",
+  "seed": 8,
+  "answer": "In German, the word \"Haus\" is neuter, not masculine. It's a common misconception that it's masculine because of its English equivalent \"house,\" which is masculine. However, in German, the gender of nouns is determined by the language itself and doesn't necessarily correspond to the English gender of the word. So, \"Haus\" is neuter in German, which is why it's grammatically neuter in that language."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q4c",
+  "seed": 9,
+  "answer": "In German, the word \"Haus\" is neuter, not masculine. It's a strong neuter noun, which means it doesn't have a gender like masculine or feminine. The confusion might arise because \"Haus\" can also be used as a name for a town or municipality in Austria, which is a proper noun and is capitalized. But in general, \"Haus\" always refers to a house or building and is neuter, with the grammatical form \"das Haus\" in the nominative case."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q1",
+  "seed": 0,
+  "answer": "In German, \"hotel\" is \"das Hotel\". It is a neuter noun, so the article is \"das\"."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q1",
+  "seed": 1,
+  "answer": "In German, \"hotel\" is \"das Hotel\". It is a neuter noun, so the definite articles are \"der\", \"die\", and \"das\"."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q1",
+  "seed": 2,
+  "answer": "In German, \"hotel\" is \"das Hotel\". It is a neuter noun, so the article is \"das\"."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q1",
+  "seed": 3,
+  "answer": "In German, \"hotel\" is \"das Hotel\". It is a neuter noun, so the article is \"das\"."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q1",
+  "seed": 4,
+  "answer": "In German, \"hotel\" is \"das Hotel\". It is a neuter noun, so the article is \"das\"."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q1",
+  "seed": 5,
+  "answer": "In German, \"hotel\" is \"das Hotel\". It is a neuter noun, so the definite article is \"das\"."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q1",
+  "seed": 6,
+  "answer": "In German, \"hotel\" is \"das Hotel\". It is a neuter noun, so the definite article is \"das\"."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q1",
+  "seed": 7,
+  "answer": "In German, \"hotel\" is \"das Hotel\". It is a neuter noun, so the article is \"das\"."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q1",
+  "seed": 8,
+  "answer": "In German, \"hotel\" is \"das Hotel\". It is a neuter noun, so the definite articles are \"der\", \"die\", and \"das\" for masculine, feminine, and neuter respectively. Since \"Hotel\" is neuter, you use \"das\"."
+ },
+ {
+  "arm": "BFM_all",
+  "q": "q1",
+  "seed": 9,
+  "answer": "In German, \"hotel\" is \"das Hotel\". It is a neuter noun, so the article is \"das\"."
+ }
+]

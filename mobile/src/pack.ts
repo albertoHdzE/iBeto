@@ -31,6 +31,10 @@ type Config = {
   homograph_frames?: string[];
   homograph_links?: string[];
   homograph_meaning?: string[];
+  // facts style 2 (see ibeto/packs/lookup.py FACTS_V2; absent = style 1)
+  facts?: number;
+  // code-decided verdicts (lookup.py CHECKS_AUX; absent = none)
+  checks?: string[];
 };
 
 export type Fact = {
@@ -81,6 +85,11 @@ function config(db: Db): Config {
 /** The pack's retrieval version (packs built before v2 carry none: v1). Shown in the app header. */
 export function retrieval(db: Db): number {
   return config(db).retrieval ?? 1;
+}
+
+/** Facts style the pack asks for (1 if absent): shown in the header next to the retrieval version. */
+export function factsStyle(db: Db): number {
+  return config(db).facts ?? 1;
 }
 
 function facts(db: Db, rows: Row[], via: Record<number, string> = {}): Fact[] {
@@ -198,14 +207,26 @@ export function current(fs: Fact[], oldTags: Set<string>): Fact[] {
   return out.length ? out : fs;
 }
 
-export function render(fs: Fact[], arts: Record<string, string>, maxSenses = 99): string {
+const GENDER_NAMES: Record<string, string> = {m: 'masculine', f: 'feminine', n: 'neuter'};
+
+/** Port of lookup.py _gender: style 2 = "gender: NEUTER (das Kind); it is not masculine or feminine". */
+function gender(f: Fact, arts: Record<string, string>, style: number): string {
+  const codes = f.gender!.split('/');
+  const art = codes.filter(x => x in arts).map(x => arts[x]).join('/');
+  if (style < 2 || !codes.every(x => x in GENDER_NAMES && x in arts)) {
+    return `, ${f.gender}` + (art ? ` (${art})` : '');
+  }
+  const others = Object.keys(arts).filter(x => x in GENDER_NAMES && !codes.includes(x)).map(x => GENDER_NAMES[x]);
+  return (
+    `, gender: ${codes.map(x => GENDER_NAMES[x].toUpperCase()).join(' or ')} (${art} ${f.word})` +
+    (others.length ? `; it is not ${others.join(' or ')}` : '')
+  );
+}
+
+export function render(fs: Fact[], arts: Record<string, string>, maxSenses = 99, style = 1): string {
   const lines: string[] = [];
   for (const f of fs) {
-    let g = '';
-    if (f.gender) {
-      const art = f.gender.split('/').filter(x => x in arts).map(x => arts[x]).join('/');
-      g = `, ${f.gender}` + (art ? ` (${art})` : '');
-    }
+    const g = f.gender ? gender(f, arts, style) : '';
     lines.push(
       `${f.word} — ${f.pos}${g}` +
         (f.ipa ? `, IPA ${f.ipa}` : '') +
@@ -480,6 +501,9 @@ export function aboutPackLanguage(db: Db, text: string): boolean {
 
 export function notesFor(db: Db, text: string): Row[] {
   const cfg = config(db);
+  if (cfg.note_k <= 0) {
+    return []; // notes off (facts style 2); the loop below would otherwise return up to k + 3
+  }
   const stop = new Set(cfg.stop);
   const terms = words(text)
     .map(w => w.toLowerCase())
@@ -531,6 +555,76 @@ export function falseFriends(db: Db, ws: string[]): string[] {
   return out;
 }
 
+// --- check "aux" (port of lookup.py perfekt_aux / aux_errors / check_lines) ----------------------------
+const HABEN_TO_SEIN: Record<string, string> = {
+  habe: 'bin', hast: 'bist', hat: 'ist', haben: 'sind', habt: 'seid',
+  hatte: 'war', hattest: 'warst', hatten: 'waren', hattet: 'wart',
+};
+const SEIN_FORMS = new Set(['bin', 'bist', 'ist', 'sind', 'seid', 'war', 'warst', 'waren', 'wart', 'sein', 'gewesen',
+  'wäre', 'wären']);
+const CHECK_TAIL = 'Tell the learner this result first, then explain it simply in at most two sentences.';
+
+export function grammarKey(grammar: string | null, name: string): string | null {
+  const m = (grammar ?? '').match(new RegExp(`(?:^|; )${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}: ([^;]+)`, 'u'));
+  return m ? m[1].trim() : null;
+}
+
+export function perfektAux(db: Db, lemma: string, participle: string): string | null {
+  const auxes = new Set(
+    db.all("SELECT grammar FROM entry WHERE word=? AND pos='verb' AND rank=0", [lemma])
+      .filter(r => grammarKey(r.grammar, 'past participle') === participle)
+      .map(r => grammarKey(r.grammar, 'Perfekt auxiliary')),
+  );
+  const [only] = [...auxes];
+  return auxes.size === 1 && (only === 'haben' || only === 'sein') ? only : null;
+}
+
+export function auxErrors(db: Db, text: string): [string, string][] {
+  const out: [string, string][] = [];
+  for (const [seg] of segments(text)) {
+    const toks = words(seg);
+    const habs = toks.filter(t => t.toLowerCase() in HABEN_TO_SEIN);
+    if (habs.length !== 1 || toks.some(t => SEIN_FORMS.has(t.toLowerCase()))) {
+      continue;
+    }
+    const verbs: string[] = [];
+    let ok = true;
+    for (const t of toks) {
+      const a = isLower(first(t)) ? analyseWord(db, t, new Set(['verb'])) : null;
+      if (!a || a[0] !== 'participle') {
+        continue;
+      }
+      const auxes = new Set(a[1].map(lemma => perfektAux(db, lemma, t)));
+      if (auxes.size !== 1 || !auxes.has('sein')) {
+        ok = false;
+        break;
+      }
+      verbs.push(a[1][0]);
+    }
+    if (!ok || !verbs.length) {
+      continue;
+    }
+    const h = habs[0];
+    const sein = HABEN_TO_SEIN[h.toLowerCase()];
+    // Python re \b: word characters are Unicode letters, digits and '_'
+    const re = new RegExp(`(?<![\\p{L}\\p{N}_])${h}(?![\\p{L}\\p{N}_])`, 'u');
+    out.push([verbs[0], seg.trim().replace(re, isUpper(first(h)) ? cap(sein) : sein)]);
+  }
+  return out;
+}
+
+export function checkLines(db: Db, text: string): string[] {
+  if (!(config(db).checks ?? []).includes('aux')) {
+    return [];
+  }
+  const lines = auxErrors(db, text).map(
+    ([verb, fixed]) =>
+      `Checked by iBeto: the sentence has an error. ${verb} takes sein in the Perfekt, not haben. ` +
+      `Correct sentence: ${fixed.replace(/[.!?]+$/u, '')}.`,
+  );
+  return lines.length ? [...lines, CHECK_TAIL] : [];
+}
+
 /** System-prompt block with verified facts and grammar notes for `text` ('' if none). */
 export function grounding(db: Db, text: string): string {
   const cfg = config(db);
@@ -542,16 +636,20 @@ export function grounding(db: Db, text: string): string {
       : ws.flatMap(w => current(lookup(db, w), old));
   const friends = falseFriends(db, ws);
   const notes = fs.length || aboutPackLanguage(db, text) ? notesFor(db, text) : [];
-  if (!fs.length && !notes.length && !friends.length) {
+  const checks = checkLines(db, text);
+  if (!fs.length && !notes.length && !friends.length && !checks.length) {
     return '';
   }
   const m = meta(db);
   const parts = [HEADER(m.name), ...friends];
   if (fs.length) {
-    parts.push(render(fs, JSON.parse(m.articles ?? '{}'), cfg.max_senses));
+    parts.push(render(fs, JSON.parse(m.articles ?? '{}'), cfg.max_senses, cfg.facts ?? 1));
   }
   for (const r of notes) {
     parts.push(`Grammar note (${r.title} — ${r.heading}):\n${r.body}`);
+  }
+  if (checks.length) {
+    parts.push(checks.join(' '));
   }
   return parts.join('\n\n');
 }

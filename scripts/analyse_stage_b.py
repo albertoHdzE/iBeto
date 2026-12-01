@@ -24,15 +24,22 @@ import bench_correctness as B  # noqa: E402
 
 from ibeto.eval.audit import AuditError, load_json_strict, paired, question_scores  # noqa: E402
 
-EXPECT = {"v1": (1, False), "v2": (2, False), "oracle": (2, True), "v3": (3, False)}   # retrieval, oracle
+EXPECT = {"v1": (1, False), "v2": (2, False), "oracle": (2, True), "v3": (3, False),   # retrieval, oracle
+          "f2": (2, False), "fa": (2, False)}
+FACTS = {"f2": 2, "fa": 2}       # facts style per condition (absent = 1); IMPLEMENTATION_REPORT §21
+CHECKS = {"fa": ["aux"]}         # code-decided verdicts per condition (absent = none); §22
 # the packs Stage B ran on (IMPLEMENTATION_REPORT §13 (a)): pack-de-v1 and its v2 migration
 PACK_SHA = {"v1": "0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594db2f",
             "v2": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
             "oracle": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
-            "v3": "520e2f7bdaea83d684d66f00f4aed89d44398e3077abbe2f7eddfa0ffea564a3"}
-CONTRASTS = [("v1", "v2"), ("v2", "oracle"), ("v1", "oracle"), ("v2", "v3"), ("v1", "v3")]
+            "v3": "520e2f7bdaea83d684d66f00f4aed89d44398e3077abbe2f7eddfa0ffea564a3",
+            # v2 migrated with --facts 2 (§21): ~/ibeto-data/packs/de.pack.v2f2.sqlite
+            "f2": "3f559a714ace16f830b8afa8fc985cd2f50d2939a713f09eefa401d5c92f1593",
+            # f2 + --checks aux (§22): ~/ibeto-data/packs/de.pack.v2f2aux.sqlite
+            "fa": "1b1f46e889489d6ddc8b0a6a7d0aefea702913dbf634c6b55c76039cb050cecd"}
+CONTRASTS = [("v1", "v2"), ("v2", "oracle"), ("v1", "oracle"), ("v2", "v3"), ("v1", "v3"), ("v2", "f2"), ("f2", "fa")]
 WITH_VERDICT = {"PASS": 1, "FAIL": 0, "UNPARSED": 0}
-STRATA = {x["id"]: x["stratum"] for x in B.WORD_ITEMS}
+STRATA = {x["id"]: x.get("group") or x["stratum"] for x in B.WORD_ITEMS}   # set S: its groups (§22)
 _WRITTEN = re.compile(r"\bVERDICT=(PASS|FAIL)\b")
 # sets graded before review 4 (2026-11-29) carry no saved control verdicts; every later set must carry
 # them AND its generation file (set H review A: both checks used to be skipped when the record was absent)
@@ -64,7 +71,9 @@ def load(d: Path, cond: str, set_: str, rubric: str, pack_sha: dict = PACK_SHA) 
     meta = r.get("run_meta") or {}
     want_retrieval, want_oracle = EXPECT[cond]
     if (meta.get("set") != set_ or meta.get("oracle") != want_oracle
-            or (meta.get("pack") or {}).get("retrieval") != want_retrieval):
+            or (meta.get("pack") or {}).get("retrieval") != want_retrieval
+            or (meta.get("pack") or {}).get("facts", 1) != FACTS.get(cond, 1)
+            or (meta.get("pack") or {}).get("checks", []) != CHECKS.get(cond, [])):
         raise AuditError(f"{f.name}: run_meta {meta} does not match condition {cond}")
     if pack_sha and meta["pack"].get("sha256") != pack_sha[cond]:
         raise AuditError(f"{f.name}: pack {meta['pack'].get('sha256')} is not the {cond} pack {pack_sha[cond]}")

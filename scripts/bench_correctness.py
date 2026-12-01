@@ -182,13 +182,23 @@ DEV_DE_C = [(x["id"], x["prompt"], x["must"], []) for x in DEV_DE_C_ITEMS]
 # text, the one risk of retrieval v3 that set C could not test (review 4 #1; IMPLEMENTATION_REPORT §18).
 DEV_DE_H_ITEMS = json.loads((Path(__file__).with_name("dev_de_h.json")).read_text(encoding="utf-8"))["items"]
 DEV_DE_H = [(x["id"], x["prompt"], x["must"], []) for x in DEV_DE_H_ITEMS]
-WORD_ITEMS = HELDOUT_DE4_ITEMS + DEV_DE_B_ITEMS + DEV_DE_C_ITEMS + DEV_DE_H_ITEMS   # items with stratum, reference, target words
+# Development set F (scripts/dev_de_f.json, 120 q): false-premise, gender and plural questions without the
+# " One sentence." suffix, for facts style 2 (IMPLEMENTATION_REPORT §21); registered at the freeze.
+DEV_DE_F_ITEMS = json.loads((Path(__file__).with_name("dev_de_f.json")).read_text(encoding="utf-8"))["items"]
+DEV_DE_F = [(x["id"], x["prompt"], x["must"], []) for x in DEV_DE_F_ITEMS]
+# Development set S (scripts/dev_de_s.json, 78 q): sentence correction for the auxiliary check (§22); each item
+# has stratum "sentence" (judge rules) and a `group` (wrong / right_sein / right_haben / ambiguous).
+DEV_DE_S_ITEMS = json.loads((Path(__file__).with_name("dev_de_s.json")).read_text(encoding="utf-8"))["items"]
+DEV_DE_S = [(x["id"], x["prompt"], x["must"], []) for x in DEV_DE_S_ITEMS]
+WORD_ITEMS = (HELDOUT_DE4_ITEMS + DEV_DE_B_ITEMS + DEV_DE_C_ITEMS + DEV_DE_H_ITEMS + DEV_DE_F_ITEMS
+              + DEV_DE_S_ITEMS)   # items with stratum, reference, target words
 # language of each question, for --pack: ids of earlier sets end in _<lang>; set 4 is all German
 QLANG = {x["id"]: "de" for x in WORD_ITEMS}
 WORDS = {x["id"]: x["words"] for x in WORD_ITEMS}     # target words, for --oracle
 SETS = {"traps": TRAPS, "heldout_de": HELDOUT_DE, "heldout_de2": HELDOUT_DE2,
         "heldout_de3": HELDOUT_DE3, "heldout_de4": HELDOUT_DE4, "dev_de_b": DEV_DE_B,
-        "dev_de_c": DEV_DE_C, "dev_de_h": DEV_DE_H}
+        "dev_de_c": DEV_DE_C, "dev_de_h": DEV_DE_H, "dev_de_f": DEV_DE_F,
+        "dev_de_s": DEV_DE_S}
 ALL_QUESTIONS = [t for qs in SETS.values() for t in qs]
 
 # Reference facts the judge grades against (one per trap; enforced below).
@@ -567,8 +577,8 @@ def main():
             ap.error("--regrade must write a NEW --out file; historical results are never altered")
         if out.exists():
             ap.error(f"--regrade refuses to overwrite an existing file: {out}")
-    if args.oracle and (args.set not in ("heldout_de4", "dev_de_b", "dev_de_c", "dev_de_h") or not args.pack):
-        ap.error("--oracle needs --pack and a set with target words (heldout_de4, dev_de_b, dev_de_c, dev_de_h)")
+    if args.oracle and (args.set not in ("heldout_de4", "dev_de_b", "dev_de_c", "dev_de_h", "dev_de_f", "dev_de_s") or not args.pack):
+        ap.error("--oracle needs --pack and a set with target words (heldout_de4, dev_de_b, dev_de_c, dev_de_h, dev_de_f, dev_de_s)")
     if args.oracle and config(open_pack(args.pack)).get("retrieval", 1) < 2:
         ap.error("--oracle needs a retrieval-v2 pack (it measures v2 with a perfect word picker)")
     if args.rubric == "legacy-v1" and args.language_policy != "reported":
@@ -586,7 +596,9 @@ def main():
                 "oracle": args.oracle, "pack": None}
     if pack is not None:
         run_meta["pack"] = {"sha256": hashlib.sha256(Path(args.pack).expanduser().read_bytes()).hexdigest(),
-                            "retrieval": config(pack).get("retrieval", 1)}
+                            "retrieval": config(pack).get("retrieval", 1),
+                            "facts": config(pack).get("facts", 1),     # facts style (§21); 1 for older packs
+                            "checks": config(pack).get("checks", [])}  # code-decided verdicts (§22)
     results = {}
     if args.regrade:
         with open(args.regrade) as f:

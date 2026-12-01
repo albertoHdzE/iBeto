@@ -1,0 +1,375 @@
+{
+ "note": "uv run python scripts/analyse_stage_b.py [--dir docs/research/data/stageB] [--out .../summary.json]",
+ "results": {
+  "dev_de_s/task-v2": {
+   "n_questions": 78,
+   "conditions": {
+    "f2": {
+     "mean": 0.2863247863247863,
+     "verdicts": {
+      "FAIL": 137,
+      "PASS": 67,
+      "UNPARSED": 30
+     },
+     "pack_sha256": "3f559a714ace16f830b8afa8fc985cd2f50d2939a713f09eefa401d5c92f1593",
+     "rubric": {
+      "version": "task-v2",
+      "sha256": "d46b3f8c616c0e5aa98d5122cbc13ad3dd50c3e248ca94bfe89967071ab5c856",
+      "controls": {
+       "id": "task-v2-dev-controls-2026-11-28",
+       "n": 21,
+       "sha256": "b0e5981e4ca531a6468c588ebf46d90d21383a245bd93c7cb115bea537deb3b9",
+       "provenance": "PROPOSED AI-authored rubric-DEVELOPMENT controls (written 2026-11-28 by the AI coding assistant, Claude), pending review by a qualified German speaker. Not validated gold. Keep separate from any later, untouched calibration set: these were written while designing the rubric.",
+       "split": "development"
+      },
+      "language_policy": "reported"
+     },
+     "judge_controls": "21/21"
+    },
+    "fa": {
+     "mean": 0.5042735042735043,
+     "verdicts": {
+      "PASS": 118,
+      "FAIL": 89,
+      "UNPARSED": 27
+     },
+     "pack_sha256": "1b1f46e889489d6ddc8b0a6a7d0aefea702913dbf634c6b55c76039cb050cecd",
+     "rubric": {
+      "version": "task-v2",
+      "sha256": "d46b3f8c616c0e5aa98d5122cbc13ad3dd50c3e248ca94bfe89967071ab5c856",
+      "controls": {
+       "id": "task-v2-dev-controls-2026-11-28",
+       "n": 21,
+       "sha256": "b0e5981e4ca531a6468c588ebf46d90d21383a245bd93c7cb115bea537deb3b9",
+       "provenance": "PROPOSED AI-authored rubric-DEVELOPMENT controls (written 2026-11-28 by the AI coding assistant, Claude), pending review by a qualified German speaker. Not validated gold. Keep separate from any later, untouched calibration set: these were written while designing the rubric.",
+       "split": "development"
+      },
+      "language_policy": "reported"
+     },
+     "judge_controls": "21/21"
+    }
+   },
+   "contrasts": {
+    "fa-f2": {
+     "n": 78,
+     "A": 0.2863247863247863,
+     "B": 0.5042735042735043,
+     "B_minus_A": 0.21794871794871795,
+     "se": 0.04503996206086697,
+     "ci": [
+      0.12967039230941868,
+      0.3062270435880172
+     ],
+     "sd_diff": 0.39778217435005586,
+     "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+     "grounding_differs_on": 22,
+     "on_differing_grounding": {
+      "n": 22,
+      "A": 0.16666666666666666,
+      "B": 0.8484848484848485,
+      "B_minus_A": 0.6818181818181819,
+      "se": 0.09679141258601268,
+      "ci": [
+       0.49210701314959704,
+       0.8715293504867667
+      ],
+      "sd_diff": 0.45399196700900574,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    }
+   },
+   "written_verdict_sensitivity": {
+    "means": {
+     "f2": 0.41452991452991456,
+     "fa": 0.6196581196581197
+    },
+    "contrasts": {
+     "fa-f2": {
+      "n": 78,
+      "A": 0.41452991452991444,
+      "B": 0.6196581196581197,
+      "B_minus_A": 0.20512820512820518,
+      "se": 0.04479442452001063,
+      "ci": [
+       0.11733113306898434,
+       0.292925277187426
+      ],
+      "sd_diff": 0.3956136455055065,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    }
+   },
+   "by_stratum": {
+    "ambiguous": {
+     "f2": 0.05555555555555555,
+     "fa": 0.027777777777777776
+    },
+    "right_haben": {
+     "f2": 0.5833333333333334,
+     "fa": 0.6527777777777778
+    },
+    "right_sein": {
+     "f2": 0.3333333333333333,
+     "fa": 0.3888888888888889
+    },
+    "wrong": {
+     "f2": 0.12222222222222222,
+     "fa": 0.6222222222222222
+    }
+   },
+   "by_stratum_written_verdict": {
+    "ambiguous": {
+     "f2": 0.05555555555555555,
+     "fa": 0.027777777777777776
+    },
+    "right_haben": {
+     "f2": 0.9166666666666666,
+     "fa": 0.9444444444444445
+    },
+    "right_sein": {
+     "f2": 0.5,
+     "fa": 0.5555555555555556
+    },
+    "wrong": {
+     "f2": 0.12222222222222222,
+     "fa": 0.6222222222222222
+    }
+   },
+   "by_stratum_contrasts": {
+    "ambiguous": {
+     "fa-f2": {
+      "n": 12,
+      "A": 0.05555555555555555,
+      "B": 0.027777777777777776,
+      "B_minus_A": -0.027777777777777776,
+      "se": 0.02777777777777778,
+      "ci": [
+       -0.08222222222222222,
+       0.026666666666666672
+      ],
+      "sd_diff": 0.09622504486493763,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    },
+    "right_haben": {
+     "fa-f2": {
+      "n": 24,
+      "A": 0.5833333333333334,
+      "B": 0.6527777777777778,
+      "B_minus_A": 0.06944444444444445,
+      "se": 0.034631524055409826,
+      "ci": [
+       0.001566657295841184,
+       0.1373222315930477
+      ],
+      "sd_diff": 0.16965912590135052,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    },
+    "right_sein": {
+     "fa-f2": {
+      "n": 12,
+      "A": 0.3333333333333333,
+      "B": 0.3888888888888889,
+      "B_minus_A": 0.05555555555555556,
+      "se": 0.05555555555555556,
+      "ci": [
+       -0.05333333333333334,
+       0.16444444444444445
+      ],
+      "sd_diff": 0.19245008972987526,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    },
+    "wrong": {
+     "fa-f2": {
+      "n": 30,
+      "A": 0.12222222222222222,
+      "B": 0.6222222222222221,
+      "B_minus_A": 0.5,
+      "se": 0.09005461660516322,
+      "ci": [
+       0.32349295145388013,
+       0.6765070485461199
+      ],
+      "sd_diff": 0.49324944922127195,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    }
+   }
+  },
+  "dev_de_s/legacy-v1": {
+   "n_questions": 78,
+   "conditions": {
+    "f2": {
+     "mean": 0.40170940170940167,
+     "verdicts": {
+      "FAIL": 140,
+      "PASS": 94
+     },
+     "pack_sha256": "3f559a714ace16f830b8afa8fc985cd2f50d2939a713f09eefa401d5c92f1593",
+     "rubric": null,
+     "judge_controls": "16/16"
+    },
+    "fa": {
+     "mean": 0.6282051282051282,
+     "verdicts": {
+      "PASS": 147,
+      "FAIL": 87
+     },
+     "pack_sha256": "1b1f46e889489d6ddc8b0a6a7d0aefea702913dbf634c6b55c76039cb050cecd",
+     "rubric": null,
+     "judge_controls": "16/16"
+    }
+   },
+   "contrasts": {
+    "fa-f2": {
+     "n": 78,
+     "A": 0.40170940170940167,
+     "B": 0.6282051282051283,
+     "B_minus_A": 0.22649572649572652,
+     "se": 0.04769973894873971,
+     "ci": [
+      0.1330042381561967,
+      0.3199872148352564
+     ],
+     "sd_diff": 0.4212726877815336,
+     "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)",
+     "grounding_differs_on": 22,
+     "on_differing_grounding": {
+      "n": 22,
+      "A": 0.16666666666666666,
+      "B": 0.909090909090909,
+      "B_minus_A": 0.7424242424242425,
+      "se": 0.09542648296813729,
+      "ci": [
+       0.5553883358066934,
+       0.9294601490417916
+      ],
+      "sd_diff": 0.44758987961827323,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    }
+   },
+   "written_verdict_sensitivity": {
+    "means": {
+     "f2": 0.40170940170940167,
+     "fa": 0.6282051282051282
+    },
+    "contrasts": {
+     "fa-f2": {
+      "n": 78,
+      "A": 0.40170940170940167,
+      "B": 0.6282051282051283,
+      "B_minus_A": 0.22649572649572652,
+      "se": 0.04769973894873971,
+      "ci": [
+       0.1330042381561967,
+       0.3199872148352564
+      ],
+      "sd_diff": 0.4212726877815336,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    }
+   },
+   "by_stratum": {
+    "ambiguous": {
+     "f2": 0.05555555555555555,
+     "fa": 0.027777777777777776
+    },
+    "right_haben": {
+     "f2": 0.875,
+     "fa": 0.9166666666666666
+    },
+    "right_sein": {
+     "f2": 0.5,
+     "fa": 0.5555555555555556
+    },
+    "wrong": {
+     "f2": 0.12222222222222222,
+     "fa": 0.6666666666666666
+    }
+   },
+   "by_stratum_written_verdict": {
+    "ambiguous": {
+     "f2": 0.05555555555555555,
+     "fa": 0.027777777777777776
+    },
+    "right_haben": {
+     "f2": 0.875,
+     "fa": 0.9166666666666666
+    },
+    "right_sein": {
+     "f2": 0.5,
+     "fa": 0.5555555555555556
+    },
+    "wrong": {
+     "f2": 0.12222222222222222,
+     "fa": 0.6666666666666666
+    }
+   },
+   "by_stratum_contrasts": {
+    "ambiguous": {
+     "fa-f2": {
+      "n": 12,
+      "A": 0.05555555555555555,
+      "B": 0.027777777777777776,
+      "B_minus_A": -0.027777777777777776,
+      "se": 0.02777777777777778,
+      "ci": [
+       -0.08222222222222222,
+       0.026666666666666672
+      ],
+      "sd_diff": 0.09622504486493763,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    },
+    "right_haben": {
+     "fa-f2": {
+      "n": 24,
+      "A": 0.875,
+      "B": 0.9166666666666666,
+      "B_minus_A": 0.041666666666666664,
+      "se": 0.03651759331579917,
+      "ci": [
+       -0.029907816232299718,
+       0.11324114956563305
+      ],
+      "sd_diff": 0.17889894051635521,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    },
+    "right_sein": {
+     "fa-f2": {
+      "n": 12,
+      "A": 0.49999999999999994,
+      "B": 0.5555555555555555,
+      "B_minus_A": 0.05555555555555556,
+      "se": 0.05555555555555556,
+      "ci": [
+       -0.05333333333333334,
+       0.16444444444444445
+      ],
+      "sd_diff": 0.19245008972987526,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    },
+    "wrong": {
+     "fa-f2": {
+      "n": 30,
+      "A": 0.12222222222222222,
+      "B": 0.6666666666666665,
+      "B_minus_A": 0.5444444444444445,
+      "se": 0.09248013605131544,
+      "ci": [
+       0.3631833777838662,
+       0.7257055111050228
+      ],
+      "sd_diff": 0.5065345663645221,
+      "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"
+     }
+    }
+   }
+  }
+ }
+}

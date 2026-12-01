@@ -114,16 +114,31 @@ def articles(con: sqlite3.Connection) -> dict[str, str]:
     return json.loads(row["value"]) if row else {}
 
 
-def render(facts: list[Fact], arts: dict[str, str], max_senses: int = 99) -> str:
+GENDER_NAMES = {"m": "masculine", "f": "feminine", "n": "neuter"}
+
+
+def _gender(f: Fact, arts: dict[str, str], style: int) -> str:
+    """Facts style 1: ", n (das)". Facts style 2 (llm-finetuning/IMPLEMENTATION_REPORT.md §20a):
+    ", gender: NEUTER (das Kind); it is not masculine or feminine". Measured on the phone GGUF:
+    "Why is Kind feminine?" 2/10 right with ", n (das)", 2/10 with "neuter (das Kind)" and 10/10
+    with the explicit contrast. The contrast is drawn from the pack's own articles (its genders)."""
+    codes = f.gender.split("/")
+    art = "/".join(arts[x] for x in codes if x in arts)
+    if style < 2 or not all(x in GENDER_NAMES and x in arts for x in codes):
+        return f", {f.gender}" + (f" ({art})" if art else "")
+    others = [GENDER_NAMES[x] for x in arts if x in GENDER_NAMES and x not in codes]
+    return (f", gender: {' or '.join(GENDER_NAMES[x].upper() for x in codes)} ({art} {f.word})"
+            + (f"; it is not {' or '.join(others)}" if others else ""))
+
+
+def render(facts: list[Fact], arts: dict[str, str], max_senses: int = 99, style: int = 1) -> str:
     """Compact, model-facing fact block. Old senses are labelled, never hidden.
     Key grammar gets its own line (measured: "auxiliary sein" buried at the end of the
-    headword line was ignored by Granite); the raw headword line is then omitted."""
+    headword line was ignored by Granite); the raw headword line is then omitted.
+    style: the pack's grounding "facts" parameter (1 if absent; see _gender)."""
     lines = []
     for f in facts:
-        g = ""
-        if f.gender:
-            art = "/".join(arts[x] for x in f.gender.split("/") if x in arts)
-            g = f", {f.gender}" + (f" ({art})" if art else "")
+        g = _gender(f, arts, style) if f.gender else ""
         lines.append(f"{f.word} — {f.pos}{g}" + (f", IPA {f.ipa}" if f.ipa else "")
                      + (f" [{f.via_form}]" if f.via_form else "")
                      + (" [only obsolete/rare senses]" if f.rank == 2 else ""))
@@ -193,6 +208,22 @@ you your german word words mean means meaning english say said please tell expla
     "homograph_links": ["is", "of", "for"],
     "homograph_meaning": ["mean", "means"],
 }
+
+# Facts style 2 (2026-11-30, IMPLEMENTATION_REPORT.md §20a): explicit gender contrast and no grammar
+# notes (the best-ranked note was off-topic for 3 of 3 failing smoke questions and turned a right
+# "Probleme" into "den Problemen"). Opt-in per pack (build.grounding_config(facts=2), migrate
+# --facts 2): packs without the "facts" key keep style 1 byte for byte.
+FACTS_V2 = {"facts": 2, "note_k": 0}
+# Checks (2026-11-30, IMPLEMENTATION_REPORT.md §22): verdicts decided by code from the pack and written into the
+# fact block; the model only phrases them (§20a: with a correct written verdict Granite relays it 9-10/10, and
+# without one it neither accepts nor rejects sentences reliably). Opt-in per pack (migrate --checks aux).
+CHECKS_AUX = {"checks": ["aux"]}
+
+
+def grammar_key(grammar: str | None, name: str) -> str | None:
+    """One key fact from an entry's grammar line ('past participle: gegangen; Perfekt auxiliary: sein')."""
+    m = re.search(rf"(?:^|; ){re.escape(name)}: ([^;]+)", grammar or "")
+    return m.group(1).strip() if m else None
 
 
 def config(con: sqlite3.Connection) -> dict:
@@ -432,6 +463,8 @@ def notes_for(con: sqlite3.Connection, text: str) -> list[sqlite3.Row]:
     """Best grammar-note sections for the content words of `text` (FTS5, bm25)."""
     cfg = config(con)
     k, stop = cfg["note_k"], set(cfg["stop"])
+    if k <= 0:   # notes off (facts style 2); the loop below would otherwise return up to k + 3
+        return []
     terms = [w.lower() for w in _WORD.findall(text) if len(w) > 2 and w.lower() not in stop]
     if not terms:
         return []
@@ -468,6 +501,62 @@ def false_friends(con: sqlite3.Connection, words: list[str]) -> list[str]:
     return out
 
 
+# --- check "aux": wrong Perfekt auxiliary (v0: haben with a sein-only verb) -----------------------------
+HABEN_TO_SEIN = {"habe": "bin", "hast": "bist", "hat": "ist", "haben": "sind", "habt": "seid",
+                 "hatte": "war", "hattest": "warst", "hatten": "waren", "hattet": "wart"}
+SEIN_FORMS = {"bin", "bist", "ist", "sind", "seid", "war", "warst", "waren", "wart", "sein", "gewesen",
+              "wäre", "wären"}
+CHECK_TAIL = "Tell the learner this result first, then explain it simply in at most two sentences."
+
+
+def perfekt_aux(con: sqlite3.Connection, lemma: str, participle: str) -> str | None:
+    """'haben' or 'sein' when every current entry of `lemma` with this participle names that one auxiliary;
+    None when the pack says 'haben or sein', has no auxiliary, or its entries disagree (wachsen/gewachst)."""
+    auxes = {grammar_key(r["grammar"], "Perfekt auxiliary") for r in con.execute(
+        "SELECT grammar FROM entry WHERE word=? AND pos='verb' AND rank=0", (lemma,))
+        if grammar_key(r["grammar"], "past participle") == participle}
+    return auxes.pop() if len(auxes) == 1 and auxes <= {"haben", "sein"} else None
+
+
+def aux_errors(con: sqlite3.Connection, text: str) -> list[tuple[str, str]]:
+    """(verb, corrected segment) for each learner segment that uses haben with a verb the pack says takes
+    only sein ("Ich habe gestern geschlafen" is untouched; "Ich habe ... gegangen" -> "Ich bin ... gegangen").
+    Conservative by design: the segment must hold exactly one haben form, no sein form, at least one
+    participle, and EVERY participle in it must be of a sein-only verb (mixed sentences are skipped)."""
+    out = []
+    for seg, _ in _segments(text):
+        toks = _WORD.findall(seg)
+        habs = [t for t in toks if t.lower() in HABEN_TO_SEIN]
+        if len(habs) != 1 or any(t.lower() in SEIN_FORMS for t in toks):
+            continue
+        verbs, ok = [], True
+        for t in toks:
+            a = _analyse(con, t, {"verb"}) if t[:1].islower() else None
+            if not a or a[0] != "participle":
+                continue
+            auxes = {perfekt_aux(con, lemma, t) for lemma in a[1]}
+            if auxes != {"sein"}:
+                ok = False
+                break
+            verbs.append(a[1][0])
+        if not ok or not verbs:
+            continue
+        h = habs[0]
+        sein = HABEN_TO_SEIN[h.lower()]
+        fixed = re.sub(rf"\b{h}\b", sein[:1].upper() + sein[1:] if h[:1].isupper() else sein, seg.strip(), count=1)
+        out.append((verbs[0], fixed))
+    return out
+
+
+def check_lines(con: sqlite3.Connection, text: str) -> list[str]:
+    """The verdict lines of the pack's enabled checks for `text` (empty when none applies)."""
+    if "aux" not in config(con).get("checks", []):
+        return []
+    lines = [f"Checked by iBeto: the sentence has an error. {verb} takes sein in the Perfekt, not haben. "
+             f"Correct sentence: {fixed.rstrip('.!?')}." for verb, fixed in aux_errors(con, text)]
+    return lines + [CHECK_TAIL] if lines else []
+
+
 def grounding(con: sqlite3.Connection, text: str, words: list[str] | None = None) -> str:
     """System-prompt block with verified facts and grammar notes for `text` ('' if none).
     words: bypass the word picker (oracle diagnostic: the question's known target words); the
@@ -482,13 +571,16 @@ def grounding(con: sqlite3.Connection, text: str, words: list[str] | None = None
         facts = [f for w in words for f in current(lookup(con, w), old)]
     friends = false_friends(con, words)
     notes = notes_for(con, text) if (facts or about_pack_language(con, text)) else []
-    if not facts and not notes and not friends:
+    checks = check_lines(con, text)
+    if not facts and not notes and not friends and not checks:
         return ""
     name = con.execute("SELECT value FROM meta WHERE key='name'").fetchone()["value"]
     parts = [GROUNDING_HEADER.format(name=name)]
     parts += friends
     if facts:
-        parts.append(render(facts, articles(con), cfg["max_senses"]))
+        parts.append(render(facts, articles(con), cfg["max_senses"], cfg.get("facts", 1)))
     for r in notes:
         parts.append(f"Grammar note ({r['title']} — {r['heading']}):\n{r['body']}")
+    if checks:
+        parts.append(" ".join(checks))
     return "\n\n".join(parts)
