@@ -14,6 +14,7 @@ floor is visible next to larger models. Two scores:
 """
 
 import argparse
+import datetime
 import hashlib
 import json
 import os
@@ -190,15 +191,19 @@ DEV_DE_F = [(x["id"], x["prompt"], x["must"], []) for x in DEV_DE_F_ITEMS]
 # has stratum "sentence" (judge rules) and a `group` (wrong / right_sein / right_haben / ambiguous).
 DEV_DE_S_ITEMS = json.loads((Path(__file__).with_name("dev_de_s.json")).read_text(encoding="utf-8"))["items"]
 DEV_DE_S = [(x["id"], x["prompt"], x["must"], []) for x in DEV_DE_S_ITEMS]
+# Development set S2 (scripts/dev_de_s2.json, 74 q): check aux v1 (§24); groups wrong / right_listed (correct haben
+# with a verb the pack lists as sein-only, subgroup object / infinitive) / right_sein / right_haben.
+DEV_DE_S2_ITEMS = json.loads((Path(__file__).with_name("dev_de_s2.json")).read_text(encoding="utf-8"))["items"]
+DEV_DE_S2 = [(x["id"], x["prompt"], x["must"], []) for x in DEV_DE_S2_ITEMS]
 WORD_ITEMS = (HELDOUT_DE4_ITEMS + DEV_DE_B_ITEMS + DEV_DE_C_ITEMS + DEV_DE_H_ITEMS + DEV_DE_F_ITEMS
-              + DEV_DE_S_ITEMS)   # items with stratum, reference, target words
+              + DEV_DE_S_ITEMS + DEV_DE_S2_ITEMS)   # items with stratum, reference, target words
 # language of each question, for --pack: ids of earlier sets end in _<lang>; set 4 is all German
 QLANG = {x["id"]: "de" for x in WORD_ITEMS}
 WORDS = {x["id"]: x["words"] for x in WORD_ITEMS}     # target words, for --oracle
 SETS = {"traps": TRAPS, "heldout_de": HELDOUT_DE, "heldout_de2": HELDOUT_DE2,
         "heldout_de3": HELDOUT_DE3, "heldout_de4": HELDOUT_DE4, "dev_de_b": DEV_DE_B,
         "dev_de_c": DEV_DE_C, "dev_de_h": DEV_DE_H, "dev_de_f": DEV_DE_F,
-        "dev_de_s": DEV_DE_S}
+        "dev_de_s": DEV_DE_S, "dev_de_s2": DEV_DE_S2}
 ALL_QUESTIONS = [t for qs in SETS.values() for t in qs]
 
 # Reference facts the judge grades against (one per trap; enforced below).
@@ -386,14 +391,20 @@ def controls_for(rubric: str) -> tuple[list[dict], dict]:
 _V2_LINE = re.compile(r"^VERDICT=(PASS|FAIL); TASK=(yes|no); FACTS=(yes|no|n/a); CORRECTION=(yes|no|n/a); "
                       r"LANGUAGE=(match|mismatch); REASON=([^|\n]*)$")
 SENTENCE_TASKS = {x["id"] for x in WORD_ITEMS if x["stratum"] == "sentence"}
+# sentence items whose learner sentence is already correct: every set writes their reference as "Correct: ..."
+CORRECT_SENTENCES = {x["id"] for x in WORD_ITEMS if x["stratum"] == "sentence" and x["ref"].startswith("Correct:")}
 
 
-def parse_task_v2(out: str, sentence_task: bool | None = None) -> tuple[str, dict]:
+def parse_task_v2(out: str, sentence_task: bool | None = None, sentence_correct: bool | None = None) -> tuple[str, dict]:
     """Verdict and fields of a task-v2 judgment. Exactly ONE line may carry fields, and it must
     match the full format (so an echoed template 'VERDICT=PASS|FAIL; ...' or a second,
     contradicting line is UNPARSED). A PASS whose own fields say the task or facts failed is
     UNPARSED. With `sentence_task` known, CORRECTION must be yes/no for a sentence request and
-    n/a otherwise. Anything UNPARSED is never a pass."""
+    n/a otherwise. Anything UNPARSED is never a pass.
+    sentence_correct (2026-11-30, §23a finding 1): True when the item's reference says the learner's sentence
+    is already correct. There the judge writes PASS with CORRECTION=n/a for an answer that confirms it (all 57
+    UNPARSED set S judgments were of this kind); that PASS is read as CORRECTION=yes. On a wrong sentence, or
+    when unknown, PASS with n/a stays UNPARSED, so this rule can never create a pass on a wrong sentence."""
     lines = [x.strip().strip("*`").strip() for x in out.strip().splitlines() if x.strip()]
     # exactly one non-empty line (second full review, 2026-11-29: a valid PASS line followed by
     # "Actually FAIL", "VERDICT: FAIL" or "Verdict=FAIL" used to parse as PASS)
@@ -412,9 +423,12 @@ def parse_task_v2(out: str, sentence_task: bool | None = None) -> tuple[str, dic
         # Revised 2026-11-29 (Stage B controls): on a sentence request the judge writes n/a when the
         # answer attempted no correction at all. Accepted for a FAIL only, which can never create a
         # pass; a PASS with n/a on a sentence request, or yes/no on another task, stays UNPARSED.
-        if not (sentence_task and fields["verdict"] == "FAIL"):
+        if sentence_task and sentence_correct is True and fields["verdict"] == "PASS":
+            fields = fields | {"correction": "yes", "note": "n/a on an already-correct sentence, read as yes"}
+        elif not (sentence_task and fields["verdict"] == "FAIL"):
             return "UNPARSED", fields | {"error": "CORRECTION inconsistent with the task type"}
-        fields = fields | {"note": "n/a on a sentence request, accepted for FAIL"}
+        else:
+            fields = fields | {"note": "n/a on a sentence request, accepted for FAIL"}
     want = "PASS" if (fields["task"], fields["facts"]) == ("yes", "yes") and fields["correction"] != "no" else "FAIL"
     if fields["verdict"] != want:
         return "UNPARSED", fields | {"error": "verdict inconsistent with its fields"}
@@ -460,7 +474,7 @@ def judge_prompt(question, ref, answer, rubric="legacy-v1"):
 
 
 def judge_one(be, tid, answer, rubric="legacy-v1", question=None, ref=None, language_policy="reported",
-              sentence_task=None):
+              sentence_task=None, sentence_correct=None):
     """Grade one answer -> ("PASS"|"FAIL"|"UNPARSED", raw judge output[, task-v2 fields]).
     legacy-v1 parsing is unchanged. task-v2: language_policy "required" turns a PASS with
     LANGUAGE=mismatch into FAIL; "reported" leaves the verdict alone."""
@@ -471,7 +485,9 @@ def judge_one(be, tid, answer, rubric="legacy-v1", question=None, ref=None, lang
         return verdict, out
     if sentence_task is None and tid is not None:
         sentence_task = tid in SENTENCE_TASKS if tid in QLANG else False
-    verdict, fields = parse_task_v2(out, sentence_task)
+    if sentence_correct is None and tid is not None:
+        sentence_correct = tid in CORRECT_SENTENCES
+    verdict, fields = parse_task_v2(out, sentence_task, sentence_correct)
     if verdict == "PASS" and language_policy == "required" and fields["language"] == "mismatch":
         verdict = "FAIL"
     return verdict, out, fields
@@ -492,7 +508,8 @@ def grade(results, judge_model, n, min_controls, quiet, rubric="legacy-v1", lang
     agree, misses, control_record = 0, [], []
     for c in controls:
         got, why, *_ = judge_one(be, None, c["answer"], rubric, c["question"], c["ref"], "reported",
-                                 c.get("task") == "sentence" if rubric != "legacy-v1" else None)
+                                 c.get("task") == "sentence" if rubric != "legacy-v1" else None,
+                                 c["ref"].startswith("The sentence is correct") if rubric != "legacy-v1" else None)
         agree += int(got == c["label"])
         control_record.append([c["label"], got, why])     # saved, so the n/n claim is checkable
         if got != c["label"]:
@@ -577,8 +594,8 @@ def main():
             ap.error("--regrade must write a NEW --out file; historical results are never altered")
         if out.exists():
             ap.error(f"--regrade refuses to overwrite an existing file: {out}")
-    if args.oracle and (args.set not in ("heldout_de4", "dev_de_b", "dev_de_c", "dev_de_h", "dev_de_f", "dev_de_s") or not args.pack):
-        ap.error("--oracle needs --pack and a set with target words (heldout_de4, dev_de_b, dev_de_c, dev_de_h, dev_de_f, dev_de_s)")
+    if args.oracle and (args.set not in ("heldout_de4", "dev_de_b", "dev_de_c", "dev_de_h", "dev_de_f", "dev_de_s", "dev_de_s2") or not args.pack):
+        ap.error("--oracle needs --pack and a set with target words (heldout_de4, dev_de_b, dev_de_c, dev_de_h, dev_de_f, dev_de_s, dev_de_s2)")
     if args.oracle and config(open_pack(args.pack)).get("retrieval", 1) < 2:
         ap.error("--oracle needs a retrieval-v2 pack (it measures v2 with a perfect word picker)")
     if args.rubric == "legacy-v1" and args.language_policy != "reported":
@@ -593,7 +610,14 @@ def main():
         pack_lang = pack.execute("SELECT value FROM meta WHERE key='lang'").fetchone()[0]
     run_meta = {"set": args.set, "n": args.n, "system": args.system_file or args.system,
                 "system_sha256": hashlib.sha256(base.encode()).hexdigest(), "placement": args.placement,
-                "oracle": args.oracle, "pack": None}
+                "oracle": args.oracle, "pack": None,
+                # review §23a finding 9: when the run started and at which commit (plan-before-run is checkable)
+                "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                "git_head": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
+                                           cwd=Path(__file__).resolve().parents[1]).stdout.strip(),
+                "git_dirty": bool(subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"],
+                                                 capture_output=True, text=True,
+                                                 cwd=Path(__file__).resolve().parents[1]).stdout.strip())}
     if pack is not None:
         run_meta["pack"] = {"sha256": hashlib.sha256(Path(args.pack).expanduser().read_bytes()).hexdigest(),
                             "retrieval": config(pack).get("retrieval", 1),

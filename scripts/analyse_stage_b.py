@@ -25,9 +25,9 @@ import bench_correctness as B  # noqa: E402
 from ibeto.eval.audit import AuditError, load_json_strict, paired, question_scores  # noqa: E402
 
 EXPECT = {"v1": (1, False), "v2": (2, False), "oracle": (2, True), "v3": (3, False),   # retrieval, oracle
-          "f2": (2, False), "fa": (2, False)}
-FACTS = {"f2": 2, "fa": 2}       # facts style per condition (absent = 1); IMPLEMENTATION_REPORT §21
-CHECKS = {"fa": ["aux"]}         # code-decided verdicts per condition (absent = none); §22
+          "f2": (2, False), "fa": (2, False), "a1": (2, False)}
+FACTS = {"f2": 2, "fa": 2, "a1": 2}       # facts style per condition (absent = 1); IMPLEMENTATION_REPORT §21
+CHECKS = {"fa": ["aux"], "a1": ["aux1"]}  # code-decided verdicts per condition (absent = none); §22, §24
 # the packs Stage B ran on (IMPLEMENTATION_REPORT §13 (a)): pack-de-v1 and its v2 migration
 PACK_SHA = {"v1": "0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594db2f",
             "v2": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
@@ -36,10 +36,12 @@ PACK_SHA = {"v1": "0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594d
             # v2 migrated with --facts 2 (§21): ~/ibeto-data/packs/de.pack.v2f2.sqlite
             "f2": "3f559a714ace16f830b8afa8fc985cd2f50d2939a713f09eefa401d5c92f1593",
             # f2 + --checks aux (§22): ~/ibeto-data/packs/de.pack.v2f2aux.sqlite
-            "fa": "1b1f46e889489d6ddc8b0a6a7d0aefea702913dbf634c6b55c76039cb050cecd"}
-CONTRASTS = [("v1", "v2"), ("v2", "oracle"), ("v1", "oracle"), ("v2", "v3"), ("v1", "v3"), ("v2", "f2"), ("f2", "fa")]
+            "fa": "1b1f46e889489d6ddc8b0a6a7d0aefea702913dbf634c6b55c76039cb050cecd",
+            # f2 + --checks aux1 (check v1, §24): ~/ibeto-data/packs/de.pack.v2f2aux1.sqlite
+            "a1": "71f81017f176f4278f0719416d41f80bc869830ee8612603e8bce18ee2ed49c6"}
+CONTRASTS = [("v1", "v2"), ("v2", "oracle"), ("v1", "oracle"), ("v2", "v3"), ("v1", "v3"), ("v2", "f2"), ("f2", "fa"), ("f2", "a1")]
 WITH_VERDICT = {"PASS": 1, "FAIL": 0, "UNPARSED": 0}
-STRATA = {x["id"]: x.get("group") or x["stratum"] for x in B.WORD_ITEMS}   # set S: its groups (§22)
+STRATA = {x["id"]: x.get("group") or x["stratum"] for x in B.WORD_ITEMS}   # sets S, S2: their groups (§22, §24)
 _WRITTEN = re.compile(r"\bVERDICT=(PASS|FAIL)\b")
 # sets graded before review 4 (2026-11-29) carry no saved control verdicts; every later set must carry
 # them AND its generation file (set H review A: both checks used to be skipped when the record was absent)
@@ -59,6 +61,20 @@ def written_verdicts(run: dict) -> dict:
                 if j[0] == "UNPARSED":
                     found = _WRITTEN.findall(j[1])
                     j[0] = found[0] if len(found) == 1 else "FAIL"
+    return run
+
+
+def reparsed_verdicts(run: dict) -> dict:
+    """Scoring with the 2026-11-30 parser rule (bench_correctness.parse_task_v2, sentence_correct; §23a finding
+    1): each saved UNPARSED task-v2 judgment is parsed again knowing whether the item's sentence was already
+    correct. It can only turn an UNPARSED into the verdict the judge wrote on an already-correct sentence.
+    Primary for sets registered from §24 on; strict scoring stays primary for every earlier set."""
+    run = copy.deepcopy(run)
+    for r in run.values():
+        for tid, t in r["traps"].items():
+            for j in t["judge"]:
+                if j[0] == "UNPARSED":
+                    j[0] = B.parse_task_v2(j[1], tid in B.SENTENCE_TASKS, tid in B.CORRECT_SENTENCES)[0]
     return run
 
 
@@ -116,7 +132,7 @@ def analyse(d: Path, pack_sha: dict = PACK_SHA) -> dict:
     for set_ in sets:
         ids = [t[0] for t in B.SETS[set_]]
         for rubric in ("task-v2", "legacy-v1"):
-            scores, info, written = {}, {}, {}
+            scores, info, written, reparsed = {}, {}, {}, {}
             for cond in EXPECT:
                 got = load(d, cond, set_, rubric, pack_sha)
                 if got is None:
@@ -126,6 +142,8 @@ def analyse(d: Path, pack_sha: dict = PACK_SHA) -> dict:
                 n = r["run_meta"]["n"]
                 scores[cond] = question_scores(run, model, ids, n, WITH_VERDICT)
                 written[cond] = question_scores(written_verdicts(run), model, ids, n, WITH_VERDICT)
+                if rubric == "task-v2":
+                    reparsed[cond] = question_scores(reparsed_verdicts(run), model, ids, n, WITH_VERDICT)
                 verdicts = Counter(v[0] for t in r["traps"].values() for v in t["judge"])
                 info[cond] = {"mean": sum(scores[cond].values()) / len(ids), "verdicts": dict(verdicts),
                               "pack_sha256": r["run_meta"]["pack"]["sha256"], "rubric": r.get("judge_rubric"),
@@ -161,11 +179,32 @@ def analyse(d: Path, pack_sha: dict = PACK_SHA) -> dict:
                 "means": {c: sum(v.values()) / len(ids) for c, v in written.items()},
                 "contrasts": {f"{b}-{a}": paired(written[a], written[b], ids)
                               for a, b in CONTRASTS if a in written and b in written}}
+            if reparsed:
+                res["reparsed_correct_sentence"] = {
+                    "means": {c: sum(v.values()) / len(ids) for c, v in reparsed.items()},
+                    "contrasts": {f"{b}-{a}": paired(reparsed[a], reparsed[b], ids)
+                                  for a, b in CONTRASTS if a in reparsed and b in reparsed}}
+            if reparsed and any(q in STRATA for q in ids):
+                # §24: per group and pooled over the groups named right_*, both intervals (bootstrap 10,000)
+                groups = {st: [q for q in ids if STRATA.get(q) == st]
+                          for st in sorted({STRATA[q] for q in ids if q in STRATA})}
+                right = [q for q in ids if str(STRATA.get(q, "")).startswith("right")]
+                if right:
+                    groups["pooled_right"] = right
+                res["by_group_reparsed_contrasts"] = {
+                    st: {f"{b}-{a}": paired(reparsed[a], reparsed[b], sub, bootstrap=10000)
+                         for a, b in CONTRASTS if a in reparsed and b in reparsed}
+                    for st, sub in groups.items() if len(sub) >= 2}
             if any(q in STRATA for q in ids):
                 res["by_stratum"] = {
                     st: {c: sum(scores[c][q] for q in ids if STRATA.get(q) == st)
                          / sum(1 for q in ids if STRATA.get(q) == st) for c in scores}
                     for st in sorted({STRATA[q] for q in ids if q in STRATA})}
+                if reparsed:
+                    res["by_stratum_reparsed"] = {
+                        st: {c: sum(reparsed[c][q] for q in ids if STRATA.get(q) == st)
+                             / sum(1 for q in ids if STRATA.get(q) == st) for c in reparsed}
+                        for st in sorted({STRATA[q] for q in ids if q in STRATA})}
                 res["by_stratum_written_verdict"] = {
                     st: {c: sum(written[c][q] for q in ids if STRATA.get(q) == st)
                          / sum(1 for q in ids if STRATA.get(q) == st) for c in written}

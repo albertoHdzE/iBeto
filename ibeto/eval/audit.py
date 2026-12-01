@@ -217,9 +217,12 @@ def question_scores(run: dict, system: str, expected_ids: list[str], n: int,
     return out
 
 
-def paired(a: dict[str, float], b: dict[str, float], ids: list[str]) -> dict:
+def paired(a: dict[str, float], b: dict[str, float], ids: list[str], bootstrap: int = 0,
+           seed: int = 20261130) -> dict:
     """Registered estimator: metrics.paired_difference on B - A, paired by question id; the
-    interval is a normal approximation, mean +/- 1.96 * SE (not a bootstrap or t interval)."""
+    interval is a normal approximation, mean +/- 1.96 * SE (not a bootstrap or t interval).
+    bootstrap > 0 (registered from IMPLEMENTATION_REPORT §24 on) adds `bootstrap_ci`: the 2.5/97.5 percentiles
+    of the mean difference over `bootstrap` question-level resamples (seeded); the normal result is unchanged."""
     if set(a) != set(b):
         raise AuditError("A and B cover different questions")
     xa, xb = [a[q] for q in ids], [b[q] for q in ids]
@@ -227,7 +230,10 @@ def paired(a: dict[str, float], b: dict[str, float], ids: list[str]) -> dict:
     d = np.asarray(xb) - np.asarray(xa)
     return {"n": len(ids), "A": float(np.mean(xa)), "B": float(np.mean(xb)), "B_minus_A": m, "se": se,
             "ci": [lo, hi], "sd_diff": float(d.std(ddof=1)),
-            "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"}
+            "method": "normal approximation, z = 1.96 (ibeto.eval.metrics.paired_difference)"} | (
+        {"bootstrap_ci": [float(x) for x in np.percentile(
+            d[np.random.default_rng(seed).integers(0, len(d), (bootstrap, len(d)))].mean(axis=1), [2.5, 97.5])],
+         "bootstrap": {"resamples": bootstrap, "seed": seed}} if bootstrap > 0 else {})
 
 
 def planning(sd_diff: float, n: int, delta: float = 0.10) -> dict:

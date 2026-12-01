@@ -67,6 +67,24 @@ def test_task_v2_parsing_refuses_unparsed_and_inconsistent():
     assert B.parse_task_v2(V2_OK.replace("CORRECTION=n/a", "CORRECTION=maybe"))[0] == "UNPARSED"
 
 
+def test_task_v2_pass_with_na_counts_only_on_an_already_correct_sentence():
+    # §23a finding 1: the judge writes PASS + CORRECTION=n/a when an answer confirms a correct sentence
+    ok = B.parse_task_v2(V2_OK, sentence_task=True, sentence_correct=True)
+    assert ok[0] == "PASS" and ok[1]["correction"] == "yes" and "already-correct" in ok[1]["note"]
+    assert B.parse_task_v2(V2_OK, sentence_task=True, sentence_correct=False)[0] == "UNPARSED"   # wrong sentence
+    assert B.parse_task_v2(V2_OK, sentence_task=True, sentence_correct=None)[0] == "UNPARSED"    # unknown
+    assert B.parse_task_v2(V2_OK, sentence_task=False, sentence_correct=True)[0] == "PASS"       # not a sentence task
+    assert B.parse_task_v2(V2_BAD, sentence_task=True, sentence_correct=True)[0] == "FAIL"
+    # the PASS must still agree with its own fields
+    assert B.parse_task_v2(V2_OK.replace("FACTS=yes", "FACTS=no"), True, True)[0] == "UNPARSED"
+    # the item flag comes from the reference text, and it is not empty
+    assert len(B.CORRECT_SENTENCES) >= 36 and B.CORRECT_SENTENCES < B.SENTENCE_TASKS
+    assert all(B.REF[t].startswith("Correct:") for t in B.CORRECT_SENTENCES)
+    be = Fake({"a": V2_OK})
+    assert B.judge_one(be, sorted(B.CORRECT_SENTENCES)[0], "a", "task-v2")[0] == "PASS"
+    assert B.judge_one(be, sorted(B.SENTENCE_TASKS - B.CORRECT_SENTENCES)[0], "a", "task-v2")[0] == "UNPARSED"
+
+
 def test_language_policy():
     mismatch = V2_OK.replace("LANGUAGE=match", "LANGUAGE=mismatch")
     be = Fake({"x": mismatch})

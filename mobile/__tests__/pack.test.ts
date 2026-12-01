@@ -84,9 +84,9 @@ test('facts-2 golden exercises the contrast and sends no notes', () => {
 
 // Check "aux" (lookup.py CHECKS_AUX): code-decided wrong-auxiliary verdict.
 const goldenAux: {prompts: {text: string; grounding: string}[]} = JSON.parse(
-  readFileSync(path.join(dir, 'pack_golden_v2f2aux.json'), 'utf8'),
+  readFileSync(path.join(dir, 'pack_golden_v2f2aux1.json'), 'utf8'),
 );
-const dbAux = nodeDb(path.join(dir, 'pack_golden_v2f2aux.sqlite'));
+const dbAux = nodeDb(path.join(dir, 'pack_golden_v2f2aux1.sqlite'));
 
 test.each(goldenAux.prompts.map(p => [p.text, p.grounding]))(
   'aux-check grounding matches Python for %j',

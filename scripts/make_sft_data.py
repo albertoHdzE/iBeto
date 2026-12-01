@@ -37,7 +37,7 @@ def heldout() -> tuple[set[str], list[str], str]:
              for t in qs for w in re.findall(r'"([^"]+)"', t[1])}
     # set 4 + the dev sets. Sets H, F and S are excluded: they are base-model only and were built WITHOUT excluding
     # ft1 tokens, so they can never evaluate a model trained on this data (IMPLEMENTATION_REPORT §18, §21, §22)
-    base_only = b.DEV_DE_H_ITEMS + b.DEV_DE_F_ITEMS + b.DEV_DE_S_ITEMS
+    base_only = b.DEV_DE_H_ITEMS + b.DEV_DE_F_ITEMS + b.DEV_DE_S_ITEMS + b.DEV_DE_S2_ITEMS
     words |= {w.lower() for x in b.WORD_ITEMS if x not in base_only for w in x["words"]}
     return words, [t[1] for t in b.ALL_QUESTIONS], b.APP_SYSTEM
 

@@ -1,0 +1,113 @@
+{
+ "pack": "/Users/alberto/ibeto-data/packs/de.pack.v2f2.sqlite",
+ "v0_commit": "289fa0a",
+ "n_examples": 23906,
+ "negative": {
+  "v0": {
+   "n": 3037,
+   "fired": 9,
+   "fired_on": [
+    {
+     "text": "War einst ein Knecht, einer Witwe Sohn, —\nDer hatte sich schwer vergangen.\nDa sprach sein Herr: Du bekommst deinen Lohn,\nMorgen musst du hangen.",
+     "verdict": [
+      [
+       "vergehen",
+       "Der war sich schwer vergangen"
+      ]
+     ]
+    },
+    {
+     "text": "Ich habe mich erschrocken.",
+     "verdict": [
+      [
+       "erschrecken",
+       "Ich bin mich erschrocken"
+      ]
+     ]
+    },
+    {
+     "text": "Gleichzeitig sei die Zahl der Menschen, die das zahlungspflichtige Online-Angebot RTL+ abonniert haben, von 0,8 auf 6,6 Millionen Menschen gestiegen.",
+     "verdict": [
+      [
+       "steigen",
+       "Gleichzeitig sei die Zahl der Menschen, die das zahlungspflichtige Online-Angebot RTL+ abonniert sind, von 0,8 auf 6,6 Millionen Menschen gestiegen"
+      ]
+     ]
+    },
+    {
+     "text": "Habt ihr das Lagerfeuer ausgetreten?",
+     "verdict": [
+      [
+       "austreten",
+       "Seid ihr das Lagerfeuer ausgetreten"
+      ]
+     ]
+    },
+    {
+     "text": "Nicht so wie Gott – der hat die Welt in sieben Tagen errichtet / So wird es berichtet, doch ich hätte verzichtet / Wär' der alte Trottel doch im Bett geblieben!",
+     "verdict": [
+      [
+       "bleiben",
+       "Nicht so wie Gott – der ist die Welt in sieben Tagen errichtet / So wird es berichtet, doch ich hätte verzichtet / Wär' der alte Trottel doch im Bett geblieben"
+      ]
+     ]
+    },
+    {
+     "text": "Misserfolg hat ihn verbittert.",
+     "verdict": [
+      [
+       "verbittern",
+       "Misserfolg ist ihn verbittert"
+      ]
+     ]
+    },
+    {
+     "text": "Er gestand, daß er von den zersetzenden bolschewistischen Strömungen nicht unberührt geblieben sei und mit der »Linken« kokettiert habe.",
+     "verdict": [
+      [
+       "bleiben",
+       "Er gestand, daß er von den zersetzenden bolschewistischen Strömungen nicht unberührt geblieben sei und mit der »Linken« kokettiert bin"
+      ]
+     ]
+    },
+    {
+     "text": "Die EVG hat die Tarifverhandlungen mit der Bahn für gescheitert erklärt. Nun sollen die Mitglieder in einer Urabstimmung über Streiks entscheiden.",
+     "verdict": [
+      [
+       "scheitern",
+       "Die EVG ist die Tarifverhandlungen mit der Bahn für gescheitert erklärt"
+      ]
+     ]
+    },
+    {
+     "text": "Johann Buddenbrook, der sich allgemach der Mitte der Vierziger näherte, hatte in den letzten Jahren ersichtlich gealtert.",
+     "verdict": [
+      [
+       "altern",
+       "Johann Buddenbrook, der sich allgemach der Mitte der Vierziger näherte, war in den letzten Jahren ersichtlich gealtert"
+      ]
+     ]
+    }
+   ]
+  },
+  "v1": {
+   "n": 3037,
+   "fired": 0,
+   "fired_on": []
+  }
+ },
+ "positive": {
+  "v0": {
+   "n": 241,
+   "caught": 182,
+   "other_correction": 0,
+   "other_correction_on": []
+  },
+  "v1": {
+   "n": 241,
+   "caught": 171,
+   "other_correction": 0,
+   "other_correction_on": []
+  }
+ }
+}

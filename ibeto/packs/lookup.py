@@ -216,8 +216,9 @@ you your german word words mean means meaning english say said please tell expla
 FACTS_V2 = {"facts": 2, "note_k": 0}
 # Checks (2026-11-30, IMPLEMENTATION_REPORT.md §22): verdicts decided by code from the pack and written into the
 # fact block; the model only phrases them (§20a: with a correct written verdict Granite relays it 9-10/10, and
-# without one it neither accepts nor rejects sentences reliably). Opt-in per pack (migrate --checks aux).
-CHECKS_AUX = {"checks": ["aux"]}
+# without one it neither accepts nor rejects sentences reliably). Opt-in per pack (migrate --checks aux1).
+# "aux1" is check v1 (§24); v0 "aux" is withdrawn (CHECKS_WITHDRAWN) and refused when a pack names it.
+CHECKS_AUX = {"checks": ["aux1"]}
 
 
 def grammar_key(grammar: str | None, name: str) -> str | None:
@@ -300,7 +301,7 @@ def _segments(text: str) -> list[tuple[str, bool]]:
 _QUOTED_LONG = re.compile(r'["“„«]([^"“”„«»]{1,200})["”“»]')
 
 
-def _analyse(con: sqlite3.Connection, w: str, pos_ok: set[str]) -> tuple[str, list[str]] | None:
+def _analyse(con: sqlite3.Connection, w: str, pos_ok: set[str], headword_first: bool = True) -> tuple[str, list[str]] | None:
     """What an unquoted word could be a target as:
       ('noun', [Lemma]) for a noun entry (rank <= 1: the pack ranks agent nouns such as Lehrer,
         tagged form-of by Wiktionary, as 1), also the capitalised form of a lower-case word that
@@ -309,14 +310,16 @@ def _analyse(con: sqlite3.Connection, w: str, pos_ok: set[str]) -> tuple[str, li
       ('participle', lemmas) for a form that is only a past participle (gegangen -> gehen);
       ('ambiguous', lemmas) for a participle that is also a finite form (verlangt, bedeutet);
       ('finite', lemmas) for another inflected verb form (kommt, habe): not a target;
-      None otherwise. Bounded: at most four indexed queries."""
+      None otherwise. Bounded: at most four indexed queries.
+    headword_first=False (check aux1 only) skips the current-headword answer, so a participle spelled like a
+    headword (entflohen, also an old verb entry) gets its participle reading; the default is unchanged."""
     if w[:1].isupper():
         if con.execute("SELECT 1 FROM entry WHERE word=? AND pos='noun' AND rank<2 LIMIT 1", (w,)).fetchone():
             return "noun", [w]
         return None
     exact = con.execute("SELECT * FROM entry WHERE word=? AND rank<2 ORDER BY rank, id LIMIT 4", (w,)).fetchall()
     for r in exact:
-        if r["rank"] == 0 and r["pos"] in pos_ok:
+        if headword_first and r["rank"] == 0 and r["pos"] in pos_ok:
             return r["pos"], [w]
     if not exact:
         if "noun" in pos_ok and con.execute(
@@ -501,12 +504,88 @@ def false_friends(con: sqlite3.Connection, words: list[str]) -> list[str]:
     return out
 
 
-# --- check "aux": wrong Perfekt auxiliary (v0: haben with a sein-only verb) -----------------------------
+# --- check "aux1": wrong Perfekt auxiliary (haben with a sein-only verb) ---------------------------------
+# v1 (2026-11-30, IMPLEMENTATION_REPORT.md §24). v0 ("aux", §22) is WITHDRAWN: it wrote false verdicts on correct
+# sentences ("Er hat mich übergangen" -> "Er ist mich übergangen"; §23a finding 2). A pack that still names it is
+# refused, never silently run with other code. v1 gives a verdict only when nothing in the source or the sentence
+# says haben could be right; everything else is left to the model, as before.
 HABEN_TO_SEIN = {"habe": "bin", "hast": "bist", "hat": "ist", "haben": "sind", "habt": "seid",
-                 "hatte": "war", "hattest": "warst", "hatten": "waren", "hattet": "wart"}
+                 "hatte": "war", "hattest": "warst", "hatten": "waren", "hattet": "wart",
+                 "hätte": "wäre", "hättest": "wärst", "hätten": "wären", "hättet": "wärt"}
+# v1 adds the subjunctive I forms (sei, seien: reported speech, where v0 wrote "... kokettiert bin")
 SEIN_FORMS = {"bin", "bist", "ist", "sind", "seid", "war", "warst", "waren", "wart", "sein", "gewesen",
-              "wäre", "wären"}
+              "wäre", "wären", "wärst", "wärt", "sei", "seist", "seien", "seiet"}
 CHECK_TAIL = "Tell the learner this result first, then explain it simply in at most two sentences."
+CHECKS_WITHDRAWN = {"aux": "check aux v0 wrote false verdicts (IMPLEMENTATION_REPORT.md §23a); migrate with --checks aux1"}
+# Sein-only in the source but haben in a common sense the source does not mark. Each entry needs its reason;
+# the list is for a German speaker to audit (the 943 sein-only entries were never reviewed by one).
+AUX_SENSE_EXCEPTIONS = {
+    "folgen": "'to obey' takes haben (Das Kind hat nicht gefolgt); Wiktionary lists sein only (§23a finding 2)",
+    "altern": "ist gealtert and hat gealtert are both standard; Wiktionary lists sein only (a Wiktionary example "
+              "uses 'hatte ... gealtert', §24 development corpus)",
+}
+# Closed classes for the object test (German grammar, not teaching content).
+AUX_PREPOSITIONS = {"an", "auf", "aus", "bei", "bis", "durch", "für", "gegen", "hinter", "in", "mit", "nach",
+                    "neben", "ohne", "seit", "über", "um", "unter", "von", "vor", "während", "wegen", "zu",
+                    "zwischen", "ab", "gegenüber", "außer", "trotz", "statt", "entlang",
+                    "am", "ans", "aufs", "beim", "im", "ins", "vom", "zum", "zur", "durchs", "fürs", "ums", "übers",
+                    "unters", "vors", "hinters"}
+AUX_OBJECT_ONLY = {"mich", "dich", "ihn", "sich", "uns", "euch", "einander", "den", "einen", "keinen", "meinen",
+                   "deinen", "seinen", "ihren", "unseren", "euren", "diesen", "jeden", "jenen", "welchen"}
+AUX_PRONOUNS = {"ich", "du", "er", "sie", "es", "wir", "ihr", "man"}
+# nominative-or-accusative determiners (dative- or genitive-only forms such as dem, einem, eines are left out:
+# a dative object is fine with sein, "Ich bin einem Freund begegnet")
+AUX_NP_DET = {"der", "die", "das", "ein", "eine", "kein", "keine", "mein", "meine", "dein", "deine", "seine", "ihre",
+              "unser", "unsere", "euer", "eure", "diese", "dieses", "dieser", "jede", "jedes", "jeder", "jene", "jenes",
+              "jener", "manche", "manches", "mancher", "welche", "welches", "welcher", "alle"}
+
+
+def _np_start(t: str) -> bool:
+    return t.lower() in AUX_NP_DET
+
+
+# any determiner, so a noun after one is part of its phrase ("einem alten Freund", "dem Reh")
+AUX_ANY_DET = AUX_NP_DET | AUX_OBJECT_ONLY | {
+    "dem", "des", "einem", "einer", "eines", "keinem", "keiner", "keines", "meinem", "meiner", "meines", "deinem",
+    "deiner", "deines", "seinem", "seiner", "seines", "ihrem", "ihrer", "ihres", "unserem", "unserer", "unseres",
+    "eurem", "eurer", "eures", "diesem", "jedem", "jenem", "manchem", "welchem", "allen", "aller"}
+
+
+def _in_np(prev: str) -> bool:
+    """Whether a capitalised noun after `prev` continues a phrase already counted: `prev` is a determiner, or a
+    lower-case word with an adjective ending (alten, letztes, heute) that is not a haben form (hat, habe Peter)."""
+    w = prev.lower()
+    return w in AUX_ANY_DET or (prev[:1].islower() and w not in HABEN_TO_SEIN
+                                and w.endswith(("e", "en", "em", "er", "es")))
+
+
+def has_object(con: sqlite3.Connection, seg: str) -> bool:
+    """Whether the segment may hold a direct object or a reflexive, which makes haben possible ("Er hat mich
+    übergangen", "Er hat das Rennen gelaufen", "Ich habe mir die Füße wund gelaufen"). Conservative: true when an
+    accusative-only form appears outside a prepositional phrase, or when two noun phrases or subject pronouns do
+    (the subject plus one more). A prepositional phrase is a preposition and the next two words."""
+    toks = _WORD.findall(seg)
+    starts, after_prep = 0, 0
+    for k, t in enumerate(toks):
+        w = t.lower()
+        if w in AUX_PREPOSITIONS:
+            after_prep = 3
+            continue
+        inside = after_prep > 0
+        after_prep = max(0, after_prep - 1)
+        if inside:
+            continue
+        if w in AUX_OBJECT_ONLY:
+            return True
+        if w in AUX_PRONOUNS or _np_start(t):
+            starts += 1
+        elif t[:1].isupper() and k and not _in_np(toks[k - 1]):
+            starts += 1                       # mid-sentence capital: a noun or a name (Er hat Peter übergangen)
+        elif t[:1].isupper() and not k:      # first word: a noun or a name only if the pack says so (not Gestern)
+            starts += int(bool(con.execute("SELECT 1 FROM entry WHERE word=? AND pos IN ('noun','name') AND rank<2 "
+                                           "LIMIT 1", (t,)).fetchone()) and not con.execute(
+                "SELECT 1 FROM entry WHERE word=? AND rank=0 LIMIT 1", (t.lower(),)).fetchone())   # das Gestern
+    return starts >= 2
 
 
 def perfekt_aux(con: sqlite3.Connection, lemma: str, participle: str) -> str | None:
@@ -518,28 +597,63 @@ def perfekt_aux(con: sqlite3.Connection, lemma: str, participle: str) -> str | N
     return auxes.pop() if len(auxes) == 1 and auxes <= {"haben", "sein"} else None
 
 
+def sein_only(con: sqlite3.Connection, lemma: str, participle: str) -> bool:
+    """The source says sein only and the lemma is not a declared sense exception. (Sense tags are NOT used: a
+    'transitive' sense is no evidence of haben, e.g. sterben 'einen Tod sterben' still takes sein; the sentences
+    where an object makes haben possible are caught by has_object instead.)"""
+    return lemma not in AUX_SENSE_EXCEPTIONS and perfekt_aux(con, lemma, participle) == "sein"
+
+
+def participle_lemmas(con: sqlite3.Connection, t: str, last: bool, after_zu: bool = False) -> list[str]:
+    """The verbs `t` is the past participle of: an entry that is only a participle (gegangen); a participle that
+    is also a finite form (verreist) or spelled like a verb headword (entkommen, entflohen) when it ends its
+    clause and does not follow zu (zu entkommen is an infinitive); a separable participle known only from a
+    verb's form table (heimgefahren). [] otherwise."""
+    a = _analyse(con, t, {"verb"})
+    if a and (a[0] == "participle" or (a[0] == "ambiguous" and last)):
+        return a[1]
+    if a and a[0] == "verb" and last and not after_zu:
+        # spelled like a verb headword: entkommen (its own participle), entflohen (form of entfliehen)
+        own = [t] if any(grammar_key(r["grammar"], "past participle") == t for r in con.execute(
+            "SELECT grammar FROM entry WHERE word=? AND pos='verb' AND rank=0", (t,))) else []
+        b = _analyse(con, t, {"verb"}, headword_first=False)
+        return list(dict.fromkeys(own + (b[1] if b and b[0] in ("participle", "ambiguous") else [])))
+    if a and a[0] == "finite":
+        return [r["word"] for r in con.execute(
+            "SELECT DISTINCT e.word FROM form f JOIN entry e ON e.id=f.entry_id WHERE f.form=? AND e.rank=0 "
+            "AND e.pos='verb' AND ' '||f.tags||' ' LIKE '% participle %' AND ' '||f.tags||' ' LIKE '% past %' "
+            "ORDER BY e.id", (t,))]
+    return []
+
+
 def aux_errors(con: sqlite3.Connection, text: str) -> list[tuple[str, str]]:
     """(verb, corrected segment) for each learner segment that uses haben with a verb the pack says takes
     only sein ("Ich habe gestern geschlafen" is untouched; "Ich habe ... gegangen" -> "Ich bin ... gegangen").
-    Conservative by design: the segment must hold exactly one haben form, no sein form, at least one
-    participle, and EVERY participle in it must be of a sein-only verb (mixed sentences are skipped)."""
+    Conservative by design: the segment must hold exactly one haben form, no sein form, no possible object
+    (has_object), at least one participle, and EVERY participle in it must be of a sein-only verb (sein_only)."""
     out = []
     for seg, _ in _segments(text):
         toks = _WORD.findall(seg)
         habs = [t for t in toks if t.lower() in HABEN_TO_SEIN]
         if len(habs) != 1 or any(t.lower() in SEIN_FORMS for t in toks):
             continue
+        clause_ends = {len(_WORD.findall(c)) for c in _clause_prefixes(seg)}
         verbs, ok = [], True
-        for t in toks:
-            a = _analyse(con, t, {"verb"}) if t[:1].islower() else None
-            if not a or a[0] != "participle":
+        for k, t in enumerate(toks):
+            lemmas = (participle_lemmas(con, t, k + 1 in clause_ends, k > 0 and toks[k - 1].lower() == "zu")
+                      if t[:1].islower() else [])
+            if not lemmas:
                 continue
-            auxes = {perfekt_aux(con, lemma, t) for lemma in a[1]}
-            if auxes != {"sein"}:
+            if not all(sein_only(con, lemma, t) for lemma in lemmas):
                 ok = False
                 break
-            verbs.append(a[1][0])
-        if not ok or not verbs:
+            verbs.append(lemmas[0])
+        # the object test reads only the comma clauses that hold the haben form or a participle
+        # ("Wie ihr wisst, habe ich in Dortmund aufgewachsen": ihr is in another clause)
+        core = ", ".join(c for c in seg.split(",") if {w.lower() for w in _WORD.findall(c)}
+                         & ({h.lower() for h in habs} | {t.lower() for t in toks if t[:1].islower()
+                                                         and participle_lemmas(con, t, True)}))
+        if not ok or not verbs or has_object(con, core):
             continue
         h = habs[0]
         sein = HABEN_TO_SEIN[h.lower()]
@@ -548,9 +662,20 @@ def aux_errors(con: sqlite3.Connection, text: str) -> list[tuple[str, str]]:
     return out
 
 
+def _clause_prefixes(seg: str) -> list[str]:
+    """The segment cut after each comma and at its end: a word ends its clause when its index + 1 is the word
+    count of one of these prefixes."""
+    cuts = [m.start() for m in re.finditer(",", seg)] + [len(seg)]
+    return [seg[:c] for c in cuts]
+
+
 def check_lines(con: sqlite3.Connection, text: str) -> list[str]:
     """The verdict lines of the pack's enabled checks for `text` (empty when none applies)."""
-    if "aux" not in config(con).get("checks", []):
+    checks = config(con).get("checks", [])
+    for c in checks:
+        if c in CHECKS_WITHDRAWN:
+            raise ValueError(f"pack enables withdrawn check {c!r}: {CHECKS_WITHDRAWN[c]}")
+    if "aux1" not in checks:
         return []
     lines = [f"Checked by iBeto: the sentence has an error. {verb} takes sein in the Perfekt, not haben. "
              f"Correct sentence: {fixed.rstrip('.!?')}." for verb, fixed in aux_errors(con, text)]

@@ -115,3 +115,17 @@ def test_registered_void_conditions_and_sample_range(tmp_path):
     csv.write_text("item,system,qid,sample,label,note\nX1,S,q0,-1,PASS,\n")
     with pytest.raises(AU.AuditError, match="out of range"):
         AU.annotation_tables(csv, {"S": run}, {"S": {"q0": 1.0}}, "test")
+
+
+def test_paired_bootstrap_is_opt_in_and_seeded():
+    ids = [f"q{i}" for i in range(40)]
+    sa = {q: float(i % 3 == 0) for i, q in enumerate(ids)}
+    sb = {q: float(i % 2 == 0) for i, q in enumerate(ids)}
+    plain = AU.paired(sa, sb, ids)
+    assert "bootstrap_ci" not in plain
+    r = AU.paired(sa, sb, ids, bootstrap=2000)
+    assert {k: v for k, v in r.items() if k not in ("bootstrap_ci", "bootstrap")} == plain
+    assert r == AU.paired(sa, sb, ids, bootstrap=2000)                       # seeded
+    lo, hi = r["bootstrap_ci"]
+    assert lo < r["B_minus_A"] < hi and abs((hi - lo) - (plain["ci"][1] - plain["ci"][0])) < 0.1
+    assert AU.paired(sa, sa, ids, bootstrap=500)["bootstrap_ci"] == [0.0, 0.0]

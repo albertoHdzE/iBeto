@@ -314,7 +314,7 @@ function segments(text: string): [string, boolean][] {
 type Analysis = [string, string[]] | null;
 
 /** See ibeto/packs/lookup.py _analyse(). */
-function analyseWord(db: Db, w: string, posOk: Set<string>): Analysis {
+function analyseWord(db: Db, w: string, posOk: Set<string>, headwordFirst = true): Analysis {
   if (isUpper(first(w))) {
     return db.all("SELECT 1 FROM entry WHERE word=? AND pos='noun' AND rank<2 LIMIT 1", [w]).length
       ? ['noun', [w]]
@@ -322,7 +322,7 @@ function analyseWord(db: Db, w: string, posOk: Set<string>): Analysis {
   }
   const exact = db.all('SELECT * FROM entry WHERE word=? AND rank<2 ORDER BY rank, id LIMIT 4', [w]);
   for (const r of exact) {
-    if (r.rank === 0 && posOk.has(r.pos)) {
+    if (headwordFirst && r.rank === 0 && posOk.has(r.pos)) {
       return [r.pos, [w]];
     }
   }
@@ -555,14 +555,75 @@ export function falseFriends(db: Db, ws: string[]): string[] {
   return out;
 }
 
-// --- check "aux" (port of lookup.py perfekt_aux / aux_errors / check_lines) ----------------------------
+// --- check "aux1" (port of lookup.py: check v1, IMPLEMENTATION_REPORT.md §24; v0 "aux" is withdrawn) --------
 const HABEN_TO_SEIN: Record<string, string> = {
   habe: 'bin', hast: 'bist', hat: 'ist', haben: 'sind', habt: 'seid',
   hatte: 'war', hattest: 'warst', hatten: 'waren', hattet: 'wart',
+  hätte: 'wäre', hättest: 'wärst', hätten: 'wären', hättet: 'wärt',
 };
 const SEIN_FORMS = new Set(['bin', 'bist', 'ist', 'sind', 'seid', 'war', 'warst', 'waren', 'wart', 'sein', 'gewesen',
-  'wäre', 'wären']);
+  'wäre', 'wären', 'wärst', 'wärt', 'sei', 'seist', 'seien', 'seiet']);
 const CHECK_TAIL = 'Tell the learner this result first, then explain it simply in at most two sentences.';
+const CHECKS_WITHDRAWN: Record<string, string> = {
+  aux: 'check aux v0 wrote false verdicts (IMPLEMENTATION_REPORT.md §23a); migrate with --checks aux1',
+};
+// reasons: ibeto/packs/lookup.py AUX_SENSE_EXCEPTIONS
+const AUX_SENSE_EXCEPTIONS = new Set(['folgen', 'altern']);
+const AUX_PREPOSITIONS = new Set(['an', 'auf', 'aus', 'bei', 'bis', 'durch', 'für', 'gegen', 'hinter', 'in', 'mit',
+  'nach', 'neben', 'ohne', 'seit', 'über', 'um', 'unter', 'von', 'vor', 'während', 'wegen', 'zu', 'zwischen', 'ab',
+  'gegenüber', 'außer', 'trotz', 'statt', 'entlang', 'am', 'ans', 'aufs', 'beim', 'im', 'ins', 'vom', 'zum', 'zur',
+  'durchs', 'fürs', 'ums', 'übers', 'unters', 'vors', 'hinters']);
+const AUX_OBJECT_ONLY = new Set(['mich', 'dich', 'ihn', 'sich', 'uns', 'euch', 'einander', 'den', 'einen', 'keinen',
+  'meinen', 'deinen', 'seinen', 'ihren', 'unseren', 'euren', 'diesen', 'jeden', 'jenen', 'welchen']);
+const AUX_PRONOUNS = new Set(['ich', 'du', 'er', 'sie', 'es', 'wir', 'ihr', 'man']);
+const AUX_NP_DET = new Set(['der', 'die', 'das', 'ein', 'eine', 'kein', 'keine', 'mein', 'meine', 'dein', 'deine',
+  'seine', 'ihre', 'unser', 'unsere', 'euer', 'eure', 'diese', 'dieses', 'dieser', 'jede', 'jedes', 'jeder', 'jene',
+  'jenes', 'jener', 'manche', 'manches', 'mancher', 'welche', 'welches', 'welcher', 'alle']);
+const AUX_ANY_DET = new Set([...AUX_NP_DET, ...AUX_OBJECT_ONLY, 'dem', 'des', 'einem', 'einer', 'eines', 'keinem',
+  'keiner', 'keines', 'meinem', 'meiner', 'meines', 'deinem', 'deiner', 'deines', 'seinem', 'seiner', 'seines',
+  'ihrem', 'ihrer', 'ihres', 'unserem', 'unserer', 'unseres', 'eurem', 'eurer', 'eures', 'diesem', 'jedem', 'jenem',
+  'manchem', 'welchem', 'allen', 'aller']);
+
+const npStart = (t: string) => AUX_NP_DET.has(t.toLowerCase());
+
+function inNp(prev: string): boolean {
+  const w = prev.toLowerCase();
+  return AUX_ANY_DET.has(w) || (isLower(first(prev)) && !(w in HABEN_TO_SEIN) &&
+    ['e', 'en', 'em', 'er', 'es'].some(e => w.endsWith(e)));
+}
+
+/** See lookup.py has_object(). */
+export function hasObject(db: Db, seg: string): boolean {
+  const toks = words(seg);
+  let starts = 0;
+  let afterPrep = 0;
+  for (let k = 0; k < toks.length; k++) {
+    const t = toks[k];
+    const w = t.toLowerCase();
+    if (AUX_PREPOSITIONS.has(w)) {
+      afterPrep = 3;
+      continue;
+    }
+    const inside = afterPrep > 0;
+    afterPrep = Math.max(0, afterPrep - 1);
+    if (inside) {
+      continue;
+    }
+    if (AUX_OBJECT_ONLY.has(w)) {
+      return true;
+    }
+    if (AUX_PRONOUNS.has(w) || npStart(t)) {
+      starts += 1;
+    } else if (isUpper(first(t)) && k && !inNp(toks[k - 1])) {
+      starts += 1;
+    } else if (isUpper(first(t)) && !k) {
+      const noun = db.all("SELECT 1 FROM entry WHERE word=? AND pos IN ('noun','name') AND rank<2 LIMIT 1", [t]).length;
+      const lower = db.all('SELECT 1 FROM entry WHERE word=? AND rank=0 LIMIT 1', [t.toLowerCase()]).length;
+      starts += noun && !lower ? 1 : 0;
+    }
+  }
+  return starts >= 2;
+}
 
 export function grammarKey(grammar: string | null, name: string): string | null {
   const m = (grammar ?? '').match(new RegExp(`(?:^|; )${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}: ([^;]+)`, 'u'));
@@ -579,6 +640,32 @@ export function perfektAux(db: Db, lemma: string, participle: string): string | 
   return auxes.size === 1 && (only === 'haben' || only === 'sein') ? only : null;
 }
 
+const seinOnly = (db: Db, lemma: string, participle: string) =>
+  !AUX_SENSE_EXCEPTIONS.has(lemma) && perfektAux(db, lemma, participle) === 'sein';
+
+/** See lookup.py participle_lemmas(). */
+function participleLemmas(db: Db, t: string, last: boolean, afterZu = false): string[] {
+  const a = analyseWord(db, t, new Set(['verb']));
+  if (a && (a[0] === 'participle' || (a[0] === 'ambiguous' && last))) {
+    return a[1];
+  }
+  if (a && a[0] === 'verb' && last && !afterZu) {
+    const own = db.all("SELECT grammar FROM entry WHERE word=? AND pos='verb' AND rank=0", [t])
+      .some(r => grammarKey(r.grammar, 'past participle') === t) ? [t] : [];
+    const b = analyseWord(db, t, new Set(['verb']), false);
+    return uniq([...own, ...(b && (b[0] === 'participle' || b[0] === 'ambiguous') ? b[1] : [])]);
+  }
+  if (a && a[0] === 'finite') {
+    return db.all(
+      'SELECT DISTINCT e.word FROM form f JOIN entry e ON e.id=f.entry_id WHERE f.form=? AND e.rank=0 ' +
+        "AND e.pos='verb' AND ' '||f.tags||' ' LIKE '% participle %' AND ' '||f.tags||' ' LIKE '% past %' " +
+        'ORDER BY e.id',
+      [t],
+    ).map(r => r.word);
+  }
+  return [];
+}
+
 export function auxErrors(db: Db, text: string): [string, string][] {
   const out: [string, string][] = [];
   for (const [seg] of segments(text)) {
@@ -587,21 +674,28 @@ export function auxErrors(db: Db, text: string): [string, string][] {
     if (habs.length !== 1 || toks.some(t => SEIN_FORMS.has(t.toLowerCase()))) {
       continue;
     }
+    const cuts = [...[...seg.matchAll(/,/gu)].map(m => m.index ?? 0), seg.length];
+    const clauseEnds = new Set(cuts.map(c => words(seg.slice(0, c)).length));
     const verbs: string[] = [];
     let ok = true;
-    for (const t of toks) {
-      const a = isLower(first(t)) ? analyseWord(db, t, new Set(['verb'])) : null;
-      if (!a || a[0] !== 'participle') {
+    for (let k = 0; k < toks.length; k++) {
+      const t = toks[k];
+      const lemmas = isLower(first(t))
+        ? participleLemmas(db, t, clauseEnds.has(k + 1), k > 0 && toks[k - 1].toLowerCase() === 'zu')
+        : [];
+      if (!lemmas.length) {
         continue;
       }
-      const auxes = new Set(a[1].map(lemma => perfektAux(db, lemma, t)));
-      if (auxes.size !== 1 || !auxes.has('sein')) {
+      if (!lemmas.every(lemma => seinOnly(db, lemma, t))) {
         ok = false;
         break;
       }
-      verbs.push(a[1][0]);
+      verbs.push(lemmas[0]);
     }
-    if (!ok || !verbs.length) {
+    const keys = new Set([...habs.map(h => h.toLowerCase()),
+      ...toks.filter(t => isLower(first(t)) && participleLemmas(db, t, true).length).map(t => t.toLowerCase())]);
+    const core = seg.split(',').filter(c => words(c).some(w => keys.has(w.toLowerCase()))).join(', ');
+    if (!ok || !verbs.length || hasObject(db, core)) {
       continue;
     }
     const h = habs[0];
@@ -614,7 +708,13 @@ export function auxErrors(db: Db, text: string): [string, string][] {
 }
 
 export function checkLines(db: Db, text: string): string[] {
-  if (!(config(db).checks ?? []).includes('aux')) {
+  const checks = config(db).checks ?? [];
+  for (const c of checks) {
+    if (c in CHECKS_WITHDRAWN) {
+      throw new Error(`pack enables withdrawn check '${c}': ${CHECKS_WITHDRAWN[c]}`);
+    }
+  }
+  if (!checks.includes('aux1')) {
     return [];
   }
   const lines = auxErrors(db, text).map(

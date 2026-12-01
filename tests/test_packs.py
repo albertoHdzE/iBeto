@@ -269,8 +269,10 @@ def _golden_f2_prompts() -> list[str]:
     return list(dict.fromkeys(_golden_v2_prompts() + GOLDEN_F2_EXTRA))
 
 
-# Check "aux" (2026-11-30, IMPLEMENTATION_REPORT.md §22): flagged, skipped (ambiguous verb, mixed participles,
-# a sein form present, haben verbs) and case / punctuation / quoting variants.
+# Check "aux1" (2026-11-30, IMPLEMENTATION_REPORT.md §24; v0 §22 withdrawn): flagged, skipped (ambiguous verb,
+# mixed participles, a sein form present, haben verbs, a possible object) and case / punctuation / quoting variants.
+from ibeto.packs.lookup import HABEN_TO_SEIN, SEIN_FORMS  # noqa: E402
+
 GOLDEN_AUX_EXTRA = [
     "Correct my sentence: Ich habe heute früh aufgewacht.", "Er hat letztes Jahr gestorben.",
     'Is this right? "Gestern habe ich, weil es regnete, zu Hause geblieben."', "Wir haben ihm gefolgt.",
@@ -279,7 +281,20 @@ GOLDEN_AUX_EXTRA = [
     "Ich habe Hunger, weil ich spät aufgewacht bin.", "I have a hat, gone with the wind.",
     "Hat er wirklich gestorben?", "habe ich gestern geblieben", "Bist du gestern gegangen oder hast du gegangen?",
     "Correct my sentence: Ich habe gestern nach Berlin gefahren.",
-]
+    # v1: v0's false verdicts on correct sentences (§23a finding 2) must stay silent
+    "Er hat mich übergangen.", "Das Kind hat nicht gefolgt.", "Er hat das Rennen gelaufen.",
+    "Ich habe mir die Füße wund gelaufen.", "Er hat Peter übergangen.", "Er hat sich verkrochen.",
+    "Ich habe mich erschrocken.", "Misserfolg hat ihn verbittert.", "Er hatte in den letzten Jahren gealtert.",
+    "Er sagte, er habe mit der Linken kokettiert und sei geblieben.",
+    # v1 coverage: separable participle from the form table, participle = finite form at clause end, dative object
+    "Ich habe nach der Party heimgefahren.", "Meine Eltern haben im Sommer verreist.",
+    "Ich habe gestern einem alten Freund begegnet.", "Wie ihr wisst, habe ich in Dortmund aufgewachsen.",
+    "Die Preise haben letztes Jahr stark gestiegen.", "Gestern habe ich früh aufgewacht.",
+    "Der Hund hat entlaufen.", "Die Gefangenen haben entflohen.", "Ich habe versucht zu entkommen.",
+    "Sie hat heute frei und verreist morgen.", "Ich habe in der Stadt Peter begegnet.", "Er hat, als es dunkel wurde, im Wald verschwunden.",
+] + [  # every haben form the check maps, and every sein form that silences it (§23a finding 11)
+    f"{h.capitalize() if k % 2 else h} wir schon gegangen?" for k, h in enumerate(HABEN_TO_SEIN)
+] + [f"Ich habe gestern gegangen, {s_}." for s_ in sorted(SEIN_FORMS)]
 
 
 def _golden_aux_prompts() -> list[str]:
@@ -295,7 +310,7 @@ def test_golden_for_mobile_port():
     gj2, gp2 = GOLDEN_DIR / "pack_golden_v2.json", GOLDEN_DIR / "pack_golden_v2.sqlite"
     gj3, gp3 = GOLDEN_DIR / "pack_golden_v3.json", GOLDEN_DIR / "pack_golden_v3.sqlite"
     gj2f, gp2f = GOLDEN_DIR / "pack_golden_v2f2.json", GOLDEN_DIR / "pack_golden_v2f2.sqlite"
-    gj2fa, gp2fa = GOLDEN_DIR / "pack_golden_v2f2aux.json", GOLDEN_DIR / "pack_golden_v2f2aux.sqlite"
+    gj2fa, gp2fa = GOLDEN_DIR / "pack_golden_v2f2aux1.json", GOLDEN_DIR / "pack_golden_v2f2aux1.sqlite"
     prompts = _golden_prompts()
     if os.environ.get("IBETO_PACK"):
         real = Path(os.environ["IBETO_PACK"]).expanduser()
@@ -304,7 +319,7 @@ def test_golden_for_mobile_port():
         prompts = _golden_prompts()
         _extract(real, gp, list(dict.fromkeys(_golden_v3_prompts() + GOLDEN_F2_EXTRA + GOLDEN_AUX_EXTRA)))
         for dst, version, facts, checks in ((gp2, 2, None, None), (gp3, 3, None, None), (gp2f, 2, 2, None),
-                                            (gp2fa, 2, 2, "aux")):
+                                            (gp2fa, 2, 2, "aux1")):
             dst.unlink(missing_ok=True)            # migrate never overwrites
             migrate(gp, dst, version, facts, checks)
             c = sqlite3.connect(dst)           # the source hash differs per extraction; keep bytes stable
@@ -316,7 +331,7 @@ def test_golden_for_mobile_port():
     golden2fa = {"prompts": [{"text": p, "grounding": grounding(con2fa, p)} for p in _golden_aux_prompts()]}
     if os.environ.get("IBETO_REGEN_GOLDEN"):
         gj2fa.write_text(json.dumps(golden2fa, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    assert json.loads(con2fa.execute("SELECT value FROM meta WHERE key='grounding'").fetchone()[0])["checks"] == ["aux"]
+    assert json.loads(con2fa.execute("SELECT value FROM meta WHERE key='grounding'").fetchone()[0])["checks"] == ["aux1"]
     assert json.loads(gj2fa.read_text(encoding="utf-8")) == golden2fa, \
         "aux-check grounding changed: regenerate the golden (see comment) and update mobile/src/pack.ts"
     con2f = open_pack(str(gp2f))
@@ -545,7 +560,9 @@ def test_facts_style_2_contrast_and_no_notes():
 
 def test_facts_style_needs_a_known_value():
     from ibeto.packs.build import grounding_config
-    assert grounding_config("de", 2, 2, "aux") == grounding_config("de", 2, 2) | {"checks": ["aux"]}
+    assert grounding_config("de", 2, 2, "aux1") == grounding_config("de", 2, 2) | {"checks": ["aux1"]}
+    with pytest.raises(ValueError):
+        grounding_config("de", 2, 2, "aux")                 # v0, withdrawn (§23a)
     with pytest.raises(ValueError):
         grounding_config("de", 2, 2, "nope")
     assert grounding_config("de", 2, None) == grounding_config("de", 2, 1) == grounding_config("de", 2)
@@ -555,21 +572,49 @@ def test_facts_style_needs_a_known_value():
 
 
 def test_aux_check_flags_only_haben_with_sein_only_verbs():
-    """§22 v0: flagged and corrected; everything uncertain is left alone; packs without the check unchanged."""
-    from ibeto.packs.lookup import aux_errors, grounding
-    fa = open_pack(str(GOLDEN_DIR / "pack_golden_v2f2aux.sqlite"))
+    """§24 v1: flagged and corrected; everything uncertain is left alone; packs without the check unchanged;
+    a pack naming the withdrawn v0 check is refused."""
+    from ibeto.packs.lookup import aux_errors, check_lines, grounding
+    fa = open_pack(str(GOLDEN_DIR / "pack_golden_v2f2aux1.sqlite"))
     f2 = open_pack(str(GOLDEN_DIR / "pack_golden_v2f2.sqlite"))
     assert aux_errors(fa, "Correct my sentence: Ich habe heute früh aufgewacht.") == [("aufwachen", "Ich bin heute früh aufgewacht")]
     assert aux_errors(fa, "Sie hatten schon gegangen.") == [("gehen", "Sie waren schon gegangen")]
     assert aux_errors(fa, "Hat er wirklich gestorben?") == [("sterben", "Ist er wirklich gestorben")]
-    for ok in ("Ich habe gestern nach Berlin gefahren.",          # haben or sein: v0 gives no verdict
+    # v1 coverage (v0 missed all three)
+    assert aux_errors(fa, "Ich habe nach der Party heimgefahren.") == [("heimfahren", "Ich bin nach der Party heimgefahren")]
+    assert aux_errors(fa, "Meine Eltern haben im Sommer verreist.") == [("verreisen", "Meine Eltern sind im Sommer verreist")]
+    assert aux_errors(fa, "Wie ihr wisst, habe ich in Dortmund aufgewachsen.")[0][0] == "aufwachsen"
+    for ok in ("Ich habe gestern nach Berlin gefahren.",          # haben or sein: no verdict
                "Ich habe gegessen und dann nach Hause gegangen.",  # mixed participles
                "Ich habe Hunger, weil ich spät aufgewacht bin.",   # a sein form present
-               "Ich habe ein Buch gekauft.", "Hast du gut geschlafen?", "I have a hat, gone with the wind."):
+               "Ich habe ein Buch gekauft.", "Hast du gut geschlafen?", "I have a hat, gone with the wind.",
+               # v0's false verdicts (§23a finding 2, and the §24 development corpus)
+               "Er hat mich übergangen.", "Das Kind hat nicht gefolgt.", "Er hat das Rennen gelaufen.",
+               "Ich habe mir die Füße wund gelaufen.", "Er hat Peter übergangen.", "Ich habe mich erschrocken.",
+               "Misserfolg hat ihn verbittert.", "Er hatte in den letzten Jahren gealtert.",
+               "Er sagte, er habe mit der Linken kokettiert und sei geblieben.",
+               "Sie hat heute frei und verreist morgen."):           # verreist is finite here, not at clause end
         assert aux_errors(fa, ok) == [], ok
     g = grounding(fa, "Er hat letztes Jahr gestorben.")
     assert g.endswith("Correct sentence: Er ist letztes Jahr gestorben. Tell the learner this result first, "
                       "then explain it simply in at most two sentences.")
     assert "Checked by iBeto" not in grounding(f2, "Er hat letztes Jahr gestorben.")
     flagged = [p for p in _golden_aux_prompts() if "Checked by iBeto" in grounding(fa, p)]
-    assert 6 <= len(flagged) <= 12, flagged
+    assert 12 <= len(flagged) <= 30, flagged
+    # every haben form is mapped and every sein form silences the check
+    assert all(aux_errors(fa, f"{h} wir schon gegangen?") for h in HABEN_TO_SEIN)
+    assert not any(aux_errors(fa, f"Ich habe gestern gegangen, {x}.") for x in SEIN_FORMS)
+    # the withdrawn v0 check is refused, not run with v1 code
+    import json as _json
+    import sqlite3 as _sq
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        dst = Path(d) / "v0.sqlite"
+        dst.write_bytes((GOLDEN_DIR / "pack_golden_v2f2aux1.sqlite").read_bytes())
+        c = _sq.connect(dst)
+        cfg = _json.loads(c.execute("SELECT value FROM meta WHERE key='grounding'").fetchone()[0]) | {"checks": ["aux"]}
+        c.execute("UPDATE meta SET value=? WHERE key='grounding'", (_json.dumps(cfg),))
+        c.commit()
+        c.close()
+        with pytest.raises(ValueError, match="withdrawn"):
+            check_lines(open_pack(str(dst)), "Er hat letztes Jahr gestorben.")

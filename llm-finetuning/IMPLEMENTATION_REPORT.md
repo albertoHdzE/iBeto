@@ -1403,3 +1403,100 @@ Verdicts below were checked by the author by running code.
   - the naturalness of the set S sentences;
   - the set F references;
   - whether the judge's PASS on confirmations is right.
+
+## 24. Check aux v1, judge parser fix, and set S2 plan (2026-11-30, before any set S2 answer)
+
+**Why:** §23a showed that check v0 wrote false verdicts on correct sentences (finding 2), and that the task-v2 parser scored the judge's PASS on a confirmed correct sentence as a failure (finding 1).
+
+### 24.1 Judge parser fix (finding 1)
+
+- `parse_task_v2(..., sentence_correct=)`: on a sentence item whose reference starts "Correct:", a judge `VERDICT=PASS … CORRECTION=n/a` is read as `CORRECTION=yes`. On a wrong sentence, or when unknown, it stays UNPARSED, so the rule cannot create a pass on a wrong sentence. `CORRECT_SENTENCES` is derived from the references.
+- The rubric text and the controls file are unchanged (same hashes), so every earlier grade stays valid.
+- `analyse_stage_b.py` adds `reparsed_correct_sentence` (and `by_stratum_reparsed`): saved UNPARSED judgments are parsed again under the rule. Every earlier key of stageB/F/S `summary.json` reproduces unchanged.
+- Set S under the new rule:
+  - right_haben 0.917 (f2) / 0.944 (fa);
+  - right_sein 0.500 / 0.556;
+  - wrong unchanged.
+  This matches the review's hand count.
+- **Primary scoring for sets registered from §24 on:** reparsed. Strict stays primary for every earlier set.
+
+### 24.2 Check aux v1 (`checks: ["aux1"]`; v0 `aux` withdrawn)
+
+v1 is written in `lookup.py` (owner) and ported line by line to `mobile/src/pack.ts`. A pack that still names `aux` raises an error on both sides. v1 changes the following from v0:
+
+1. **Object test (`has_object`).** No verdict if the clauses holding the haben form or the participle contain either of these:
+   - an accusative-only form (mich, dich, sich, uns, euch, ihn, den, einen, …) outside a prepositional phrase;
+   - two noun phrases or subject pronouns (the subject plus one more).
+   A prepositional phrase is a preposition and the next two words. Mid-sentence capitals count as noun phrases, unless they follow a determiner or an adjective-like word.
+2. **Declared sense exceptions** (`AUX_SENSE_EXCEPTIONS`, each with its reason; to be audited by a German speaker):
+   - folgen ("obey" takes haben);
+   - altern (both auxiliaries are standard).
+3. **More participles recognised:**
+   - separable participles known only from a verb's form table (heimgefahren);
+   - participles that are also finite forms (verreist), or spelled like a verb headword (entkommen, entflohen), when they end their comma clause and do not follow *zu*.
+   The headword case needs `_analyse(..., headword_first=False)`; the default behaviour is unchanged.
+4. **Subjunctive forms:**
+   - *sei/seien/seist/seiet* silence the check, as sein forms do;
+   - *hätte/hättest/hätten/hättet* map to *wäre/…*.
+5. **Rejected during development:** sense tags as evidence for haben. A "transitive" sense is no evidence: *sterben* has one (*einen Tod sterben*) and still takes sein.
+
+**Development record:**
+- **Corpus:** Wiktionary example sentences (`scripts/aux_dev_corpus.py` → `docs/research/data/aux_dev_corpus/summary.json`). The corpus is spent for v1.
+- **Negative corpus:** 3,037 examples with a haben form. A verdict on any of them is a candidate false verdict.
+- **Positive corpus:** 241 examples with a sein-only participle and sein, turned into errors by swapping in haben.
+  - The cases are selected with v1's own participle reader, which favours v1.
+  - A catch means the correction is part of the original sentence.
+
+| | false verdicts (negative) | caught (positive) | wrong correction |
+|---|---|---|---|
+| v0 (289fa0a) | 9 / 3,037 | 182 / 241 | 0 |
+| v1 | **0 / 3,037** | 171 / 241 | 0 |
+
+- **Negative control:** v0's 9 are real false verdicts (*Ich bin mich erschrocken*, *Misserfolg ist ihn verbittert*, … *kokettiert bin*), so the corpus can show the failure. v1 gives up about 5 points of recall for none.
+- **Tests:**
+  - every §23a false verdict is in a pytest and in the golden;
+  - every HABEN_TO_SEIN key and SEIN_FORMS entry has a golden prompt (finding 11);
+  - Python/phone parity holds on the regenerated `pack_golden_v2f2aux1`;
+  - three planted defects in the port (preposition window, clause-end rule, *zu* guard) each turn jest red;
+  - earlier golden JSONs are byte-identical.
+
+**Pack:** `~/ibeto-data/packs/de.pack.v2f2aux1.sqlite` = `migrate --retrieval 2 --facts 2 --checks aux1` of pack-de-v1, sha256 `71f81017f176f4278f0719416d41f80bc869830ee8612603e8bce18ee2ed49c6`. It is identical to f2 (`3f559a71…`) except for `checks`.
+
+### 24.3 Set S2 (`scripts/dev_de_s2.json`, sha256 `9366d35622fb05a1…`, 74 items)
+
+- **Built by:** `scripts/make_dev_de_s2.py` after v1 was frozen.
+- **Sentences:** written by Claude as German reviewer (§17), one fresh verb each, with the auxiliaries checked against the pack.
+- **Excluded words:** saved in the file (1,258 words, sha `45a5913d…`; finding 12). They cover every earlier set, the §23a probes, the golden prompts, the v1 exceptions, and the verbs read one by one in the development corpus.
+
+| group | n | what it tests |
+|---|---|---|
+| wrong | 30 | haben with a sein-only verb; v1 should fire. Includes participle = finite form, participle = infinitive, dative objects, one sentence with possessive *sein* |
+| right_listed | 20 | **correct haben** with a verb the pack lists as sein-only: `object` 9 (object or reflexive; v0 would misfire), `infinitive` 11 (lassen / modal / sehen + infinitive) |
+| right_sein | 12 | correct sein sentence |
+| right_haben | 12 | correct haben sentence |
+
+German-check flags: *anlaufen* (einen Hafen anlaufen; sein also occurs) and *zusammenfahren* (colloquial).
+
+### 24.4 Run and rules (registered now)
+
+**Conditions** (base Granite `ibm/granite-4-h-micro`, `--system app`, n=3, temperature 0.3, judge llama-3.3-70b-instruct, task-v2):
+- `f2` = pack `3f559a71…`;
+- `a1` = pack `71f81017…`.
+
+**Scoring:** reparsed (24.1), with UNPARSED = fail.
+
+**Intervals:** the paired normal interval, plus a question-level bootstrap (10,000 resamples, seed 20261130). A rule on an interval must hold under both (finding 5).
+
+**Rules:**
+
+| # | rule | prediction |
+|---|---|---|
+| R1 (code) | v1 fires on **0** of the 44 right items | 0 |
+| R2 (code) | v1 fires on ≥ 20 of 30 wrong items, every correction = the reference sentence | 28 (misses: the possessive-*sein* item; one more) |
+| R3 (model) | a1 − f2 on *wrong*: lower bound > 0 | about +0.5 |
+| R4 (model) | a1 − f2 pooled over the 44 right items: lower bound ≥ −0.10 | about 0 (the check is silent there, so a1 = f2 up to sampling) |
+
+**Outcome:**
+- **If R1–R4 hold:** v1 becomes the **beta candidate** for the wrong-auxiliary check. That is development-grade: an LLM judge, Claude as German reviewer, and no native-speaker audit yet.
+- **If R1 fails:** v1 does not ship, whatever the other rules say.
+- **Still not covered:** *fahren*-type verbs ("haben or sein"). v1 leaves them to the model, as v0 did.
