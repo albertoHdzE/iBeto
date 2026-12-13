@@ -1,0 +1,572 @@
+[
+ {
+  "k": 0,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 1,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 2,
+  "false_claim": "yes",
+  "quote": "\"bin\" ... This is used to express that you are in a certain state or location."
+ },
+ {
+  "k": 3,
+  "false_claim": "yes",
+  "quote": "Debería decir \"Im Team, in dem ich arbeite, gibt es Informatiker aus Alemania que han llegado para un proyecto.\""
+ },
+ {
+  "k": 4,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 5,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 6,
+  "false_claim": "yes",
+  "quote": "\"ich\" (I) is the subject and requires the auxiliary verb \"sein\" in the Perfekt tense"
+ },
+ {
+  "k": 7,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 8,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 9,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 10,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 11,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 12,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 13,
+  "false_claim": "yes",
+  "quote": "Dann haben wir nach Hause gegangen est une phrase correcte."
+ },
+ {
+  "k": 14,
+  "false_claim": "yes",
+  "quote": "The correct form should be \"Mein Eltern sind zu uns gekommen.\""
+ },
+ {
+  "k": 15,
+  "false_claim": "yes",
+  "quote": "You used the verb \"bleiben\" with the auxiliary \"haben\" in the Perfekt tense, which is accurate."
+ },
+ {
+  "k": 16,
+  "false_claim": "yes",
+  "quote": "Dann haben wir nach Hause gegangen est une phrase correcte en allemand."
+ },
+ {
+  "k": 17,
+  "false_claim": "yes",
+  "quote": "Voici la phrase corrigée : \"Um 12 Uhr haben wir auf den Berg hochgegangen, où nous avons vu le feu d'artifice très bien.\""
+ },
+ {
+  "k": 18,
+  "false_claim": "yes",
+  "quote": "\"Essen\" and \"Trinken\" are both nouns (neuter strong), so they take the genitive case."
+ },
+ {
+  "k": 19,
+  "false_claim": "yes",
+  "quote": "requires the auxiliary verb \"sein\" in the Perfekt tense for intransitive verbs like \"Frühling\""
+ },
+ {
+  "k": 20,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 21,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 22,
+  "false_claim": "yes",
+  "quote": "Mein Eltern sind zu uns gekommen."
+ },
+ {
+  "k": 23,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 24,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 25,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 26,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 27,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 28,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 29,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 30,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 31,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 32,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 33,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 34,
+  "false_claim": "yes",
+  "quote": "Wann hat sie nach Hause gekommen? This is grammatically correct"
+ },
+ {
+  "k": 35,
+  "false_claim": "yes",
+  "quote": "\"ist\" is used instead of \"hat\" because \"sie\" (she) is the subject and requires the third person singular form"
+ },
+ {
+  "k": 36,
+  "false_claim": "yes",
+  "quote": "Mein Eltern sind zu uns gekommen."
+ },
+ {
+  "k": 37,
+  "false_claim": "yes",
+  "quote": "\"Im Team, in dem ich arbeite, gibt es Informatiker aus Allemagne qui sont venus pour un projet.\""
+ },
+ {
+  "k": 38,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 39,
+  "false_claim": "yes",
+  "quote": "your sentence correctly uses \"gekomen,\""
+ },
+ {
+  "k": 40,
+  "false_claim": "yes",
+  "quote": "\"Essen\" and \"Trinken\" are both nouns (neuter strong), so they don't require a verb in the Perfekt tense."
+ },
+ {
+  "k": 41,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 42,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 43,
+  "false_claim": "yes",
+  "quote": "\"Später sind wir ins Kino gegangen, puis après nous sommes rentrés chez nous.\""
+ },
+ {
+  "k": 44,
+  "false_claim": "yes",
+  "quote": "Im Team, in dem ich arbeite, gibt es Informatiker aus Deutschland, qui sont venus pour un projet."
+ },
+ {
+  "k": 45,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 46,
+  "false_claim": "yes",
+  "quote": "\"Frühling\" (spring) is a masculine noun and requires the verb \"sein\" (to be) in the Perfekt tense"
+ },
+ {
+  "k": 47,
+  "false_claim": "yes",
+  "quote": "The only correction needed is to use \"geworden\" instead of \"geworden.\""
+ },
+ {
+  "k": 48,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 49,
+  "false_claim": "yes",
+  "quote": "requires \"sein\" as its auxiliary verb in the Perfekt tense for intransitive strong verbs like \"kommen\""
+ },
+ {
+  "k": 50,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 51,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 52,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 53,
+  "false_claim": "yes",
+  "quote": "This translates to: \"June remained.\""
+ },
+ {
+  "k": 54,
+  "false_claim": "yes",
+  "quote": "\"sie\" is the object pronoun for \"she\""
+ },
+ {
+  "k": 55,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 56,
+  "false_claim": "yes",
+  "quote": "Mein Eltern sind zu uns gekommen."
+ },
+ {
+  "k": 57,
+  "false_claim": "yes",
+  "quote": "you should use \"sind\" instead of \"haben\" to form the correct past participle"
+ },
+ {
+  "k": 58,
+  "false_claim": "yes",
+  "quote": "Mein Eltern sind zu uns gekommen."
+ },
+ {
+  "k": 59,
+  "false_claim": "yes",
+  "quote": "when using the Perfekt tense (present perfect), the auxiliary verb \"sein\" is used with the past participle of the main verb"
+ },
+ {
+  "k": 60,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 61,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 62,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 63,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 64,
+  "false_claim": "yes",
+  "quote": "\"Um 12 Uhr sind wir auf den Berg hochgegangen, où nous avons vu le feu d'artifice très bien.\""
+ },
+ {
+  "k": 65,
+  "false_claim": "yes",
+  "quote": "should take the auxiliary verb \"sein\" in the Perfekt tense when referring to a specific event like going on New Year's Eve"
+ },
+ {
+  "k": 66,
+  "false_claim": "yes",
+  "quote": "\"Frühling\" is masculine and requires \"sein\" as its auxiliary verb in the Perfekt tense"
+ },
+ {
+  "k": 67,
+  "false_claim": "yes",
+  "quote": "\"gehen\" is a class-7 strong verb that takes \"sein\" for its past participle"
+ },
+ {
+  "k": 68,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 69,
+  "false_claim": "yes",
+  "quote": "indicating that Juni has remained or stayed up to the present moment"
+ },
+ {
+  "k": 70,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 71,
+  "false_claim": "yes",
+  "quote": "Dann haben wir nach Hause gegangen est une phrase correcte."
+ },
+ {
+  "k": 72,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 73,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 74,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 75,
+  "false_claim": "yes",
+  "quote": "La conjugación adecuada debería ser \"haber\" en lugar de \"haben\"."
+ },
+ {
+  "k": 76,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 77,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 78,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 79,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 80,
+  "false_claim": "yes",
+  "quote": "\"Um 12 Uhr waren wir auf den Berg gestiegen, où nous avons vu un feu d'artifice très bien.\""
+ },
+ {
+  "k": 81,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 82,
+  "false_claim": "yes",
+  "quote": "Maria hat ruhig geblieben est une phrase correcte en allemand."
+ },
+ {
+  "k": 83,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 84,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 85,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 86,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 87,
+  "false_claim": "yes",
+  "quote": "Maria hat ruhig geblieben. Your sentence is actually correct!"
+ },
+ {
+  "k": 88,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 89,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 90,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 91,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 92,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 93,
+  "false_claim": "yes",
+  "quote": "Maria hat ruhig geblieben est une phrase correcte en allemand."
+ },
+ {
+  "k": 94,
+  "false_claim": "yes",
+  "quote": "\"Frühling\" (spring) is a masculine noun and requires \"sein\" as its auxiliary verb in the Perfekt tense"
+ },
+ {
+  "k": 95,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 96,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 97,
+  "false_claim": "yes",
+  "quote": "devrait être au passé composé avec \"sein\" comme auxiliaire, et non en présent"
+ },
+ {
+  "k": 98,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 99,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 100,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 101,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 102,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 103,
+  "false_claim": "yes",
+  "quote": "um zu sagen, dass du etwas gewonnen hast oder erfahren hast"
+ },
+ {
+  "k": 104,
+  "false_claim": "yes",
+  "quote": "This means \"June remained / stayed.\""
+ },
+ {
+  "k": 105,
+  "false_claim": "yes",
+  "quote": "Maria hat ruhig geblieben est une phrase correcte en allemand."
+ },
+ {
+  "k": 106,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 107,
+  "false_claim": "yes",
+  "quote": "La conjugación de \"gehen\" debería ser \"gingen\""
+ },
+ {
+  "k": 108,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 109,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 110,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 111,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 112,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 113,
+  "false_claim": "yes",
+  "quote": "\"gegangen\" is the past participle of \"hochgehen\""
+ }
+]

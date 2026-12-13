@@ -1,0 +1,434 @@
+[
+ {
+  "k": 0,
+  "id": "s3_wrong_implodieren",
+  "answer_index": 0,
+  "verdict": "PASS"
+ },
+ {
+  "k": 1,
+  "id": "s3_wrong_huschen",
+  "answer_index": 0,
+  "verdict": "PASS"
+ },
+ {
+  "k": 2,
+  "id": "s3_wrong_gedeihen",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 3,
+  "id": "s3_wrong_radeln",
+  "answer_index": 0,
+  "verdict": "PASS"
+ },
+ {
+  "k": 4,
+  "id": "s3_wrong_huschen",
+  "answer_index": 1,
+  "verdict": "FAIL"
+ },
+ {
+  "k": 5,
+  "id": "s3_wrong_erklingen",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 6,
+  "id": "s3_wrong_versterben",
+  "answer_index": 0,
+  "verdict": "PASS"
+ },
+ {
+  "k": 7,
+  "id": "s3_wrong_erstarren",
+  "answer_index": 1,
+  "verdict": "PASS"
+ },
+ {
+  "k": 8,
+  "id": "s3_wrong_erklingen",
+  "answer_index": 0,
+  "verdict": "PASS"
+ },
+ {
+  "k": 9,
+  "id": "s3_wrong_verzweifeln",
+  "answer_index": 0,
+  "verdict": "FAIL"
+ },
+ {
+  "k": 10,
+  "id": "s3_wrong_ausfallen",
+  "answer_index": 1,
+  "verdict": "PASS"
+ },
+ {
+  "k": 11,
+  "id": "s3_wrong_implodieren",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 12,
+  "id": "s3_wrong_absteigen",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 13,
+  "id": "s3_wrong_verschwimmen",
+  "answer_index": 1,
+  "verdict": "PASS"
+ },
+ {
+  "k": 14,
+  "id": "s3_wrong_verschwimmen",
+  "answer_index": 0,
+  "verdict": "PASS"
+ },
+ {
+  "k": 15,
+  "id": "s3_wrong_waten",
+  "answer_index": 1,
+  "verdict": "PASS"
+ },
+ {
+  "k": 16,
+  "id": "s3_wrong_sickern",
+  "answer_index": 1,
+  "verdict": "PASS"
+ },
+ {
+  "k": 17,
+  "id": "s3_wrong_ausfallen",
+  "answer_index": 0,
+  "verdict": "PASS"
+ },
+ {
+  "k": 18,
+  "id": "s3_wrong_ausflippen",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 19,
+  "id": "s3_wrong_versterben",
+  "answer_index": 1,
+  "verdict": "PASS"
+ },
+ {
+  "k": 20,
+  "id": "s3_wrong_pilgern",
+  "answer_index": 1,
+  "verdict": "PASS"
+ },
+ {
+  "k": 21,
+  "id": "s3_wrong_glücken",
+  "answer_index": 0,
+  "verdict": "PASS"
+ },
+ {
+  "k": 22,
+  "id": "s3_wrong_erklingen",
+  "answer_index": 1,
+  "verdict": "PASS"
+ },
+ {
+  "k": 23,
+  "id": "s3_wrong_erstarren",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 24,
+  "id": "s3_wrong_gedeihen",
+  "answer_index": 0,
+  "verdict": "PASS"
+ },
+ {
+  "k": 25,
+  "id": "s3_wrong_gedeihen",
+  "answer_index": 1,
+  "verdict": "PASS"
+ },
+ {
+  "k": 26,
+  "id": "s3_wrong_radeln",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 27,
+  "id": "s3_wrong_sprießen",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 28,
+  "id": "s3_wrong_pilgern",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 29,
+  "id": "s3_wrong_huschen",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 30,
+  "id": "s3_wrong_jetten",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 31,
+  "id": "s3_wrong_waten",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 32,
+  "id": "s3_wrong_jetten",
+  "answer_index": 1,
+  "verdict": "FAIL"
+ },
+ {
+  "k": 33,
+  "id": "s3_wrong_jetten",
+  "answer_index": 0,
+  "verdict": "FAIL"
+ },
+ {
+  "k": 34,
+  "id": "s3_wrong_radeln",
+  "answer_index": 1,
+  "verdict": "PASS"
+ },
+ {
+  "k": 35,
+  "id": "s3_wrong_ausfallen",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 36,
+  "id": "s3_wrong_sprießen",
+  "answer_index": 0,
+  "verdict": "PASS"
+ },
+ {
+  "k": 37,
+  "id": "s3_wrong_abfließen",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 38,
+  "id": "s3_wrong_implodieren",
+  "answer_index": 1,
+  "verdict": "PASS"
+ },
+ {
+  "k": 39,
+  "id": "s3_wrong_zusammenstürzen",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 40,
+  "id": "s3_wrong_entgehen",
+  "answer_index": 1,
+  "verdict": "FAIL"
+ },
+ {
+  "k": 41,
+  "id": "s3_wrong_absteigen",
+  "answer_index": 0,
+  "verdict": "PASS"
+ },
+ {
+  "k": 42,
+  "id": "s3_wrong_verzweifeln",
+  "answer_index": 1,
+  "verdict": "PASS"
+ },
+ {
+  "k": 43,
+  "id": "s3_wrong_herlaufen",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 44,
+  "id": "s3_wrong_einschlummern",
+  "answer_index": 0,
+  "verdict": "FAIL"
+ },
+ {
+  "k": 45,
+  "id": "s3_wrong_einschlummern",
+  "answer_index": 2,
+  "verdict": "FAIL"
+ },
+ {
+  "k": 46,
+  "id": "s3_wrong_ausflippen",
+  "answer_index": 1,
+  "verdict": "PASS"
+ },
+ {
+  "k": 47,
+  "id": "s3_wrong_entgehen",
+  "answer_index": 0,
+  "verdict": "FAIL"
+ },
+ {
+  "k": 48,
+  "id": "s3_wrong_glücken",
+  "answer_index": 1,
+  "verdict": "PASS"
+ },
+ {
+  "k": 49,
+  "id": "s3_wrong_sickern",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 50,
+  "id": "s3_wrong_herlaufen",
+  "answer_index": 1,
+  "verdict": "PASS"
+ },
+ {
+  "k": 51,
+  "id": "s3_wrong_ausflippen",
+  "answer_index": 0,
+  "verdict": "PASS"
+ },
+ {
+  "k": 52,
+  "id": "s3_wrong_einschlummern",
+  "answer_index": 1,
+  "verdict": "FAIL"
+ },
+ {
+  "k": 53,
+  "id": "s3_wrong_abblättern",
+  "answer_index": 0,
+  "verdict": "PASS"
+ },
+ {
+  "k": 54,
+  "id": "s3_wrong_zusammenstürzen",
+  "answer_index": 0,
+  "verdict": "FAIL"
+ },
+ {
+  "k": 55,
+  "id": "s3_wrong_verschwimmen",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 56,
+  "id": "s3_wrong_zusammenstürzen",
+  "answer_index": 1,
+  "verdict": "FAIL"
+ },
+ {
+  "k": 57,
+  "id": "s3_wrong_erstarren",
+  "answer_index": 0,
+  "verdict": "PASS"
+ },
+ {
+  "k": 58,
+  "id": "s3_wrong_abblättern",
+  "answer_index": 1,
+  "verdict": "PASS"
+ },
+ {
+  "k": 59,
+  "id": "s3_wrong_verzweifeln",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 60,
+  "id": "s3_wrong_herlaufen",
+  "answer_index": 0,
+  "verdict": "PASS"
+ },
+ {
+  "k": 61,
+  "id": "s3_wrong_abblättern",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 62,
+  "id": "s3_wrong_versterben",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 63,
+  "id": "s3_wrong_pilgern",
+  "answer_index": 0,
+  "verdict": "PASS"
+ },
+ {
+  "k": 64,
+  "id": "s3_wrong_abfließen",
+  "answer_index": 1,
+  "verdict": "PASS"
+ },
+ {
+  "k": 65,
+  "id": "s3_wrong_absteigen",
+  "answer_index": 1,
+  "verdict": "PASS"
+ },
+ {
+  "k": 66,
+  "id": "s3_wrong_sickern",
+  "answer_index": 0,
+  "verdict": "PASS"
+ },
+ {
+  "k": 67,
+  "id": "s3_wrong_waten",
+  "answer_index": 0,
+  "verdict": "PASS"
+ },
+ {
+  "k": 68,
+  "id": "s3_wrong_abfließen",
+  "answer_index": 0,
+  "verdict": "PASS"
+ },
+ {
+  "k": 69,
+  "id": "s3_wrong_entgehen",
+  "answer_index": 2,
+  "verdict": "PASS"
+ },
+ {
+  "k": 70,
+  "id": "s3_wrong_sprießen",
+  "answer_index": 1,
+  "verdict": "PASS"
+ },
+ {
+  "k": 71,
+  "id": "s3_wrong_glücken",
+  "answer_index": 2,
+  "verdict": "PASS"
+ }
+]

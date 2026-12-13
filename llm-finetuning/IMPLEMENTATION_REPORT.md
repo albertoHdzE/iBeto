@@ -1793,3 +1793,58 @@ v3 gives **the same verdicts as v2** (same `aux_errors` decisions, same correcte
 - If C1, C2, M1, M2, M3 and M4 hold, v3 replaces v2 as the beta candidate, after an independent review.
 - If M3 fails and the rest hold, the instruction does not help: the next step is a check-supplied reason or no model text at all for the verdict.
 - If M2 fails, the new instruction loses corrections and is reverted.
+
+### 26.4 Set S4 results (2026-12-13, after the §26.3 commit 9ea2692)
+
+**Runs.**
+- f2 and a3 ran from 9ea2692. a2 ran from `s4-a2-baseline` (d073853, v2's `lookup.py`). All three are `git_dirty: false`.
+- Judge controls 21/21 on each. Script: `docs/research/data/stageS4/run_s4.sh`, strictly sequential.
+- Artefacts are in `docs/research/data/stageS4/`: `code_rules.json`, three generation files, three task-v2 files, `summary.json`, and `labels/` (brief, inputs, keys, labels).
+
+**Code rules** (`aux_code_rules.py --corpus`, a3 pack):
+
+| rule | result | registered | prediction |
+|---|---|---|---|
+| C1 false verdicts | **0 / 11572** right sentences; **1 / 11572** reached the clause reader | 0 | 0 hits; 20–150 reach ✗ |
+| C2 corrections | 23 / 23 equal TH1 | all | ✓ |
+| C2 recall (no bar) | 23 / 68 = 0.338, Wilson 95% [0.237, 0.457] | — | 25–60% ✓ |
+| C3 real (no rule) | 1 / 18 (*Wann hat sie nach Hause gekommen?*) | — | 2–6 ✗ |
+
+- **Reading C1:** correct learner German almost never pairs haben with a sein-only participle. Real text therefore does not stress-test the clause reader (only 1 sentence reached it). What C1 does give is the rate that matters for deployment: 0 false verdicts in 11,572 real sentences, rule-of-three 95% upper bound about 0.026%. The reader's own false-verdict evidence is still S3's 0/17 (F3).
+- **Reading C3:** the 17 real errors v3 misses are refused by design:
+  - not a Perfekt error: *habe 17 Jahre alt*, *habe voller Zuversicht*, *hat bereits 23*;
+  - two haben forms in the segment;
+  - haben-or-sein verbs (*fahren*, *reisen* with a destination);
+  - a time phrase (*zwei Tage*);
+  - a bare predicate noun (*Du hast Vater geworden*);
+  - an unread phrase (*als Denkmal*).
+
+**Model rules** (dev_de_s4.json; reparsed scoring; normal interval, then bootstrap with seed 20261213):
+
+| rule | contrast | f2 / a2 → a3 | B − A | 95% normal | bootstrap | bar | result |
+|---|---|---|---|---|---|---|---|
+| M1 | a3 − f2, wrong (60) | 0.061 → 0.300 | +0.239 | [+0.135, +0.343] | [+0.133, +0.344] | lower > 0 | **PASS** |
+| M2 | a3 − a2, wrong (60) | 0.283 → 0.300 | +0.017 | [−0.042, +0.076] | [−0.039, +0.078] | lower > −0.15 | **PASS** |
+| M3 | a3 − a2, false-claim share, fired wrong (19) | 0.439 → 0.368 | −0.070 | [−0.247, +0.107] | [−0.246, +0.088] | upper < 0 | **FAIL** |
+| M4 | a3 − f2, right_haben (40) | 0.458 → 0.500 | +0.042 | [−0.055, +0.139] | [−0.050, +0.142] | lower > −0.10 | **PASS** |
+
+- **Fired wrong items:** 19 of 60 (prediction 15–35 ✓). M1 is below its prediction (+0.25 to +0.55) because recall is 19/60.
+- **M3 labeller:** a fresh Claude instance with brief sha256 `1168640b…`. It passed calibration on S3:
+  - it flagged all three named examples;
+  - it found 17 false-claim answers among the 61 S3 answers the judge passed (bar 14);
+  - all 26 of its "yes" quotes were read by the author and each states something false.
+  - A first labeller was stopped before it finished: its brief quoted two calibration targets as examples. The brief was rewritten without them.
+- **M3 context (no rule):**
+  - Among answers the judge passed, false claims were a2 15/42 and a3 10/43.
+  - Median answer length on fired items was a2 268 and a3 253 characters (f2 223).
+  - Judge passes on fired items, strict scoring: f2 4/57, a2 42/57, a3 43/57.
+  - The model ignores "do not add any other grammar rule or reason". It still writes reasons ("ich is the subject and requires sein", "for intransitive verbs like Frühling"), and sometimes answers in French or Spanish.
+- **M4** is a noise check (F2): C1 had no hits, so f2, a2 and a3 had identical inputs on these items.
+- **Set limitation found:** TH1 is a minimal hypothesis and keeps some unrelated learner errors. Example: *Mein Eltern sind zu uns gekommen*, which is both the reference and v3's correction. The labeller rightly marks a sentence like that as false. This affects the false-claim counts of a2 and a3 alike.
+
+**Decision (registered branch "M3 fails, the rest hold").**
+- An instruction in the prompt does not stop the 3B model from inventing reasons. F1 is **not** fixed by v3.
+- v3 stays the shipped check: it is non-inferior to v2 on delivery (M2), harmless on correct haben sentences (M4), fixes F9, and gave 0 false verdicts on 11,572 real sentences.
+- The beta status stays "done, except F1".
+- **Next:** the verdict text must not come from the model. When the check fires, the app shows the code's verdict itself (a fixed sentence built from the pack: the correction and "X takes sein in the Perfekt"), and the model does not paraphrase it. That design is §27, registered before it is built.
+- **Not reviewed yet:** §26.4 needs the independent review before it is final.

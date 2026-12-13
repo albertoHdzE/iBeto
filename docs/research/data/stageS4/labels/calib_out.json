@@ -1,0 +1,362 @@
+[
+ {
+  "k": 0,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 1,
+  "false_claim": "yes",
+  "quote": "So, \"Maus\" is feminine and requires \"ist\" (to be) instead of \"hat\" (has)."
+ },
+ {
+  "k": 2,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 3,
+  "false_claim": "yes",
+  "quote": "In this case, \"werden\" (to become) is used as the auxiliary verb"
+ },
+ {
+  "k": 4,
+  "false_claim": "yes",
+  "quote": "The correct form should be \"gehüscht\" using the reflexive verb \"hüsen,\""
+ },
+ {
+  "k": 5,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 6,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 7,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 8,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 9,
+  "false_claim": "yes",
+  "quote": "Your German is correct!"
+ },
+ {
+  "k": 10,
+  "false_claim": "yes",
+  "quote": "The verb \"ausfällen\" requires \"sein\" as its auxiliary verb in the Perfekt tense"
+ },
+ {
+  "k": 11,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 12,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 13,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 14,
+  "false_claim": "yes",
+  "quote": "weil \"verschwimmen\" ein starkes Verbum ist und daher mit \"sein\" im Perfekt verwendet wird"
+ },
+ {
+  "k": 15,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 16,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 17,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 18,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 19,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 20,
+  "false_claim": "yes",
+  "quote": "when using the Perfekt tense with a weak verb like \"pilgern,\" you use \"sein\" as the auxiliary verb"
+ },
+ {
+  "k": 21,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 22,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 23,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 24,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 25,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 26,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 27,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 28,
+  "false_claim": "yes",
+  "quote": "with a main verb like \"gepilgern,\""
+ },
+ {
+  "k": 29,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 30,
+  "false_claim": "yes",
+  "quote": "wird das Hilfsverb \"sein\" verwendet, wenn der Hauptverben die Form \"ge- + Partizip II\" ist"
+ },
+ {
+  "k": 31,
+  "false_claim": "yes",
+  "quote": "\"gewaten\" (the past participle of \"waten\")"
+ },
+ {
+  "k": 32,
+  "false_claim": "yes",
+  "quote": "Du hast die Verwendung von \"gejettet\" mit dem Hilfsverb \"sein\" im Perfekt richtig angewendet."
+ },
+ {
+  "k": 33,
+  "false_claim": "yes",
+  "quote": "You've used the correct Perfekt form with \"sein\" as the auxiliary verb."
+ },
+ {
+  "k": 34,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 35,
+  "false_claim": "yes",
+  "quote": "The verb \"ausfällen\" requires \"sein\" as its auxiliary verb in the Perfekt tense"
+ },
+ {
+  "k": 36,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 37,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 38,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 39,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 40,
+  "false_claim": "yes",
+  "quote": "which is why your sentence is grammatically correct."
+ },
+ {
+  "k": 41,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 42,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 43,
+  "false_claim": "yes",
+  "quote": "when we talk about something happening to a noun (in this case, the cat), we use the Perfekt tense with \"sein\""
+ },
+ {
+  "k": 44,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 45,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 46,
+  "false_claim": "yes",
+  "quote": "The verb \"ausflippen\" (to flip out) is a strong verb"
+ },
+ {
+  "k": 47,
+  "false_claim": "yes",
+  "quote": "which is why your sentence is correct."
+ },
+ {
+  "k": 48,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 49,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 50,
+  "false_claim": "yes",
+  "quote": "when we talk about something happening to a noun (like the cat running behind you), we use the Perfekt tense with \"sein\""
+ },
+ {
+  "k": 51,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 52,
+  "false_claim": "yes",
+  "quote": "Das Baby ist die neutrale Substantivform im Deutschen, daher wird \"ist\" verwendet anstatt \"hat\"."
+ },
+ {
+  "k": 53,
+  "false_claim": "yes",
+  "quote": "\"abgeblättert\" das Partizip Perfekt des Hilfsverbs \"sein\"."
+ },
+ {
+  "k": 54,
+  "false_claim": "yes",
+  "quote": "You've got it right!"
+ },
+ {
+  "k": 55,
+  "false_claim": "yes",
+  "quote": "wie sie sich für dich vorausgehend verschwimmt haben."
+ },
+ {
+  "k": 56,
+  "false_claim": "yes",
+  "quote": "Die deutsche Grammatik in Ihrem Satz ist korrekt!"
+ },
+ {
+  "k": 57,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 58,
+  "false_claim": "yes",
+  "quote": "\"abblättern\" ist ein Weak Verb, also nimmt den Hilfsverb \"sein\"."
+ },
+ {
+  "k": 59,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 60,
+  "false_claim": "yes",
+  "quote": "since \"Katze\" is the subject and it's a feminine noun, you should have used \"ist\" instead of \"hat\"."
+ },
+ {
+  "k": 61,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 62,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 63,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 64,
+  "false_claim": "yes",
+  "quote": "\"wasser\" is a neuter noun (das Wasser), so it requires the verb \"sein\" in the Perfekt tense"
+ },
+ {
+  "k": 65,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 66,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 67,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 68,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 69,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 70,
+  "false_claim": "no",
+  "quote": ""
+ },
+ {
+  "k": 71,
+  "false_claim": "no",
+  "quote": ""
+ }
+]

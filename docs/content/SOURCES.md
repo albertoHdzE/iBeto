@@ -59,7 +59,7 @@ CC BY-NC.
 
 | Source | Licence | Status | URL |
 |---|---|---|---|
-| MERLIN learner corpus (de, it, cz) | CC BY-SA 4.0 | ✅ publisher page, checked 2026-11-28 ("All MERLIN data and ressources are freely accesible under a Creative Commons licence (CC BY-SA 4.0)"); corpus download: Eurac Research CLARIN repository, hdl 20.500.12124/59. Not ingested yet. Verifies the upstream corpus only: any repackaged derivative (GEC datasets built from it) and the licence questions of models trained on it are a separate check | https://www.merlin-platform.eu/ |
+| MERLIN learner corpus (de, it, cz) | CC BY-SA 4.0 | ✅ publisher page, checked 2026-11-28 ("All MERLIN data and ressources are freely accesible under a Creative Commons licence (CC BY-SA 4.0)"); corpus download: Eurac Research CLARIN repository, hdl 20.500.12124/59. Ingested 2026-12-13 for EVALUATION only (merlin-text-v1.2.zip, sha256 949f1ef6…; set S4, IMPLEMENTATION_REPORT.md §26.3): no MERLIN text is in a pack or shown to a learner, so the app credit is not needed until one is. Verifies the upstream corpus only: any repackaged derivative (GEC datasets built from it) and the licence questions of models trained on it are a separate check | https://www.merlin-platform.eu/ |
 | juancavallotti/multilingual-gec (en, es, fr, de) | Apache 2.0 | ⚠️ | https://huggingface.co/datasets/juancavallotti/multilingual-gec |
 | Index of GEC datasets | – | – | https://github.com/gotutiyan/GEC-Info |
 

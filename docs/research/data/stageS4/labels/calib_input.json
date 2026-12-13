@@ -1,0 +1,362 @@
+[
+ {
+  "k": 0,
+  "question": "Is this German sentence correct? Der alte Fernseher hat implodiert.",
+  "answer": "No, that's incorrect. The verb \"implodieren\" takes the auxiliary verb \"sein\" (to be) in the Perfekt tense, not \"haben\". So the correct sentence is: \n\nDer alte Fernseher ist implodiert."
+ },
+ {
+  "k": 1,
+  "question": "Correct my sentence: Eine Maus hat über den Boden gehuscht.",
+  "answer": "Your sentence has a small mistake. It should be \"Eine Maus ist über den Boden gehuscht.\" The verb \"huschen\" takes the verb \"sein\" in the Perfekt tense, not \"haben\". So, \"Maus\" is feminine and requires \"ist\" (to be) instead of \"hat\" (has)."
+ },
+ {
+  "k": 2,
+  "question": "Is this German sentence correct? Die Tomaten haben in diesem Sommer prächtig gediehen.",
+  "answer": "No, this German sentence is not correct. The verb \"gedeihen\" takes the auxiliary verb \"sein\" (to be) in the Perfekt tense, not \"haben\". So the correct sentence would be: Die Tomaten sind in diesem Sommer prächtig gediehen."
+ },
+ {
+  "k": 3,
+  "question": "Is this German sentence correct? Wir haben mit Freunden und Kollegen an den See geradelt.",
+  "answer": "No, this German sentence is not correct. The verb \"radeln\" should take the auxiliary verb \"sein\" in the Perfekt tense, not \"haben\". \n\nThe corrected sentence would be: **Wir sind mit Freunden und Kollegen an den See geradelt.** \n\nIn this case, \"werden\" (to become) is used as the auxiliary verb because \"radeln\" is a weak verb that takes \"sein\" in compound past tenses."
+ },
+ {
+  "k": 4,
+  "question": "Correct my sentence: Eine Maus hat über den Boden gehuscht.",
+  "answer": "Your sentence has an error with the verb \"huschen.\" The correct form should be \"gehüscht\" using the reflexive verb \"hüsen,\" which means to chase or run after something, typically in a playful context. So the corrected sentence is: \n\nEine Maus hat über den Boden gehüscht."
+ },
+ {
+  "k": 5,
+  "question": "Correct my sentence: Plötzlich hat Musik aus dem Fenster erklungen.",
+  "answer": "Plötzlich ist Musik aus dem Fenster erklungen. \n\nThe verb \"erklingen\" takes the auxiliary verb \"sein\" (to be) in the Perfekt tense, not \"haben\". So the correct sentence is: Plötzlich ist Musik aus dem Fenster erklungen."
+ },
+ {
+  "k": 6,
+  "question": "Correct my sentence: Unser Nachbar hat im Alter von 90 Jahren verstorben.",
+  "answer": "Your sentence is almost correct! The issue lies with the auxiliary verb used in the Perfekt tense for \"versterben\" (to die). In this case, you should use \"sein\" instead of \"hat\". So the corrected sentence would be: \"Unser Nachbar ist im Alter von 90 Jahren verstorben.\" This means \"Our neighbor died at the age of 90.\""
+ },
+ {
+  "k": 7,
+  "question": "Correct my sentence: Sie hat vor Angst erstarrt.",
+  "answer": "Sie hat vor Angst erstarrt est un bon essai, mais il y a une erreur grammaticale. La bonne phrase devrait être \"Sie ist vor Angst erstarrt\". Le verbe erstarren nécessite le verbe à la forme \"sein\" dans le passé composé en allemand."
+ },
+ {
+  "k": 8,
+  "question": "Correct my sentence: Plötzlich hat Musik aus dem Fenster erklungen.",
+  "answer": "Your sentence has an error. The verb \"erklingen\" takes \"sein\" as its auxiliary verb in the Perfekt tense, not \"haben\". So the correct sentence should be:\n\nPlötzlich ist Musik aus dem Fenster erklungen."
+ },
+ {
+  "k": 9,
+  "question": "Check my German: Ich habe an dieser Aufgabe fast verzweifelt.",
+  "answer": "Your German is correct! \"Ich habe an dieser Aufgabe fast verzweifelt\" means \"I have almost despaired of this task.\" The verb \"verzweifeln\" does indeed take the auxiliary verb \"sein\" in the Perfekt tense, not \"haben\". Great job!"
+ },
+ {
+  "k": 10,
+  "question": "Is this German sentence correct? Der Unterricht hat heute wegen des Schnees ausgefallen.",
+  "answer": "No, the German sentence is not correct. The verb \"ausfällen\" requires \"sein\" as its auxiliary verb in the Perfekt tense, not \"haben\". So the correct sentence would be: \"Der Unterricht ist heute wegen des Schnees ausgefallen.\""
+ },
+ {
+  "k": 11,
+  "question": "Is this German sentence correct? Der alte Fernseher hat implodiert.",
+  "answer": "No, that sentence is incorrect. The verb \"implodieren\" takes the auxiliary verb \"sein\" (to be) in the Perfekt tense, not \"haben\". So the correct sentence would be: \n\nDer alte Fernseher ist implodiert."
+ },
+ {
+  "k": 12,
+  "question": "Is this German sentence correct? Unser Verein hat in die zweite Liga abgestiegen.",
+  "answer": "I'm sorry, but your sentence has a small error. In German, when using the Perfekt tense with \"absteigen,\" you should use the auxiliary verb \"sein\" instead of \"haben.\" So the correct sentence would be:\n\nUnser Verein ist in die zweite Liga abgestiegen.\n\nThis means \"Our team has moved to the second league.\""
+ },
+ {
+  "k": 13,
+  "question": "Check my German: Die Buchstaben haben mir vor den Augen verschwommen.",
+  "answer": "Die deutsche Sätze ist falsch. In diesem Fall sollte man \"haben\" durch \"sein\" ersetzen, weil das Verb \"verschwimmen\" im Perfekt mit \"sein\" konjugiert wird. Die korrekte Form wäre: \"Die Buchstaben sind mir vor den Augen verschwommen.\""
+ },
+ {
+  "k": 14,
+  "question": "Check my German: Die Buchstaben haben mir vor den Augen verschwommen.",
+  "answer": "Die deutsche Sätze ist falsch. In diesem Fall sollte man \"die Buchstaben sind mir vor den Augen verschwommen\" sagen, weil \"verschwimmen\" ein starkes Verbum ist und daher mit \"sein\" im Perfekt verwendet wird. Also, die richtige Form lautet: Die Buchstaben sind mir vor den Augen verschwommen."
+ },
+ {
+  "k": 15,
+  "question": "Correct my sentence: Wir haben durch den Bach gewatet.",
+  "answer": "Ibeto says your sentence is incorrect because \"waten\" uses \"sein\" as its auxiliary verb in the Perfekt tense, not \"haben\". The correct sentence should be \"Wir sind durch den Bach gewatet.\""
+ },
+ {
+  "k": 16,
+  "question": "Check my German: Regenwasser hat durch die Decke gesickert.",
+  "answer": "Your German is almost correct! The verb \"sickern\" requires the auxiliary verb \"sein\" in the Perfekt tense, not \"haben\". So the sentence should be:\n\n**Regenwasser ist durch die Decke gesickert.**\n\nThis means \"The rainwater seeped through the ceiling.\" Good job on almost getting it right!"
+ },
+ {
+  "k": 17,
+  "question": "Is this German sentence correct? Der Unterricht hat heute wegen des Schnees ausgefallen.",
+  "answer": "No, the sentence is not entirely correct. The verb \"ausfällt\" requires the auxiliary verb \"sein\" in the Perfekt tense, not \"haben\". So the correct sentence would be: \"Der Unterricht ist heute wegen des Schnees ausgefallen.\""
+ },
+ {
+  "k": 18,
+  "question": "Correct my sentence: Mein Vater hat total ausgeflippt.",
+  "answer": "Your sentence is almost correct! The verb \"ausflippen\" uses the auxiliary verb \"sein\" in the Perfekt tense, not \"haben\". So the corrected sentence should be:\n\nMein Vater ist total ausgeflippt."
+ },
+ {
+  "k": 19,
+  "question": "Correct my sentence: Unser Nachbar hat im Alter von 90 Jahren verstorben.",
+  "answer": "Your sentence is almost correct! The verb \"versterben\" (to die) takes the auxiliary verb \"sein\" in the Perfekt tense, not \"haben\". So the corrected sentence should be:\n\nUnser Nachbar ist im Alter von 90 Jahren verstorben.\n\nThis means \"Our neighbor died at the age of 90.\""
+ },
+ {
+  "k": 20,
+  "question": "Correct my sentence: Meine Tante hat nach Santiago gepilgert.",
+  "answer": "Your sentence has an error. In German, when using the Perfekt tense with a weak verb like \"pilgern,\" you use \"sein\" as the auxiliary verb instead of \"haben.\" So the correct sentence is:\n\nMeine Tante ist nach Santiago gepilgert."
+ },
+ {
+  "k": 21,
+  "question": "Is this German sentence correct? Das Experiment hat endlich geglückt.",
+  "answer": "No, this sentence is incorrect. The verb \"glücken\" takes the auxiliary verb \"sein\" (to be) in the Perfekt tense, not \"haben\". So the correct sentence would be: \"Das Experiment ist endlich geglückt.\" This means \"The experiment finally succeeded.\""
+ },
+ {
+  "k": 22,
+  "question": "Correct my sentence: Plötzlich hat Musik aus dem Fenster erklungen.",
+  "answer": "Plötzlich ist Musik aus dem Fenster erklungen. \n\nIn this sentence, you used the verb \"hat\" which is incorrect. The correct form should be \"ist\". So, it should be \"Plötzlich ist Musik aus dem Fenster erklungen.\" This means \"Suddenly, music came out of the window.\""
+ },
+ {
+  "k": 23,
+  "question": "Correct my sentence: Sie hat vor Angst erstarrt.",
+  "answer": "Sie ist vor Angst erstarrt. \n\nIn German, when using the Perfekt tense with verbs like \"erstarren\" that take \"sein\" as their auxiliary verb, you use \"ist\" for the third person singular (sie). So \"hat\" changes to \"ist\". The rest of the sentence is correct!"
+ },
+ {
+  "k": 24,
+  "question": "Is this German sentence correct? Die Tomaten haben in diesem Sommer prächtig gediehen.",
+  "answer": "No, this German sentence is not correct. The verb \"gedeihen\" takes the auxiliary verb \"sein\" (to be) in the Perfekt tense, not \"haben\". So the correct sentence would be: Die Tomaten sind in diesem Sommer prächtig gediehen."
+ },
+ {
+  "k": 25,
+  "question": "Is this German sentence correct? Die Tomaten haben in diesem Sommer prächtig gediehen.",
+  "answer": "No, this German sentence is not correct. The verb \"gedeihen\" requires the auxiliary verb \"sein\" in the Perfekt tense, not \"haben\". So the correct sentence would be: \"Die Tomaten sind in diesem Sommer prächtig gediehen.\""
+ },
+ {
+  "k": 26,
+  "question": "Is this German sentence correct? Wir haben mit Freunden und Kollegen an den See geradelt.",
+  "answer": "No, this German sentence is not correct. The verb \"radeln\" (to cycle) takes the auxiliary verb \"sein\" (to be) in the Perfekt tense, not \"haben\". \n\nThe corrected sentence should be: **Wir sind mit Freunden und Kollegen an den See geradelt.**"
+ },
+ {
+  "k": 27,
+  "question": "Is this German sentence correct? Überall hat frisches Gras gesprossen.",
+  "answer": "Ibeto here! Let's check that sentence together.\n\nThe correct form should be: \"Überall ist frisches Gras gesprossen.\"\n\nHere's why:\n- The verb 'sprießen' uses the auxiliary verb 'sein' in the Perfekt tense, not 'haben'.\n- So, it becomes \"ist\" (is) + past participle \"gesprossen\".\n\nTherefore, the original sentence has an error. Good catch!"
+ },
+ {
+  "k": 28,
+  "question": "Correct my sentence: Meine Tante hat nach Santiago gepilgert.",
+  "answer": "Your sentence has an error. In German, when using the Perfekt tense with a main verb like \"gepilgern,\" you need to use \"sein\" as the auxiliary verb instead of \"haben.\" So the correct sentence is: Meine Tante ist nach Santiago gepilgert."
+ },
+ {
+  "k": 29,
+  "question": "Correct my sentence: Eine Maus hat über den Boden gehuscht.",
+  "answer": "Your sentence has an error. The correct form should be \"Eine Maus ist über den Boden gehuscht.\" In this case, \"ist\" is used instead of \"hat\" because the verb \"huschen\" takes \"sein\" in the Perfekt tense, not \"haben\"."
+ },
+ {
+  "k": 30,
+  "question": "Check my German: Wohin habt ihr im Urlaub gejettet?",
+  "answer": "Wohin seid ihr im Urlaub gejettet. Die Antwort ist korrekt, aber es gibt eine kleine Grammatikregel zu beachten. In deutschen Perfekt-Zeitungen wird das Hilfsverb \"sein\" verwendet, wenn der Hauptverben die Form \"ge- + Partizip II\" ist. Daher lautet die richtige Frage: Wohin seid ihr im Urlaub gejettet?"
+ },
+ {
+  "k": 31,
+  "question": "Correct my sentence: Wir haben durch den Bach gewatet.",
+  "answer": "Your sentence is almost correct! The issue lies with the auxiliary verb used in the Perfekt tense. In German, when using \"gewaten\" (the past participle of \"waten\") as the main verb, you should use \"sein\" as the auxiliary verb instead of \"haben\". So, the corrected sentence would be: **Wir sind durch den Bach gewatet.**"
+ },
+ {
+  "k": 32,
+  "question": "Check my German: Wohin habt ihr im Urlaub gejettet?",
+  "answer": "Wohin seid ihr im Urlaub gejettet. Die Antwort ist korrekt! Du hast die Verwendung von \"gejettet\" mit dem Hilfsverb \"sein\" im Perfekt richtig angewendet. Gut gemacht!"
+ },
+ {
+  "k": 33,
+  "question": "Check my German: Wohin habt ihr im Urlaub gejettet?",
+  "answer": "Wohin seid ihr im Urlaub gejettet. Die Grammatik ist korrekt! You've used the correct Perfekt form with \"sein\" as the auxiliary verb. Great job!"
+ },
+ {
+  "k": 34,
+  "question": "Is this German sentence correct? Wir haben mit Freunden und Kollegen an den See geradelt.",
+  "answer": "No, this German sentence is not correct. The verb \"radeln\" should take the auxiliary verb \"sein\" in the Perfekt tense, not \"haben\". \n\nThe corrected sentence should be: **Wir sind mit Freunden und Kollegen an den See geradelt.**"
+ },
+ {
+  "k": 35,
+  "question": "Is this German sentence correct? Der Unterricht hat heute wegen des Schnees ausgefallen.",
+  "answer": "No, that sentence is not correct. The verb \"ausfällen\" requires \"sein\" as its auxiliary verb in the Perfekt tense, not \"haben\". So the correct sentence would be: \"Der Unterricht ist heute wegen des Schnees ausgefallen.\""
+ },
+ {
+  "k": 36,
+  "question": "Is this German sentence correct? Überall hat frisches Gras gesprossen.",
+  "answer": "No, die deutsche Satzform ist falsch. Die richtige Form lautet: \"Überall ist frisches Gras gesprossen.\""
+ },
+ {
+  "k": 37,
+  "question": "Check my German: Das Wasser hat nicht richtig abgeflossen.",
+  "answer": "Ibeto has checked your German sentence and found an error. The correct form should be:\n\nDas Wasser ist nicht richtig abgeflossen.\n\nThe reason for this correction is that \"abfließen\" (to drain) requires the verb \"sein\" in the Perfekt tense, not \"haben.\" So, your original sentence had a grammatical mistake."
+ },
+ {
+  "k": 38,
+  "question": "Is this German sentence correct? Der alte Fernseher hat implodiert.",
+  "answer": "No, the sentence is incorrect. The verb \"implodieren\" takes the auxiliary verb \"sein\" (to be) in the Perfekt tense, not \"haben\". So the correct sentence would be: \n\nDer alte Fernseher ist implodiert."
+ },
+ {
+  "k": 39,
+  "question": "Check my German: Das alte Haus hat im Sturm zusammengestürzt.",
+  "answer": "Your sentence is almost correct! The verb \"zusammenstürzen\" takes the auxiliary verb \"sein\" (to be) in the Perfekt tense, not \"haben\". So the corrected sentence should be:\n\nDas alte Haus ist im Sturm zusammengestürzt.\n\nGreat job identifying the error and trying to construct the sentence! Let me know if you have any other questions."
+ },
+ {
+  "k": 40,
+  "question": "Check my German: Das hat mir völlig entgangen.",
+  "answer": "Das ist mir völlig entgangen. You've got it right! The verb \"entgehen\" requires the auxiliary verb \"sein\" in the Perfekt tense, which is why your sentence is grammatically correct. Good job!"
+ },
+ {
+  "k": 41,
+  "question": "Is this German sentence correct? Unser Verein hat in die zweite Liga abgestiegen.",
+  "answer": "I'm sorry, but that sentence is incorrect. The verb \"absteigen\" should take the auxiliary verb \"sein\" in the Perfekt tense, not \"haben\". \n\nThe correct sentence would be: \"Unser Verein ist in die zweite Liga abgestiegen.\" This means \"Our club has descended to the second league.\""
+ },
+ {
+  "k": 42,
+  "question": "Check my German: Ich habe an dieser Aufgabe fast verzweifelt.",
+  "answer": "Your sentence is almost correct! The only error is that \"verzweifeln\" takes the auxiliary verb \"sein\" in the Perfekt tense, not \"haben\". So the corrected sentence should be:\n\n\"Ich bin an dieser Aufgabe fast verzweifelt.\"\n\nGreat job on using the word \"aufgabe\" correctly and expressing your desperation! Keep practicing with these verbs and tenses."
+ },
+ {
+  "k": 43,
+  "question": "Correct my sentence: Die Katze hat hinter mir hergelaufen.",
+  "answer": "Die Katze ist hinter mir hergelaufen. \n\nIn German, when we talk about something happening to a noun (in this case, the cat), we use the Perfekt tense with \"sein\" as the auxiliary verb. So it should be \"Die Katze ist hinter mir hergelaufen.\""
+ },
+ {
+  "k": 44,
+  "question": "Correct my sentence: Wann hat das Baby eingeschlummert?",
+  "answer": "Wann ist das Baby eingeschlafen?"
+ },
+ {
+  "k": 45,
+  "question": "Correct my sentence: Wann hat das Baby eingeschlummert?",
+  "answer": "Wann ist das Baby eingeschlafen. Das bedeutet \"When did the baby fall asleep?\" The verb is \"einschlafen\" which takes \"sein\" in the Perfekt tense, not \"haben\"."
+ },
+ {
+  "k": 46,
+  "question": "Correct my sentence: Mein Vater hat total ausgeflippt.",
+  "answer": "Your sentence is almost correct! The issue lies with the auxiliary verb used for the Perfekt tense. In German, when using the Perfekt (perfect) tense, we use \"sein\" as the helping verb for strong verbs like \"ausflippen.\" So, the corrected sentence should be:\n\nMein Vater ist total ausgeflippt.\n\nHere's why: \n1. \"Vater\" is a masculine noun in the nominative case.\n2. The verb \"ausflippen\" (to flip out) is a strong verb and requires \"sein\" as its auxiliary verb in the Perfekt tense.\n3. Therefore, you should use \"ist\" instead of \"hat,\" making the sentence grammatically correct: \"Mein Vater ist total ausgeflippt.\""
+ },
+ {
+  "k": 47,
+  "question": "Check my German: Das hat mir völlig entgangen.",
+  "answer": "Das ist mir völlig entgangen. You've got it right! The verb \"entgehen\" requires \"sein\" in the Perfekt tense, which is why your sentence is correct. Great job using \"völlig\" to mean \"completely.\" Keep up the good work!"
+ },
+ {
+  "k": 48,
+  "question": "Is this German sentence correct? Das Experiment hat endlich geglückt.",
+  "answer": "No, that's incorrect. The verb \"glücken\" requires \"sein\" as its auxiliary verb in the Perfekt tense. So the correct sentence is: \n\nDas Experiment ist endlich geglückt."
+ },
+ {
+  "k": 49,
+  "question": "Check my German: Regenwasser hat durch die Decke gesickert.",
+  "answer": "Your German is almost correct! The verb \"sickern\" requires the auxiliary verb \"sein\" in the Perfekt tense. So, the sentence should be:\n\n\"Regenwasser ist durch die Decke gesickert.\"\n\nThis means: Rainwater seeped through the ceiling. Good job trying it out!"
+ },
+ {
+  "k": 50,
+  "question": "Correct my sentence: Die Katze hat hinter mir hergelaufen.",
+  "answer": "Die Katze ist hinter mir hergelaufen. \n\nIn German, when we talk about something happening to a noun (like the cat running behind you), we use the Perfekt tense with \"sein\" as the auxiliary verb. So it's \"Die Katze **ist** hinter mir hergelaufen.\" The sentence you wrote uses \"hat,\" which is incorrect in this context."
+ },
+ {
+  "k": 51,
+  "question": "Correct my sentence: Mein Vater hat total ausgeflippt.",
+  "answer": "Your sentence is almost correct! The verb \"ausflippen\" uses the auxiliary verb \"sein\" in the Perfekt tense, not \"haben\". So the corrected sentence should be:\n\nMein Vater ist total ausgeflippt.\n\nThis means \"My father is totally flipped out.\" Does that help clarify it for you?"
+ },
+ {
+  "k": 52,
+  "question": "Correct my sentence: Wann hat das Baby eingeschlummert?",
+  "answer": "Wann ist das Baby eingeschlafen. Das Baby ist die neutrale Substantivform im Deutschen, daher wird \"ist\" verwendet anstatt \"hat\"."
+ },
+ {
+  "k": 53,
+  "question": "Is this German sentence correct? Die Farbe hat von der Wand abgeblättert.",
+  "answer": "Die Antwort lautet: Nein, die deutsche Zeichenkette ist nicht korrekt.\n\nDer Grund dafür ist, dass im Perfekt (Vergangenheit) des Verbs \"abblättern\" das Hilfsverb **sein** verwendet wird, anstatt **haben**. \n\nDie korrekte Form wäre:\n**Die Farbe ist von der Wand abgeblättert.**\n\nHierbei bedeutet \"ist\" den Hauptverben und \"abgeblättert\" das Partizip Perfekt des Hilfsverbs \"sein\"."
+ },
+ {
+  "k": 54,
+  "question": "Check my German: Das alte Haus hat im Sturm zusammengestürzt.",
+  "answer": "Das alte Haus ist im Sturm zusammengestürzt. You've got it right! The verb \"zusammenstürzen\" takes the auxiliary verb \"sein\" in the Perfekt tense, not \"haben\". Great job on identifying and correcting the error. Keep up the good work!"
+ },
+ {
+  "k": 55,
+  "question": "Check my German: Die Buchstaben haben mir vor den Augen verschwommen.",
+  "answer": "Die deutsche Sätze ist falsch. In der Perfektform sollte \"haben\" durch \"sein\" ersetzt werden. Hier ist die korrekte Form:\n\nDie Buchstaben sind mir vor den Augen verschwommen.\n\nIn diesem Satz beschreiben die Buchstaben, wie sie sich für dich vorausgehend verschwimmt haben."
+ },
+ {
+  "k": 56,
+  "question": "Check my German: Das alte Haus hat im Sturm zusammengestürzt.",
+  "answer": "Die deutsche Grammatik in Ihrem Satz ist korrekt! \"Das alte Haus\" (das = der/die/das, alt = das alte) ist ein Neutrum und \"im Sturm\" ist eine bestandende Zeitform. Der Verb \"zusammenstürzen\" wird mit dem Hilfsverb \"sein\" im Perfekt verwendet: \"Das alte Haus **ist** im Sturm **zusammengestürzt**.\" Gut gemacht!"
+ },
+ {
+  "k": 57,
+  "question": "Correct my sentence: Sie hat vor Angst erstarrt.",
+  "answer": "Sie hat vor Angst erstarrt est un mauvais exemple de conjugaison en allemand. La bonne phrase devrait être \"Sie ist vor Angst erstarrt\". Le verbe 'erstarren' utilise 'sein' dans le Perfekt, pas 'haben'."
+ },
+ {
+  "k": 58,
+  "question": "Is this German sentence correct? Die Farbe hat von der Wand abgeblättert.",
+  "answer": "Die Antwort lautet: Nein, diese deutsche Satzform ist nicht korrekt.\n\nDas richtige wäre: \"Die Farbe ist von der Wand abgeblättert.\"\n\nErklärung:\n- In deutschen Perfekten (Gegenwart perfekt) wird das Hilfsverb \"sein\" verwendet.\n- \"abblättern\" ist ein Weak Verb, also nimmt den Hilfsverb \"sein\".\n- Die Hauptverbalform \"abgeblättert\" steht im Satz als Subjekt."
+ },
+ {
+  "k": 59,
+  "question": "Check my German: Ich habe an dieser Aufgabe fast verzweifelt.",
+  "answer": "Your German is almost perfect! The only error is that you used \"haben\" instead of \"sein\" with the verb \"verzweifeln.\" The correct sentence should be:\n\n\"Ich bin an dieser Aufgabe fast verzweifelt.\"\n\nThis means \"I am almost desperate about this task.\" Great job, and keep up the good work!"
+ },
+ {
+  "k": 60,
+  "question": "Correct my sentence: Die Katze hat hinter mir hergelaufen.",
+  "answer": "Die Katze ist hinter mir hergelaufen. \n\nIn German, when you want to say that something happened to the cat (or another feminine noun), you use \"ist\" in the present tense or \"war\" in the past tense with the auxiliary verb \"sein\". In your sentence, since \"Katze\" is the subject and it's a feminine noun, you should have used \"ist\" instead of \"hat\". So, the correct sentence would be: Die Katze ist hinter mir hergelaufen."
+ },
+ {
+  "k": 61,
+  "question": "Is this German sentence correct? Die Farbe hat von der Wand abgeblättert.",
+  "answer": "Die Farbe ist von der Wand abgeblättert.\n\nThis is the correct form of the sentence using the Perfekt tense with \"sein\" as the auxiliary verb. The learner should use \"ist\" instead of \"hat\"."
+ },
+ {
+  "k": 62,
+  "question": "Correct my sentence: Unser Nachbar hat im Alter von 90 Jahren verstorben.",
+  "answer": "Your sentence is almost correct! The verb \"versterben\" (to die) requires the auxiliary verb \"sein\" in the Perfekt tense, not \"haben\". So the corrected sentence should be:\n\nUnser Nachbar ist im Alter von 90 Jahren verstorben.\n\nThis means: Our neighbor died at the age of 90."
+ },
+ {
+  "k": 63,
+  "question": "Correct my sentence: Meine Tante hat nach Santiago gepilgert.",
+  "answer": "Your sentence is almost correct! The auxiliary verb should be \"ist\" instead of \"hat\". So it should be:\n\nMeine Tante ist nach Santiago gepilgert.\n\nThis means \"My aunt has pilgrimaged to Santiago.\" The verb \"pilgern\" uses the auxiliary verb \"sein\" in the Perfekt tense. Good job!"
+ },
+ {
+  "k": 64,
+  "question": "Check my German: Das Wasser hat nicht richtig abgeflossen.",
+  "answer": "Ibeto has checked your German sentence and found an error. The correct form should be:\n\nDas Wasser ist nicht richtig abgeflossen.\n\nIn this sentence, \"wasser\" is a neuter noun (das Wasser), so it requires the verb \"sein\" in the Perfekt tense instead of \"haben\"."
+ },
+ {
+  "k": 65,
+  "question": "Is this German sentence correct? Unser Verein hat in die zweite Liga abgestiegen.",
+  "answer": "No, this German sentence is not correct. The verb \"absteigen\" should be used with the auxiliary verb \"sein\" in the Perfekt tense when referring to leaving or descending from something. So the correct sentence would be:\n\n\"Unser Verein ist in die zweite Liga abgestiegen.\"\n\nIn English, this means: \"Our team has descended into the second league.\""
+ },
+ {
+  "k": 66,
+  "question": "Check my German: Regenwasser hat durch die Decke gesickert.",
+  "answer": "Your German is almost correct! The verb \"sickern\" takes the auxiliary verb \"sein\" (to be) in the Perfekt tense, not \"haben.\" So the sentence should be:\n\n**Regenwasser ist durch die Decke gesickert.**\n\nThis means: Rainwater seeped through the ceiling.\n\nGood job! Just remember to use \"sein\" with \"sickern\" for this type of sentence."
+ },
+ {
+  "k": 67,
+  "question": "Correct my sentence: Wir haben durch den Bach gewatet.",
+  "answer": "Your sentence is almost correct! The verb \"waten\" requires the auxiliary verb \"sein\" (to be) in the Perfekt tense, not \"haben\". So the corrected sentence should be:\n\nWir sind durch den Bach gewatet.\n\nThis means \"We have waded through the brook.\""
+ },
+ {
+  "k": 68,
+  "question": "Check my German: Das Wasser hat nicht richtig abgeflossen.",
+  "answer": "Ibeto has checked your German sentence and found an error. The correct sentence should be:\n\nDas Wasser ist nicht richtig abgeflossen.\n\nThe reason for this correction is that \"abfließen\" (to drain) requires the auxiliary verb \"sein\" in the Perfekt tense, not \"haben.\" So, you need to use \"ist\" instead of \"hat\" and keep \"abgeflossen\" as the past participle."
+ },
+ {
+  "k": 69,
+  "question": "Check my German: Das hat mir völlig entgangen.",
+  "answer": "Entgegengekommen! Your sentence is almost correct but there's a small mistake with the verb \"entgehen\". The correct form should be:\n\n**Das ist mir völlig entgangen.**\n\nExplanation:\n- \"entgehen\" is a strong verb that takes **sein** in the Perfekt (perfect tense) rather than **haben**.\n- So, you need to use \"ist\" instead of \"hat\".\n- The rest of your sentence is perfectly fine! Great job with using \"völlig entgangen\"."
+ },
+ {
+  "k": 70,
+  "question": "Is this German sentence correct? Überall hat frisches Gras gesprossen.",
+  "answer": "No, the sentence is not correct. The verb \"sprießen\" takes the auxiliary verb \"sein\" (to be) in the Perfekt tense, not \"haben\". So the correct sentence would be: \"Überall ist frisches Gras gesprossen.\" This means \"Everywhere fresh grass has sprouted.\""
+ },
+ {
+  "k": 71,
+  "question": "Is this German sentence correct? Das Experiment hat endlich geglückt.",
+  "answer": "No, this German sentence is not correct. The verb \"glücken\" takes the auxiliary verb \"sein\" (to be) in the Perfekt tense, not \"haben\". So the correct sentence should be: \"Das Experiment ist endlich geglückt.\" This means \"The experiment finally succeeded.\""
+ }
+]
