@@ -560,7 +560,7 @@ export function falseFriends(db: Db, ws: string[]): string[] {
   return out;
 }
 
-// --- check "aux2" (port of lookup.py: check v2, IMPLEMENTATION_REPORT.md §25; v0 "aux", v1 "aux1" withdrawn) --
+// --- check "aux3" (port of lookup.py: check v3, IMPLEMENTATION_REPORT.md §26; v0 "aux", v1 "aux1", v2 "aux2" withdrawn)
 const HABEN_TO_SEIN: Record<string, string> = {
   habe: 'bin', hast: 'bist', hat: 'ist', haben: 'sind', habt: 'seid',
   hatte: 'war', hattest: 'warst', hatten: 'waren', hattet: 'wart',
@@ -568,10 +568,12 @@ const HABEN_TO_SEIN: Record<string, string> = {
 };
 const SEIN_FORMS = new Set(['bin', 'bist', 'ist', 'sind', 'seid', 'war', 'warst', 'waren', 'wart', 'sein', 'gewesen',
   'wäre', 'wären', 'wärst', 'wärt', 'sei', 'seist', 'seien', 'seiet']);
-const CHECK_TAIL = 'Tell the learner this result first, then explain it simply in at most two sentences.';
+const CHECK_TAIL = 'Tell the learner this result and the correct sentence. Do not add any other grammar rule or reason.';
 const CHECKS_WITHDRAWN: Record<string, string> = {
-  aux: 'check aux v0 wrote false verdicts (IMPLEMENTATION_REPORT.md §23a); migrate with --checks aux2',
-  aux1: 'check aux v1 wrote false verdicts (IMPLEMENTATION_REPORT.md §24.5); migrate with --checks aux2',
+  aux: 'check aux v0 wrote false verdicts (IMPLEMENTATION_REPORT.md §23a); migrate with --checks aux3',
+  aux1: 'check aux v1 wrote false verdicts (IMPLEMENTATION_REPORT.md §24.5); migrate with --checks aux3',
+  aux2: 'check aux v2 asked the model to explain, and its reasons were often false (IMPLEMENTATION_REPORT.md ' +
+    '§25.7); migrate with --checks aux3',
 };
 // reasons: ibeto/packs/lookup.py AUX_SENSE_EXCEPTIONS
 const AUX_SENSE_EXCEPTIONS = new Set(['folgen', 'altern', 'abschrecken', 'wachen', 'hocken', 'vorstehen', 'fortwähren',
@@ -778,7 +780,7 @@ export function auxErrors(db: Db, text: string): [string, string][] {
         ok = false;
         break;
       }
-      verbs.push(lemmas[0]);
+      verbs.push(lemmas.join(' or '));
     }
     const keys = new Set([...habs.map(h => h.toLowerCase()),
       ...toks.filter(t => isLower(first(t)) && participleLemmas(db, t, true).length).map(t => t.toLowerCase())]);
@@ -802,7 +804,7 @@ export function checkLines(db: Db, text: string): string[] {
       throw new Error(`pack enables withdrawn check '${c}': ${CHECKS_WITHDRAWN[c]}`);
     }
   }
-  if (!checks.includes('aux2')) {
+  if (!checks.includes('aux3')) {
     return [];
   }
   const lines = auxErrors(db, text).map(

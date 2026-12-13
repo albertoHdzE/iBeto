@@ -1701,3 +1701,31 @@ The author verified every finding by running code. **All 10 are CONFIRMED.**
   - (d) the wrong verb is named for *gerinnen*-type participles (F9).
 - **Human-only items:** the 77 S3 sentences and references, in particular *Der See hat über Nacht gefroren* as a wrong item (*frieren* also takes haben), *versiffen*/*vergammeln*, *zuwuchern*, *ausschreiten* and *sich gegenseitig untergetaucht*; the sein-only status of verformen, desoxidieren, verwestlichen and vergären in the pack; the explanation counts in F1; the 18 sense exceptions.
 - **Not checked by anyone:** the phone port `clauseSafe` on the S3 sentences (no jest test contains them). That port is what ships.
+
+## 26. Check aux v3: the words of the verdict (2026-12-13)
+
+### 26.1 Design (`checks: ["aux3"]`; v2 `aux2` withdrawn)
+
+v3 gives **the same verdicts as v2** (same `aux_errors` decisions, same corrected sentences). It changes the words of the verdict in two places, both from Review 5 (§25.7):
+
+| | v2 | v3 | why |
+|---|---|---|---|
+| tail line | "Tell the learner this result first, then explain it simply in at most two sentences." | "Tell the learner this result and the correct sentence. Do not add any other grammar rule or reason." | F1: the explanation the model added was often false grammar (≥14 of 61 a2 PASS answers on S3), and the task-v2 judge passed it |
+| verb named | the first lemma of the participle | every lemma, joined by "or" | F9: *geronnen* is the participle of *rinnen* and *gerinnen*; v2 said "rinnen takes sein" for "Die Milch hat über Nacht geronnen" |
+
+- **F9 footprint:** of the 935 participles that a sein entry of the pack names, *geronnen* is the only one that `participle_lemmas` reads as belonging to more than one verb, all of them sein-only. v3's verdict is "rinnen or gerinnen takes sein in the Perfekt, not haben".
+- **Withdrawal:** a pack naming `aux2` is refused (`CHECKS_WITHDRAWN`), as v0 and v1 were. A pack name always means one set of code. On the phone, a refused pack makes every message reply "⚠️ … withdrawn check 'aux2' …", so the phone needs the `aux3` pack before the next app build.
+- **Pack:** `~/ibeto-data/packs/de.pack.v2f2aux3.sqlite` (sha256 `46b9cec06fc66027…`) = `migrate --retrieval 2 --facts 2 --checks aux3 de.pack.sqlite`. Its `.dump` equals a2's except the grounding meta row.
+- **Phone port:** `mobile/src/pack.ts` changes the same two places. The golden (`pack_golden_v2f2aux3`, regenerated through the owner tooling, 697 prompts, 62 with a verdict) now also holds the 77 S3 prompts and the *geronnen* sentence.
+  - jest: 2655/2655, Python and phone give identical grounding on every prompt. This closes the §25.7 item "the phone port on the S3 sentences".
+  - **Planted check:** reverting the port to v2's `lemmas[0]` fails exactly one test (*geronnen*).
+  - The other goldens' JSON did not change; only their fixture databases gained the new words.
+- **Regression guard (pytest):** on S3, v3 flags 0 of 47 right items and 24 of 30 wrong items, each with the reference's sentence. These are §25.5's numbers, as expected for unchanged verdicts.
+
+### 26.2 What is not known yet
+
+- **Whether the new tail works.** It is a hypothesis: forbidding a reason may stop false reasons, may make answers terse, or may reduce delivery of the correction (R3). Nothing has been run with it. S3 is spent and cannot measure it.
+- **Measurement needs two things that do not exist yet:**
+  - (a) A set written blind to the check (F4). The candidate is the **MERLIN learner corpus** (registered in SOURCES.md, CC BY-SA 4.0, not ingested): real learner texts with target hypotheses, from which haben→sein corrections and correct Perfekt sentences can be extracted by a mechanical rule, not chosen by the author of the check.
+  - (b) A judge criterion that fails a false grammar explanation (F1). The task-v2 judge does not. It has to be calibrated on the F1 answers (known false) before it is trusted.
+- Review 5 items still open: F5 `regrade_meta`, F6 model weight hashes, F8 analyser refusal of `git_dirty` runs.

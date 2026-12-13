@@ -1,6 +1,7 @@
 """Language pack builder + lookup, on a tiny kaikki-shaped fixture."""
 
 import json
+import re
 import sqlite3
 from pathlib import Path
 
@@ -269,7 +270,7 @@ def _golden_f2_prompts() -> list[str]:
     return list(dict.fromkeys(_golden_v2_prompts() + GOLDEN_F2_EXTRA))
 
 
-# Check "aux2" (2026-12-12, IMPLEMENTATION_REPORT.md §25; v0 §22 and v1 §24 withdrawn): flagged, skipped (ambiguous verb,
+# Check "aux3" (2026-12-13, IMPLEMENTATION_REPORT.md §26; v0 §22, v1 §24 and v2 §25 withdrawn): flagged, skipped (ambiguous verb,
 # mixed participles, a sein form present, haben verbs, a possible object) and case / punctuation / quoting variants.
 from ibeto.packs.lookup import HABEN_TO_SEIN, SEIN_FORMS  # noqa: E402
 
@@ -301,13 +302,19 @@ GOLDEN_AUX_EXTRA = [
     "Ich habe ihn kommen sehen.", "Er hat nicht durchkommen können.", "Viele haben etwas erlebt.",
     "Wir haben den ganzen Tag gewandert.", "Er hat Peter und Maria begegnet.",
     "Das Kind hat etwas gewachsen.", "Gestern habe gegangen.",
+    # v3 (§26, Review 5 F9): a participle of two sein-only verbs names both
+    "Die Milch hat über Nacht geronnen.",
 ] + [  # every haben form the check maps, and every sein form that silences it (§23a finding 11)
     f"{h.capitalize() if k % 2 else h} wir schon gegangen?" for k, h in enumerate(HABEN_TO_SEIN)
 ] + [f"Ich habe gestern gegangen, {s_}." for s_ in sorted(SEIN_FORMS)]
 
 
+# Set S3 (§25.3, spent): its 77 prompts are in the golden so the phone port is compared on them too (Review 5)
+S3_ITEMS = json.loads((Path(__file__).resolve().parents[1] / "scripts" / "dev_de_s3.json").read_text("utf-8"))["items"]
+
+
 def _golden_aux_prompts() -> list[str]:
-    return list(dict.fromkeys(_golden_f2_prompts() + GOLDEN_AUX_EXTRA))
+    return list(dict.fromkeys(_golden_f2_prompts() + GOLDEN_AUX_EXTRA + [i["prompt"] for i in S3_ITEMS]))
 
 
 def test_golden_for_mobile_port():
@@ -319,16 +326,17 @@ def test_golden_for_mobile_port():
     gj2, gp2 = GOLDEN_DIR / "pack_golden_v2.json", GOLDEN_DIR / "pack_golden_v2.sqlite"
     gj3, gp3 = GOLDEN_DIR / "pack_golden_v3.json", GOLDEN_DIR / "pack_golden_v3.sqlite"
     gj2f, gp2f = GOLDEN_DIR / "pack_golden_v2f2.json", GOLDEN_DIR / "pack_golden_v2f2.sqlite"
-    gj2fa, gp2fa = GOLDEN_DIR / "pack_golden_v2f2aux2.json", GOLDEN_DIR / "pack_golden_v2f2aux2.sqlite"
+    gj2fa, gp2fa = GOLDEN_DIR / "pack_golden_v2f2aux3.json", GOLDEN_DIR / "pack_golden_v2f2aux3.sqlite"
     prompts = _golden_prompts()
     if os.environ.get("IBETO_PACK"):
         real = Path(os.environ["IBETO_PACK"]).expanduser()
         GOLDEN_PROMPTS_FILE.write_text(json.dumps(_generate_prompts(real), ensure_ascii=False,
                                                   indent=1) + "\n", encoding="utf-8")
         prompts = _golden_prompts()
-        _extract(real, gp, list(dict.fromkeys(_golden_v3_prompts() + GOLDEN_F2_EXTRA + GOLDEN_AUX_EXTRA)))
+        _extract(real, gp, list(dict.fromkeys(_golden_v3_prompts() + GOLDEN_F2_EXTRA + GOLDEN_AUX_EXTRA
+                                              + [i["prompt"] for i in S3_ITEMS])))
         for dst, version, facts, checks in ((gp2, 2, None, None), (gp3, 3, None, None), (gp2f, 2, 2, None),
-                                            (gp2fa, 2, 2, "aux2")):
+                                            (gp2fa, 2, 2, "aux3")):
             dst.unlink(missing_ok=True)            # migrate never overwrites
             migrate(gp, dst, version, facts, checks)
             c = sqlite3.connect(dst)           # the source hash differs per extraction; keep bytes stable
@@ -340,7 +348,7 @@ def test_golden_for_mobile_port():
     golden2fa = {"prompts": [{"text": p, "grounding": grounding(con2fa, p)} for p in _golden_aux_prompts()]}
     if os.environ.get("IBETO_REGEN_GOLDEN"):
         gj2fa.write_text(json.dumps(golden2fa, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    assert json.loads(con2fa.execute("SELECT value FROM meta WHERE key='grounding'").fetchone()[0])["checks"] == ["aux2"]
+    assert json.loads(con2fa.execute("SELECT value FROM meta WHERE key='grounding'").fetchone()[0])["checks"] == ["aux3"]
     assert json.loads(gj2fa.read_text(encoding="utf-8")) == golden2fa, \
         "aux-check grounding changed: regenerate the golden (see comment) and update mobile/src/pack.ts"
     con2f = open_pack(str(gp2f))
@@ -569,9 +577,10 @@ def test_facts_style_2_contrast_and_no_notes():
 
 def test_facts_style_needs_a_known_value():
     from ibeto.packs.build import grounding_config
-    assert grounding_config("de", 2, 2, "aux2") == grounding_config("de", 2, 2) | {"checks": ["aux2"]}
-    with pytest.raises(ValueError):
-        grounding_config("de", 2, 2, "aux")                 # v0, withdrawn (§23a)
+    assert grounding_config("de", 2, 2, "aux3") == grounding_config("de", 2, 2) | {"checks": ["aux3"]}
+    for withdrawn in ("aux", "aux1", "aux2"):              # v0 §23a, v1 §24.5, v2 §25.7
+        with pytest.raises(ValueError):
+            grounding_config("de", 2, 2, withdrawn)
     with pytest.raises(ValueError):
         grounding_config("de", 2, 2, "nope")
     assert grounding_config("de", 2, None) == grounding_config("de", 2, 1) == grounding_config("de", 2)
@@ -581,10 +590,10 @@ def test_facts_style_needs_a_known_value():
 
 
 def test_aux_check_flags_only_haben_with_sein_only_verbs():
-    """§25 v2: flagged and corrected; everything uncertain is left alone; packs without the check unchanged;
-    a pack naming a withdrawn check (v0, v1) is refused."""
+    """§25 v2 verdicts, §26 v3 words: flagged and corrected; everything uncertain is left alone; packs without the
+    check unchanged; a pack naming a withdrawn check (v0, v1, v2) is refused."""
     from ibeto.packs.lookup import aux_errors, check_lines, grounding
-    fa = open_pack(str(GOLDEN_DIR / "pack_golden_v2f2aux2.sqlite"))
+    fa = open_pack(str(GOLDEN_DIR / "pack_golden_v2f2aux3.sqlite"))
     f2 = open_pack(str(GOLDEN_DIR / "pack_golden_v2f2.sqlite"))
     assert aux_errors(fa, "Correct my sentence: Ich habe heute früh aufgewacht.") == [("aufwachen", "Ich bin heute früh aufgewacht")]
     assert aux_errors(fa, "Sie hatten schon gegangen.") == [("gehen", "Sie waren schon gegangen")]
@@ -622,11 +631,20 @@ def test_aux_check_flags_only_haben_with_sein_only_verbs():
     assert aux_errors(fa, "Diese Partei hat für mich unwählbar geworden.")[0][0] == "werden"
     assert aux_errors(fa, "Das hat dir aber gründlich misslungen!")[0][0] == "misslingen"
     g = grounding(fa, "Sie hatten schon gegangen.")
-    assert g.endswith("Correct sentence: Sie waren schon gegangen. Tell the learner this result first, "
-                      "then explain it simply in at most two sentences.")
+    assert g.endswith("Correct sentence: Sie waren schon gegangen. Tell the learner this result and the correct "
+                      "sentence. Do not add any other grammar rule or reason.")
+    # v3 (Review 5 F9): geronnen is the participle of rinnen and of gerinnen; v2 named rinnen alone
+    assert aux_errors(fa, "Die Milch hat über Nacht geronnen.") == [
+        ("rinnen or gerinnen", "Die Milch ist über Nacht geronnen")]
     assert "Checked by iBeto" not in grounding(f2, "Sie hatten schon gegangen.")
     flagged = [p for p in _golden_aux_prompts() if "Checked by iBeto" in grounding(fa, p)]
-    assert 12 <= len(flagged) <= 45, flagged
+    assert 12 <= len(flagged) <= 70, flagged
+    # set S3 code rules (§25.5) hold for v3, whose verdicts are v2's: 0/47 right items flagged, 24/30 wrong items
+    # flagged and each verdict's sentence is the reference's
+    s3 = {i["id"]: (i["group"], aux_errors(fa, i["prompt"]), i["ref"]) for i in S3_ITEMS}
+    assert [k for k, (g, e, _) in s3.items() if g != "wrong" and e] == []
+    hit = {k: (e, r) for k, (g, e, r) in s3.items() if g == "wrong" and e}
+    assert len(hit) == 24 and all(re.search(rf"'{re.escape(e[0][1])}[.?!]'", r) for e, r in hit.values()), hit
     # every haben form is mapped and every sein form silences the check
     assert all(aux_errors(fa, f"{h} wir schon gegangen?") for h in HABEN_TO_SEIN)
     assert not any(aux_errors(fa, f"Ich habe gestern gegangen, {x}.") for x in SEIN_FORMS)
@@ -636,11 +654,11 @@ def test_aux_check_flags_only_haben_with_sein_only_verbs():
     import tempfile
     with tempfile.TemporaryDirectory() as d:
         dst = Path(d) / "v0.sqlite"
-        dst.write_bytes((GOLDEN_DIR / "pack_golden_v2f2aux2.sqlite").read_bytes())
+        dst.write_bytes((GOLDEN_DIR / "pack_golden_v2f2aux3.sqlite").read_bytes())
         c = _sq.connect(dst)
         cfg = _json.loads(c.execute("SELECT value FROM meta WHERE key='grounding'").fetchone()[0])
         c.close()
-        for withdrawn in ("aux", "aux1"):
+        for withdrawn in ("aux", "aux1", "aux2"):
             c = _sq.connect(dst)
             c.execute("UPDATE meta SET value=? WHERE key='grounding'", (_json.dumps(cfg | {"checks": [withdrawn]}),))
             c.commit()

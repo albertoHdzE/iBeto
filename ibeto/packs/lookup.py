@@ -216,10 +216,10 @@ you your german word words mean means meaning english say said please tell expla
 FACTS_V2 = {"facts": 2, "note_k": 0}
 # Checks (2026-11-30, IMPLEMENTATION_REPORT.md §22): verdicts decided by code from the pack and written into the
 # fact block; the model only phrases them (§20a: with a correct written verdict Granite relays it 9-10/10, and
-# without one it neither accepts nor rejects sentences reliably). Opt-in per pack (migrate --checks aux2).
-# "aux2" is check v2 (§25); v0 "aux" and v1 "aux1" are withdrawn (CHECKS_WITHDRAWN) and refused when a pack
-# names them.
-CHECKS_AUX = {"checks": ["aux2"]}
+# without one it neither accepts nor rejects sentences reliably). Opt-in per pack (migrate --checks aux3).
+# "aux3" is check v3 (§26); v0 "aux", v1 "aux1" and v2 "aux2" are withdrawn (CHECKS_WITHDRAWN) and refused when a
+# pack names them.
+CHECKS_AUX = {"checks": ["aux3"]}
 
 
 def grammar_key(grammar: str | None, name: str) -> str | None:
@@ -505,7 +505,10 @@ def false_friends(con: sqlite3.Connection, words: list[str]) -> list[str]:
     return out
 
 
-# --- check "aux2": wrong Perfekt auxiliary (haben with a sein-only verb) ---------------------------------
+# --- check "aux3": wrong Perfekt auxiliary (haben with a sein-only verb) ---------------------------------
+# v3 (2026-12-13, IMPLEMENTATION_REPORT.md §26) is v2 with the same verdicts and two changes to the words (Review 5,
+# §25.7): the tail no longer asks the model to explain (F1: its added reasons were often false grammar), and a
+# participle of more than one sein-only verb names them all (F9: geronnen is rinnen or gerinnen).
 # v2 (2026-12-12, IMPLEMENTATION_REPORT.md §25). v0 ("aux", §22) and v1 ("aux1", §24) are WITHDRAWN: both wrote
 # false verdicts on correct sentences (v0: "Er hat mich übergangen", §23a; v1: "Das Schiff hat am Morgen den Hafen
 # angelaufen", "Der hohe Preis hat viele Kunden abgeschreckt", set S2 §24.5). A pack that still names one is
@@ -518,10 +521,12 @@ HABEN_TO_SEIN = {"habe": "bin", "hast": "bist", "hat": "ist", "haben": "sind", "
 # v1 adds the subjunctive I forms (sei, seien: reported speech, where v0 wrote "... kokettiert bin")
 SEIN_FORMS = {"bin", "bist", "ist", "sind", "seid", "war", "warst", "waren", "wart", "sein", "gewesen",
               "wäre", "wären", "wärst", "wärt", "sei", "seist", "seien", "seiet"}
-CHECK_TAIL = "Tell the learner this result first, then explain it simply in at most two sentences."
+CHECK_TAIL = "Tell the learner this result and the correct sentence. Do not add any other grammar rule or reason."
 CHECKS_WITHDRAWN = {
-    "aux": "check aux v0 wrote false verdicts (IMPLEMENTATION_REPORT.md §23a); migrate with --checks aux2",
-    "aux1": "check aux v1 wrote false verdicts (IMPLEMENTATION_REPORT.md §24.5); migrate with --checks aux2"}
+    "aux": "check aux v0 wrote false verdicts (IMPLEMENTATION_REPORT.md §23a); migrate with --checks aux3",
+    "aux1": "check aux v1 wrote false verdicts (IMPLEMENTATION_REPORT.md §24.5); migrate with --checks aux3",
+    "aux2": "check aux v2 asked the model to explain, and its reasons were often false (IMPLEMENTATION_REPORT.md "
+            "§25.7); migrate with --checks aux3"}
 # Sein-only in the source but haben in a common sense the source does not mark. Each entry needs its reason;
 # the list is for a German speaker to audit (the 943 sein-only entries were never reviewed by one).
 AUX_SENSE_EXCEPTIONS = {
@@ -722,7 +727,8 @@ def participle_lemmas(con: sqlite3.Connection, t: str, last: bool, after_zu: boo
 
 
 def aux_errors(con: sqlite3.Connection, text: str) -> list[tuple[str, str]]:
-    """(verb, corrected segment) for each learner segment that uses haben with a verb the pack says takes
+    """(verb, corrected segment) for each learner segment (verb: "rinnen or gerinnen" when the participle is of
+    more than one sein-only verb, v3) that uses haben with a verb the pack says takes
     only sein ("Ich habe gestern geschlafen" is untouched; "Ich habe ... gegangen" -> "Ich bin ... gegangen").
     Conservative by design: the segment must hold exactly one haben form, no sein form, at least one participle,
     EVERY participle in it must be of a sein-only verb (sein_only), and every other word of its clauses must be
@@ -743,7 +749,7 @@ def aux_errors(con: sqlite3.Connection, text: str) -> list[tuple[str, str]]:
             if not all(sein_only(con, lemma, t) for lemma in lemmas):
                 ok = False
                 break
-            verbs.append(lemmas[0])
+            verbs.append(" or ".join(lemmas))
         # the object test reads only the comma clauses that hold the haben form or a participle
         # ("Wie ihr wisst, habe ich in Dortmund aufgewachsen": ihr is in another clause)
         parts = {t.lower() for t in toks if t[:1].islower() and participle_lemmas(con, t, True)}
@@ -773,7 +779,7 @@ def check_lines(con: sqlite3.Connection, text: str) -> list[str]:
     for c in checks:
         if c in CHECKS_WITHDRAWN:
             raise ValueError(f"pack enables withdrawn check {c!r}: {CHECKS_WITHDRAWN[c]}")
-    if "aux2" not in checks:
+    if CHECKS_AUX["checks"][0] not in checks:
         return []
     lines = [f"Checked by iBeto: the sentence has an error. {verb} takes sein in the Perfekt, not haben. "
              f"Correct sentence: {fixed.rstrip('.!?')}." for verb, fixed in aux_errors(con, text)]
