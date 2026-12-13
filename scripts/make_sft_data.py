@@ -35,9 +35,10 @@ def heldout() -> tuple[set[str], list[str], str]:
     # non-target words, e.g. "sein" in q_wohnen_sein)
     words = {w.lower() for qs in (b.TRAPS, b.HELDOUT_DE, b.HELDOUT_DE2, b.HELDOUT_DE3)
              for t in qs for w in re.findall(r'"([^"]+)"', t[1])}
-    # set 4 + the dev sets. Sets H, F and S are excluded: they are base-model only and were built WITHOUT excluding
-    # ft1 tokens, so they can never evaluate a model trained on this data (IMPLEMENTATION_REPORT §18, §21, §22)
-    base_only = b.DEV_DE_H_ITEMS + b.DEV_DE_F_ITEMS + b.DEV_DE_S_ITEMS + b.DEV_DE_S2_ITEMS
+    # set 4 + the dev sets. Sets H, F, S, S2 and S3 are excluded: they are base-model only and were built WITHOUT
+    # excluding ft1 tokens, so they can never evaluate a model trained on this data (IMPLEMENTATION_REPORT §18,
+    # §21, §22, §24, §25)
+    base_only = b.DEV_DE_H_ITEMS + b.DEV_DE_F_ITEMS + b.DEV_DE_S_ITEMS + b.DEV_DE_S2_ITEMS + b.DEV_DE_S3_ITEMS
     words |= {w.lower() for x in b.WORD_ITEMS if x not in base_only for w in x["words"]}
     return words, [t[1] for t in b.ALL_QUESTIONS], b.APP_SYSTEM
 

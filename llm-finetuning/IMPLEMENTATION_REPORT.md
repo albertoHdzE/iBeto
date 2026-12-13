@@ -1615,3 +1615,22 @@ The code rules are scored by `scripts/aux_code_rules.py --set scripts/dev_de_s3.
 - **R3 and R4 are run only if R1 and R2 hold.**
 - **If R1 fails:** v2 does not ship.
 - **If R1–R4 hold:** v2 becomes the **beta candidate** for the wrong-auxiliary check. That is development-grade: an LLM judge, Claude as German reviewer, no native-speaker audit.
+
+### 25.5 Set S3 result, code rules (2026-12-12, after the §25.4 commit dad7234)
+
+Output: `docs/research/data/stageS3/code_rules.json`.
+
+| rule | result | prediction |
+|---|---|---|
+| **R1** fires on 0 of 47 right items | **pass: 0 / 47** | 0 |
+| **R2** fires on ≥ 20 of 30 wrong items, every correction = reference | **pass: 24 / 30, 24 corrections = reference** | 27 |
+
+All 17 object items and all 10 infinitive items are silent. That includes the shapes v1 failed on: an object after a fused preposition (*beim Sport die Schulter*), a quantifier (*alle Wege*), a numeral (*zwei Zimmer*), and *sie* as object.
+
+**Misses:**
+- **Predicted:** *dass* clause (*gerinnen*), *heute Morgen* (*schlüpfen*), possessive *Sein* (*entfallen*).
+- **Not predicted:**
+  - *gefroren* is also the participle of *frieren* (haben or sein), so the participles are mixed and the check refuses. That is by design; I didn't predict it.
+  - *Zwei Autos …*, *Viele Menschen …*: a capitalised numeral or quantifier at the start of a sentence is read as a bare noun, and the noun after it as a second phrase. Lower-case, the same clause is accepted (checked directly). This costs only recall, never a false verdict. **S3 is now spent** for its fix.
+
+**Next (registered rule):** R1 and R2 hold, so R3 and R4 are to be run.

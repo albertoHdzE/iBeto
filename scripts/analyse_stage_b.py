@@ -25,9 +25,9 @@ import bench_correctness as B  # noqa: E402
 from ibeto.eval.audit import AuditError, load_json_strict, paired, question_scores  # noqa: E402
 
 EXPECT = {"v1": (1, False), "v2": (2, False), "oracle": (2, True), "v3": (3, False),   # retrieval, oracle
-          "f2": (2, False), "fa": (2, False), "a1": (2, False)}
-FACTS = {"f2": 2, "fa": 2, "a1": 2}       # facts style per condition (absent = 1); IMPLEMENTATION_REPORT §21
-CHECKS = {"fa": ["aux"], "a1": ["aux1"]}  # code-decided verdicts per condition (absent = none); §22, §24
+          "f2": (2, False), "fa": (2, False), "a1": (2, False), "a2": (2, False)}
+FACTS = {"f2": 2, "fa": 2, "a1": 2, "a2": 2}       # facts style per condition (absent = 1); IMPLEMENTATION_REPORT §21
+CHECKS = {"fa": ["aux"], "a1": ["aux1"], "a2": ["aux2"]}  # code-decided verdicts per condition; §22, §24, §25
 # the packs Stage B ran on (IMPLEMENTATION_REPORT §13 (a)): pack-de-v1 and its v2 migration
 PACK_SHA = {"v1": "0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594db2f",
             "v2": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
@@ -38,8 +38,12 @@ PACK_SHA = {"v1": "0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594d
             # f2 + --checks aux (§22): ~/ibeto-data/packs/de.pack.v2f2aux.sqlite
             "fa": "1b1f46e889489d6ddc8b0a6a7d0aefea702913dbf634c6b55c76039cb050cecd",
             # f2 + --checks aux1 (check v1, §24): ~/ibeto-data/packs/de.pack.v2f2aux1.sqlite
-            "a1": "71f81017f176f4278f0719416d41f80bc869830ee8612603e8bce18ee2ed49c6"}
-CONTRASTS = [("v1", "v2"), ("v2", "oracle"), ("v1", "oracle"), ("v2", "v3"), ("v1", "v3"), ("v2", "f2"), ("f2", "fa"), ("f2", "a1")]
+            "a1": "71f81017f176f4278f0719416d41f80bc869830ee8612603e8bce18ee2ed49c6",
+            # f2 + --checks aux2 (check v2, §25): ~/ibeto-data/packs/de.pack.v2f2aux2.sqlite
+            "a2": "e6e329344ac6a00261126174c76ebdf0e77cb6b21066b57b31fbccb115c65dd3"}
+# bootstrap seed registered per set (default: §24's)
+BOOT_SEED = {"dev_de_s3": 20261212}
+CONTRASTS = [("v1", "v2"), ("v2", "oracle"), ("v1", "oracle"), ("v2", "v3"), ("v1", "v3"), ("v2", "f2"), ("f2", "fa"), ("f2", "a1"), ("f2", "a2")]
 WITH_VERDICT = {"PASS": 1, "FAIL": 0, "UNPARSED": 0}
 STRATA = {x["id"]: x.get("group") or x["stratum"] for x in B.WORD_ITEMS}   # sets S, S2: their groups (§22, §24)
 _WRITTEN = re.compile(r"\bVERDICT=(PASS|FAIL)\b")
@@ -192,7 +196,8 @@ def analyse(d: Path, pack_sha: dict = PACK_SHA) -> dict:
                 if right:
                     groups["pooled_right"] = right
                 res["by_group_reparsed_contrasts"] = {
-                    st: {f"{b}-{a}": paired(reparsed[a], reparsed[b], sub, bootstrap=10000)
+                    st: {f"{b}-{a}": paired(reparsed[a], reparsed[b], sub, bootstrap=10000,
+                                            seed=BOOT_SEED.get(set_, 20261130))
                          for a, b in CONTRASTS if a in reparsed and b in reparsed}
                     for st, sub in groups.items() if len(sub) >= 2}
             if any(q in STRATA for q in ids):
