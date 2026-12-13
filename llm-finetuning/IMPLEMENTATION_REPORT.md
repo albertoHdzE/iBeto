@@ -1848,3 +1848,44 @@ v3 gives **the same verdicts as v2** (same `aux_errors` decisions, same correcte
 - The beta status stays "done, except F1".
 - **Next:** the verdict text must not come from the model. When the check fires, the app shows the code's verdict itself (a fixed sentence built from the pack: the correction and "X takes sein in the Perfekt"), and the model does not paraphrase it. That design is §27, registered before it is built.
 - **Not reviewed yet:** §26.4 needs the independent review before it is final.
+
+### 26.5 Review 6 (2026-12-13): set S4, fresh same-model instance
+
+**Reviewer.** A fresh general-purpose Claude instance of the same model as the author. It worked from the claims, the artefacts and their hashes, and saw none of the author's reasoning. It worked read-only and started no model or judge run. Same-model review shares blind spots, and no human German speaker was involved.
+
+**What it recomputed.**
+- All 30 artefact hashes, and the corpus and model set rebuilt byte for byte.
+- C1–C3, M1, M2, M4 (normal and bootstrap), and the M3 aggregation.
+- Both summaries, byte for byte.
+- v2 vs v3 verdicts on 11,987 texts: 124 fires each, 0 differences.
+- Python vs phone port on the **full** aux3 pack: `checkLines` identical on 11,758 S4 texts, grounding identical on the 100 model prompts. This goes beyond §26.1's fixture golden.
+
+**Planted defects, all caught:**
+- the phone port reverted to v2 naming (1 jest failure);
+- `git_dirty` set to true, missing, or with an empty `git_head` (all refused);
+- a wrong sentence planted in the right group (R1 FAIL, exit 1).
+
+Every finding was verified by the author by running code:
+
+| # | finding | verdict (author's run) | consequence |
+|---|---|---|---|
+| F1 | The check **never fires on raw learner text**: 0 of 11,054 learner sentences (reviewer's tokeniser). C1 and C3 used annotator-corrected text. | **CONFIRMED** by an independent split of the raw learner texts: 0 of 11,818. The learner's own *Wann hat sie nach hause gekommen?* is refused (lower-case noun); *nach Hause* is caught. | **Erratum to §26.4 "Reading C1":** C1 is not "the rate that matters for deployment". On learner text the check gives 0 false and 0 true verdicts. Learner spelling (lower-case nouns, wrong articles) blocks the clause reader, so in deployment the check rarely speaks. |
+| F2 | The §26.4 decision cites M4 as showing v3 is "harmless on correct haben sentences", but grounding is byte-identical across f2, a2 and a3 on all 40 right_haben items. | **CONFIRMED** (the analyser shows only the 19 fired items differ). | **Erratum:** v3 is silent on all 11,572 correct sentences (C1, code). That rests on 1 reader pass, by a non-Perfekt sentence, so the reader's false-verdict evidence is still S3's 0/17. M4 is a noise check. |
+| F3 | M2's −0.15 margin is diluted about 3× (only 19 of 60 items can differ). | **CONFIRMED** twice (the analyser's line "on 19 differing" and the reviewer's script). Fired only: a3 − a2 = +0.018 [−0.128, +0.163]. Noise floor on the 81 identical-input items: +0.049 [−0.001, +0.100]. | M2 passes as registered. On the items the change touches, the interval still allows a loss of up to 0.128. |
+| F4 | M3's "false-claim" label mixes three phenomena. | **CONFIRMED** (reviewer's category script, rerun). "Yes" by category, a2/a3: verdict says correct 5/5; reference or mixed-language correction 6/5; invented reason or false translation 14/11. Reasons only: a2 0.246, a3 0.193, −0.053 [−0.187, +0.082]. | M3 fails under every variant. a3's share is 0.368 [0.211, 0.526], against a prediction of 0–0.10. **Erratum:** "does not stop invented reasons" stands. "Does not help" is too strong: the result is **no detectable reduction**, and 19 items cannot detect a reduction smaller than about 0.2. |
+| F5 | The labeller's "no" labels contradict its "yes" labels. | **CONFIRMED** in substance. k5 and k55 (a2) give a fully French "corrected sentence" and are labelled no, while k37's half-French one is yes. k1 vs k47 is arguable. | Flipping the 4 named labels: −0.105 [−0.286, +0.075], still FAIL. Calibration measured only a "yes" floor and named hits, never misses or consistency. |
+| F6 | Some S4 items are not what the rule says. | **CONFIRMED.** 3 of 68 synth items are copula sentences (*da ich erwachsen habe*, *weil mein Sohn erwachsen hat*, *Es hatte sehr toll*). *Du hast Vater geworden.* appears twice among the 60 wrong items, and 11 of 60 are "Vater geworden". right has 10,812 distinct texts out of 11,572. real has 16 distinct positions out of 18 items. Items cluster by task, while the intervals assume independence. | No reported number changes: the affected items were not fired. The next builder must deduplicate by text, refuse adjectival participles used as copula complements, and report distinct counts. S4 is spent and is not edited. |
+| F7 | Synth is selected through the check's own word reader (`participle_lemmas`, `sein_only`). | **CONFIRMED** (`make_dev_de_s4.py`). | C2 recall is conditional on that reader. "Never runs the check" is literally true but weaker than it reads. |
+| F8 | Cosmetic. The F8 gate checks for a clean commit, not for the expected commit. Regrade metadata is still missing (F5 of Review 5). One label quote is not verbatim. SOURCES.md did not mention MERLIN text committed to the repo. | **CONFIRMED.** | SOURCES.md now names the files and the CC BY-SA attribution. The others stay open. |
+
+**Status after review.**
+- The S4 numbers stand, and the registered outcomes stand: C1 and C2 pass, M1, M2 and M4 pass, M3 fails.
+- v3 remains the shipped check. It is no worse than v2, and fixes F9.
+- **Done, except:**
+  - F1 of Review 5 (false explanations) is not fixed;
+  - in deployment the check is nearly silent on real learner spelling (F1 here);
+  - the reader's false-verdict evidence is still 17 sentences.
+- **Human-only items:** all 114 M3 labels, especially the "no" labels; the copula and fragment synth items; whether TH1 references that keep unrelated errors should be replaced by TH2; the 947 sein-only pack entries; the MERLIN redistribution note.
+- **Next, re-ordered by Review 6:**
+  - (1) §27, the verdict shown by the app, not paraphrased by the model. This removes invented reasons by construction.
+  - (2) Robustness of the clause reader to learner spelling (lower-case nouns), measured on raw MERLIN learner text with TH-aligned truth. A new rule must keep 0 false verdicts on the 11,572 corrected sentences **and** on the raw learner text.
