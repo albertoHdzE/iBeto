@@ -1658,3 +1658,46 @@ All 17 object items and all 10 infinitive items are silent. That includes the sh
 - **All four rules hold**, so under §25.4 v2 (`checks: ["aux2"]`) becomes the **beta candidate** for the wrong-auxiliary check. That is development-grade: an LLM judge, Claude as German reviewer, no native-speaker audit.
 - The check does not fix the base model's other weakness. On right_listed, correct haben sentences with a verb the pack lists as sein-only, both conditions score 0.247. v2 stays silent there (R1), so the model's own false corrections remain. That is the next problem, and it is not the check's.
 - **S3 is now fully spent.**
+
+### 25.7 Review 5 (2026-12-12): set S3, fresh same-model instance
+
+**Reviewer:** a fresh Claude instance (general-purpose agent, same model family; not a fork).
+- **It received:** the frozen artefact list with sha256 values (HEAD fbe1413), the 11 claims of §25.5–25.6 word for word, the commands, and the declared unknowns.
+- **It did not receive:** the author's reasoning.
+- **Limits:** read-only, no LLM calls. A same-model review does not supply uncorrelated blind spots.
+- **Scratch:** `/tmp/review_s3/`, not kept.
+
+**What the reviewer recomputed and found sound:**
+- every number in §25.5–25.6;
+- `analyse_stage_b.py` re-run, giving `summary.json` byte for byte;
+- `aux_code_rules.py` re-run, giving the same output;
+- both pack hashes;
+- a re-migration of pack-de-v1 with `--checks aux2`, giving a byte-identical `e6e32934…`;
+- 21/21 controls, recounted;
+- 0 parser mismatches across the 462 judgments.
+
+**Planted defects:** the analyser and the code-rule scorer refused each one: a dropped answer, the wrong pack, the wrong n or temperature, altered controls, a MAYBE verdict, a right item that fires, an altered reference, the v1 pack, and an empty group. The one exception is `git_dirty` (F8).
+
+The author verified every finding by running code. **All 10 are CONFIRMED.**
+
+| # | finding | verdict and evidence | consequence |
+|---|---|---|---|
+| F1 | R3 shows that the corrected sentence reaches the answer, not that the answer teaches correctly. Of the 61 a2 PASS answers on the 24 fired items, at least 14 contain false grammar, and 2 are in French. All were judged PASS with FACTS=yes. | **CONFIRMED** by reading the judged records. Examples: huschen #1 ("'Maus' is feminine and requires 'ist'"), abfließen #2 ("neuter noun, so it requires sein"), radeln #1 ("'werden' is used as the auxiliary"), erstarren #1 (French). | R3 should read "**the corrected sentence is delivered**". The explanations are not validated: task-v2 passes the correction even when the explanation is false. |
+| F2 | On all 47 right items, and on the 6 wrong items where v2 is silent, f2 and a2 receive identical input, so R4 can fail only by chance once R1 holds. | **CONFIRMED.** Grounding differs on exactly 24 items, all of them wrong items where v2 fired. The system prompt, n, temperature and model are the same. | R4 is a **noise check**; the harm claim rests on R1. Claim 11 (right_listed 0.247 = 0.247) holds by construction: 7 items move, 4 up and 3 down. right_sein's +0.100 shows the noise level. |
+| F3 | R1 "0 of 47" exercises the clause reader (`clause_safe`) on only 17 items. | **CONFIRMED** by a stage replay. right_sein 10 stop at "no haben form". right_haben 10 stop at "participle is not sein-only". The 10 infinitive items have no participle. The 17 object items reach `clause_safe` and are refused. | R1 by stage: **0/17 at the clause reader** (exact one-sided 95% upper bound on the false-verdict rate ≈ 0.16), and 30 that cannot fire structurally. §25.3's "clause shapes v2 reads as safe" is wrong for right_haben: `clause_safe` refuses 5 of the 10 (gähnen, schwitzen, grillen, schnarchen, tapezieren). Erratum. |
+| F4 | S3's independence from v2's design is unverified. | **CONFIRMED** from the times. v2 was frozen at 19:39:31, `make_dev_de_s3.py` was written by 19:40:58, and dad7234 was committed at 19:41:22. The same author, in the same session, wrote 77 sentences aimed at v2's known reading paths. The registration itself is intact: §25.3–25.4 are unchanged and every run postdates it. | 24/30 is recall on **sentences written against the design**, not on learner text. The next set must be blind to v2: another author, or real learner sentences. |
+| F5 | The judging step writes no provenance of its own. "a2 was regraded alone" (§25.6) is wrong. | **CONFIRMED.** The crash (`run_s3.log`, line 47) happened while the surviving a2 job was already running. That job was the second one, not a later re-run. The saved file is internally consistent: answers equal the generation file, controls 21/21, rubric and control hashes as at HEAD. | Erratum: the a2 judging that was kept **overlapped** the crashed job at its start. Fix (open): `--regrade` should write a `regrade_meta` (time, git head, dirty, judge identity). |
+| F6 | Model identity rests on LM Studio names only. | **CONFIRMED.** `run_meta` has no weights or quantisation hash. | Open: record the model file path or hash. |
+| F7 | The ac1569e wording. | **CONFIRMED.** It changes mobile UI code only (App.tsx, pack.ts `enabledChecks`). There is no Python diff, and the system sha is the same. | Wording only; claim 9 holds. |
+| F8 | The analyser does not gate on `git_dirty`. | **CONFIRMED** by planting `git_dirty=true` in a copy: exit 0, same result. The real runs are clean. | Open: refuse dirty runs. |
+| F9 | Check v2 names the wrong verb for *geronnen*. | **CONFIRMED.** `participle_lemmas('geronnen')` returns `['rinnen', 'gerinnen']`. `aux_errors('Die Milch hat über Nacht geronnen.')` returns `('rinnen', …)`. The correction is right; the named verb is wrong. | **Open bug in the beta candidate.** It is not exercised by S3, where gerinnen was refused. The fix changes v2, the mobile port and the golden fixtures, so it needs its own version and parity run. |
+| F10 | The §25.6 recompute script was not saved. | **CONFIRMED.** | The reviewer's independent recompute agrees on every mean, so it stands in for it. |
+
+**Status after review:**
+- **The registered result stands:** R1–R4 pass as registered, so v2 is the beta candidate under §25.4. This is **"done, except"**:
+  - (a) the explanations beside the correction are not validated (F1), and include false grammar the learner would see;
+  - (b) the false-verdict evidence is 0/17 at the clause reader (F3);
+  - (c) recall was measured on sentences written against the design (F4);
+  - (d) the wrong verb is named for *gerinnen*-type participles (F9).
+- **Human-only items:** the 77 S3 sentences and references, in particular *Der See hat über Nacht gefroren* as a wrong item (*frieren* also takes haben), *versiffen*/*vergammeln*, *zuwuchern*, *ausschreiten* and *sich gegenseitig untergetaucht*; the sein-only status of verformen, desoxidieren, verwestlichen and vergären in the pack; the explanation counts in F1; the 18 sense exceptions.
+- **Not checked by anyone:** the phone port `clauseSafe` on the S3 sentences (no jest test contains them). That port is what ships.
