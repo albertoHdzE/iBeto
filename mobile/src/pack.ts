@@ -555,7 +555,7 @@ export function falseFriends(db: Db, ws: string[]): string[] {
   return out;
 }
 
-// --- check "aux1" (port of lookup.py: check v1, IMPLEMENTATION_REPORT.md §24; v0 "aux" is withdrawn) --------
+// --- check "aux2" (port of lookup.py: check v2, IMPLEMENTATION_REPORT.md §25; v0 "aux", v1 "aux1" withdrawn) --
 const HABEN_TO_SEIN: Record<string, string> = {
   habe: 'bin', hast: 'bist', hat: 'ist', haben: 'sind', habt: 'seid',
   hatte: 'war', hattest: 'warst', hatten: 'waren', hattet: 'wart',
@@ -565,64 +565,147 @@ const SEIN_FORMS = new Set(['bin', 'bist', 'ist', 'sind', 'seid', 'war', 'warst'
   'wäre', 'wären', 'wärst', 'wärt', 'sei', 'seist', 'seien', 'seiet']);
 const CHECK_TAIL = 'Tell the learner this result first, then explain it simply in at most two sentences.';
 const CHECKS_WITHDRAWN: Record<string, string> = {
-  aux: 'check aux v0 wrote false verdicts (IMPLEMENTATION_REPORT.md §23a); migrate with --checks aux1',
+  aux: 'check aux v0 wrote false verdicts (IMPLEMENTATION_REPORT.md §23a); migrate with --checks aux2',
+  aux1: 'check aux v1 wrote false verdicts (IMPLEMENTATION_REPORT.md §24.5); migrate with --checks aux2',
 };
 // reasons: ibeto/packs/lookup.py AUX_SENSE_EXCEPTIONS
-const AUX_SENSE_EXCEPTIONS = new Set(['folgen', 'altern']);
+const AUX_SENSE_EXCEPTIONS = new Set(['folgen', 'altern', 'abschrecken', 'wachen', 'hocken', 'vorstehen', 'fortwähren',
+  'kreisen', 'paddeln', 'galoppieren', 'desertieren', 'flanieren', 'sprinten', 'korrodieren', 'faulen', 'streunen',
+  'staken', 'bereitstehen', 'näherstehen', 'einstehen']);
 const AUX_PREPOSITIONS = new Set(['an', 'auf', 'aus', 'bei', 'bis', 'durch', 'für', 'gegen', 'hinter', 'in', 'mit',
   'nach', 'neben', 'ohne', 'seit', 'über', 'um', 'unter', 'von', 'vor', 'während', 'wegen', 'zu', 'zwischen', 'ab',
-  'gegenüber', 'außer', 'trotz', 'statt', 'entlang', 'am', 'ans', 'aufs', 'beim', 'im', 'ins', 'vom', 'zum', 'zur',
-  'durchs', 'fürs', 'ums', 'übers', 'unters', 'vors', 'hinters']);
+  'gegenüber', 'außer', 'trotz', 'statt', 'entlang']);
+const AUX_CONTRACTED = new Set(['am', 'ans', 'aufs', 'beim', 'im', 'ins', 'vom', 'zum', 'zur', 'durchs', 'fürs',
+  'ums', 'übers', 'unters', 'vors', 'hinters']);
 const AUX_OBJECT_ONLY = new Set(['mich', 'dich', 'ihn', 'sich', 'uns', 'euch', 'einander', 'den', 'einen', 'keinen',
-  'meinen', 'deinen', 'seinen', 'ihren', 'unseren', 'euren', 'diesen', 'jeden', 'jenen', 'welchen']);
+  'meinen', 'deinen', 'seinen', 'ihren', 'unseren', 'euren', 'diesen', 'jeden', 'jenen', 'welchen', 'manchen']);
 const AUX_PRONOUNS = new Set(['ich', 'du', 'er', 'sie', 'es', 'wir', 'ihr', 'man']);
+const AUX_DATIVE_PRONOUNS = new Set(['mir', 'dir', 'ihm', 'ihnen', 'niemandem', 'jemandem']);
 const AUX_NP_DET = new Set(['der', 'die', 'das', 'ein', 'eine', 'kein', 'keine', 'mein', 'meine', 'dein', 'deine',
-  'seine', 'ihre', 'unser', 'unsere', 'euer', 'eure', 'diese', 'dieses', 'dieser', 'jede', 'jedes', 'jeder', 'jene',
-  'jenes', 'jener', 'manche', 'manches', 'mancher', 'welche', 'welches', 'welcher', 'alle']);
-const AUX_ANY_DET = new Set([...AUX_NP_DET, ...AUX_OBJECT_ONLY, 'dem', 'des', 'einem', 'einer', 'eines', 'keinem',
-  'keiner', 'keines', 'meinem', 'meiner', 'meines', 'deinem', 'deiner', 'deines', 'seinem', 'seiner', 'seines',
-  'ihrem', 'ihrer', 'ihres', 'unserem', 'unserer', 'unseres', 'eurem', 'eurer', 'eures', 'diesem', 'jedem', 'jenem',
-  'manchem', 'welchem', 'allen', 'aller']);
+  'sein', 'seine', 'ihre', 'unser', 'unsere', 'euer', 'eure', 'diese', 'dieses', 'dieser', 'jede', 'jedes', 'jeder',
+  'jene', 'jenes', 'jener', 'manche', 'manches', 'mancher', 'welche', 'welches', 'welcher', 'alle']);
+const AUX_OBLIQUE_DET = new Set(['dem', 'des', 'einem', 'einer', 'eines', 'keinem', 'keiner', 'keines', 'meinem',
+  'meiner', 'meines', 'deinem', 'deiner', 'deines', 'seinem', 'seiner', 'seines', 'ihrem', 'ihrer', 'ihres',
+  'unserem', 'unserer', 'unseres', 'eurem', 'eurer', 'eures', 'diesem', 'jedem', 'jenem', 'manchem', 'welchem',
+  'allen', 'aller']);
+const AUX_WH = new Set(['wo', 'wie', 'wann', 'warum', 'wieso', 'weshalb', 'weswegen', 'wohin', 'woher']);
+const AUX_PERSONAL = new Set([...AUX_PRONOUNS, ...AUX_DATIVE_PRONOUNS, 'mich', 'dich', 'ihn', 'sich', 'uns', 'euch',
+  'einander']);
+const AUX_ADVERB_POS = new Set(['adv', 'particle']);
+const AUX_NOT_ADVERB_POS = new Set(['pron', 'det', 'article', 'num', 'verb', 'noun', 'name', 'prep', 'postp']);
+const AUX_DET = new Set([...AUX_NP_DET, ...AUX_OBLIQUE_DET]);
+const AUX_CLOSED = new Set([...AUX_PREPOSITIONS, ...AUX_CONTRACTED, ...AUX_PERSONAL, ...AUX_DET, ...AUX_WH]);
 
-const npStart = (t: string) => AUX_NP_DET.has(t.toLowerCase());
-
-function inNp(prev: string): boolean {
-  const w = prev.toLowerCase();
-  return AUX_ANY_DET.has(w) || (isLower(first(prev)) && !(w in HABEN_TO_SEIN) &&
-    ['e', 'en', 'em', 'er', 'es'].some(e => w.endsWith(e)));
+/** See lookup.py _adverbial(). */
+function adverbial(db: Db, w: string): boolean {
+  if (AUX_WH.has(w)) {
+    return true;
+  }
+  const pos = new Set(db.all('SELECT pos FROM entry WHERE word=? AND rank=0', [w]).map(r => r.pos));
+  return [...pos].some(p => AUX_ADVERB_POS.has(p) || p === 'adj') && ![...pos].some(p => AUX_NOT_ADVERB_POS.has(p));
 }
 
-/** See lookup.py has_object(). */
-export function hasObject(db: Db, seg: string): boolean {
+/** See lookup.py clause_safe(). */
+export function clauseSafe(db: Db, seg: string, skip: Set<string>): boolean {
   const toks = words(seg);
-  let starts = 0;
-  let afterPrep = 0;
-  for (let k = 0; k < toks.length; k++) {
+  const n = toks.length;
+  let phrases = 0;
+  let k = 0;
+  const t0 = toks[0] ?? '';
+  if (n && isUpper(first(t0)) && (AUX_CLOSED.has(t0.toLowerCase()) || skip.has(t0.toLowerCase()) ||
+      adverbial(db, t0.toLowerCase()))) {
+    toks[0] = t0.toLowerCase();
+  }
+  const nounPhrase = (start: number): number | null => {
+    let j = start;
+    while (j < n && isLower(first(toks[j]))) {
+      const w = toks[j].toLowerCase();
+      if (AUX_PREPOSITIONS.has(w) || AUX_CONTRACTED.has(w) || AUX_OBJECT_ONLY.has(w) || w in HABEN_TO_SEIN ||
+          AUX_NP_DET.has(w) || AUX_OBLIQUE_DET.has(w) || AUX_PRONOUNS.has(w) || skip.has(w)) {
+        return null;
+      }
+      j += 1;
+    }
+    return j < n && isUpper(first(toks[j])) ? j + 1 : null;
+  };
+  while (k < n) {
     const t = toks[k];
     const w = t.toLowerCase();
-    if (AUX_PREPOSITIONS.has(w)) {
-      afterPrep = 3;
+    if (skip.has(w)) {
+      k += 1;
       continue;
     }
-    const inside = afterPrep > 0;
-    afterPrep = Math.max(0, afterPrep - 1);
-    if (inside) {
+    if (isUpper(first(t)) && !AUX_CLOSED.has(w)) {
+      phrases += 1;
+      k += 1;
       continue;
     }
     if (AUX_OBJECT_ONLY.has(w)) {
-      return true;
+      return false;
     }
-    if (AUX_PRONOUNS.has(w) || npStart(t)) {
-      starts += 1;
-    } else if (isUpper(first(t)) && k && !inNp(toks[k - 1])) {
-      starts += 1;
-    } else if (isUpper(first(t)) && !k) {
-      const noun = db.all("SELECT 1 FROM entry WHERE word=? AND pos IN ('noun','name') AND rank<2 LIMIT 1", [t]).length;
-      const lower = db.all('SELECT 1 FROM entry WHERE word=? AND rank=0 LIMIT 1', [t.toLowerCase()]).length;
-      starts += noun && !lower ? 1 : 0;
+    if (AUX_PRONOUNS.has(w)) {
+      phrases += 1;
+      k += 1;
+      continue;
     }
+    if (AUX_DATIVE_PRONOUNS.has(w)) {
+      k += 1;
+      continue;
+    }
+    if (AUX_DET.has(w)) {
+      const end = nounPhrase(k + 1);
+      if (end === null && AUX_NP_DET.has(w)) {
+        phrases += 1;
+        k += 1;
+        continue;
+      }
+      if (end === null) {
+        return false;
+      }
+      phrases += AUX_NP_DET.has(w) ? 1 : 0;
+      k = end;
+      continue;
+    }
+    if (AUX_PREPOSITIONS.has(w) || AUX_CONTRACTED.has(w)) {
+      let j = k + 1;
+      if (j < n && AUX_PREPOSITIONS.has(w) && AUX_PERSONAL.has(toks[j].toLowerCase())) {
+        k = j + 1;
+        continue;
+      }
+      if (j < n && AUX_PREPOSITIONS.has(w) && isLower(first(toks[j])) && adverbial(db, toks[j])) {
+        k = j + 1;
+        continue;
+      }
+      if (j < n && AUX_PREPOSITIONS.has(w) && (AUX_DET.has(toks[j].toLowerCase()) || AUX_OBJECT_ONLY.has(toks[j].toLowerCase()))) {
+        j += 1;
+      }
+      let end = nounPhrase(j);
+      while (end !== null && end + 1 < n && (toks[end].toLowerCase() === 'und' || toks[end].toLowerCase() === 'oder')) {
+        j = end + 1;
+        if (AUX_DET.has(toks[j].toLowerCase())) {
+          j += 1;
+        }
+        end = nounPhrase(j);
+      }
+      if (end === null) {
+        return false;
+      }
+      k = end;
+      continue;
+    }
+    if (isLower(first(t)) && adverbial(db, w)) {
+      k += 1;
+      continue;
+    }
+    const end = nounPhrase(k);
+    if (end !== null) {
+      phrases += 1;
+      k = end;
+      continue;
+    }
+    return false;
   }
-  return starts >= 2;
+  return phrases === 1;
 }
 
 export function grammarKey(grammar: string | null, name: string): string | null {
@@ -695,7 +778,7 @@ export function auxErrors(db: Db, text: string): [string, string][] {
     const keys = new Set([...habs.map(h => h.toLowerCase()),
       ...toks.filter(t => isLower(first(t)) && participleLemmas(db, t, true).length).map(t => t.toLowerCase())]);
     const core = seg.split(',').filter(c => words(c).some(w => keys.has(w.toLowerCase()))).join(', ');
-    if (!ok || !verbs.length || hasObject(db, core)) {
+    if (!ok || !verbs.length || !clauseSafe(db, core, keys)) {
       continue;
     }
     const h = habs[0];
@@ -714,7 +797,7 @@ export function checkLines(db: Db, text: string): string[] {
       throw new Error(`pack enables withdrawn check '${c}': ${CHECKS_WITHDRAWN[c]}`);
     }
   }
-  if (!checks.includes('aux1')) {
+  if (!checks.includes('aux2')) {
     return [];
   }
   const lines = auxErrors(db, text).map(

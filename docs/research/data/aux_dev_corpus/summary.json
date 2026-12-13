@@ -1,6 +1,9 @@
 {
  "pack": "/Users/alberto/ibeto-data/packs/de.pack.v2f2.sqlite",
- "v0_commit": "289fa0a",
+ "withdrawn_commits": {
+  "v0": "289fa0a",
+  "v1": "963acee"
+ },
  "n_examples": 23906,
  "negative": {
   "v0": {
@@ -94,6 +97,11 @@
    "n": 3037,
    "fired": 0,
    "fired_on": []
+  },
+  "current": {
+   "n": 3037,
+   "fired": 0,
+   "fired_on": []
   }
  },
  "positive": {
@@ -106,6 +114,12 @@
   "v1": {
    "n": 241,
    "caught": 171,
+   "other_correction": 0,
+   "other_correction_on": []
+  },
+  "current": {
+   "n": 241,
+   "caught": 147,
    "other_correction": 0,
    "other_correction_on": []
   }

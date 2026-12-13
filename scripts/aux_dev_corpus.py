@@ -1,6 +1,6 @@
-"""Development corpus for the wrong-auxiliary check (IMPLEMENTATION_REPORT.md §24): Wiktionary example sentences
-(kaikki.org extract, registered in docs/content/SOURCES.md), used while check v1 was designed. SPENT for v1: it
-is not a test of v1, only a record of what v1 was tuned on.
+"""Development corpus for the wrong-auxiliary check (IMPLEMENTATION_REPORT.md §24, §25): Wiktionary example
+sentences (kaikki.org extract, registered in docs/content/SOURCES.md), used while checks v1 and v2 were designed.
+SPENT for v1 and v2: it is not a test of either, only a record of what they were tuned on.
 
     uv run python scripts/aux_dev_corpus.py --pack ~/ibeto-data/packs/de.pack.v2f2.sqlite [--out ...summary.json]
 
@@ -11,7 +11,8 @@ is not a test of v1, only a record of what v1 was tuned on.
   A catch is a verdict whose correction is part of the original sentence. The cases are selected with v1's own
   participle reader, which favours v1's recall.
 - v0 (withdrawn, commit 289fa0a) runs on the same cases as the negative control: it must fire on the negative
-  corpus, or the corpus could not show a false verdict at all.
+  corpus, or the corpus could not show a false verdict at all. v1 (withdrawn, commit 963acee) runs beside it
+  for comparison; "current" is the check in ibeto/packs/lookup.py.
 """
 
 from __future__ import annotations
@@ -25,22 +26,23 @@ import sys
 import tempfile
 from pathlib import Path
 
-from ibeto.packs import lookup as v1
+from ibeto.packs import lookup as cur
 
 ROOT = Path(__file__).resolve().parents[1]
 KAIKKI = Path("~/ibeto-data/raw/kaikki/German.jsonl").expanduser()
-V0_COMMIT = "289fa0a"
+WITHDRAWN = {"v0": "289fa0a", "v1": "963acee"}
 SEIN_IND = {"bin", "bist", "ist", "sind", "seid", "war", "warst", "waren", "wart"}
 
 
-def load_v0():
-    src = subprocess.run(["git", "-C", str(ROOT), "show", f"{V0_COMMIT}:ibeto/packs/lookup.py"],
+def load_withdrawn(name: str):
+    """lookup.py as of a withdrawn check's commit, imported as its own module."""
+    src = subprocess.run(["git", "-C", str(ROOT), "show", f"{WITHDRAWN[name]}:ibeto/packs/lookup.py"],
                          check=True, capture_output=True, text=True).stdout
-    f = Path(tempfile.mkdtemp()) / "lookup_v0.py"
+    f = Path(tempfile.mkdtemp()) / f"lookup_{name}.py"
     f.write_text(src, encoding="utf-8")
-    spec = importlib.util.spec_from_file_location("lookup_v0", f)
+    spec = importlib.util.spec_from_file_location(f"lookup_{name}", f)
     mod = importlib.util.module_from_spec(spec)
-    sys.modules["lookup_v0"] = mod
+    sys.modules[f"lookup_{name}"] = mod
     spec.loader.exec_module(mod)
     return mod
 
@@ -65,8 +67,10 @@ def main() -> None:
     ap.add_argument("--pack", required=True)
     ap.add_argument("--out")
     a = ap.parse_args()
-    v0 = load_v0()
-    c0, c1 = v0.open_pack(a.pack), v1.open_pack(a.pack)
+    mods = {name: load_withdrawn(name) for name in WITHDRAWN} | {"current": cur}
+    cons = {name: m.open_pack(a.pack) for name, m in mods.items()}
+    c1 = cons["current"]
+    v1 = cur
     xs = examples()
     haben = {h for h in v1.HABEN_TO_SEIN}
     neg = [t for t in xs if {w.lower() for w in re.findall(r"\w+", t)} & haben]
@@ -89,8 +93,9 @@ def main() -> None:
         pos.append((t, re.sub(rf"\b{aux[0]}\b", h.capitalize() if aux[0][:1].isupper() else h, t, count=1)))
     if not neg or not pos:
         raise SystemExit(f"empty corpus: {len(neg)} negative, {len(pos)} positive")
-    res = {"pack": a.pack, "v0_commit": V0_COMMIT, "n_examples": len(xs), "negative": {}, "positive": {}}
-    for name, mod, con in (("v0", v0, c0), ("v1", v1, c1)):
+    res = {"pack": a.pack, "withdrawn_commits": WITHDRAWN, "n_examples": len(xs), "negative": {}, "positive": {}}
+    for name, mod in mods.items():
+        con = cons[name]
         fired = [{"text": t, "verdict": mod.aux_errors(con, t)} for t in neg]
         fired = [f for f in fired if f["verdict"]]
         caught = [w for t, w in pos if any(f.rstrip(".!?") in t for _, f in mod.aux_errors(con, w))]

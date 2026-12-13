@@ -1529,3 +1529,52 @@ Computed by running v1 on the 74 prompts with pack `71f81017…`. Output: `docs/
 - **Set S2 is spent** for every fix of these two defects.
 
 The object test is the weak part. Both failures are noun phrases it cannot delimit: a word window is not a parser.
+
+## 25. Check aux v2: refuse by default (2026-12-12)
+
+### 25.1 Design (`checks: ["aux2"]`; v0 `aux` and v1 `aux1` withdrawn)
+
+§24.5 showed that v1's object test fails on noun phrases a word window cannot delimit. Patching the two defects one by one would be tuned on a spent set and leave the next unseen phrase to break it. v2 inverts the test instead.
+
+- **v1:** gives a verdict unless it *finds* an object.
+- **v2 (`clause_safe` in `lookup.py`, ported to `clauseSafe` in `mobile/src/pack.ts`):** gives a verdict only when *every* word in the clauses holding the haben form and the participles is read as one of:
+  - the haben form or a participle;
+  - **exactly one** phrase that may be the subject. Phrases are counted, never guessed: a subject pronoun, a phrase starting with a nominative-or-accusative determiner, a bare capitalised noun or name, a determiner standing alone (*Das hat dir … misslungen*), or lower-case modifiers ending in a noun (*viele Kunden*, *zwei Menschen*, *letztes Jahr*);
+  - a dative phrase or pronoun (*einem alten Freund*, *mir*, *niemandem*);
+  - a prepositional phrase that ends at its noun, pronoun or adverb. A fused article (*am*, *im*) takes no further determiner. Nouns coordinated inside the phrase stay inside (*für Forschung und Entwicklung*);
+  - an adverb: a word the pack lists as adverb, particle or uninflected adjective, and as nothing that could start an object (pronoun, determiner, numeral, verb, noun, preposition). Question adverbs are a closed class.
+- **Anything else means no verdict:** an accusative form, a second phrase, an infinitive, a word the pack does not know, a subordinator. Counting an extra phrase can only remove a verdict, never add one.
+- **Known limits:**
+  - a time phrase in the accusative (*letztes Jahr*) counts as a phrase, so *Er hat letztes Jahr gestorben* gets no verdict;
+  - possessive *sein* still silences the check, as in v1;
+  - *fahren*-type verbs ("haben or sein") are still left to the model.
+
+**Pack data.** These sein-only entries in the pack take haben, or either auxiliary, **with no object**, so no clause reader can protect them. They are added to `AUX_SENSE_EXCEPTIONS`, each with its reason, for a native-speaker audit:
+- *abschrecken* (set S2);
+- 17 from an audit of the 561 sein-only verbs not yet used in any set (Claude as German reviewer, §17): *wachen, hocken, vorstehen, fortwähren, kreisen, paddeln, galoppieren, desertieren, flanieren, sprinten, korrodieren, faulen, streunen, staken, bereitstehen, näherstehen, einstehen*.
+
+Verbs that take haben only with an object are deliberately not listed: the reader must refuse those, and set S3 tests that.
+
+### 25.2 Development record (spent data only)
+
+| | Wiktionary corpus: false verdicts | caught | wrong correction | set S2 (spent): R1 | R2 |
+|---|---|---|---|---|---|
+| v0 (289fa0a) | 9 / 3,037 | 182 / 241 | 0 | — | — |
+| v1 (963acee) | 0 / 3,037 | 171 / 241 | 0 | 2 / 44 | 28 / 30 |
+| **v2** | **0 / 3,037** | **147 / 241** | 0 | **0 / 44** | **28 / 30** |
+
+- **Sources:**
+  - corpus: `scripts/aux_dev_corpus.py` → `docs/research/data/aux_dev_corpus/summary.json`. It now runs v0 and v1 from their commits beside the current code, and the v0/v1 rows reproduce §24.2.
+  - S2: `scripts/aux_code_rules.py` → `docs/research/data/stageS2/code_rules_aux2_dev.json`.
+- **Both sets are development data for v2,** not tests. Four extensions were made after reading the corpus cases v2 lost against v1: question adverbs, coordination inside a prepositional phrase, preposition + pronoun, and counted phrases. The S2 numbers are therefore not evidence.
+- **Recall cost:** v2 catches 24 fewer corpus errors than v1 (147 vs 171) and gives no false verdicts.
+- **New scorer:** `scripts/aux_code_rules.py` is the scorer for R1/R2. §24.5's `code_rules.json` was computed before it existed.
+- **Tests:**
+  - every v1 false verdict and every new reading path is in pytest and in the regenerated golden (`pack_golden_v2f2aux2`); Python/phone parity holds;
+  - four planted defects in the port each turn jest red: a phrase that swallows the next word, the adverb guard, the phrase count, and coordination;
+  - a new pytest checks that every closed class and exception key is the same in `pack.ts`; a planted missing exception turns it red;
+  - earlier golden JSONs are byte-identical.
+
+**Pack:** `~/ibeto-data/packs/de.pack.v2f2aux2.sqlite` = `migrate --retrieval 2 --facts 2 --checks aux2` of pack-de-v1, sha256 `e6e329344ac6a00261126174c76ebdf0e77cb6b21066b57b31fbccb115c65dd3`.
+
+v2 is frozen at the commit that adds this section, before set S3 exists.

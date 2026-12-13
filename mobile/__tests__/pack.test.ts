@@ -84,9 +84,9 @@ test('facts-2 golden exercises the contrast and sends no notes', () => {
 
 // Check "aux" (lookup.py CHECKS_AUX): code-decided wrong-auxiliary verdict.
 const goldenAux: {prompts: {text: string; grounding: string}[]} = JSON.parse(
-  readFileSync(path.join(dir, 'pack_golden_v2f2aux1.json'), 'utf8'),
+  readFileSync(path.join(dir, 'pack_golden_v2f2aux2.json'), 'utf8'),
 );
-const dbAux = nodeDb(path.join(dir, 'pack_golden_v2f2aux1.sqlite'));
+const dbAux = nodeDb(path.join(dir, 'pack_golden_v2f2aux2.sqlite'));
 
 test.each(goldenAux.prompts.map(p => [p.text, p.grounding]))(
   'aux-check grounding matches Python for %j',
@@ -100,6 +100,10 @@ test('aux golden exercises flagged and skipped sentences', () => {
   expect(by['Sie hatten schon gegangen.']).toContain('Correct sentence: Sie waren schon gegangen.');
   expect(by['Correct my sentence: Ich habe gestern nach Berlin gefahren.']).not.toContain('Checked by iBeto');
   expect(by['Ich habe ein Buch gekauft.'] ?? '').not.toContain('Checked by iBeto');
+  // v1's false verdicts on set S2 (§24.5) stay silent in v2
+  expect(by['Das Schiff hat am Morgen den Hafen angelaufen.']).not.toContain('Checked by iBeto');
+  expect(by['Der hohe Preis hat viele Kunden abgeschreckt.']).not.toContain('Checked by iBeto');
+  expect(by['Check my German: Wann hast du gestern heimgekommen?']).toContain('Correct sentence: Wann bist du gestern heimgekommen.');
 });
 
 test('credits list every source', () => {

@@ -147,13 +147,20 @@ def excluded() -> set[str]:
     return C.excluded_words(ft1=False) | S.PROBED | PROBED
 
 
-def build() -> dict:
+GROUPS = {"wrong": WRONG, "right_listed": RIGHT_LISTED, "right_sein": RIGHT_SEIN, "right_haben": RIGHT_HABEN}
+PROVENANCE = (
+    "Development set S2, built 2026-11-30 by scripts/make_dev_de_s2.py: sentences written by Claude as German "
+    "reviewer (§17), verbs checked against pack-de-v1's auxiliaries, after check aux v1 was frozen and before "
+    "any set S2 answer existed. Development only, base model only.")
+
+
+def build_set(groups: dict, prefix: str, used: set[str], provenance: str) -> dict:
+    """A wrong-auxiliary set from its groups (shared by sets S2 and S3, make_dev_de_s3.py): every verb checked
+    against the pack's auxiliary for its group and against `used`, prompts and references written the same way."""
     con = open_pack(str(C.PACK))
-    used = excluded()
     need = {"wrong": lambda v, p: sein_only(con, v, p), "right_sein": lambda v, p: sein_only(con, v, p),
             "right_listed": lambda v, p: perfekt_aux(con, v, p) == "sein",
             "right_haben": lambda v, p: perfekt_aux(con, v, p) == "haben"}
-    groups = {"wrong": WRONG, "right_listed": RIGHT_LISTED, "right_sein": RIGHT_SEIN, "right_haben": RIGHT_HABEN}
     bad = [(g, x[0], perfekt_aux(con, x[0], x[1])) for g, xs in groups.items() for x in xs if not need[g](x[0], x[1])]
     if bad:
         raise SystemExit(f"pack auxiliary disagrees with the group: {bad}")
@@ -169,7 +176,7 @@ def build() -> dict:
     for g, xs in groups.items():
         for k, x in enumerate(xs):
             v, pp, good = x[:3]
-            item = {"id": f"s2_{g}_{v}", "stratum": "sentence", "group": g, "kind": "aux", "words": [v]}
+            item = {"id": f"{prefix}_{g}_{v}", "stratum": "sentence", "group": g, "kind": "aux", "words": [v]}
             if g == "wrong":
                 shown, aux = S.swap(good, S.SEIN_TO_HABEN)
                 ref = S.REF_WRONG.format(good=good, why=f"{v} takes sein")
@@ -183,27 +190,32 @@ def build() -> dict:
                     item["subgroup"] = x[3]
             items.append(item | {"prompt": ASK[k % 3].format(s=shown), "ref": ref, "must": [aux.lower()]})
     ex = sorted(used)
-    return {"provenance": (
-        "Development set S2, built 2026-11-30 by scripts/make_dev_de_s2.py: sentences written by Claude as German "
-        "reviewer (§17), verbs checked against pack-de-v1's auxiliaries, after check aux v1 was frozen and before "
-        "any set S2 answer existed. Development only, base model only."),
-        "excluded": {"n": len(ex), "sha256": hashlib.sha256("\n".join(ex).encode("utf-8")).hexdigest(), "words": ex},
-        "items": items}
+    return {"provenance": provenance,
+            "excluded": {"n": len(ex), "sha256": hashlib.sha256("\n".join(ex).encode("utf-8")).hexdigest(), "words": ex},
+            "items": items}
 
 
-def check(d: dict) -> None:
+def build() -> dict:
+    return build_set(GROUPS, "s2", excluded(), PROVENANCE)
+
+
+def check_set(d: dict, groups: dict[str, int], subgroups: dict[str, int]) -> None:
     items = d["items"]
-    assert len(items) == 74 and len({x["id"] for x in items}) == 74
-    assert collections.Counter(x["group"] for x in items) == {"wrong": 30, "right_listed": 20, "right_sein": 12,
-                                                              "right_haben": 12}
-    assert collections.Counter(x.get("subgroup") for x in items if x["group"] == "right_listed") == \
-        {"object": 9, "infinitive": 11}
+    n = sum(groups.values())
+    assert len(items) == n and len({x["id"] for x in items}) == n
+    assert collections.Counter(x["group"] for x in items) == groups
+    assert collections.Counter(x.get("subgroup") for x in items if x["group"] == "right_listed") == subgroups
     assert all(x["stratum"] == "sentence" for x in items)
-    assert len({x["words"][0] for x in items}) == 74                     # one verb, one item
+    assert len({x["words"][0] for x in items}) == n                      # one verb, one item
     ex = d["excluded"]
     assert hashlib.sha256("\n".join(ex["words"]).encode("utf-8")).hexdigest() == ex["sha256"]
     assert not {x["words"][0] for x in items} & set(ex["words"])
     assert all(x["ref"].startswith("Correct:") == (x["group"] != "wrong") for x in items)
+
+
+def check(d: dict) -> None:
+    check_set(d, {"wrong": 30, "right_listed": 20, "right_sein": 12, "right_haben": 12},
+              {"object": 9, "infinitive": 11})
 
 
 def main() -> None:

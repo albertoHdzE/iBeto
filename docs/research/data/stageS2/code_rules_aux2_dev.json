@@ -1,0 +1,617 @@
+{
+ "set": "scripts/dev_de_s2.json",
+ "set_sha256": "9366d35622fb05a1c20408cded1ff370e635acc50786b853fe8ed72178be7d6d",
+ "pack_sha256": "e6e329344ac6a00261126174c76ebdf0e77cb6b21066b57b31fbccb115c65dd3",
+ "checks": [
+  "aux2"
+ ],
+ "R1_right_fired": 0,
+ "R1_n": 44,
+ "R1_pass": true,
+ "R2_wrong_fired": 28,
+ "R2_n": 30,
+ "R2_wrong_correction_is_reference": 28,
+ "R2_min": 20,
+ "R2_pass": true,
+ "counts": {
+  "right_haben/False": 12,
+  "right_listed/False": 20,
+  "right_sein/False": 12,
+  "wrong/False": 2,
+  "wrong/True": 28
+ },
+ "items": [
+  {
+   "id": "s2_wrong_auskommen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Wir sind immer gut miteinander ausgekommen",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_einreisen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Wir sind über Österreich eingereist",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_emigrieren",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Ihre Familie ist 1990 nach Australien emigriert",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_kollabieren",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Der Patient ist im Wartezimmer kollabiert",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_versinken",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Das Schiff ist im Sturm versunken",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_entgleiten",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Die Tasse ist mir aus der Hand entglitten",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_zurückweichen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Die Menge ist vor der Polizei zurückgewichen",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_auslaufen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Die Milch ist aus der Packung ausgelaufen",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_verfallen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Mein Gutschein ist leider verfallen",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_verkommen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Der Garten ist völlig verkommen",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_abrutschen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Er ist beim Klettern abgerutscht",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_durchfallen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Ich bin in der Prüfung durchgefallen",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_auffallen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Der Fehler ist niemandem aufgefallen",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_einfallen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_wrong_heimkommen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Wann bist du gestern heimgekommen",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_aufsteigen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Unser Verein ist in die erste Liga aufgestiegen",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_erblassen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Sie ist vor Schreck erblasst",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_gleiten",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Das Segelflugzeug ist lautlos über das Tal geglitten",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_aufgehen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Der Mond ist hinter den Bergen aufgegangen",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_abkommen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Der Fahrer ist von der Straße abgekommen",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_zurechtkommen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Ich bin mit dem neuen Handy gut zurechtgekommen",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_erlöschen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Das Feuer ist von selbst erloschen",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_absterben",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Die alten Bäume sind langsam abgestorben",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_gelangen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_wrong_davonkommen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Er ist mit einer Geldstrafe davongekommen",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_umkommen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Bei dem Unfall sind zwei Menschen umgekommen",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_eindringen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Wasser ist in den Keller eingedrungen",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_schlendern",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Wir sind am Abend durch die Altstadt geschlendert",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_genesen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Mein Großvater ist schnell genesen",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_wrong_ansteigen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "correction": "Die Temperatur ist in der Nacht stark angestiegen",
+   "correction_is_reference": true
+  },
+  {
+   "id": "s2_right_listed_anlaufen",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_listed_auftreten",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_listed_zurückfahren",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_listed_verfliegen",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_listed_schleichen",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_listed_vorrücken",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_listed_abschrecken",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_listed_zusammenfahren",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_listed_durchlaufen",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_listed_hinausgehen",
+   "group": "right_listed",
+   "subgroup": "infinitive",
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_listed_durchkommen",
+   "group": "right_listed",
+   "subgroup": "infinitive",
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_listed_mitgehen",
+   "group": "right_listed",
+   "subgroup": "infinitive",
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_listed_hereinkommen",
+   "group": "right_listed",
+   "subgroup": "infinitive",
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_listed_zukommen",
+   "group": "right_listed",
+   "subgroup": "infinitive",
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_listed_absaufen",
+   "group": "right_listed",
+   "subgroup": "infinitive",
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_listed_leerlaufen",
+   "group": "right_listed",
+   "subgroup": "infinitive",
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_listed_zufallen",
+   "group": "right_listed",
+   "subgroup": "infinitive",
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_listed_heimgehen",
+   "group": "right_listed",
+   "subgroup": "infinitive",
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_listed_vorübergehen",
+   "group": "right_listed",
+   "subgroup": "infinitive",
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_listed_überlaufen",
+   "group": "right_listed",
+   "subgroup": "infinitive",
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_sein_erröten",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_sein_entgleisen",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_sein_erblinden",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_sein_ausreisen",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_sein_immigrieren",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_sein_ergrauen",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_sein_verschimmeln",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_sein_abmagern",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_sein_vernarben",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_sein_verblühen",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_sein_zurückbleiben",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_sein_verarmen",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_haben_malen",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_haben_reparieren",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_haben_bestellen",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_haben_vergessen",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_haben_verlieren",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_haben_besuchen",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_haben_aufräumen",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_haben_einkaufen",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_haben_waschen",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_haben_öffnen",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_haben_erzählen",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  },
+  {
+   "id": "s2_right_haben_benutzen",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "correction": null,
+   "correction_is_reference": false
+  }
+ ]
+}
