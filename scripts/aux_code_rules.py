@@ -3,6 +3,12 @@ prompt of a set and writes which items it fired on. No model, no judge.
 
     uv run python scripts/aux_code_rules.py --set scripts/dev_de_s3.json --pack PACK [--out .../code_rules.json]
         [--min-wrong 20]
+    uv run python scripts/aux_code_rules.py --corpus ~/ibeto-data/sets/s4_corpus.json --pack PACK --min-wrong 0 ...
+
+--corpus (set S4, §26): the MERLIN corpus file of make_dev_de_s4.py; its "right" sentences count as right items,
+"synth" as wrong, and "real" (learner errors, too few for a rate) are listed apart and enter neither rule.
+Every item records whether the clause reader (lookup.clause_safe) was reached, so a count of false verdicts
+comes with the number of sentences that could have produced one (Review 5 F3).
 
 - R1: the check fires on 0 of the items whose group is not "wrong" (a correct sentence: any verdict is false).
 - R2: it fires on >= --min-wrong of the "wrong" items, and every correction it writes equals the reference
@@ -22,6 +28,7 @@ import re
 import sys
 from pathlib import Path
 
+from ibeto.packs import lookup as L
 from ibeto.packs.lookup import aux_errors, check_lines, config, open_pack
 
 
@@ -32,25 +39,48 @@ def reference(ref: str) -> str:
     return m.group(1).rstrip(".!?")
 
 
+def corpus_items(corpus: dict) -> list[dict]:
+    """Set S4's corpus as items: the sentence itself is the learner's message."""
+    return ([{"id": x["id"], "group": "right", "prompt": x["text"], "good": x["text"]} for x in corpus["right"]]
+            + [{"id": x["id"], "group": "wrong", "prompt": x["text"], "good": x["good"]} for x in corpus["synth"]]
+            + [{"id": x["id"], "group": "real", "prompt": x["text"], "good": x["good"]} for x in corpus["real"]])
+
+
 def score(items: list[dict], con) -> dict:
-    out = []
-    for it in items:
-        v = aux_errors(con, it["prompt"])
-        corr = v[0][1].rstrip(".!?") if v else None
-        out.append({"id": it["id"], "group": it["group"], "subgroup": it.get("subgroup"), "fired": bool(v),
-                    "correction": corr,
-                    "correction_is_reference": bool(v) and corr == reference(it["ref"])})
+    out, reached = [], []
+    real_clause_safe = L.clause_safe
+
+    def counting(*args, **kw):                 # aux_errors calls the module's clause_safe: count, do not alter
+        reached.append(1)
+        return real_clause_safe(*args, **kw)
+
+    L.clause_safe = counting
+    try:
+        for it in items:
+            reached.clear()
+            v = aux_errors(con, it["prompt"])
+            corr = v[0][1].rstrip(".!?") if v else None
+            good = it["good"].rstrip(".!?") if "good" in it else reference(it["ref"])
+            out.append({"id": it["id"], "group": it["group"], "subgroup": it.get("subgroup"), "fired": bool(v),
+                        "reached_clause_reader": bool(reached), "correction": corr,
+                        "correction_is_reference": bool(v) and corr == good})
+    finally:
+        L.clause_safe = real_clause_safe
     return {"items": out}
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", required=True)
+    src = ap.add_mutually_exclusive_group(required=True)
+    src.add_argument("--set")
+    src.add_argument("--corpus")
     ap.add_argument("--pack", required=True)
     ap.add_argument("--out")
     ap.add_argument("--min-wrong", type=int, default=20)
     a = ap.parse_args()
-    items = json.loads(Path(a.set).read_text(encoding="utf-8"))["items"]
+    path = Path(a.set or a.corpus).expanduser()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    items = corpus_items(data) if a.corpus else data["items"]
     pack = Path(a.pack).expanduser()
     con = open_pack(str(pack))
     checks = config(con).get("checks", [])
@@ -60,7 +90,8 @@ def main() -> None:
         sys.exit(2)
     res = score(items, con)
     rows = res["items"]
-    right = [r for r in rows if r["group"] != "wrong"]
+    right = [r for r in rows if r["group"] not in ("wrong", "real")]
+    real = [r for r in rows if r["group"] == "real"]
     wrong = [r for r in rows if r["group"] == "wrong"]
     if not right or not wrong:
         print(f"refused: {len(right)} right, {len(wrong)} wrong items")
@@ -68,9 +99,12 @@ def main() -> None:
     r1 = sum(r["fired"] for r in right)
     r2 = sum(r["fired"] for r in wrong)
     r2ref = sum(r["correction_is_reference"] for r in wrong)
-    summary = {"set": a.set, "set_sha256": hashlib.sha256(Path(a.set).read_bytes()).hexdigest(),
+    summary = {"set": str(path), "set_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                "pack_sha256": hashlib.sha256(pack.read_bytes()).hexdigest(), "checks": checks,
                "R1_right_fired": r1, "R1_n": len(right), "R1_pass": r1 == 0,
+               "R1_right_reached_clause_reader": sum(r["reached_clause_reader"] for r in right),
+               "R2_wrong_reached_clause_reader": sum(r["reached_clause_reader"] for r in wrong),
+               "real_fired": sum(r["fired"] for r in real), "real_n": len(real),
                "R2_wrong_fired": r2, "R2_n": len(wrong), "R2_wrong_correction_is_reference": r2ref,
                "R2_min": a.min_wrong, "R2_pass": r2 >= a.min_wrong and r2ref == r2,
                "counts": dict(sorted(collections.Counter(f"{r['group']}/{r['fired']}" for r in rows).items())),
@@ -78,8 +112,11 @@ def main() -> None:
     print(f"R1 fired on {r1}/{len(right)} right items: {'pass' if summary['R1_pass'] else 'FAIL'}")
     print(f"R2 fired on {r2}/{len(wrong)} wrong items, {r2ref}/{r2} corrections = reference: "
           f"{'pass' if summary['R2_pass'] else 'FAIL'}")
+    print(f"clause reader reached by {summary['R1_right_reached_clause_reader']}/{len(right)} right and "
+          f"{summary['R2_wrong_reached_clause_reader']}/{len(wrong)} wrong items; real: fired on "
+          f"{summary['real_fired']}/{len(real)}")
     for r in rows:
-        if r["fired"] != (r["group"] == "wrong") or (r["fired"] and not r["correction_is_reference"]):
+        if r["group"] == "real" or r["fired"] != (r["group"] == "wrong") or (r["fired"] and not r["correction_is_reference"]):
             print(f"  {r['group']}/{r['subgroup']} {r['id']}: fired={r['fired']} -> {r['correction']}")
     if a.out:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)

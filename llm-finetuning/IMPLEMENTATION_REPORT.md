@@ -1729,3 +1729,67 @@ v3 gives **the same verdicts as v2** (same `aux_errors` decisions, same correcte
   - (a) A set written blind to the check (F4). The candidate is the **MERLIN learner corpus** (registered in SOURCES.md, CC BY-SA 4.0, not ingested): real learner texts with target hypotheses, from which haben→sein corrections and correct Perfekt sentences can be extracted by a mechanical rule, not chosen by the author of the check.
   - (b) A judge criterion that fails a false grammar explanation (F1). The task-v2 judge does not. It has to be calibrated on the F1 answers (known false) before it is trusted.
 - Review 5 items still open: F5 `regrade_meta`, F6 model weight hashes, F8 analyser refusal of `git_dirty` runs.
+
+### 26.3 Set S4 (registered 2026-12-13, before any v3 run on it)
+
+**Source.** MERLIN learner corpus v1.2 (`merlin-text-v1.2.zip`, sha256 `949f1ef6c22e6602…`, CC BY-SA 4.0, registered in SOURCES.md), 1033 German texts. Each text has the learner's text and two annotator target hypotheses: TH1 minimal, TH2 extended.
+
+**Builder.** `scripts/make_dev_de_s4.py` selects by rule and seed only. No sentence is written or picked by hand, and the builder never runs the check (`aux_errors`, `clause_safe`, `check_lines`). This answers F4.
+
+- **Corpus file:** `~/ibeto-data/sets/s4_corpus.json` (sha256 `7e5cd17a52fe5fbd…`), used for the code rules. Not in the repo; rebuilt from the zip by the builder.
+
+| group | n | rule |
+|---|---|---|
+| right | 11572 | every TH1 sentence of 3+ words, as the annotators corrected it |
+| synth | 68 | TH1 sentences with exactly one sein form and exactly one participle, every verb of which the pack lists as sein-only; sein swapped to haben |
+| real | 18 | each learner haben form that TH1 or TH2 replaced by the matching sein form: the TH sentence with only that word put back (deduplicated by text) |
+
+- **synth caveat:** the truth label is the pack's sein-only data, the same data the check reads. So synth recall measures the clause reader on real learner sentence shapes, not the pack's labels.
+- **real caveat:** MERLIN learners rarely make this error (18 corrections in 1033 texts), and some are not Perfekt (*ich habe 17 Jahre alt*). Too few for a rate; each item is listed.
+- **Model set:** `scripts/dev_de_s4.json` (sha256 `b34129f3a1206360…`, 100 questions), drawn with seed 20261213.
+  - 60 of the 68 synth items, group `wrong`.
+  - 40 of the 933 TH1 sentences that have a haben form, a word the pack reads as a participle and no sein form, group `right_haben`.
+  - The prompts use set S's three wordings. Items carry no target words, since the set is base model only, so nothing is held out from SFT data.
+  - Fragments from MERLIN's abbreviations (*Juni geblieben habe.*) are kept: the rule is mechanical.
+
+**Code rules** (`scripts/aux_code_rules.py --corpus … --pack de.pack.v2f2aux3.sqlite --min-wrong 0`). The script now records, for every item, whether `clause_safe` was reached. It counts calls through the module and does not change them. On S3 it reproduces Review 5's 17/47.
+- **C1, false verdicts:** the check flags 0 of the 11572 right sentences.
+  - Every hit is listed.
+  - A hit is excluded only if the German reviewer (Claude, §17) finds the TH1 sentence itself wrong with haben, i.e. an annotator miss, with the reason written. Excluded hits are reported.
+  - The number that reach the clause reader is reported with C1 (F3).
+- **C2, corrections:** every verdict on a synth item equals the TH1 sentence. Recall is reported with a Wilson 95% interval and is not a pass bar.
+- **C3, real:** the 18 items are listed with the verdict. No rule.
+
+**Model rules** (dev_de_s4.json):
+- **Conditions and settings:**
+  - f2: no check.
+  - a2: check v2, run from branch `s4-a2-baseline`, which is this commit with `ibeto/packs/lookup.py` from 657ea39.
+  - a3: check v3.
+  - Granite 4 h-micro, `--system app`, n=3, temperature 0.3.
+  - Judge: llama-3.3-70b, task-v2 rubric, reparsed scoring primary, 21/21 controls.
+  - Intervals: question-level paired normal interval, plus bootstrap with seed 20261213.
+  - Every run comes from a commit: the analyser now refuses `git_dirty` runs for S4 (F8). One judge job at a time.
+- **M1:** a3 − f2 on wrong: the 95% interval's lower bound > 0. This means the correction is delivered, not that it is taught (F1).
+- **M2:** a3 − a2 on wrong: lower bound > −0.15. The new instruction does not lose the correction.
+- **M3, false explanations:** on the wrong items where the check fires, the per-item share of answers that state a false grammar claim.
+  - Labelled by a fresh Claude instance that sees only question and answer, shuffled, with condition and ids hidden.
+  - Criterion: an answer is FALSE-CLAIM if it states any rule, reason or fact about German that is false. A correct sentence that merely lacks a reason is not.
+  - **Calibration, before it labels S4:** it labels the 72 S3 a2 answers on the 24 fired wrong items. It must flag huschen #1, abfließen #2 and radeln #1 (Review 5's false-grammar examples) and find ≥14 false-claim answers among the 61 that passed. Otherwise the labeller is not used, and M3 is reported as not measured.
+  - **Rule:** a3 − a2 paired by item, upper bound < 0. With fewer than 10 fired items in the 60, M3 is reported as underpowered, not as a pass.
+- **M4:** a3 − f2 on right_haben: lower bound > −0.10. This is a noise check unless C1 has hits among these items (F2).
+- Answer length on fired items, a2 vs a3, is reported as context, not as a rule.
+
+**Predictions** (from §25's numbers, before any run):
+- C1: 0 hits, 20–150 right sentences reach the clause reader.
+- C2: all corrections equal TH1; recall 25–60%.
+- C3: 2–6 of 18 flagged.
+- Fired wrong items in the model set: 15–35.
+- M1: +0.25 to +0.55.
+- M2: about 0.
+- M3: a2 0.15–0.35, a3 0–0.10.
+- M4: about 0.
+
+**Decision:**
+- If C1, C2, M1, M2, M3 and M4 hold, v3 replaces v2 as the beta candidate, after an independent review.
+- If M3 fails and the rest hold, the instruction does not help: the next step is a check-supplied reason or no model text at all for the verdict.
+- If M2 fails, the new instruction loses corrections and is reverted.

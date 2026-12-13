@@ -198,15 +198,20 @@ DEV_DE_S2 = [(x["id"], x["prompt"], x["must"], []) for x in DEV_DE_S2_ITEMS]
 # Development set S3 (scripts/dev_de_s3.json, 77 q): check aux v2 (§25); the same groups as S2.
 DEV_DE_S3_ITEMS = json.loads((Path(__file__).with_name("dev_de_s3.json")).read_text(encoding="utf-8"))["items"]
 DEV_DE_S3 = [(x["id"], x["prompt"], x["must"], []) for x in DEV_DE_S3_ITEMS]
+# Set S4 (scripts/dev_de_s4.json, 100 q): check aux v3 (§26), drawn by rule from the MERLIN learner corpus.
+_S4 = Path(__file__).with_name("dev_de_s4.json")       # absent only while make_dev_de_s4.py builds it
+DEV_DE_S4_ITEMS = json.loads(_S4.read_text(encoding="utf-8"))["items"] if _S4.exists() else []
+DEV_DE_S4 = [(x["id"], x["prompt"], x["must"], []) for x in DEV_DE_S4_ITEMS]
 WORD_ITEMS = (HELDOUT_DE4_ITEMS + DEV_DE_B_ITEMS + DEV_DE_C_ITEMS + DEV_DE_H_ITEMS + DEV_DE_F_ITEMS
-              + DEV_DE_S_ITEMS + DEV_DE_S2_ITEMS + DEV_DE_S3_ITEMS)   # items with stratum, reference, target words
+              + DEV_DE_S_ITEMS + DEV_DE_S2_ITEMS + DEV_DE_S3_ITEMS + DEV_DE_S4_ITEMS)   # items with stratum, reference, target words
 # language of each question, for --pack: ids of earlier sets end in _<lang>; set 4 is all German
 QLANG = {x["id"]: "de" for x in WORD_ITEMS}
 WORDS = {x["id"]: x["words"] for x in WORD_ITEMS}     # target words, for --oracle
 SETS = {"traps": TRAPS, "heldout_de": HELDOUT_DE, "heldout_de2": HELDOUT_DE2,
         "heldout_de3": HELDOUT_DE3, "heldout_de4": HELDOUT_DE4, "dev_de_b": DEV_DE_B,
         "dev_de_c": DEV_DE_C, "dev_de_h": DEV_DE_H, "dev_de_f": DEV_DE_F,
-        "dev_de_s": DEV_DE_S, "dev_de_s2": DEV_DE_S2, "dev_de_s3": DEV_DE_S3}
+        "dev_de_s": DEV_DE_S, "dev_de_s2": DEV_DE_S2, "dev_de_s3": DEV_DE_S3,
+        "dev_de_s4": DEV_DE_S4}
 ALL_QUESTIONS = [t for qs in SETS.values() for t in qs]
 
 # Reference facts the judge grades against (one per trap; enforced below).

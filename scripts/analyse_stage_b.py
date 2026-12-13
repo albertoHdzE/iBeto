@@ -25,9 +25,9 @@ import bench_correctness as B  # noqa: E402
 from ibeto.eval.audit import AuditError, load_json_strict, paired, question_scores  # noqa: E402
 
 EXPECT = {"v1": (1, False), "v2": (2, False), "oracle": (2, True), "v3": (3, False),   # retrieval, oracle
-          "f2": (2, False), "fa": (2, False), "a1": (2, False), "a2": (2, False)}
-FACTS = {"f2": 2, "fa": 2, "a1": 2, "a2": 2}       # facts style per condition (absent = 1); IMPLEMENTATION_REPORT §21
-CHECKS = {"fa": ["aux"], "a1": ["aux1"], "a2": ["aux2"]}  # code-decided verdicts per condition; §22, §24, §25
+          "f2": (2, False), "fa": (2, False), "a1": (2, False), "a2": (2, False), "a3": (2, False)}
+FACTS = {"f2": 2, "fa": 2, "a1": 2, "a2": 2, "a3": 2}       # facts style per condition (absent = 1); IMPLEMENTATION_REPORT §21
+CHECKS = {"fa": ["aux"], "a1": ["aux1"], "a2": ["aux2"], "a3": ["aux3"]}  # code verdicts per condition; §22-§26
 # the packs Stage B ran on (IMPLEMENTATION_REPORT §13 (a)): pack-de-v1 and its v2 migration
 PACK_SHA = {"v1": "0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594db2f",
             "v2": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
@@ -40,16 +40,21 @@ PACK_SHA = {"v1": "0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594d
             # f2 + --checks aux1 (check v1, §24): ~/ibeto-data/packs/de.pack.v2f2aux1.sqlite
             "a1": "71f81017f176f4278f0719416d41f80bc869830ee8612603e8bce18ee2ed49c6",
             # f2 + --checks aux2 (check v2, §25): ~/ibeto-data/packs/de.pack.v2f2aux2.sqlite
-            "a2": "e6e329344ac6a00261126174c76ebdf0e77cb6b21066b57b31fbccb115c65dd3"}
+            "a2": "e6e329344ac6a00261126174c76ebdf0e77cb6b21066b57b31fbccb115c65dd3",
+            # f2 + --checks aux3 (check v3, §26): ~/ibeto-data/packs/de.pack.v2f2aux3.sqlite
+            "a3": "46b9cec06fc66027a48cfcbe6b5a7c867d9f4feb3e368db6689710f8bc70d2a3"}
 # bootstrap seed registered per set (default: §24's)
-BOOT_SEED = {"dev_de_s3": 20261212}
-CONTRASTS = [("v1", "v2"), ("v2", "oracle"), ("v1", "oracle"), ("v2", "v3"), ("v1", "v3"), ("v2", "f2"), ("f2", "fa"), ("f2", "a1"), ("f2", "a2")]
+BOOT_SEED = {"dev_de_s3": 20261212, "dev_de_s4": 20261213}
+CONTRASTS = [("v1", "v2"), ("v2", "oracle"), ("v1", "oracle"), ("v2", "v3"), ("v1", "v3"), ("v2", "f2"), ("f2", "fa"), ("f2", "a1"), ("f2", "a2"), ("f2", "a3"), ("a2", "a3")]
 WITH_VERDICT = {"PASS": 1, "FAIL": 0, "UNPARSED": 0}
 STRATA = {x["id"]: x.get("group") or x["stratum"] for x in B.WORD_ITEMS}   # sets S, S2: their groups (§22, §24)
 _WRITTEN = re.compile(r"\bVERDICT=(PASS|FAIL)\b")
 # sets graded before review 4 (2026-11-29) carry no saved control verdicts; every later set must carry
 # them AND its generation file (set H review A: both checks used to be skipped when the record was absent)
 UNRECORDED_SETS = {"traps", "dev_de_b", "heldout_de", "heldout_de2", "heldout_de3", "heldout_de4", "dev_de_c"}
+# sets whose runs were made before the git_dirty gate (Review 5 F8, §26): every later run must come from committed
+# code, so the code that produced it can be checked out
+DIRTY_ALLOWED = UNRECORDED_SETS | {"dev_de_h", "dev_de_f", "dev_de_s", "dev_de_s2", "dev_de_s3"}
 # what must be identical across the conditions of one set (set H review A)
 SAME_RUN = ("model", "temperature", "n", "system_sha256", "placement", "judge_model")
 
@@ -95,6 +100,9 @@ def load(d: Path, cond: str, set_: str, rubric: str, pack_sha: dict = PACK_SHA) 
             or (meta.get("pack") or {}).get("facts", 1) != FACTS.get(cond, 1)
             or (meta.get("pack") or {}).get("checks", []) != CHECKS.get(cond, [])):
         raise AuditError(f"{f.name}: run_meta {meta} does not match condition {cond}")
+    if set_ not in DIRTY_ALLOWED and (meta.get("git_dirty") is not False or not meta.get("git_head")):
+        raise AuditError(f"{f.name}: run made from uncommitted code (git_dirty {meta.get('git_dirty')!r}); "
+                         f"rerun from a commit (Review 5 F8)")
     if pack_sha and meta["pack"].get("sha256") != pack_sha[cond]:
         raise AuditError(f"{f.name}: pack {meta['pack'].get('sha256')} is not the {cond} pack {pack_sha[cond]}")
     missing = [q for q, t in r["traps"].items() if len(t.get("grounding") or []) != len(t["answers"])]
