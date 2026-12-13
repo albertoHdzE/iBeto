@@ -92,6 +92,11 @@ export function factsStyle(db: Db): number {
   return config(db).facts ?? 1;
 }
 
+/** Checks the pack enables (none if absent): shown in the header, so a tester sees whether e.g. aux2 is on. */
+export function enabledChecks(db: Db): string[] {
+  return config(db).checks ?? [];
+}
+
 function facts(db: Db, rows: Row[], via: Record<number, string> = {}): Fact[] {
   return rows.map(r => ({
     word: r.word,
