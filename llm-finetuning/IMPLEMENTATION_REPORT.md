@@ -1634,3 +1634,27 @@ All 17 object items and all 10 infinitive items are silent. That includes the sh
   - *Zwei Autos …*, *Viele Menschen …*: a capitalised numeral or quantifier at the start of a sentence is read as a bare noun, and the noun after it as a second phrase. Lower-case, the same clause is accepted (checked directly). This costs only recall, never a false verdict. **S3 is now spent** for its fix.
 
 **Next (registered rule):** R1 and R2 hold, so R3 and R4 are to be run.
+
+### 25.6 Set S3 result, model rules (2026-12-12, after §25.5 commit f0c9329)
+
+**Runs:**
+- `f2_dev_de_s3.json` (git f0c9329) and `a2_dev_de_s3.json` (git ac1569e; that commit changes only the app header). Both use pack hashes as in §25.4, `--system app` (sha `cc5dea1c…`), and n=3.
+- Judged with task-v2, llama-3.3-70b-instruct: controls 21/21 in both runs, UNPARSED 0 in both.
+- The first a2 judging attempt died with `Model unloaded`, because two judge jobs hit LM Studio at once. No file was written, and a2 was regraded alone.
+- Analysis: `scripts/analyse_stage_b.py --dir docs/research/data/stageS3 --out …/summary.json`, reparsed, bootstrap seed 20261212.
+
+| rule | group | f2 | a2 | a2 − f2, normal 95% | bootstrap 95% | result | prediction |
+|---|---|---|---|---|---|---|---|
+| **R3** | wrong (30) | 0.033 | 0.678 | **+0.644** [+0.485, +0.804] | [+0.478, +0.800] | **pass** (lower bound > 0) | about +0.5 |
+| **R4** | pooled right (47) | 0.390 | 0.411 | **+0.021** [−0.040, +0.082] | [−0.035, +0.085] | **pass** (lower bound ≥ −0.10) | about 0 |
+| — | right_listed (27) | 0.247 | 0.247 | 0.000 [−0.078, +0.078] | [−0.086, +0.074] | | |
+| — | right_sein (10) | 0.367 | 0.467 | +0.100 [−0.070, +0.270] | [−0.067, +0.267] | | |
+| — | right_haben (10) | 0.800 | 0.800 | 0.000 [−0.097, +0.097] | [−0.1, +0.1] | | |
+| — | all 77 | 0.251 | 0.515 | +0.264 [+0.165, +0.363] | | | |
+
+**Recompute check:** a second script parses `VERDICT=PASS` directly from the raw judge text, with its own bootstrap. It gives the same means and differences. Its bootstrap bounds differ only in the third decimal, because the seed is different.
+
+**Reading:**
+- **All four rules hold**, so under §25.4 v2 (`checks: ["aux2"]`) becomes the **beta candidate** for the wrong-auxiliary check. That is development-grade: an LLM judge, Claude as German reviewer, no native-speaker audit.
+- The check does not fix the base model's other weakness. On right_listed, correct haben sentences with a verb the pack lists as sein-only, both conditions score 0.247. v2 stays silent there (R1), so the model's own false corrections remain. That is the next problem, and it is not the check's.
+- **S3 is now fully spent.**
