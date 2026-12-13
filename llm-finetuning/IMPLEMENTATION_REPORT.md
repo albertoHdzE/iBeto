@@ -1578,3 +1578,40 @@ Verbs that take haben only with an object are deliberately not listed: the reade
 **Pack:** `~/ibeto-data/packs/de.pack.v2f2aux2.sqlite` = `migrate --retrieval 2 --facts 2 --checks aux2` of pack-de-v1, sha256 `e6e329344ac6a00261126174c76ebdf0e77cb6b21066b57b31fbccb115c65dd3`.
 
 v2 is frozen at the commit that adds this section, before set S3 exists.
+
+### 25.3 Set S3 (`scripts/dev_de_s3.json`, sha256 `241f531e94fb2f19…`, 77 items; registered before any v2 run on it)
+
+- **Built by:** `scripts/make_dev_de_s3.py` after v2 was frozen (032f6e7). It reuses set S2's builder: `make_dev_de_s2.build_set` / `check_set`, generalised, and S2 rebuilds from it byte for byte.
+- **Sentences:** written by Claude as German reviewer (§17), one fresh verb each, with the auxiliaries checked against the pack.
+- **Excluded:** S2's exclusion list and its 74 verbs; every verb read while v2 was designed (the §25 golden prompts, the corpus cases v2 lost against v1); and the §25 exceptions.
+
+| group | n | what it tests |
+|---|---|---|
+| wrong | 30 | haben with a sein-only verb, through v2's reading paths: question adverbs, dative pronouns, numeral and quantifier subjects, a determiner standing alone, coordination inside a prepositional phrase, preposition + pronoun, a genitive. Three are built to be refused: a *dass* clause, *heute Morgen*, possessive *Sein* |
+| right_listed | 27 | **correct haben** with a verb the pack lists as sein-only. `object` 17: objects in shapes v2 must refuse (a fused preposition before the object, quantifier *alle*, numeral *zwei Zimmer*, a bare noun, coordinated objects, *sie* as object, reflexives, a *was* question, an accusative time phrase). `infinitive` 10: lassen / sehen / dürfen + infinitive |
+| right_sein | 10 | correct sein sentence |
+| right_haben | 10 | correct haben sentence, in clause shapes v2 reads as safe |
+
+German-check flags: colloquial *versiffen* and *vergammeln*; *zuwuchern* (hat/ist; transitive here).
+
+### 25.4 Rules (registered now)
+
+The code rules are scored by `scripts/aux_code_rules.py --set scripts/dev_de_s3.json --pack <a2>`.
+
+| # | rule | prediction |
+|---|---|---|
+| R1 (code) | v2 fires on **0** of the 47 right items | 0 |
+| R2 (code) | v2 fires on ≥ 20 of 30 wrong items, every correction = the reference sentence | 27 (misses: *dass* clause, *heute Morgen*, possessive *Sein*) |
+| R3 (model) | a2 − f2 on *wrong*: lower bound > 0 | about +0.5 |
+| R4 (model) | a2 − f2 pooled over the 47 right items: lower bound ≥ −0.10 | about 0 |
+
+**Model conditions** are as in §24.4:
+- `f2` = pack `3f559a71…`; `a2` = pack `e6e32934…`;
+- base Granite, `--system app`, n=3, temperature 0.3, judge llama-3.3-70b-instruct, task-v2;
+- reparsed scoring, with UNPARSED = fail;
+- intervals: paired normal plus question-level bootstrap (10,000 resamples, seed 20261212); a rule on an interval must hold under both.
+
+**Outcome:**
+- **R3 and R4 are run only if R1 and R2 hold.**
+- **If R1 fails:** v2 does not ship.
+- **If R1–R4 hold:** v2 becomes the **beta candidate** for the wrong-auxiliary check. That is development-grade: an LLM judge, Claude as German reviewer, no native-speaker audit.
