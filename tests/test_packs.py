@@ -353,9 +353,9 @@ def test_golden_for_mobile_port(tmp_path):
             c.execute("VACUUM")
             c.close()
     con2fa = open_pack(str(gp2fa))
-    # check v4 (§27) needs no fixture of its own: the same data with checks ["aux4"] (jest derives it the same way)
-    gp4 = tmp_path / "aux4.sqlite"
-    migrate(gp2fa, gp4, 2, 2, "aux4")
+    # check v5 (§27.4) needs no fixture of its own: the same data with checks ["aux5"] (jest derives it the same way)
+    gp4 = tmp_path / "aux5.sqlite"
+    migrate(gp2fa, gp4, 2, 2, "aux5")
     con4 = open_pack(str(gp4))
     golden2fa = {"prompts": [{"text": p, "grounding": grounding(con2fa, p), "reply": verdict_reply(con4, p)}
                              for p in _golden_aux_prompts()]}
@@ -595,7 +595,7 @@ def test_facts_style_2_contrast_and_no_notes():
 def test_facts_style_needs_a_known_value():
     from ibeto.packs.build import grounding_config
     assert grounding_config("de", 2, 2, "aux3") == grounding_config("de", 2, 2) | {"checks": ["aux3"]}
-    for withdrawn in ("aux", "aux1", "aux2"):              # v0 §23a, v1 §24.5, v2 §25.7
+    for withdrawn in ("aux", "aux1", "aux2", "aux4"):      # v0 §23a, v1 §24.5, v2 §25.7, v4 §27.3
         with pytest.raises(ValueError):
             grounding_config("de", 2, 2, withdrawn)
     with pytest.raises(ValueError):
@@ -676,7 +676,7 @@ def test_aux_check_flags_only_haben_with_sein_only_verbs():
         c = _sq.connect(dst)
         cfg = _json.loads(c.execute("SELECT value FROM meta WHERE key='grounding'").fetchone()[0])
         c.close()
-        for withdrawn in ("aux", "aux1", "aux2"):
+        for withdrawn in ("aux", "aux1", "aux2", "aux4"):
             c = _sq.connect(dst)
             c.execute("UPDATE meta SET value=? WHERE key='grounding'", (_json.dumps(cfg | {"checks": [withdrawn]}),))
             c.commit()
@@ -685,13 +685,15 @@ def test_aux_check_flags_only_haben_with_sein_only_verbs():
                 check_lines(open_pack(str(dst)), "Sie hatten schon gegangen.")
             with pytest.raises(ValueError, match="withdrawn"):
                 verdict_reply(open_pack(str(dst)), "Sie hatten schon gegangen.")
-        # v4 (§27): the reply is code-written; v3 packs (and packs without checks) never get one
+        # v5 (§27.4): the reply is code-written; v3 packs (and packs without checks) never get one
         dst4 = Path(d) / "v4.sqlite"
-        migrate(GOLDEN_DIR / "pack_golden_v2f2aux3.sqlite", dst4, 2, 2, "aux4")
+        migrate(GOLDEN_DIR / "pack_golden_v2f2aux3.sqlite", dst4, 2, 2, "aux5")
         a4 = open_pack(str(dst4))
         assert verdict_reply(a4, "Is this correct? Wann hat sie nach Hause gekommen?") == (
-            "Not quite: kommen takes sein in the Perfekt, not haben.\nCorrect: Wann ist sie nach Hause gekommen?"
-            "\n\n(Checked by iBeto's language pack, not by the AI model.)")
+            "Not quite: kommen takes sein in the Perfekt, not haben. Write ist instead of hat."
+            "\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; "
+            "the rest of the sentence was not checked.)")
+        assert "Write Ist instead of Hat." in verdict_reply(a4, "Hat er wirklich gestorben?")
         assert verdict_reply(a4, "Die Milch hat über Nacht geronnen").count("rinnen or gerinnen takes sein") == 1
         assert verdict_reply(a4, "Ich habe gestern gegangen. Er hat gestorben?").count("Not quite") == 2
         assert verdict_reply(a4, "Ich habe ein Buch gekauft.") == "" == verdict_reply(fa, "Sie hatten schon gegangen.")

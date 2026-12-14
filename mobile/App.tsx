@@ -122,7 +122,7 @@ function Tutor() {
     setDraft('');
     setStreaming('');
     try {
-      // check aux4 (§27): a flagged sentence gets the pack's own reply; the model is not called
+      // check aux5 (§27.4): a flagged sentence gets the pack's own reply; the model is not called
       const fixed = pack ? verdictReply(pack, text) : '';
       if (fixed) {
         setMessages([...history, {role: 'assistant', content: fixed}]);

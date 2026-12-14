@@ -561,7 +561,7 @@ export function falseFriends(db: Db, ws: string[]): string[] {
 }
 
 // --- check "aux3" (port of lookup.py: check v3, IMPLEMENTATION_REPORT.md §26; v0 "aux", v1 "aux1", v2 "aux2" withdrawn)
-// and "aux4" (v4, §27: same verdicts, the app writes the reply: verdictReply)
+// and "aux5" (v5, §27.4: same verdicts, the app writes the reply: verdictReply; v4 "aux4" withdrawn)
 const HABEN_TO_SEIN: Record<string, string> = {
   habe: 'bin', hast: 'bist', hat: 'ist', haben: 'sind', habt: 'seid',
   hatte: 'war', hattest: 'warst', hatten: 'waren', hattet: 'wart',
@@ -575,6 +575,8 @@ const CHECKS_WITHDRAWN: Record<string, string> = {
   aux1: 'check aux v1 wrote false verdicts (IMPLEMENTATION_REPORT.md §24.5); migrate with --checks aux3',
   aux2: 'check aux v2 asked the model to explain, and its reasons were often false (IMPLEMENTATION_REPORT.md ' +
     '§25.7); migrate with --checks aux3',
+  aux4: "check aux v4's reply called the learner's whole sentence correct after changing only the auxiliary " +
+    '(IMPLEMENTATION_REPORT.md §27.3); migrate with --checks aux5',
 };
 // reasons: ibeto/packs/lookup.py AUX_SENSE_EXCEPTIONS
 const AUX_SENSE_EXCEPTIONS = new Set(['folgen', 'altern', 'abschrecken', 'wachen', 'hocken', 'vorstehen', 'fortwähren',
@@ -761,9 +763,9 @@ export function auxErrors(db: Db, text: string): [string, string][] {
   return auxErrorsAt(db, text).map(([verb, fixed]) => [verb, fixed]);
 }
 
-/** See lookup.py _aux_errors(): (verb, corrected segment, segment). */
-function auxErrorsAt(db: Db, text: string): [string, string, string][] {
-  const out: [string, string, string][] = [];
+/** See lookup.py _aux_errors(): (verb, corrected segment, haben form written, sein form replacing it). */
+function auxErrorsAt(db: Db, text: string): [string, string, string, string][] {
+  const out: [string, string, string, string][] = [];
   for (const [seg] of segments(text)) {
     const toks = words(seg);
     const habs = toks.filter(t => t.toLowerCase() in HABEN_TO_SEIN);
@@ -795,10 +797,10 @@ function auxErrorsAt(db: Db, text: string): [string, string, string][] {
       continue;
     }
     const h = habs[0];
-    const sein = HABEN_TO_SEIN[h.toLowerCase()];
+    const sein = isUpper(first(h)) ? cap(HABEN_TO_SEIN[h.toLowerCase()]) : HABEN_TO_SEIN[h.toLowerCase()];
     // Python re \b: word characters are Unicode letters, digits and '_'
     const re = new RegExp(`(?<![\\p{L}\\p{N}_])${h}(?![\\p{L}\\p{N}_])`, 'u');
-    out.push([verbs[0], seg.trim().replace(re, isUpper(first(h)) ? cap(sein) : sein), seg]);
+    out.push([verbs[0], seg.trim().replace(re, sein), h, sein]);
   }
   return out;
 }
@@ -827,28 +829,19 @@ export function checkLines(db: Db, text: string): string[] {
   return lines.length ? [...lines, CHECK_TAIL] : [];
 }
 
-const VERDICT_FOOTER = "(Checked by iBeto's language pack, not by the AI model.)";
+const VERDICT_FOOTER =
+  "(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; " +
+  'the rest of the sentence was not checked.)';
 
-/** See lookup.py _end_mark(). */
-function endMark(text: string, seg: string, fixed: string): string {
-  if (/[.!?]$/u.test(fixed)) {
-    return '';
-  }
-  const at = text.indexOf(seg);
-  const m = at >= 0 ? /^\s*([.!?])/u.exec(text.slice(at + seg.length)) : null;
-  return m ? m[1] : '.';
-}
-
-/** See lookup.py verdict_reply(): the whole reply when check aux4 flags `text` ('' otherwise); the model is not called. */
+/** See lookup.py verdict_reply(): the whole reply when check aux5 flags `text` ('' otherwise); the model is not called. */
 export function verdictReply(db: Db, text: string): string {
-  if (!activeChecks(db).includes('aux4')) {
+  if (!activeChecks(db).includes('aux5')) {
     return '';
   }
-  const blocks = auxErrorsAt(db, text).map(
-    ([verb, fixed, seg]) =>
-      `Not quite: ${verb} takes sein in the Perfekt, not haben.\nCorrect: ${fixed}${endMark(text, seg, fixed)}`,
+  const lines = auxErrorsAt(db, text).map(
+    ([verb, , h, sein]) => `Not quite: ${verb} takes sein in the Perfekt, not haben. Write ${sein} instead of ${h}.`,
   );
-  return blocks.length ? [...blocks, VERDICT_FOOTER].join('\n\n') : '';
+  return lines.length ? [...lines, VERDICT_FOOTER].join('\n\n') : '';
 }
 
 /** System-prompt block with verified facts and grammar notes for `text` ('' if none). */

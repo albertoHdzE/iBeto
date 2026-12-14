@@ -218,9 +218,9 @@ FACTS_V2 = {"facts": 2, "note_k": 0}
 # fact block; the model only phrases them (§20a: with a correct written verdict Granite relays it 9-10/10, and
 # without one it neither accepts nor rejects sentences reliably). Opt-in per pack (migrate --checks aux3).
 # "aux3" is check v3 (§26); v0 "aux", v1 "aux1" and v2 "aux2" are withdrawn (CHECKS_WITHDRAWN) and refused when a
-# pack names them. "aux4" (§27) gives the same verdicts, but the app writes the reply (verdict_reply) and the model
-# is not called for that message.
-CHECK_LINES, CHECK_REPLY = "aux3", "aux4"
+# pack names them. "aux5" (§27.4) gives the same verdicts, but the app writes the reply (verdict_reply) and the model
+# is not called for that message; the reply names only the auxiliary swap (aux4 is withdrawn).
+CHECK_LINES, CHECK_REPLY = "aux3", "aux5"
 CHECKS_AUX = (CHECK_LINES, CHECK_REPLY)
 
 
@@ -528,7 +528,9 @@ CHECKS_WITHDRAWN = {
     "aux": "check aux v0 wrote false verdicts (IMPLEMENTATION_REPORT.md §23a); migrate with --checks aux3",
     "aux1": "check aux v1 wrote false verdicts (IMPLEMENTATION_REPORT.md §24.5); migrate with --checks aux3",
     "aux2": "check aux v2 asked the model to explain, and its reasons were often false (IMPLEMENTATION_REPORT.md "
-            "§25.7); migrate with --checks aux3"}
+            "§25.7); migrate with --checks aux3",
+    "aux4": "check aux v4's reply called the learner's whole sentence correct after changing only the auxiliary "
+            "(IMPLEMENTATION_REPORT.md §27.3); migrate with --checks aux5"}
 # Sein-only in the source but haben in a common sense the source does not mark. Each entry needs its reason;
 # the list is for a German speaker to audit (the 943 sein-only entries were never reviewed by one).
 AUX_SENSE_EXCEPTIONS = {
@@ -730,11 +732,11 @@ def participle_lemmas(con: sqlite3.Connection, t: str, last: bool, after_zu: boo
 
 def aux_errors(con: sqlite3.Connection, text: str) -> list[tuple[str, str]]:
     """(verb, corrected segment) for each flagged segment: see _aux_errors."""
-    return [(verb, fixed) for verb, fixed, _ in _aux_errors(con, text)]
+    return [(verb, fixed) for verb, fixed, _, _ in _aux_errors(con, text)]
 
 
-def _aux_errors(con: sqlite3.Connection, text: str) -> list[tuple[str, str, str]]:
-    """(verb, corrected segment) for each learner segment (verb: "rinnen or gerinnen" when the participle is of
+def _aux_errors(con: sqlite3.Connection, text: str) -> list[tuple[str, str, str, str]]:
+    """(verb, corrected segment, haben form written, sein form that replaces it) for each learner segment (verb: "rinnen or gerinnen" when the participle is of
     more than one sein-only verb, v3) that uses haben with a verb the pack says takes
     only sein ("Ich habe gestern geschlafen" is untouched; "Ich habe ... gegangen" -> "Ich bin ... gegangen").
     Conservative by design: the segment must hold exactly one haben form, no sein form, at least one participle,
@@ -768,8 +770,9 @@ def _aux_errors(con: sqlite3.Connection, text: str) -> list[tuple[str, str, str]
             continue
         h = habs[0]
         sein = HABEN_TO_SEIN[h.lower()]
-        fixed = re.sub(rf"\b{h}\b", sein[:1].upper() + sein[1:] if h[:1].isupper() else sein, seg.strip(), count=1)
-        out.append((verbs[0], fixed, seg))
+        sein = sein[:1].upper() + sein[1:] if h[:1].isupper() else sein
+        fixed = re.sub(rf"\b{h}\b", sein, seg.strip(), count=1)
+        out.append((verbs[0], fixed, h, sein))
     return out
 
 
@@ -799,28 +802,20 @@ def check_lines(con: sqlite3.Connection, text: str) -> list[str]:
     return lines + [CHECK_TAIL] if lines else []
 
 
-VERDICT_FOOTER = "(Checked by iBeto's language pack, not by the AI model.)"
-
-
-def _end_mark(text: str, seg: str, fixed: str) -> str:
-    """The sentence mark to put after a corrected segment: none when it has one (a quoted sentence keeps its own),
-    else the . ! or ? that follows the segment in the learner's text, else '.'."""
-    if fixed[-1:] in ".!?":
-        return ""
-    at = text.find(seg)
-    m = re.match(r"\s*([.!?])", text[at + len(seg):]) if at >= 0 else None
-    return m.group(1) if m else "."
+VERDICT_FOOTER = ("(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; "
+                  "the rest of the sentence was not checked.)")
 
 
 def verdict_reply(con: sqlite3.Connection, text: str) -> str:
-    """Check v4 (§27): the whole reply to `text` when the pack's aux4 check flags it, written by code so the model
-    cannot reword the verdict or add a reason; '' when the check is not enabled or nothing is flagged."""
+    """Check v5 (§27.4): the whole reply to `text` when the pack's aux5 check flags it, written by code so the model
+    cannot reword the verdict or add a reason; '' when the check is not enabled or nothing is flagged. It names only
+    the auxiliary swap: v4 showed the corrected sentence as "Correct", which kept the learner's other errors (§27.3)."""
     checks = active_checks(con)
     if CHECK_REPLY not in checks:
         return ""
-    blocks = [f"Not quite: {verb} takes sein in the Perfekt, not haben.\nCorrect: {fixed}{_end_mark(text, seg, fixed)}"
-              for verb, fixed, seg in _aux_errors(con, text)]
-    return "\n\n".join(blocks + [VERDICT_FOOTER]) if blocks else ""
+    lines = [f"Not quite: {verb} takes sein in the Perfekt, not haben. Write {sein} instead of {h}."
+             for verb, _, h, sein in _aux_errors(con, text)]
+    return "\n\n".join(lines + [VERDICT_FOOTER]) if lines else ""
 
 
 def grounding(con: sqlite3.Connection, text: str, words: list[str] | None = None) -> str:

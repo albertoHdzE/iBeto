@@ -96,26 +96,26 @@ test.each(goldenAux.prompts.map(p => [p.text, p.grounding]))(
   },
 );
 
-// Check v4 "aux4" (§27): the same fixture with checks ["aux4"], derived as tests/test_packs.py does (migrate)
+// Check v5 "aux5" (§27.4): the same fixture with checks ["aux5"], derived as tests/test_packs.py does (migrate)
 function aux4Db(): Db {
-  const file = path.join(mkdtempSync(path.join(os.tmpdir(), 'aux4-')), 'aux4.sqlite');
+  const file = path.join(mkdtempSync(path.join(os.tmpdir(), 'aux5-')), 'aux5.sqlite');
   copyFileSync(path.join(dir, 'pack_golden_v2f2aux3.sqlite'), file);
   const d = new DatabaseSync(file);
   const row = d.prepare("SELECT value FROM meta WHERE key='grounding'").get() as {value: string};
-  d.prepare("UPDATE meta SET value=? WHERE key='grounding'").run(JSON.stringify({...JSON.parse(row.value), checks: ['aux4']}));
+  d.prepare("UPDATE meta SET value=? WHERE key='grounding'").run(JSON.stringify({...JSON.parse(row.value), checks: ['aux5']}));
   d.close();
   return nodeDb(file);
 }
 const dbAux4 = aux4Db();
 
 test.each(goldenAux.prompts.map(p => [p.text, p.reply]))(
-  'aux4 reply matches Python for %j',
+  'aux5 reply matches Python for %j',
   (text, expected) => {
     expect(verdictReply(dbAux4, text)).toBe(expected);
   },
 );
 
-test('aux4 replies only where v3 gives a verdict, and v3 packs never reply', () => {
+test('aux5 replies only where v3 gives a verdict, and v3 packs never reply', () => {
   const fired = goldenAux.prompts.filter(p => p.reply);
   expect(fired.length).toBeGreaterThan(80);
   expect(goldenAux.prompts.every(p => !!p.reply === p.grounding.includes('Checked by iBeto'))).toBe(true);

@@ -65,7 +65,7 @@ def grounding_config(lang: str, retrieval: int | None = None, facts: int | None 
     the language's particularities. retrieval=2 gives the v2 parameters exactly as v2 packs carry
     them (no v3 keys), so earlier v2 packs and results stay reproducible. facts=2 adds the facts
     style 2 parameters (lookup.FACTS_V2); None or 1 leaves the config exactly as before. checks='aux3' (verdict lines
-    for the model) or 'aux4' (the app writes the reply) enables the wrong-auxiliary check (lookup.CHECKS_AUX); None leaves the config exactly as before."""
+    for the model) or 'aux5' (the app writes the reply) enables the wrong-auxiliary check (lookup.CHECKS_AUX); None leaves the config exactly as before."""
     cfg = GROUNDING_CONFIG | LANGS[lang].get("grounding", {})
     if retrieval is not None and retrieval < cfg["retrieval"]:
         if retrieval != 2:

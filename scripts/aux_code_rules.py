@@ -14,8 +14,8 @@ comes with the number of sentences that could have produced one (Review 5 F3).
 - R1: the check fires on 0 of the items whose group is not "wrong" (a correct sentence: any verdict is false).
 - R2: it fires on >= --min-wrong of the "wrong" items, and every correction it writes equals the reference
   sentence (the first single-quoted sentence of the item's `ref`, final punctuation ignored).
---reply-pack (§27 V1): a pack with check aux4. Each item also records whether its verdict_reply is non-empty, holds
-the correction verbatim, and (where nothing fires) whether its grounding equals --pack's byte for byte; V1 holds
+--reply-pack (§27 V1, §27.4 W1): a pack with check aux5. Each item also records whether its verdict_reply is non-empty, holds
+"Write {sein form} instead of {haben form}." for each flagged segment, and (where nothing fires) whether its grounding equals --pack's byte for byte; V1 holds
 when every item agrees.
 The check is the one the pack enables (lookup.check_lines refuses a withdrawn one). Exits 2 on an empty set or a
 pack without a check, 1 when a rule fails, 0 when both hold. (§24.5's code_rules.json was computed before this
@@ -70,7 +70,7 @@ def score(items: list[dict], con, reply_con=None) -> dict:
                    "correction_is_reference": bool(v) and corr == good}
             if reply_con is not None:
                 rep = verdict_reply(reply_con, it["prompt"])
-                row["v1_same"] = (bool(rep) == bool(v) and all(f"Correct: {c}" in rep for _, c in v) and
+                row["v1_same"] = (bool(rep) == bool(v) and all(f"Write {s} instead of {h}." in rep for _, _, h, s in L._aux_errors(con, it["prompt"])) and
                                   (bool(v) or grounding(reply_con, it["prompt"]) == grounding(con, it["prompt"])))
             out.append(row)
     finally:
@@ -86,7 +86,7 @@ def main() -> None:
     ap.add_argument("--pack", required=True)
     ap.add_argument("--out")
     ap.add_argument("--min-wrong", type=int, default=20)
-    ap.add_argument("--reply-pack", help="§27 V1: a pack with check aux4, compared item by item with --pack")
+    ap.add_argument("--reply-pack", help="§27.4 W1: a pack with check aux5, compared item by item with --pack")
     a = ap.parse_args()
     path = Path(a.set or a.corpus).expanduser()
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -101,8 +101,8 @@ def main() -> None:
     reply_con = None
     if a.reply_pack:
         reply_con = open_pack(str(Path(a.reply_pack).expanduser()))
-        if "aux4" not in config(reply_con).get("checks", []):
-            print(f"refused: --reply-pack enables {config(reply_con).get('checks')}, not aux4")
+        if "aux5" not in config(reply_con).get("checks", []):
+            print(f"refused: --reply-pack enables {config(reply_con).get('checks')}, not aux5")
             sys.exit(2)
     res = score(items, con, reply_con)
     rows = res["items"]

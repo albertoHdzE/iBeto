@@ -454,7 +454,7 @@ def ask(be, prompt, pack=None, base=SYSTEM, placement="system", words=None, sent
     (placement="system", what mobile/src/llm.ts reply() does) or right before the
     question in the user turn (placement="user"). words: oracle target words (--oracle).
     sent: if a list, the facts string actually sent is appended to it (the run's record).
-    A pack with check aux4 (§27) answers a flagged prompt itself, as the app does: the model is not called."""
+    A pack with check aux5 (§27.4) answers a flagged prompt itself, as the app does: the model is not called."""
     system, user = base, prompt
     facts = grounding(pack, prompt, words) if pack is not None else ""
     if sent is not None:
