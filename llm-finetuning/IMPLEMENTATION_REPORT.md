@@ -1940,3 +1940,43 @@ model from those turns.
 verdict and added false reasons, §26.5") and the phone pack is migrated. If V3 fails, the failing items are read
 and reported; the rubric is not changed to pass them. If V4 finds a false claim, it is a pack data or reader
 error, and it goes to the open German-review list with the sentence.
+
+### 27.3 Results (2026-12-14)
+
+| rule | result | verdict |
+|---|---|---|
+| V1 code | S3: 77/77 items identical; S4 corpus: 11,658/11,658 identical (`v1_s3.json`, `v1_s4.json`) | PASS |
+| V2 parity | jest 3565/3565; a planted defect in the port's end mark fails 24 tests | PASS |
+| V3 judge | S4 19/19 fired items PASS (57/57 answers), S3 24/24 (72/72); judge controls 21/21 in both runs, 0 unparsed | PASS |
+| V4 false claims | 1/43 v4 replies labelled yes (k60, `s4_wrong_1061_0120453:36`: "Correct: Mein Eltern sind zu uns gekommen."); a3 check 10/10 M3-yes items yes, 0/10 M3-no items yes | **FAIL** (bar 0) |
+
+- **V4 is not a pack or reader error.** The auxiliary verdict is right; the reply labels the learner's whole sentence
+  "Correct" after changing only the auxiliary, and the learner's other error (*Mein* → *Meine*) stays in it. An author
+  audit of the 19 S4 "Correct:" lines (not blind, not a registered rule) finds 5 that are not correct German as
+  written: two fragments ("10 bin ich sehr aufmerksam geworden.", "Juni geblieben bin.") and three with another
+  learner error kept ("Mein Eltern", "Frühling ist gekommen." without *Der*, "…ansehen mochten"). The labeller
+  caught 1 of the 5. All 24 S3 lines are clean (S3 sentences have one error by construction). The design flaw is the
+  word "Correct": the check knows only the auxiliary.
+- Exploratory (not a rule): task-v2 on all 100 S4 items, a2 0.337, a3 0.380, a4 0.400; a4−a3 +0.020 [−0.034, +0.074].
+- **Decision (registered rule):** V4 failed, so v4 does not ship; aux3 stays the shipped check. The fix is the wording
+  (§27.4), not the pack data.
+
+### 27.4 Check aux v5: the reply claims only the auxiliary (registered 2026-12-14, before any code)
+
+- `aux5` = aux4 with a different reply; `aux4` is withdrawn ("its reply called the learner's whole sentence correct
+  after changing only the auxiliary, §27.3"). Same `aux_errors`, same firing (V1 carries over).
+- Reply, one line per flagged segment, then a fixed last line; no corrected sentence is shown:
+
+      Not quite: {verb} takes sein in the Perfekt, not haben. Write {sein form} instead of {haben form}.
+
+      (Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)
+
+  `{haben form}` is the word the learner wrote, `{sein form}` its replacement (`HABEN_TO_SEIN`, capitalised as the
+  learner's word). The reply makes exactly two claims per error, both from the pack's data.
+- **Rules.** W1 = V1 with "the reply contains `instead of {haben form}`" in place of the corrected sentence. W2 = V2 on
+  aux5 goldens, plant caught. W3 = V3 on the same 43 items, same bar (≥ 17/19 and ≥ 22/24); a failure because the
+  rubric wants the corrected sentence is reported, not tuned away. W4 = V4 relabelled blind by a fresh agent with
+  the same brief and the same 20 a3 check items: 0 yes and the a3 check holds. W3 and W4 reuse items the author has
+  read (§27.3), so they test the wording, not a new sample.
+- **Decision.** W1–W4 pass: aux5 ships on the phone and aux3 is withdrawn. Otherwise aux3 stays shipped. Either way
+  this ends the haben/sein work; the next work is the course-guided tutor.
