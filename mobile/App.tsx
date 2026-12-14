@@ -27,6 +27,7 @@ import {
   factsStyle,
   grounding,
   lessonContext,
+  coursePointer,
   quizCheck,
   quizItems,
   retrieval,
@@ -125,6 +126,9 @@ function Tutor() {
   const leaveLesson = () => {
     updateSettings({...settings, unit: null});
     setQuiz(null);
+    if (unit) {
+      setMessages(m => [...m, {role: 'assistant', content: `You left ${unit.title}. Open Course to pick a chapter.`}]);
+    }
   };
   const startQuiz = () => {
     if (!pack || !unit) {
@@ -196,7 +200,8 @@ function Tutor() {
     const history: ChatMessage[] = [...messages, {role: 'user', content: text}];
     setMessages(history);
     setDraft('');
-    if (quiz?.asked) {
+    // a question during the quiz goes to the tutor; the quiz word stays open
+    if (quiz?.asked && !text.endsWith('?')) {
       // the quiz is code: checked against the course's own list, the model is not called
       const v = quizCheck(quiz.asked[1], text);
       const ok = v === 'right' || v === 'case';
@@ -217,7 +222,9 @@ function Tutor() {
       const facts = pack ? grounding(pack, text, unit?.id ?? null) : '';
       const lesson = pack && unit ? lessonContext(pack, unit.id) : null;
       const out = await reply(ctx.current, history, setStreaming, facts, tutorSetup(settings.language, lesson));
-      setMessages([...history, {role: 'assistant', content: out.text}]);
+      // §28.2: the chapter that teaches the topic the learner named, written by code
+      const pointer = pack ? coursePointer(pack, text, unit?.id ?? null) : '';
+      setMessages([...history, {role: 'assistant', content: pointer ? `${out.text}\n\n${pointer}` : out.text}]);
       setStats(out.stats);
     } catch (e) {
       setMessages([...history, {role: 'assistant', content: `⚠️ ${String(e)}`}]);
@@ -316,7 +323,7 @@ function Tutor() {
           style={s.input}
           value={draft}
           onChangeText={setDraft}
-          placeholder={quiz ? 'Your answer in German…' : 'Message iBeto…'}
+          placeholder={quiz ? 'Your answer in German (or ask with ?)…' : 'Message iBeto…'}
           multiline
         />
         {streaming !== null ? (

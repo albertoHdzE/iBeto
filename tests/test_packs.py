@@ -739,10 +739,23 @@ def _quiz_answers(targets: list[str]) -> list[str]:
     return [targets[0], t, t.lower(), bare, f"das {bare}", "xyz"]
 
 
-def test_course_golden():
+# §28.2 topic routing: questions naming a course topic (and controls that must not route: a quoted word, a German
+# sentence with the adjective "perfekt", a word question, an untaught phrasing)
+TOPIC_PROMPTS = LESSON_PROMPTS + [
+    "How do modal verbs work?", "When do I use the dative?", "How do I make the Perfekt?", "Was ist der Akkusativ?",
+    "Explain two-way prepositions", "What are reflexive verbs?", "What is the Konjunktiv II?",
+    "How does German word order work?", "Das ist perfekt.", "What is the plural of \"Imperfekt\"?",
+    "Does \"gehen\" take haben or sein in the Perfekt?", "Which article does the noun \"Haus\" take?",
+    "Ich habe viele Fragen.", "Tell me about the nominative and the accusative case"]
+TOPIC_UNITS = [None, "dib-02", "dib-07"]
+
+
+def test_course_golden(tmp_path):
     import os
 
-    from ibeto.packs.lookup import grounding, lesson_context, quiz_check, quiz_items, unit_notes, units
+    from ibeto.packs.lookup import (course_pointer, grounding, lesson_context, quiz_check, quiz_items,
+                                    topic_notes, unit_notes, units)
+    from ibeto.packs.migrate import migrate
     con = open_pack(str(GOLDEN_DIR / "pack_golden_v2f2aux3.sqlite"))
     us = units(con)
     assert len(us) == 10
@@ -757,6 +770,14 @@ def test_course_golden():
                      for g, ts in items]})
         golden["grounding"] += [{"unit": u["id"], "text": p, "grounding": grounding(con, p, unit=u["id"])}
                                 for p in LESSON_PROMPTS]
+    assert all(not topic_notes(con, p) for p in TOPIC_PROMPTS)          # no "topics" key: no routing, as before
+    # topic routing (§28.2): the same fixture with "topics": 1 (jest derives it the same way)
+    migrate(GOLDEN_DIR / "pack_golden_v2f2aux3.sqlite", tmp_path / "t1.sqlite", 2, 2, "aux5", 1)
+    t1 = open_pack(str(tmp_path / "t1.sqlite"))
+    golden["topics"] = [{"unit": u, "text": p, "notes": topic_notes(t1, p), "pointer": course_pointer(t1, p, u),
+                         "grounding": grounding(t1, p, unit=u)} for p in TOPIC_PROMPTS for u in TOPIC_UNITS]
+    assert sum(bool(g["pointer"]) for g in golden["topics"]) >= 20
+    assert not any(g["notes"] for g in golden["topics"] if g["text"] in TOPIC_PROMPTS[-6:-1])   # the controls
     checks = [v for u in golden["units"] for q in u["quiz"] for v in q["checks"].values()]
     assert {"right", "case", "article", "wrong"} <= set(checks)      # every verdict is exercised
     assert sum(bool(g["grounding"]) for g in golden["grounding"]) >= 20

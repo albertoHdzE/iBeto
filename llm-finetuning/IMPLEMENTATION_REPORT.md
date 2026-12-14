@@ -2028,3 +2028,55 @@ retrieval for free chat.
 - **Next (to register before running):** a lesson-question set written from the chapter notes, with references from
   the notes. Lesson chat vs free chat on the same questions. A reply-language rule (share of replies in the set
   language when the learner writes German). This is the measurement that step 3 (fine-tuning) would target.
+
+### 28.1 Phone test of v0 (2026-12-14, aux5 build, user screenshots)
+
+- **As designed:**
+  - haben/sein reply ("Write sind instead of haben" + footer), and "Ich habe gestern ein Buch gelesen." answered by
+    the model as correct;
+  - Spanish reply when Español is set and the learner writes German;
+  - Course list and chapter screens, with Grimm links opening;
+  - quiz verdict ("sink" ← "das Gebäude": "Not quite. The course says: das Waschbecken (Waschbecken)").
+- **Defects:**
+  - **D1** While a quiz runs, every message is graded as an answer. The learner had to Leave to ask a question, so
+    the lesson-chat steps ran as free chat.
+  - **D2** In free chat, "How do modal verbs work?" got no grounding at all (facts style 2: `note_k` 0, and no word
+    fact). Granite invented: "können is formed by adding -en to the infinitive können". Inside a chapter, a topic
+    taught in another chapter (dative, Perfekt in Kapitel 2) also got no note.
+  - **D3** Kapitel 1 shows 24 grammar notes, but there are 12. The course has both `toc1.html` and `toc01.html`, and
+    `grimm.add_grammar` linked each note twice.
+
+### 28.2 Topic routing (pack config "topics": 1) and fixes
+
+- **What it does** (`lookup.topic_notes`, `course_pointer`, ported in `pack.ts`):
+  - Aliases are the heads of the course-linked note titles, from both the English and the German half. There are 75
+    aliases.
+  - Single-verb pages are excluded. So are `TOPIC_SKIP` words: fragen, wissen, verben, plural, articles.
+  - A German alias must start with a capital letter ("Perfekt", not the adjective "perfekt").
+  - Quoted text does not count.
+  - A message that names one of these topics, and no other word the picker takes, gets that topic's notes from any
+    chapter. It gets up to 2 sections, ordered by the chapter that teaches the topic first, or else that note's
+    opening section.
+  - Under the model's reply, the app adds a line written by code: "From the course: {chapter} teaches this ({note})."
+    The line is left out when the current chapter already teaches the topic.
+  - The feature is opt-in per pack (`migrate --topics 1`). Packs without the key do not route. jest checks this on
+    all 72 golden cases.
+- **Where it fires** (pack `de.pack.v2f2aux5t1.sqlite`, sha 2eb6c07b…):
+  - German learner sentences (S4 corpus: right, synth, real): 0/11,658. Before the capital-letter rule it was 9,
+    all "perfekt".
+  - Question sets S, S2, S3, S4, B, C, F, H, heldout4 and the retrieval dev prompts: 0 items routed.
+  - Before the other-word and quoted-word rules, 47/240 of set C ("Which article…"), 6/56 of set B and 18/112 of
+    heldout4 (Perfekt-auxiliary questions about a named verb) were routed.
+  - So the measured bench sets keep their grounding, byte for byte.
+- **Fixes:**
+  - D1: a message ending in "?" during a quiz goes to the tutor, and the quiz word stays open.
+  - Leaving a lesson now says so.
+  - D3: `unit_notes` groups by note (the shipped pack is unchanged), and the builder links each note once.
+- **Parity:**
+  - `pack_golden_course.json` gains 72 topic cases (24 prompts × free, dib-02, dib-07), 31 of them with a pointer.
+    Controls ("Das ist perfekt.", a quoted word, word questions, "Ich habe viele Fragen.") route nowhere.
+  - jest 3743/3743, pytest 106.
+  - Planted defects each fail 3 tests: the capital-letter rule removed, and the other-word rule removed.
+- **Not measured:** whether the routed notes improve the answers. Seen in the desktop grounding: "How do modal verbs
+  work?" now gets two sections from the Modalverben note, with Kapitel 4 named. The §28 measurement (a lesson/topic
+  question set with references from the notes; routed vs unrouted) decides this.

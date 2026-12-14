@@ -34,7 +34,8 @@ type Config = {
   // facts style 2 (see ibeto/packs/lookup.py FACTS_V2; absent = style 1)
   facts?: number;
   // code-decided verdicts (lookup.py CHECKS_AUX; absent = none)
-  checks?: string[];
+  checks?: string[];  // topic routing (lookup.py topic_notes, §28.2; absent = none)
+  topics?: number;
 };
 
 export type Fact = {
@@ -504,13 +505,29 @@ export function aboutPackLanguage(db: Db, text: string): boolean {
   return words(text).some(w => names.has(w.toLowerCase())) || writtenInPackLanguage(db, text);
 }
 
-/** See lookup.py notes_for(); unit: lesson chat (§28), only that chapter's notes, LESSON_NOTE_K of them. */
-export function notesFor(db: Db, text: string, unit: string | null = null): Row[] {
+/** See lookup.py notes_for(); unit: lesson chat (§28), only that chapter's notes, LESSON_NOTE_K of them;
+ * topics (§28.2, topicNotes): only those notes, the course's first first. */
+export function notesFor(db: Db, text: string, unit: string | null = null, topics: string[] = []): Row[] {
   const cfg = config(db);
+  if (topics.length) {
+    const marks = topics.map(() => '?').join(',');
+    const rank = topics.map((_, i) => `WHEN ? THEN ${i}`).join(' ');
+    const rows = notesRanked(db, text, cfg, LESSON_NOTE_K, `c.note_id IN (${marks})`, topics,
+      `CASE c.note_id ${rank} END, bm25(note_chunk)`, topics);
+    return rows.length ? rows : db.all(
+      'SELECT c.note_id, c.heading, c.body, n.title, n.url FROM note_chunk c JOIN note n ON n.id = c.note_id ' +
+        'WHERE c.note_id = ? ORDER BY c.ord LIMIT 1', [topics[0]]);
+  }
   const k = unit ? LESSON_NOTE_K : cfg.note_k;
   if (k <= 0) {
     return []; // notes off (facts style 2); the loop below would otherwise return up to k + 3
   }
+  return notesRanked(db, text, cfg, k,
+    '(? IS NULL OR c.note_id IN (SELECT note_id FROM unit_note WHERE unit_id = ?))', [unit, unit]);
+}
+
+function notesRanked(db: Db, text: string, cfg: Config, k: number, where: string, args: (string | null)[],
+  order = 'core DESC, bm25(note_chunk)', orderArgs: string[] = []): Row[] {
   const stop = new Set(cfg.stop);
   const terms = words(text)
     .map(w => w.toLowerCase())
@@ -523,9 +540,8 @@ export function notesFor(db: Db, text: string, unit: string | null = null): Row[
     'SELECT c.note_id, c.heading, c.body, -bm25(note_chunk) AS score, n.title, n.url, ' +
       'EXISTS (SELECT 1 FROM unit_note u WHERE u.note_id = c.note_id) AS core ' +
       'FROM note_chunk c JOIN note n ON n.id = c.note_id WHERE note_chunk MATCH ? ' +
-      'AND (? IS NULL OR c.note_id IN (SELECT note_id FROM unit_note WHERE unit_id = ?)) ' +
-      'ORDER BY core DESC, bm25(note_chunk) LIMIT ?',
-    [query, unit, unit, k + 3],
+      `AND ${where} ORDER BY ${order} LIMIT ?`,
+    [query, ...args, ...orderArgs, k + 3],
   );
   const stems = new Set(terms.map(t => Array.from(t).slice(0, 5).join('')));
   const out: Row[] = [];
@@ -857,7 +873,8 @@ export function grounding(db: Db, text: string, unit: string | null = null): str
       ? dedupe(ws.flatMap(w => current(lookup(db, w, 4, true), old))).slice(0, cfg.max_facts)
       : ws.flatMap(w => current(lookup(db, w), old));
   const friends = falseFriends(db, ws);
-  const notes = fs.length || unit || aboutPackLanguage(db, text) ? notesFor(db, text, unit) : [];
+  const topics = topicNotes(db, text, ws);
+  const notes = fs.length || unit || topics.length || aboutPackLanguage(db, text) ? notesFor(db, text, unit, topics) : [];
   const checks = checkLines(db, text);
   if (!fs.length && !notes.length && !friends.length && !checks.length) {
     return '';
@@ -903,13 +920,84 @@ export function unitVocab(db: Db, unit: string): Row[] {
   return db.all('SELECT topic, target, gloss FROM unit_vocab WHERE unit_id = ? ORDER BY ord', [unit]);
 }
 
-/** The grammar notes the course links to the chapter, in the course's order. */
+/** The grammar notes the course links to the chapter, in the course's order, each once (see lookup.py). */
 export function unitNotes(db: Db, unit: string): Row[] {
   return db.all(
     'SELECT n.id, n.title, n.url FROM unit_note u JOIN note n ON n.id = u.note_id ' +
-      'WHERE u.unit_id = ? ORDER BY u.rowid',
+      'WHERE u.unit_id = ? GROUP BY n.id ORDER BY MIN(u.rowid)',
     [unit],
   );
+}
+
+// Topic routing (port of lookup.py, §28.2): a message naming a course grammar topic gets that topic's notes,
+// and the app names the chapter that teaches it (coursePointer).
+const TOPIC_SKIP = new Set(['fragen', 'wissen', 'verben', 'plural', 'articles']);
+const TOPIC_MIN = 4;
+const reEscape = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
+
+/** See lookup.py topic_aliases(): alias -> note ids; a German half's alias starts with "^". */
+export function topicAliases(db: Db): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  for (const r of db.all('SELECT DISTINCT n.id, n.title FROM note n JOIN unit_note u ON u.note_id = n.id ORDER BY n.id')) {
+    const i = r.title.indexOf(' : ');
+    const [en, de] = i < 0 ? [r.title, ''] : [r.title.slice(0, i), r.title.slice(i + 3)];
+    if (pyCasefold(en.trim()) === pyCasefold(de.trim())) {
+      continue;
+    }
+    for (const [half, mark] of [[en, ''], [de, '^']]) {
+      const head = pyCasefold(half.split(/ - |[,:(]/u)[0].trim().replace(/^(der|die|das)\s+/iu, ''));
+      const cut = head.endsWith(' case') ? head.slice(0, -5) : head;
+      for (const a of [...new Set([head, cut])].filter(x => !TOPIC_SKIP.has(x)).sort()) {
+        const key = mark + a;
+        if (Array.from(a).length >= TOPIC_MIN && !(out.get(key) ?? []).includes(r.id)) {
+          out.set(key, [...(out.get(key) ?? []), r.id]);
+        }
+      }
+    }
+  }
+  return out;
+}
+
+/** See lookup.py topic_notes(). */
+export function topicNotes(db: Db, text: string, ws: string[] | null = null): string[] {
+  if (!config(db).topics) {
+    return [];
+  }
+  const t = text.normalize('NFC').replace(QUOTED_LONG, ' ');
+  const spans: [number, number, string[]][] = [];
+  for (const [a, ids] of topicAliases(db)) {
+    const word = a.replace(/^\^/u, '');
+    const pat = word.endsWith('s') ? reEscape(word.slice(0, -1)) + 's?' : reEscape(word);
+    for (const m of t.matchAll(new RegExp(`(?<![\\p{L}\\p{M}\\p{N}_])${pat}(?![\\p{L}\\p{M}\\p{N}_])`, 'giu'))) {
+      if (!a.startsWith('^') || /\p{Lu}/u.test(m[0][0])) {
+        spans.push([m.index!, m.index! + m[0].length, ids]);
+      }
+    }
+  }
+  const kept = spans.filter(sp => !spans.some(o => o[0] <= sp[0] && sp[1] <= o[1] && o[1] - o[0] > sp[1] - sp[0]));
+  const named = pyCasefold(kept.map(sp => t.slice(sp[0], sp[1])).join(' '));
+  const picked = ws ?? pickWords(db, text);
+  if (!kept.length || picked.some(w => !named.includes(pyCasefold(w)))) {
+    return [];
+  }
+  const ids = uniq([...kept].sort((x, y) => x[0] - y[0]).flatMap(sp => sp[2]));
+  const firstOrd = new Map(db.all(
+    'SELECT u.note_id, MIN(x.ord) AS o FROM unit_note u JOIN unit x ON x.id = u.unit_id GROUP BY u.note_id',
+  ).map(r => [r.note_id as string, r.o as number]));
+  return [...ids].sort((x, y) => firstOrd.get(x)! - firstOrd.get(y)!);
+}
+
+/** See lookup.py course_pointer(): the app's line under the reply naming the chapter that teaches the topic. */
+export function coursePointer(db: Db, text: string, unit: string | null = null, ws: string[] | null = null): string {
+  const ids = topicNotes(db, text, ws);
+  if (!ids.length || (unit && unitNotes(db, unit).some(r => ids.includes(r.id)))) {
+    return '';
+  }
+  const r = db.all(
+    'SELECT x.title, n.title AS note FROM unit_note u JOIN unit x ON x.id = u.unit_id ' +
+      'JOIN note n ON n.id = u.note_id WHERE u.note_id = ? ORDER BY x.ord LIMIT 1', [ids[0]])[0];
+  const i = r.note.indexOf(' : ');
+  return `From the course: ${r.title} teaches this (${i < 0 ? r.note : r.note.slice(i + 3) || r.note}).`;
 }
 
 /** See lookup.py lesson_context(). */

@@ -5,20 +5,8 @@
    "title": "Kapitel 1: Willkommen in Würzburg!",
    "level": "A1-A2",
    "course": "Deutsch im Blick, 2nd ed. (2017)",
-   "context": "Kapitel 1: Willkommen in Würzburg! (level A1-A2) from the course Deutsch im Blick, 2nd ed. (2017). Grammar in this chapter: nominative case : Der Nominativ; interrogatives : Fragen; articles : Bestimmte und Unbestimmte Artikel; nouns overview : Substantive; nouns gender : Genus der Substantive; nouns plural : Der Plural; pronouns overview : Personalpronomen; nominative pronouns : Personalpronomen im Nominativ; verbs overview : Verben - Überblick; present regular verbs : Das Präsens - Regelmäßige Verben; haben : Haben; sein : Sein; nominative case : Der Nominativ; interrogatives : Fragen; articles : Bestimmte und Unbestimmte Artikel; nouns overview : Substantive; nouns gender : Genus der Substantive; nouns plural : Der Plural; pronouns overview : Personalpronomen; nominative pronouns : Personalpronomen im Nominativ; verbs overview : Verben - Überblick; present regular verbs : Das Präsens - Regelmäßige Verben; haben : Haben; sein : Sein.",
+   "context": "Kapitel 1: Willkommen in Würzburg! (level A1-A2) from the course Deutsch im Blick, 2nd ed. (2017). Grammar in this chapter: nominative case : Der Nominativ; interrogatives : Fragen; articles : Bestimmte und Unbestimmte Artikel; nouns overview : Substantive; nouns gender : Genus der Substantive; nouns plural : Der Plural; pronouns overview : Personalpronomen; nominative pronouns : Personalpronomen im Nominativ; verbs overview : Verben - Überblick; present regular verbs : Das Präsens - Regelmäßige Verben; haben : Haben; sein : Sein.",
    "notes": [
-    "nominative case : Der Nominativ",
-    "interrogatives : Fragen",
-    "articles : Bestimmte und Unbestimmte Artikel",
-    "nouns overview : Substantive",
-    "nouns gender : Genus der Substantive",
-    "nouns plural : Der Plural",
-    "pronouns overview : Personalpronomen",
-    "nominative pronouns : Personalpronomen im Nominativ",
-    "verbs overview : Verben - Überblick",
-    "present regular verbs : Das Präsens - Regelmäßige Verben",
-    "haben : Haben",
-    "sein : Sein",
     "nominative case : Der Nominativ",
     "interrogatives : Fragen",
     "articles : Bestimmte und Unbestimmte Artikel",
@@ -22138,6 +22126,626 @@
    "unit": "dib-10",
    "text": "What are modal verbs?",
    "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (modal verbs - present tense : Modalverben — Meaning):\nWhile verbs are used to describe actions, modal verbs add to the meaning by providing some nuance or by suggesting some emotional reaction to an action. Consider the following English examples:\nThe good girl spins at the well.\nThe good girl must spin at the well.\nThe good girl should spin at the well.\nIn the first sentence, the girl is actually spinning thread right now. In the second one, she must spin because somebody demands it of her (but she may or may not be spinning right now). The third sentence indicates that she has a duty that she is apparently rejecting for something more exciting ...\nThus, modal verbs modify other verbs. They are followed by an infinitive (the basic form of a verb, what you would find in the dictionary).\nThe modal verbs: There are six – or seven – modal verbs in German:\ndürfen, können, mögen (+möchten), müssen, sollen, wollen\n1. dürfen: •\n\nGrammar note (modal verbs - present tense : Modalverben — Modal verbs without infinitives):\nJa, natürlich kann ich das."
+  }
+ ],
+ "topics": [
+  {
+   "unit": null,
+   "text": "What is the accusative case?",
+   "notes": [
+    "cas_03"
+   ],
+   "pointer": "From the course: Kapitel 2: An der Uni teaches this (Der Akkusativ).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (accusative case : Der Akkusativ — Definite and indefinite articles in the accusative case):\nArticles in the accusative case (there is no equivalent of the indefinite article in the plural, since, just like in English, you can't say \"a lentils\"):\nthe\na/an\nnone\nenglish\nmasculine\nden Königssohn\neinen Königssohn\nkeinen Königssohn\n(prince)\nfeminine\ndie Mutter\neine Mutter\nkeine Mutter\n(mother)\nneuter\ndas Mädchen\nein Mädchen\nkein Mädchen\n(girl)\nplural\ndie Kleider\nKleider\nkeine Kleider\n(clothes)\n\nGrammar note (accusative case : Der Akkusativ — 'Es gibt' and the accusative):\nRemember that the German phrase for \"there is/there are\" takes the accusative case:\nIn diesem Märchen gibt es ein weißes Vöglein.\nIn this fairy tale there is a little white bird.\nEs gibt auch zwei garstige Stiefschwestern.\nThere are also two beastly stepsisters.\nUnd natürlich gibt es auch einen süßen Königssohn!\nAnd of course there is also a cute prince!"
+  },
+  {
+   "unit": "dib-02",
+   "text": "What is the accusative case?",
+   "notes": [
+    "cas_03"
+   ],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (accusative case : Der Akkusativ — Definite and indefinite articles in the accusative case):\nArticles in the accusative case (there is no equivalent of the indefinite article in the plural, since, just like in English, you can't say \"a lentils\"):\nthe\na/an\nnone\nenglish\nmasculine\nden Königssohn\neinen Königssohn\nkeinen Königssohn\n(prince)\nfeminine\ndie Mutter\neine Mutter\nkeine Mutter\n(mother)\nneuter\ndas Mädchen\nein Mädchen\nkein Mädchen\n(girl)\nplural\ndie Kleider\nKleider\nkeine Kleider\n(clothes)\n\nGrammar note (accusative case : Der Akkusativ — 'Es gibt' and the accusative):\nRemember that the German phrase for \"there is/there are\" takes the accusative case:\nIn diesem Märchen gibt es ein weißes Vöglein.\nIn this fairy tale there is a little white bird.\nEs gibt auch zwei garstige Stiefschwestern.\nThere are also two beastly stepsisters.\nUnd natürlich gibt es auch einen süßen Königssohn!\nAnd of course there is also a cute prince!"
+  },
+  {
+   "unit": "dib-07",
+   "text": "What is the accusative case?",
+   "notes": [
+    "cas_03"
+   ],
+   "pointer": "From the course: Kapitel 2: An der Uni teaches this (Der Akkusativ).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (accusative case : Der Akkusativ — Definite and indefinite articles in the accusative case):\nArticles in the accusative case (there is no equivalent of the indefinite article in the plural, since, just like in English, you can't say \"a lentils\"):\nthe\na/an\nnone\nenglish\nmasculine\nden Königssohn\neinen Königssohn\nkeinen Königssohn\n(prince)\nfeminine\ndie Mutter\neine Mutter\nkeine Mutter\n(mother)\nneuter\ndas Mädchen\nein Mädchen\nkein Mädchen\n(girl)\nplural\ndie Kleider\nKleider\nkeine Kleider\n(clothes)\n\nGrammar note (accusative case : Der Akkusativ — 'Es gibt' and the accusative):\nRemember that the German phrase for \"there is/there are\" takes the accusative case:\nIn diesem Märchen gibt es ein weißes Vöglein.\nIn this fairy tale there is a little white bird.\nEs gibt auch zwei garstige Stiefschwestern.\nThere are also two beastly stepsisters.\nUnd natürlich gibt es auch einen süßen Königssohn!\nAnd of course there is also a cute prince!"
+  },
+  {
+   "unit": null,
+   "text": "How do I tell the time?",
+   "notes": [],
+   "pointer": "",
+   "grounding": ""
+  },
+  {
+   "unit": "dib-02",
+   "text": "How do I tell the time?",
+   "notes": [],
+   "pointer": "",
+   "grounding": ""
+  },
+  {
+   "unit": "dib-07",
+   "text": "How do I tell the time?",
+   "notes": [],
+   "pointer": "",
+   "grounding": ""
+  },
+  {
+   "unit": null,
+   "text": "Explain word order",
+   "notes": [
+    "con_06"
+   ],
+   "pointer": "From the course: Kapitel 2: An der Uni teaches this (Wortstellung).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nordern — verb, IPA /ˈɔrdərn/ [order = inflection of ordern:; first-person singular present]\n  key facts: past tense: orderte; past participle: geordert; Perfekt auxiliary: haben\n  - to order, to request delivery (in bulk, otherwise rare or humorous)  (weak)\nOrder — noun, gender: FEMININE (die Order); it is not masculine or neuter, IPA /ˈɔrdər/\n  key facts: genitive: Order; plural: Ordern\n  - order, command  (feminine informal)\n  - order (request for delivery, usually in bulk)  (feminine)\n\nGrammar note (word order : Wortstellung — Conjunctions:Wortstellung):\nWord order (also called syntax) in German is usually driven by the placement of the verb. The verb in German can be in the second position (most common), initial position (verb first), and clause-final position."
+  },
+  {
+   "unit": "dib-02",
+   "text": "Explain word order",
+   "notes": [
+    "con_06"
+   ],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nordern — verb, IPA /ˈɔrdərn/ [order = inflection of ordern:; first-person singular present]\n  key facts: past tense: orderte; past participle: geordert; Perfekt auxiliary: haben\n  - to order, to request delivery (in bulk, otherwise rare or humorous)  (weak)\nOrder — noun, gender: FEMININE (die Order); it is not masculine or neuter, IPA /ˈɔrdər/\n  key facts: genitive: Order; plural: Ordern\n  - order, command  (feminine informal)\n  - order (request for delivery, usually in bulk)  (feminine)\n\nGrammar note (word order : Wortstellung — Conjunctions:Wortstellung):\nWord order (also called syntax) in German is usually driven by the placement of the verb. The verb in German can be in the second position (most common), initial position (verb first), and clause-final position."
+  },
+  {
+   "unit": "dib-07",
+   "text": "Explain word order",
+   "notes": [
+    "con_06"
+   ],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nordern — verb, IPA /ˈɔrdərn/ [order = inflection of ordern:; first-person singular present]\n  key facts: past tense: orderte; past participle: geordert; Perfekt auxiliary: haben\n  - to order, to request delivery (in bulk, otherwise rare or humorous)  (weak)\nOrder — noun, gender: FEMININE (die Order); it is not masculine or neuter, IPA /ˈɔrdər/\n  key facts: genitive: Order; plural: Ordern\n  - order, command  (feminine informal)\n  - order (request for delivery, usually in bulk)  (feminine)\n\nGrammar note (word order : Wortstellung — Conjunctions:Wortstellung):\nWord order (also called syntax) in German is usually driven by the placement of the verb. The verb in German can be in the second position (most common), initial position (verb first), and clause-final position."
+  },
+  {
+   "unit": null,
+   "text": "When do I use der, die or das?",
+   "notes": [],
+   "pointer": "",
+   "grounding": ""
+  },
+  {
+   "unit": "dib-02",
+   "text": "When do I use der, die or das?",
+   "notes": [],
+   "pointer": "",
+   "grounding": ""
+  },
+  {
+   "unit": "dib-07",
+   "text": "When do I use der, die or das?",
+   "notes": [],
+   "pointer": "",
+   "grounding": ""
+  },
+  {
+   "unit": null,
+   "text": "How do you conjugate regular verbs in the present?",
+   "notes": [],
+   "pointer": "",
+   "grounding": ""
+  },
+  {
+   "unit": "dib-02",
+   "text": "How do you conjugate regular verbs in the present?",
+   "notes": [],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (present regular verbs : Das Präsens - Regelmäßige Verben — Verb conjugations – regular verbs):\nIn the present tense, verbs can be either regular or irregular (just to keep you on your toes, some verbs may be irregular in the present tense but not in the past, others may be irregular in the past tense but not in the present). Regular verbs add endings to the stem of the verb, irregular verbs add endings and change the vowel of the stem.\nRegular verbs\nThe verb stem of regular verbs stays intact, and you add the personal endings to this stem:\nspielen: •\nplay: ich spiele\nwir spielen\ndu spielst\nihr spielt\ner/sie/es spielt\nsie spielen\nIf the stem ends in d or t, you add an extra -e before some endings:\narbeiten: •\nwork: ich arbeite\nwir arbeiten\ndu arbeitest\nihr arbeitet\ner/sie/es arbeitet\nsie arbeiten\nfinden: •"
+  },
+  {
+   "unit": "dib-07",
+   "text": "How do you conjugate regular verbs in the present?",
+   "notes": [],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (imperative : Der Imperativ — Forming the imperative):\nSince, of the imperative forms, only the du imperative requires deep thought, let's get the other three forms out of the way first.\nwir, ihr, Sie\nThe wir, ihr and Sie imperatives take the same verb-forms as the present tense conjugated verbs (both regular and irregular verbs) with a new word order and the loss of ihr:\ndeclarative form\nimperative form\nwir\nWir bringen die Äpfel zu meinem Haus.\nBringen wir die Äpfel zu meinem Haus!\nLet's bring the apples to my house!\nihr\nIhr bringt auch die Brötchen.\nBringt auch die Brötchen!\nBring the rolls too (y'all)!\nSie\nSie bringen einen leeren Korb, Frau Holle.\nSag mir bitte: Bringen Sie bitte einen leeren Korb, Frau Holle!\nPlease say to me: Bring an empty basket, please, Frau Holle!\ndu\nThe du-imperative is formed by\ntaking the 2nd person singular conjugated form of a verb,\nremoving the -st ending, and"
+  },
+  {
+   "unit": null,
+   "text": "What does Akkusativ mean?",
+   "notes": [
+    "cas_03"
+   ],
+   "pointer": "From the course: Kapitel 2: An der Uni teaches this (Der Akkusativ).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (accusative case : Der Akkusativ — Das direkte Objekt (the direct object)):\nThe accusative case is used to describe the direct object of a sentence. The direct object is the immediate recipient of an action or event:\nAschenputtel verliert ihre Mutter.\nCinderella loses her mother.\nIhr Vater bringt Aschenputtel ein Reis von einem Haselbusch.\nHer father brings Cinderella a branch from a hazelnut bush.\nSie pflanzt den Busch auf das Grab ihrer Mutter, die auf dem Busch immer als ein weißes Vöglein erschien.\nShe plants the bush on the tomb of her mother, who always appears as a little white bird on the hazelnut bush.\nNatürlich hasst die gemeine, böse Stiefmutter das junge Mädchen, wie das in Märchen notwendig ist.\nOf course, the mean, evil stepmother hates the young girl, as it is required in fairy tales.\nDas junge Mädchen muss die Linsen aus der Asche auslesen, und darf keine schönen Kleider tragen."
+  },
+  {
+   "unit": "dib-02",
+   "text": "What does Akkusativ mean?",
+   "notes": [
+    "cas_03"
+   ],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (accusative case : Der Akkusativ — Das direkte Objekt (the direct object)):\nThe accusative case is used to describe the direct object of a sentence. The direct object is the immediate recipient of an action or event:\nAschenputtel verliert ihre Mutter.\nCinderella loses her mother.\nIhr Vater bringt Aschenputtel ein Reis von einem Haselbusch.\nHer father brings Cinderella a branch from a hazelnut bush.\nSie pflanzt den Busch auf das Grab ihrer Mutter, die auf dem Busch immer als ein weißes Vöglein erschien.\nShe plants the bush on the tomb of her mother, who always appears as a little white bird on the hazelnut bush.\nNatürlich hasst die gemeine, böse Stiefmutter das junge Mädchen, wie das in Märchen notwendig ist.\nOf course, the mean, evil stepmother hates the young girl, as it is required in fairy tales.\nDas junge Mädchen muss die Linsen aus der Asche auslesen, und darf keine schönen Kleider tragen."
+  },
+  {
+   "unit": "dib-07",
+   "text": "What does Akkusativ mean?",
+   "notes": [
+    "cas_03"
+   ],
+   "pointer": "From the course: Kapitel 2: An der Uni teaches this (Der Akkusativ).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (accusative case : Der Akkusativ — Das direkte Objekt (the direct object)):\nThe accusative case is used to describe the direct object of a sentence. The direct object is the immediate recipient of an action or event:\nAschenputtel verliert ihre Mutter.\nCinderella loses her mother.\nIhr Vater bringt Aschenputtel ein Reis von einem Haselbusch.\nHer father brings Cinderella a branch from a hazelnut bush.\nSie pflanzt den Busch auf das Grab ihrer Mutter, die auf dem Busch immer als ein weißes Vöglein erschien.\nShe plants the bush on the tomb of her mother, who always appears as a little white bird on the hazelnut bush.\nNatürlich hasst die gemeine, böse Stiefmutter das junge Mädchen, wie das in Märchen notwendig ist.\nOf course, the mean, evil stepmother hates the young girl, as it is required in fairy tales.\nDas junge Mädchen muss die Linsen aus der Asche auslesen, und darf keine schönen Kleider tragen."
+  },
+  {
+   "unit": null,
+   "text": "Can you explain the dative?",
+   "notes": [
+    "cas_07"
+   ],
+   "pointer": "From the course: Kapitel 6: Durch Deutschland und die Welt reisen teaches this (Der Dativ).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nDativ — noun, gender: MASCULINE (der Dativ); it is not feminine or neuter, IPA /ˈdaːtiːf/ [Dative = nominative/accusative/genitive plural of Dativ]\n  key facts: genitive: Dativs; plural: Dative\n  - the dative (case)  (masculine strong)\n\nGrammar note (dative : Der Dativ — Cases:Der Dativ):\nThe dative case is used to describe the indirect object of a sentence. The indirect object is the recipient of the direct object. In addition to changes in the article, plural nouns also receive an -n suffix (except for nouns that already end in an -n).\nDas kleine Mädchen gibt dem alten Mann sein Stückchen Brot.\nThe little girl gives the old man her* piece of bread.\nEs gibt den kleinen Kindern seine Mütze, seinen Rock und sein Hemd.\nShe gives the little children her hat, her skirt and her shirt.\nGott schenkt dem Mädchen tausende von Talern für ihre Großzügigkeit.\nGod gives the little girl thousands of coins for her generosity."
+  },
+  {
+   "unit": "dib-02",
+   "text": "Can you explain the dative?",
+   "notes": [
+    "cas_07"
+   ],
+   "pointer": "From the course: Kapitel 6: Durch Deutschland und die Welt reisen teaches this (Der Dativ).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nDativ — noun, gender: MASCULINE (der Dativ); it is not feminine or neuter, IPA /ˈdaːtiːf/ [Dative = nominative/accusative/genitive plural of Dativ]\n  key facts: genitive: Dativs; plural: Dative\n  - the dative (case)  (masculine strong)\n\nGrammar note (dative : Der Dativ — Cases:Der Dativ):\nThe dative case is used to describe the indirect object of a sentence. The indirect object is the recipient of the direct object. In addition to changes in the article, plural nouns also receive an -n suffix (except for nouns that already end in an -n).\nDas kleine Mädchen gibt dem alten Mann sein Stückchen Brot.\nThe little girl gives the old man her* piece of bread.\nEs gibt den kleinen Kindern seine Mütze, seinen Rock und sein Hemd.\nShe gives the little children her hat, her skirt and her shirt.\nGott schenkt dem Mädchen tausende von Talern für ihre Großzügigkeit.\nGod gives the little girl thousands of coins for her generosity."
+  },
+  {
+   "unit": "dib-07",
+   "text": "Can you explain the dative?",
+   "notes": [
+    "cas_07"
+   ],
+   "pointer": "From the course: Kapitel 6: Durch Deutschland und die Welt reisen teaches this (Der Dativ).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nDativ — noun, gender: MASCULINE (der Dativ); it is not feminine or neuter, IPA /ˈdaːtiːf/ [Dative = nominative/accusative/genitive plural of Dativ]\n  key facts: genitive: Dativs; plural: Dative\n  - the dative (case)  (masculine strong)\n\nGrammar note (dative : Der Dativ — Cases:Der Dativ):\nThe dative case is used to describe the indirect object of a sentence. The indirect object is the recipient of the direct object. In addition to changes in the article, plural nouns also receive an -n suffix (except for nouns that already end in an -n).\nDas kleine Mädchen gibt dem alten Mann sein Stückchen Brot.\nThe little girl gives the old man her* piece of bread.\nEs gibt den kleinen Kindern seine Mütze, seinen Rock und sein Hemd.\nShe gives the little children her hat, her skirt and her shirt.\nGott schenkt dem Mädchen tausende von Talern für ihre Großzügigkeit.\nGod gives the little girl thousands of coins for her generosity."
+  },
+  {
+   "unit": null,
+   "text": "Wie sagt man good morning?",
+   "notes": [],
+   "pointer": "",
+   "grounding": ""
+  },
+  {
+   "unit": "dib-02",
+   "text": "Wie sagt man good morning?",
+   "notes": [],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (telling time : Die Uhrzeiten — Expression list):\num Mitternacht (f)\nat midnight\nam Morgen (morgen früh)\nin the morning (tomorrow morning)\num 10 Uhr\nat 10 o'clock\num Viertel nach/vor 11\na quarter after/before 11\nam Vormittag\nduring the morning (i.e., before noon)\nam Mittag/bis Mittag\nat noon/until noon\nam Nachmittag\nin the afternoon\nfünf Minuten vor zwei/nach\nfive minutes before/after two\num halb sechs\nat 5:30\nam Abend (am Vorabend)\nin the evening (the evening/night before)\nin der Nacht\nat night\njede Sekunde/Minute/Nacht\neach second/minute/night\nden ganzen Tag/die ganze Nacht\nthe whole day/the entire night\nspäter (verspätet sein)\nlater (to be late)\nes ist zu früh!\nit's too early!\ndu bist spät\nyou're late!\nam Tag/pro Tag/täglich\nin the day/each day/daily\ndie Stunde\nhour/the hour/every hour\nabends\n(every) evening\nmorgens\n(every) morning\nmittags\n(every) noon\nWann?/Wie oft?\nwhen?/how often?"
+  },
+  {
+   "unit": "dib-07",
+   "text": "Wie sagt man good morning?",
+   "notes": [],
+   "pointer": "",
+   "grounding": ""
+  },
+  {
+   "unit": null,
+   "text": "How do I talk about my family?",
+   "notes": [],
+   "pointer": "",
+   "grounding": ""
+  },
+  {
+   "unit": "dib-02",
+   "text": "How do I talk about my family?",
+   "notes": [],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (days of the week : Die Tage der Woche — List of expressions):\nThere are a few other useful phrases you should learn in order to talk about your everyday life:\nder Tag\nthe day\njeden Tag\neach/every day\npro Tag\neach day (per day)\ntäglich\ndaily/every day\ndie Woche\nthe week\njede Woche\nevery week\ndiese Woche\nthis week\nnächste Woche\nnext week\ndas Wochenende\nthe weekend/on the weekend\nam Wochenende\non the weekend\nwährend der Woche\nduring the week\nwochentags\non weekdays\ndie Ferien\nvacation\nin den (Sommer) Ferien\nduring (summer) vacation\nder Feiertag\nthe holiday (e.g., Christmas)\nWelcher Tag ist heute?\nwhat's the date?/what day is it today?\nDen wievielten haben wir heute?\nWhat's the date?\nWelches Datum haben wir heute?\nwhat's the date?\nWann hast du Geburtstag?\nwhen is your birthday?"
+  },
+  {
+   "unit": "dib-07",
+   "text": "How do I talk about my family?",
+   "notes": [],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (word formation : Wortbildung — Derivation):\nWe are discussing the details of our lawsuit; Heidrun is suing Disney, because witches are still portrayed so one-sidedly!\ndie böse Königin\nAch, darüber möchte auch ich mit dir sprechen, Schneewittchen! Es ist doch höchste Zeit, dass man von der Gleichberechtigung aller Märchenfiguren spricht!\nAha, I would also like to talk to you about that, Snow White! It's high time that we speak of equal rights for all fairy tale characters!\nSchneewittchen\nEh ... das muss ich mir erst überlegen. Ich bin vielleicht nicht die beste Verteidigerin von bösen Königinnen.\nHmmm ... I'll have to think about that. I may not be the best defender of evil queens.\nII. Changing word categories\nJust as in English, there are several groups of endings that can help you expand your vocabulary by changing the way you use certain words."
+  },
+  {
+   "unit": null,
+   "text": "What are modal verbs?",
+   "notes": [
+    "vm_01",
+    "vm_02"
+   ],
+   "pointer": "From the course: Kapitel 4: Freizeit und Ausgehen teaches this (Modalverben).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (modal verbs - present tense : Modalverben — Meaning):\nWhile verbs are used to describe actions, modal verbs add to the meaning by providing some nuance or by suggesting some emotional reaction to an action. Consider the following English examples:\nThe good girl spins at the well.\nThe good girl must spin at the well.\nThe good girl should spin at the well.\nIn the first sentence, the girl is actually spinning thread right now. In the second one, she must spin because somebody demands it of her (but she may or may not be spinning right now). The third sentence indicates that she has a duty that she is apparently rejecting for something more exciting ...\nThus, modal verbs modify other verbs. They are followed by an infinitive (the basic form of a verb, what you would find in the dictionary).\nThe modal verbs: There are six – or seven – modal verbs in German:\ndürfen, können, mögen (+möchten), müssen, sollen, wollen\n1. dürfen: •\n\nGrammar note (modal verbs - present tense : Modalverben — Modal verbs without infinitives):\nJa, natürlich kann ich das."
+  },
+  {
+   "unit": "dib-02",
+   "text": "What are modal verbs?",
+   "notes": [
+    "vm_01",
+    "vm_02"
+   ],
+   "pointer": "From the course: Kapitel 4: Freizeit und Ausgehen teaches this (Modalverben).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (modal verbs - present tense : Modalverben — Meaning):\nWhile verbs are used to describe actions, modal verbs add to the meaning by providing some nuance or by suggesting some emotional reaction to an action. Consider the following English examples:\nThe good girl spins at the well.\nThe good girl must spin at the well.\nThe good girl should spin at the well.\nIn the first sentence, the girl is actually spinning thread right now. In the second one, she must spin because somebody demands it of her (but she may or may not be spinning right now). The third sentence indicates that she has a duty that she is apparently rejecting for something more exciting ...\nThus, modal verbs modify other verbs. They are followed by an infinitive (the basic form of a verb, what you would find in the dictionary).\nThe modal verbs: There are six – or seven – modal verbs in German:\ndürfen, können, mögen (+möchten), müssen, sollen, wollen\n1. dürfen: •\n\nGrammar note (modal verbs - present tense : Modalverben — Modal verbs without infinitives):\nJa, natürlich kann ich das."
+  },
+  {
+   "unit": "dib-07",
+   "text": "What are modal verbs?",
+   "notes": [
+    "vm_01",
+    "vm_02"
+   ],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (modal verbs - present tense : Modalverben — Meaning):\nWhile verbs are used to describe actions, modal verbs add to the meaning by providing some nuance or by suggesting some emotional reaction to an action. Consider the following English examples:\nThe good girl spins at the well.\nThe good girl must spin at the well.\nThe good girl should spin at the well.\nIn the first sentence, the girl is actually spinning thread right now. In the second one, she must spin because somebody demands it of her (but she may or may not be spinning right now). The third sentence indicates that she has a duty that she is apparently rejecting for something more exciting ...\nThus, modal verbs modify other verbs. They are followed by an infinitive (the basic form of a verb, what you would find in the dictionary).\nThe modal verbs: There are six – or seven – modal verbs in German:\ndürfen, können, mögen (+möchten), müssen, sollen, wollen\n1. dürfen: •\n\nGrammar note (modal verbs - present tense : Modalverben — Modal verbs without infinitives):\nJa, natürlich kann ich das."
+  },
+  {
+   "unit": null,
+   "text": "How do modal verbs work?",
+   "notes": [
+    "vm_01",
+    "vm_02"
+   ],
+   "pointer": "From the course: Kapitel 4: Freizeit und Ausgehen teaches this (Modalverben).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (modal verbs - present tense : Modalverben — Word order):\nBasic\nTypically, the conjugated modal verb takes the second position in a sentence or clause, and an infinitive comes at the end of the sentence or clause.\ndie Stiefmutter\nTochter, du musst auch fortgehen und reich werden wie das andere Mädchen.\nDaughter, you have to go out and become rich, like the other girl.\ndie Stiefschwester\nJa, ich möchte sehr gern reich werden. Es ist nur so, dass ich nicht gern arbeite ...\nYes, I would very much like to become rich. It's only that I don't like to work so much ...\nWith coordinating conjunctions\nThis same pattern – conjugated modal verb in second position and infinitive at the end of a sentence or clause – holds true when two sentences (that become two clauses of a new, complex sentence) are connected by coordinating conjunctions: aber, beziehungsweise, denn, entweder ... oder ..., oder, sondern, und, weder ... noch ...\ndas brave Mädchen\n\nGrammar note (modal verbs - present tense : Modalverben — Modal verbs without infinitives):\nJa, natürlich kann ich das."
+  },
+  {
+   "unit": "dib-02",
+   "text": "How do modal verbs work?",
+   "notes": [
+    "vm_01",
+    "vm_02"
+   ],
+   "pointer": "From the course: Kapitel 4: Freizeit und Ausgehen teaches this (Modalverben).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (modal verbs - present tense : Modalverben — Word order):\nBasic\nTypically, the conjugated modal verb takes the second position in a sentence or clause, and an infinitive comes at the end of the sentence or clause.\ndie Stiefmutter\nTochter, du musst auch fortgehen und reich werden wie das andere Mädchen.\nDaughter, you have to go out and become rich, like the other girl.\ndie Stiefschwester\nJa, ich möchte sehr gern reich werden. Es ist nur so, dass ich nicht gern arbeite ...\nYes, I would very much like to become rich. It's only that I don't like to work so much ...\nWith coordinating conjunctions\nThis same pattern – conjugated modal verb in second position and infinitive at the end of a sentence or clause – holds true when two sentences (that become two clauses of a new, complex sentence) are connected by coordinating conjunctions: aber, beziehungsweise, denn, entweder ... oder ..., oder, sondern, und, weder ... noch ...\ndas brave Mädchen\n\nGrammar note (modal verbs - present tense : Modalverben — Modal verbs without infinitives):\nJa, natürlich kann ich das."
+  },
+  {
+   "unit": "dib-07",
+   "text": "How do modal verbs work?",
+   "notes": [
+    "vm_01",
+    "vm_02"
+   ],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (modal verbs - present tense : Modalverben — Word order):\nBasic\nTypically, the conjugated modal verb takes the second position in a sentence or clause, and an infinitive comes at the end of the sentence or clause.\ndie Stiefmutter\nTochter, du musst auch fortgehen und reich werden wie das andere Mädchen.\nDaughter, you have to go out and become rich, like the other girl.\ndie Stiefschwester\nJa, ich möchte sehr gern reich werden. Es ist nur so, dass ich nicht gern arbeite ...\nYes, I would very much like to become rich. It's only that I don't like to work so much ...\nWith coordinating conjunctions\nThis same pattern – conjugated modal verb in second position and infinitive at the end of a sentence or clause – holds true when two sentences (that become two clauses of a new, complex sentence) are connected by coordinating conjunctions: aber, beziehungsweise, denn, entweder ... oder ..., oder, sondern, und, weder ... noch ...\ndas brave Mädchen\n\nGrammar note (modal verbs - present tense : Modalverben — Modal verbs without infinitives):\nJa, natürlich kann ich das."
+  },
+  {
+   "unit": null,
+   "text": "When do I use the dative?",
+   "notes": [
+    "cas_07"
+   ],
+   "pointer": "From the course: Kapitel 6: Durch Deutschland und die Welt reisen teaches this (Der Dativ).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nDativ — noun, gender: MASCULINE (der Dativ); it is not feminine or neuter, IPA /ˈdaːtiːf/ [Dative = nominative/accusative/genitive plural of Dativ]\n  key facts: genitive: Dativs; plural: Dative\n  - the dative (case)  (masculine strong)\n\nGrammar note (dative : Der Dativ — Cases:Der Dativ):\nThe dative case is used to describe the indirect object of a sentence. The indirect object is the recipient of the direct object. In addition to changes in the article, plural nouns also receive an -n suffix (except for nouns that already end in an -n).\nDas kleine Mädchen gibt dem alten Mann sein Stückchen Brot.\nThe little girl gives the old man her* piece of bread.\nEs gibt den kleinen Kindern seine Mütze, seinen Rock und sein Hemd.\nShe gives the little children her hat, her skirt and her shirt.\nGott schenkt dem Mädchen tausende von Talern für ihre Großzügigkeit.\nGod gives the little girl thousands of coins for her generosity."
+  },
+  {
+   "unit": "dib-02",
+   "text": "When do I use the dative?",
+   "notes": [
+    "cas_07"
+   ],
+   "pointer": "From the course: Kapitel 6: Durch Deutschland und die Welt reisen teaches this (Der Dativ).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nDativ — noun, gender: MASCULINE (der Dativ); it is not feminine or neuter, IPA /ˈdaːtiːf/ [Dative = nominative/accusative/genitive plural of Dativ]\n  key facts: genitive: Dativs; plural: Dative\n  - the dative (case)  (masculine strong)\n\nGrammar note (dative : Der Dativ — Cases:Der Dativ):\nThe dative case is used to describe the indirect object of a sentence. The indirect object is the recipient of the direct object. In addition to changes in the article, plural nouns also receive an -n suffix (except for nouns that already end in an -n).\nDas kleine Mädchen gibt dem alten Mann sein Stückchen Brot.\nThe little girl gives the old man her* piece of bread.\nEs gibt den kleinen Kindern seine Mütze, seinen Rock und sein Hemd.\nShe gives the little children her hat, her skirt and her shirt.\nGott schenkt dem Mädchen tausende von Talern für ihre Großzügigkeit.\nGod gives the little girl thousands of coins for her generosity."
+  },
+  {
+   "unit": "dib-07",
+   "text": "When do I use the dative?",
+   "notes": [
+    "cas_07"
+   ],
+   "pointer": "From the course: Kapitel 6: Durch Deutschland und die Welt reisen teaches this (Der Dativ).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nDativ — noun, gender: MASCULINE (der Dativ); it is not feminine or neuter, IPA /ˈdaːtiːf/ [Dative = nominative/accusative/genitive plural of Dativ]\n  key facts: genitive: Dativs; plural: Dative\n  - the dative (case)  (masculine strong)\n\nGrammar note (dative : Der Dativ — Cases:Der Dativ):\nThe dative case is used to describe the indirect object of a sentence. The indirect object is the recipient of the direct object. In addition to changes in the article, plural nouns also receive an -n suffix (except for nouns that already end in an -n).\nDas kleine Mädchen gibt dem alten Mann sein Stückchen Brot.\nThe little girl gives the old man her* piece of bread.\nEs gibt den kleinen Kindern seine Mütze, seinen Rock und sein Hemd.\nShe gives the little children her hat, her skirt and her shirt.\nGott schenkt dem Mädchen tausende von Talern für ihre Großzügigkeit.\nGod gives the little girl thousands of coins for her generosity."
+  },
+  {
+   "unit": null,
+   "text": "How do I make the Perfekt?",
+   "notes": [
+    "vcp_01",
+    "vcp_02",
+    "vcp_03",
+    "vcp_04",
+    "vcp_05",
+    "vcp_06",
+    "vcp_07",
+    "vcp_08"
+   ],
+   "pointer": "From the course: Kapitel 5: Familie, Feste und Feiertage teaches this (Das Perfekt - Einführung).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nPerfekt — noun, gender: NEUTER (das Perfekt); it is not masculine or feminine, IPA /ˈpɛɐ̯.fɛkt/\n  key facts: genitive: Perfekts; plural: Perfekte\n  - perfect  (neuter singular strong)\n\nGrammar note (conversational past : Das Perfekt - Einführung — Perfekt usage):\nIn order to describe actions that happened in the past, you can use the so-called Perfekt tense, which is used in conversations or informal writing.\nThe Perfekt tense is sometimes also called Present Perfect, but this name is misleading for American learners, since the English present perfect (Wolfgang has not eaten Little Red Riding Hood) has a slightly different meaning from the basic past tense (Wolfgang did not eat Little Red Riding Hood). In the first case, he still has hope ... in the second one, a completed situation (opportunity lost) in the past is simply described. In German the Perfekt, for the most part, has the same meaning as the Simple Past:\nWolfgang hat Rotkäppchen nicht gegessen.\n=\nWolfgang aß Rotkäppchen nicht.\nWolfgang did not eat Little Red Riding Hood."
+  },
+  {
+   "unit": "dib-02",
+   "text": "How do I make the Perfekt?",
+   "notes": [
+    "vcp_01",
+    "vcp_02",
+    "vcp_03",
+    "vcp_04",
+    "vcp_05",
+    "vcp_06",
+    "vcp_07",
+    "vcp_08"
+   ],
+   "pointer": "From the course: Kapitel 5: Familie, Feste und Feiertage teaches this (Das Perfekt - Einführung).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nPerfekt — noun, gender: NEUTER (das Perfekt); it is not masculine or feminine, IPA /ˈpɛɐ̯.fɛkt/\n  key facts: genitive: Perfekts; plural: Perfekte\n  - perfect  (neuter singular strong)\n\nGrammar note (conversational past : Das Perfekt - Einführung — Perfekt usage):\nIn order to describe actions that happened in the past, you can use the so-called Perfekt tense, which is used in conversations or informal writing.\nThe Perfekt tense is sometimes also called Present Perfect, but this name is misleading for American learners, since the English present perfect (Wolfgang has not eaten Little Red Riding Hood) has a slightly different meaning from the basic past tense (Wolfgang did not eat Little Red Riding Hood). In the first case, he still has hope ... in the second one, a completed situation (opportunity lost) in the past is simply described. In German the Perfekt, for the most part, has the same meaning as the Simple Past:\nWolfgang hat Rotkäppchen nicht gegessen.\n=\nWolfgang aß Rotkäppchen nicht.\nWolfgang did not eat Little Red Riding Hood."
+  },
+  {
+   "unit": "dib-07",
+   "text": "How do I make the Perfekt?",
+   "notes": [
+    "vcp_01",
+    "vcp_02",
+    "vcp_03",
+    "vcp_04",
+    "vcp_05",
+    "vcp_06",
+    "vcp_07",
+    "vcp_08"
+   ],
+   "pointer": "From the course: Kapitel 5: Familie, Feste und Feiertage teaches this (Das Perfekt - Einführung).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nPerfekt — noun, gender: NEUTER (das Perfekt); it is not masculine or feminine, IPA /ˈpɛɐ̯.fɛkt/\n  key facts: genitive: Perfekts; plural: Perfekte\n  - perfect  (neuter singular strong)\n\nGrammar note (conversational past : Das Perfekt - Einführung — Perfekt usage):\nIn order to describe actions that happened in the past, you can use the so-called Perfekt tense, which is used in conversations or informal writing.\nThe Perfekt tense is sometimes also called Present Perfect, but this name is misleading for American learners, since the English present perfect (Wolfgang has not eaten Little Red Riding Hood) has a slightly different meaning from the basic past tense (Wolfgang did not eat Little Red Riding Hood). In the first case, he still has hope ... in the second one, a completed situation (opportunity lost) in the past is simply described. In German the Perfekt, for the most part, has the same meaning as the Simple Past:\nWolfgang hat Rotkäppchen nicht gegessen.\n=\nWolfgang aß Rotkäppchen nicht.\nWolfgang did not eat Little Red Riding Hood."
+  },
+  {
+   "unit": null,
+   "text": "Was ist der Akkusativ?",
+   "notes": [
+    "cas_03"
+   ],
+   "pointer": "From the course: Kapitel 2: An der Uni teaches this (Der Akkusativ).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (accusative case : Der Akkusativ — Das direkte Objekt (the direct object)):\nThe accusative case is used to describe the direct object of a sentence. The direct object is the immediate recipient of an action or event:\nAschenputtel verliert ihre Mutter.\nCinderella loses her mother.\nIhr Vater bringt Aschenputtel ein Reis von einem Haselbusch.\nHer father brings Cinderella a branch from a hazelnut bush.\nSie pflanzt den Busch auf das Grab ihrer Mutter, die auf dem Busch immer als ein weißes Vöglein erschien.\nShe plants the bush on the tomb of her mother, who always appears as a little white bird on the hazelnut bush.\nNatürlich hasst die gemeine, böse Stiefmutter das junge Mädchen, wie das in Märchen notwendig ist.\nOf course, the mean, evil stepmother hates the young girl, as it is required in fairy tales.\nDas junge Mädchen muss die Linsen aus der Asche auslesen, und darf keine schönen Kleider tragen."
+  },
+  {
+   "unit": "dib-02",
+   "text": "Was ist der Akkusativ?",
+   "notes": [
+    "cas_03"
+   ],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (accusative case : Der Akkusativ — Das direkte Objekt (the direct object)):\nThe accusative case is used to describe the direct object of a sentence. The direct object is the immediate recipient of an action or event:\nAschenputtel verliert ihre Mutter.\nCinderella loses her mother.\nIhr Vater bringt Aschenputtel ein Reis von einem Haselbusch.\nHer father brings Cinderella a branch from a hazelnut bush.\nSie pflanzt den Busch auf das Grab ihrer Mutter, die auf dem Busch immer als ein weißes Vöglein erschien.\nShe plants the bush on the tomb of her mother, who always appears as a little white bird on the hazelnut bush.\nNatürlich hasst die gemeine, böse Stiefmutter das junge Mädchen, wie das in Märchen notwendig ist.\nOf course, the mean, evil stepmother hates the young girl, as it is required in fairy tales.\nDas junge Mädchen muss die Linsen aus der Asche auslesen, und darf keine schönen Kleider tragen."
+  },
+  {
+   "unit": "dib-07",
+   "text": "Was ist der Akkusativ?",
+   "notes": [
+    "cas_03"
+   ],
+   "pointer": "From the course: Kapitel 2: An der Uni teaches this (Der Akkusativ).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (accusative case : Der Akkusativ — Das direkte Objekt (the direct object)):\nThe accusative case is used to describe the direct object of a sentence. The direct object is the immediate recipient of an action or event:\nAschenputtel verliert ihre Mutter.\nCinderella loses her mother.\nIhr Vater bringt Aschenputtel ein Reis von einem Haselbusch.\nHer father brings Cinderella a branch from a hazelnut bush.\nSie pflanzt den Busch auf das Grab ihrer Mutter, die auf dem Busch immer als ein weißes Vöglein erschien.\nShe plants the bush on the tomb of her mother, who always appears as a little white bird on the hazelnut bush.\nNatürlich hasst die gemeine, böse Stiefmutter das junge Mädchen, wie das in Märchen notwendig ist.\nOf course, the mean, evil stepmother hates the young girl, as it is required in fairy tales.\nDas junge Mädchen muss die Linsen aus der Asche auslesen, und darf keine schönen Kleider tragen."
+  },
+  {
+   "unit": null,
+   "text": "Explain two-way prepositions",
+   "notes": [
+    "cas_09"
+   ],
+   "pointer": "From the course: Kapitel 10: Auf nach Berlin! teaches this (Wechselpräpositionen).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (two-way prepositions : Wechselpräpositionen — The two-way prepositions):\nEr steht vor der Tür und zittert vor Angst.\nHe stands in front of the door and shakes with fear.\nzwischen\nbetween, in between\nZwischen den Bäumen sieht er die Hexe; sie kommt näher und er beginnt zu weinen.\nBetween the trees he sees the witch; she comes closer and he begins to cry.\nJust to review, here are the definite, indefinite and negative articles in the accusative and dative cases:"
+  },
+  {
+   "unit": "dib-02",
+   "text": "Explain two-way prepositions",
+   "notes": [
+    "cas_09"
+   ],
+   "pointer": "From the course: Kapitel 10: Auf nach Berlin! teaches this (Wechselpräpositionen).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (two-way prepositions : Wechselpräpositionen — The two-way prepositions):\nEr steht vor der Tür und zittert vor Angst.\nHe stands in front of the door and shakes with fear.\nzwischen\nbetween, in between\nZwischen den Bäumen sieht er die Hexe; sie kommt näher und er beginnt zu weinen.\nBetween the trees he sees the witch; she comes closer and he begins to cry.\nJust to review, here are the definite, indefinite and negative articles in the accusative and dative cases:"
+  },
+  {
+   "unit": "dib-07",
+   "text": "Explain two-way prepositions",
+   "notes": [
+    "cas_09"
+   ],
+   "pointer": "From the course: Kapitel 10: Auf nach Berlin! teaches this (Wechselpräpositionen).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (two-way prepositions : Wechselpräpositionen — The two-way prepositions):\nEr steht vor der Tür und zittert vor Angst.\nHe stands in front of the door and shakes with fear.\nzwischen\nbetween, in between\nZwischen den Bäumen sieht er die Hexe; sie kommt näher und er beginnt zu weinen.\nBetween the trees he sees the witch; she comes closer and he begins to cry.\nJust to review, here are the definite, indefinite and negative articles in the accusative and dative cases:"
+  },
+  {
+   "unit": null,
+   "text": "What are reflexive verbs?",
+   "notes": [
+    "vrf_01"
+   ],
+   "pointer": "From the course: Kapitel 7: Gesundheit & Fitness teaches this (Die Reflexiven Verben).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (reflexive verbs : Die Reflexiven Verben — Verbs with the same subjects and objects):\nHowever, if the object of the action is the same as the performer of that action, then you have a reflexive verb on your hands (although this reflexivity is sometimes evident only in German):\nDas brave Mädchen setzt sich auf den Boden.\nThe good girl sits [herself] down on the ground.\nEs sticht sich an der Spindel.\nShe pricks herself on the spindle.\n\nGrammar note (reflexive verbs : Die Reflexiven Verben — Reflexive verbs in the past tense and past subjunctive):\nReflexive verbs in the simple past follow regular, irregular and mixed patterns and need to be memorized. In the conversational past and in the past subjunctive, they always take haben as an auxiliary verb (because by definition they always have an object: the self).\ndas brave Mädchen\nIch habe mich natürlich sehr brav benommen!\nNaturally, I behaved [myself] very well!\ndie Stiefschwester\nWenn ich mich nur über Frau Holles Land besser informiert hätte!\nIf only I had informed myself better about Frau Holle's country!"
+  },
+  {
+   "unit": "dib-02",
+   "text": "What are reflexive verbs?",
+   "notes": [
+    "vrf_01"
+   ],
+   "pointer": "From the course: Kapitel 7: Gesundheit & Fitness teaches this (Die Reflexiven Verben).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (reflexive verbs : Die Reflexiven Verben — Verbs with the same subjects and objects):\nHowever, if the object of the action is the same as the performer of that action, then you have a reflexive verb on your hands (although this reflexivity is sometimes evident only in German):\nDas brave Mädchen setzt sich auf den Boden.\nThe good girl sits [herself] down on the ground.\nEs sticht sich an der Spindel.\nShe pricks herself on the spindle.\n\nGrammar note (reflexive verbs : Die Reflexiven Verben — Reflexive verbs in the past tense and past subjunctive):\nReflexive verbs in the simple past follow regular, irregular and mixed patterns and need to be memorized. In the conversational past and in the past subjunctive, they always take haben as an auxiliary verb (because by definition they always have an object: the self).\ndas brave Mädchen\nIch habe mich natürlich sehr brav benommen!\nNaturally, I behaved [myself] very well!\ndie Stiefschwester\nWenn ich mich nur über Frau Holles Land besser informiert hätte!\nIf only I had informed myself better about Frau Holle's country!"
+  },
+  {
+   "unit": "dib-07",
+   "text": "What are reflexive verbs?",
+   "notes": [
+    "vrf_01"
+   ],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (reflexive verbs : Die Reflexiven Verben — Verbs with the same subjects and objects):\nHowever, if the object of the action is the same as the performer of that action, then you have a reflexive verb on your hands (although this reflexivity is sometimes evident only in German):\nDas brave Mädchen setzt sich auf den Boden.\nThe good girl sits [herself] down on the ground.\nEs sticht sich an der Spindel.\nShe pricks herself on the spindle.\n\nGrammar note (reflexive verbs : Die Reflexiven Verben — Reflexive verbs in the past tense and past subjunctive):\nReflexive verbs in the simple past follow regular, irregular and mixed patterns and need to be memorized. In the conversational past and in the past subjunctive, they always take haben as an auxiliary verb (because by definition they always have an object: the self).\ndas brave Mädchen\nIch habe mich natürlich sehr brav benommen!\nNaturally, I behaved [myself] very well!\ndie Stiefschwester\nWenn ich mich nur über Frau Holles Land besser informiert hätte!\nIf only I had informed myself better about Frau Holle's country!"
+  },
+  {
+   "unit": null,
+   "text": "What is the Konjunktiv II?",
+   "notes": [
+    "vsub_01"
+   ],
+   "pointer": "From the course: Kapitel 8: Das Traumleben: Beziehungen, Wohnen und die Karriere teaches this (Der Konjunktiv - Übersicht).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (subjunctive mood overview : Der Konjunktiv - Übersicht — Verbs:Der Konjunktiv - Übersicht):\nThe subjunctive mood (in contrast to the indicative mood - such as statements) is used for hypothetical statements (if, what if, if only...), politeness (especially with modal verbs), and reported, indirect speech."
+  },
+  {
+   "unit": "dib-02",
+   "text": "What is the Konjunktiv II?",
+   "notes": [
+    "vsub_01"
+   ],
+   "pointer": "From the course: Kapitel 8: Das Traumleben: Beziehungen, Wohnen und die Karriere teaches this (Der Konjunktiv - Übersicht).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (subjunctive mood overview : Der Konjunktiv - Übersicht — Verbs:Der Konjunktiv - Übersicht):\nThe subjunctive mood (in contrast to the indicative mood - such as statements) is used for hypothetical statements (if, what if, if only...), politeness (especially with modal verbs), and reported, indirect speech."
+  },
+  {
+   "unit": "dib-07",
+   "text": "What is the Konjunktiv II?",
+   "notes": [
+    "vsub_01"
+   ],
+   "pointer": "From the course: Kapitel 8: Das Traumleben: Beziehungen, Wohnen und die Karriere teaches this (Der Konjunktiv - Übersicht).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (subjunctive mood overview : Der Konjunktiv - Übersicht — Verbs:Der Konjunktiv - Übersicht):\nThe subjunctive mood (in contrast to the indicative mood - such as statements) is used for hypothetical statements (if, what if, if only...), politeness (especially with modal verbs), and reported, indirect speech."
+  },
+  {
+   "unit": null,
+   "text": "How does German word order work?",
+   "notes": [
+    "con_06"
+   ],
+   "pointer": "From the course: Kapitel 2: An der Uni teaches this (Wortstellung).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nordern — verb, IPA /ˈɔrdərn/ [order = inflection of ordern:; first-person singular present]\n  key facts: past tense: orderte; past participle: geordert; Perfekt auxiliary: haben\n  - to order, to request delivery (in bulk, otherwise rare or humorous)  (weak)\nOrder — noun, gender: FEMININE (die Order); it is not masculine or neuter, IPA /ˈɔrdər/\n  key facts: genitive: Order; plural: Ordern\n  - order, command  (feminine informal)\n  - order (request for delivery, usually in bulk)  (feminine)\n\nGrammar note (word order : Wortstellung — Conjunctions:Wortstellung):\nWord order (also called syntax) in German is usually driven by the placement of the verb. The verb in German can be in the second position (most common), initial position (verb first), and clause-final position."
+  },
+  {
+   "unit": "dib-02",
+   "text": "How does German word order work?",
+   "notes": [
+    "con_06"
+   ],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nordern — verb, IPA /ˈɔrdərn/ [order = inflection of ordern:; first-person singular present]\n  key facts: past tense: orderte; past participle: geordert; Perfekt auxiliary: haben\n  - to order, to request delivery (in bulk, otherwise rare or humorous)  (weak)\nOrder — noun, gender: FEMININE (die Order); it is not masculine or neuter, IPA /ˈɔrdər/\n  key facts: genitive: Order; plural: Ordern\n  - order, command  (feminine informal)\n  - order (request for delivery, usually in bulk)  (feminine)\n\nGrammar note (word order : Wortstellung — Conjunctions:Wortstellung):\nWord order (also called syntax) in German is usually driven by the placement of the verb. The verb in German can be in the second position (most common), initial position (verb first), and clause-final position."
+  },
+  {
+   "unit": "dib-07",
+   "text": "How does German word order work?",
+   "notes": [
+    "con_06"
+   ],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nordern — verb, IPA /ˈɔrdərn/ [order = inflection of ordern:; first-person singular present]\n  key facts: past tense: orderte; past participle: geordert; Perfekt auxiliary: haben\n  - to order, to request delivery (in bulk, otherwise rare or humorous)  (weak)\nOrder — noun, gender: FEMININE (die Order); it is not masculine or neuter, IPA /ˈɔrdər/\n  key facts: genitive: Order; plural: Ordern\n  - order, command  (feminine informal)\n  - order (request for delivery, usually in bulk)  (feminine)\n\nGrammar note (word order : Wortstellung — Conjunctions:Wortstellung):\nWord order (also called syntax) in German is usually driven by the placement of the verb. The verb in German can be in the second position (most common), initial position (verb first), and clause-final position."
+  },
+  {
+   "unit": null,
+   "text": "Das ist perfekt.",
+   "notes": [],
+   "pointer": "",
+   "grounding": ""
+  },
+  {
+   "unit": "dib-02",
+   "text": "Das ist perfekt.",
+   "notes": [],
+   "pointer": "",
+   "grounding": ""
+  },
+  {
+   "unit": "dib-07",
+   "text": "Das ist perfekt.",
+   "notes": [],
+   "pointer": "",
+   "grounding": ""
+  },
+  {
+   "unit": null,
+   "text": "What is the plural of \"Imperfekt\"?",
+   "notes": [],
+   "pointer": "",
+   "grounding": ""
+  },
+  {
+   "unit": "dib-02",
+   "text": "What is the plural of \"Imperfekt\"?",
+   "notes": [],
+   "pointer": "",
+   "grounding": ""
+  },
+  {
+   "unit": "dib-07",
+   "text": "What is the plural of \"Imperfekt\"?",
+   "notes": [],
+   "pointer": "",
+   "grounding": ""
+  },
+  {
+   "unit": null,
+   "text": "Does \"gehen\" take haben or sein in the Perfekt?",
+   "notes": [],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\ngehen — verb, IPA /ˈɡeːən/\n  key facts: past tense: ging; past participle: gegangen; Perfekt auxiliary: sein\n  - to go, to walk  (class-7 intransitive strong)\n  - to leave  (class-7 intransitive strong)\n  - to leave, to take off (aeroplane, train)  (class-7 colloquial intransitive strong)\n  - to be going; to be all right [with dative ‘for someone’ and predicate adjective ‘in a particular way’] (idiomatically translated by English be doing or similar, with the dative object as the subject)  (class-7 impersonal intransitive strong)"
+  },
+  {
+   "unit": "dib-02",
+   "text": "Does \"gehen\" take haben or sein in the Perfekt?",
+   "notes": [],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\ngehen — verb, IPA /ˈɡeːən/\n  key facts: past tense: ging; past participle: gegangen; Perfekt auxiliary: sein\n  - to go, to walk  (class-7 intransitive strong)\n  - to leave  (class-7 intransitive strong)\n  - to leave, to take off (aeroplane, train)  (class-7 colloquial intransitive strong)\n  - to be going; to be all right [with dative ‘for someone’ and predicate adjective ‘in a particular way’] (idiomatically translated by English be doing or similar, with the dative object as the subject)  (class-7 impersonal intransitive strong)\n\nGrammar note (cases overview : Fälle — Der Akkusativ):\nThe accusative case is used to describe the direct object of a sentence. The direct object is the immediate recipient of an action or event:\nDie sieben Zwerge haben eine neue Wohnung.\nThe seven dwarves have a new apartment.\nDie alte Hexe macht ein Experiment - ihre arme Katze!\nThe old witch is doing an experiment - her poor cat!\nSchneewittchen studiert Jura.\nSnow White is studying law.\nThe accusative case is also used with a few prepositions: durch, für, gegen, ohne, and um. There will be a handful of prepositions that can either take the accusative or the dative, but they are presented separately under prepositions.\nDie sieben Zwerge gehen durch den Wald und singen ihr Lieblingslied: hi-ho, hi-ho ...\nThe seven dwarves are walking through the forest and are singing their favorite song: hi-ho, hi-ho ..."
+  },
+  {
+   "unit": "dib-07",
+   "text": "Does \"gehen\" take haben or sein in the Perfekt?",
+   "notes": [],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\ngehen — verb, IPA /ˈɡeːən/\n  key facts: past tense: ging; past participle: gegangen; Perfekt auxiliary: sein\n  - to go, to walk  (class-7 intransitive strong)\n  - to leave  (class-7 intransitive strong)\n  - to leave, to take off (aeroplane, train)  (class-7 colloquial intransitive strong)\n  - to be going; to be all right [with dative ‘for someone’ and predicate adjective ‘in a particular way’] (idiomatically translated by English be doing or similar, with the dative object as the subject)  (class-7 impersonal intransitive strong)\n\nGrammar note (imperative : Der Imperativ — Lass uns ...):\nThe last imperative construction we'll discuss here is the 'lass uns + infinitive' construction. This is used for first person plural suggestions/commands. It has the same meaning as the regular 1st person plural verb form, for example:\nSeien wir froh und munter!\n=\nLass uns froh und munter sein!\nLet's be merry and cheerful!\nGehen wir durch das Tor!\n=\nLass uns durch das Tor gehen!\nLet's go through the gate!"
+  },
+  {
+   "unit": null,
+   "text": "Which article does the noun \"Haus\" take?",
+   "notes": [],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nHaus — noun, gender: NEUTER (das Haus); it is not masculine or feminine, IPA [haʊ̯s]\n  key facts: genitive: Hauses; plural: Häuser\n  - house, building  (neuter strong)\n  - home (in various phrases)  (neuter strong)\n  - theatre  (neuter strong)\nHaus — name, gender: NEUTER (das Haus); it is not masculine or feminine, IPA [haʊ̯s]\n  key facts: genitive: Haus'\n  - a municipality of Styria, Austria  (neuter proper-noun)"
+  },
+  {
+   "unit": "dib-02",
+   "text": "Which article does the noun \"Haus\" take?",
+   "notes": [],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nHaus — noun, gender: NEUTER (das Haus); it is not masculine or feminine, IPA [haʊ̯s]\n  key facts: genitive: Hauses; plural: Häuser\n  - house, building  (neuter strong)\n  - home (in various phrases)  (neuter strong)\n  - theatre  (neuter strong)\nHaus — name, gender: NEUTER (das Haus); it is not masculine or feminine, IPA [haʊ̯s]\n  key facts: genitive: Haus'\n  - a municipality of Styria, Austria  (neuter proper-noun)\n\nGrammar note (cases overview : Fälle — Der Dativ):\nThe dative case is used to describe the indirect object of a sentence. The indirect object is the recipient of the direct object. In addition to changes in the article, plural nouns also receive an -n suffix (except for nouns that already end in an -n).\nRotkäppchen bringt der Großmutter eine Flasche Wein und einen frischen Laib Brot.\nLittle Red Riding Hood brings the grandmother a bottle of wine and a fresh loaf of bread.\nDer Wolf zeigt dem kleinen Mädchen seine großen Augen, seine großen Ohren, seinen großen Mund ... und dann frisst er es auf!\nThe wolf shows the little girl his big eyes, his big ears, his big mouth ... and then he gobbles her up!\nThe dative case is also used with some prepositions: aus, außer, bei, mit, nach, seit, von, zu, gegenüber.\nDer Jäger kommt zu dem Haus von der Großmutter. Er will mit der Großmutter sprechen. Er liebt sie! Aber er hört nur ein lautes Schnarchen."
+  },
+  {
+   "unit": "dib-07",
+   "text": "Which article does the noun \"Haus\" take?",
+   "notes": [],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nHaus — noun, gender: NEUTER (das Haus); it is not masculine or feminine, IPA [haʊ̯s]\n  key facts: genitive: Hauses; plural: Häuser\n  - house, building  (neuter strong)\n  - home (in various phrases)  (neuter strong)\n  - theatre  (neuter strong)\nHaus — name, gender: NEUTER (das Haus); it is not masculine or feminine, IPA [haʊ̯s]\n  key facts: genitive: Haus'\n  - a municipality of Styria, Austria  (neuter proper-noun)\n\nGrammar note (imperative : Der Imperativ — Forming the imperative):\nSince, of the imperative forms, only the du imperative requires deep thought, let's get the other three forms out of the way first.\nwir, ihr, Sie\nThe wir, ihr and Sie imperatives take the same verb-forms as the present tense conjugated verbs (both regular and irregular verbs) with a new word order and the loss of ihr:\ndeclarative form\nimperative form\nwir\nWir bringen die Äpfel zu meinem Haus.\nBringen wir die Äpfel zu meinem Haus!\nLet's bring the apples to my house!\nihr\nIhr bringt auch die Brötchen.\nBringt auch die Brötchen!\nBring the rolls too (y'all)!\nSie\nSie bringen einen leeren Korb, Frau Holle.\nSag mir bitte: Bringen Sie bitte einen leeren Korb, Frau Holle!\nPlease say to me: Bring an empty basket, please, Frau Holle!\ndu\nThe du-imperative is formed by\ntaking the 2nd person singular conjugated form of a verb,\nremoving the -st ending, and"
+  },
+  {
+   "unit": null,
+   "text": "Ich habe viele Fragen.",
+   "notes": [],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nIch — noun, gender: NEUTER (das Ich); it is not masculine or feminine, IPA /ɪç/\n  key facts: genitive: Ichs; plural: Ichs or Ich\n  - ego  (neuter strong)\n  - self, me, him, etc.  (neuter strong)"
+  },
+  {
+   "unit": "dib-02",
+   "text": "Ich habe viele Fragen.",
+   "notes": [],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nIch — noun, gender: NEUTER (das Ich); it is not masculine or feminine, IPA /ɪç/\n  key facts: genitive: Ichs; plural: Ichs or Ich\n  - ego  (neuter strong)\n  - self, me, him, etc.  (neuter strong)"
+  },
+  {
+   "unit": "dib-07",
+   "text": "Ich habe viele Fragen.",
+   "notes": [],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nIch — noun, gender: NEUTER (das Ich); it is not masculine or feminine, IPA /ɪç/\n  key facts: genitive: Ichs; plural: Ichs or Ich\n  - ego  (neuter strong)\n  - self, me, him, etc.  (neuter strong)"
+  },
+  {
+   "unit": null,
+   "text": "Tell me about the nominative and the accusative case",
+   "notes": [
+    "cas_02",
+    "cas_03"
+   ],
+   "pointer": "From the course: Kapitel 1: Willkommen in Würzburg! teaches this (Der Nominativ).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nNominativ — noun, gender: MASCULINE (der Nominativ); it is not feminine or neuter, IPA /ˈnoːminaˌtiːf/ [Nominative = nominative/accusative/genitive plural of Nominativ]\n  key facts: genitive: Nominativs; plural: Nominative\n  - the nominative case  (masculine strong)\n\nGrammar note (nominative case : Der Nominativ — Definite and indefinite articles in the nominative case):\nArticles in the nominative case (there is no equivalent of the indefinite article in the plural, since, just like in English, you can't say \"a dwarves\"):\nthe\na/an\nenglish\nmasculine\nder Prinz\nein Prinz\n(prince)\nfeminine\ndie Prinzessin\neine Prinzessin\n(princess)\nneuter\ndas junge Paar\nein junges Paar\n(young couple)\nplural\ndie Zwerge\nZwerge\n(dwarves)\nFollowing are the personal pronouns, which can replace nouns (and only exist in pronoun form for the referents: I and you), in the nominative case:\nich\nI\nsie\nshe\nihr\nyou\ndu\nyou\nes\nit\nsie\nthey\ner\nhe\nwir\nwe\nSie\nyou (formal)\n\nGrammar note (accusative case : Der Akkusativ — Definite and indefinite articles in the accusative case):\nArticles in the accusative case (there is no equivalent of the indefinite article in the plural, since, just like in English, you can't say \"a lentils\"):\nthe\na/an\nnone\nenglish\nmasculine\nden Königssohn\neinen Königssohn\nkeinen Königssohn\n(prince)\nfeminine\ndie Mutter\neine Mutter\nkeine Mutter\n(mother)\nneuter\ndas Mädchen\nein Mädchen\nkein Mädchen\n(girl)\nplural\ndie Kleider\nKleider\nkeine Kleider\n(clothes)"
+  },
+  {
+   "unit": "dib-02",
+   "text": "Tell me about the nominative and the accusative case",
+   "notes": [
+    "cas_02",
+    "cas_03"
+   ],
+   "pointer": "",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nNominativ — noun, gender: MASCULINE (der Nominativ); it is not feminine or neuter, IPA /ˈnoːminaˌtiːf/ [Nominative = nominative/accusative/genitive plural of Nominativ]\n  key facts: genitive: Nominativs; plural: Nominative\n  - the nominative case  (masculine strong)\n\nGrammar note (nominative case : Der Nominativ — Definite and indefinite articles in the nominative case):\nArticles in the nominative case (there is no equivalent of the indefinite article in the plural, since, just like in English, you can't say \"a dwarves\"):\nthe\na/an\nenglish\nmasculine\nder Prinz\nein Prinz\n(prince)\nfeminine\ndie Prinzessin\neine Prinzessin\n(princess)\nneuter\ndas junge Paar\nein junges Paar\n(young couple)\nplural\ndie Zwerge\nZwerge\n(dwarves)\nFollowing are the personal pronouns, which can replace nouns (and only exist in pronoun form for the referents: I and you), in the nominative case:\nich\nI\nsie\nshe\nihr\nyou\ndu\nyou\nes\nit\nsie\nthey\ner\nhe\nwir\nwe\nSie\nyou (formal)\n\nGrammar note (accusative case : Der Akkusativ — Definite and indefinite articles in the accusative case):\nArticles in the accusative case (there is no equivalent of the indefinite article in the plural, since, just like in English, you can't say \"a lentils\"):\nthe\na/an\nnone\nenglish\nmasculine\nden Königssohn\neinen Königssohn\nkeinen Königssohn\n(prince)\nfeminine\ndie Mutter\neine Mutter\nkeine Mutter\n(mother)\nneuter\ndas Mädchen\nein Mädchen\nkein Mädchen\n(girl)\nplural\ndie Kleider\nKleider\nkeine Kleider\n(clothes)"
+  },
+  {
+   "unit": "dib-07",
+   "text": "Tell me about the nominative and the accusative case",
+   "notes": [
+    "cas_02",
+    "cas_03"
+   ],
+   "pointer": "From the course: Kapitel 1: Willkommen in Würzburg! teaches this (Der Nominativ).",
+   "grounding": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nNominativ — noun, gender: MASCULINE (der Nominativ); it is not feminine or neuter, IPA /ˈnoːminaˌtiːf/ [Nominative = nominative/accusative/genitive plural of Nominativ]\n  key facts: genitive: Nominativs; plural: Nominative\n  - the nominative case  (masculine strong)\n\nGrammar note (nominative case : Der Nominativ — Definite and indefinite articles in the nominative case):\nArticles in the nominative case (there is no equivalent of the indefinite article in the plural, since, just like in English, you can't say \"a dwarves\"):\nthe\na/an\nenglish\nmasculine\nder Prinz\nein Prinz\n(prince)\nfeminine\ndie Prinzessin\neine Prinzessin\n(princess)\nneuter\ndas junge Paar\nein junges Paar\n(young couple)\nplural\ndie Zwerge\nZwerge\n(dwarves)\nFollowing are the personal pronouns, which can replace nouns (and only exist in pronoun form for the referents: I and you), in the nominative case:\nich\nI\nsie\nshe\nihr\nyou\ndu\nyou\nes\nit\nsie\nthey\ner\nhe\nwir\nwe\nSie\nyou (formal)\n\nGrammar note (accusative case : Der Akkusativ — Definite and indefinite articles in the accusative case):\nArticles in the accusative case (there is no equivalent of the indefinite article in the plural, since, just like in English, you can't say \"a lentils\"):\nthe\na/an\nnone\nenglish\nmasculine\nden Königssohn\neinen Königssohn\nkeinen Königssohn\n(prince)\nfeminine\ndie Mutter\neine Mutter\nkeine Mutter\n(mother)\nneuter\ndas Mädchen\nein Mädchen\nkein Mädchen\n(girl)\nplural\ndie Kleider\nKleider\nkeine Kleider\n(clothes)"
   }
  ]
 }

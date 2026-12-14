@@ -60,7 +60,7 @@ def english_homographs(con: sqlite3.Connection, min_count: int = 20) -> list[str
 
 
 def grounding_config(lang: str, retrieval: int | None = None, facts: int | None = None,
-                     checks: str | None = None) -> dict:
+                     checks: str | None = None, topics: int | None = None) -> dict:
     """The grounding parameters written into a pack: the owner's (lookup.GROUNDING_CONFIG) plus
     the language's particularities. retrieval=2 gives the v2 parameters exactly as v2 packs carry
     them (no v3 keys), so earlier v2 packs and results stay reproducible. facts=2 adds the facts
@@ -75,7 +75,10 @@ def grounding_config(lang: str, retrieval: int | None = None, facts: int | None 
         raise ValueError(f"no parameter set for facts style {facts}")
     if checks not in (None, *CHECKS_AUX):
         raise ValueError(f"no such check set: {checks}")   # v0 'aux' (§23a), v1 'aux1' (§24.5), v2 'aux2' (§25.7) withdrawn
+    if topics not in (None, 0, 1):
+        raise ValueError(f"no topic routing {topics}")
     cfg = cfg | FACTS_V2 if facts == 2 else cfg
+    cfg = cfg | {"topics": 1} if topics == 1 else cfg   # §28.2 topic routing (lookup.topic_notes); else as before
     return cfg | {"checks": [checks]} if checks else cfg
 
 

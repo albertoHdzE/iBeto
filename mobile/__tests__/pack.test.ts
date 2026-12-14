@@ -20,6 +20,8 @@ import {
   units,
   verdictReply,
   type Db,
+  coursePointer,
+  topicNotes,
 } from '../src/pack';
 
 const dir = path.join(__dirname, 'fixtures');
@@ -109,12 +111,13 @@ test.each(goldenAux.prompts.map(p => [p.text, p.grounding]))(
 );
 
 // Check v5 "aux5" (§27.4): the same fixture with checks ["aux5"], derived as tests/test_packs.py does (migrate)
-function aux4Db(): Db {
+function aux4Db(extra: Record<string, unknown> = {}): Db {
   const file = path.join(mkdtempSync(path.join(os.tmpdir(), 'aux5-')), 'aux5.sqlite');
   copyFileSync(path.join(dir, 'pack_golden_v2f2aux3.sqlite'), file);
   const d = new DatabaseSync(file);
   const row = d.prepare("SELECT value FROM meta WHERE key='grounding'").get() as {value: string};
-  d.prepare("UPDATE meta SET value=? WHERE key='grounding'").run(JSON.stringify({...JSON.parse(row.value), checks: ['aux5']}));
+  d.prepare("UPDATE meta SET value=? WHERE key='grounding'").run(
+    JSON.stringify({...JSON.parse(row.value), checks: ['aux5'], ...extra}));
   d.close();
   return nodeDb(file);
 }
@@ -158,6 +161,7 @@ type CourseGolden = {
   units: {id: string; title: string; level: string; course: string; context: string; notes: string[];
     quiz: {gloss: string; targets: string[]; checks: Record<string, string>}[]}[];
   grounding: {unit: string; text: string; grounding: string}[];
+  topics: {unit: string | null; text: string; notes: string[]; pointer: string; grounding: string}[];
 };
 const course: CourseGolden = JSON.parse(readFileSync(path.join(dir, 'pack_golden_course.json'), 'utf8'));
 
@@ -183,5 +187,22 @@ test.each(course.grounding.map(g => [g.unit, g.text, g.grounding]))(
   'lesson grounding matches Python for %s %j',
   (unit, text, expected) => {
     expect(grounding(dbAux, text, unit)).toBe(expected);
+  },
+);
+
+// Topic routing (§28.2): the same fixture with "topics": 1, derived as tests/test_packs.py does (migrate --topics 1)
+const dbTopics = aux4Db({topics: 1});
+
+test('topic routing is off without the "topics" key', () => {
+  expect(course.topics.length).toBeGreaterThan(50);
+  expect(course.topics.filter(g => topicNotes(dbAux, g.text).length)).toEqual([]);
+});
+
+test.each(course.topics.map(g => [g.unit, g.text, g]))(
+  'topic routing matches Python for %s %j',
+  (unit, text, g) => {
+    expect(topicNotes(dbTopics, text)).toEqual(g.notes);
+    expect(coursePointer(dbTopics, text, unit)).toBe(g.pointer);
+    expect(grounding(dbTopics, text, unit)).toBe(g.grounding);
   },
 );

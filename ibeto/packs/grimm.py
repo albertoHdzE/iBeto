@@ -178,9 +178,11 @@ def add_grammar(con: sqlite3.Connection, gg_dir: Path, toc_dir: Path | None) -> 
         add_false_friends(con, ff.read_text(encoding="utf-8", errors="replace"))
     if toc_dir:
         known = {r[0] for r in con.execute("SELECT id FROM note")}
+        linked: set[tuple[str, str]] = set()   # the course has toc1.html and toc01.html: link each note once
         for toc in sorted(toc_dir.glob("toc*.html")):
             k = int(re.sub(r"\D", "", toc.stem))
             for slug in chapter_links(toc.read_text(encoding="utf-8", errors="replace")):
-                if slug in known:
+                if slug in known and (f"dib-{k:02d}", slug) not in linked:
+                    linked.add((f"dib-{k:02d}", slug))
                     con.execute("INSERT INTO unit_note VALUES (?,?)", (f"dib-{k:02d}", slug))
     return n
