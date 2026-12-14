@@ -7,7 +7,7 @@
 import * as FS from '@dr.pogodin/react-native-fs';
 import {initLlama, type LlamaContext} from 'llama.rn';
 
-import {SYSTEM_PROMPT} from './generated/systemPrompt';
+import {LESSON_PROMPT, REPLY_LANGUAGE_PROMPT, SYSTEM_PROMPT} from './generated/systemPrompt';
 import type {Download, ModelSpec} from './models';
 
 export type ChatMessage = {role: 'user' | 'assistant'; content: string};
@@ -80,15 +80,17 @@ export type ReplyStats = {tokensPerSecond: number; tokens: number};
 /** Stream one tutor reply. onText receives the full visible reply so far
  * (llama.rn's parsed `content`, which excludes any reasoning). `facts` is the
  * language pack's grounding block for the latest message (src/pack.ts), appended
- * to the system prompt exactly as the desktop benchmark does. */
+ * to the system prompt exactly as the desktop benchmark does. `setup` is the learner's
+ * settings block (tutorSetup), placed between the two. */
 export async function reply(
   ctx: LlamaContext,
   history: ChatMessage[],
   onText: (soFar: string) => void,
   facts = '',
+  setup = '',
 ): Promise<{text: string; stats: ReplyStats}> {
   let raw = '';
-  const system = facts ? `${SYSTEM_PROMPT}\n\n${facts}` : SYSTEM_PROMPT;
+  const system = [SYSTEM_PROMPT, setup, facts].filter(Boolean).join('\n\n');
   const res = await ctx.completion(
     {
       messages: [{role: 'system', content: system}, ...history],
@@ -110,4 +112,14 @@ export async function reply(
       tokens: res.timings?.predicted_n ?? 0,
     },
   };
+}
+
+/** The learner's settings for the system prompt (owners: ibeto/prompts/reply_language.md, lesson.md):
+ * the language every reply is written in, and the lesson they are in (lookup.py lesson_context), if any. */
+export function tutorSetup(language: string, lesson: string | null): string {
+  const parts = [REPLY_LANGUAGE_PROMPT.split('{language}').join(language)];
+  if (lesson) {
+    parts.push(LESSON_PROMPT.split('{lesson}').join(lesson));
+  }
+  return parts.join('\n\n');
 }

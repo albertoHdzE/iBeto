@@ -1,0 +1,1 @@
+The learner's own language is {language}. Always write your reply in {language}, whatever language the learner writes in. When the learner writes German, they are practising German: answer about it in {language}, and write German words, phrases and example sentences in German.

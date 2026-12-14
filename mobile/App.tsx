@@ -21,13 +21,31 @@ import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
 import type {LlamaContext} from 'llama.rn';
 
 import {DEFAULT_MODEL, DEFAULT_PACK} from './src/models';
-import {credits, enabledChecks, factsStyle, grounding, retrieval, verdictReply, type Db} from './src/pack';
+import {
+  credits,
+  enabledChecks,
+  factsStyle,
+  grounding,
+  lessonContext,
+  quizCheck,
+  quizItems,
+  retrieval,
+  units,
+  unitNotes,
+  unitVocab,
+  verdictReply,
+  type Db,
+  type QuizVerdict,
+  type Unit,
+} from './src/pack';
+import {DEFAULT_SETTINGS, loadSettings, REPLY_LANGUAGES, saveSettings, type Settings} from './src/settings';
 import {openInstalledPack, PACK_DIR} from './src/packStore';
 import {
   download,
   isDownloaded,
   load,
   reply,
+  tutorSetup,
   type ChatMessage,
   type ReplyStats,
 } from './src/llm';
@@ -41,6 +59,25 @@ type Phase =
   | {kind: 'error'; message: string};
 
 const MODEL = DEFAULT_MODEL;
+
+type Quiz = {queue: [string, string[]][]; asked: [string, string[]] | null; right: number; done: number};
+
+/** The quiz's words to the learner, written by code: the verdict is quizCheck's, the answer the course's. */
+const QUIZ_SAYS: Record<QuizVerdict, (t: string) => string> = {
+  right: t => `Right! ${t}`,
+  case: t => `Right, but mind the capital letters: ${t}`,
+  article: t => `Almost: German nouns go with their article: ${t}`,
+  wrong: t => `Not quite. The course says: ${t}`,
+};
+const quizAsk = (q: [string, string[]]) => `How do you say "${q[0]}" in German?`;
+function shuffled<T>(xs: T[]): T[] {
+  const a = [...xs];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
 const GB = (b: number) => (b / 1e9).toFixed(2);
 
 export default function App() {
@@ -64,6 +101,45 @@ function Tutor() {
   const [pack, setPack] = useState<Db | null>(null);
   const [showCredits, setShowCredits] = useState(false);
   const [packProgress, setPackProgress] = useState<number | null>(null);
+  const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
+  const [showCourse, setShowCourse] = useState(false);
+  const [showLanguage, setShowLanguage] = useState(false);
+  const [quiz, setQuiz] = useState<Quiz | null>(null);
+
+  useEffect(() => {
+    loadSettings().then(setSettings);
+  }, []);
+  const updateSettings = (s: Settings) => {
+    setSettings(s);
+    saveSettings(s).catch(() => {}); // the setting still applies this session
+  };
+  const unit: Unit | null = (pack && settings.unit && units(pack).find(u => u.id === settings.unit)) || null;
+
+  const startLesson = (u: Unit) => {
+    updateSettings({...settings, unit: u.id});
+    setQuiz(null);
+    setShowCourse(false);
+    setMessages(m => [...m, {role: 'assistant', content:
+      `Lesson: ${u.title}. Ask me anything about this chapter, or tap Quiz to practise its words.`}]);
+  };
+  const leaveLesson = () => {
+    updateSettings({...settings, unit: null});
+    setQuiz(null);
+  };
+  const startQuiz = () => {
+    if (!pack || !unit) {
+      return;
+    }
+    const [first, ...rest] = shuffled(quizItems(pack, unit.id));
+    setQuiz({queue: rest, asked: first, right: 0, done: 0});
+    setMessages(m => [...m, {role: 'assistant', content: `Quiz on ${unit.title}. ${quizAsk(first)}`}]);
+  };
+  const stopQuiz = () => {
+    if (quiz) {
+      setMessages(m => [...m, {role: 'assistant', content: `Quiz over: ${quiz.right} of ${quiz.done} right.`}]);
+    }
+    setQuiz(null);
+  };
 
   useEffect(() => {
     openInstalledPack()
@@ -120,6 +196,16 @@ function Tutor() {
     const history: ChatMessage[] = [...messages, {role: 'user', content: text}];
     setMessages(history);
     setDraft('');
+    if (quiz?.asked) {
+      // the quiz is code: checked against the course's own list, the model is not called
+      const v = quizCheck(quiz.asked[1], text);
+      const ok = v === 'right' || v === 'case';
+      const [next, ...rest] = quiz.queue;
+      const said = QUIZ_SAYS[v](quiz.asked[1].join(' / '));
+      setQuiz({queue: rest, asked: next ?? null, right: quiz.right + (ok ? 1 : 0), done: quiz.done + 1});
+      setMessages([...history, {role: 'assistant', content: next ? `${said}\n\n${quizAsk(next)}` : `${said}\n\nThat was the last word.`}]);
+      return;
+    }
     setStreaming('');
     try {
       // check aux5 (§27.4): a flagged sentence gets the pack's own reply; the model is not called
@@ -128,8 +214,9 @@ function Tutor() {
         setMessages([...history, {role: 'assistant', content: fixed}]);
         return;
       }
-      const facts = pack ? grounding(pack, text) : '';
-      const out = await reply(ctx.current, history, setStreaming, facts);
+      const facts = pack ? grounding(pack, text, unit?.id ?? null) : '';
+      const lesson = pack && unit ? lessonContext(pack, unit.id) : null;
+      const out = await reply(ctx.current, history, setStreaming, facts, tutorSetup(settings.language, lesson));
       setMessages([...history, {role: 'assistant', content: out.text}]);
       setStats(out.stats);
     } catch (e) {
@@ -155,9 +242,19 @@ function Tutor() {
       <View style={s.header}>
         <View style={s.headerRow}>
           <Text style={s.title}>iBeto</Text>
-          <Pressable onPress={() => setShowCredits(true)}>
-            <Text style={s.link}>Credits</Text>
-          </Pressable>
+          <View style={s.headerLinks}>
+            {pack && (
+              <Pressable onPress={() => setShowCourse(true)}>
+                <Text style={s.link}>Course</Text>
+              </Pressable>
+            )}
+            <Pressable onPress={() => setShowLanguage(true)}>
+              <Text style={s.link}>{REPLY_LANGUAGES.find(([, n]) => n === settings.language)?.[0] ?? settings.language}</Text>
+            </Pressable>
+            <Pressable onPress={() => setShowCredits(true)}>
+              <Text style={s.link}>Credits</Text>
+            </Pressable>
+          </View>
         </View>
         <Text style={s.sub}>
           {MODEL.name} · offline · {pack ? `${DEFAULT_PACK.name} · retrieval v${retrieval(pack)}${factsStyle(pack) > 1 ? ` · facts v${factsStyle(pack)}` : ''}${enabledChecks(pack).map(c => ` · check ${c}`).join('')}` : 'no language pack'}
@@ -173,7 +270,30 @@ function Tutor() {
           </Pressable>
         )}
       </View>
+      {unit && (
+        <View style={s.lessonBar}>
+          <Text style={s.lessonTitle} numberOfLines={1}>
+            {unit.title}
+            {quiz ? ` · quiz ${quiz.right}/${quiz.done}` : ''}
+          </Text>
+          <Pressable onPress={quiz ? stopQuiz : startQuiz}>
+            <Text style={s.link}>{quiz ? 'Stop quiz' : 'Quiz'}</Text>
+          </Pressable>
+          <Pressable onPress={leaveLesson}>
+            <Text style={s.link}>Leave</Text>
+          </Pressable>
+        </View>
+      )}
       <Credits db={pack} visible={showCredits} onClose={() => setShowCredits(false)} />
+      {pack && <Course db={pack} visible={showCourse} onStart={startLesson} onClose={() => setShowCourse(false)} />}
+      <Language
+        visible={showLanguage}
+        value={settings.language}
+        onPick={language => {
+          updateSettings({...settings, language});
+          setShowLanguage(false);
+        }}
+      />
       {shown.length === 0 && (
         <Text style={s.hint}>
           Try: "How do you say I'm hungry in German?" or write to me in any
@@ -196,7 +316,7 @@ function Tutor() {
           style={s.input}
           value={draft}
           onChangeText={setDraft}
-          placeholder="Message iBeto…"
+          placeholder={quiz ? 'Your answer in German…' : 'Message iBeto…'}
           multiline
         />
         {streaming !== null ? (
@@ -246,6 +366,86 @@ function Credits({db, visible, onClose}: {db: Db | null; visible: boolean; onClo
             <Text style={s.btnText}>Close</Text>
           </Pressable>
         </ScrollView>
+      </SafeAreaView>
+    </Modal>
+  );
+}
+
+/** The course in the pack: chapters, then one chapter's words and grammar notes. */
+function Course({db, visible, onStart, onClose}: {db: Db; visible: boolean; onStart: (u: Unit) => void; onClose: () => void}) {
+  const [open, setOpen] = useState<Unit | null>(null);
+  const close = () => {
+    setOpen(null);
+    onClose();
+  };
+  const vocab = open ? unitVocab(db, open.id) : [];
+  return (
+    <Modal visible={visible} animationType="slide" onRequestClose={close}>
+      <SafeAreaView style={s.root}>
+        <ScrollView contentContainerStyle={s.credits}>
+          {!open && (
+            <>
+              <Text style={s.title}>Course</Text>
+              <Text style={[s.sub, s.gap]}>{units(db)[0]?.course}. Pick a chapter.</Text>
+              {units(db).map(u => (
+                <Pressable key={u.id} style={s.creditItem} onPress={() => setOpen(u)}>
+                  <Text style={s.creditTitle}>{u.title}</Text>
+                  <Text style={s.sub}>
+                    Level {u.level} · {unitVocab(db, u.id).length} words · {unitNotes(db, u.id).length} grammar notes
+                  </Text>
+                </Pressable>
+              ))}
+            </>
+          )}
+          {open && (
+            <>
+              <Pressable onPress={() => setOpen(null)}>
+                <Text style={s.link}>‹ All chapters</Text>
+              </Pressable>
+              <Text style={[s.title, s.gap]}>{open.title}</Text>
+              <Pressable style={[s.btn, s.gap]} onPress={() => { setOpen(null); onStart(open); }}>
+                <Text style={s.btnText}>Start this lesson</Text>
+              </Pressable>
+              <Text style={[s.creditTitle, s.gap]}>Grammar</Text>
+              {unitNotes(db, open.id).map(n => (
+                <Text key={n.id} style={s.link} onPress={() => Linking.openURL(n.url)}>
+                  {n.title}
+                </Text>
+              ))}
+              <Text style={[s.creditTitle, s.gap]}>Words</Text>
+              {vocab.map((v, i) => (
+                <View key={i}>
+                  {(i === 0 || vocab[i - 1].topic !== v.topic) && <Text style={[s.sub, s.gap]}>{v.topic}</Text>}
+                  <Text style={s.msg}>
+                    {v.target} <Text style={s.sub}>— {v.gloss}</Text>
+                  </Text>
+                </View>
+              ))}
+            </>
+          )}
+          <Pressable style={[s.btn, s.gap]} onPress={close}>
+            <Text style={s.btnText}>Close</Text>
+          </Pressable>
+        </ScrollView>
+      </SafeAreaView>
+    </Modal>
+  );
+}
+
+/** The language every reply is written in (ibeto/prompts/reply_language.md). */
+function Language({visible, value, onPick}: {visible: boolean; value: string; onPick: (name: string) => void}) {
+  return (
+    <Modal visible={visible} animationType="slide" onRequestClose={() => onPick(value)}>
+      <SafeAreaView style={s.root}>
+        <View style={s.credits}>
+          <Text style={s.title}>Reply language</Text>
+          <Text style={[s.sub, s.gap]}>iBeto always answers in this language, even when you write German.</Text>
+          {REPLY_LANGUAGES.map(([label, name]) => (
+            <Pressable key={name} style={s.creditItem} onPress={() => onPick(name)}>
+              <Text style={[s.creditTitle, name === value && s.link]}>{label}</Text>
+            </Pressable>
+          ))}
+        </View>
       </SafeAreaView>
     </Modal>
   );
@@ -304,6 +504,16 @@ const s = StyleSheet.create({
   header: {padding: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: '#ccc'},
   title: {fontSize: 24, fontWeight: '700'},
   headerRow: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'},
+  headerLinks: {flexDirection: 'row', gap: 16},
+  lessonBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 16,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    backgroundColor: '#eef4ff',
+  },
+  lessonTitle: {flex: 1, fontSize: 14, fontWeight: '600'},
   link: {color: '#1f6feb', fontSize: 14},
   credits: {padding: 20},
   creditItem: {marginTop: 16, gap: 2},

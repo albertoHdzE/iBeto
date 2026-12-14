@@ -187,7 +187,7 @@ def _extract(real: Path, out: Path, prompts: list[str]) -> None:
     con = create(out, "de")
     con.execute("ATTACH ? AS r", (str(real),))
     con.execute("DELETE FROM meta")
-    for t in ["meta", "source", "unit", "unit_note", "note", "false_friend"]:
+    for t in ["meta", "source", "unit", "unit_note", "unit_vocab", "note", "false_friend"]:
         con.execute(f"INSERT INTO {t} SELECT * FROM r.{t}")
     con.execute("INSERT INTO note_chunk(note_id, ord, heading, body) "
                 "SELECT note_id, ord, heading, body FROM r.note_chunk")
@@ -723,3 +723,45 @@ def test_aux_word_lists_match_mobile_port():
     m = re.search(r"const HABEN_TO_SEIN: Record<string, string> = \{(.*?)\};", ts, re.S)
     assert dict(re.findall(r"(\w+): '(\w+)'", m.group(1))) == L.HABEN_TO_SEIN
     assert len(names) == 13
+
+
+# Course (§28): units, lesson context, quiz items and checker, lesson grounding. Python writes
+# pack_golden_course.json from the aux3 fixture (which holds the whole course); jest replays it on mobile/src/pack.ts.
+LESSON_PROMPTS = ["What is the accusative case?", "How do I tell the time?", "Explain word order",
+                  "When do I use der, die or das?", "How do you conjugate regular verbs in the present?",
+                  "What does Akkusativ mean?", "Can you explain the dative?", "Wie sagt man good morning?",
+                  "How do I talk about my family?", "What are modal verbs?"]
+
+
+def _quiz_answers(targets: list[str]) -> list[str]:
+    t = targets[0].split(" (")[0].rstrip(".!?")
+    bare = t.split(" ", 1)[1] if t.split(" ", 1)[0] in ("der", "die", "das") and " " in t else t
+    return [targets[0], t, t.lower(), bare, f"das {bare}", "xyz"]
+
+
+def test_course_golden():
+    import os
+
+    from ibeto.packs.lookup import grounding, lesson_context, quiz_check, quiz_items, unit_notes, units
+    con = open_pack(str(GOLDEN_DIR / "pack_golden_v2f2aux3.sqlite"))
+    us = units(con)
+    assert len(us) == 10
+    golden = {"units": [], "grounding": []}
+    for u in us:
+        items = quiz_items(con, u["id"])
+        assert len(items) > 50 and all(ts for _, ts in items)
+        golden["units"].append({
+            "id": u["id"], "title": u["title"], "level": u["level"], "course": u["course"],
+            "context": lesson_context(con, u["id"]), "notes": [r["title"] for r in unit_notes(con, u["id"])],
+            "quiz": [{"gloss": g, "targets": ts, "checks": {a: quiz_check(ts, a) for a in _quiz_answers(ts)}}
+                     for g, ts in items]})
+        golden["grounding"] += [{"unit": u["id"], "text": p, "grounding": grounding(con, p, unit=u["id"])}
+                                for p in LESSON_PROMPTS]
+    checks = [v for u in golden["units"] for q in u["quiz"] for v in q["checks"].values()]
+    assert {"right", "case", "article", "wrong"} <= set(checks)      # every verdict is exercised
+    assert sum(bool(g["grounding"]) for g in golden["grounding"]) >= 20
+    path = GOLDEN_DIR / "pack_golden_course.json"
+    if os.environ.get("IBETO_REGEN_GOLDEN"):
+        path.write_text(json.dumps(golden, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    assert json.loads(path.read_text(encoding="utf-8")) == golden, \
+        "course golden changed: regenerate it (IBETO_REGEN_GOLDEN=1) and update mobile/src/pack.ts"

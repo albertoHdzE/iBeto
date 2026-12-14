@@ -7,7 +7,7 @@
 export type Row = Record<string, any>;
 /** Minimal synchronous SQL interface: op-sqlite on the phone, node:sqlite in jest. */
 export interface Db {
-  all(sql: string, params?: (string | number)[]): Row[];
+  all(sql: string, params?: (string | number | null)[]): Row[];
 }
 
 type Config = {
@@ -504,9 +504,11 @@ export function aboutPackLanguage(db: Db, text: string): boolean {
   return words(text).some(w => names.has(w.toLowerCase())) || writtenInPackLanguage(db, text);
 }
 
-export function notesFor(db: Db, text: string): Row[] {
+/** See lookup.py notes_for(); unit: lesson chat (§28), only that chapter's notes, LESSON_NOTE_K of them. */
+export function notesFor(db: Db, text: string, unit: string | null = null): Row[] {
   const cfg = config(db);
-  if (cfg.note_k <= 0) {
+  const k = unit ? LESSON_NOTE_K : cfg.note_k;
+  if (k <= 0) {
     return []; // notes off (facts style 2); the loop below would otherwise return up to k + 3
   }
   const stop = new Set(cfg.stop);
@@ -521,8 +523,9 @@ export function notesFor(db: Db, text: string): Row[] {
     'SELECT c.note_id, c.heading, c.body, -bm25(note_chunk) AS score, n.title, n.url, ' +
       'EXISTS (SELECT 1 FROM unit_note u WHERE u.note_id = c.note_id) AS core ' +
       'FROM note_chunk c JOIN note n ON n.id = c.note_id WHERE note_chunk MATCH ? ' +
+      'AND (? IS NULL OR c.note_id IN (SELECT note_id FROM unit_note WHERE unit_id = ?)) ' +
       'ORDER BY core DESC, bm25(note_chunk) LIMIT ?',
-    [query, cfg.note_k + 3],
+    [query, unit, unit, k + 3],
   );
   const stems = new Set(terms.map(t => Array.from(t).slice(0, 5).join('')));
   const out: Row[] = [];
@@ -535,7 +538,7 @@ export function notesFor(db: Db, text: string): Row[] {
     }
     out.push(r);
     used += r.body.length;
-    if (out.length === cfg.note_k) {
+    if (out.length === k) {
       break;
     }
   }
@@ -845,7 +848,7 @@ export function verdictReply(db: Db, text: string): string {
 }
 
 /** System-prompt block with verified facts and grammar notes for `text` ('' if none). */
-export function grounding(db: Db, text: string): string {
+export function grounding(db: Db, text: string, unit: string | null = null): string {
   const cfg = config(db);
   const ws = pickWords(db, text);
   const old = new Set(cfg.old_tags);
@@ -854,7 +857,7 @@ export function grounding(db: Db, text: string): string {
       ? dedupe(ws.flatMap(w => current(lookup(db, w, 4, true), old))).slice(0, cfg.max_facts)
       : ws.flatMap(w => current(lookup(db, w), old));
   const friends = falseFriends(db, ws);
-  const notes = fs.length || aboutPackLanguage(db, text) ? notesFor(db, text) : [];
+  const notes = fs.length || unit || aboutPackLanguage(db, text) ? notesFor(db, text, unit) : [];
   const checks = checkLines(db, text);
   if (!fs.length && !notes.length && !friends.length && !checks.length) {
     return '';
@@ -876,4 +879,89 @@ export function grounding(db: Db, text: string): string {
 /** Sources to credit in the app (the pack's `source` table). */
 export function credits(db: Db): Row[] {
   return db.all('SELECT title, author, license, url, changes FROM source ORDER BY id');
+}
+
+// --- course (port of lookup.py, IMPLEMENTATION_REPORT.md §28): Course screen, vocabulary quiz, lesson chat.
+// The quiz is asked and checked by code against the course's own list.
+const LESSON_NOTE_K = 2;
+const QUIZ_ARTICLES = new Set(['der', 'die', 'das']);
+const QUIZ_SKIP = /\/|\.\.\.|…/u;
+// Python str.casefold() for the letters German uses (ß -> ss); the golden checks it on the whole course
+const pyCasefold = (x: string) => x.toLowerCase().replace(/ß/gu, 'ss');
+
+export type Unit = {id: string; ord: number; level: string; title: string; course: string};
+export type QuizVerdict = 'right' | 'case' | 'article' | 'wrong';
+
+export function units(db: Db): Unit[] {
+  return db.all(
+    'SELECT u.id, u.ord, u.level, u.title, s.title AS course FROM unit u ' +
+      'JOIN source s ON s.id = u.source ORDER BY u.ord',
+  ) as Unit[];
+}
+
+export function unitVocab(db: Db, unit: string): Row[] {
+  return db.all('SELECT topic, target, gloss FROM unit_vocab WHERE unit_id = ? ORDER BY ord', [unit]);
+}
+
+/** The grammar notes the course links to the chapter, in the course's order. */
+export function unitNotes(db: Db, unit: string): Row[] {
+  return db.all(
+    'SELECT n.id, n.title, n.url FROM unit_note u JOIN note n ON n.id = u.note_id ' +
+      'WHERE u.unit_id = ? ORDER BY u.rowid',
+    [unit],
+  );
+}
+
+/** See lookup.py lesson_context(). */
+export function lessonContext(db: Db, unit: string): string {
+  const u = units(db).find(r => r.id === unit);
+  if (!u) {
+    throw new Error(`no unit ${unit}`);
+  }
+  const topics = unitNotes(db, unit).map(r => r.title).join('; ');
+  return `${u.title} (level ${u.level}) from the course ${u.course}.` + (topics ? ` Grammar in this chapter: ${topics}.` : '');
+}
+
+function quizNorm(x: string): string {
+  return x
+    .normalize('NFC')
+    .replace(/[’‘]/gu, "'")
+    .replace(/\([^)]*\)/gu, ' ')
+    .replace(/[.!?,;:"“”„«»]/gu, ' ')
+    .split(/\s+/u)
+    .filter(Boolean)
+    .join(' ');
+}
+
+/** See lookup.py quiz_items(): [gloss, targets] in course order. */
+export function quizItems(db: Db, unit: string): [string, string[]][] {
+  const by = new Map<string, [string, string[]]>();
+  for (const r of unitVocab(db, unit)) {
+    if (QUIZ_SKIP.test(r.target)) {
+      continue;
+    }
+    const key = pyCasefold(quizNorm(r.gloss));
+    if (!by.has(key)) {
+      by.set(key, [r.gloss, []]);
+    }
+    by.get(key)![1].push(r.target);
+  }
+  return [...by.values()];
+}
+
+/** See lookup.py quiz_check(). */
+export function quizCheck(targets: string[], answer: string): QuizVerdict {
+  const a = quizNorm(answer);
+  const ts = targets.map(quizNorm);
+  if (ts.includes(a)) {
+    return 'right';
+  }
+  if (ts.some(t => pyCasefold(t) === pyCasefold(a))) {
+    return 'case';
+  }
+  const bare = (t: string) => (t.includes(' ') && QUIZ_ARTICLES.has(t.slice(0, t.indexOf(' '))) ? t.slice(t.indexOf(' ') + 1) : null);
+  if (ts.some(t => bare(t) !== null && pyCasefold(bare(t)!) === pyCasefold(a))) {
+    return 'article';
+  }
+  return 'wrong';
 }

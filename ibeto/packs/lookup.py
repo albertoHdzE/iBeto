@@ -465,10 +465,11 @@ def about_pack_language(con: sqlite3.Connection, text: str) -> bool:
         written_in_pack_language(con, text)
 
 
-def notes_for(con: sqlite3.Connection, text: str) -> list[sqlite3.Row]:
+def notes_for(con: sqlite3.Connection, text: str, unit: str | None = None) -> list[sqlite3.Row]:
     """Best grammar-note sections for the content words of `text` (FTS5, bm25)."""
     cfg = config(con)
-    k, stop = cfg["note_k"], set(cfg["stop"])
+    # unit (lesson chat, §28): only the notes the course links to that chapter, LESSON_NOTE_K of them
+    k, stop = (LESSON_NOTE_K if unit else cfg["note_k"]), set(cfg["stop"])
     if k <= 0:   # notes off (facts style 2); the loop below would otherwise return up to k + 3
         return []
     terms = [w.lower() for w in _WORD.findall(text) if len(w) > 2 and w.lower() not in stop]
@@ -482,7 +483,8 @@ def notes_for(con: sqlite3.Connection, text: str) -> list[sqlite3.Row]:
         "SELECT c.note_id, c.heading, c.body, -bm25(note_chunk) AS score, n.title, n.url, "
         "EXISTS (SELECT 1 FROM unit_note u WHERE u.note_id = c.note_id) AS core "
         "FROM note_chunk c JOIN note n ON n.id = c.note_id WHERE note_chunk MATCH ? "
-        "ORDER BY core DESC, bm25(note_chunk) LIMIT ?", (query, k + 3)).fetchall()
+        "AND (? IS NULL OR c.note_id IN (SELECT note_id FROM unit_note WHERE unit_id = ?)) "
+        "ORDER BY core DESC, bm25(note_chunk) LIMIT ?", (query, unit, unit, k + 3)).fetchall()
     out: list[sqlite3.Row] = []
     used = 0
     stems = {t[:5] for t in terms}
@@ -818,8 +820,10 @@ def verdict_reply(con: sqlite3.Connection, text: str) -> str:
     return "\n\n".join(lines + [VERDICT_FOOTER]) if lines else ""
 
 
-def grounding(con: sqlite3.Connection, text: str, words: list[str] | None = None) -> str:
+def grounding(con: sqlite3.Connection, text: str, words: list[str] | None = None, unit: str | None = None) -> str:
     """System-prompt block with verified facts and grammar notes for `text` ('' if none).
+    unit: the lesson the learner is in (§28): grammar notes come only from that chapter, and are looked for
+    even when no word fact matched.
     words: bypass the word picker (oracle diagnostic: the question's known target words); the
     rest (lookup, budget, notes, rendering) is unchanged. Desktop-only; the phone never passes it."""
     cfg = config(con)
@@ -831,7 +835,7 @@ def grounding(con: sqlite3.Connection, text: str, words: list[str] | None = None
     else:
         facts = [f for w in words for f in current(lookup(con, w), old)]
     friends = false_friends(con, words)
-    notes = notes_for(con, text) if (facts or about_pack_language(con, text)) else []
+    notes = notes_for(con, text, unit) if (facts or unit or about_pack_language(con, text)) else []
     checks = check_lines(con, text)
     if not facts and not notes and not friends and not checks:
         return ""
@@ -845,3 +849,64 @@ def grounding(con: sqlite3.Connection, text: str, words: list[str] | None = None
     if checks:
         parts.append(" ".join(checks))
     return "\n\n".join(parts)
+
+
+# --- course (2026-12-14, IMPLEMENTATION_REPORT.md §28): the pack's course units, for the Course screen, the
+# vocabulary quiz and the lesson chat. The quiz is asked and checked by code against the course's own list.
+LESSON_NOTE_K = 2
+QUIZ_ARTICLES = ("der", "die", "das")
+_QUIZ_SKIP = re.compile(r"/|\.\.\.|…")   # alternatives and gaps ("der/die Bekannte", "eine mündliche / ...")
+
+
+def units(con: sqlite3.Connection) -> list[sqlite3.Row]:
+    return con.execute("SELECT u.id, u.ord, u.level, u.title, s.title AS course FROM unit u "
+                       "JOIN source s ON s.id = u.source ORDER BY u.ord").fetchall()
+
+
+def unit_vocab(con: sqlite3.Connection, unit: str) -> list[sqlite3.Row]:
+    return con.execute("SELECT topic, target, gloss FROM unit_vocab WHERE unit_id = ? ORDER BY ord",
+                       (unit,)).fetchall()
+
+
+def unit_notes(con: sqlite3.Connection, unit: str) -> list[sqlite3.Row]:
+    """The grammar notes the course links to the chapter, in the course's order."""
+    return con.execute("SELECT n.id, n.title, n.url FROM unit_note u JOIN note n ON n.id = u.note_id "
+                       "WHERE u.unit_id = ? ORDER BY u.rowid", (unit,)).fetchall()
+
+
+def lesson_context(con: sqlite3.Connection, unit: str) -> str:
+    """The chapter line for the lesson prompt: title, level, course, grammar topics."""
+    u = next(r for r in units(con) if r["id"] == unit)
+    topics = "; ".join(r["title"] for r in unit_notes(con, unit))
+    return (f"{u['title']} (level {u['level']}) from the course {u['course']}."
+            + (f" Grammar in this chapter: {topics}." if topics else ""))
+
+
+def quiz_items(con: sqlite3.Connection, unit: str) -> list[tuple[str, list[str]]]:
+    """(gloss, targets) for the chapter, in course order: every target the course gives for that gloss (compared
+    without bracket text and punctuation) is right. Items with alternatives or gaps are left out (the checker cannot read them)."""
+    by: dict[str, tuple[str, list[str]]] = {}   # same meaning, bracket text aside ("Hello (“good day”).")
+    for r in unit_vocab(con, unit):
+        if not _QUIZ_SKIP.search(r["target"]):
+            by.setdefault(_quiz_norm(r["gloss"]).casefold(), (r["gloss"], []))[1].append(r["target"])
+    return list(by.values())
+
+
+def _quiz_norm(s: str) -> str:
+    s = unicodedata.normalize("NFC", s).replace("\u2019", "'").replace("\u2018", "'")
+    s = re.sub(r"\([^)]*\)", " ", s)                      # the plural: "die Socke (Socken)"
+    s = re.sub(r"[.!?,;:\"\u201c\u201d\u201e\u00ab\u00bb]", " ", s)
+    return " ".join(s.split())
+
+
+def quiz_check(targets: list[str], answer: str) -> str:
+    """'right', 'case' (only capital letters differ), 'article' (right word, no article) or 'wrong'."""
+    a, ts = _quiz_norm(answer), [_quiz_norm(t) for t in targets]
+    if a in ts:
+        return "right"
+    if a.casefold() in {t.casefold() for t in ts}:
+        return "case"
+    if any(t.split(" ", 1)[0] in QUIZ_ARTICLES and a.casefold() == t.split(" ", 1)[1].casefold()
+           for t in ts if " " in t):
+        return "article"
+    return "wrong"

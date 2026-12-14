@@ -8,7 +8,19 @@ import {copyFileSync, mkdtempSync, readFileSync} from 'fs';
 import os from 'os';
 const {DatabaseSync} = require('node:sqlite');
 
-import {credits, factsStyle, grounding, retrieval, verdictReply, type Db} from '../src/pack';
+import {
+  credits,
+  factsStyle,
+  grounding,
+  lessonContext,
+  quizCheck,
+  quizItems,
+  retrieval,
+  unitNotes,
+  units,
+  verdictReply,
+  type Db,
+} from '../src/pack';
 
 const dir = path.join(__dirname, 'fixtures');
 const golden: {prompts: {text: string; grounding: string}[]} = JSON.parse(
@@ -140,3 +152,36 @@ test('credits list every source', () => {
 test('retrieval version is read from the pack (the header shows it)', () => {
   expect([retrieval(db), retrieval(db2), retrieval(db3)]).toEqual([1, 2, 3]);
 });
+
+// Course (§28): replays pack_golden_course.json, written by tests/test_packs.py test_course_golden
+type CourseGolden = {
+  units: {id: string; title: string; level: string; course: string; context: string; notes: string[];
+    quiz: {gloss: string; targets: string[]; checks: Record<string, string>}[]}[];
+  grounding: {unit: string; text: string; grounding: string}[];
+};
+const course: CourseGolden = JSON.parse(readFileSync(path.join(dir, 'pack_golden_course.json'), 'utf8'));
+
+test('course units, lesson context, notes and quiz items match Python', () => {
+  expect(course.units.length).toBe(10);
+  expect(units(dbAux).map(u => [u.id, u.title, u.level, u.course])).toEqual(
+    course.units.map(u => [u.id, u.title, u.level, u.course]));
+  for (const u of course.units) {
+    expect(lessonContext(dbAux, u.id)).toBe(u.context);
+    expect(unitNotes(dbAux, u.id).map(r => r.title)).toEqual(u.notes);
+    expect(quizItems(dbAux, u.id)).toEqual(u.quiz.map(q => [q.gloss, q.targets]));
+  }
+});
+
+test('quiz checker matches Python on every golden answer', () => {
+  const cases = course.units.flatMap(u => u.quiz.flatMap(q => Object.entries(q.checks).map(([a, v]) => [q.targets, a, v] as const)));
+  expect(cases.length).toBeGreaterThan(5000);
+  const bad = cases.filter(([ts, a, v]) => quizCheck([...ts], a) !== v);
+  expect(bad).toEqual([]);
+});
+
+test.each(course.grounding.map(g => [g.unit, g.text, g.grounding]))(
+  'lesson grounding matches Python for %s %j',
+  (unit, text, expected) => {
+    expect(grounding(dbAux, text, unit)).toBe(expected);
+  },
+);

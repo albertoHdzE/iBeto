@@ -1,15 +1,19 @@
-// Guard: the app's system prompt must be byte-identical to the single owner,
-// ibeto/prompts/assistant.md (shared with the desktop tutor). If this fails,
-// run `npm run sync-prompt` — never edit src/generated/ by hand.
+// Guard: every prompt the app sends must be byte-identical to its single owner in
+// ibeto/prompts/ (shared with the desktop tutor and bench). If this fails, run
+// `npm run sync-prompt` — never edit src/generated/ by hand.
 import fs from 'fs';
 import path from 'path';
 
-import {SYSTEM_PROMPT} from '../src/generated/systemPrompt';
+import * as generated from '../src/generated/systemPrompt';
 
-test('system prompt matches ibeto/prompts/assistant.md', () => {
-  const owner = fs
-    .readFileSync(path.resolve(__dirname, '../../ibeto/prompts/assistant.md'), 'utf8')
-    .trim();
-  expect(owner.length).toBeGreaterThan(0); // an empty owner must not pass vacuously
-  expect(SYSTEM_PROMPT).toBe(owner);
+const owners = Object.entries(generated.PROMPT_FILES);
+
+test('every prompt file is synced', () => {
+  expect(owners.length).toBe(3); // an empty map must not pass vacuously
+});
+
+test.each(owners)('%s matches ibeto/prompts/%s', (name, file) => {
+  const owner = fs.readFileSync(path.resolve(__dirname, '../../ibeto/prompts', file), 'utf8').trim();
+  expect(owner.length).toBeGreaterThan(0);
+  expect((generated as Record<string, unknown>)[name]).toBe(owner);
 });
