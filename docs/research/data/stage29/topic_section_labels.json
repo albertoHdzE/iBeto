@@ -1,0 +1,171 @@
+{
+ "about": "Answer-bearing note sections for routed topic questions (§29). Labelled by Claude (AI assistant, author side) from the section text in pack de.pack.v2f2aux5t1 (sha 2eb6c07b...), BEFORE the new section choice was written, per the 2026-11-29 rule (no human German reviewer). A question is served if at least one sent section is in its set. Not a human label. Set 'dev': the 15 questions the author looked at while diagnosing (baseline 9/15 at 77c6c1a). Set 'holdout': 7 questions written and labelled after the diagnosis and before the new section choice was coded; no rule was tuned on them.",
+ "labelled_at_commit": "77c6c1a",
+ "items": [
+  {
+   "q": "What is the accusative case?",
+   "ok": [
+    "cas_03#0"
+   ],
+   "set": "dev"
+  },
+  {
+   "q": "Explain word order",
+   "ok": [
+    "con_06#0",
+    "con_06#1"
+   ],
+   "set": "dev"
+  },
+  {
+   "q": "What does Akkusativ mean?",
+   "ok": [
+    "cas_03#0"
+   ],
+   "set": "dev"
+  },
+  {
+   "q": "Can you explain the dative?",
+   "ok": [
+    "cas_07#0"
+   ],
+   "set": "dev"
+  },
+  {
+   "q": "What are modal verbs?",
+   "ok": [
+    "vm_01#0"
+   ],
+   "set": "dev"
+  },
+  {
+   "q": "How do modal verbs work?",
+   "ok": [
+    "vm_01#0",
+    "vm_01#13"
+   ],
+   "set": "dev"
+  },
+  {
+   "q": "When do I use the dative?",
+   "ok": [
+    "cas_07#0"
+   ],
+   "set": "dev"
+  },
+  {
+   "q": "How do I make the Perfekt?",
+   "ok": [
+    "vcp_02#3",
+    "vcp_02#0",
+    "vcp_02#5"
+   ],
+   "set": "dev"
+  },
+  {
+   "q": "Was ist der Akkusativ?",
+   "ok": [
+    "cas_03#0"
+   ],
+   "set": "dev"
+  },
+  {
+   "q": "Explain two-way prepositions",
+   "ok": [
+    "cas_09#0"
+   ],
+   "set": "dev"
+  },
+  {
+   "q": "What are reflexive verbs?",
+   "ok": [
+    "vrf_01#0",
+    "vrf_01#1"
+   ],
+   "set": "dev"
+  },
+  {
+   "q": "What is the Konjunktiv II?",
+   "ok": [
+    "vsub_01#2",
+    "vsub_01#3"
+   ],
+   "set": "dev"
+  },
+  {
+   "q": "How does German word order work?",
+   "ok": [
+    "con_06#0",
+    "con_06#1"
+   ],
+   "set": "dev"
+  },
+  {
+   "q": "Tell me about the nominative and the accusative case",
+   "ok": [
+    "cas_02#0",
+    "cas_03#0"
+   ],
+   "all": true,
+   "set": "dev"
+  },
+  {
+   "q": "Why does the Perfekt use this auxiliary?",
+   "ok": [
+    "vcp_01#3"
+   ],
+   "set": "dev"
+  },
+  {
+   "q": "How do I form the imperative?",
+   "ok": [
+    "vimp_01#2",
+    "vimp_01#3",
+    "vimp_01#4"
+   ],
+   "set": "holdout"
+  },
+  {
+   "q": "Explain subordinating conjunctions",
+   "ok": [
+    "con_04#0"
+   ],
+   "set": "holdout"
+  },
+  {
+   "q": "How do comparative and superlative work?",
+   "ok": [
+    "adj_05#2"
+   ],
+   "set": "holdout"
+  },
+  {
+   "q": "What are coordinating conjunctions?",
+   "ok": [
+    "con_03#0"
+   ],
+   "set": "holdout"
+  },
+  {
+   "q": "Explain the Imperfekt",
+   "ok": [
+    "vsp_01#0"
+   ],
+   "set": "holdout"
+  },
+  {
+   "q": "What are infinitive constructions?",
+   "ok": [
+    "vinf_01#0"
+   ],
+   "set": "holdout"
+  },
+  {
+   "q": "How does telling time work?",
+   "ok": [
+    "cas_04#0"
+   ],
+   "set": "holdout"
+  }
+ ]
+}

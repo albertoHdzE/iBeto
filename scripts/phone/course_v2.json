@@ -1,0 +1,89 @@
+{
+ "name": "course_v2",
+ "steps": [
+  {
+   "say": "How do modal verbs work?"
+  },
+  {
+   "say": "When do I use the dative?"
+  },
+  {
+   "say": "How do I make the Perfekt?"
+  },
+  {
+   "say": "Was ist der Akkusativ?"
+  },
+  {
+   "say": "Das ist perfekt."
+  },
+  {
+   "say": "Which article does \"Haus\" take?"
+  },
+  {
+   "say": "Wir haben gestern ins Kino gegangen."
+  },
+  {
+   "say": "Why?"
+  },
+  {
+   "reset": true
+  },
+  {
+   "lesson": "dib-02"
+  },
+  {
+   "quiz": true
+  },
+  {
+   "say": "die Unibibliothek"
+  },
+  {
+   "say": "Gebäude"
+  },
+  {
+   "say": "What is the accusative case?"
+  },
+  {
+   "say": "lernen"
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "say": "When do I use the dative?"
+  },
+  {
+   "say": "How do you say \"I see the professor\" in German?"
+  },
+  {
+   "leave": true
+  },
+  {
+   "reset": true
+  },
+  {
+   "language": "Spanish"
+  },
+  {
+   "say": "Ich habe ein Buch gekauft."
+  },
+  {
+   "say": "How do modal verbs work?"
+  },
+  {
+   "reset": true
+  },
+  {
+   "language": "English"
+  },
+  {
+   "say": "How do I form the imperative?"
+  },
+  {
+   "say": "Wann benutze ich den Dativ?"
+  },
+  {
+   "say": "Perfekt, danke!"
+  }
+ ]
+}

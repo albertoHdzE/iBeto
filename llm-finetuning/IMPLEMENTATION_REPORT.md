@@ -2123,3 +2123,94 @@ Transcript: `docs/research/data/stage28/selftest_course_v1.json` (pack sha 2eb6c
   a grammar note into correct statements. Next options: show the course's own text for topic questions (code, as
   for the quiz and the check), a stronger model under 3 GB on the same script, or fine-tuning aimed at "answer from
   the note". The self-test makes the model comparison cheap to run on the phone itself.
+
+## 29. Review 7 of §28 and the section choice for topic questions (2026-12-14)
+
+### 29.1 Review 7 (same model, fresh context; independent-review skill)
+
+- **Setup:** a fresh instance got the frozen artefacts at 77c6c1a (10 sha256s, all matching) and the claims of §28.2–28.4, but not the author's reasoning.
+- **Results:** it found 8 findings. The author re-ran each one, and all 8 are **CONFIRMED**.
+  - **F1 (invalidates the wording of §28.4 claim 8).** "Even with the right note in the prompt" is false for most errors. The step `facts` show what was sent:
+    - Perfekt got only the *usage* section (vcp_01#0). The auxiliary rule (vcp_01#3) and the formation sections were in the pack but not chosen.
+    - "Why?" after the verdict got no note at all (`facts` empty).
+    - Modal verbs got "Word order" and a 27-character fragment.
+    - Only step 13 (articles inside Kapitel 2) is a clear case of the model contradicting a note it was given.
+    - **Erratum to §28.4:** read "routing gets the right *note*, but often not the right *section*. In 1 clear case (step 13) the model contradicted a section it was given."
+  - **F2.** The "0 of 12 replies copy the pointer" check could not fail: the filter ran before logging. The raw reply is now logged.
+  - **F3.** `withoutCodeLines` missed bold, bulleted, quoted, other-case and Spanish pointer lines, and the streamed text was not filtered.
+  - **F4.** "Perfekt, danke!", "Perfekt." and "It is imperative that I pass…" were routed to topic notes.
+  - **F5.** "Was ist der Akkusativ?" in English mode was answered in German.
+  - **F6.** **Erratum to §28.2:** 74 aliases, not 75.
+  - **F7.** The chat screen and the self-test share `turn()`, not all of the lesson and quiz state code. App error messages reached the model.
+  - **F8.** The transcript did not record the pack, the model or the prompts.
+- **Limit:** same-model review; uncorrelated blind spots are not covered. No German expert was involved.
+
+### 29.2 Fixes
+
+- **Section choice (`lookup.topic_sections`, ported; `notes_for(topics=topic_spans)`).** It replaces "chapter order, then bm25" for topic questions:
+  - Per named topic, take the section whose heading names the rest of the question. "make/form/build" asks for the forming sections (headings with form, participle, conjugat…). Otherwise take the opening section of the topic's first note.
+  - With one topic, the next section of the same note follows. With several topics, one section per topic.
+  - Sections under 100 characters are skipped. At most 1,800 characters in all.
+- **Question or request rule.** A topic is looked up only when the message has a "?" or starts with explain/tell/describe/teach/show/help/erklär/sag/zeig.
+- **"Why?" after a code verdict** is grounded with `VERDICT_WHY` ("Why does the Perfekt use this auxiliary?"). That routes to the auxiliary-rule section. The model is still called, and no pointer is added.
+- **New prompt `ibeto/prompts/topic.md`** (synced as `TOPIC_PROMPT`, added to the setup when a topic note is given): at most three sentences from the note, examples from the note, say so if the note does not answer.
+- **F3:** the filter strips markdown and bullets and is case-insensitive. It also catches "Del curso", "Aus dem Kurs" and "teaches this", and it is applied to the streamed text.
+- **F7:** error messages are marked as code messages. **F8:** the transcript records `about` (pack sha256, model file and bytes, all four prompts), and each model step records `raw`.
+- **Shared test helpers.** The fixture-pack helpers moved to `mobile/test-utils/packDb.ts`, used by both pack and tutor tests.
+- **Guards:**
+  - Golden: +4 topic prompts (`VERDICT_WHY`, two non-question controls, the imperative). Python asserts that the `VERDICT_WHY` grounding contains the auxiliary section, and that 7 controls route nowhere.
+  - jest replays it. tutor.test checks what the model is sent: the topic prompt and note, the "Why?" grounding with and without a preceding verdict, and 8 dressed pointer lines.
+  - Counts: jest 3769/3769, pytest 106, ruff, tsc and eslint clean.
+  - Plants:
+    - form cue removed: 3 failures;
+    - question rule removed: 6;
+    - `VERDICT_WHY` path removed: 1;
+    - filter without `bare()`: 3.
+- **Bench untouched** (Review 7's script, re-run):
+  - S4 learner sentences: 0/11,658 routed.
+  - S, S2, S3, S4, B, C, F, H, heldout4 and the retrieval dev prompts (997 items): 0 routed, and grounding is byte-identical with the `topics` key removed.
+
+### 29.3 Section choice measured offline (no model)
+
+- **Labels:** `docs/research/data/stage29/topic_section_labels.json`. Answer-bearing sections were labelled by Claude (author side, not human) before the new rule was coded.
+  - The **dev** set is the 15 questions seen while diagnosing.
+  - The **holdout** set is 7 questions written after the diagnosis. No rule was tuned on them.
+- **Score:** a question is served if a sent section is in its label set (both for the two-topic item). Scorer `scripts/score_topic_sections.py`, output in `topic_section_score.txt`.
+
+| set | before (77c6c1a) | after |
+|---|---|---|
+| dev | 9/15 | 15/15 (tuned on these) |
+| holdout | 6/7 | 6/7 (same miss: "How do comparative and superlative work?" gets the opening "Expressing similarities", not "Regular adjectives") |
+
+- **Reading:** the rule fixes the diagnosed misses and breaks no holdout item. The holdout does not show a gain: its baseline was already 6/7.
+
+### 29.4 Self-test course_v2 on the phone
+
+- **Run:** script `scripts/phone/course_v2.json` (the 23 steps of v1 + imperative, "Wann benutze ich den Dativ?", "Perfekt, danke!"). 28 steps in 203 s. Transcript `docs/research/data/stage29/selftest_course_v2.json`.
+- **Identity:** pack sha 2eb6c07b… (recorded on the phone), model granite-4.0-h-micro-Q4_K_M.gguf.
+- **Code parts:**
+  - Pointers as in v1, plus the imperative and the German dative question.
+  - No pointer for "Why?", "Perfekt, danke!", "Das ist perfekt." or "Haus".
+  - Quiz right/article/right; verdict unchanged.
+  - The raw model output contains no pointer line in 15/15 replies. This is now a real check, because `raw` is logged before the filter.
+- **Sections sent:**
+  - Perfekt: "The use of participle forms in constructing the conversational past" and the -d/-t stems section.
+  - "Why?": the auxiliary rule and the haben/sein verb list.
+  - Accusative: the direct-object definition.
+  - Imperative: "Forming the imperative".
+- **Model content, read by the author** (Claude; not judged, not human, one sample each at temperature 0.3):
+  - **Same 12 steps as v1:** 10/12 replies have no grammar error I found (v1: 4/12).
+  - **All 15 model replies:** 12/15.
+  - **Remaining errors:**
+    - Perfekt: "the past participle is formed by adding -t or -en to the infinitive". The ge- prefix and the stem were not mentioned; the 4-step formation section, vcp_02#5, was not sent.
+    - Dative inside Kapitel 2: "'Kind' is the direct object" in "Ich gebe dem Kind einen Stern".
+    - "Wann benutze ich den Dativ?": "Wen? (to whom?)"; wen is the accusative question.
+  - **Fixed against v1:**
+    - "Why?" now states the course's rule (change of location or state).
+    - The accusative inside Kapitel 2 is now correct.
+    - Modal verbs now has no mixed forms.
+  - **Language:** "Was ist der Akkusativ?" was again answered in German in English mode (F5 persists: 1/13 English-mode replies). Its content was correct.
+- **Not established:**
+  - This is one run on a design-informed script, and the reader is the author side. The 4/12 → 10/12 change is a single-sample observation, not a measured effect.
+  - Deciding it needs repeated runs, and a human or external grader on a held-out topic-question set.
+  - Open: the reply-language slip on German questions, and formation questions whose answer spans more than two sections.

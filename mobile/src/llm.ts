@@ -7,7 +7,7 @@
 import * as FS from '@dr.pogodin/react-native-fs';
 import {initLlama, type LlamaContext} from 'llama.rn';
 
-import {LESSON_PROMPT, REPLY_LANGUAGE_PROMPT, SYSTEM_PROMPT} from './generated/systemPrompt';
+import {LESSON_PROMPT, REPLY_LANGUAGE_PROMPT, SYSTEM_PROMPT, TOPIC_PROMPT} from './generated/systemPrompt';
 import type {Download, ModelSpec} from './models';
 
 /** content: what the model said or the learner wrote. aside: a line written by code under it (the chapter
@@ -19,10 +19,12 @@ export type ChatMessage = {role: 'user' | 'assistant'; content: string; aside?: 
 export const modelHistory = (h: ChatMessage[]) =>
   h.filter(m => !m.code).map(({role, content}) => ({role, content}));
 
-// Lines only code may write (§28.3: the model copied the pointer and invented chapters): dropped from its reply.
-const CODE_ONLY = /^\s*(From the course:|\(Checked by iBeto)/u;
+// Lines only code may write (§28.3: the model copied the pointer and invented chapters): dropped from its reply,
+// however it dresses them (§29, Review 7 F3: bold, bullets, quotes, other case, the Spanish or German pointer).
+const CODE_ONLY = /^(from the course|del curso|aus dem kurs|\(?checked by ibeto)\b|\bteaches this\b/iu;
+const bare = (l: string) => l.replace(/^[\s>*_#\-•–]+/u, '').replace(/[*_]/gu, '');
 export const withoutCodeLines = (t: string) =>
-  t.split('\n').filter(l => !CODE_ONLY.test(l)).join('\n').trim();
+  t.split('\n').filter(l => !CODE_ONLY.test(bare(l))).join('\n').trim();
 
 const MODEL_DIR = `${FS.DocumentDirectoryPath}/models`;
 export const modelPath = (m: ModelSpec) => `${MODEL_DIR}/${m.file}`;
@@ -100,7 +102,7 @@ export async function reply(
   onText: (soFar: string) => void,
   facts = '',
   setup = '',
-): Promise<{text: string; stats: ReplyStats}> {
+): Promise<{text: string; raw: string; stats: ReplyStats}> {
   let raw = '';
   const system = [SYSTEM_PROMPT, setup, facts].filter(Boolean).join('\n\n');
   const res = await ctx.completion(
@@ -114,11 +116,12 @@ export async function reply(
     },
     data => {
       raw += data.token ?? '';
-      onText(data.content ?? raw);
+      onText(withoutCodeLines(data.content ?? raw));
     },
   );
   return {
     text: withoutCodeLines(res.content ?? res.text),
+    raw: res.content ?? res.text, // before the filter: the self-test logs it, so a copied line stays visible
     stats: {
       tokensPerSecond: res.timings?.predicted_per_second ?? 0,
       tokens: res.timings?.predicted_n ?? 0,
@@ -128,10 +131,14 @@ export async function reply(
 
 /** The learner's settings for the system prompt (owners: ibeto/prompts/reply_language.md, lesson.md):
  * the language every reply is written in, and the lesson they are in (lookup.py lesson_context), if any. */
-export function tutorSetup(language: string, lesson: string | null): string {
+export function tutorSetup(language: string, lesson: string | null, topic = false): string {
   const parts = [REPLY_LANGUAGE_PROMPT.split('{language}').join(language)];
   if (lesson) {
     parts.push(LESSON_PROMPT.split('{lesson}').join(lesson));
+  }
+  // §29 (owner ibeto/prompts/topic.md): a topic question's note is given; answer from it, briefly
+  if (topic) {
+    parts.push(TOPIC_PROMPT);
   }
   return parts.join('\n\n');
 }

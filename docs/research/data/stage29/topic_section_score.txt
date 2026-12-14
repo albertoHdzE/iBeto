@@ -1,0 +1,23 @@
+OK  What is the accusative case? ['cas_03#0', 'cas_03#1'] 1154
+OK  Explain word order ['con_06#0', 'con_06#1'] 1010
+OK  What does Akkusativ mean? ['cas_03#0', 'cas_03#1'] 1154
+OK  Can you explain the dative? ['cas_07#0', 'cas_07#1'] 1256
+OK  What are modal verbs? ['vm_01#0', 'vm_01#1'] 1692
+OK  How do modal verbs work? ['vm_01#0', 'vm_01#1'] 1692
+OK  When do I use the dative? ['cas_07#0', 'cas_07#1'] 1256
+OK  How do I make the Perfekt? ['vcp_02#3', 'vcp_02#4'] 1145
+OK  Was ist der Akkusativ? ['cas_03#0', 'cas_03#1'] 1154
+OK  Explain two-way prepositions ['cas_09#0', 'cas_09#1'] 1730
+OK  What are reflexive verbs? ['vrf_01#0', 'vrf_01#1'] 1019
+OK  What is the Konjunktiv II? ['vsub_01#2', 'vsub_01#3'] 1648
+OK  How does German word order work? ['con_06#0', 'con_06#1'] 1010
+OK  Tell me about the nominative and the accusative case ['cas_02#0', 'cas_03#0'] 1726
+OK  Why does the Perfekt use this auxiliary? ['vcp_01#3', 'vcp_01#4'] 1416
+OK  How do I form the imperative? ['vimp_01#2', 'vimp_01#3'] 1742
+OK  Explain subordinating conjunctions ['con_04#0', 'con_04#1'] 1778
+MISS How do comparative and superlative work? ['adj_05#0', 'adj_05#1'] 1599
+OK  What are coordinating conjunctions? ['con_03#0', 'con_03#1'] 1725
+OK  Explain the Imperfekt ['vsp_01#0', 'vsp_01#1'] 1245
+OK  What are infinitive constructions? ['vinf_01#0', 'vinf_01#1'] 1167
+OK  How does telling time work? ['cas_04#0', 'cas_04#1'] 1775
+{'dev': '15/15', 'holdout': '6/7'}

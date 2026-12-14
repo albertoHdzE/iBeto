@@ -746,7 +746,10 @@ TOPIC_PROMPTS = LESSON_PROMPTS + [
     "Explain two-way prepositions", "What are reflexive verbs?", "What is the Konjunktiv II?",
     "How does German word order work?", "Das ist perfekt.", "What is the plural of \"Imperfekt\"?",
     "Does \"gehen\" take haben or sein in the Perfekt?", "Which article does the noun \"Haus\" take?",
-    "Ich habe viele Fragen.", "Tell me about the nominative and the accusative case"]
+    "Ich habe viele Fragen.", "Tell me about the nominative and the accusative case",
+    # §29: the verdict follow-up's question (lookup.VERDICT_WHY); not a question or request: must not route
+    "Why does the Perfekt use this auxiliary?", "Perfekt, danke!", "It is imperative that I pass my exam.",
+    "How do I form the imperative?"]
 TOPIC_UNITS = [None, "dib-02", "dib-07"]
 
 
@@ -777,7 +780,11 @@ def test_course_golden(tmp_path):
     golden["topics"] = [{"unit": u, "text": p, "notes": topic_notes(t1, p), "pointer": course_pointer(t1, p, u),
                          "grounding": grounding(t1, p, unit=u)} for p in TOPIC_PROMPTS for u in TOPIC_UNITS]
     assert sum(bool(g["pointer"]) for g in golden["topics"]) >= 20
-    assert not any(g["notes"] for g in golden["topics"] if g["text"] in TOPIC_PROMPTS[-6:-1])   # the controls
+    controls = TOPIC_PROMPTS[18:23] + ["Perfekt, danke!", "It is imperative that I pass my exam."]
+    assert len(controls) == 7 and not any(g["notes"] for g in golden["topics"] if g["text"] in controls)
+    from ibeto.packs.lookup import VERDICT_WHY
+    assert VERDICT_WHY in TOPIC_PROMPTS and all("Grammar note (" in g["grounding"] and "Auxiliary (helping) verbs"
+                                                in g["grounding"] for g in golden["topics"] if g["text"] == VERDICT_WHY)
     checks = [v for u in golden["units"] for q in u["quiz"] for v in q["checks"].values()]
     assert {"right", "case", "article", "wrong"} <= set(checks)      # every verdict is exercised
     assert sum(bool(g["grounding"]) for g in golden["grounding"]) >= 20

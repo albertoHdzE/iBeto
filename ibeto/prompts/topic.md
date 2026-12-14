@@ -1,0 +1,1 @@
+The learner asked about a grammar topic, and the course's own note on it is given below as "Grammar note". Answer from that note only: at most three short sentences, then one or two German examples taken from the note. Do not add rules, categories or examples the note does not give. If the note does not answer the question, say so plainly instead of guessing.

@@ -9,7 +9,7 @@ import * as generated from '../src/generated/systemPrompt';
 const owners = Object.entries(generated.PROMPT_FILES);
 
 test('every prompt file is synced', () => {
-  expect(owners.length).toBe(3); // an empty map must not pass vacuously
+  expect(owners.length).toBe(4); // an empty map must not pass vacuously
 });
 
 test.each(owners)('%s matches ibeto/prompts/%s', (name, file) => {

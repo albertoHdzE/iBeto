@@ -506,17 +506,11 @@ export function aboutPackLanguage(db: Db, text: string): boolean {
 }
 
 /** See lookup.py notes_for(); unit: lesson chat (§28), only that chapter's notes, LESSON_NOTE_K of them;
- * topics (§28.2, topicNotes): only those notes, the course's first first. */
-export function notesFor(db: Db, text: string, unit: string | null = null, topics: string[] = []): Row[] {
+ * topics (topicSpans, §28.2): the named topics' sections, chosen by topicSections (§29). */
+export function notesFor(db: Db, text: string, unit: string | null = null, topics: TopicSpan[] = []): Row[] {
   const cfg = config(db);
   if (topics.length) {
-    const marks = topics.map(() => '?').join(',');
-    const rank = topics.map((_, i) => `WHEN ? THEN ${i}`).join(' ');
-    const rows = notesRanked(db, text, cfg, LESSON_NOTE_K, `c.note_id IN (${marks})`, topics,
-      `CASE c.note_id ${rank} END, bm25(note_chunk)`, topics);
-    return rows.length ? rows : db.all(
-      'SELECT c.note_id, c.heading, c.body, n.title, n.url FROM note_chunk c JOIN note n ON n.id = c.note_id ' +
-        'WHERE c.note_id = ? ORDER BY c.ord LIMIT 1', [topics[0]]);
+    return topicSections(db, text, topics);
   }
   const k = unit ? LESSON_NOTE_K : cfg.note_k;
   if (k <= 0) {
@@ -526,8 +520,7 @@ export function notesFor(db: Db, text: string, unit: string | null = null, topic
     '(? IS NULL OR c.note_id IN (SELECT note_id FROM unit_note WHERE unit_id = ?))', [unit, unit]);
 }
 
-function notesRanked(db: Db, text: string, cfg: Config, k: number, where: string, args: (string | null)[],
-  order = 'core DESC, bm25(note_chunk)', orderArgs: string[] = []): Row[] {
+function notesRanked(db: Db, text: string, cfg: Config, k: number, where: string, args: (string | null)[]): Row[] {
   const stop = new Set(cfg.stop);
   const terms = words(text)
     .map(w => w.toLowerCase())
@@ -540,8 +533,8 @@ function notesRanked(db: Db, text: string, cfg: Config, k: number, where: string
     'SELECT c.note_id, c.heading, c.body, -bm25(note_chunk) AS score, n.title, n.url, ' +
       'EXISTS (SELECT 1 FROM unit_note u WHERE u.note_id = c.note_id) AS core ' +
       'FROM note_chunk c JOIN note n ON n.id = c.note_id WHERE note_chunk MATCH ? ' +
-      `AND ${where} ORDER BY ${order} LIMIT ?`,
-    [query, ...args, ...orderArgs, k + 3],
+      `AND ${where} ORDER BY core DESC, bm25(note_chunk) LIMIT ?`,
+    [query, ...args, k + 3],
   );
   const stems = new Set(terms.map(t => Array.from(t).slice(0, 5).join('')));
   const out: Row[] = [];
@@ -873,7 +866,7 @@ export function grounding(db: Db, text: string, unit: string | null = null): str
       ? dedupe(ws.flatMap(w => current(lookup(db, w, 4, true), old))).slice(0, cfg.max_facts)
       : ws.flatMap(w => current(lookup(db, w), old));
   const friends = falseFriends(db, ws);
-  const topics = topicNotes(db, text, ws);
+  const topics = topicSpans(db, text, ws);
   const notes = fs.length || unit || topics.length || aboutPackLanguage(db, text) ? notesFor(db, text, unit, topics) : [];
   const checks = checkLines(db, text);
   if (!fs.length && !notes.length && !friends.length && !checks.length) {
@@ -933,6 +926,14 @@ export function unitNotes(db: Db, unit: string): Row[] {
 // and the app names the chapter that teaches it (coursePointer).
 const TOPIC_SKIP = new Set(['fragen', 'wissen', 'verben', 'plural', 'articles']);
 const TOPIC_MIN = 4;
+// §29 (see lookup.py): a topic only for a question or a request; "make/form" asks for the forming sections
+const TOPIC_ASK = /\?|^[^\p{L}\p{N}_]*(explain|tell|describe|teach|show|help|erklär|sag|zeig)/iu;
+const TOPIC_FORM = /(?<![\p{L}\p{M}\p{N}_])(make|makes|form|forms|formed|build|conjugate|bilde|bildet|bilden)(?![\p{L}\p{M}\p{N}_])/iu;
+const TOPIC_FORM_TERMS = ['form', 'participle', 'conjugate'];
+const TOPIC_MIN_CHARS = 100;
+const TOPIC_NOTE_CHARS = 1800;
+/** See lookup.py VERDICT_WHY: the question a "Why?" after a haben/sein verdict is grounded with. */
+export const VERDICT_WHY = 'Why does the Perfekt use this auxiliary?';
 const reEscape = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
 
 /** See lookup.py topic_aliases(): alias -> note ids; a German half's alias starts with "^". */
@@ -958,9 +959,11 @@ export function topicAliases(db: Db): Map<string, string[]> {
   return out;
 }
 
-/** See lookup.py topic_notes(). */
-export function topicNotes(db: Db, text: string, ws: string[] | null = null): string[] {
-  if (!config(db).topics) {
+export type TopicSpan = [string, string[]];
+
+/** See lookup.py topic_spans(): (the words as written, note ids) per named topic, in text order. */
+export function topicSpans(db: Db, text: string, ws: string[] | null = null): TopicSpan[] {
+  if (!config(db).topics || !TOPIC_ASK.test(text)) {
     return [];
   }
   const t = text.normalize('NFC').replace(QUOTED_LONG, ' ');
@@ -980,11 +983,73 @@ export function topicNotes(db: Db, text: string, ws: string[] | null = null): st
   if (!kept.length || picked.some(w => !named.includes(pyCasefold(w)))) {
     return [];
   }
-  const ids = uniq([...kept].sort((x, y) => x[0] - y[0]).flatMap(sp => sp[2]));
-  const firstOrd = new Map(db.all(
-    'SELECT u.note_id, MIN(x.ord) AS o FROM unit_note u JOIN unit x ON x.id = u.unit_id GROUP BY u.note_id',
-  ).map(r => [r.note_id as string, r.o as number]));
-  return [...ids].sort((x, y) => firstOrd.get(x)! - firstOrd.get(y)!);
+  const ord = firstOrds(db);
+  const out = new Map<string, string[]>();
+  for (const sp of [...kept].sort((x, y) => x[0] - y[0])) {
+    const key = t.slice(sp[0], sp[1]);
+    const have = out.get(key) ?? [];
+    out.set(key, [...have, ...sp[2].filter(i => !have.includes(i))]);
+  }
+  return [...out].map(([w, ids]) => [w, [...ids].sort((x, y) => ord.get(x)! - ord.get(y)!)]);
+}
+
+const firstOrds = (db: Db) => new Map(db.all(
+  'SELECT u.note_id, MIN(x.ord) AS o FROM unit_note u JOIN unit x ON x.id = u.unit_id GROUP BY u.note_id',
+).map(r => [r.note_id as string, r.o as number]));
+
+/** See lookup.py topic_notes(). */
+export function topicNotes(db: Db, text: string, ws: string[] | null = null): string[] {
+  const ord = firstOrds(db);
+  return uniq(topicSpans(db, text, ws).flatMap(([, ids]) => ids)).sort((x, y) => ord.get(x)! - ord.get(y)!);
+}
+
+const SECTION_SQL = 'SELECT c.note_id, c.ord, c.heading, c.body, n.title, n.url FROM note_chunk c ' +
+  'JOIN note n ON n.id = c.note_id WHERE c.note_id = ?';
+
+/** See lookup.py topic_sections() (§29): per named topic the section whose heading names the rest of the question,
+ * else the opening one; one topic: the sections after it; under TOPIC_MIN_CHARS skipped; TOPIC_NOTE_CHARS in all. */
+export function topicSections(db: Db, text: string, spans: TopicSpan[]): Row[] {
+  const named = new Set(spans.flatMap(([w]) => words(w).map(pyCasefold)));
+  const stop = new Set(config(db).stop);
+  const terms = new Set(words(text.replace(QUOTED_LONG, ' ')).map(pyCasefold).filter(w => !stop.has(w) && !named.has(w)));
+  if (TOPIC_FORM.test(text)) {
+    TOPIC_FORM_TERMS.forEach(w => terms.add(w));
+  }
+  const keys = new Set([...terms].filter(w => Array.from(w).length > 1).map(w => Array.from(w).slice(0, 4).join('')));
+  const score = (r: Row) => {
+    const heads = words(r.heading).map(pyCasefold);
+    return [...keys].filter(k => heads.some(h => h.startsWith(k))).length;
+  };
+  const out: Row[] = [];
+  for (const [, ids] of spans.slice(0, LESSON_NOTE_K)) {
+    const rows = ids.flatMap(i => db.all(`${SECTION_SQL} ORDER BY c.ord`, [i]));
+    const ok = rows.filter(r => r.body.length >= TOPIC_MIN_CHARS);
+    const usable = ok.length ? ok : rows.slice(0, 1);
+    let best = usable[0];
+    for (const r of usable) {
+      if (score(r) > score(best)) {
+        best = r;
+      }
+    }
+    if (!out.some(r => r.note_id === best.note_id && r.ord === best.ord)) {
+      out.push(best);
+    }
+  }
+  if (spans.length === 1) {
+    const lead = out[0];
+    out.push(...db.all(`${SECTION_SQL} AND c.ord > ? ORDER BY c.ord`, [lead.note_id, lead.ord])
+      .filter(r => r.body.length >= TOPIC_MIN_CHARS).slice(0, LESSON_NOTE_K - 1));
+  }
+  const kept: Row[] = [];
+  let used = 0;
+  for (const r of out) {
+    if (kept.length && used + r.body.length > TOPIC_NOTE_CHARS) {
+      continue;
+    }
+    kept.push(r);
+    used += r.body.length;
+  }
+  return kept;
 }
 
 /** See lookup.py course_pointer(): the app's line under the reply naming the chapter that teaches the topic. */

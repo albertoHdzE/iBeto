@@ -7,6 +7,9 @@ import type {LlamaContext} from 'llama.rn';
 
 import {units, type Db, type Unit} from './pack';
 import type {ChatMessage} from './llm';
+import {DEFAULT_MODEL, DEFAULT_PACK} from './models';
+import {PACK_DIR} from './packStore';
+import {LESSON_PROMPT, REPLY_LANGUAGE_PROMPT, SYSTEM_PROMPT, TOPIC_PROMPT} from './generated/systemPrompt';
 import {lessonLeft, lessonStarted, quizStart, quizStop, turn, type Quiz} from './tutor';
 
 export const SELFTEST_IN = `${FS.DocumentDirectoryPath}/selftest.json`;
@@ -37,6 +40,12 @@ export async function runSelftest(
   let language = 'English';
   const log: object[] = [];
   const t0 = Date.now();
+  // what was tested (Review 7 F8): the pack's hash, the model file, the prompts as sent
+  const about = {
+    pack_sha256: await FS.hash(`${PACK_DIR}/${DEFAULT_PACK.file}`, 'sha256').catch(e => `unavailable: ${String(e)}`),
+    model_file: DEFAULT_MODEL.file, model_bytes: DEFAULT_MODEL.bytes,
+    prompts: {SYSTEM_PROMPT, REPLY_LANGUAGE_PROMPT, LESSON_PROMPT, TOPIC_PROMPT},
+  };
   for (const [i, step] of script.steps.entries()) {
     const before = messages.length;
     const started = Date.now();
@@ -70,13 +79,14 @@ export async function runSelftest(
       const r = await turn(ctx, pack, language, unit, quiz, messages, step.say, () => {});
       messages = r.messages;
       quiz = r.quiz;
-      extra = {route: r.route, facts: r.facts, tokens_per_s: r.stats?.tokensPerSecond ?? null};
+      extra = {route: r.route, facts: r.facts, tokens_per_s: r.stats?.tokensPerSecond ?? null,
+        ...(r.raw !== undefined ? {raw: r.raw} : {})};
     }
     log.push({i, step, unit: unit?.id ?? null, language, ms: Date.now() - started, ...extra,
       new: messages.slice(before)});
     onProgress(i + 1, script.steps.length, messages);
     // written after every step: a crash still leaves the transcript so far
     await FS.writeFile(SELFTEST_OUT, JSON.stringify({name: script.name, done: i + 1, total: script.steps.length,
-      seconds: (Date.now() - t0) / 1000, log}, null, 1), 'utf8');
+      seconds: (Date.now() - t0) / 1000, about, log}, null, 1), 'utf8');
   }
 }

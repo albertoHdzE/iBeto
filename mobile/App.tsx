@@ -131,7 +131,7 @@ function Tutor() {
       await download(DEFAULT_PACK, setPackProgress, PACK_DIR);
       setPack(await openInstalledPack());
     } catch (e) {
-      setMessages(m => [...m, {role: 'assistant', content: `⚠️ pack download: ${String(e)}`}]);
+      setMessages(m => [...m, {role: 'assistant', content: `⚠️ pack download: ${String(e)}`, code: true}]);
     } finally {
       setPackProgress(null);
     }
@@ -182,7 +182,7 @@ function Tutor() {
         setStats(r.stats);
       }
     } catch (e) {
-      setMessages(m => [...m, {role: 'assistant', content: `⚠️ ${String(e)}`}]);
+      setMessages(m => [...m, {role: 'assistant', content: `⚠️ ${String(e)}`, code: true}]);
     } finally {
       setStreaming(null);
     }

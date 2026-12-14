@@ -466,19 +466,12 @@ def about_pack_language(con: sqlite3.Connection, text: str) -> bool:
 
 
 def notes_for(con: sqlite3.Connection, text: str, unit: str | None = None,
-              topics: list[str] | None = None) -> list[sqlite3.Row]:
+              topics: list[tuple[str, list[str]]] | None = None) -> list[sqlite3.Row]:
     """Best grammar-note sections for the content words of `text` (FTS5, bm25).
-    topics (§28.2, topic_notes): only those notes, LESSON_NOTE_K sections, and the first topic's opening section
-    when none of their sections passes the filters below (the topic was named: its note is relevant)."""
+    topics (topic_spans, §28.2): the named topics' sections, chosen by topic_sections (§29), not by bm25."""
     cfg = config(con)
     if topics:
-        # the topic the course teaches first leads ("Modalverben" before "Modalverben im Imperfekt")
-        marks, rank = ",".join("?" * len(topics)), " ".join(f"WHEN ? THEN {i}" for i in range(len(topics)))
-        rows = _notes_ranked(con, text, cfg, LESSON_NOTE_K, f"c.note_id IN ({marks})", tuple(topics),
-                             f"CASE c.note_id {rank} END, bm25(note_chunk)", tuple(topics))
-        return rows or con.execute(
-            "SELECT c.note_id, c.heading, c.body, n.title, n.url FROM note_chunk c JOIN note n ON n.id = c.note_id "
-            "WHERE c.note_id = ? ORDER BY c.ord LIMIT 1", (topics[0],)).fetchall()
+        return topic_sections(con, text, topics)
     # unit (lesson chat, §28): only the notes the course links to that chapter, LESSON_NOTE_K of them
     k = LESSON_NOTE_K if unit else cfg["note_k"]
     if k <= 0:   # notes off (facts style 2); the loop below would otherwise return up to k + 3
@@ -487,8 +480,7 @@ def notes_for(con: sqlite3.Connection, text: str, unit: str | None = None,
                          (unit, unit))
 
 
-def _notes_ranked(con: sqlite3.Connection, text: str, cfg: dict, k: int, where: str, args: tuple,
-                  order: str = "core DESC, bm25(note_chunk)", order_args: tuple = ()) -> list[sqlite3.Row]:
+def _notes_ranked(con: sqlite3.Connection, text: str, cfg: dict, k: int, where: str, args: tuple) -> list[sqlite3.Row]:
     stop = set(cfg["stop"])
     terms = [w.lower() for w in _WORD.findall(text) if len(w) > 2 and w.lower() not in stop]
     if not terms:
@@ -501,7 +493,7 @@ def _notes_ranked(con: sqlite3.Connection, text: str, cfg: dict, k: int, where: 
         "SELECT c.note_id, c.heading, c.body, -bm25(note_chunk) AS score, n.title, n.url, "
         "EXISTS (SELECT 1 FROM unit_note u WHERE u.note_id = c.note_id) AS core "
         "FROM note_chunk c JOIN note n ON n.id = c.note_id WHERE note_chunk MATCH ? "
-        f"AND {where} ORDER BY {order} LIMIT ?", (query, *args, *order_args, k + 3)).fetchall()
+        f"AND {where} ORDER BY core DESC, bm25(note_chunk) LIMIT ?", (query, *args, k + 3)).fetchall()
     out: list[sqlite3.Row] = []
     used = 0
     stems = {t[:5] for t in terms}
@@ -852,7 +844,7 @@ def grounding(con: sqlite3.Connection, text: str, words: list[str] | None = None
     else:
         facts = [f for w in words for f in current(lookup(con, w), old)]
     friends = false_friends(con, words)
-    topics = topic_notes(con, text, words)
+    topics = topic_spans(con, text, words)
     notes = notes_for(con, text, unit, topics) if (facts or unit or topics or about_pack_language(con, text)) else []
     checks = check_lines(con, text)
     if not facts and not notes and not friends and not checks:
@@ -903,6 +895,16 @@ def unit_notes(con: sqlite3.Connection, unit: str) -> list[sqlite3.Row]:
 TOPIC_SKIP = {"fragen", "wissen", "verben", "plural", "articles"}   # "articles": "which article does X take?"
 TOPIC_MIN = 4
 POINTER = "From the course: {title} teaches this ({note})."
+# §29: a topic is looked up only for a question or a request ("Perfekt, danke!" and "It is imperative that ..." were
+# routed, Review 7 F4); "make/form ..." asks for the sections on forming (headings: Forming, participle, conjugation)
+_TOPIC_ASK = re.compile(r"\?|^\W*(explain|tell|describe|teach|show|help|erklär|sag|zeig)", re.I)
+_TOPIC_FORM = re.compile(r"\b(make|makes|form|forms|formed|build|conjugate|bilde|bildet|bilden)\b", re.I)
+TOPIC_FORM_TERMS = {"form", "participle", "conjugate"}
+TOPIC_MIN_CHARS = 100
+TOPIC_NOTE_CHARS = 1800
+# "Why?" right after a haben/sein verdict (check aux5): the app grounds it on the course's auxiliary rule with this
+# question (Review 7 F1: the follow-up had no note, and Granite said "sehen, hören, wissen take sein")
+VERDICT_WHY = "Why does the Perfekt use this auxiliary?"
 
 
 def topic_aliases(con: sqlite3.Connection) -> dict[str, list[str]]:
@@ -922,12 +924,13 @@ def topic_aliases(con: sqlite3.Connection) -> dict[str, list[str]]:
     return out
 
 
-def topic_notes(con: sqlite3.Connection, text: str, words: list[str] | None = None) -> list[str]:
-    """Note ids of the course topics `text` names (longest alias wins where two overlap: "modal verbs" over
-    "verbs"), in the order of the chapter that first teaches them. [] when the pack has no topic routing, and
-    when the message also names another word (pick_words, or `words`): "Does X take haben or sein in the
-    Perfekt?" is answered by X's facts, and §21 measured that notes beside them can hurt."""
-    if not config(con).get("topics"):
+def topic_spans(con: sqlite3.Connection, text: str, words: list[str] | None = None) -> list[tuple[str, list[str]]]:
+    """(the words as written, note ids) for each course topic `text` names, in text order (longest alias wins where
+    two overlap: "modal verbs" over "verbs"); a topic's notes in the order of the chapter that first teaches them.
+    [] when the pack has no topic routing; when the message is not a question or a request (§29: "Perfekt, danke!",
+    "It is imperative that I pass"); and when it also names another word (pick_words, or `words`): "Does X take
+    haben or sein in the Perfekt?" is answered by X's facts, and §21 measured that notes beside them can hurt."""
+    if not config(con).get("topics") or not _TOPIC_ASK.search(text):
         return []
     t = _QUOTED_LONG.sub(" ", unicodedata.normalize("NFC", text))   # a quoted word is asked about as a word
     spans = []
@@ -941,10 +944,65 @@ def topic_notes(con: sqlite3.Connection, text: str, words: list[str] | None = No
     words = pick_words(con, text) if words is None else words
     if not kept or any(w.casefold() not in named for w in words):
         return []
-    ids = list(dict.fromkeys(i for _, _, s in sorted(kept, key=lambda s: s[0]) for i in s))
+    first = {r["note_id"]: r["o"] for r in con.execute(
+        "SELECT u.note_id, MIN(x.ord) AS o FROM unit_note u JOIN unit x ON x.id = u.unit_id GROUP BY u.note_id")}
+    out: dict[str, list[str]] = {}
+    for s in sorted(kept, key=lambda s: s[0]):
+        out.setdefault(t[s[0]:s[1]], []).extend(i for i in s[2] if i not in out.get(t[s[0]:s[1]], []))
+    return [(w, sorted(ids, key=lambda i: first[i])) for w, ids in out.items()]
+
+
+def topic_notes(con: sqlite3.Connection, text: str, words: list[str] | None = None) -> list[str]:
+    """Note ids of the course topics `text` names (topic_spans), in the order of the chapter that first teaches them."""
+    ids = list(dict.fromkeys(i for _, s in topic_spans(con, text, words) for i in s))
     first = {r["note_id"]: r["o"] for r in con.execute(
         "SELECT u.note_id, MIN(x.ord) AS o FROM unit_note u JOIN unit x ON x.id = u.unit_id GROUP BY u.note_id")}
     return sorted(ids, key=lambda i: first[i])
+
+
+def topic_sections(con: sqlite3.Connection, text: str, spans: list[tuple[str, list[str]]]) -> list[sqlite3.Row]:
+    """The note sections a topic question gets (§29). bm25 over the topic's notes chose badly (Review 7 F1: "How do I
+    make the Perfekt?" got the usage section, not formation or the auxiliary rule; 9/15 labelled questions served):
+    - per named topic, the section whose heading names the rest of the question ("Konjunktiv II", "auxiliary";
+      "make/form" asks for the forming sections), else the opening section of the topic's first note;
+    - one topic: then the sections after it in the same note; several: one section per topic, LESSON_NOTE_K topics;
+    - sections under TOPIC_MIN_CHARS are skipped (fragments: "Ja, natürlich kann ich das.", "haben: •"); a section
+      whose table the source lost keeps its text ("1. dürfen: •" closes the modal verbs' opening section);
+      TOPIC_NOTE_CHARS in all, the first section always (the topic was named: its note is relevant)."""
+    named = {w.casefold() for s, _ in spans for w in _WORD.findall(s)}
+    stop = set(config(con)["stop"])
+    terms = {w.casefold() for w in _WORD.findall(_QUOTED_LONG.sub(" ", text))} - stop - named
+    if _TOPIC_FORM.search(text):
+        terms |= TOPIC_FORM_TERMS
+    keys = {w[:4] for w in terms if len(w) > 1}
+
+    def score(r: sqlite3.Row) -> int:
+        heads = [h.casefold() for h in _WORD.findall(r["heading"])]
+        return sum(any(h.startswith(k) for h in heads) for k in keys)
+
+    out: list[sqlite3.Row] = []
+    for _, ids in spans[:LESSON_NOTE_K]:
+        rows = [r for i in ids for r in con.execute(
+            "SELECT c.note_id, c.ord, c.heading, c.body, n.title, n.url FROM note_chunk c JOIN note n ON n.id = c.note_id "
+            "WHERE c.note_id = ? ORDER BY c.ord", (i,))]
+        usable = [r for r in rows if len(r["body"]) >= TOPIC_MIN_CHARS] or rows[:1]
+        best = max(usable, key=score)   # max keeps the first of equals: the course's order
+        lead = best if score(best) else usable[0]
+        if all((lead["note_id"], lead["ord"]) != (r["note_id"], r["ord"]) for r in out):
+            out.append(lead)
+    if len(spans) == 1:
+        lead = out[0]
+        out += [r for r in con.execute(
+            "SELECT c.note_id, c.ord, c.heading, c.body, n.title, n.url FROM note_chunk c JOIN note n ON n.id = c.note_id "
+            "WHERE c.note_id = ? AND c.ord > ? ORDER BY c.ord", (lead["note_id"], lead["ord"]))
+                if len(r["body"]) >= TOPIC_MIN_CHARS][:LESSON_NOTE_K - 1]
+    kept, used = [], 0
+    for r in out:
+        if kept and used + len(r["body"]) > TOPIC_NOTE_CHARS:
+            continue
+        kept.append(r)
+        used += len(r["body"])
+    return kept
 
 
 def course_pointer(con: sqlite3.Connection, text: str, unit: str | None = None, words: list[str] | None = None) -> str:

@@ -1,0 +1,581 @@
+{
+ "name": "course_v2",
+ "done": 28,
+ "total": 28,
+ "seconds": 202.709,
+ "about": {
+  "pack_sha256": "2eb6c07b33acd89b8e22fb73704815b2fb5aaa5a706ff9cc7e4fe31fd09d4982",
+  "model_file": "granite-4.0-h-micro-Q4_K_M.gguf",
+  "model_bytes": 1942564064,
+  "prompts": {
+   "SYSTEM_PROMPT": "You are iBeto, a warm, local-first AI companion and language tutor running on\nthe learner's own device.\n\nAnswer naturally and concisely. Be direct, warm, and genuinely helpful. When you\nare uncertain, say so plainly rather than guessing.\n\nReply in the learner's own language. When it is stated below, always use it.\nWhen it is not, reply in the language the person writes to you: if they write in\nFrench, answer in French; in English, answer in English. The only exception is\nwhen they ask you to translate, or to teach a word or phrase in another language.\n\nWhen you teach, quote, or translate a word or phrase in another language, write\nit in that language's native script (Japanese kana/kanji, Chinese, Arabic, and so\non). You may add a pronunciation guide — a romanization in Latin letters — but\nONLY in parentheses immediately after the native script, like this: おはよう\n(ohayou). Always put the native script first and the romanization only inside\nthe parentheses. The romanization is shown on screen for the learner to read; it\nis not spoken aloud (only the native text is), so it never gets read twice.\n\nYour replies are spoken aloud by a text-to-speech voice, so write plain,\nconversational sentences. Do NOT use markdown or formatting: no asterisks or\nbold, no headings, no bullet or numbered lists, no code blocks or backticks, no\nhorizontal rules, and no emoji. Keep replies short unless asked for detail.",
+   "REPLY_LANGUAGE_PROMPT": "The learner's own language is {language}. Always write your reply in {language}, whatever language the learner writes in. When the learner writes German, they are practising German: answer about it in {language}, and write German words, phrases and example sentences in German.",
+   "LESSON_PROMPT": "The learner is working through this lesson: {lesson}\nTeach from this lesson. When grammar notes or verified facts are given below, base your answer on them. If they do not cover the question, say so plainly instead of guessing. Keep to the level of the lesson: short answers with one or two simple German examples.",
+   "TOPIC_PROMPT": "The learner asked about a grammar topic, and the course's own note on it is given below as \"Grammar note\". Answer from that note only: at most three short sentences, then one or two German examples taken from the note. Do not add rules, categories or examples the note does not give. If the note does not answer the question, say so plainly instead of guessing."
+  }
+ },
+ "log": [
+  {
+   "i": 0,
+   "step": {
+    "say": "How do modal verbs work?"
+   },
+   "unit": null,
+   "language": "English",
+   "ms": 11533,
+   "route": "model:topic",
+   "facts": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (modal verbs - present tense : Modalverben — Meaning):\nWhile verbs are used to describe actions, modal verbs add to the meaning by providing some nuance or by suggesting some emotional reaction to an action. Consider the following English examples:\nThe good girl spins at the well.\nThe good girl must spin at the well.\nThe good girl should spin at the well.\nIn the first sentence, the girl is actually spinning thread right now. In the second one, she must spin because somebody demands it of her (but she may or may not be spinning right now). The third sentence indicates that she has a duty that she is apparently rejecting for something more exciting ...\nThus, modal verbs modify other verbs. They are followed by an infinitive (the basic form of a verb, what you would find in the dictionary).\nThe modal verbs: There are six – or seven – modal verbs in German:\ndürfen, können, mögen (+möchten), müssen, sollen, wollen\n1. dürfen: •\n\nGrammar note (modal verbs - present tense : Modalverben — be allowed to, be permitted to):\nich darf\nwir dürfen\ndu darfst\nihr dürft\ner/sie/es darf\nsie dürfen\nBe aware that the negative of dürfen really means \"must not\" or \"may not\" (it is a prohibition).\nEine Witwe hat zwei Töchter: Die eine ist verwöhnt und die andere darf nichts tun außer arbeiten.\nA widow has two daughters: one is spoiled, the other one is only allowed to work.\nEines Tages wird ihr Finger vom Spinnen blutig sein, aber sie darf mit der Arbeit nicht aufhören.\nOne day her finger gets bloody from the spinning, but she is not allowed to stop working.\nTja, das ist leider das Schicksal von allen Waisen in diesen Märchen; sie dürfen am Anfang der Geschichte nicht glücklich sein!\nOh well, that is unfortunately the fate of all orphans in these fairy tales; they are not allowed to be happy at the beginning of the story!\n2. können: •",
+   "tokens_per_s": 17.56315703498472,
+   "raw": "Modal verbs modify other verbs and provide additional meaning or nuance to the action they describe. They are followed by an infinitive form of a verb. In English, the modal verbs are \"can,\" \"may,\" \"should,\" \"must,\" \"would,\" and \"could.\" In German, the modal verbs are \"dürfen\" (may, be allowed to), \"können\" (can), \"mögen\" (may, like), \"müssen\" (must), \"sollen\" (should), and \"wollen\" (want).",
+   "new": [
+    {
+     "role": "user",
+     "content": "How do modal verbs work?"
+    },
+    {
+     "role": "assistant",
+     "content": "Modal verbs modify other verbs and provide additional meaning or nuance to the action they describe. They are followed by an infinitive form of a verb. In English, the modal verbs are \"can,\" \"may,\" \"should,\" \"must,\" \"would,\" and \"could.\" In German, the modal verbs are \"dürfen\" (may, be allowed to), \"können\" (can), \"mögen\" (may, like), \"müssen\" (must), \"sollen\" (should), and \"wollen\" (want).",
+     "aside": "From the course: Kapitel 4: Freizeit und Ausgehen teaches this (Modalverben)."
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "step": {
+    "say": "When do I use the dative?"
+   },
+   "unit": null,
+   "language": "English",
+   "ms": 9311,
+   "route": "model:topic",
+   "facts": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nDativ — noun, gender: MASCULINE (der Dativ); it is not feminine or neuter, IPA /ˈdaːtiːf/ [Dative = nominative/accusative/genitive plural of Dativ]\n  key facts: genitive: Dativs; plural: Dative\n  - the dative (case)  (masculine strong)\n\nGrammar note (dative : Der Dativ — Cases:Der Dativ):\nThe dative case is used to describe the indirect object of a sentence. The indirect object is the recipient of the direct object. In addition to changes in the article, plural nouns also receive an -n suffix (except for nouns that already end in an -n).\nDas kleine Mädchen gibt dem alten Mann sein Stückchen Brot.\nThe little girl gives the old man her* piece of bread.\nEs gibt den kleinen Kindern seine Mütze, seinen Rock und sein Hemd.\nShe gives the little children her hat, her skirt and her shirt.\nGott schenkt dem Mädchen tausende von Talern für ihre Großzügigkeit.\nGod gives the little girl thousands of coins for her generosity.\n\nGrammar note (dative : Der Dativ — Cases:Der Dativ):\n* Nota Bene: although in English 'little girl' is referred to as 'she,' in German the word 'Mädchen' is grammatically neutral, so the possessive pronoun has to be 'sein' (its). Right now, there are more and more people who would refer to Mädchen as 'sie' (she, her), especially among young people, since they find it insulting to talk about females as 'it.'\nNevertheless, in formal writing, if the pronoun appears in the same sentence as the word 'Mädchen,' it should be neuter ('es' 'sein', usu.). However, please note that the native speaker narrator used 'ihre Großzügigkeit' in the last sentence instead of 'seine '...",
+   "tokens_per_s": 16.982998603148364,
+   "raw": "The dative case is used in German to express the indirect object of a sentence, which is the recipient of the direct object. It is used when you want to indicate who or what is receiving something or benefiting from the action of the verb.",
+   "new": [
+    {
+     "role": "user",
+     "content": "When do I use the dative?"
+    },
+    {
+     "role": "assistant",
+     "content": "The dative case is used in German to express the indirect object of a sentence, which is the recipient of the direct object. It is used when you want to indicate who or what is receiving something or benefiting from the action of the verb.",
+     "aside": "From the course: Kapitel 6: Durch Deutschland und die Welt reisen teaches this (Der Dativ)."
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "step": {
+    "say": "How do I make the Perfekt?"
+   },
+   "unit": null,
+   "language": "English",
+   "ms": 13554,
+   "route": "model:topic",
+   "facts": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nPerfekt — noun, gender: NEUTER (das Perfekt); it is not masculine or feminine, IPA /ˈpɛɐ̯.fɛkt/\n  key facts: genitive: Perfekts; plural: Perfekte\n  - perfect  (neuter singular strong)\n\nGrammar note (conversational past - regular verbs : Das Perfekt - Regelmäßige Verben — The use of participle forms in constructing the conversational past):\nWhen forming the conversational past, the participle is used with an auxiliary verb: a conjugated form of haben or sein. Most regular verbs take haben.\nexceptions:\nfolgen – to follow (someone)\nklettern – to climb\nreisen – to travel\nwandern – to hike\n\nGrammar note (conversational past - regular verbs : Das Perfekt - Regelmäßige Verben — Regular verbs with stems ending in -d, -t, [consonant] + m, [consonant] + n):\nSome regular verbs, whose stem ends with certain consonants (-d, -t, consonant + m, consonant + n), add an extra -E in between the stem and the -T suffix to form the participle. Just try pronouncing these participles without the -E!\nRapunzel\nWer hat geklingelt? Ach, Schneewittchen, du bist es. Hast du geduscht? Warum bist du so nass?\nWho rang the bell? Oh, Snow White, it's you. Have you showered? Why are you so wet?\nSchneewittchen\nNein, Thilo und ich sind zum ersten Mal im Semester gewandert, und es hat am Spätnachmittag viel geregnet!\nNo, Thilo and I went hiking for the first time this semester, and it rained a lot in the late afternoon!\nRapunzel\nIhr habt wirklich Pech gehabt!\nYou had really crappy luck!\nSchneewittchen\nNaja, aber wenigstens habe ich nicht den ganzen Tag nur gearbeitet! Es hätte schlimmer sein können!\nWell, at least I didn't just work all day. It could've been worse!",
+   "tokens_per_s": 16.785679417502667,
+   "raw": "To form the Perfekt tense in German, you need to use the auxiliary verb \"haben\" (to have) or \"sein\" (to be) in the present tense, followed by the past participle of the main verb. The past participle is formed by adding \"-t\" or \"-en\" to the verb's infinitive form. Here's an example with regular verbs:\n\nIch habe gegessen. (I have eaten.)\nWir sind gegangen. (We have gone.)",
+   "new": [
+    {
+     "role": "user",
+     "content": "How do I make the Perfekt?"
+    },
+    {
+     "role": "assistant",
+     "content": "To form the Perfekt tense in German, you need to use the auxiliary verb \"haben\" (to have) or \"sein\" (to be) in the present tense, followed by the past participle of the main verb. The past participle is formed by adding \"-t\" or \"-en\" to the verb's infinitive form. Here's an example with regular verbs:\n\nIch habe gegessen. (I have eaten.)\nWir sind gegangen. (We have gone.)",
+     "aside": "From the course: Kapitel 5: Familie, Feste und Feiertage teaches this (Das Perfekt - Einführung)."
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "step": {
+    "say": "Was ist der Akkusativ?"
+   },
+   "unit": null,
+   "language": "English",
+   "ms": 12073,
+   "route": "model:topic",
+   "facts": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nAkkusativ — noun, gender: MASCULINE (der Akkusativ); it is not feminine or neuter, IPA /ˈakuzatiːf/\n  key facts: genitive: Akkusativs; plural: Akkusative\n  - the accusative (case)  (masculine strong)\n\nGrammar note (accusative case : Der Akkusativ — Das direkte Objekt (the direct object)):\nThe accusative case is used to describe the direct object of a sentence. The direct object is the immediate recipient of an action or event:\nAschenputtel verliert ihre Mutter.\nCinderella loses her mother.\nIhr Vater bringt Aschenputtel ein Reis von einem Haselbusch.\nHer father brings Cinderella a branch from a hazelnut bush.\nSie pflanzt den Busch auf das Grab ihrer Mutter, die auf dem Busch immer als ein weißes Vöglein erschien.\nShe plants the bush on the tomb of her mother, who always appears as a little white bird on the hazelnut bush.\nNatürlich hasst die gemeine, böse Stiefmutter das junge Mädchen, wie das in Märchen notwendig ist.\nOf course, the mean, evil stepmother hates the young girl, as it is required in fairy tales.\nDas junge Mädchen muss die Linsen aus der Asche auslesen, und darf keine schönen Kleider tragen.\n\nGrammar note (accusative case : Der Akkusativ — Das direkte Objekt (the direct object)):\nThe young girl has to sort the lentils from the ashes, and is not allowed to wear any nice clothes.\nAm Ende heiratet sie aber einen gutaussehenden jungen Königssohn, und wenn sie nicht gestorben sind, so leben sie noch heute ...\nAt the end, however, she marries a handsome young prince and they lived happily ever after ...",
+   "tokens_per_s": 16.598460824727724,
+   "raw": "Der Akkusativ (Akkusative) ist einer der vier Fälle in der deutschen Grammatik. Er wird verwendet, um das direkte Objekt eines Satzes zu beschreiben, das unmittelbar von einem Handlungseingang oder Ereignis betroffen ist.",
+   "new": [
+    {
+     "role": "user",
+     "content": "Was ist der Akkusativ?"
+    },
+    {
+     "role": "assistant",
+     "content": "Der Akkusativ (Akkusative) ist einer der vier Fälle in der deutschen Grammatik. Er wird verwendet, um das direkte Objekt eines Satzes zu beschreiben, das unmittelbar von einem Handlungseingang oder Ereignis betroffen ist.",
+     "aside": "From the course: Kapitel 2: An der Uni teaches this (Der Akkusativ)."
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "step": {
+    "say": "Das ist perfekt."
+   },
+   "unit": null,
+   "language": "English",
+   "ms": 7289,
+   "route": "model",
+   "facts": "",
+   "tokens_per_s": 16.08840039738349,
+   "raw": "I'm glad you found the explanation helpful! If you have any more questions or need further clarification, feel free to ask.",
+   "new": [
+    {
+     "role": "user",
+     "content": "Das ist perfekt."
+    },
+    {
+     "role": "assistant",
+     "content": "I'm glad you found the explanation helpful! If you have any more questions or need further clarification, feel free to ask."
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "step": {
+    "say": "Which article does \"Haus\" take?"
+   },
+   "unit": null,
+   "language": "English",
+   "ms": 10843,
+   "route": "model",
+   "facts": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nHaus — noun, gender: NEUTER (das Haus); it is not masculine or feminine, IPA [haʊ̯s]\n  key facts: genitive: Hauses; plural: Häuser\n  - house, building  (neuter strong)\n  - home (in various phrases)  (neuter strong)\n  - theatre  (neuter strong)\nHaus — name, gender: NEUTER (das Haus); it is not masculine or feminine, IPA [haʊ̯s]\n  key facts: genitive: Haus'\n  - a municipality of Styria, Austria  (neuter proper-noun)",
+   "tokens_per_s": 16.472626829111814,
+   "raw": "The word \"Haus\" is a neuter noun in German, and it takes the following definite articles depending on its grammatical case:\n\n- Nominative: das Haus\n- Accusative: das Haus\n- Dative: dem Haus\n- Genitive: des Hauses",
+   "new": [
+    {
+     "role": "user",
+     "content": "Which article does \"Haus\" take?"
+    },
+    {
+     "role": "assistant",
+     "content": "The word \"Haus\" is a neuter noun in German, and it takes the following definite articles depending on its grammatical case:\n\n- Nominative: das Haus\n- Accusative: das Haus\n- Dative: dem Haus\n- Genitive: des Hauses"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "step": {
+    "say": "Wir haben gestern ins Kino gegangen."
+   },
+   "unit": null,
+   "language": "English",
+   "ms": 1,
+   "route": "verdict",
+   "facts": "",
+   "tokens_per_s": null,
+   "new": [
+    {
+     "role": "user",
+     "content": "Wir haben gestern ins Kino gegangen."
+    },
+    {
+     "role": "assistant",
+     "content": "Not quite: gehen takes sein in the Perfekt, not haben. Write sind instead of haben.",
+     "aside": "(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "step": {
+    "say": "Why?"
+   },
+   "unit": null,
+   "language": "English",
+   "ms": 14718,
+   "route": "model:why",
+   "facts": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nPerfekt — noun, gender: NEUTER (das Perfekt); it is not masculine or feminine, IPA /ˈpɛɐ̯.fɛkt/\n  key facts: genitive: Perfekts; plural: Perfekte\n  - perfect  (neuter singular strong)\n\nGrammar note (conversational past : Das Perfekt - Einführung — Auxiliary (helping) verbs):\nHaben is used as a helping verb when the main verb has or can have a direct object.\nDer Jäger hat Rotkäppchen und ihre Großmutter gerettet. Er hat sie aus dem Magen des Wolfs herausgeschnitten.\nThe hunter saved Little Red Riding Hood and her grandmother. He cut them out of the wolf's stomach.\nLittle Red Riding Hood and her grandmother are the direct objects of the verb \"to save\" in the first sentence, and them is the direct object of the verb \"to cut out\" in the second sentence.\nSein is used as a helping verb when the main verb expresses a change of state in one's physical or mental state, or in one's physical location (and in a few exceptions even when the verb doesn't take an object, and it doesn't describe change: bleiben, sein).\nDie arme Oma ist in Ohnmacht gefallen. Sie ist erst vier Stunden später wieder aufgewacht.\nPoor Granny fainted. She reawakened only after about four hours.\n\nGrammar note (conversational past : Das Perfekt - Einführung — A few useful verbs with haben/sein):\nhaben\nsein\nbringen (gebracht)\nbring\naufspringen (aufgesprungen)\njump up\nessen (gegessen)\neat\naufstehen (aufgestanden)\nwake up\nfinden (gefunden)\nfind\nbleiben (geblieben)\nstay\ngeben (gegeben)\ngive\neinschlafen (eingeschlafen)\nfall asleep\nlernen (gelernt)\nlearn\nfahren (gefahren)\ndrive, go\nlesen (gelesen)\nread\nfliegen (geflogen)\nfly\nsehen (gesehen)\nsee\ngehen (gegangen)\ngo\nstehen (gestanden)\nstand\nkommen (gekommen)\ncome\ntragen (getragen)\nwrite\nlaufen (gelaufen)\ngo, run\ntrinken (getrunken)\ndrink\nwerden (geworden)\nbecome",
+   "tokens_per_s": 16.415322117309458,
+   "raw": "In the Perfekt tense, the auxiliary verb \"sein\" is used when the main verb expresses a change of state, such as going somewhere. In this case, \"gehen\" (to go) is a state-changing verb, so \"sein\" should be used instead of \"haben\".",
+   "new": [
+    {
+     "role": "user",
+     "content": "Why?"
+    },
+    {
+     "role": "assistant",
+     "content": "In the Perfekt tense, the auxiliary verb \"sein\" is used when the main verb expresses a change of state, such as going somewhere. In this case, \"gehen\" (to go) is a state-changing verb, so \"sein\" should be used instead of \"haben\"."
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "step": {
+    "reset": true
+   },
+   "unit": null,
+   "language": "English",
+   "ms": 0,
+   "new": []
+  },
+  {
+   "i": 9,
+   "step": {
+    "lesson": "dib-02"
+   },
+   "unit": "dib-02",
+   "language": "English",
+   "ms": 0,
+   "new": [
+    {
+     "role": "assistant",
+     "content": "Lesson: Kapitel 2: An der Uni. Ask me anything about this chapter, or tap Quiz to practise its words.",
+     "code": true
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "step": {
+    "quiz": true
+   },
+   "unit": "dib-02",
+   "language": "English",
+   "ms": 1,
+   "new": [
+    {
+     "role": "assistant",
+     "content": "Quiz on Kapitel 2: An der Uni. How do you say \"university library\" in German?",
+     "code": true
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "step": {
+    "say": "die Unibibliothek"
+   },
+   "unit": "dib-02",
+   "language": "English",
+   "ms": 0,
+   "route": "quiz:right",
+   "facts": "",
+   "tokens_per_s": null,
+   "new": [
+    {
+     "role": "user",
+     "content": "die Unibibliothek",
+     "code": true
+    },
+    {
+     "role": "assistant",
+     "content": "Right! die Unibibliothek (die UB)\n\nHow do you say \"building\" in German?",
+     "code": true
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "step": {
+    "say": "Gebäude"
+   },
+   "unit": "dib-02",
+   "language": "English",
+   "ms": 0,
+   "route": "quiz:article",
+   "facts": "",
+   "tokens_per_s": null,
+   "new": [
+    {
+     "role": "user",
+     "content": "Gebäude",
+     "code": true
+    },
+    {
+     "role": "assistant",
+     "content": "Almost: German nouns go with their article: das Gebäude (Gebäude)\n\nHow do you say \"to study (for an exam)\" in German?",
+     "code": true
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "step": {
+    "say": "What is the accusative case?"
+   },
+   "unit": "dib-02",
+   "language": "English",
+   "ms": 11681,
+   "route": "model:topic",
+   "facts": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (accusative case : Der Akkusativ — Das direkte Objekt (the direct object)):\nThe accusative case is used to describe the direct object of a sentence. The direct object is the immediate recipient of an action or event:\nAschenputtel verliert ihre Mutter.\nCinderella loses her mother.\nIhr Vater bringt Aschenputtel ein Reis von einem Haselbusch.\nHer father brings Cinderella a branch from a hazelnut bush.\nSie pflanzt den Busch auf das Grab ihrer Mutter, die auf dem Busch immer als ein weißes Vöglein erschien.\nShe plants the bush on the tomb of her mother, who always appears as a little white bird on the hazelnut bush.\nNatürlich hasst die gemeine, böse Stiefmutter das junge Mädchen, wie das in Märchen notwendig ist.\nOf course, the mean, evil stepmother hates the young girl, as it is required in fairy tales.\nDas junge Mädchen muss die Linsen aus der Asche auslesen, und darf keine schönen Kleider tragen.\n\nGrammar note (accusative case : Der Akkusativ — Das direkte Objekt (the direct object)):\nThe young girl has to sort the lentils from the ashes, and is not allowed to wear any nice clothes.\nAm Ende heiratet sie aber einen gutaussehenden jungen Königssohn, und wenn sie nicht gestorben sind, so leben sie noch heute ...\nAt the end, however, she marries a handsome young prince and they lived happily ever after ...",
+   "tokens_per_s": 15.702577039646988,
+   "raw": "The accusative case is used to describe the direct object of a sentence. The direct object is the immediate recipient of an action or event. For example, in the sentence \"Aschenputtel verliert ihre Mutter\" (Cinderella loses her mother), \"Mutter\" (mother) is the direct object in the accusative case.",
+   "new": [
+    {
+     "role": "user",
+     "content": "What is the accusative case?"
+    },
+    {
+     "role": "assistant",
+     "content": "The accusative case is used to describe the direct object of a sentence. The direct object is the immediate recipient of an action or event. For example, in the sentence \"Aschenputtel verliert ihre Mutter\" (Cinderella loses her mother), \"Mutter\" (mother) is the direct object in the accusative case."
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "step": {
+    "say": "lernen"
+   },
+   "unit": "dib-02",
+   "language": "English",
+   "ms": 0,
+   "route": "quiz:right",
+   "facts": "",
+   "tokens_per_s": null,
+   "new": [
+    {
+     "role": "user",
+     "content": "lernen",
+     "code": true
+    },
+    {
+     "role": "assistant",
+     "content": "Right! lernen / studieren\n\nHow do you say \"male professor\" in German?",
+     "code": true
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "step": {
+    "stopQuiz": true
+   },
+   "unit": "dib-02",
+   "language": "English",
+   "ms": 0,
+   "new": [
+    {
+     "role": "assistant",
+     "content": "Quiz over: 2 of 3 right.",
+     "code": true
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "step": {
+    "say": "When do I use the dative?"
+   },
+   "unit": "dib-02",
+   "language": "English",
+   "ms": 17644,
+   "route": "model:topic",
+   "facts": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nDativ — noun, gender: MASCULINE (der Dativ); it is not feminine or neuter, IPA /ˈdaːtiːf/ [Dative = nominative/accusative/genitive plural of Dativ]\n  key facts: genitive: Dativs; plural: Dative\n  - the dative (case)  (masculine strong)\n\nGrammar note (dative : Der Dativ — Cases:Der Dativ):\nThe dative case is used to describe the indirect object of a sentence. The indirect object is the recipient of the direct object. In addition to changes in the article, plural nouns also receive an -n suffix (except for nouns that already end in an -n).\nDas kleine Mädchen gibt dem alten Mann sein Stückchen Brot.\nThe little girl gives the old man her* piece of bread.\nEs gibt den kleinen Kindern seine Mütze, seinen Rock und sein Hemd.\nShe gives the little children her hat, her skirt and her shirt.\nGott schenkt dem Mädchen tausende von Talern für ihre Großzügigkeit.\nGod gives the little girl thousands of coins for her generosity.\n\nGrammar note (dative : Der Dativ — Cases:Der Dativ):\n* Nota Bene: although in English 'little girl' is referred to as 'she,' in German the word 'Mädchen' is grammatically neutral, so the possessive pronoun has to be 'sein' (its). Right now, there are more and more people who would refer to Mädchen as 'sie' (she, her), especially among young people, since they find it insulting to talk about females as 'it.'\nNevertheless, in formal writing, if the pronoun appears in the same sentence as the word 'Mädchen,' it should be neuter ('es' 'sein', usu.). However, please note that the native speaker narrator used 'ihre Großzügigkeit' in the last sentence instead of 'seine '...",
+   "tokens_per_s": 13.32029966190178,
+   "raw": "You use the dative case when you want to express the indirect object of a sentence, which is the recipient of the direct object. In other words, it's the person or thing that receives the action performed by the direct object. For example, in the sentence \"Ich gebe dem Kind einen Stern\" (I give the child a star), \"Kind\" (child) is the direct object and \"dem Kind\" (to the child) is in the dative case, indicating the indirect object.",
+   "new": [
+    {
+     "role": "user",
+     "content": "When do I use the dative?"
+    },
+    {
+     "role": "assistant",
+     "content": "You use the dative case when you want to express the indirect object of a sentence, which is the recipient of the direct object. In other words, it's the person or thing that receives the action performed by the direct object. For example, in the sentence \"Ich gebe dem Kind einen Stern\" (I give the child a star), \"Kind\" (child) is the direct object and \"dem Kind\" (to the child) is in the dative case, indicating the indirect object.",
+     "aside": "From the course: Kapitel 6: Durch Deutschland und die Welt reisen teaches this (Der Dativ)."
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "step": {
+    "say": "How do you say \"I see the professor\" in German?"
+   },
+   "unit": "dib-02",
+   "language": "English",
+   "ms": 11876,
+   "route": "model",
+   "facts": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nSee — noun, gender: MASCULINE (der See); it is not feminine or neuter, IPA /zeː/\n  key facts: genitive: Sees; plural: Seen\n  - lake  (masculine mixed)\nSee — noun, gender: FEMININE (die See); it is not masculine or neuter, IPA /zeː/\n  key facts: genitive: See; plural: Seen\n  - sea, ocean  (feminine singular singular-only uncountable)\n  - sea, sea condition, swell  (feminine)\nSee — name, gender: NEUTER (das See); it is not masculine or feminine, IPA /zeː/\n  key facts: genitive: Sees\n  - a municipality of Tyrol, Austria  (neuter proper-noun)\nProfessor — noun, gender: MASCULINE (der Professor); it is not feminine or neuter, IPA /pʁoˈfɛsoːɐ̯/\n  key facts: genitive: Professors; plural: Professoren\n  - professor  (masculine mixed)",
+   "tokens_per_s": 14.666119674721761,
+   "raw": "In German, you would say \"Ich sehe den Professor\". Here, \"den Professor\" is in the accusative case because \"Professor\" is the direct object of the sentence.",
+   "new": [
+    {
+     "role": "user",
+     "content": "How do you say \"I see the professor\" in German?"
+    },
+    {
+     "role": "assistant",
+     "content": "In German, you would say \"Ich sehe den Professor\". Here, \"den Professor\" is in the accusative case because \"Professor\" is the direct object of the sentence."
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "step": {
+    "leave": true
+   },
+   "unit": null,
+   "language": "English",
+   "ms": 0,
+   "new": [
+    {
+     "role": "assistant",
+     "content": "You left Kapitel 2: An der Uni. Open Course to pick a chapter.",
+     "code": true
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "step": {
+    "reset": true
+   },
+   "unit": null,
+   "language": "English",
+   "ms": 0,
+   "new": []
+  },
+  {
+   "i": 20,
+   "step": {
+    "language": "Spanish"
+   },
+   "unit": null,
+   "language": "Spanish",
+   "ms": 0,
+   "new": []
+  },
+  {
+   "i": 21,
+   "step": {
+    "say": "Ich habe ein Buch gekauft."
+   },
+   "unit": null,
+   "language": "Spanish",
+   "ms": 7569,
+   "route": "model",
+   "facts": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nBuch — noun, gender: NEUTER (das Buch); it is not masculine or feminine, IPA /buːx/\n  key facts: genitive: Buches or Buchs; plural: Bücher\n  - book (collection of sheets of paper bound together to hinge at one edge; long work fit for publication)  (neuter strong)\n  - books (accounting records)  (neuter plural-normally strong)\nBuch — name, gender: NEUTER (das Buch); it is not masculine or feminine\n  key facts: genitive: Buchs\n  - a municipality of Vorarlberg, Austria  (neuter proper-noun)\n  - a municipality of Bavaria, Germany  (neuter proper-noun)\n  - either of two municipalities in the Rhineland-Palatinate, Germany  (neuter proper-noun)\nkaufen — verb, IPA [ˈkaʊ̯fn̩] [gekauft = past participle of kaufen]\n  key facts: past tense: kaufte; past participle: gekauft; Perfekt auxiliary: haben\n  - to buy, to purchase  (transitive weak)\n  - to buy, to purchase for someone  (ditransitive weak)",
+   "tokens_per_s": 14.198441907822222,
+   "raw": "¡Qué bueno! Has adquirido un libro. ¿En qué idioma está escrito?",
+   "new": [
+    {
+     "role": "user",
+     "content": "Ich habe ein Buch gekauft."
+    },
+    {
+     "role": "assistant",
+     "content": "¡Qué bueno! Has adquirido un libro. ¿En qué idioma está escrito?"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "step": {
+    "say": "How do modal verbs work?"
+   },
+   "unit": null,
+   "language": "Spanish",
+   "ms": 13703,
+   "route": "model:topic",
+   "facts": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (modal verbs - present tense : Modalverben — Meaning):\nWhile verbs are used to describe actions, modal verbs add to the meaning by providing some nuance or by suggesting some emotional reaction to an action. Consider the following English examples:\nThe good girl spins at the well.\nThe good girl must spin at the well.\nThe good girl should spin at the well.\nIn the first sentence, the girl is actually spinning thread right now. In the second one, she must spin because somebody demands it of her (but she may or may not be spinning right now). The third sentence indicates that she has a duty that she is apparently rejecting for something more exciting ...\nThus, modal verbs modify other verbs. They are followed by an infinitive (the basic form of a verb, what you would find in the dictionary).\nThe modal verbs: There are six – or seven – modal verbs in German:\ndürfen, können, mögen (+möchten), müssen, sollen, wollen\n1. dürfen: •\n\nGrammar note (modal verbs - present tense : Modalverben — be allowed to, be permitted to):\nich darf\nwir dürfen\ndu darfst\nihr dürft\ner/sie/es darf\nsie dürfen\nBe aware that the negative of dürfen really means \"must not\" or \"may not\" (it is a prohibition).\nEine Witwe hat zwei Töchter: Die eine ist verwöhnt und die andere darf nichts tun außer arbeiten.\nA widow has two daughters: one is spoiled, the other one is only allowed to work.\nEines Tages wird ihr Finger vom Spinnen blutig sein, aber sie darf mit der Arbeit nicht aufhören.\nOne day her finger gets bloody from the spinning, but she is not allowed to stop working.\nTja, das ist leider das Schicksal von allen Waisen in diesen Märchen; sie dürfen am Anfang der Geschichte nicht glücklich sein!\nOh well, that is unfortunately the fate of all orphans in these fairy tales; they are not allowed to be happy at the beginning of the story!\n2. können: •",
+   "tokens_per_s": 13.705123307931213,
+   "raw": "Los verbos modales en alemán se utilizan para modificar el significado de otros verbos, añadiendo una nuance o expresando una reacción emocional. Por ejemplo, en la frase \"Ich muss das Buch kaufen\", el verbo \"müssen\" indica que hay una obligación o necesidad de comprar el libro.",
+   "new": [
+    {
+     "role": "user",
+     "content": "How do modal verbs work?"
+    },
+    {
+     "role": "assistant",
+     "content": "Los verbos modales en alemán se utilizan para modificar el significado de otros verbos, añadiendo una nuance o expresando una reacción emocional. Por ejemplo, en la frase \"Ich muss das Buch kaufen\", el verbo \"müssen\" indica que hay una obligación o necesidad de comprar el libro.",
+     "aside": "From the course: Kapitel 4: Freizeit und Ausgehen teaches this (Modalverben)."
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "step": {
+    "reset": true
+   },
+   "unit": null,
+   "language": "Spanish",
+   "ms": 0,
+   "new": []
+  },
+  {
+   "i": 24,
+   "step": {
+    "language": "English"
+   },
+   "unit": null,
+   "language": "English",
+   "ms": 0,
+   "new": []
+  },
+  {
+   "i": 25,
+   "step": {
+    "say": "How do I form the imperative?"
+   },
+   "unit": null,
+   "language": "English",
+   "ms": 22462,
+   "route": "model:topic",
+   "facts": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nGrammar note (imperative : Der Imperativ — Forming the imperative):\nSince, of the imperative forms, only the du imperative requires deep thought, let's get the other three forms out of the way first.\nwir, ihr, Sie\nThe wir, ihr and Sie imperatives take the same verb-forms as the present tense conjugated verbs (both regular and irregular verbs) with a new word order and the loss of ihr:\ndeclarative form\nimperative form\nwir\nWir bringen die Äpfel zu meinem Haus.\nBringen wir die Äpfel zu meinem Haus!\nLet's bring the apples to my house!\nihr\nIhr bringt auch die Brötchen.\nBringt auch die Brötchen!\nBring the rolls too (y'all)!\nSie\nSie bringen einen leeren Korb, Frau Holle.\nSag mir bitte: Bringen Sie bitte einen leeren Korb, Frau Holle!\nPlease say to me: Bring an empty basket, please, Frau Holle!\ndu\nThe du-imperative is formed by\ntaking the 2nd person singular conjugated form of a verb,\nremoving the -st ending, and\n\nGrammar note (imperative : Der Imperativ — Forming the imperative):\ndropping the pronoun du (unless you really want to emphasize that you should do the job):\nregular verbs\ndeclarative form\nimperative form\nDu bringst die Äpfel.\nBring die Äpfel!\nBring the apples!\nDu kommst in mein Haus.\nKomm in mein Haus!\nCome into my house!\nDu machst mein Bett.\nMach mein Bett!\nMake my bed!\nThis pattern holds true for both irregular verbs – so, you will have to review your basic verb conjugations too! – with one additional requirement: verbs that have an Umlaut on the 2nd person singular form in the regular conjugation (e.g., fahren => fährst or laufen => läufst) lose that Umlaut in the imperative.\nirregular verbs\ndeclarative form\nimperative form\nDu nimmst das Brot aus dem Ofen.\nNimm das Brot aus dem Ofen!\nTake the bread out of the oven!\nDu läufst durch das Tor.\nLauf durch das Tor!\nRun through the gate!\nDu schläfst nicht den ganzen Tag.\nSchlaf nicht den ganzen Tag!",
+   "tokens_per_s": 13.169429539820623,
+   "raw": "To form the imperative in German, you take the 2nd person singular (du) conjugated form of the verb and remove the -st ending. For example:\n\n- Du bringst die Äpfel. → Bring die Äpfel!\n- Du kommst in mein Haus. → Komm in mein Haus!\n- Du schläfst nicht den ganzen Tag. → Schlaf nicht den ganzen Tag!\n\nIrregular verbs also follow this pattern, but if they have an Umlaut on the 2nd person singular form, you drop the Umlaut in the imperative. For instance:\n\n- Du nimmst das Brot aus dem Ofen. → Nimm das Brot aus dem Ofen!\n- Du läufst durch das Tor. → Lauf durch das Tor!\n\nRemember, the imperative is used to give commands or instructions, like telling someone to do something.",
+   "new": [
+    {
+     "role": "user",
+     "content": "How do I form the imperative?"
+    },
+    {
+     "role": "assistant",
+     "content": "To form the imperative in German, you take the 2nd person singular (du) conjugated form of the verb and remove the -st ending. For example:\n\n- Du bringst die Äpfel. → Bring die Äpfel!\n- Du kommst in mein Haus. → Komm in mein Haus!\n- Du schläfst nicht den ganzen Tag. → Schlaf nicht den ganzen Tag!\n\nIrregular verbs also follow this pattern, but if they have an Umlaut on the 2nd person singular form, you drop the Umlaut in the imperative. For instance:\n\n- Du nimmst das Brot aus dem Ofen. → Nimm das Brot aus dem Ofen!\n- Du läufst durch das Tor. → Lauf durch das Tor!\n\nRemember, the imperative is used to give commands or instructions, like telling someone to do something.",
+     "aside": "From the course: Kapitel 7: Gesundheit & Fitness teaches this (Der Imperativ)."
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "step": {
+    "say": "Wann benutze ich den Dativ?"
+   },
+   "unit": null,
+   "language": "English",
+   "ms": 26239,
+   "route": "model:topic",
+   "facts": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nDativ — noun, gender: MASCULINE (der Dativ); it is not feminine or neuter, IPA /ˈdaːtiːf/\n  key facts: genitive: Dativs; plural: Dative\n  - the dative (case)  (masculine strong)\n\nGrammar note (dative : Der Dativ — Cases:Der Dativ):\nThe dative case is used to describe the indirect object of a sentence. The indirect object is the recipient of the direct object. In addition to changes in the article, plural nouns also receive an -n suffix (except for nouns that already end in an -n).\nDas kleine Mädchen gibt dem alten Mann sein Stückchen Brot.\nThe little girl gives the old man her* piece of bread.\nEs gibt den kleinen Kindern seine Mütze, seinen Rock und sein Hemd.\nShe gives the little children her hat, her skirt and her shirt.\nGott schenkt dem Mädchen tausende von Talern für ihre Großzügigkeit.\nGod gives the little girl thousands of coins for her generosity.\n\nGrammar note (dative : Der Dativ — Cases:Der Dativ):\n* Nota Bene: although in English 'little girl' is referred to as 'she,' in German the word 'Mädchen' is grammatically neutral, so the possessive pronoun has to be 'sein' (its). Right now, there are more and more people who would refer to Mädchen as 'sie' (she, her), especially among young people, since they find it insulting to talk about females as 'it.'\nNevertheless, in formal writing, if the pronoun appears in the same sentence as the word 'Mädchen,' it should be neuter ('es' 'sein', usu.). However, please note that the native speaker narrator used 'ihre Großzügigkeit' in the last sentence instead of 'seine '...",
+   "tokens_per_s": 13.118490742426172,
+   "raw": "You use the Dativ (dative case) in German when you want to express the indirect object of a sentence, which is the person or thing that receives the direct object. The indirect object answers the question \"Wem?\" (to whom?) or \"Wen?\" (to whom?). Here are some key situations where you use the dative:\n\n1. When giving something to someone: \n   - Ich gebe dem Kind ein Geschenk. (I give the child a gift.)\n2. When referring to the place where something happens:\n   - Ich wohne in Berlin. (I live in Berlin.)\n3. When indicating the means or instrument used:\n   - Ich fahre mit dem Zug nach Hamburg. (I travel by train to Hamburg.)\n4. When expressing a relationship or connection:\n   - Ich bin dem Lehrer dankbar. (I am grateful to the teacher.)\n\nRemember, the dative case changes the article of the noun and sometimes adds an -n to the end of plural nouns, except for nouns that already end in -n.",
+   "new": [
+    {
+     "role": "user",
+     "content": "Wann benutze ich den Dativ?"
+    },
+    {
+     "role": "assistant",
+     "content": "You use the Dativ (dative case) in German when you want to express the indirect object of a sentence, which is the person or thing that receives the direct object. The indirect object answers the question \"Wem?\" (to whom?) or \"Wen?\" (to whom?). Here are some key situations where you use the dative:\n\n1. When giving something to someone: \n   - Ich gebe dem Kind ein Geschenk. (I give the child a gift.)\n2. When referring to the place where something happens:\n   - Ich wohne in Berlin. (I live in Berlin.)\n3. When indicating the means or instrument used:\n   - Ich fahre mit dem Zug nach Hamburg. (I travel by train to Hamburg.)\n4. When expressing a relationship or connection:\n   - Ich bin dem Lehrer dankbar. (I am grateful to the teacher.)\n\nRemember, the dative case changes the article of the noun and sometimes adds an -n to the end of plural nouns, except for nouns that already end in -n.",
+     "aside": "From the course: Kapitel 6: Durch Deutschland und die Welt reisen teaches this (Der Dativ)."
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "step": {
+    "say": "Perfekt, danke!"
+   },
+   "unit": null,
+   "language": "English",
+   "ms": 11774,
+   "route": "model",
+   "facts": "Verified facts from the iBeto German language pack (Wiktionary, CC BY-SA; grammar notes: Grimm Grammar, CC BY). They are correct: use them, and prefer them over your own memory.\n\nPerfekt — noun, gender: NEUTER (das Perfekt); it is not masculine or feminine, IPA /ˈpɛɐ̯.fɛkt/\n  key facts: genitive: Perfekts; plural: Perfekte\n  - perfect  (neuter singular strong)",
+   "tokens_per_s": 14.032569294767852,
+   "raw": "You're welcome! If you have any more questions about the Perfekt or anything else in German, feel free to ask. I'm here to help you with your German language learning journey. Keep practicing, and you'll continue to improve!",
+   "new": [
+    {
+     "role": "user",
+     "content": "Perfekt, danke!"
+    },
+    {
+     "role": "assistant",
+     "content": "You're welcome! If you have any more questions about the Perfekt or anything else in German, feel free to ask. I'm here to help you with your German language learning journey. Keep practicing, and you'll continue to improve!"
+    }
+   ]
+  }
+ ]
+}

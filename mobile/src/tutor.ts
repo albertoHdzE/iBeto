@@ -8,7 +8,9 @@ import {
   lessonContext,
   quizCheck,
   quizItems,
+  topicNotes,
   VERDICT_FOOTER,
+  VERDICT_WHY,
   verdictReply,
   type Db,
   type QuizVerdict,
@@ -52,7 +54,12 @@ export function quizStart(pack: Db, unit: Unit, order: 'random' | 'course' = 'ra
 
 export const quizStop = (quiz: Quiz) => byCode(`Quiz over: ${quiz.right} of ${quiz.done} right.`);
 
-export type Turn = {messages: ChatMessage[]; quiz: Quiz | null; stats: ReplyStats | null; facts: string; route: string};
+export type Turn = {messages: ChatMessage[]; quiz: Quiz | null; stats: ReplyStats | null; facts: string; route: string;
+  raw?: string};
+
+// "Why?" right after the code's haben/sein verdict (§29): grounded on the course's auxiliary rule (VERDICT_WHY),
+// not left to the model's memory (Review 7 F1: it said "sehen, hören, wissen take sein")
+const WHY = /^\W*(why|warum|wieso|weshalb|por ?qu[eé]|perch[eé]|pourquoi)\b[^.!?]{0,30}\?*\s*$/iu;
 
 /** The learner's message `text` after `messages`: a quiz answer (code), a haben/sein verdict (code) or a model
  * reply with the pack's grounding and, under it, the chapter pointer (code). */
@@ -88,11 +95,15 @@ export async function turn(
     return {messages: [...history, {role: 'assistant', content: body, aside: VERDICT_FOOTER}],
       quiz, stats: null, facts: '', route: 'verdict'};
   }
-  const facts = pack ? grounding(pack, text, unit?.id ?? null) : '';
+  const last = messages[messages.length - 1];
+  const why = pack && last?.aside === VERDICT_FOOTER && WHY.test(text);
+  const asked = why ? VERDICT_WHY : text;
+  const facts = pack ? grounding(pack, asked, unit?.id ?? null) : '';
+  const topic = !!pack && topicNotes(pack, asked).length > 0;
   const lesson = pack && unit ? lessonContext(pack, unit.id) : null;
-  const out = await reply(ctx, history, onText, facts, tutorSetup(language, lesson));
+  const out = await reply(ctx, history, onText, facts, tutorSetup(language, lesson, topic));
   // §28.2: the chapter that teaches the topic the learner named, written by code
-  const pointer = pack ? coursePointer(pack, text, unit?.id ?? null) : '';
+  const pointer = pack && !why ? coursePointer(pack, text, unit?.id ?? null) : '';
   return {messages: [...history, {role: 'assistant', content: out.text, ...(pointer ? {aside: pointer} : {})}],
-    quiz, stats: out.stats, facts, route: 'model'};
+    quiz, stats: out.stats, facts, route: why ? 'model:why' : topic ? 'model:topic' : 'model', raw: out.raw};
 }
