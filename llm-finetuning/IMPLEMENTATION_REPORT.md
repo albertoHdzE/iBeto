@@ -1889,3 +1889,54 @@ Every finding was verified by the author by running code:
 - **Next, re-ordered by Review 6:**
   - (1) §27, the verdict shown by the app, not paraphrased by the model. This removes invented reasons by construction.
   - (2) Robustness of the clause reader to learner spelling (lower-case nouns), measured on raw MERLIN learner text with TH-aligned truth. A new rule must keep 0 false verdicts on the 11,572 corrected sentences **and** on the raw learner text.
+
+## 27. Check aux v4: the app shows the verdict (registered 2026-12-14, before any code)
+
+### 27.1 Design (`checks: ["aux4"]`)
+
+v3's tail line did not stop the model from inventing reasons (M3, §26.4–26.5): the model reworded a correct
+verdict and added false grammar to it in 0.368 of the answers on the items the check fired on. v4 removes the
+model from those turns.
+
+- **Same verdicts.** v4 uses `aux_errors` unchanged: it fires on exactly the sentences v3 fires on and writes the
+  same corrected sentence.
+- **The app replies, not the model.** When `aux_errors(text)` is not empty, the reply to that message is written by
+  code (`lookup.verdict_reply`, ported to `pack.ts` as `verdictReply`). The model is not called for that message.
+  When it is empty, nothing changes: the model answers with the usual grounding (which for v4 has no check lines,
+  so it is byte-identical to v3's grounding on every message where v3 sends none).
+- **The reply**, one block per flagged segment, joined by a blank line, then a fixed last line:
+
+      Not quite: {verb} takes sein in the Perfekt, not haben.
+      Correct: {corrected segment, its final . ! or ? kept; "." added when it has none}
+
+      (Checked by iBeto's language pack, not by the AI model.)
+
+  `{verb}` is v3's naming ("rinnen or gerinnen"). The reply makes exactly two claims per error: the corrected
+  sentence, and that the verb takes sein. Both come from the pack's data (sein-only entries, never reviewed by a
+  German speaker, §25) and the clause reader. If those are right, the reply contains no false claim, whatever the model would have done.
+- **Desktop bench** (`bench_correctness.ask`): with an `aux4` pack, a prompt with a verdict gets
+  `verdict_reply` as its answer, without calling the model, as the app does. Bench condition **a4** =
+  `migrate --retrieval 2 --facts 2 --checks aux4 de.pack.sqlite`.
+- **Known limits, by design:** the reply is in English whatever the learner wrote; it answers only the sentence check
+  and ignores anything else in the same message (the learner can ask again); it inherits v3's near-silence on raw
+  learner spelling (Review 6 F1, the next item after this one).
+
+### 27.2 Rules (registered before any v4 run)
+
+| rule | what | pass if | prediction |
+|---|---|---|---|
+| V1 code | v4 on the S3 set (77 prompts) and the S4 corpus (11,658 sentences) vs v3: same items fired, same corrected sentence; reply contains it verbatim; grounding byte-identical on every item where neither fires | all identical | identical (same `aux_errors`) |
+| V2 parity | phone `verdictReply` = Python `verdict_reply` on every golden prompt; a planted defect in the port fails jest | all equal, plant caught | ✓ |
+| V3 judge | task-v2 judge (llama-3.3-70b, 21 controls) on the fired items: S4 model set (19 items) and S3 (24 items), n=3 (the three answers are identical) | ≥ 17/19 S4 and ≥ 22/24 S3 items PASS | 19/19 and 24/24; a failure means the rubric wants something the reply lacks (an explanation), which is read, not tuned away |
+| V4 false claims | the distinct v4 replies on those 43 items, labelled blind with §26.3's M3 brief (`criterion.md`, sha 1168640b…), by a fresh agent, mixed with 20 a3 answers from S4 as a check that it still finds false claims (≥ 5 of them yes, from the M3 labels) | 0 replies labelled yes, and the a3 check holds | 0 yes |
+
+- V1 makes C1 (0/11,572) and S3's R1 (0/47) carry over to v4 with no new run of the reader. The reply's
+  correctness is the check's correctness.
+- The judge cannot help the reply on items it fires on wrongly, because there are none in these sets (C1, R1). Reader
+  false verdicts stay the open risk (17 reader passes on right sentences, §26.5), now shown without a model in
+  between. That is why the reply names the language pack.
+
+**Decision rule.** If V1–V4 pass, v4 becomes the shipped check: `aux3` is withdrawn ("the model reworded the
+verdict and added false reasons, §26.5") and the phone pack is migrated. If V3 fails, the failing items are read
+and reported; the rubric is not changed to pass them. If V4 finds a false claim, it is a pack data or reader
+error, and it goes to the open German-review list with the sentence.
