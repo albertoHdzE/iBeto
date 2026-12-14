@@ -561,6 +561,7 @@ export function falseFriends(db: Db, ws: string[]): string[] {
 }
 
 // --- check "aux3" (port of lookup.py: check v3, IMPLEMENTATION_REPORT.md §26; v0 "aux", v1 "aux1", v2 "aux2" withdrawn)
+// and "aux4" (v4, §27: same verdicts, the app writes the reply: verdictReply)
 const HABEN_TO_SEIN: Record<string, string> = {
   habe: 'bin', hast: 'bist', hat: 'ist', haben: 'sind', habt: 'seid',
   hatte: 'war', hattest: 'warst', hatten: 'waren', hattet: 'wart',
@@ -757,7 +758,12 @@ function participleLemmas(db: Db, t: string, last: boolean, afterZu = false): st
 }
 
 export function auxErrors(db: Db, text: string): [string, string][] {
-  const out: [string, string][] = [];
+  return auxErrorsAt(db, text).map(([verb, fixed]) => [verb, fixed]);
+}
+
+/** See lookup.py _aux_errors(): (verb, corrected segment, segment). */
+function auxErrorsAt(db: Db, text: string): [string, string, string][] {
+  const out: [string, string, string][] = [];
   for (const [seg] of segments(text)) {
     const toks = words(seg);
     const habs = toks.filter(t => t.toLowerCase() in HABEN_TO_SEIN);
@@ -792,18 +798,24 @@ export function auxErrors(db: Db, text: string): [string, string][] {
     const sein = HABEN_TO_SEIN[h.toLowerCase()];
     // Python re \b: word characters are Unicode letters, digits and '_'
     const re = new RegExp(`(?<![\\p{L}\\p{N}_])${h}(?![\\p{L}\\p{N}_])`, 'u');
-    out.push([verbs[0], seg.trim().replace(re, isUpper(first(h)) ? cap(sein) : sein)]);
+    out.push([verbs[0], seg.trim().replace(re, isUpper(first(h)) ? cap(sein) : sein), seg]);
   }
   return out;
 }
 
-export function checkLines(db: Db, text: string): string[] {
+/** See lookup.py active_checks(). */
+function activeChecks(db: Db): string[] {
   const checks = config(db).checks ?? [];
   for (const c of checks) {
     if (c in CHECKS_WITHDRAWN) {
       throw new Error(`pack enables withdrawn check '${c}': ${CHECKS_WITHDRAWN[c]}`);
     }
   }
+  return checks;
+}
+
+export function checkLines(db: Db, text: string): string[] {
+  const checks = activeChecks(db);
   if (!checks.includes('aux3')) {
     return [];
   }
@@ -813,6 +825,30 @@ export function checkLines(db: Db, text: string): string[] {
       `Correct sentence: ${fixed.replace(/[.!?]+$/u, '')}.`,
   );
   return lines.length ? [...lines, CHECK_TAIL] : [];
+}
+
+const VERDICT_FOOTER = "(Checked by iBeto's language pack, not by the AI model.)";
+
+/** See lookup.py _end_mark(). */
+function endMark(text: string, seg: string, fixed: string): string {
+  if (/[.!?]$/u.test(fixed)) {
+    return '';
+  }
+  const at = text.indexOf(seg);
+  const m = at >= 0 ? /^\s*([.!?])/u.exec(text.slice(at + seg.length)) : null;
+  return m ? m[1] : '.';
+}
+
+/** See lookup.py verdict_reply(): the whole reply when check aux4 flags `text` ('' otherwise); the model is not called. */
+export function verdictReply(db: Db, text: string): string {
+  if (!activeChecks(db).includes('aux4')) {
+    return '';
+  }
+  const blocks = auxErrorsAt(db, text).map(
+    ([verb, fixed, seg]) =>
+      `Not quite: ${verb} takes sein in the Perfekt, not haben.\nCorrect: ${fixed}${endMark(text, seg, fixed)}`,
+  );
+  return blocks.length ? [...blocks, VERDICT_FOOTER].join('\n\n') : '';
 }
 
 /** System-prompt block with verified facts and grammar notes for `text` ('' if none). */

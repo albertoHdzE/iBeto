@@ -64,8 +64,8 @@ def grounding_config(lang: str, retrieval: int | None = None, facts: int | None 
     """The grounding parameters written into a pack: the owner's (lookup.GROUNDING_CONFIG) plus
     the language's particularities. retrieval=2 gives the v2 parameters exactly as v2 packs carry
     them (no v3 keys), so earlier v2 packs and results stay reproducible. facts=2 adds the facts
-    style 2 parameters (lookup.FACTS_V2); None or 1 leaves the config exactly as before. checks='aux3' enables
-    the wrong-auxiliary verdict (lookup.CHECKS_AUX); None leaves the config exactly as before."""
+    style 2 parameters (lookup.FACTS_V2); None or 1 leaves the config exactly as before. checks='aux3' (verdict lines
+    for the model) or 'aux4' (the app writes the reply) enables the wrong-auxiliary check (lookup.CHECKS_AUX); None leaves the config exactly as before."""
     cfg = GROUNDING_CONFIG | LANGS[lang].get("grounding", {})
     if retrieval is not None and retrieval < cfg["retrieval"]:
         if retrieval != 2:
@@ -73,10 +73,10 @@ def grounding_config(lang: str, retrieval: int | None = None, facts: int | None 
         cfg = {k: v for k, v in cfg.items() if k not in V3_KEYS} | {"retrieval": 2}
     if facts not in (None, 1, 2):
         raise ValueError(f"no parameter set for facts style {facts}")
-    if checks not in (None, *CHECKS_AUX["checks"]):
+    if checks not in (None, *CHECKS_AUX):
         raise ValueError(f"no such check set: {checks}")   # v0 'aux' (§23a), v1 'aux1' (§24.5), v2 'aux2' (§25.7) withdrawn
     cfg = cfg | FACTS_V2 if facts == 2 else cfg
-    return cfg | CHECKS_AUX if checks else cfg
+    return cfg | {"checks": [checks]} if checks else cfg
 
 
 def create(out: Path, lang: str) -> sqlite3.Connection:

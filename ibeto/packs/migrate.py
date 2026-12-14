@@ -4,7 +4,7 @@ without rebuilding it. Writes a COPY; the input pack is never modified.
     uv run python -m ibeto.packs.migrate ~/ibeto-data/packs/de.pack.sqlite /tmp/de.pack.v3.sqlite
     uv run python -m ibeto.packs.migrate --retrieval 2 SRC DST     # the v2 parameters, byte for byte
     uv run python -m ibeto.packs.migrate --retrieval 2 --facts 2 SRC DST   # v2 + facts style 2 (§20a)
-    uv run python -m ibeto.packs.migrate --retrieval 2 --facts 2 --checks aux3 SRC DST   # + auxiliary verdict v3 (§26)
+    uv run python -m ibeto.packs.migrate --retrieval 2 --facts 2 --checks aux3 SRC DST   # + auxiliary verdict v3 (§26); aux4: the app writes the reply (§27)
 
 Retrieval v2 needs no new tables: it reads the existing entry/form/sense rows (form-of glosses
 name their lemma), so only meta 'grounding' changes. Packs that are not migrated keep v1
@@ -50,7 +50,8 @@ def main() -> None:
     ap.add_argument("dst")
     ap.add_argument("--retrieval", type=int, help="parameter set to write (default: the current one)")
     ap.add_argument("--facts", type=int, help="facts style: 2 = explicit gender contrast, no grammar notes")
-    ap.add_argument("--checks", choices=["aux3"], help="code-decided verdicts: aux3 = wrong Perfekt auxiliary (v3)")
+    ap.add_argument("--checks", choices=["aux3", "aux4"],
+                    help="code-decided verdicts: aux3 = wrong Perfekt auxiliary (v3), aux4 = same, reply by the app (v4)")
     a = ap.parse_args()
     print(migrate(Path(a.src), Path(a.dst), a.retrieval, a.facts, a.checks))
 

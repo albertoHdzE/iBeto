@@ -24,7 +24,7 @@ from pathlib import Path
 
 from ibeto.llm.lmstudio import LMStudioBackend
 from ibeto.llm.manager import load_model
-from ibeto.packs.lookup import config, grounding, open_pack
+from ibeto.packs.lookup import config, grounding, open_pack, verdict_reply
 
 SYSTEM = (
     "You are iBeto, a local-first AI companion running on Alberto's Mac.\n\n"
@@ -453,11 +453,15 @@ def ask(be, prompt, pack=None, base=SYSTEM, placement="system", words=None, sent
     prompt (ibeto.packs.lookup.grounding) go either at the end of the system prompt
     (placement="system", what mobile/src/llm.ts reply() does) or right before the
     question in the user turn (placement="user"). words: oracle target words (--oracle).
-    sent: if a list, the facts string actually sent is appended to it (the run's record)."""
+    sent: if a list, the facts string actually sent is appended to it (the run's record).
+    A pack with check aux4 (§27) answers a flagged prompt itself, as the app does: the model is not called."""
     system, user = base, prompt
     facts = grounding(pack, prompt, words) if pack is not None else ""
     if sent is not None:
         sent.append(facts)
+    fixed = verdict_reply(pack, prompt) if pack is not None else ""
+    if fixed:
+        return fixed
     if facts and placement == "system":
         system = f"{base}\n\n{facts}"
     elif facts:

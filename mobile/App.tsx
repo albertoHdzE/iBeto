@@ -21,7 +21,7 @@ import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
 import type {LlamaContext} from 'llama.rn';
 
 import {DEFAULT_MODEL, DEFAULT_PACK} from './src/models';
-import {credits, enabledChecks, factsStyle, grounding, retrieval, type Db} from './src/pack';
+import {credits, enabledChecks, factsStyle, grounding, retrieval, verdictReply, type Db} from './src/pack';
 import {openInstalledPack, PACK_DIR} from './src/packStore';
 import {
   download,
@@ -122,6 +122,12 @@ function Tutor() {
     setDraft('');
     setStreaming('');
     try {
+      // check aux4 (§27): a flagged sentence gets the pack's own reply; the model is not called
+      const fixed = pack ? verdictReply(pack, text) : '';
+      if (fixed) {
+        setMessages([...history, {role: 'assistant', content: fixed}]);
+        return;
+      }
       const facts = pack ? grounding(pack, text) : '';
       const out = await reply(ctx.current, history, setStreaming, facts);
       setMessages([...history, {role: 'assistant', content: out.text}]);

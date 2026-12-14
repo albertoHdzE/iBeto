@@ -304,6 +304,10 @@ GOLDEN_AUX_EXTRA = [
     "Das Kind hat etwas gewachsen.", "Gestern habe gegangen.",
     # v3 (§26, Review 5 F9): a participle of two sein-only verbs names both
     "Die Milch hat über Nacht geronnen.",
+    # v4 (§27): the reply keeps the learner's sentence mark (none, . ! ?, quoted, before a colon, two errors)
+    "Is this German sentence correct? Wann hat sie nach Hause gekommen?", "Ich habe nach Hause gegangen!",
+    'Ist das richtig: "Wann hat sie nach Hause gekommen?"', "Ich habe nach Hause gegangen: stimmt das?",
+    "Ich habe gestern gegangen. Er hat gestorben?", "Ich habe nach Hause gegangen",
 ] + [  # every haben form the check maps, and every sein form that silences it (§23a finding 11)
     f"{h.capitalize() if k % 2 else h} wir schon gegangen?" for k, h in enumerate(HABEN_TO_SEIN)
 ] + [f"Ich habe gestern gegangen, {s_}." for s_ in sorted(SEIN_FORMS)]
@@ -313,14 +317,18 @@ GOLDEN_AUX_EXTRA = [
 S3_ITEMS = json.loads((Path(__file__).resolve().parents[1] / "scripts" / "dev_de_s3.json").read_text("utf-8"))["items"]
 
 
+# Set S4's model set (§26.3) too: §27's V3/V4 are measured on its replies
+S4_ITEMS = json.loads((Path(__file__).resolve().parents[1] / "scripts" / "dev_de_s4.json").read_text("utf-8"))["items"]
+
+
 def _golden_aux_prompts() -> list[str]:
-    return list(dict.fromkeys(_golden_f2_prompts() + GOLDEN_AUX_EXTRA + [i["prompt"] for i in S3_ITEMS]))
+    return list(dict.fromkeys(_golden_f2_prompts() + GOLDEN_AUX_EXTRA + [i["prompt"] for i in S3_ITEMS + S4_ITEMS]))
 
 
-def test_golden_for_mobile_port():
+def test_golden_for_mobile_port(tmp_path):
     import os
 
-    from ibeto.packs.lookup import grounding
+    from ibeto.packs.lookup import grounding, verdict_reply
     from ibeto.packs.migrate import migrate
     gj, gp = GOLDEN_DIR / "pack_golden.json", GOLDEN_DIR / "pack_golden.sqlite"
     gj2, gp2 = GOLDEN_DIR / "pack_golden_v2.json", GOLDEN_DIR / "pack_golden_v2.sqlite"
@@ -334,7 +342,7 @@ def test_golden_for_mobile_port():
                                                   indent=1) + "\n", encoding="utf-8")
         prompts = _golden_prompts()
         _extract(real, gp, list(dict.fromkeys(_golden_v3_prompts() + GOLDEN_F2_EXTRA + GOLDEN_AUX_EXTRA
-                                              + [i["prompt"] for i in S3_ITEMS])))
+                                              + [i["prompt"] for i in S3_ITEMS + S4_ITEMS])))
         for dst, version, facts, checks in ((gp2, 2, None, None), (gp3, 3, None, None), (gp2f, 2, 2, None),
                                             (gp2fa, 2, 2, "aux3")):
             dst.unlink(missing_ok=True)            # migrate never overwrites
@@ -345,7 +353,16 @@ def test_golden_for_mobile_port():
             c.execute("VACUUM")
             c.close()
     con2fa = open_pack(str(gp2fa))
-    golden2fa = {"prompts": [{"text": p, "grounding": grounding(con2fa, p)} for p in _golden_aux_prompts()]}
+    # check v4 (§27) needs no fixture of its own: the same data with checks ["aux4"] (jest derives it the same way)
+    gp4 = tmp_path / "aux4.sqlite"
+    migrate(gp2fa, gp4, 2, 2, "aux4")
+    con4 = open_pack(str(gp4))
+    golden2fa = {"prompts": [{"text": p, "grounding": grounding(con2fa, p), "reply": verdict_reply(con4, p)}
+                             for p in _golden_aux_prompts()]}
+    assert all((r["reply"] != "") == ("Checked by iBeto" in r["grounding"]) for r in golden2fa["prompts"])
+    # v4 sends v3's grounding wherever v3 sends no verdict, and never a verdict line (the reply replaces the model)
+    assert all("Checked by iBeto" not in grounding(con4, r["text"]) and
+               (r["reply"] or grounding(con4, r["text"]) == r["grounding"]) for r in golden2fa["prompts"])
     if os.environ.get("IBETO_REGEN_GOLDEN"):
         gj2fa.write_text(json.dumps(golden2fa, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     assert json.loads(con2fa.execute("SELECT value FROM meta WHERE key='grounding'").fetchone()[0])["checks"] == ["aux3"]
@@ -592,7 +609,8 @@ def test_facts_style_needs_a_known_value():
 def test_aux_check_flags_only_haben_with_sein_only_verbs():
     """§25 v2 verdicts, §26 v3 words: flagged and corrected; everything uncertain is left alone; packs without the
     check unchanged; a pack naming a withdrawn check (v0, v1, v2) is refused."""
-    from ibeto.packs.lookup import aux_errors, check_lines, grounding
+    from ibeto.packs.lookup import aux_errors, check_lines, grounding, verdict_reply
+    from ibeto.packs.migrate import migrate
     fa = open_pack(str(GOLDEN_DIR / "pack_golden_v2f2aux3.sqlite"))
     f2 = open_pack(str(GOLDEN_DIR / "pack_golden_v2f2.sqlite"))
     assert aux_errors(fa, "Correct my sentence: Ich habe heute früh aufgewacht.") == [("aufwachen", "Ich bin heute früh aufgewacht")]
@@ -638,7 +656,7 @@ def test_aux_check_flags_only_haben_with_sein_only_verbs():
         ("rinnen or gerinnen", "Die Milch ist über Nacht geronnen")]
     assert "Checked by iBeto" not in grounding(f2, "Sie hatten schon gegangen.")
     flagged = [p for p in _golden_aux_prompts() if "Checked by iBeto" in grounding(fa, p)]
-    assert 12 <= len(flagged) <= 70, flagged
+    assert 12 <= len(flagged) <= 100, flagged      # 87 since §27 added S4's 19 and six end-mark prompts
     # set S3 code rules (§25.5) hold for v3, whose verdicts are v2's: 0/47 right items flagged, 24/30 wrong items
     # flagged and each verdict's sentence is the reference's
     s3 = {i["id"]: (i["group"], aux_errors(fa, i["prompt"]), i["ref"]) for i in S3_ITEMS}
@@ -665,6 +683,19 @@ def test_aux_check_flags_only_haben_with_sein_only_verbs():
             c.close()
             with pytest.raises(ValueError, match="withdrawn"):
                 check_lines(open_pack(str(dst)), "Sie hatten schon gegangen.")
+            with pytest.raises(ValueError, match="withdrawn"):
+                verdict_reply(open_pack(str(dst)), "Sie hatten schon gegangen.")
+        # v4 (§27): the reply is code-written; v3 packs (and packs without checks) never get one
+        dst4 = Path(d) / "v4.sqlite"
+        migrate(GOLDEN_DIR / "pack_golden_v2f2aux3.sqlite", dst4, 2, 2, "aux4")
+        a4 = open_pack(str(dst4))
+        assert verdict_reply(a4, "Is this correct? Wann hat sie nach Hause gekommen?") == (
+            "Not quite: kommen takes sein in the Perfekt, not haben.\nCorrect: Wann ist sie nach Hause gekommen?"
+            "\n\n(Checked by iBeto's language pack, not by the AI model.)")
+        assert verdict_reply(a4, "Die Milch hat über Nacht geronnen").count("rinnen or gerinnen takes sein") == 1
+        assert verdict_reply(a4, "Ich habe gestern gegangen. Er hat gestorben?").count("Not quite") == 2
+        assert verdict_reply(a4, "Ich habe ein Buch gekauft.") == "" == verdict_reply(fa, "Sie hatten schon gegangen.")
+        assert check_lines(a4, "Sie hatten schon gegangen.") == []
 
 
 def test_aux_word_lists_match_mobile_port():

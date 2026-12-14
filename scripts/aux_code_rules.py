@@ -4,6 +4,7 @@ prompt of a set and writes which items it fired on. No model, no judge.
     uv run python scripts/aux_code_rules.py --set scripts/dev_de_s3.json --pack PACK [--out .../code_rules.json]
         [--min-wrong 20]
     uv run python scripts/aux_code_rules.py --corpus ~/ibeto-data/sets/s4_corpus.json --pack PACK --min-wrong 0 ...
+    ... --pack AUX3_PACK --reply-pack AUX4_PACK     # + §27 V1: v4 replies exactly where v3 gives a verdict
 
 --corpus (set S4, §26): the MERLIN corpus file of make_dev_de_s4.py; its "right" sentences count as right items,
 "synth" as wrong, and "real" (learner errors, too few for a rate) are listed apart and enter neither rule.
@@ -13,6 +14,9 @@ comes with the number of sentences that could have produced one (Review 5 F3).
 - R1: the check fires on 0 of the items whose group is not "wrong" (a correct sentence: any verdict is false).
 - R2: it fires on >= --min-wrong of the "wrong" items, and every correction it writes equals the reference
   sentence (the first single-quoted sentence of the item's `ref`, final punctuation ignored).
+--reply-pack (§27 V1): a pack with check aux4. Each item also records whether its verdict_reply is non-empty, holds
+the correction verbatim, and (where nothing fires) whether its grounding equals --pack's byte for byte; V1 holds
+when every item agrees.
 The check is the one the pack enables (lookup.check_lines refuses a withdrawn one). Exits 2 on an empty set or a
 pack without a check, 1 when a rule fails, 0 when both hold. (§24.5's code_rules.json was computed before this
 script existed; rerunning it with --set scripts/dev_de_s2.json on the v1 pack needs lookup.py at 963acee.)
@@ -29,7 +33,7 @@ import sys
 from pathlib import Path
 
 from ibeto.packs import lookup as L
-from ibeto.packs.lookup import aux_errors, check_lines, config, open_pack
+from ibeto.packs.lookup import aux_errors, check_lines, config, grounding, open_pack, verdict_reply
 
 
 def reference(ref: str) -> str:
@@ -46,7 +50,7 @@ def corpus_items(corpus: dict) -> list[dict]:
             + [{"id": x["id"], "group": "real", "prompt": x["text"], "good": x["good"]} for x in corpus["real"]])
 
 
-def score(items: list[dict], con) -> dict:
+def score(items: list[dict], con, reply_con=None) -> dict:
     out, reached = [], []
     real_clause_safe = L.clause_safe
 
@@ -61,9 +65,14 @@ def score(items: list[dict], con) -> dict:
             v = aux_errors(con, it["prompt"])
             corr = v[0][1].rstrip(".!?") if v else None
             good = it["good"].rstrip(".!?") if "good" in it else reference(it["ref"])
-            out.append({"id": it["id"], "group": it["group"], "subgroup": it.get("subgroup"), "fired": bool(v),
-                        "reached_clause_reader": bool(reached), "correction": corr,
-                        "correction_is_reference": bool(v) and corr == good})
+            row = {"id": it["id"], "group": it["group"], "subgroup": it.get("subgroup"), "fired": bool(v),
+                   "reached_clause_reader": bool(reached), "correction": corr,
+                   "correction_is_reference": bool(v) and corr == good}
+            if reply_con is not None:
+                rep = verdict_reply(reply_con, it["prompt"])
+                row["v1_same"] = (bool(rep) == bool(v) and all(f"Correct: {c}" in rep for _, c in v) and
+                                  (bool(v) or grounding(reply_con, it["prompt"]) == grounding(con, it["prompt"])))
+            out.append(row)
     finally:
         L.clause_safe = real_clause_safe
     return {"items": out}
@@ -77,6 +86,7 @@ def main() -> None:
     ap.add_argument("--pack", required=True)
     ap.add_argument("--out")
     ap.add_argument("--min-wrong", type=int, default=20)
+    ap.add_argument("--reply-pack", help="§27 V1: a pack with check aux4, compared item by item with --pack")
     a = ap.parse_args()
     path = Path(a.set or a.corpus).expanduser()
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -88,7 +98,13 @@ def main() -> None:
     if not items or not checks:
         print(f"refused: {len(items)} items, checks {checks}")
         sys.exit(2)
-    res = score(items, con)
+    reply_con = None
+    if a.reply_pack:
+        reply_con = open_pack(str(Path(a.reply_pack).expanduser()))
+        if "aux4" not in config(reply_con).get("checks", []):
+            print(f"refused: --reply-pack enables {config(reply_con).get('checks')}, not aux4")
+            sys.exit(2)
+    res = score(items, con, reply_con)
     rows = res["items"]
     right = [r for r in rows if r["group"] not in ("wrong", "real")]
     real = [r for r in rows if r["group"] == "real"]
@@ -108,6 +124,9 @@ def main() -> None:
                "R2_wrong_fired": r2, "R2_n": len(wrong), "R2_wrong_correction_is_reference": r2ref,
                "R2_min": a.min_wrong, "R2_pass": r2 >= a.min_wrong and r2ref == r2,
                "counts": dict(sorted(collections.Counter(f"{r['group']}/{r['fired']}" for r in rows).items())),
+               **({"V1_reply_pack_sha256": hashlib.sha256(Path(a.reply_pack).expanduser().read_bytes()).hexdigest(),
+                   "V1_same": sum(r["v1_same"] for r in rows), "V1_n": len(rows),
+                   "V1_pass": all(r["v1_same"] for r in rows)} if reply_con is not None else {}),
                **res}
     print(f"R1 fired on {r1}/{len(right)} right items: {'pass' if summary['R1_pass'] else 'FAIL'}")
     print(f"R2 fired on {r2}/{len(wrong)} wrong items, {r2ref}/{r2} corrections = reference: "
@@ -115,13 +134,16 @@ def main() -> None:
     print(f"clause reader reached by {summary['R1_right_reached_clause_reader']}/{len(right)} right and "
           f"{summary['R2_wrong_reached_clause_reader']}/{len(wrong)} wrong items; real: fired on "
           f"{summary['real_fired']}/{len(real)}")
+    if reply_con is not None:
+        print(f"V1 v4 reply agrees with v3 on {summary['V1_same']}/{len(rows)} items: "
+              f"{'pass' if summary['V1_pass'] else 'FAIL'}")
     for r in rows:
         if r["group"] == "real" or r["fired"] != (r["group"] == "wrong") or (r["fired"] and not r["correction_is_reference"]):
             print(f"  {r['group']}/{r['subgroup']} {r['id']}: fired={r['fired']} -> {r['correction']}")
     if a.out:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    sys.exit(0 if summary["R1_pass"] and summary["R2_pass"] else 1)
+    sys.exit(0 if summary["R1_pass"] and summary["R2_pass"] and summary.get("V1_pass", True) else 1)
 
 
 if __name__ == "__main__":

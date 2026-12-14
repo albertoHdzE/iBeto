@@ -218,8 +218,10 @@ FACTS_V2 = {"facts": 2, "note_k": 0}
 # fact block; the model only phrases them (§20a: with a correct written verdict Granite relays it 9-10/10, and
 # without one it neither accepts nor rejects sentences reliably). Opt-in per pack (migrate --checks aux3).
 # "aux3" is check v3 (§26); v0 "aux", v1 "aux1" and v2 "aux2" are withdrawn (CHECKS_WITHDRAWN) and refused when a
-# pack names them.
-CHECKS_AUX = {"checks": ["aux3"]}
+# pack names them. "aux4" (§27) gives the same verdicts, but the app writes the reply (verdict_reply) and the model
+# is not called for that message.
+CHECK_LINES, CHECK_REPLY = "aux3", "aux4"
+CHECKS_AUX = (CHECK_LINES, CHECK_REPLY)
 
 
 def grammar_key(grammar: str | None, name: str) -> str | None:
@@ -727,6 +729,11 @@ def participle_lemmas(con: sqlite3.Connection, t: str, last: bool, after_zu: boo
 
 
 def aux_errors(con: sqlite3.Connection, text: str) -> list[tuple[str, str]]:
+    """(verb, corrected segment) for each flagged segment: see _aux_errors."""
+    return [(verb, fixed) for verb, fixed, _ in _aux_errors(con, text)]
+
+
+def _aux_errors(con: sqlite3.Connection, text: str) -> list[tuple[str, str, str]]:
     """(verb, corrected segment) for each learner segment (verb: "rinnen or gerinnen" when the participle is of
     more than one sein-only verb, v3) that uses haben with a verb the pack says takes
     only sein ("Ich habe gestern geschlafen" is untouched; "Ich habe ... gegangen" -> "Ich bin ... gegangen").
@@ -762,7 +769,7 @@ def aux_errors(con: sqlite3.Connection, text: str) -> list[tuple[str, str]]:
         h = habs[0]
         sein = HABEN_TO_SEIN[h.lower()]
         fixed = re.sub(rf"\b{h}\b", sein[:1].upper() + sein[1:] if h[:1].isupper() else sein, seg.strip(), count=1)
-        out.append((verbs[0], fixed))
+        out.append((verbs[0], fixed, seg))
     return out
 
 
@@ -773,17 +780,47 @@ def _clause_prefixes(seg: str) -> list[str]:
     return [seg[:c] for c in cuts]
 
 
-def check_lines(con: sqlite3.Connection, text: str) -> list[str]:
-    """The verdict lines of the pack's enabled checks for `text` (empty when none applies)."""
+def active_checks(con: sqlite3.Connection) -> list[str]:
+    """The checks the pack enables; raises when one is withdrawn (a pack name always means one set of code)."""
     checks = config(con).get("checks", [])
     for c in checks:
         if c in CHECKS_WITHDRAWN:
             raise ValueError(f"pack enables withdrawn check {c!r}: {CHECKS_WITHDRAWN[c]}")
-    if CHECKS_AUX["checks"][0] not in checks:
+    return checks
+
+
+def check_lines(con: sqlite3.Connection, text: str) -> list[str]:
+    """The verdict lines of the pack's enabled checks for `text` (empty when none applies)."""
+    checks = active_checks(con)
+    if CHECK_LINES not in checks:
         return []
     lines = [f"Checked by iBeto: the sentence has an error. {verb} takes sein in the Perfekt, not haben. "
              f"Correct sentence: {fixed.rstrip('.!?')}." for verb, fixed in aux_errors(con, text)]
     return lines + [CHECK_TAIL] if lines else []
+
+
+VERDICT_FOOTER = "(Checked by iBeto's language pack, not by the AI model.)"
+
+
+def _end_mark(text: str, seg: str, fixed: str) -> str:
+    """The sentence mark to put after a corrected segment: none when it has one (a quoted sentence keeps its own),
+    else the . ! or ? that follows the segment in the learner's text, else '.'."""
+    if fixed[-1:] in ".!?":
+        return ""
+    at = text.find(seg)
+    m = re.match(r"\s*([.!?])", text[at + len(seg):]) if at >= 0 else None
+    return m.group(1) if m else "."
+
+
+def verdict_reply(con: sqlite3.Connection, text: str) -> str:
+    """Check v4 (§27): the whole reply to `text` when the pack's aux4 check flags it, written by code so the model
+    cannot reword the verdict or add a reason; '' when the check is not enabled or nothing is flagged."""
+    checks = active_checks(con)
+    if CHECK_REPLY not in checks:
+        return ""
+    blocks = [f"Not quite: {verb} takes sein in the Perfekt, not haben.\nCorrect: {fixed}{_end_mark(text, seg, fixed)}"
+              for verb, fixed, seg in _aux_errors(con, text)]
+    return "\n\n".join(blocks + [VERDICT_FOOTER]) if blocks else ""
 
 
 def grounding(con: sqlite3.Connection, text: str, words: list[str] | None = None) -> str:

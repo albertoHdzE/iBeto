@@ -25,9 +25,10 @@ import bench_correctness as B  # noqa: E402
 from ibeto.eval.audit import AuditError, load_json_strict, paired, question_scores  # noqa: E402
 
 EXPECT = {"v1": (1, False), "v2": (2, False), "oracle": (2, True), "v3": (3, False),   # retrieval, oracle
-          "f2": (2, False), "fa": (2, False), "a1": (2, False), "a2": (2, False), "a3": (2, False)}
-FACTS = {"f2": 2, "fa": 2, "a1": 2, "a2": 2, "a3": 2}       # facts style per condition (absent = 1); IMPLEMENTATION_REPORT §21
-CHECKS = {"fa": ["aux"], "a1": ["aux1"], "a2": ["aux2"], "a3": ["aux3"]}  # code verdicts per condition; §22-§26
+          "f2": (2, False), "fa": (2, False), "a1": (2, False), "a2": (2, False), "a3": (2, False),
+          "a4": (2, False)}
+FACTS = {"f2": 2, "fa": 2, "a1": 2, "a2": 2, "a3": 2, "a4": 2}       # facts style per condition (absent = 1); IMPLEMENTATION_REPORT §21
+CHECKS = {"fa": ["aux"], "a1": ["aux1"], "a2": ["aux2"], "a3": ["aux3"], "a4": ["aux4"]}  # code verdicts; §22-§27
 # the packs Stage B ran on (IMPLEMENTATION_REPORT §13 (a)): pack-de-v1 and its v2 migration
 PACK_SHA = {"v1": "0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594db2f",
             "v2": "275a33ca4d12c823a040896f4f5dd74076895ede77a334be6223843a3e339dd9",
@@ -42,10 +43,12 @@ PACK_SHA = {"v1": "0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594d
             # f2 + --checks aux2 (check v2, §25): ~/ibeto-data/packs/de.pack.v2f2aux2.sqlite
             "a2": "e6e329344ac6a00261126174c76ebdf0e77cb6b21066b57b31fbccb115c65dd3",
             # f2 + --checks aux3 (check v3, §26): ~/ibeto-data/packs/de.pack.v2f2aux3.sqlite
-            "a3": "46b9cec06fc66027a48cfcbe6b5a7c867d9f4feb3e368db6689710f8bc70d2a3"}
+            "a3": "46b9cec06fc66027a48cfcbe6b5a7c867d9f4feb3e368db6689710f8bc70d2a3",
+            # f2 + --checks aux4 (check v4, §27: the app writes the reply): ~/ibeto-data/packs/de.pack.v2f2aux4.sqlite
+            "a4": "72e1c549624a038807acf5aa24687ea2a8cd51ed3e1bf964e23651c3b83a52bc"}
 # bootstrap seed registered per set (default: §24's)
 BOOT_SEED = {"dev_de_s3": 20261212, "dev_de_s4": 20261213}
-CONTRASTS = [("v1", "v2"), ("v2", "oracle"), ("v1", "oracle"), ("v2", "v3"), ("v1", "v3"), ("v2", "f2"), ("f2", "fa"), ("f2", "a1"), ("f2", "a2"), ("f2", "a3"), ("a2", "a3")]
+CONTRASTS = [("v1", "v2"), ("v2", "oracle"), ("v1", "oracle"), ("v2", "v3"), ("v1", "v3"), ("v2", "f2"), ("f2", "fa"), ("f2", "a1"), ("f2", "a2"), ("f2", "a3"), ("a2", "a3"), ("a3", "a4"), ("a2", "a4")]
 WITH_VERDICT = {"PASS": 1, "FAIL": 0, "UNPARSED": 0}
 STRATA = {x["id"]: x.get("group") or x["stratum"] for x in B.WORD_ITEMS}   # sets S, S2: their groups (§22, §24)
 _WRITTEN = re.compile(r"\bVERDICT=(PASS|FAIL)\b")
