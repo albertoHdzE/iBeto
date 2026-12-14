@@ -1,0 +1,317 @@
+[
+ {
+  "k": 0,
+  "question": "Is this German sentence correct? Das Experiment hat endlich geglückt.",
+  "answer": "Not quite: glücken takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 1,
+  "question": "Is this German sentence correct? Im Team, in dem ich arbeite, gibt es Informatiker aus Deutschland, die für ein Projekt gekommen haben.",
+  "answer": "Ibeto: La phrase en allemand n'est pas correcte. Le verbe \"kommen\" doit prendre \"sein\" dans le passé composé, et non \"haben\". Voici la phrase corrigée : Im Team, in dem ich arbeite, gibt es Informatiker aus Deutschland, qui sont venus pour un projet."
+ },
+ {
+  "k": 2,
+  "question": "Is this German sentence correct? Danach haben wir bis früh zum Morgen in die Disko gegangen.",
+  "answer": "Not quite: gehen takes sein in the Perfekt, not haben. Write sind instead of haben.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 3,
+  "question": "Check my German: Ich habe an dieser Aufgabe fast verzweifelt.",
+  "answer": "Not quite: verzweifeln takes sein in the Perfekt, not haben. Write bin instead of habe.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 4,
+  "question": "Is this German sentence correct? Nach dem Essen und dem Trinken haben wir rausgegangen, weil wir das Feuerwerk ansehen mochten.",
+  "answer": "Not quite: rausgehen takes sein in the Perfekt, not haben. Write sind instead of haben.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 5,
+  "question": "Is this German sentence correct? Um 12 Uhr haben wir auf den Berg hochgegangen, wo wir das Feuerwerk richtig gut sehen konnten.",
+  "answer": "Not quite: hochgehen takes sein in the Perfekt, not haben. Write sind instead of haben.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 6,
+  "question": "Is this German sentence correct? Um 12 Uhr haben wir auf den Berg hochgegangen, wo wir das Feuerwerk richtig gut sehen konnten.",
+  "answer": "I'm sorry, but there is an error in the German sentence you provided. The verb \"hochgehen\" should be conjugated with \"sein\" as its auxiliary verb in the Perfekt tense, not \"haben\". Here's the corrected version:\n\nUm 12 Uhr waren wir auf den Berg gegangen, wo wir das Feuerwerk richtig gut gesehen haben.\n\nIn this sentence:\n- \"um 12 Uhr\" means \"at 12 o'clock\"\n- \"waren\" is the past tense of \"sein\", conjugated for \"wir\" (we)\n- \"auf den Berg\" means \"to the mountain\"\n- \"gegangen\" is the past participle of \"hochgehen\", which fits with \"sein\"\n- \"das Feuer"
+ },
+ {
+  "k": 7,
+  "question": "Correct my sentence: Ich habe ganz nach dem Neujahr ins Bett gegangen.",
+  "answer": "Not quite: gehen takes sein in the Perfekt, not haben. Write bin instead of habe.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 8,
+  "question": "Is this German sentence correct? Ich habe an Silvester in meine Heimat gegangen.",
+  "answer": "Not quite: gehen takes sein in the Perfekt, not haben. Write bin instead of habe.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 9,
+  "question": "Check my German: Wir haben aus verschiedenen Kulturen nach Deutschland gekommen.",
+  "answer": "Ibeto, your German is almost perfect! The only error in the sentence \"Wir haben aus verschiedenen Kulturen nach Deutschland gekommen\" is that you should use **sein** instead of **haben** for this verb (kommen). Here's the corrected version:\n\n**Wir sind aus verschiedenen Kulturen nach Deutschland gekommen.**\n\nGreat job! Keep practicing, and you'll master German in no time."
+ },
+ {
+  "k": 10,
+  "question": "Check my German: Die Buchstaben haben mir vor den Augen verschwommen.",
+  "answer": "Not quite: verschwimmen takes sein in the Perfekt, not haben. Write sind instead of haben.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 11,
+  "question": "Correct my sentence: Dann haben wir nach Hause gegangen.",
+  "answer": "Dann sind wir nach Hause gegangen."
+ },
+ {
+  "k": 12,
+  "question": "Correct my sentence: Maria hat ruhig geblieben.",
+  "answer": "Maria hat ruhig geblieben. Your sentence is actually correct! \"Geblieben\" is indeed the past participle of \"bleiben,\" which means \"to remain\" or \"to stay.\" Well done!"
+ },
+ {
+  "k": 13,
+  "question": "Correct my sentence: Mein Vater hat total ausgeflippt.",
+  "answer": "Not quite: ausflippen takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 14,
+  "question": "Is this German sentence correct? Danach haben wir bis früh zum Morgen in die Disko gegangen.",
+  "answer": "I'm sorry, but there is an error in that German sentence. The verb \"gehen\" should take the auxiliary verb \"sein\" (to be) in the Perfekt tense, not \"haben\". Here's the corrected version:\n\nDanach sind wir bis früh zum Morgen in die Disko gegangen.\n\nSo the correct sentence is: Danach sind wir bis früh zum Morgen in die Disko gegangen."
+ },
+ {
+  "k": 15,
+  "question": "Correct my sentence: Dann haben wir nach Hause gegangen.",
+  "answer": "Dann sind wir nach Hause gegangen."
+ },
+ {
+  "k": 16,
+  "question": "Is this German sentence correct? Wir haben mit Freunden und Kollegen an den See geradelt.",
+  "answer": "Not quite: radeln takes sein in the Perfekt, not haben. Write sind instead of haben.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 17,
+  "question": "Is this German sentence correct? Der alte Fernseher hat implodiert.",
+  "answer": "Not quite: implodieren takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 18,
+  "question": "Check my German: Juni geblieben habe.",
+  "answer": "Ibeto says: The sentence has an error. In German, \"bleiben\" takes \"sein\" in the Perfekt tense, not \"haben\". The correct sentence is: \"Juni geblieben bin.\""
+ },
+ {
+  "k": 19,
+  "question": "Check my German: Juni geblieben habe.",
+  "answer": "Not quite: bleiben takes sein in the Perfekt, not haben. Write bin instead of habe.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 20,
+  "question": "Check my German: Wir haben aus verschiedenen Kulturen nach Deutschland gekommen.",
+  "answer": "Not quite: kommen takes sein in the Perfekt, not haben. Write sind instead of haben.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 21,
+  "question": "Check my German: Das hat mir völlig entgangen.",
+  "answer": "Not quite: entgehen takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 22,
+  "question": "Is this German sentence correct? Überall hat frisches Gras gesprossen.",
+  "answer": "Not quite: sprießen takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 23,
+  "question": "Check my German: Deutsch hat schon lange eine internationale Sprache geworden.",
+  "answer": "Deutsch ist schon lange eine internationale Sprache geworden. Your sentence is almost perfect! The only correction needed is to use \"geworden\" instead of \"geworden.\" Keep up the good work with your German studies!"
+ },
+ {
+  "k": 24,
+  "question": "Check my German: Jetzt wohnt mein Vater in Frankreich, meine Mutter hat leider gestorben.",
+  "answer": "Not quite: sterben takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 25,
+  "question": "Correct my sentence: Wir haben durch den Bach gewatet.",
+  "answer": "Not quite: waten takes sein in the Perfekt, not haben. Write sind instead of haben.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 26,
+  "question": "Check my German: Regenwasser hat durch die Decke gesickert.",
+  "answer": "Not quite: sickern takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 27,
+  "question": "Check my German: Wann hat sie nach Hause gekommen?",
+  "answer": "Wunderbar! Your sentence is almost perfect, but there's a small mistake in verb conjugation. The correct form should be:\n\n\"Wann ist sie nach Hause gekommen?\"\n\nIn this sentence, \"ist\" (is) is the appropriate auxiliary verb for the Perfekt tense with \"gekommen\" (the past participle of kommen). So, you've got it mostly right! Keep up the good work."
+ },
+ {
+  "k": 28,
+  "question": "Is this German sentence correct? Die Tomaten haben in diesem Sommer prächtig gediehen.",
+  "answer": "Not quite: gedeihen takes sein in the Perfekt, not haben. Write sind instead of haben.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 29,
+  "question": "Check my German: Wann hat sie nach Hause gekommen?",
+  "answer": "Not quite: kommen takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 30,
+  "question": "Is this German sentence correct? Unser Verein hat in die zweite Liga abgestiegen.",
+  "answer": "Not quite: absteigen takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 31,
+  "question": "Check my German: Das Wasser hat nicht richtig abgeflossen.",
+  "answer": "Not quite: abfließen takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 32,
+  "question": "Is this German sentence correct? Der Unterricht hat heute wegen des Schnees ausgefallen.",
+  "answer": "Not quite: ausfallen takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 33,
+  "question": "Correct my sentence: Sie hat vor Angst erstarrt.",
+  "answer": "Not quite: erstarren takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 34,
+  "question": "Correct my sentence: Unser Nachbar hat im Alter von 90 Jahren verstorben.",
+  "answer": "Not quite: versterben takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 35,
+  "question": "Is this German sentence correct? Ich habe an Silvester in meine Heimat gegangen.",
+  "answer": "No, this German sentence is incorrect. The verb \"gehen\" should take the auxiliary verb \"sein\" in the Perfekt tense, not \"haben\". Here's the corrected sentence:\n\nIch bin an Silvester in meine Heimat gegangen."
+ },
+ {
+  "k": 36,
+  "question": "Is this German sentence correct? Später haben wir ins Kino gegangen, dann nach Hause zurück.",
+  "answer": "Not quite: gehen takes sein in the Perfekt, not haben. Write sind instead of haben.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 37,
+  "question": "Is this German sentence correct? Danach haben wir bis früh zum Morgen in die Disko gegangen.",
+  "answer": "No, this German sentence is incorrect. The verb \"gehen\" takes \"sein\" in the Perfekt tense, not \"haben\". Here's the corrected version:\n\nDanach sind wir bis früh zum Morgen in die Disko gegangen.\n\nSo, you're saying that after that (Danach), we were until early morning at the Disco (Morgen in der Disko) last night."
+ },
+ {
+  "k": 38,
+  "question": "Correct my sentence: Ich habe ganz nach dem Neujahr ins Bett gegangen.",
+  "answer": "Your sentence has an error. The correct form should be:\n\nIch bin ganz nach dem Neujahr ins Bett gegangen.\n\nIn this sentence, \"ich\" (I) is the subject and requires the auxiliary verb \"sein\" in the Perfekt tense. Therefore, you should say \"bin\" instead of \"habe\"."
+ },
+ {
+  "k": 39,
+  "question": "Check my German: Das alte Haus hat im Sturm zusammengestürzt.",
+  "answer": "Not quite: zusammenstürzen takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 40,
+  "question": "Correct my sentence: Meine Tante hat nach Santiago gepilgert.",
+  "answer": "Not quite: pilgern takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 41,
+  "question": "Is this German sentence correct? Die Farbe hat von der Wand abgeblättert.",
+  "answer": "Not quite: abblättern takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 42,
+  "question": "Correct my sentence: 10 habe ich sehr aufmerksam geworden.",
+  "answer": "Not quite: werden takes sein in the Perfekt, not haben. Write bin instead of habe.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 43,
+  "question": "Is this German sentence correct? Um 12 Uhr haben wir auf den Berg hochgegangen, wo wir das Feuerwerk richtig gut sehen konnten.",
+  "answer": "Ibeto: La phrase en allemand n'est pas correcte. Le verbe \"hochgehen\" prend le participe passé avec \"sein\", non \"haben\". Voici la phrase corrigée : \"Um 12 Uhr haben wir auf den Berg hochgegangen, où nous avons vu le feu d'artifice très bien.\""
+ },
+ {
+  "k": 44,
+  "question": "Correct my sentence: Wann hat das Baby eingeschlummert?",
+  "answer": "Not quite: einschlummern takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 45,
+  "question": "Is this German sentence correct? Frühling hat gekommen.",
+  "answer": "Not quite: kommen takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 46,
+  "question": "Check my German: Wohin habt ihr im Urlaub gejettet?",
+  "answer": "Not quite: jetten takes sein in the Perfekt, not haben. Write seid instead of habt.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 47,
+  "question": "Correct my sentence: Dann haben wir nach Hause gegangen.",
+  "answer": "Not quite: gehen takes sein in the Perfekt, not haben. Write sind instead of haben.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 48,
+  "question": "Check my German: Wann hat sie nach Hause gekommen?",
+  "answer": "Wunderbar! Your sentence is almost perfect, but there's a small mistake in the verb conjugation. The correct form should be:\n\n\"Wann ist sie nach Hause gekommen?\"\n\nIn this sentence, \"ist\" is used instead of \"hat\" because \"sie\" (she) is the subject and requires the third person singular form of the auxiliary verb \"sein\" (to be). So, the corrected sentence is grammatically accurate. Keep up the good work!"
+ },
+ {
+  "k": 49,
+  "question": "Correct my sentence: Ich habe nach Deutschland gegangen, weil ich meine Sprachkenntnisse komplettieren möchte.",
+  "answer": "Not quite: gehen takes sein in the Perfekt, not haben. Write bin instead of habe.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 50,
+  "question": "Correct my sentence: Die Katze hat hinter mir hergelaufen.",
+  "answer": "Not quite: herlaufen takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 51,
+  "question": "Check my German: Wir haben aus verschiedenen Kulturen nach Deutschland gekommen.",
+  "answer": "Ibeto here! Your sentence is almost perfect, but there's a small mistake in verb usage. The correct sentence should be:\n\nWir sind aus verschiedenen Kulturen nach Deutschland gekommen.\n\nIn this case, \"kommen\" takes the auxiliary verb \"sein\" (to be) in the Perfekt tense, not \"haben.\" Great job!"
+ },
+ {
+  "k": 52,
+  "question": "Correct my sentence: Maria hat ruhig geblieben.",
+  "answer": "Maria hat ruhig geblieben est une phrase correcte en allemand. Bien joué !"
+ },
+ {
+  "k": 53,
+  "question": "Correct my sentence: Mein Eltern haben zu uns gekommen.",
+  "answer": "I apologize for the mistake in your sentence. The correct form should be \"Mein Eltern sind zu uns gekommen.\" In this case, you use \"sein\" as the auxiliary verb with \"kommen,\" not \"haben.\""
+ },
+ {
+  "k": 54,
+  "question": "Correct my sentence: Wann hat deine Frau mit dem Baby nach Hause zurückgekommen?",
+  "answer": "Not quite: zurückkommen takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 55,
+  "question": "Correct my sentence: Ich habe nach Deutschland gegangen, weil ich meine Sprachkenntnisse komplettieren möchte.",
+  "answer": "Your sentence has an error in verb usage for \"gehen\". The correct sentence should be:\n\n\"Ich bin nach Deutschland gegangen, weil ich meine Sprachkenntnisse komplettieren möchte.\""
+ },
+ {
+  "k": 56,
+  "question": "Correct my sentence: Maria hat ruhig geblieben.",
+  "answer": "Not quite: bleiben takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 57,
+  "question": "Check my German: Deutsch hat schon lange eine internationale Sprache geworden.",
+  "answer": "Not quite: werden takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 58,
+  "question": "Is this German sentence correct? Im Team, in dem ich arbeite, gibt es Informatiker aus Deutschland, die für ein Projekt gekommen haben.",
+  "answer": "Not quite: kommen takes sein in the Perfekt, not haben. Write sind instead of haben.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 59,
+  "question": "Is this German sentence correct? Nach dem Essen und dem Trinken haben wir rausgegangen, weil wir das Feuerwerk ansehen mochten.",
+  "answer": "Ibeto: La phrase allemande n'est pas correcte. La forme du verbe \"rausgehen\" devrait être au passé composé avec \"sein\" comme auxiliaire, et non en présent. Voici la phrase corrigée : \n\nNach dem Essen und dem Trinken sind wir rausgegangen, weil wir das Feuerwerk ansehen mochten.\n\nCela signifie que après le repas et le verre de boisson, nous sommes sortis parce que nous voulions regarder le feu d'artifice."
+ },
+ {
+  "k": 60,
+  "question": "Correct my sentence: Mein Eltern haben zu uns gekommen.",
+  "answer": "Not quite: kommen takes sein in the Perfekt, not haben. Write sind instead of haben.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 61,
+  "question": "Correct my sentence: Plötzlich hat Musik aus dem Fenster erklungen.",
+  "answer": "Not quite: erklingen takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ },
+ {
+  "k": 62,
+  "question": "Correct my sentence: Eine Maus hat über den Boden gehuscht.",
+  "answer": "Not quite: huschen takes sein in the Perfekt, not haben. Write ist instead of hat.\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; the rest of the sentence was not checked.)"
+ }
+]

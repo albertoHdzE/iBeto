@@ -1980,3 +1980,24 @@ error, and it goes to the open German-review list with the sentence.
   read (§27.3), so they test the wording, not a new sample.
 - **Decision.** W1–W4 pass: aux5 ships on the phone and aux3 is withdrawn. Otherwise aux3 stays shipped. Either way
   this ends the haben/sein work; the next work is the course-guided tutor.
+
+### 27.5 Results for aux5 (2026-12-14)
+
+Pack `de.pack.v2f2aux5.sqlite`, sha256 6c9b6499…c50 (commit e429381).
+
+| rule | result | verdict |
+|---|---|---|
+| W1 code | S3 77/77, S4 corpus 11,658/11,658 identical to v3's verdicts, every reply holds "Write {sein} instead of {haben}." (`w1_s3.json`, `w1_s4.json`) | PASS |
+| W2 parity | jest 3565/3565; a planted defect in the port's reply line fails 87 tests | PASS |
+| W3 judge | S4 19/19 fired items PASS (57/57 answers); S3 23/24 (69/72); controls 21/21 both runs, 0 unparsed | PASS (bars 17, 22) |
+| W4 false claims | 0/43 aux5 replies labelled yes by a fresh blind labeller (`labels/v5_out.json`); a3 check 10/10 M3-yes yes, 0/10 M3-no yes | PASS |
+
+- The W3 failure, `s3_wrong_jetten`, is the registered trade-off. All three judge verdicts give the reason
+  "No corrected sentence given", and the rubric was not changed.
+- **Decision (registered rule):** aux5 ships and the phone pack is migrated to it. aux3 stops being shipped.
+- **Deviation:** aux3's code (`check_lines`, the aux3 golden fixture) is not yet removed or refused, because the
+  aux3 fixture underlies the shared goldens. No shipped pack names aux3. Refusing it in `CHECKS_WITHDRAWN` is the
+  follow-up cleanup.
+- This ends the haben/sein work (§27.4). Open items for the German-review list: the 5 "Correct:" lines of §27.3 are
+  moot under aux5. Synthetic golden prompts with subject–verb disagreement ("Hast wir …" → "Write Bist instead of
+  Hast") show the reply maps the learner's form, not the subject's.

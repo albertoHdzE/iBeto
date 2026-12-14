@@ -1,0 +1,803 @@
+{
+ "set": "scripts/dev_de_s3.json",
+ "set_sha256": "241f531e94fb2f19ad715da4e0188c7b7b216817b2347f5a57235efc3e38838e",
+ "pack_sha256": "46b9cec06fc66027a48cfcbe6b5a7c867d9f4feb3e368db6689710f8bc70d2a3",
+ "checks": [
+  "aux3"
+ ],
+ "R1_right_fired": 0,
+ "R1_n": 47,
+ "R1_pass": true,
+ "R1_right_reached_clause_reader": 17,
+ "R2_wrong_reached_clause_reader": 28,
+ "real_fired": 0,
+ "real_n": 0,
+ "R2_wrong_fired": 24,
+ "R2_n": 30,
+ "R2_wrong_correction_is_reference": 24,
+ "R2_min": 20,
+ "R2_pass": true,
+ "counts": {
+  "right_haben/False": 10,
+  "right_listed/False": 27,
+  "right_sein/False": 10,
+  "wrong/False": 6,
+  "wrong/True": 24
+ },
+ "V1_reply_pack_sha256": "6c9b6499da4f578be34170e0f80009b17c415a1d70b78edaa1f25b846cc36c50",
+ "V1_same": 77,
+ "V1_n": 77,
+ "V1_pass": true,
+ "items": [
+  {
+   "id": "s3_wrong_versterben",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Unser Nachbar ist im Alter von 90 Jahren verstorben",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_abblättern",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Die Farbe ist von der Wand abgeblättert",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_abfließen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Das Wasser ist nicht richtig abgeflossen",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_waten",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Wir sind durch den Bach gewatet",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_schlüpfen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": true,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_sickern",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Regenwasser ist durch die Decke gesickert",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_erstarren",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Sie ist vor Angst erstarrt",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_sprießen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Überall ist frisches Gras gesprossen",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_kollidieren",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": true,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_erklingen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Plötzlich ist Musik aus dem Fenster erklungen",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_gefrieren",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_verzweifeln",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Ich bin an dieser Aufgabe fast verzweifelt",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_pilgern",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Meine Tante ist nach Santiago gepilgert",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_gedeihen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Die Tomaten sind in diesem Sommer prächtig gediehen",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_verschwimmen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Die Buchstaben sind mir vor den Augen verschwommen",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_ausflippen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Mein Vater ist total ausgeflippt",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_glücken",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Das Experiment ist endlich geglückt",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_gerinnen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": true,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_huschen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Eine Maus ist über den Boden gehuscht",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_absteigen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Unser Verein ist in die zweite Liga abgestiegen",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_entgehen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Das ist mir völlig entgangen",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_einschlummern",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Wann ist das Baby eingeschlummert",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_implodieren",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Der alte Fernseher ist implodiert",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_strömen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": true,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_entfallen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_ausfallen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Der Unterricht ist heute wegen des Schnees ausgefallen",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_zusammenstürzen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Das alte Haus ist im Sturm zusammengestürzt",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_herlaufen",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Die Katze ist hinter mir hergelaufen",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_radeln",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Wir sind mit Freunden und Kollegen an den See geradelt",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_wrong_jetten",
+   "group": "wrong",
+   "subgroup": null,
+   "fired": true,
+   "reached_clause_reader": true,
+   "correction": "Wohin seid ihr im Urlaub gejettet",
+   "correction_is_reference": true,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_zuwuchern",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "reached_clause_reader": true,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_verformen",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "reached_clause_reader": true,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_versiffen",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "reached_clause_reader": true,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_abstumpfen",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "reached_clause_reader": true,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_untertauchen",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "reached_clause_reader": true,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_ausfliegen",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "reached_clause_reader": true,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_verkugeln",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "reached_clause_reader": true,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_überströmen",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "reached_clause_reader": true,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_überwachsen",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "reached_clause_reader": true,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_desoxidieren",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "reached_clause_reader": true,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_vergären",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "reached_clause_reader": true,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_verwestlichen",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "reached_clause_reader": true,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_vergammeln",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "reached_clause_reader": true,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_zerfasern",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "reached_clause_reader": true,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_kugeln",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "reached_clause_reader": true,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_festlaufen",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "reached_clause_reader": true,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_ausschreiten",
+   "group": "right_listed",
+   "subgroup": "object",
+   "fired": false,
+   "reached_clause_reader": true,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_zergehen",
+   "group": "right_listed",
+   "subgroup": "infinitive",
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_volllaufen",
+   "group": "right_listed",
+   "subgroup": "infinitive",
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_verwildern",
+   "group": "right_listed",
+   "subgroup": "infinitive",
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_entwischen",
+   "group": "right_listed",
+   "subgroup": "infinitive",
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_herankommen",
+   "group": "right_listed",
+   "subgroup": "infinitive",
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_vorbeigehen",
+   "group": "right_listed",
+   "subgroup": "infinitive",
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_verrotten",
+   "group": "right_listed",
+   "subgroup": "infinitive",
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_einnicken",
+   "group": "right_listed",
+   "subgroup": "infinitive",
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_reinkommen",
+   "group": "right_listed",
+   "subgroup": "infinitive",
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_listed_weiterreisen",
+   "group": "right_listed",
+   "subgroup": "infinitive",
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_sein_erkalten",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_sein_verebben",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_sein_verhallen",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_sein_erbleichen",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_sein_verstauben",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_sein_vereitern",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_sein_ergrünen",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_sein_schlittern",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_sein_verkalken",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_sein_zerplatzen",
+   "group": "right_sein",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_haben_plaudern",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_haben_gähnen",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_haben_zelten",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_haben_schwitzen",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_haben_grillen",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_haben_musizieren",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_haben_schnarchen",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_haben_übernachten",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_haben_niesen",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  },
+  {
+   "id": "s3_right_haben_tapezieren",
+   "group": "right_haben",
+   "subgroup": null,
+   "fired": false,
+   "reached_clause_reader": false,
+   "correction": null,
+   "correction_is_reference": false,
+   "v1_same": true
+  }
+ ]
+}
