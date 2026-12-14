@@ -2080,3 +2080,21 @@ retrieval for free chat.
 - **Not measured:** whether the routed notes improve the answers. Seen in the desktop grounding: "How do modal verbs
   work?" now gets two sections from the Modalverben note, with Kapitel 4 named. The §28 measurement (a lesson/topic
   question set with references from the notes; routed vs unrouted) decides this.
+
+### 28.3 Second phone test: the model copies code-written lines (2026-12-14)
+
+- **What the screenshots showed:** after the first pointer line, Granite wrote its own "From the course:" lines with
+  chapters that do not exist:
+  - "Kapitel 2: Die Familie teaches this (Das Perfekt)";
+  - "Kapitel 1: Die Grundlagen … (Die Artikel)" under the "Haus" question, which has no pointer;
+  - "Kapitel 3: Die Schule … (Der Akkusativ)" inside Kapitel 2, where code gives no pointer.
+- **Cause:** the app sent its own lines to the model as part of the chat history.
+- **Fix:**
+  - `ChatMessage` gains `aside` (a code line shown under a reply: the pointer, the check's footer) and `code` (an
+    app message: quiz, lesson notices, quiz answers).
+  - `llm.modelHistory` sends neither to the model.
+  - `llm.withoutCodeLines` drops any "From the course:" or "(Checked by iBeto" line the model writes.
+  - Guarded in `__tests__/tutor.test.ts`. A planted defect (no filtering) fails it.
+- **Self-test:** the turn logic moved from `App.tsx` to `src/tutor.ts`, so the chat screen and the new on-device
+  self-test (`src/selftest.ts`, driven by `scripts/phone_selftest.sh`) run the same code. The phone checks can now
+  be run and read from the Mac, without the learner typing anything.

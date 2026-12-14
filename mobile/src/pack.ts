@@ -848,7 +848,7 @@ export function checkLines(db: Db, text: string): string[] {
   return lines.length ? [...lines, CHECK_TAIL] : [];
 }
 
-const VERDICT_FOOTER =
+export const VERDICT_FOOTER =
   "(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; " +
   'the rest of the sentence was not checked.)';
 

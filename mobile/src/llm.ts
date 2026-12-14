@@ -10,7 +10,19 @@ import {initLlama, type LlamaContext} from 'llama.rn';
 import {LESSON_PROMPT, REPLY_LANGUAGE_PROMPT, SYSTEM_PROMPT} from './generated/systemPrompt';
 import type {Download, ModelSpec} from './models';
 
-export type ChatMessage = {role: 'user' | 'assistant'; content: string};
+/** content: what the model said or the learner wrote. aside: a line written by code under it (the chapter
+ * pointer, the check's footer). code: the whole message is the app's (quiz, lesson notices). Neither an aside nor
+ * a code message is ever sent to the model (modelHistory). */
+export type ChatMessage = {role: 'user' | 'assistant'; content: string; aside?: string; code?: boolean};
+
+/** What the model sees of the conversation: no app-written message, no aside. */
+export const modelHistory = (h: ChatMessage[]) =>
+  h.filter(m => !m.code).map(({role, content}) => ({role, content}));
+
+// Lines only code may write (§28.3: the model copied the pointer and invented chapters): dropped from its reply.
+const CODE_ONLY = /^\s*(From the course:|\(Checked by iBeto)/u;
+export const withoutCodeLines = (t: string) =>
+  t.split('\n').filter(l => !CODE_ONLY.test(l)).join('\n').trim();
 
 const MODEL_DIR = `${FS.DocumentDirectoryPath}/models`;
 export const modelPath = (m: ModelSpec) => `${MODEL_DIR}/${m.file}`;
@@ -93,7 +105,7 @@ export async function reply(
   const system = [SYSTEM_PROMPT, setup, facts].filter(Boolean).join('\n\n');
   const res = await ctx.completion(
     {
-      messages: [{role: 'system', content: system}, ...history],
+      messages: [{role: 'system', content: system}, ...modelHistory(history)],
       jinja: true,
       enable_thinking: false,
       reasoning_format: 'auto', // any stray reasoning goes to reasoning_content, not the reply
@@ -106,7 +118,7 @@ export async function reply(
     },
   );
   return {
-    text: (res.content ?? res.text).trim(),
+    text: withoutCodeLines(res.content ?? res.text),
     stats: {
       tokensPerSecond: res.timings?.predicted_per_second ?? 0,
       tokens: res.timings?.predicted_n ?? 0,

@@ -25,28 +25,21 @@ import {
   credits,
   enabledChecks,
   factsStyle,
-  grounding,
-  lessonContext,
-  coursePointer,
-  quizCheck,
-  quizItems,
   retrieval,
   units,
   unitNotes,
   unitVocab,
-  verdictReply,
   type Db,
-  type QuizVerdict,
   type Unit,
 } from './src/pack';
 import {DEFAULT_SETTINGS, loadSettings, REPLY_LANGUAGES, saveSettings, type Settings} from './src/settings';
 import {openInstalledPack, PACK_DIR} from './src/packStore';
+import {lessonLeft, lessonStarted, quizStart, quizStop, turn, type Quiz} from './src/tutor';
+import {pendingSelftest, runSelftest} from './src/selftest';
 import {
   download,
   isDownloaded,
   load,
-  reply,
-  tutorSetup,
   type ChatMessage,
   type ReplyStats,
 } from './src/llm';
@@ -61,24 +54,6 @@ type Phase =
 
 const MODEL = DEFAULT_MODEL;
 
-type Quiz = {queue: [string, string[]][]; asked: [string, string[]] | null; right: number; done: number};
-
-/** The quiz's words to the learner, written by code: the verdict is quizCheck's, the answer the course's. */
-const QUIZ_SAYS: Record<QuizVerdict, (t: string) => string> = {
-  right: t => `Right! ${t}`,
-  case: t => `Right, but mind the capital letters: ${t}`,
-  article: t => `Almost: German nouns go with their article: ${t}`,
-  wrong: t => `Not quite. The course says: ${t}`,
-};
-const quizAsk = (q: [string, string[]]) => `How do you say "${q[0]}" in German?`;
-function shuffled<T>(xs: T[]): T[] {
-  const a = [...xs];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
 const GB = (b: number) => (b / 1e9).toFixed(2);
 
 export default function App() {
@@ -120,27 +95,26 @@ function Tutor() {
     updateSettings({...settings, unit: u.id});
     setQuiz(null);
     setShowCourse(false);
-    setMessages(m => [...m, {role: 'assistant', content:
-      `Lesson: ${u.title}. Ask me anything about this chapter, or tap Quiz to practise its words.`}]);
+    setMessages(m => [...m, lessonStarted(u)]);
   };
   const leaveLesson = () => {
     updateSettings({...settings, unit: null});
     setQuiz(null);
     if (unit) {
-      setMessages(m => [...m, {role: 'assistant', content: `You left ${unit.title}. Open Course to pick a chapter.`}]);
+      setMessages(m => [...m, lessonLeft(unit)]);
     }
   };
   const startQuiz = () => {
     if (!pack || !unit) {
       return;
     }
-    const [first, ...rest] = shuffled(quizItems(pack, unit.id));
-    setQuiz({queue: rest, asked: first, right: 0, done: 0});
-    setMessages(m => [...m, {role: 'assistant', content: `Quiz on ${unit.title}. ${quizAsk(first)}`}]);
+    const q = quizStart(pack, unit);
+    setQuiz(q.quiz);
+    setMessages(m => [...m, q.message]);
   };
   const stopQuiz = () => {
     if (quiz) {
-      setMessages(m => [...m, {role: 'assistant', content: `Quiz over: ${quiz.right} of ${quiz.done} right.`}]);
+      setMessages(m => [...m, quizStop(quiz)]);
     }
     setQuiz(null);
   };
@@ -197,41 +171,45 @@ function Tutor() {
     if (!text || !ctx.current || streaming !== null) {
       return;
     }
-    const history: ChatMessage[] = [...messages, {role: 'user', content: text}];
-    setMessages(history);
+    setMessages([...messages, {role: 'user', content: text}]);
     setDraft('');
-    // a question during the quiz goes to the tutor; the quiz word stays open
-    if (quiz?.asked && !text.endsWith('?')) {
-      // the quiz is code: checked against the course's own list, the model is not called
-      const v = quizCheck(quiz.asked[1], text);
-      const ok = v === 'right' || v === 'case';
-      const [next, ...rest] = quiz.queue;
-      const said = QUIZ_SAYS[v](quiz.asked[1].join(' / '));
-      setQuiz({queue: rest, asked: next ?? null, right: quiz.right + (ok ? 1 : 0), done: quiz.done + 1});
-      setMessages([...history, {role: 'assistant', content: next ? `${said}\n\n${quizAsk(next)}` : `${said}\n\nThat was the last word.`}]);
-      return;
-    }
     setStreaming('');
     try {
-      // check aux5 (§27.4): a flagged sentence gets the pack's own reply; the model is not called
-      const fixed = pack ? verdictReply(pack, text) : '';
-      if (fixed) {
-        setMessages([...history, {role: 'assistant', content: fixed}]);
-        return;
+      const r = await turn(ctx.current, pack, settings.language, unit, quiz, messages, text, setStreaming);
+      setMessages(r.messages);
+      setQuiz(r.quiz);
+      if (r.stats) {
+        setStats(r.stats);
       }
-      const facts = pack ? grounding(pack, text, unit?.id ?? null) : '';
-      const lesson = pack && unit ? lessonContext(pack, unit.id) : null;
-      const out = await reply(ctx.current, history, setStreaming, facts, tutorSetup(settings.language, lesson));
-      // §28.2: the chapter that teaches the topic the learner named, written by code
-      const pointer = pack ? coursePointer(pack, text, unit?.id ?? null) : '';
-      setMessages([...history, {role: 'assistant', content: pointer ? `${out.text}\n\n${pointer}` : out.text}]);
-      setStats(out.stats);
     } catch (e) {
-      setMessages([...history, {role: 'assistant', content: `⚠️ ${String(e)}`}]);
+      setMessages(m => [...m, {role: 'assistant', content: `⚠️ ${String(e)}`}]);
     } finally {
       setStreaming(null);
     }
   };
+
+  // on-device self-test (src/selftest.ts): runs once when the Mac has copied a script in
+  const [selftest, setSelftest] = useState<string | null>(null);
+  useEffect(() => {
+    if (phase.kind !== 'ready' || !ctx.current || !pack) {
+      return; // waits for the pack too: the script is consumed on read
+    }
+    pendingSelftest().then(async script => {
+      if (!script || !ctx.current) {
+        return;
+      }
+      setSelftest(`Self-test "${script.name}" starting…`);
+      try {
+        await runSelftest(ctx.current, pack, script, (done, total, m) => {
+          setMessages(m);
+          setSelftest(`Self-test "${script.name}": ${done}/${total}`);
+        });
+        setSelftest(`Self-test "${script.name}" done`);
+      } catch (e) {
+        setSelftest(`Self-test failed: ${String(e)}`);
+      }
+    });
+  }, [phase.kind, pack]);
 
   const stop = () => ctx.current?.stopCompletion();
 
@@ -277,6 +255,7 @@ function Tutor() {
           </Pressable>
         )}
       </View>
+      {selftest && <Text style={s.hint}>{selftest}</Text>}
       {unit && (
         <View style={s.lessonBar}>
           <Text style={s.lessonTitle} numberOfLines={1}>
@@ -315,6 +294,7 @@ function Tutor() {
         renderItem={({item}) => (
           <View style={[s.bubble, item.role === 'user' ? s.user : s.bot]}>
             <Text style={s.msg}>{item.content}</Text>
+            {item.aside ? <Text style={s.aside}>{item.aside}</Text> : null}
           </View>
         )}
       />
@@ -535,6 +515,7 @@ const s = StyleSheet.create({
   user: {alignSelf: 'flex-end', backgroundColor: '#d7eaff'},
   bot: {alignSelf: 'flex-start', backgroundColor: '#ececec'},
   msg: {fontSize: 16, lineHeight: 22},
+  aside: {fontSize: 13, lineHeight: 18, color: '#555', marginTop: 8, fontStyle: 'italic'},
   inputRow: {flexDirection: 'row', padding: 8, alignItems: 'flex-end'},
   input: {
     flex: 1,
