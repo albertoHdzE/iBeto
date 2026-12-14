@@ -2098,3 +2098,28 @@ retrieval for free chat.
 - **Self-test:** the turn logic moved from `App.tsx` to `src/tutor.ts`, so the chat screen and the new on-device
   self-test (`src/selftest.ts`, driven by `scripts/phone_selftest.sh`) run the same code. The phone checks can now
   be run and read from the Mac, without the learner typing anything.
+
+### 28.4 First on-device self-test (2026-12-14, script scripts/phone/course_v1.json, 23 steps, 316 s)
+
+Transcript: `docs/research/data/stage28/selftest_course_v1.json` (pack sha 2eb6c07b…, build de718f5).
+
+- **Code parts, all as designed:**
+  - Pointers appear exactly where code should put them: free chat modal, dative, Perfekt and Akkusativ; dative
+    inside Kapitel 2.
+  - No pointer where none is due: Akkusativ inside Kapitel 2, "Das ist perfekt.", "Haus".
+  - 0 of 12 model replies contain a "From the course:" line (§28.3 fix).
+  - Quiz verdicts right/article/right. Haben/sein verdict as before. Replies are in Spanish when Spanish is set.
+- **Model content, read by the author (not judged, not a rate):** 4 of 12 replies have no error I found ("Das ist
+  perfekt", dative in the lesson, "Ich sehe den Professor", the Spanish book reply). The others contain false
+  grammar, even with the right note in the prompt:
+  - Perfekt: "past participle = stem + -en for most verbs", and "sein for perception and psychological states".
+  - Akkusativ (in German): the examples "Ich helfe meinem Bruder" and "Sie spricht mit ihrem Freund" are dative, and
+    "Ich schaue dir an" is wrong.
+  - Accusative inside Kapitel 2: "die for feminine and neuter", "eine for neuter". The chapter's note with the article
+    table was in the prompt (1,122 chars).
+  - "Why?" after the code verdict: "sehen, hören, wissen take sein".
+  - Smaller slips: "ein Brief" (accusative), "das Essen proben", modal list mixing conjugated forms.
+- **Reading:** routing gets the right course material to the model, but Granite 4.0 H Micro does not reliably turn
+  a grammar note into correct statements. Next options: show the course's own text for topic questions (code, as
+  for the quiz and the check), a stronger model under 3 GB on the same script, or fine-tuning aimed at "answer from
+  the note". The self-test makes the model comparison cheap to run on the phone itself.
