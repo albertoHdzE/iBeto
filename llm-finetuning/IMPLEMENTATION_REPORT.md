@@ -2001,3 +2001,30 @@ Pack `de.pack.v2f2aux5.sqlite`, sha256 6c9b6499…c50 (commit e429381).
 - This ends the haben/sein work (§27.4). Open items for the German-review list: the 5 "Correct:" lines of §27.3 are
   moot under aux5. Synthetic golden prompts with subject–verb disagreement ("Hast wir …" → "Write Bist instead of
   Hast") show the reply maps the learner's form, not the subject's.
+
+## 28. Course tutor v0 (2026-12-14, commit e48a6da): design, not yet measured
+
+The goal stated by the user: a local guide to the open course, where the model teaches and answers from the course
+material on the phone. The pack has held the course since the start: 10 *Deutsch im Blick* chapters (1,843
+vocabulary rows) and 85 *Grimm Grammar* notes, 95 of them linked to chapters. Until now it was used only as
+retrieval for free chat.
+
+- **Course screen:** chapters, then each chapter's words by topic and its grammar notes (each linked to its source page).
+- **Vocabulary quiz, done by code:** `lookup.quiz_items` gives the chapter's glosses, with every target the course
+  gives for the same gloss (bracket text and punctuation aside). Items with "/" or "…" are left out (115 of 1,843).
+  `quiz_check` answers right, case (only capital letters differ), article (no article) or wrong. The model is not
+  called. The same design as §27: what code can decide, code says.
+- **Lesson chat:** the model gets `lesson_context` (chapter, level, course, grammar topics) through
+  `prompts/lesson.md`, and grounding with `unit=`. Grammar notes come only from that chapter's linked notes, up to 2,
+  even when no word fact matched. Facts style 2 sent no notes (`note_k` 0, §21). In lesson chat they come back,
+  restricted to the chapter. This choice is not measured yet: §21 found that notes taken out cost preposition-case
+  questions (0.604 → 0.250), and that an unrelated note caused a wrong answer.
+- **Reply language:** a setting, English by default, applied through `prompts/reply_language.md`. The assistant
+  prompt's rule defers to it. Seen on the phone (2026-12-14, aux3 build): two replies came back in Italian to German
+  and English messages. This change alters the app system prompt (its sha), so later bench runs with `--system app`
+  are not comparable byte for byte with earlier ones.
+- **Parity:** `pack_golden_course.json` holds 10 chapters, 7,874 quiz checks and 100 lesson groundings, replayed by
+  jest. Planted defects fail it (chapter filter removed: 43 failures; checker broken: 1 test covering all checks).
+- **Next (to register before running):** a lesson-question set written from the chapter notes, with references from
+  the notes. Lesson chat vs free chat on the same questions. A reply-language rule (share of replies in the set
+  language when the learner writes German). This is the measurement that step 3 (fine-tuning) would target.
