@@ -142,6 +142,16 @@ CREATE TABLE IF NOT EXISTS step (
   required INTEGER NOT NULL
 );
 
+-- Saved progress from a build that keyed finished steps by position: the step key (activity or note id) that
+-- was at that position in that build, so the app can move such progress onto step keys.
+CREATE TABLE IF NOT EXISTS step_legacy (
+  unit_id TEXT NOT NULL,
+  build TEXT NOT NULL,             -- e.g. "build 4 (cc94c82)"
+  ord INTEGER NOT NULL,            -- the step's position in that build
+  step_key TEXT NOT NULL,          -- activity_id or note_id of a step in this pack
+  PRIMARY KEY (unit_id, ord)
+);
+
 -- Old lesson IDs that now live inside a chapter (the French pilot's fi-01..fi-03 = chapter 1 topics).
 CREATE TABLE IF NOT EXISTS unit_alias (
   alias TEXT PRIMARY KEY,

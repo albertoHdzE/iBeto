@@ -69,3 +69,21 @@ class LessonPath:
                              [(nid, i, h, b) for i, (h, b) in enumerate(sections)])
         self.con.execute("INSERT INTO unit_note VALUES (?,?)", (unit, nid))
         self.step(unit, "reading", note=nid)
+
+
+LEGACY = Path(__file__).with_name("data") / "step_legacy.json"
+
+
+def add_step_legacy(con: sqlite3.Connection, course: str) -> int:
+    """The step positions of the last build that keyed progress by position (data/step_legacy.json) for
+    `course`, as step_legacy rows. Every legacy step must still be a step of the same chapter in this pack: a
+    removed step would silently lose the learner's progress, so it raises instead."""
+    data = json.loads(LEGACY.read_text(encoding="utf-8"))
+    keys = {(u, k) for u, k in con.execute("SELECT unit_id, coalesce(activity_id, note_id) FROM step")}
+    rows = [(unit, data["build"], ord_, key) for unit, steps in data.get(course, {}).items()
+            for ord_, key in enumerate(steps)]
+    if gone := [(u, k) for u, _, _, k in rows if (u, k) not in keys]:
+        raise ValueError(f"{course}: steps of {data['build']} missing from this pack: {gone[:5]}")
+    con.executemany("INSERT INTO step_legacy VALUES (?,?,?,?)", rows)
+    return len(rows)
+

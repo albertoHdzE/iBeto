@@ -57,7 +57,7 @@ test('the starter is one chapter labelled preview, completed by code alone', () 
         }
       }
     }
-    progress = markDone(progress, u.id, st.ord);
+    progress = markDone(progress, u.id, st.key);
   }
   expect(unitStatus(ja, u.id, progress)).toMatchObject({complete: true});
 });

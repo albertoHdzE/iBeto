@@ -35,12 +35,12 @@ const textOf = (root: ReactTestInstance, id: string) => {
 test('chapter 1: reading, vocabulary right and wrong, listening by buttons, progress recorded', async () => {
   const unit = units(fr).find(u => u.id === 'fi-c01')!;
   const steps = lessonSteps(fr, unit.id);
-  const done: [number, StepResult][] = [];
+  const done: [string, StepResult][] = [];
   let progress: Progress = {};
   const view = () => (
     <LessonView db={fr} unit={unit} progress={progress} focus={null} onDone={(o, r) => {
       done.push([o, r]);
-      progress = {...progress, [unit.id]: {...(progress[unit.id] ?? {}), [String(o)]: r}};
+      progress = {...progress, [unit.id]: {...(progress[unit.id] ?? {}), [o]: r}};
     }} onClose={() => {}} />
   );
   let tree!: renderer.ReactTestRenderer;
@@ -54,7 +54,7 @@ test('chapter 1: reading, vocabulary right and wrong, listening by buttons, prog
   const reading = steps.find(x => x.kind === 'reading')!;
   await act(async () => byId(root, `step-${reading.ord}`).props.onPress());
   await act(async () => byId(root, 'reading-done').props.onPress());
-  expect(done).toEqual([[reading.ord, {right: 0, total: 0}]]);
+  expect(done).toEqual([[reading.key, {right: 0, total: 0}]]);
   // the next step opens; back to the list
   const back = () => root.find(n => n.props.accessibilityRole === 'button' && typeof n.props.onPress === 'function');
   await act(async () => tree.update(view()));
@@ -92,7 +92,7 @@ test('an activity is finished with its score; after the last step the list shows
   const unit = units(fr).find(u => u.id === 'fi-c13')!;
   const steps = lessonSteps(fr, unit.id);
   const quiz = steps[steps.length - 1];
-  const done: [number, StepResult][] = [];
+  const done: [string, StepResult][] = [];
   let tree!: renderer.ReactTestRenderer;
   await act(async () => {
     tree = renderer.create(
@@ -109,6 +109,6 @@ test('an activity is finished with its score; after the last step the list shows
   }
   expect(textOf(root, 'activity-score')).toBe(`${answers.length} of ${answers.length} right.`);
   await act(async () => byId(root, 'activity-finish').props.onPress());
-  expect(done).toEqual([[quiz.ord, {right: answers.length, total: answers.length}]]);
+  expect(done).toEqual([[quiz.key, {right: answers.length, total: answers.length}]]);
   expect(root.findAll(n => n.props.testID === 'lesson-continue').length).toBeGreaterThan(0); // back on the list
 });

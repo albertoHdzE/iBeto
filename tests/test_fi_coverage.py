@@ -172,3 +172,11 @@ def test_corrected_publisher_wording_and_credits(pack):
     assert "indefinite" in rows["fi-tv"] and "075" in rows["fi-site"]
     by_source = dict(pack.execute("SELECT source, count(*) FROM activity GROUP BY source"))
     assert by_source["fi-tv-by3"] == 2 and by_source["fi-book"] == by_source.get("fi-book", 0) > 0
+
+
+def test_build4_step_positions_map_to_steps(pack):
+    """Saved build-4 progress is keyed by position; every build-4 position names a step of the same chapter."""
+    legacy = pack.execute("SELECT unit_id, step_key FROM step_legacy").fetchall()
+    assert len(legacy) == 360  # build 4's French steps
+    keys = set(pack.execute("SELECT unit_id, coalesce(activity_id, note_id) FROM step"))
+    assert set(legacy) <= keys

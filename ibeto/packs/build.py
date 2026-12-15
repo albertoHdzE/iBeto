@@ -21,6 +21,7 @@ from ibeto.packs.dictionary import KAIKKI_SOURCE, read_kaikki
 from ibeto.packs.francais_interactif import add_french_course
 from ibeto.packs.grimm import add_grammar
 from ibeto.packs.jpn101 import add_japanese_starter
+from ibeto.packs.lesson_path import add_step_legacy
 from ibeto.packs.lookup import CHECKS_AUX, FACTS_V2, GROUNDING_CONFIG
 
 PACK_FORMAT = 1
@@ -137,6 +138,7 @@ def build_french(raw: Path, out: Path, audio_dir: Path, built: str | None = None
         try:
             with con:
                 counts = add_french_course(con, raw, audio_dir)
+                add_step_legacy(con, "fr")
             con.execute("VACUUM")
         finally:
             con.close()
@@ -155,6 +157,7 @@ def build_japanese(raw: Path, out: Path, built: str | None = None) -> dict:
         try:
             with con:
                 counts = add_japanese_starter(con, raw)
+                add_step_legacy(con, "ja")
             con.execute("VACUUM")
         finally:
             con.close()

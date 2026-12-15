@@ -48,7 +48,7 @@ export function LessonView({db, unit, progress, focus, onDone, onClose}: {
   unit: Unit;
   progress: Progress;
   focus: number | null; // a step to open first (e.g. the topic an older lesson id pointed to)
-  onDone: (ord: number, result: StepResult) => void;
+  onDone: (key: string, result: StepResult) => void;
   onClose: () => void;
 }) {
   const steps = lessonSteps(db, unit.id);
@@ -59,8 +59,8 @@ export function LessonView({db, unit, progress, focus, onDone, onClose}: {
     if (!open) {
       return;
     }
-    onDone(open.ord, result);
-    const next = steps.find(x => x.ord > open.ord && !done[String(x.ord)]);
+    onDone(open.key, result);
+    const next = steps.find(x => x.ord > open.ord && !done[x.key]);
     setOpen(next ?? null);
   };
   const back = () => {
@@ -92,7 +92,7 @@ export function LessonView({db, unit, progress, focus, onDone, onClose}: {
                 </Pressable>
               )}
               {steps.map(x => {
-                const r = done[String(x.ord)];
+                const r = done[x.key];
                 return (
                   <Pressable key={x.ord} testID={`step-${x.ord}`} style={s.row} onPress={() => setOpen(x)}>
                     <Text style={s.mark}>{r ? '✓' : '○'}</Text>

@@ -7,6 +7,7 @@ import {packLang, quizChecker, type AnyQuizVerdict, type Db, type Row} from './p
 export type Grading = 'exact' | 'choice' | 'self';
 export type Step = {
   ord: number;
+  key: string; // the activity or note id: what saved progress is keyed by (positions change between builds)
   kind: string; // as activity.kind, or 'reading' for a note
   noteId: string | null;
   activityId: string | null;
@@ -70,6 +71,7 @@ export function lessonSteps(db: Db, unit: string): Step[] {
     )
     .map((r: Row) => ({
       ord: Number(r.ord),
+      key: String(r.activity_id ?? r.note_id),
       kind: String(r.kind),
       noteId: r.note_id ?? null,
       activityId: r.activity_id ?? null,
@@ -141,7 +143,8 @@ export function checkItem(db: Db, act: Activity, item: Item, answer: string): Ch
 export const isSelfItem = (act: Activity, item: Item): boolean => act.grading === 'self' || item.answers.length === 0;
 
 // --- progress -----------------------------------------------------------------------------------------------
-/** Per chapter, the steps finished (by step ord): for an activity, the items right of those graded by code. */
+/** Per chapter, the steps finished, by step key (activity or note id): for an activity, the items right of those
+ * graded by code. Build 4 keyed them by position (digits); migrateProgress moves those onto step keys. */
 export type StepResult = {right: number; total: number};
 export type Progress = Record<string, Record<string, StepResult>>;
 
@@ -158,7 +161,7 @@ export function normalizeProgress(raw: unknown): Progress {
     const kept: Record<string, StepResult> = {};
     for (const [ord, r] of Object.entries(steps as Record<string, unknown>)) {
       const x = r as Partial<StepResult> | null;
-      if (/^\d+$/.test(ord) && x && Number.isInteger(x.right) && Number.isInteger(x.total) && x.right! >= 0 && x.total! >= x.right!) {
+      if (/^[\w.:-]+$/.test(ord) && x && Number.isInteger(x.right) && Number.isInteger(x.total) && x.right! >= 0 && x.total! >= x.right!) {
         kept[ord] = {right: x.right!, total: x.total!};
       }
     }
@@ -170,8 +173,52 @@ export function normalizeProgress(raw: unknown): Progress {
 }
 
 /** Progress with one more step finished (a later attempt replaces the earlier result). */
-export function markDone(progress: Progress, unit: string, ord: number, result: StepResult = {right: 0, total: 0}): Progress {
-  return {...progress, [unit]: {...(progress[unit] ?? {}), [String(ord)]: result}};
+export function markDone(progress: Progress, unit: string, key: string, result: StepResult = {right: 0, total: 0}): Progress {
+  return {...progress, [unit]: {...(progress[unit] ?? {}), [key]: result}};
+}
+
+const LEGACY_KEY = /^\d+$/;
+
+/** Progress saved by position (build 4) moved onto step keys, for the chapters of this pack: each position is
+ * looked up in the pack's `step_legacy` (the step at that position in that build). A position the pack cannot
+ * place is dropped; a step already saved by key keeps that (later) result. Returns the same object when there is
+ * nothing to move, so callers can skip saving. */
+export function migrateProgress(db: Db, progress: Progress): Progress {
+  if (!hasLessonPath(db)) {
+    return progress;
+  }
+  const units = new Set(db.all('SELECT id FROM unit').map((r: Row) => String(r.id)));
+  const stale = Object.keys(progress).filter(u => units.has(u) && Object.keys(progress[u]).some(k => LEGACY_KEY.test(k)));
+  if (!stale.length) {
+    return progress;
+  }
+  const hasLegacy = db.all("SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = 'step_legacy'").length > 0;
+  const out: Progress = {...progress};
+  for (const u of stale) {
+    const place = new Map<string, string>(
+      hasLegacy
+        ? db.all('SELECT ord, step_key FROM step_legacy WHERE unit_id = ?', [u]).map((r: Row) => [String(r.ord), String(r.step_key)])
+        : [],
+    );
+    const moved: Record<string, StepResult> = {};
+    for (const [k, r] of Object.entries(progress[u])) {
+      if (!LEGACY_KEY.test(k)) {
+        moved[k] = r;
+      }
+    }
+    for (const [k, r] of Object.entries(progress[u])) {
+      const key = LEGACY_KEY.test(k) ? place.get(k) : undefined;
+      if (key && !moved[key]) {
+        moved[key] = r;
+      }
+    }
+    if (Object.keys(moved).length) {
+      out[u] = moved;
+    } else {
+      delete out[u];
+    }
+  }
+  return out;
 }
 
 export type UnitStatus = {done: number; required: number; complete: boolean; next: Step | null};
@@ -181,12 +228,12 @@ export function unitStatus(db: Db, unit: string, progress: Progress): UnitStatus
   const steps = lessonSteps(db, unit);
   const done = progress[unit] ?? {};
   const req = steps.filter(s => s.required);
-  const n = req.filter(s => done[String(s.ord)]).length;
+  const n = req.filter(s => done[s.key]).length;
   return {
     done: n,
     required: req.length,
     complete: req.length > 0 && n === req.length,
-    next: steps.find(s => !done[String(s.ord)]) ?? null,
+    next: steps.find(s => !done[s.key]) ?? null,
   };
 }
 

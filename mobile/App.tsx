@@ -68,7 +68,7 @@ import {
   type Quiz,
 } from './src/tutor';
 import {pendingSelftest, runSelftest} from './src/selftest';
-import {hasLessonPath, markDone, resolveAlias, unitStatus, type Progress} from './src/course';
+import {hasLessonPath, markDone, migrateProgress, resolveAlias, unitStatus, type Progress} from './src/course';
 import {LessonView} from './src/LessonView';
 import {course} from './src/courses';
 import {type ChatMessage, type ReplyStats} from './src/llm';
@@ -181,6 +181,17 @@ function Tutor() {
     }
   }, [pack, settings.unit, unit]);
 
+  // Progress saved by step position (build 4) moves onto step keys once this course's pack is open.
+  useEffect(() => {
+    if (!pack || !settingsLoaded.current) {
+      return; // before the saved settings are read there is nothing to move (and nothing to overwrite)
+    }
+    const migrated = migrateProgress(pack, settingsRef.current.progress);
+    if (migrated !== settingsRef.current.progress) {
+      updateSettings({progress: migrated});
+    }
+  }, [pack, settings.progress]);
+
   /** Switch course language: lesson, quiz and chat start afresh (nothing of one course reaches the other). */
   const switchTarget = (t: Target) => {
     setShowTarget(false);
@@ -211,10 +222,10 @@ function Tutor() {
       setLesson({focus: null});
     }
   };
-  const stepDone = (ord: number, result: {right: number; total: number}) => {
+  const stepDone = (key: string, result: {right: number; total: number}) => {
     const id = settingsRef.current.unit;
     if (id) {
-      updateSettings({progress: markDone(settingsRef.current.progress, id, ord, result)});
+      updateSettings({progress: markDone(settingsRef.current.progress, id, key, result)});
     }
   };
   const leaveLesson = () => {

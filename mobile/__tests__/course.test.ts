@@ -39,6 +39,7 @@ import {
   isSelfItem,
   lessonSteps,
   markDone,
+  migrateProgress,
   normalizeProgress,
   resolveAlias,
   unitStatus,
@@ -67,7 +68,7 @@ test('every chapter can be traversed step by step and completed without the mode
     for (const st of steps) {
       if (st.noteId) {
         expect(noteSections(fr, st.noteId).length).toBeGreaterThan(0);
-        progress = markDone(progress, u.id, st.ord);
+        progress = markDone(progress, u.id, st.key);
         continue;
       }
       const act = activity(fr, st.activityId!)!;
@@ -87,7 +88,7 @@ test('every chapter can be traversed step by step and completed without the mode
         right += 1;
         total += 1;
       }
-      progress = markDone(progress, u.id, st.ord, {right, total});
+      progress = markDone(progress, u.id, st.key, {right, total});
     }
     const done = unitStatus(fr, u.id, progress);
     expect(done).toMatchObject({complete: true, next: null});
@@ -180,12 +181,15 @@ test('a pack without a lesson path (the German pack) keeps the old behaviour', (
 });
 
 test('progress: malformed entries are dropped, the rest kept; a later attempt replaces the earlier', () => {
-  expect(normalizeProgress({'fi-c01': {'0': {right: 3, total: 4}, x: {right: 1, total: 1}, '2': {right: 5, total: 1}}, bad: 7})).toEqual({
-    'fi-c01': {'0': {right: 3, total: 4}},
-  });
+  expect(
+    normalizeProgress({
+      'fi-c01': {'0': {right: 3, total: 4}, 'fi-01-pho': {right: 1, total: 1}, 'not a key': {right: 1, total: 1}, '2': {right: 5, total: 1}},
+      bad: 7,
+    }),
+  ).toEqual({'fi-c01': {'0': {right: 3, total: 4}, 'fi-01-pho': {right: 1, total: 1}}});
   expect(normalizeProgress('nope')).toEqual({});
-  const p = markDone(markDone({}, 'fi-c01', 0, {right: 1, total: 4}), 'fi-c01', 0, {right: 4, total: 4});
-  expect(p).toEqual({'fi-c01': {'0': {right: 4, total: 4}}});
+  const p = markDone(markDone({}, 'fi-c01', 'fi-01-quiz', {right: 1, total: 4}), 'fi-c01', 'fi-01-quiz', {right: 4, total: 4});
+  expect(p).toEqual({'fi-c01': {'fi-01-quiz': {right: 4, total: 4}}});
 });
 
 test("an old pilot settings file keeps its reply language, course and lesson; progress starts empty", async () => {
@@ -211,3 +215,24 @@ test('settings are saved whole: an interrupted save leaves either the old or the
   await saveSettings(a);
   expect(await loadSettings()).toEqual(a);
 });
+
+test('build-4 progress (keyed by step position) moves onto step keys through step_legacy', () => {
+  // build 4's chapter 8: the quiz was the last step; this build inserts the phonetics listening task before it
+  const legacy = fr.all("SELECT ord, step_key FROM step_legacy WHERE unit_id = 'fi-c08' ORDER BY ord");
+  const steps = lessonSteps(fr, 'fi-c08');
+  const quizThen = legacy.find(r => r.step_key === 'fi-08-quiz')!.ord;
+  const quizNow = steps.find(s => s.key === 'fi-08-quiz')!.ord;
+  expect(quizNow).not.toBe(quizThen); // positions moved: keying by position would misplace this result
+  const saved: Progress = {
+    'fi-c08': {[String(quizThen)]: {right: 9, total: 12}, '0': {right: 0, total: 0}, '999': {right: 1, total: 1}},
+    'fi-c09': {'fi-09-quiz': {right: 3, total: 4}},
+    'de-01': {'0': {right: 1, total: 1}}, // another course's chapter: left alone
+  };
+  const moved = migrateProgress(fr, saved);
+  expect(moved['fi-c08']).toEqual({'fi-08-quiz': {right: 9, total: 12}, [legacy[0].step_key]: {right: 0, total: 0}});
+  expect(moved['fi-c09']).toBe(saved['fi-c09']);
+  expect(moved['de-01']).toEqual({'0': {right: 1, total: 1}});
+  expect(migrateProgress(fr, moved)).toBe(moved); // nothing left to move: same object, no save
+  expect(unitStatus(fr, 'fi-c08', moved).done).toBe(2);
+});
+

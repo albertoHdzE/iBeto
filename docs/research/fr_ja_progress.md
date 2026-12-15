@@ -232,3 +232,38 @@ verdicts recorded in `docs/research/data/fr_beta5/regressions_build4.json`): 60 
 5. Rebuild shipped packs (`python -m ibeto.packs.bundled`), update recipe hashes, full checks, commit B1.
 Then B2 (progress keyed by step id, not ord: `normalizeProgress` drops non-numeric keys today; add a
 `step_legacy` map from build-4 ords) before any new step is inserted (B4).
+
+## 2026-12-15 — checkpoint 7: B1 done, B2 done (packs rebuilt, not yet on a device)
+
+**B1 rest (commits `bbd5c1b`, `16ddf50`):**
+- Phonetics pages are read as an event stream (`_PageEvents`, `phonetics()`): `<script>` skipped (the nine
+  `videojs` prompts of ch07/ch09 are gone), struck letters written `[e]`, underlined letters kept (e̲), each recording
+  shown with the rule text before it; rows after an "Answers ..." link are an exercise a curated task must take,
+  other unplaced rows are prose; a recording with nothing to repeat raises. Five listening-proficiency tasks, built
+  from the page and the publisher's answer page (`pho/NN_lprof_ans.html`, now pinned, 293 inputs), each checked
+  against the page: `fi-01-pho-accents` (8, exact), `fi-08-pho-lprof` (18, choice, sound = the key's column),
+  `fi-10-pho-lprof` (10 pairs, choice; key by iBeto, the publisher shows the pairs only), `fi-11-pho-lprof` (9,
+  self, deleted e in brackets), `fi-13-pho-groupes` (example + paragraph, self, key with slashes). Publisher
+  exceptions in `chNN.json` `phonetics`: ch12 second 074 player → `075.mp3` (pinned), ch10 title `../../`. Recordings
+  141 (build 4: 136; + 062, 067, 075, 079, 083 — 079 and 083 had been dropped by the old parser).
+- Quiz: every item is `instruction\nitem`; vocabulary items "Give the French for:"; self-test items carry the
+  set's instruction with sibling blanks filled with their keys (ch13 item: "SI + IMPARFAIT --> CONDITIONNEL").
+- Instruction corrections (`ch01.json` `testez_vous`, checked against the publisher's wording): cid-18 definite →
+  indefinite, cid-15 `0R` → `OR`; recorded in the credits and the ledger notes.
+- Credits: sources `fi-book` (textbook), `fi-site` (site + recordings), `fi-tv` (76 sets, CC BY 4.0), `fi-tv-by3`
+  (cid-2328, cid-70, CC BY 3.0), `tex`; `changes` written by `credits()` from the built pack's counts and the
+  corrections applied (no "pair and class tasks" claim). Ledger notes name each self-test set and its licence.
+- Packs rebuilt and reproduced from the recipe. Answer regressions: 79/79 on the shipped packs
+  (`docs/research/data/fr_beta5/regressions_b1.json`; build 4: 60 of 71 failed). Coverage tests have negative
+  controls against build 4 (phonetics task ids and prompts, quiz context, credits fail there).
+
+**B2 (this commit):** progress is keyed by step key (activity or note id). The rebuild moved 34 French step
+positions (new steps after each chapter's phonetics), so build-4 progress keyed by position would land on the
+wrong steps. Packs carry `step_legacy` (build-4 positions → step keys, `ibeto/packs/data/step_legacy.json`,
+extracted from the `cc94c82` packs; the build raises if a build-4 step is missing); `migrateProgress` moves digit
+keys once the course's pack is open (other courses untouched, unplaceable positions dropped, a key saved later
+wins). Python 151 passed / 2 skipped, Jest 3962 passed, tsc and eslint clean.
+
+**Next:** B3 inventory reconciliation (ch04 Ex. 11 *Le monde de Tex*, heading check independent of the parser,
+dated erratum), then B4 missing rows. Device evidence for B1/B2 (build 5 over build 4 with saved progress) waits
+for B6.
