@@ -1,0 +1,15 @@
+{
+ "source": "First Year Japanese I (JPN101), Yoko Sato, Mt Hood Community College",
+ "files": {
+  "jpn101-textbook.pdf": {
+   "url": "https://www.mhcc.edu/_files/student-resources/open-educational-resource-textbook-japanese-jpn101.pdf",
+   "sha256": "e4f9324d7e0d3156c1cff9efe5bac821ee69bd9530240b3e280578c2bc951cda",
+   "bytes": 11033458
+  },
+  "jpn101-worksheets.pdf": {
+   "url": "https://www.mhcc.edu/_files/student-resources/open-educational-resource-supplemental-japanese-jpn101.pdf",
+   "sha256": "dced8344c7a41a12ec9df2886745b599d081dd5cb1d7e98baf6a323f51c5b384",
+   "bytes": 4060210
+  }
+ }
+}
