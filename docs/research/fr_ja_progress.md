@@ -69,3 +69,44 @@ recreate it from this log if the job dir is gone), then items 2-6 of the list ab
   Status: 326 implemented, 267 covered (duplicate practice), 395 excluded (294 videos, songs, web tasks,
   worksheets, images), 173 missing: 119 pair/class communication tasks, 39 culture notes, 9 readings, 2 lists,
   4 teacher-read listenings. These are the remaining French content work.
+
+## 2026-12-15 — handoff plan for M3 (app) and M4 (Japanese), written before starting them
+
+App state read (unchanged so far): `mobile/App.tsx` (Tutor: Course modal lists units/notes/words, lesson bar
+Quiz/Leave, chat), `src/tutor.ts` (`turn` → `frenchTurn`: vocabulary quiz from `unit_vocab` via `quizItems`,
+`quizCheckFrench`), `src/pack.ts` (`Target = 'de'|'fr'`, `packMatches`, `packCoverage`, `units/unitVocab/
+unitNotes/noteSections`), `src/packStore.ts` (`TARGET_PACKS`, bundled install `.part`→`.old`, `recoverPacks`),
+`src/settings.ts` (`{language, unit, target}`), `src/courseStrings.ts` (per-language wording), recipe
+`assets/packs.json` (still the pilot: sha 62a5e1c4…). Shipped pack must be rebuilt by `ibeto/packs/bundled.py`
+(still calls the old `build_french(page, out, built)`: update it to `build_french(raw, out, audio_dir, built)`
+and record pack + audio hashes in the recipe).
+
+M3 plan:
+1. Bundle: pack (~1 MB) + `mobile/assets/audio/fr/*.m4a` (136 files, ~11 MB; iOS folder reference in the pbxproj
+   like `fr.pack.sqlite` A1BE70F2…, Android `assets.srcDirs` already includes `../../assets`). Recipe lists each
+   audio file's sha (from pack table `audio`). Install copies audio next to the pack (same `.part` rule) or plays
+   from the bundle directly (simpler: play from bundle path / Android asset).
+2. Native audio module (no library present): iOS `AVAudioPlayer` (Swift/ObjC, play/stop, file path), Android
+   `MediaPlayer` with `AssetFileDescriptor` from assets. JS wrapper `src/audio.ts`.
+3. Lesson path from table `step` (ord, kind, note_id|activity_id): `src/course.ts` with `lessonSteps(db, unit)`,
+   `activityItems(db, id)`; runner state {unit, step, item, right, done}; grading `exact` → `quizCheckFrench`
+   over item answers (accent verdict kept), `choice` → buttons, `self` → show reference/cues + "I said it /
+   compare" self-mark. Reading steps open the note. Progress persisted in settings (`progress: {unitId:
+   {step, done[]}}`), completion = all required steps done. Works without the model (code only).
+4. Pilot migration: settings.unit `fi-01|fi-02|fi-03` → `unit_alias` lookup → `fi-c01` (+ topic to open the
+   right vocabulary step). German settings/pack untouched; test with an old settings.json fixture.
+5. Fix wording: "lessons" vs "chapters" in TargetPicker, header "vocabulary only", hint text; `lessonStarted`
+   double punctuation ("!.").
+6. Jest: course.ts (steps, grading incl. diacritics, multiple answers, self items), migration, packStore with
+   audio; then tsc, eslint.
+
+M4 plan (Japanese): sources verified and pinned (`jpn101_inputs.json`, SOURCES.md row). Starter = kana
+worksheets #1 (あ～お), #2 (か～こ), #4 (た～と: っ, long vowel), #8 (や～よ: ゃゅょ), #10 (わ～ん & other: long
+vowels, particles は/を, sentences) — each worksheet pairs Q1 hiragana words with Q2 "romaji (gloss)", which is
+the source-backed key; notes from worksheets pp. 5-9 (charts, small letters, long vowels, particles, spaces,
+「。」, 私は田中です。 = kanji with reading). Romaji per textbook 2-17: long vowels "oo" or "ō" both accepted.
+Grading `jaNorm`: NFKC (width variants, combining dakuten U+3099 composed), spaces removed, final 。/．/. optional;
+small kana, long vowels, voicing stay distinct; katakana for a hiragana item → verdict "script". Registry:
+replace `Target` union + `TARGET_PACKS`/`TARGETS` + `packMatches` + `activeTarget` + `normalizeSettings` +
+`courseStrings` target names with a manifest (`assets/packs.json` entries carry lang, name, endonym, features
+{chat, grounding, quiz}, script); Japanese chat off (`features.chat=false`). Recipe doc `docs/content/ADD_A_COURSE.md`.
