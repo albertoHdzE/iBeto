@@ -29,18 +29,10 @@ def test_inline_tags_do_not_split_words():
 
 
 def test_shipped_french_pack_is_the_recipe():
-    """The pack the app bundles (mobile/assets/packs) is the one its recipe names: the app installs it only if
-    its SHA-256 matches."""
-    import sqlite3
-
-    from ibeto.packs.bundled import SHIPPED, recipe, sha256
+    """The pack and recordings the app bundles (mobile/assets/packs, mobile/assets/audio) are the ones its recipe
+    names: the app installs the pack only if its SHA-256 matches, and every recording matches its pack row."""
+    from ibeto.packs.bundled import AUDIO, SHIPPED, describe, recipe
 
     fr = recipe()["fr"]
-    shipped = SHIPPED / fr["file"]
-    assert (shipped.stat().st_size, sha256(shipped)) == (fr["bytes"], fr["sha256"])
-    con = sqlite3.connect(f"file:{shipped}?mode=ro", uri=True)
-    try:
-        assert con.execute("SELECT count(*) FROM unit").fetchone() == (fr["units"],)
-        assert con.execute("SELECT count(*) FROM unit_vocab").fetchone() == (fr["words"],)
-    finally:
-        con.close()
+    assert describe(SHIPPED / fr["file"], AUDIO) == {k: fr[k] for k in
+                                                    ("bytes", "sha256", "units", "words", "activities", "items", "audio")}

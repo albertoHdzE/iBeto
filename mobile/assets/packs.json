@@ -1,15 +1,23 @@
 {
   "fr": {
     "file": "fr.pack.sqlite",
-    "name": "French pilot pack",
-    "bytes": 114688,
-    "sha256": "62a5e1c4211ccedb7caf27328206ab7045fba143efad1a78947518dc2057f41a",
-    "built": "2026-12-14",
-    "units": 3,
-    "words": 66,
+    "name": "French course (Français interactif, chapters 0-13)",
+    "built": "2026-12-15",
+    "bytes": 1220608,
+    "sha256": "50eb6a0960bab2695f68cb4bd4e0bb86d12178ef139ffae84f943fe170e3cbab",
+    "units": 14,
+    "words": 1571,
+    "activities": 266,
+    "items": 2921,
+    "audio": {
+      "files": 136,
+      "bytes": 30121663,
+      "sha256": "392a86d804100ed7bbeb7d576e935e6a6d0bd8b8b76303bf1dad93523dace0c0"
+    },
     "source": {
-      "url": "https://laits.utexas.edu/fi/voc/01/",
-      "sha256": "c9be3d51f378ad0cfa6455351981f230a52d28b76f5834ed008373e9f21cb462"
-    }
+      "inputs": "ibeto/packs/data/fi_inputs.json",
+      "sha256": "48cb841dad2ad20fd690f8f3a91b2ca785f8384accd7c0758c4f0342d6bb71e4"
+    },
+    "ffmpeg": "8.1.1"
   }
 }
