@@ -57,17 +57,19 @@ LISTENING_CHAPTERS = range(1, 14)  # chapter 00 has no listening page (404)
 # The pilot's lesson IDs (2026-12-14 build) were three topics of chapter 1; they now open chapter 1.
 PILOT_ALIASES = {"fi-01": "salutations", "fi-02": "la salle de classe", "fi-03": "la date"}
 
+BY3, BY4 = "https://creativecommons.org/licenses/by/3.0/", "https://creativecommons.org/licenses/by/4.0/"
+FI_AUTHORS = "Karen Kelton, Nancy Guilloteau, Carl Blyth · COERLL, University of Texas at Austin"
+# Français interactif comes in parts with different licences; each pack row names the part it came from. The
+# `changes` of the first four rows are written from what the build actually adapts (credits()).
 SOURCES = {
-    "fi": ("Français interactif, 4th edition (2019), with its Testez-vous! self-tests",
-           "Karen Kelton, Nancy Guilloteau, Carl Blyth · COERLL, University of Texas at Austin",
-           "CC BY 4.0 (textbook, self-tests) / CC BY 3.0 (website, recordings)", f"{FI}/",
-           ("Chapters 00-13: vocabulary lists, phonetics lessons and recordings, listening recordings, textbook "
-            "exercises and the publisher's Testez-vous! answer keys, adapted by iBeto for individual phone "
-            "practice: English instructions, keys for the listening exercises (written by iBeto from the "
-            "recordings and checked against the textbook), accepted forms, self-assessment cues and model "
-            "answers written by iBeto; pair and class tasks rewritten for one learner; audio re-encoded to "
-            "32 kbit/s AAC. Licences: https://creativecommons.org/licenses/by/4.0/ and "
-            "https://creativecommons.org/licenses/by/3.0/")),
+    "fi-book": ("Français interactif, 4th edition (2019): textbook", FI_AUTHORS, "CC BY 4.0 (title page)",
+                TEXTBOOK_URL, ""),
+    "fi-site": ("Français interactif website: vocabulary, phonetics and listening pages and their recordings",
+                FI_AUTHORS, "CC BY 3.0 (page footer)", f"{FI}/", ""),
+    "fi-tv": ("Testez-vous! self-tests for Français interactif", "COERLL, University of Texas at Austin",
+              "CC BY 4.0 (H5P metadata of each set)", f"{QUIZ}/01/", ""),
+    "fi-tv-by3": ("Testez-vous! self-tests without a licence in their metadata", "COERLL, University of Texas at Austin",
+                  "CC BY 3.0 (site footer)", f"{QUIZ}/01/", ""),
     "tex": ("Tex's French Grammar", "COERLL / Department of French and Italian, University of Texas at Austin",
             "CC BY 3.0", "https://www.laits.utexas.edu/tex/",
             ("Grammar explanations and examples for the points each chapter assigns, split into sections; for "
@@ -598,8 +600,11 @@ def testez_vous(raw: Path, chapter: int) -> list[dict]:
                     shown = "".join(
                         ("____" if i == k else "…") if isinstance(seg, re.Match) else seg
                         for i, seg in _segments(para, blanks))
+                    filled = "".join(  # the other blanks with their keys: the item alone, for the chapter quiz
+                        ("____" if i == k else html.unescape(_expand(seg.group(1))[0])) if isinstance(seg, re.Match)
+                        else seg for i, seg in _segments(para, blanks))
                     key = html.unescape(clean(b.group(1)))
-                    items.append({"prompt": clean(shown), "answers": _expand(key), "key": key})
+                    items.append({"prompt": clean(shown), "answers": _expand(key), "key": key, "alone": clean(filled)})
         lic = md.get("license"), md.get("licenseVersion")
         out.append({"id": cid, "title": clean(v["title"]), "instructions": clean(j.get("text", "")),
                      "license": f"{lic[0]} {lic[1]}" if lic[0] == "CC BY" and lic[1] else "CC BY 3.0 (page footer)",
@@ -681,11 +686,14 @@ class Course(LessonPath):
     """Writes the French course into an open pack (schema.sql), chapter by chapter."""
 
     def __init__(self, con: sqlite3.Connection, raw: Path, audio_dir: Path):
-        super().__init__(con, "fi")
+        super().__init__(con, "fi-site")
         self.raw, self.audio_dir = raw, audio_dir
         self.pdf = raw / "FrancaisInteractif-textbook.pdf"
         self.pages: dict = {}
         self.problems: list[str] = []
+        self.adaptations: list[tuple[str, str]] = []  # (source, what iBeto changed): corrections, for the credits
+        self.tv_sets: dict[str, list[str]] = {"fi-tv": [], "fi-tv-by3": []}
+        self.pho_tasks: list[tuple[int, dict]] = []
 
     # rows
     def audio(self, url: str) -> str:
@@ -698,8 +706,23 @@ class Course(LessonPath):
         out = self.audio_dir / file
         encode_audio(self.raw / "aud" / rel, out)
         self.con.execute("INSERT INTO audio VALUES (?,?,?,?,?,?)",
-                         (aid, file, out.stat().st_size, sha256(out), url.replace(":443", ""), "fi"))
+                         (aid, file, out.stat().st_size, sha256(out), url.replace(":443", ""), "fi-site"))
         return aid
+
+    @staticmethod
+    def tv_source(test: dict) -> str:
+        return "fi-tv-by3" if test["license"].startswith("CC BY 3.0") else "fi-tv"
+
+    def corrected(self, n: int, test: dict) -> str:
+        """A self-test's instruction, with the curated correction of the publisher's wording (chNN.json
+        `testez_vous`), recorded as an adaptation for the credits."""
+        fix = curated(n).get("testez_vous", {}).get(test["id"], {}).get("instructions")
+        if not fix:
+            return test["instructions"]
+        if fix["page"] != test["instructions"]:
+            raise ValueError(f"ch{n:02} {test['id']}: the publisher's instruction is {test['instructions']!r}")
+        self.adaptations.append((self.tv_source(test), f"ch{n:02} “{test['title']}”: {fix['note']}"))
+        return fix["use"]
 
     def quoted(self, page: int, quote: str, where: str) -> None:
         if not in_textbook(self.pdf, page, quote, self.pages):
@@ -713,11 +736,14 @@ class Course(LessonPath):
         for fix in spec.get("audio", []):  # publisher exception: a player linking the wrong recording
             clip = next(c for c in ph["clips"] if c["stem"] == fix["page"] and c["lines"][:1] == [fix["line"]])
             clip["audio"], clip["stem"] = f"{MEDIA}/pho/{fix['use']}.mp3", fix["use"]
+            self.adaptations.append(("fi-site", f"ch{n:02} phonetics: {fix['note']}"))
         title = spec.get("title", {}).get("use", ph["title"])
         if "title" in spec and spec["title"]["page"] != ph["title"]:
             raise ValueError(f"ch{n:02} phonetics: the page title is {ph['title']!r}")
+        if "title" in spec:
+            self.adaptations.append(("fi-site", f"ch{n:02} phonetics title: {spec['title']['note']}"))
         self.note(f"pho-{n:02}", unit, f"Phonétique: {title}",
-                  f"{FI}/html/pho/{n:02}.html" if n else f"{FI}/html/pho/00/", "fi",
+                  f"{FI}/html/pho/{n:02}.html" if n else f"{FI}/html/pho/00/", "fi-site",
                   [(title if h == ph["title"] else h, t) for h, t in ph["prose"]])
         taken = {stem for task in spec.get("tasks", []) for stem in task.get("clips", [])}
         if ph["rows"] and not any(t["form"] == "rows-key" for t in spec.get("tasks", [])):
@@ -734,6 +760,7 @@ class Course(LessonPath):
                                 "as the recording does?"}
                        for c in repeat], f"{FI}/html/pho/{n:02}.html")
         for task in spec.get("tasks", []):
+            self.pho_tasks.append((n, task))
             items = self.phonetics_items(n, ph, task)
             self.activity(f"fi-{n:02}-{task['id']}", unit, "pronunciation", task["title"], task["instructions"],
                           task["grading"], items, f"{FI}/html/pho/{n:02}.html · key: {FI}/html/pho/{n:02}_lprof_ans.html"
@@ -810,7 +837,7 @@ class Course(LessonPath):
         unit = unit_id(n)
         cur = curated(n)
         self.con.execute("INSERT INTO unit VALUES (?,?,?,?,?)", (unit, n, "First year", f"Chapitre {n:02} · {title}",
-                                                                 "fi"))
+                                                                 "fi-site"))
         quiz_vocab, quiz_grammar = [], []
         # vocabulary: the lists, then one practice set per section
         vocab = vocabulary(self.raw, n)
@@ -818,7 +845,9 @@ class Course(LessonPath):
             for target, number in spec["rows"]:
                 self.quoted(spec["page"], f"{number} {target}", f"ch{n:02} vocabulary {anchor}")
             vocab.append({"anchor": anchor, "topic": spec["topic"], "gloss_topic": spec["gloss_topic"], "audio": None,
-                          "rows": [tuple(r) for r in spec["rows"]]})
+                          "rows": [tuple(r) for r in spec["rows"]], "book": spec["page"]})
+            self.adaptations.append(("fi-book", (f"ch{n:02} list “{spec['topic']}”: the site's list is empty; "
+                                                 f"{len(spec['rows'])} rows from textbook p. {spec['page']}")))
         # rows whose accepted forms the rules cannot read (shared words, ambiguous slashes, publisher typos), keyed
         # by the row as the site writes it; a "fix" replaces the listed row, quoted from the textbook page
         fixes = {(a, f["row"]): f for a, lst in cur.get("vocabulary_items", {}).items() for f in lst}
@@ -826,13 +855,17 @@ class Course(LessonPath):
         ord_ = 0
         for sec in vocab:
             for i, (target, gloss) in enumerate(sec["rows"]):
+                src = "fi-book" if sec.get("book") else "fi-site"
                 if f := fixes.get((sec["anchor"], target)):
                     used.add((sec["anchor"], target))
                     if "fix" in f:
                         self.quoted(f["page"], f["quote"], f"ch{n:02} vocabulary fix {target!r}")
+                        self.adaptations.append(("fi-site", (f"ch{n:02} vocabulary “{f['fix'][0]}”: {f['why']} "
+                                                             f"(textbook p. {f['page']})")))
                         sec["rows"][i] = target, gloss = tuple(f["fix"])
-                self.con.execute("INSERT INTO unit_vocab VALUES (?,?,?,?,?,NULL,'fi')",
-                                 (unit, ord_, sec["topic"], target, gloss))
+                        src = "fi-book"
+                self.con.execute("INSERT INTO unit_vocab VALUES (?,?,?,?,?,NULL,?)",
+                                 (unit, ord_, sec["topic"], target, gloss, src))
                 ord_ += 1
         if set(fixes) - used:
             raise ValueError(f"ch{n:02}: curated vocabulary rows not on the page: {sorted(set(fixes) - used)}")
@@ -855,15 +888,19 @@ class Course(LessonPath):
                               "Give the French for each English expression, as the chapter's vocabulary list has it.",
                               "exact", items, f"{FI}/voc/{n:02}/#{sec['anchor']}")
                 graded = [i for i in items if i.get("answers")]
-                quiz_vocab += graded[:: max(1, len(graded) // 2)][:2]
+                quiz_vocab += [{**i, "prompt": f"Give the French for:\n{i['prompt']}"}
+                               for i in graded[:: max(1, len(graded) // 2)][:2]]
         # grammar: Tex's explanation, then the publisher's self-test for that point
         points = toc_grammar(self.raw, n)
         tests = match_tests(points, testez_vous(self.raw, n)) if points else {}
+        if stray := set(cur.get("testez_vous", {})) - {t["id"] for t in tests.values()}:
+            raise ValueError(f"ch{n:02}: curated corrections for self-tests the chapter does not have: {sorted(stray)}")
         for slug, label in points:
             page = tex_page(self.raw, slug)
             self.note(f"tex-{slug}", unit, label.rstrip("."), f"{TEX}/{slug}.html", "tex", page["sections"])
             test = tests.get(slug)
             if test:
+                instructions = self.corrected(n, test)
                 items = []
                 for it in test["items"]:
                     if re.search(r"\betc\b|there are", it["key"]):
@@ -872,8 +909,12 @@ class Course(LessonPath):
                     else:
                         items.append({"prompt": it["prompt"], "answers": it["answers"]})
                 self.activity(f"fi-{n:02}-tv-{slug}", unit, "grammar", f"Testez-vous: {test['title']}",
-                              test["instructions"], "exact", items, f"{QUIZ}/{n:02}/ ({test['title']})")
-                quiz_grammar += [i for i in items if i.get("answers")][:1]
+                              instructions, "exact", items, f"{QUIZ}/{n:02}/ ({test['title']})",
+                              source=self.tv_source(test))
+                self.tv_sets[self.tv_source(test)].append(f"{test['id']} “{test['title']}” (chapter {n:02})")
+                first = next((k for k, i in enumerate(items) if i.get("answers")), None)
+                if first is not None:  # with the set's instruction and its other blanks filled in
+                    quiz_grammar.append({**items[first], "prompt": f"{instructions}\n{test['items'][first]['alone']}"})
             elif slug in cur.get("grammar", {}):  # no publisher self-test: items made from the explanation's examples
                 g = cur["grammar"][slug]
                 text = _squash(" ".join(b for _, b in page["sections"]))
@@ -882,7 +923,7 @@ class Course(LessonPath):
                         raise ValueError(f"ch{n:02} {slug}: reference not in Tex's page: {it['reference']!r}")
                 self.activity(f"fi-{n:02}-tex-{slug}", unit, "grammar", g["title"], g["instructions"], "exact",
                               g["items"], f"{TEX}/{slug}.html", source="tex")
-                quiz_grammar += g["items"][:1]
+                quiz_grammar += [{**i, "prompt": f"{g['instructions']}\n{i['prompt']}"} for i in g["items"][:1]]
             else:
                 self.problems.append(f"ch{n:02} {slug}: no Testez-vous set (explanation only)")
         self.phonetics(n, unit, cur.get("phonetics", {}))
@@ -896,26 +937,58 @@ class Course(LessonPath):
             self.quoted(spec["page"], spec["quote"], f"ch{n:02} {stem}")
             if spec.get("reading"):  # the text the exercise is about, as a reading step before it
                 self.quoted(spec["page"], spec["reading"], f"ch{n:02} {stem} reading")
-                self.note(f"fi-{n:02}-l-{stem}-text", unit, f"Texte: {ltitle}", f"{FI}/listening/{n:02}/", "fi",
+                self.note(f"fi-{n:02}-l-{stem}-text", unit, f"Texte: {ltitle}", f"{FI}/listening/{n:02}/", "fi-book",
                           [(ltitle, spec["reading"])])
             self.activity(f"fi-{n:02}-l-{stem}", unit, "listening", ltitle, spec["instructions"], spec["grading"],
                           spec["items"], f"{FI}/listening/{n:02}/ · textbook p. {spec['page']}",
-                          audio=self.audio(url))
+                          audio=self.audio(url), source="fi-book")
         # textbook activities adapted for one learner: culture notes, readings, practice, communication
         for a in cur.get("activities", []):
             self.quoted(a["page"], a["quote"], f"ch{n:02} {a['id']}")
             if a.get("reading"):
-                self.note(f"fi-{n:02}-{a['id']}-text", unit, a["title"], f"{FI}/toc/{n:02}/", "fi",
+                self.note(f"fi-{n:02}-{a['id']}-text", unit, a["title"], f"{FI}/toc/{n:02}/", "fi-book",
                           [(a["title"], a["reading"])])
                 self.quoted(a["page"], a["reading"], f"ch{n:02} {a['id']} reading")
             self.activity(f"fi-{n:02}-{a['id']}", unit, a["kind"], a["title"], a["instructions"], a["grading"],
-                          a["items"], f"textbook p. {a['page']}" + (f", {a['exercise']}" if a.get("exercise") else ""))
+                          a["items"], f"textbook p. {a['page']}" + (f", {a['exercise']}" if a.get("exercise") else ""),
+                          source="fi-book")
         # chapter quiz: a fixed sample of the chapter's own items
         quiz = quiz_vocab[:6] + quiz_grammar[:6]
         if quiz:
             self.activity(f"fi-{n:02}-quiz", unit, "quiz", f"Quiz: chapitre {n:02}",
-                          "A short check on the chapter: vocabulary and grammar items from its practice sets.",
+                          "A short check on the chapter: vocabulary and grammar items from its practice sets, each "
+                          "with its set's instruction.",
                           "exact", [dict(i) for i in quiz], f"{FI}/toc/{n:02}/")
+
+
+def credits(con: sqlite3.Connection, course: Course) -> dict[str, str]:
+    """What iBeto made of each part of Français interactif, written from the built pack (counts) and the
+    corrections the build applied, so the credits claim no adaptation the pack does not contain."""
+    one = lambda sql, *a: con.execute(sql, a).fetchone()[0]
+    fixed = {sid: [t for s, t in course.adaptations if s == sid] for sid in SOURCES}
+    errors = lambda sid: (f" Corrections and substitutions by iBeto: {'; '.join(fixed[sid])}." if fixed[sid] else "")
+    own_keys = [f"chapter {n:02} {t['title']}" for n, t in course.pho_tasks if t["form"] == "pairs"]
+    pho_tasks = len(course.pho_tasks)
+    site = (f"{one('SELECT count(*) FROM activity WHERE kind = ? AND source = ?', 'vocabulary', 'fi-site')} vocabulary "
+            f"lists ({one('SELECT count(*) FROM unit_vocab WHERE source = ?', 'fi-site')} rows) as typed recall, with "
+            f"accepted forms written by iBeto; {one('SELECT count(*) FROM note WHERE id GLOB ?', 'pho-*')} phonetics "
+            f"lessons as readings, their recordings as repeat-and-compare items with the rule each illustrates, and "
+            f"{pho_tasks} listening exercises keyed from the publisher's answer pages"
+            + (f" (key written by iBeto: {', '.join(own_keys)})" if own_keys else "")
+            + f"; {one('SELECT count(*) FROM audio WHERE source = ?', 'fi-site')} recordings re-encoded to 32 kbit/s "
+            f"AAC; English instructions and self-assessment cues written by iBeto." + errors("fi-site") + f" Licence: {BY3}")
+    book = (f"{one('SELECT count(*) FROM activity WHERE source = ?', 'fi-book')} textbook listening exercises with the "
+            f"site's recordings: English instructions and answer keys written by iBeto from the recordings, the "
+            f"exercise checked against its textbook page; "
+            f"{one('SELECT count(*) FROM unit_vocab WHERE source = ?', 'fi-book')} vocabulary rows taken from the "
+            f"textbook where the site's list is empty or misprinted." + errors("fi-book") + f" Licence: {BY4}")
+    tv = lambda sid, lic: (
+        f"{len(course.tv_sets[sid])} sets with the publisher's keys"
+        + (f" ({', '.join(course.tv_sets[sid])})" if sid == "fi-tv-by3" else "")
+        + ": accepted forms expanded from the keys (alternatives, optional letters), open answers shown with the key "
+        "as a model answer, and each chapter quiz repeats one item per set with the set's instruction and its "
+        "other blanks filled in." + errors(sid) + f" Licence: {lic}")
+    return {"fi-site": site, "fi-book": book, "fi-tv": tv("fi-tv", BY4), "fi-tv-by3": tv("fi-tv-by3", BY3)}
 
 
 def add_french_course(con: sqlite3.Connection, raw: Path, audio_dir: Path) -> dict:
@@ -930,6 +1003,8 @@ def add_french_course(con: sqlite3.Connection, raw: Path, audio_dir: Path) -> di
         course.chapter(n, title)
     for alias, topic in PILOT_ALIASES.items():
         con.execute("INSERT INTO unit_alias VALUES (?,?,?)", (alias, unit_id(1), topic))
+    for sid, text in credits(con, course).items():
+        con.execute("UPDATE source SET changes = ? WHERE id = ?", (text, sid))
     count = lambda t: con.execute(f"SELECT count(*) FROM {t}").fetchone()[0]
     return {"units": count("unit"), "words": count("unit_vocab"), "activities": count("activity"),
             "items": count("activity_item"), "notes": count("note"), "audio": count("audio"),

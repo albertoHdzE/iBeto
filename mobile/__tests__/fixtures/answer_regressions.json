@@ -72,6 +72,13 @@
   {"pack": "ja", "activity": "jpn-01-sentences", "prompt": "Read the kanji: 私は田中です。 Type the sentence in hiragana.", "answer": "私は田中です。", "verdict": "script"},
   {"pack": "ja", "activity": "jpn-01-quiz", "prompt": "Write in hiragana: Watashi wa Tanaka des. (I am Tanaka.)", "answer": "私は田中です。", "verdict": "script"},
   {"pack": "ja", "activity": "jpn-01-quiz", "prompt": "Write in hiragana: Watashi wa Tanaka des. (I am Tanaka.)", "answer": "わたしはたなかです。", "verdict": "right"},
-  {"pack": "ja", "activity": "jpn-01-quiz", "prompt": "Read the kanji: 私は田中です。 Type the sentence in hiragana.", "answer": "私は田中です。", "verdict": "script"}
+  {"pack": "ja", "activity": "jpn-01-quiz", "prompt": "Read the kanji: 私は田中です。 Type the sentence in hiragana.", "answer": "私は田中です。", "verdict": "script"},
+  {"pack": "fr", "activity": "fi-08-pho-lprof", "prompt": "Word 7", "answer": "[ø]", "verdict": "right"},
+  {"pack": "fr", "activity": "fi-08-pho-lprof", "prompt": "Word 8", "answer": "[ø]", "verdict": "wrong"},
+  {"pack": "fr", "activity": "fi-10-pho-lprof", "prompt": "Pair 5", "answer": "raison", "verdict": "right"},
+  {"pack": "fr", "activity": "fi-01-pho-accents", "prompt": "Repetez, s'il vous plait.", "answer": "Répétez, s'il vous plait.", "verdict": "accent"},
+  {"pack": "fr", "activity": "fi-01-quiz", "prompt_end": "Il y a ____ examen mercredi.", "answer": "un", "verdict": "right"},
+  {"pack": "fr", "activity": "fi-01-quiz", "prompt_end": "Il y a ____ examen mercredi.", "answer": "le", "verdict": "wrong"},
+  {"pack": "fr", "activity": "fi-13-quiz", "prompt_end": "Lorsque tu ____ (partir), nous ferons (faire) le ménage.", "answer": "partiras", "verdict": "right"}
  ]
 }

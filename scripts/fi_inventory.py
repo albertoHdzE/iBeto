@@ -96,9 +96,10 @@ def _norm(s: str) -> str:
     return s.replace("and", "").replace("presenttense", "").replace("togo", "").replace("future", "futur")
 
 
-def tv_titles(raw: Path, n: int) -> set[str]:
-    """Normalised titles of the chapter's Testez-vous sets (the publisher titles each set by its grammar point)."""
-    return {_norm(t["title"]) for t in testez_vous(raw, n)} if n in LISTENING_CHAPTERS else set()
+def tv_titles(raw: Path, n: int) -> dict[str, dict]:
+    """The chapter's Testez-vous sets by normalised title (the publisher titles each set by its grammar point)."""
+    return {_norm(t["title"]): t for t in testez_vous(raw, n)} \
+        if n in LISTENING_CHAPTERS else {}
 
 
 def kind_of(head: str, body: str) -> str:
@@ -173,11 +174,14 @@ def rows(raw: Path) -> list[dict]:
                     f"tex-{slug}; fi-{n:02}-tex-{slug}", "implemented",
                     "publisher exception: no Testez-vous set; items made from Tex's own example sentences")
                 continue
-            has_tv = _norm(re.sub(r"^\d+\.\d+\.\s*", "", label)) in tv
+            test = tv.get(_norm(re.sub(r"^\d+\.\d+\.\s*", "", label)))
+            has_tv = test is not None
+            fix = curated(n).get("testez_vous", {}).get(test["id"], {}).get("instructions") if test else None
             add(n, "grammar", label, f"grammar {n:02}.{i}", "grammar", f"{TEX}/{slug}.html", "", SITE,
                 f"tex-{slug}" + (f"; fi-{n:02}-tv-{slug}" if has_tv else ""),
                 "implemented" if has_tv else "missing",
-                "Tex's explanation + the publisher's Testez-vous items (publisher's keys)" if has_tv else
+                (f"Tex's explanation + the publisher's Testez-vous items (publisher's keys; set {test['id']}, "
+                 f"{test['license']})" + (f"; instruction corrected: {fix['note']}" if fix else "")) if has_tv else
                 "explanation only: the publisher has no Testez-vous set for this point")
         # listening recordings
         stems = keyed(n)

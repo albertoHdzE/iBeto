@@ -62,12 +62,12 @@ test('the starter is one chapter labelled preview, completed by code alone', () 
   expect(unitStatus(ja, u.id, progress)).toMatchObject({complete: true});
 });
 
-test('accepted forms are explicit per item: both long-sound spellings for romaji, kana (and the kanji form) for writing', () => {
+test('accepted forms are explicit per item: both long-sound spellings for romaji, kana only where kana is asked', () => {
   const ws10 = activityItems(ja, 'jpn-01-ws10');
   expect(ws10.find(i => i.prompt === 'Romaji for: とうきょう')!.answers).toEqual(['tookyoo', 'tōkyō']);
   expect(ws10.find(i => i.prompt === 'Hiragana for: tookyoo (Tokyo)')!.answers).toEqual(['とうきょう']);
   const s = activityItems(ja, 'jpn-01-sentences');
-  expect(s[0].answers).toEqual(['わたしはたなかです。', '私は田中です。']);
+  expect(s[0]).toMatchObject({answers: ['わたしはたなかです。'], reference: expect.stringContaining('私は田中です。')});
   expect(s[1]).toMatchObject({prompt: 'Read the kanji: 私は田中です。 Type the sentence in hiragana.', answers: ['わたしはたなかです。']});
 });
 

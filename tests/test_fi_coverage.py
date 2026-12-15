@@ -149,3 +149,26 @@ def test_phonetics_items_are_whole_tasks(pack):
                      "fi-13-pho-groupes": 2}
     key = dict(pack.execute("SELECT prompt, reference FROM activity_item WHERE activity_id = 'fi-08-pho-lprof'"))
     assert key["Word 5"] == "5. pièce [ɛ]" and key["Word 10"] == "10. deux [ø]" and key["Word 15"] == "15. école [ɔ]"
+
+
+def test_quiz_items_are_answerable_alone(pack):
+    """Build 4's chapter 13 quiz asked for a transformation without saying which; sibling blanks showed '…'."""
+    quiz = pack.execute("SELECT activity_id, ord, prompt FROM activity_item WHERE activity_id GLOB 'fi-*-quiz'").fetchall()
+    assert quiz
+    for aid, i, prompt in quiz:
+        instruction, _, item = prompt.rpartition("\n")
+        assert instruction and "…" not in item, (aid, i, prompt)
+    q13 = [p for a, _, p in quiz if a == "fi-13-quiz" and p.endswith("nous ferons un don. ____")]
+    assert len(q13) == 1 and "SI + IMPARFAIT --> CONDITIONNEL" in q13[0]
+
+
+def test_corrected_publisher_wording_and_credits(pack):
+    instr = dict(pack.execute("SELECT id, instructions FROM activity WHERE id IN ('fi-01-tv-det4', 'fi-01-tv-no3')"))
+    assert "indefinite article: un/une/des" in instr["fi-01-tv-det4"] and "0R" not in instr["fi-01-tv-no3"]
+    rows = dict(pack.execute("SELECT id, changes FROM source"))
+    assert set(rows) == {"fi-book", "fi-site", "fi-tv", "fi-tv-by3", "tex"}
+    assert not any("pair and class" in c for c in rows.values())  # no such adaptation in the pack (yet)
+    assert "cid-2328" in rows["fi-tv-by3"] and "cid-70" in rows["fi-tv-by3"]
+    assert "indefinite" in rows["fi-tv"] and "075" in rows["fi-site"]
+    by_source = dict(pack.execute("SELECT source, count(*) FROM activity GROUP BY source"))
+    assert by_source["fi-tv-by3"] == 2 and by_source["fi-book"] == by_source.get("fi-book", 0) > 0

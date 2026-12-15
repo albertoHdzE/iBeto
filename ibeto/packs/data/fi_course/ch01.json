@@ -579,5 +579,21 @@
     "instructions": "B. Placez les accents. These lines from the chapter 1 vocabulary list have lost their accents. Type each line with its accents (é, è, à, ù, ê, ô, î, ç). Key: the publisher's answer page."
    }
   ]
+ },
+ "testez_vous": {
+  "cid-18": {
+   "instructions": {
+    "page": "Give the correct form of the definite article: un/une/des",
+    "use": "Give the correct form of the indefinite article: un/une/des",
+    "note": "the publisher's instruction calls un/une/des definite articles; corrected to indefinite (the set's title: determiners indefinite articles)"
+   }
+  },
+  "cid-15": {
+   "instructions": {
+    "page": "Indicate the gender of the given word: masculine, feminine, masculine 0R feminine.",
+    "use": "Indicate the gender of the given word: masculine, feminine, masculine OR feminine.",
+    "note": "typo in the publisher's instruction (0R with a zero) corrected to OR"
+   }
+  }
  }
 }

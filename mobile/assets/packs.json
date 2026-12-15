@@ -29,20 +29,20 @@
     "file": "fr.pack.sqlite",
     "name": "French course (Français interactif, chapters 0-13)",
     "built": "2026-12-15",
-    "bytes": 1220608,
-    "sha256": "50eb6a0960bab2695f68cb4bd4e0bb86d12178ef139ffae84f943fe170e3cbab",
+    "bytes": 1273856,
+    "sha256": "259305653b4c87633d626495746b9dc26b51aef0b532386c95993c2c37f9dd9c",
     "units": 14,
     "words": 1571,
-    "activities": 266,
-    "items": 2921,
+    "activities": 271,
+    "items": 3058,
     "audio": {
-      "files": 136,
-      "bytes": 30121663,
-      "sha256": "392a86d804100ed7bbeb7d576e935e6a6d0bd8b8b76303bf1dad93523dace0c0"
+      "files": 141,
+      "bytes": 31543200,
+      "sha256": "c043b9eded721b156a8ae085b78ab4e0ef28d69d3b3a74cf2b491fa908ad5a75"
     },
     "source": {
       "inputs": "ibeto/packs/data/fi_inputs.json",
-      "sha256": "48cb841dad2ad20fd690f8f3a91b2ca785f8384accd7c0758c4f0342d6bb71e4"
+      "sha256": "24c2a9101c71e71af291b1eecf3368c5c335e841f2990cdf8ef9845351e9e37c"
     },
     "ffmpeg": "8.1.1"
   },
@@ -63,7 +63,7 @@
     "name": "Japanese starter (JPN101 hiragana, preview)",
     "built": "2026-12-15",
     "bytes": 163840,
-    "sha256": "08dae26a9f7f6a2eeb6c97cfcb8acf3c2ad2611f912ee2b6e89a923d53ba00df",
+    "sha256": "82ad698db92006f20016b69161b6f9ed8f764d85f6a748694d1d8f598afde4e0",
     "units": 1,
     "words": 41,
     "activities": 7,
