@@ -568,5 +568,16 @@
     ]
    }
   ]
+ },
+ "phonetics": {
+  "tasks": [
+   {
+    "id": "pho-accents",
+    "form": "rows-key",
+    "grading": "exact",
+    "title": "Phonétique: placez les accents",
+    "instructions": "B. Placez les accents. These lines from the chapter 1 vocabulary list have lost their accents. Type each line with its accents (é, è, à, ù, ê, ô, î, ç). Key: the publisher's answer page."
+   }
+  ]
  }
 }

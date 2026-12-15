@@ -283,5 +283,21 @@
     ]
    }
   ]
+ },
+ "phonetics": {
+  "tasks": [
+   {
+    "id": "pho-lprof",
+    "form": "columns",
+    "grading": "choice",
+    "clips": [
+     "046",
+     "047",
+     "048"
+    ],
+    "title": "Listening proficiency: [e]/[ɛ], [ø]/[œ], [o]/[ɔ]",
+    "instructions": "You will hear 3 series of words contrasting these vowel sounds (words 1-6, 7-12, 13-18). Play the series and decide for each word whether you hear the first or the second vowel. Key: the publisher's answer page."
+   }
+  ]
  }
 }

@@ -438,5 +438,21 @@
     }
    ]
   }
+ },
+ "phonetics": {
+  "tasks": [
+   {
+    "id": "pho-groupes",
+    "form": "paragraph",
+    "grading": "self",
+    "clips": [
+     "082",
+     "083"
+    ],
+    "title": "Listening proficiency: les groupes rythmiques",
+    "instructions": "B. Listen to the paragraph. As it is read, decide where the breaks are between the groupes rythmiques, as the example shows with |. Then read the paragraph aloud, respecting the groups and the rising and falling intonation.",
+    "cues": "The publisher's answer marks each break with a slash (/). Did you hear the same groups?"
+   }
+  ]
  }
 }

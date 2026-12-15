@@ -448,5 +448,36 @@
     ]
    }
   ]
+ },
+ "phonetics": {
+  "title": {
+   "page": "les voyelles nasales ../../, /õ/ et /œ/",
+   "use": "les voyelles nasales /ã/, /ɛ̃/, /õ/ et /œ/",
+   "note": "publisher exception: the page title has lost its first two symbols; restored from the page's own list of the 4 nasal vowels"
+  },
+  "tasks": [
+   {
+    "id": "pho-lprof",
+    "form": "pairs",
+    "grading": "choice",
+    "clips": [
+     "062"
+    ],
+    "title": "Listening proficiency: les voyelles nasales",
+    "instructions": "You will hear 10 pairs of words. For each pair, choose the word that contains a nasal vowel. The pairs are the publisher's; the key is iBeto's.",
+    "answers": [
+     "main",
+     "bon",
+     "sainte",
+     "bandeau",
+     "raison",
+     "moment",
+     "garçon",
+     "blonde",
+     "an",
+     "bon"
+    ]
+   }
+  ]
  }
 }

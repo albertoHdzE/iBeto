@@ -27,6 +27,7 @@ import re
 import sqlite3
 import subprocess
 import urllib.request
+from html.parser import HTMLParser
 from pathlib import Path
 
 from ibeto.packs.lesson_path import LessonPath
@@ -131,6 +132,12 @@ def input_urls(raw: Path) -> dict[str, str]:
             for u in re.findall(r'https://media\.la\.utexas\.edu:443/fi/aud/((?:pho|listening)/[^"\']+\.mp3)',
                                 read_html(p)):
                 urls[f"aud/{u}"] = f"{MEDIA}/{u}"
+        if rel.startswith("pho/") and p.exists():  # the answer page of the listening proficiency exercise
+            for name in re.findall(r'href="(\d\d_lprof_ans\.html)"', read_html(p)):
+                urls[f"pho/{name}"] = f"{FI}/html/pho/{name}"
+    for n, *_ in CHAPTERS:  # recordings the page should link but does not (curated audio fixes)
+        for fix in curated(n).get("phonetics", {}).get("audio", []):
+            urls[f"aud/pho/{fix['use']}.mp3"] = f"{MEDIA}/pho/{fix['use']}.mp3"
     return dict(sorted(urls.items()))
 
 
@@ -349,38 +356,195 @@ def tex_page(raw: Path, slug: str) -> dict:
     return {"slug": slug, "title": title, "sections": sections, "texercise": ex}
 
 
+class _PageEvents(HTMLParser):
+    """A publisher page body as a flat stream of events: ("AUDIO", url), ("HEAD", text) for a heading, ("ROW",
+    text) for a table row or list item, ("TEXT", text) for any other block of text. Table rows also keep their
+    cells (`cells`, by event index). Scripts are skipped (chapters 07 and 09 initialise their players inline);
+    struck-through letters (the answer key of chapter 11) are written in [brackets], underlined letters (the e
+    muet of chapter 11) with a combining low line."""
+
+    BLOCK = frozenset({"p", "div", "br", "h1", "h2", "h3", "h4", "center"})
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.events: list[tuple[str, str]] = []
+        self.cells: dict[int, list[str]] = {}
+        self.buf: list[str] = []
+        self.row: list[str] | None = None
+        self.skip = self.table = self.lists = 0
+        self.in_audio = False
+        self.head: str | None = None
+        self.spans: list[str | None] = []
+        self.under = 0
+
+    def flush(self) -> None:
+        text = " ".join("".join(self.buf).split())
+        self.buf = []
+        if self.row is not None:
+            if text:
+                if not self.row:
+                    self.row.append("")
+                self.row[-1] = f"{self.row[-1]} {text}".strip()
+            return
+        if re.search(r"\w", text):  # a stray ";" after a player (chapter 11) is no text
+            kind = "HEAD" if self.head else "ROW" if (self.table or self.lists) else "TEXT"
+            self.events.append((kind, text))
+
+    def end_row(self) -> None:
+        self.flush()
+        if self.row is not None:
+            cells, self.row = self.row, None
+            if any(cells):
+                self.cells[len(self.events)] = cells
+                self.events.append(("ROW", " ".join(c for c in cells if c)))
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag in ("script", "style"):
+            self.skip += 1
+        elif tag == "audio":
+            self.flush()
+            self.in_audio = True
+        elif tag == "source" and self.in_audio:
+            self.events.append(("AUDIO", a.get("src") or ""))
+        elif tag == "table":
+            self.end_row()
+            self.table += 1
+        elif tag in ("ol", "ul"):
+            self.flush()
+            self.lists += 1
+        elif tag == "tr":
+            self.end_row()
+            self.row = []
+        elif tag in ("td", "th"):
+            if self.row is not None:
+                self.flush()
+                self.row.append("")  # the cell's position, kept when it is empty
+        elif tag == "li":
+            self.flush()
+        elif tag == "h2" or (tag == "span" and "phd" in (a.get("class") or "")):
+            self.flush()
+            self.head = tag
+        elif tag in ("span", "u"):
+            style = f"{a.get('class') or ''} {a.get('style') or ''}"
+            mark = ("struck" if "strikethrough" in style or "line-through" in style
+                    else "under" if tag == "u" or "underline" in style else None)
+            self.spans.append(mark)
+            if mark == "struck":
+                self.buf.append("[")
+            elif mark == "under":
+                self.under = len(self.buf)
+        elif tag in self.BLOCK:
+            self.flush()
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style"):
+            self.skip -= 1
+        elif tag == "audio":
+            self.in_audio = False
+        elif self.head == tag:
+            self.flush()
+            self.head = None
+        elif tag in ("span", "u"):
+            mark = self.spans.pop() if self.spans else None
+            if mark == "struck":
+                self.buf.append("]")
+            elif mark == "under":  # an underlined letter keeps its mark: e̲
+                self.buf[self.under:] = ["".join(c + "\u0332" if c.strip() else c for c in "".join(self.buf[self.under:]))]
+        elif tag == "table":
+            self.end_row()
+            self.table -= 1
+        elif tag in ("ol", "ul"):
+            self.flush()
+            self.lists -= 1
+        elif tag == "tr":
+            self.end_row()
+        elif tag in ("td", "th") or tag == "li" or tag in self.BLOCK:
+            self.flush()
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag == "audio":
+            self.in_audio = False
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.buf.append(data)
+
+
+def page_events(path: Path) -> tuple[list[tuple[str, str]], dict[int, list[str]]]:
+    """The events of a publisher page's body (_PageEvents) and the cells of its table rows."""
+    t = read_html(path)
+    start = t.index(">", t.index("field--name-body")) + 1
+    p = _PageEvents()
+    p.feed(t[start:t.index("</article>", start)])
+    p.flush()
+    p.end_row()
+    return p.events, p.cells
+
+
+def _stem(url: str) -> str:
+    return url.rsplit("/", 1)[1].removesuffix(".mp3")
+
+
+_EXAMPLE_END = re.compile(r"^(\d+\.\s+\D|[A-D]\.\s)|:$")  # a numbered rule, a new part, or text introducing one
+
+
 def phonetics(raw: Path, chapter: int) -> dict:
-    """The chapter's phonetics lesson: title, prose (heading, paragraph) and the recorded examples (heading,
-    recording URL, example lines). The page is read as a sequence of lines: a recording starts a clip, the short
-    lines after it are its examples, a paragraph of prose ends it."""
-    t = read_html(raw / f"pho/{chapter:02}.html")
-    title = clean(re.search(r'<h1 class="title">(.*?)</h1>', t, re.DOTALL).group(1))
-    body = t[t.index(">", t.index("field--name-body")) + 1:]
-    body = " ".join(body[:body.index("</article>")].split())
-    body = re.sub(r'<audio.*?src="([^"]+)".*?</audio>', lambda m: f"\n@@AUDIO {m.group(1)}\n", body, flags=re.DOTALL)
-    body = re.sub(r"<source[^>]*>", "", body)
-    body = re.sub(r"<h2[^>]*>(.*?)</h2>", lambda m: f"\n@@H2 {clean(m.group(1))}\n", body, flags=re.DOTALL)
-    body = re.sub(r"<span class=\"phd\">(.*?)</span>", lambda m: f"\n@@H3 {clean(m.group(1))}\n", body, flags=re.DOTALL)
-    body = re.sub(r"</t[dh]>", " ", body)
-    body = re.sub(r"</tr>|<br\s*/?>|</p>|<p[^>]*>|</?table[^>]*>|</?tbody>", "\n", body)
-    prose, clips, heading = [], [], title
-    for line in body.split("\n"):
-        if line.startswith("@@AUDIO "):
-            clips.append({"heading": heading, "audio": line[8:].strip(), "lines": []})
+    """The chapter's phonetics lesson: title, prose (heading, paragraph), the recorded examples and the rows no
+    recording precedes. A clip is a recording, the rows after it (or, without rows, the short example lines
+    after it) and the rule it illustrates (`cue`: the last line of text before it). Rows without a recording
+    are prose, except after an "Answers ..." link: those are an exercise (chapter 01's accents) that a curated
+    task must take (Course.phonetics)."""
+    path = raw / f"pho/{chapter:02}.html"
+    title = clean(re.search(r'<h1 class="title">(.*?)</h1>', read_html(path), re.DOTALL).group(1))
+    ev, _ = page_events(path)
+    prose, clips, loose, heading, last_text, exercise = [], [], [], title, "", False
+    i = 0
+    while i < len(ev):
+        kind, value = ev[i]
+        if kind == "AUDIO":
+            clip = {"audio": value, "stem": _stem(value), "heading": heading, "cue": last_text, "lines": []}
+            j = i + 1
+            if j + 1 < len(ev) and ev[j][0] == "HEAD" and ev[j + 1][0] == "ROW":  # a table headed by its sound
+                clip["lines"].append(ev[j][1])
+                j += 1
+            while j < len(ev) and ev[j][0] == "ROW":
+                clip["lines"].append(ev[j][1])
+                j += 1
+            if j == i + 1:  # no rows: the example lines that follow, up to the next rule
+                while j < len(ev) and ev[j][0] == "TEXT" and (ev[j][1] == "example:" or len(ev[j][1]) <= 100
+                                                              and not _EXAMPLE_END.search(ev[j][1])):
+                    if ev[j][1] != "example:":
+                        clip["lines"].append(re.sub(r"^example:\s*", "", ev[j][1]))
+                    j += 1
+            if j < len(ev) and ev[j][0] == "TEXT":  # a passage read on the recording (chapter 13)
+                clip["after"] = ev[j][1].removesuffix("Answers ...").strip()
+            clips.append(clip)
+            last_text, exercise, i = "", False, j
             continue
-        if line.startswith(("@@H2 ", "@@H3 ")):
-            heading = line[5:].strip() if line.startswith("@@H2 ") else heading
-            if line.startswith("@@H3 ") and clips:
-                clips[-1]["lines"].append(line[5:].strip())
-            continue
-        text = clean(line)
-        if not text:
-            continue
-        if clips and len(text) < 120 and not text.endswith(":") and clips[-1]["heading"] == heading:
-            clips[-1]["lines"].append(text)
-        else:
-            prose.append((heading, text))
-    return {"title": title, "prose": prose, "clips": clips}
+        if kind == "HEAD":
+            heading, last_text, exercise = value, "", False
+        elif kind == "TEXT" and value.endswith("Answers ..."):
+            exercise = True
+            if value != "Answers ...":
+                prose.append((heading, value.removesuffix("Answers ...").strip()))
+        elif kind == "TEXT":
+            prose.append((heading, value))
+            last_text, exercise = value, False
+        elif kind == "ROW" and exercise:
+            loose.append({"heading": heading, "cue": last_text, "row": value})
+        elif kind == "ROW":
+            prose.append((heading, value))
+        i += 1
+    return {"title": title, "prose": prose, "clips": clips, "rows": loose}
+
+
+def answer_key(raw: Path, chapter: int) -> list[list[str]]:
+    """The publisher's answer page for the chapter's listening proficiency exercise (pho/NN_lprof_ans.html): its
+    rows, as cells (a list item or a text block is one cell). Deleted letters are in [brackets]."""
+    ev, cells = page_events(raw / f"pho/{chapter:02}_lprof_ans.html")
+    return [cells.get(k, [v]) for k, (kind, v) in enumerate(ev) if kind in ("ROW", "TEXT")]
 
 
 def _expand(answer: str) -> list[str]:
@@ -477,6 +641,11 @@ def in_textbook(pdf: Path, page: int, quote: str, cache: dict) -> bool:
 
 # --- the course --------------------------------------------------------------------------------------------
 
+def _unaccent(s: str) -> str:
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", _squash(s)) if not unicodedata.combining(c))
+
+
 def curated(chapter: int) -> dict:
     p = CURATED / f"ch{chapter:02}.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
@@ -535,6 +704,106 @@ class Course(LessonPath):
     def quoted(self, page: int, quote: str, where: str) -> None:
         if not in_textbook(self.pdf, page, quote, self.pages):
             raise ValueError(f"{where}: not on textbook page {page}: {quote[:80]!r}")
+
+    # pronunciation
+    def phonetics(self, n: int, unit: str, spec: dict) -> None:
+        """The phonetics lesson (a reading), its recordings as repeat-and-compare items, then the curated tasks
+        (`spec["tasks"]`) that take the page's listening exercises, keyed from the publisher's answer page."""
+        ph = phonetics(self.raw, n)
+        for fix in spec.get("audio", []):  # publisher exception: a player linking the wrong recording
+            clip = next(c for c in ph["clips"] if c["stem"] == fix["page"] and c["lines"][:1] == [fix["line"]])
+            clip["audio"], clip["stem"] = f"{MEDIA}/pho/{fix['use']}.mp3", fix["use"]
+        title = spec.get("title", {}).get("use", ph["title"])
+        if "title" in spec and spec["title"]["page"] != ph["title"]:
+            raise ValueError(f"ch{n:02} phonetics: the page title is {ph['title']!r}")
+        self.note(f"pho-{n:02}", unit, f"Phonétique: {title}",
+                  f"{FI}/html/pho/{n:02}.html" if n else f"{FI}/html/pho/00/", "fi",
+                  [(title if h == ph["title"] else h, t) for h, t in ph["prose"]])
+        taken = {stem for task in spec.get("tasks", []) for stem in task.get("clips", [])}
+        if ph["rows"] and not any(t["form"] == "rows-key" for t in spec.get("tasks", [])):
+            raise ValueError(f"ch{n:02} phonetics: an exercise no task takes: {ph['rows'][0]['row']!r}")
+        repeat = [c for c in ph["clips"] if c["stem"] not in taken]
+        if empty := [c["stem"] for c in repeat if not c["lines"]]:
+            raise ValueError(f"ch{n:02} phonetics: recordings with nothing to repeat: {empty}")
+        self.activity(f"fi-{n:02}-pho", unit, "pronunciation", f"Phonétique: {title}",
+                      "Read the rule, play the recording, then say the lines aloud yourself. Compare with the "
+                      "recording.", "self",
+                      [{"prompt": "\n".join(([c["cue"]] if c["cue"] else []) + c["lines"]), "audio": self.audio(c["audio"]),
+                        "reference": None,
+                        "cues": f"Did you follow the pattern of “{title if c['heading'] == ph['title'] else c['heading']}” "
+                                "as the recording does?"}
+                       for c in repeat], f"{FI}/html/pho/{n:02}.html")
+        for task in spec.get("tasks", []):
+            items = self.phonetics_items(n, ph, task)
+            self.activity(f"fi-{n:02}-{task['id']}", unit, "pronunciation", task["title"], task["instructions"],
+                          task["grading"], items, f"{FI}/html/pho/{n:02}.html · key: {FI}/html/pho/{n:02}_lprof_ans.html"
+                          if task["form"] != "pairs" else f"{FI}/html/pho/{n:02}.html")
+
+    def phonetics_items(self, n: int, ph: dict, task: dict) -> list[dict]:
+        """A listening exercise's items, built from the page and its answer key (forms: rows-key, columns, pairs,
+        struck, paragraph). Every check compares the page with the key; a mismatch raises."""
+        clips = {c["stem"]: c for c in ph["clips"]}
+        missing = [s for s in task.get("clips", []) if s not in clips]
+        if missing:
+            raise ValueError(f"ch{n:02} {task['id']}: no recording {missing} on the page")
+        form, cues = task["form"], task.get("cues")
+        if form == "rows-key":  # rows to correct, the key's rows in the same order
+            key = [cells[-1] for cells in answer_key(self.raw, n)]
+            rows = [r["row"] for r in ph["rows"]]
+            if len(key) != len(rows) or any(_unaccent(k) != _unaccent(r) for k, r in zip(key, rows)):
+                raise ValueError(f"ch{n:02} {task['id']}: the key does not match the page's rows")
+            return [{"prompt": r, "answers": [k], "reference": k} for r, k in zip(rows, key)]
+        if form == "columns":  # numbered words; the column the key writes a word in is its sound
+            items, symbols, clip_of = [], None, {}
+            for stem in task["clips"]:
+                head, *numbers = clips[stem]["lines"]
+                clip_of |= {int(x.rstrip(".")): (stem, head) for x in numbers}
+            for cells in answer_key(self.raw, n):
+                if not cells[0]:
+                    symbols = [c for c in cells if c]
+                    continue
+                num = int(cells[0].rstrip("."))
+                filled = [(i, c) for i, c in enumerate(cells[1:]) if c]
+                if len(filled) != 1 or len(symbols) != 2:
+                    raise ValueError(f"ch{n:02} {task['id']}: key row {cells} has no single answer")
+                stem, head = clip_of[num]
+                if head.split() != symbols:
+                    raise ValueError(f"ch{n:02} {task['id']}: recording {stem} is {head!r}, key says {symbols}")
+                word = filled[0][1]
+                sym = symbols[0] if filled[0][0] < len(cells) // 2 else symbols[1]
+                items.append({"prompt": f"Word {num}", "choices": symbols, "answers": [sym],
+                              "reference": f"{num}. {word} {sym}", "audio": self.audio(clips[stem]["audio"])})
+            if sorted(i["prompt"] for i in items) != sorted(f"Word {k}" for k in clip_of):
+                raise ValueError(f"ch{n:02} {task['id']}: key and page number different words")
+            return items
+        if form == "pairs":  # the page's pairs; iBeto's key (the publisher shows the pairs only)
+            (stem,) = task["clips"]
+            pairs = [line.split("/") for line in clips[stem]["lines"]]
+            if len(pairs) != len(task["answers"]) or any(a not in p for a, p in zip(task["answers"], pairs)):
+                raise ValueError(f"ch{n:02} {task['id']}: answers do not match the page's pairs")
+            return [{"prompt": f"Pair {k}", "choices": p, "answers": [a], "audio": self.audio(clips[stem]["audio"]),
+                     "reference": f"{' / '.join(p)}: {a} has the nasal vowel"}
+                    for k, (p, a) in enumerate(zip(pairs, task["answers"]), 1)]
+        if form == "struck":  # sentences; the key strikes the deleted letters
+            (stem,) = task["clips"]
+            key = [cells[-1] for cells in answer_key(self.raw, n)]
+            lines = clips[stem]["lines"]
+            if len(key) != len(lines) or any(_squash(re.sub(r"[\[\]]", "", k)).rstrip(".") != _squash(s).rstrip(".")
+                                             for k, s in zip(key, lines)):
+                raise ValueError(f"ch{n:02} {task['id']}: the key does not match the page's sentences")
+            return [{"prompt": s, "reference": k, "cues": cues, "audio": self.audio(clips[stem]["audio"])}
+                    for s, k in zip(lines, key)]
+        if form == "paragraph":  # a passage read aloud; the key marks its breaks with slashes
+            *_, stem = task["clips"]
+            text = clips[stem].get("after", "")
+            (key,) = [cells[-1] for cells in answer_key(self.raw, n)]
+            if _squash(key.replace("/", "")) != _squash(text):
+                raise ValueError(f"ch{n:02} {task['id']}: the key is not the page's passage")
+            examples = [{"prompt": "Example:\n" + "\n".join(clips[e]["lines"]), "audio": self.audio(clips[e]["audio"]),
+                         "reference": "\n".join(clips[e]["lines"]), "cues": "Listen for the breaks marked |."}
+                        for e in task["clips"][:-1]]
+            return examples + [{"prompt": text, "reference": key, "cues": cues, "audio": self.audio(clips[stem]["audio"])}]
+        raise ValueError(f"ch{n:02} {task['id']}: unknown form {form!r}")
 
     # chapter
     def chapter(self, n: int, title: str) -> None:
@@ -616,16 +885,7 @@ class Course(LessonPath):
                 quiz_grammar += g["items"][:1]
             else:
                 self.problems.append(f"ch{n:02} {slug}: no Testez-vous set (explanation only)")
-        # pronunciation
-        ph = phonetics(self.raw, n)
-        self.note(f"pho-{n:02}", unit, f"Phonétique: {ph['title']}",
-                  f"{FI}/html/pho/{n:02}.html" if n else f"{FI}/html/pho/00/", "fi", ph["prose"])
-        clips = [c for c in ph["clips"] if c["lines"]]
-        self.activity(f"fi-{n:02}-pho", unit, "pronunciation", f"Phonétique: {ph['title']}",
-                      "Play each recording, then say the lines aloud yourself. Compare with the recording.", "self",
-                      [{"prompt": "\n".join(c["lines"]), "audio": self.audio(c["audio"]), "reference": None,
-                        "cues": f"Did you follow the pattern of “{c['heading']}” as the recording does?"}
-                       for c in clips], f"{FI}/html/pho/{n:02}.html")
+        self.phonetics(n, unit, cur.get("phonetics", {}))
         # listening: the publisher's recordings, keyed by iBeto
         for ltitle, url in listening(self.raw, n):
             stem = url.rsplit("/", 1)[1][:-4]

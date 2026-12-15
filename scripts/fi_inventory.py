@@ -47,6 +47,13 @@ SITE = "CC BY 3.0 (site footer)"
 BOOK = "CC BY 4.0 (textbook title page)"
 # publisher exception: chapter 10's Dictogloss 2 recording is filed as Dictogloss1b
 DICTOGLOSS_FILES = {(10, 2): "10_Dictogloss1b"}
+PHO_FORMS = {  # how each kind of phonetics exercise is practised (francais_interactif.Course.phonetics_items)
+    "rows-key": "typed, graded against the publisher's answer page (pho/NN_lprof_ans)",
+    "columns": "choice of the sound for each recorded word, key from the publisher's answer page",
+    "pairs": "choice of the word with the sound for each recorded pair (the publisher's pairs, iBeto's key)",
+    "struck": "repeat and decide, self-assessed against the publisher's answer page",
+    "paragraph": "mark the groups while listening, self-assessed against the publisher's answer page",
+}
 EXERCISE = re.compile(r"^(Exercice|Dictogloss)\s+(\d+)\s*[.:]\s*(.*)$")
 
 
@@ -147,9 +154,15 @@ def rows(raw: Path) -> list[dict]:
                 + "list + typed recall with the publisher's accepted forms; word recordings not bundled (substitution: "
                 "the chapter's phonetics and listening recordings are bundled)")
         # phonetics
+        pho = curated(n).get("phonetics", {})
+        tasks = pho.get("tasks", [])
         add(n, "phonetics", "Phonétique", "pronunciation", "pronunciation",
-            f"{FI}/html/pho/{n:02}.html" if n else f"{FI}/html/pho/00/", "", SITE, f"pho-{n:02}; fi-{n:02}-pho",
-            "implemented", "explanation + bundled recordings, repeat-and-compare (self-assessed)")
+            f"{FI}/html/pho/{n:02}.html" if n else f"{FI}/html/pho/00/", "", SITE,
+            "; ".join([f"pho-{n:02}", f"fi-{n:02}-pho"] + [f"fi-{n:02}-{t['id']}" for t in tasks]), "implemented",
+            "explanation + bundled recordings, repeat-and-compare (self-assessed), each with the rule it illustrates"
+            + "".join(f"; {t['title']}: {PHO_FORMS[t['form']]}" for t in tasks)
+            + "".join(f"; {f['note']}" for f in pho.get("audio", []))
+            + (f"; {pho['title']['note']}" if "title" in pho else ""))
         # grammar points and the publisher's self-tests
         points = toc_grammar(raw, n)
         tv = tv_titles(raw, n)

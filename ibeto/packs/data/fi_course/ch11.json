@@ -547,5 +547,20 @@
     }
    ]
   }
+ },
+ "phonetics": {
+  "tasks": [
+   {
+    "id": "pho-lprof",
+    "form": "struck",
+    "grading": "self",
+    "clips": [
+     "067"
+    ],
+    "title": "Listening proficiency: le e muet",
+    "instructions": "Listen and repeat each sentence. Decide whether each e muet is pronounced or deleted, then compare with the publisher's answer.",
+    "cues": "In the answer, the letters in [brackets] are deleted (not pronounced). Did you delete the same ones?"
+   }
+  ]
  }
 }

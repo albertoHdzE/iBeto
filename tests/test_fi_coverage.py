@@ -85,7 +85,7 @@ def test_each_chapter_teaches_every_strand(pack):
     for n in range(14):
         unit = f"fi-c{n:02}"
         assert kinds[(unit, "vocabulary")] >= 1, unit
-        assert kinds[(unit, "pronunciation")] == 1, unit
+        assert kinds[(unit, "pronunciation")] >= 1, unit  # the lesson's repeat items, then its listening tasks
         if n:
             assert kinds[(unit, "grammar")] >= 1, unit
             assert kinds[(unit, "listening")] >= 1, unit
@@ -136,3 +136,16 @@ def test_ledger_is_current():
     r = subprocess.run([sys.executable, str(ROOT / "scripts/fi_inventory.py"), "--raw", str(raw), "--check"],
                        capture_output=True, text=True, check=False)
     assert r.returncode == 0, r.stderr or r.stdout
+
+
+def test_phonetics_items_are_whole_tasks(pack):
+    """Build 4 shipped player scripts as prompts and empty numbered lines for chapter 8's discrimination task."""
+    bad = [(a, i) for a, i, p in pack.execute("SELECT activity_id, ord, prompt FROM activity_item")
+           if re.search(r"videojs|myPlayer", p) or not p.strip() or any(re.fullmatch(r"\d+\.", x.strip()) for x in p.split("\n"))]
+    assert not bad
+    tasks = {a: n for a, n in pack.execute("SELECT activity_id, count(*) FROM activity_item "
+                                           "WHERE activity_id GLOB 'fi-[0-9][0-9]-pho-*' GROUP BY activity_id")}
+    assert tasks == {"fi-01-pho-accents": 8, "fi-08-pho-lprof": 18, "fi-10-pho-lprof": 10, "fi-11-pho-lprof": 9,
+                     "fi-13-pho-groupes": 2}
+    key = dict(pack.execute("SELECT prompt, reference FROM activity_item WHERE activity_id = 'fi-08-pho-lprof'"))
+    assert key["Word 5"] == "5. pièce [ɛ]" and key["Word 10"] == "10. deux [ø]" and key["Word 15"] == "15. école [ɔ]"

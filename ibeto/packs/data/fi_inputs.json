@@ -666,6 +666,11 @@
    "sha256": "482994619d9628863745b55c4b55b99d37a2c899200118f5af241544911e8d19",
    "bytes": 281119
   },
+  "aud/pho/075.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/075.mp3",
+   "sha256": "9709e0b1e71a0cbace96ea212c5bb5305ce8e556c23caf0c139514949ae5bf73",
+   "bytes": 89224
+  },
   "aud/pho/076.mp3": {
    "url": "https://media.la.utexas.edu:443/fi/aud/pho/076.mp3",
    "sha256": "180819d38a53ac6529e6dd5b22c9537b5caf21e2cc986a5b70c0797558850547",
@@ -781,6 +786,11 @@
    "sha256": "e1e68759eb2ac44c3ef3c2ea0188826ef616f3b0da07396ae3547fc91fb3b680",
    "bytes": 25995
   },
+  "pho/01_lprof_ans.html": {
+   "url": "https://www.laits.utexas.edu/fi/html/pho/01_lprof_ans.html",
+   "sha256": "9568c552d3fc8514dbf5ba28a5b12e4799d6c0ee590a8d903a34f85693bedc9f",
+   "bytes": 22718
+  },
   "pho/02.html": {
    "url": "https://www.laits.utexas.edu/fi/html/pho/02.html",
    "sha256": "443bf4d0efc58175381208297a45d5385f166bae7f150a5e51f7d359848de600",
@@ -816,6 +826,11 @@
    "sha256": "a76423bd633431591ab75f73660f4a1c5d34905df27edb84ec5a991390d4a8a7",
    "bytes": 32831
   },
+  "pho/08_lprof_ans.html": {
+   "url": "https://www.laits.utexas.edu/fi/html/pho/08_lprof_ans.html",
+   "sha256": "6c18bb5336f3b278e5d93a68a79e4ea224287dc592f739fd6d1baccc87e3bb91",
+   "bytes": 27834
+  },
   "pho/09.html": {
    "url": "https://www.laits.utexas.edu/fi/html/pho/09.html",
    "sha256": "9b265ea6574f01f462be94750566359b2d7d951faee30e4d5ac3b84148b0c79b",
@@ -831,6 +846,11 @@
    "sha256": "869c28bea8f8f072f282fefcd79d0907d125d56e7e52352224d9d8fa87838c54",
    "bytes": 27318
   },
+  "pho/11_lprof_ans.html": {
+   "url": "https://www.laits.utexas.edu/fi/html/pho/11_lprof_ans.html",
+   "sha256": "1278467abaf0f4636f2e7db02efbc57cc0d102ceaebc66020b71ca7bf2503a0f",
+   "bytes": 22617
+  },
   "pho/12.html": {
    "url": "https://www.laits.utexas.edu/fi/html/pho/12.html",
    "sha256": "3618e7a35397f36381148322eb12ab0372004cae6fd3b190e98e3d5ab3fc0e8c",
@@ -840,6 +860,11 @@
    "url": "https://www.laits.utexas.edu/fi/html/pho/13.html",
    "sha256": "22be7b14ca306102a89ac17553b2bfd51b06e4a5691b27f53ee9674bb92ea3d2",
    "bytes": 36102
+  },
+  "pho/13_lprof_ans.html": {
+   "url": "https://www.laits.utexas.edu/fi/html/pho/13_lprof_ans.html",
+   "sha256": "9d0c6d3983845308eab94a8a176bc1e0d5211492f8b796efd7d360af01e3590d",
+   "bytes": 21634
   },
   "tex/adj1.html": {
    "url": "https://www.laits.utexas.edu/tex/gr/adj1.html",

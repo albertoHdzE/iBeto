@@ -347,5 +347,15 @@
     ]
    }
   ]
+ },
+ "phonetics": {
+  "audio": [
+   {
+    "page": "074",
+    "line": "un client honnête",
+    "use": "075",
+    "note": "publisher exception: the player for 'Liaison interdite, 1. noun + adjective' links 074 (the example for être) a second time; the publisher's 075.mp3 says 'Un client honnête.' (checked with Whisper large-v3)"
+   }
+  ]
  }
 }

@@ -36,3 +36,18 @@ def test_shipped_french_pack_is_the_recipe():
     fr = recipe()["fr"]
     assert describe(SHIPPED / fr["file"], AUDIO) == {k: fr[k] for k in
                                                     ("bytes", "sha256", "units", "words", "activities", "items", "audio")}
+
+
+def test_phonetics_page_events_skip_scripts_and_keep_cells_and_marks():
+    from ibeto.packs.francais_interactif import _PageEvents
+
+    p = _PageEvents()
+    p.feed('<p>Rule text:</p><audio><source src="https://x/aud/pho/046.mp3"></audio>'
+           '<script>var myPlayer = videojs("player_1");</script>'
+           '<table><tr><td>1.</td><td></td><td>caf<u>é</u></td><td></td><td></td></tr></table>'
+           '<p>Pierre veut un diplôm<span class="strikethrough">e</span></p><p>;</p>')
+    p.flush()
+    p.end_row()
+    assert p.events == [("TEXT", "Rule text:"), ("AUDIO", "https://x/aud/pho/046.mp3"), ("ROW", "1. café̲"),
+                        ("TEXT", "Pierre veut un diplôm[e]")]
+    assert p.cells[2] == ["1.", "", "café̲", "", ""]
