@@ -130,3 +130,59 @@ replace `Target` union + `TARGET_PACKS`/`TARGETS` + `packMatches` + `activeTarge
 - Remaining: `docs/content/ADD_A_COURSE.md` recipe; simulator/Pixel runs and screenshots; on-device checks of the
   pilot upgrade and offline audio; 173 missing French ledger rows (communication, culture, readings); native-speaker
   review (all keys reviewed by Claude only); final report.
+
+## 2026-12-15 — checkpoint 5 (M4 recipe, M5 device evidence): report
+
+Branch `beta/fr-full-ja-prep`; app 1.0 (build 4) on iOS and Android. Evidence (screenshots, logs, plan, reports)
+in `~/ibeto-data/fr-ja-1/` (outside the repo).
+
+**Packs** (`mobile/assets/packs.json`; `python -m ibeto.packs.bundled` reproduces both byte-identically):
+- French `fr.pack.sqlite` sha256 `50eb6a0960bab2695f68cb4bd4e0bb86d12178ef139ffae84f943fe170e3cbab` (1,220,608 B;
+  14 chapters, 1,571 words, 266 activities, 2,921 items); 136 recordings, digest
+  `392a86d804100ed7bbeb7d576e935e6a6d0bd8b8b76303bf1dad93523dace0c0` (30,121,663 B; ffmpeg 8.1.1).
+- Japanese `ja.pack.sqlite` sha256 `08dae26a9f7f6a2eeb6c97cfcb8acf3c2ad2611f912ee2b6e89a923d53ba00df` (163,840 B;
+  1 chapter, labelled preview; 41 words, 7 activities, 99 items).
+- German: unchanged, downloaded (released v2, sha256 `2eb6c07b…`).
+
+**Recipe:** `docs/content/ADD_A_COURSE.md` (executable steps + the remaining work for a full Japanese course);
+`tests/test_course_registry.py` checks every registry entry's wiring (a planted defect — `ja.preview=false` —
+fails it).
+
+**Checks** (code at `d764992`): pytest 147 passed / 2 skipped; Jest 3,882 passed (11 suites; every French chapter
+and the Japanese chapter traversed and completed by code, every key accepted by its checker); tsc and eslint clean.
+Release builds: iOS (simulator and device), Android APK (`assembleRelease`).
+
+**On screen**, one plan for both platforms (`scripts/phone/course_plan.py`; its 47 planned verdicts were first
+checked against the app's checker):
+- iOS simulator (iPhone 17, iOS 27.2, Release, XCUITest): `test3CoursePaths` PASS — French ch. 00 (vocabulary:
+  right, accent, wrong; phonetics reading; recording played), ch. 07 (grammar explanation 07.1, Testez-vous 10
+  items 8/10, dictogloss recording played), ch. 13 (listening recording played, chapter quiz 7/9 with accent and
+  wrong answers); Japanese preview (reading, worksheet #4 16 items 12/16 with script, voicing and small-kana
+  verdicts, sentences 2/6 incl. 私は田中です。); German quiz (right + wrong); relaunch keeps course and ticks.
+  `test4PilotUpgrade` PASS — build 3's pilot pack + settings on lesson fi-02 (Spanish replies) → chapter 1 opens at
+  "Vocabulaire: la salle de classe", Spanish and French kept.
+- Pixel 8 emulator (Android 16, Release APK, airplane mode on): the same plan PASS. Japanese typed through
+  Gboard's Japanese keyboard (romaji keystrokes composed by the IME, F7 for katakana, Enter to commit). adb types
+  ASCII only, so French answers with accents were typed unaccented (accent verdict expected and shown); ch. 07
+  Testez-vous stopped after 2 items (an answer with no ASCII form). Real upgrade: build 3 (on the emulator since the
+  beta run) had lesson fi-02 opened in its own UI, then build 4 installed over it (`adb install -r`): chapter 1
+  opened at the classroom topic, Español and the German pack kept.
+- iPhone (Espinosa phone): release build 1.0 (4) installed over build 3 and launched (devicectl). Read back from
+  the app container: settings (English, German) and the German pack and model from 2026-12-14 kept; installed
+  French and Japanese packs hash to the recipe values. No on-phone tapping was possible from here (iPhone
+  Mirroring did not open a window): the offline lesson, audio and Japanese keyboard checks on the phone are the
+  user's.
+
+**French: partial.** Ledger `docs/content/fi_coverage.csv` (1,161 rows): 326 implemented, 267 covered, 395
+excluded (videos, songs, third-party images, web tasks, worksheets), 173 missing (119 pair/class communication
+tasks, 39 culture notes, 9 readings, 2 vocabulary lists, 2 listening, 2 practice). Per chapter, implemented +
+covered of in-scope rows: 00 88%, 01 95%, 02 86%, 03 74%, 04 76%, 05 77%, 06 78%, 07 67%, 08 83%, 09 68%, 10 70%,
+11 68%, 12 81%, 13 83%.
+
+**Japanese: preview only** (one chapter of hiragana, JPN101 worksheets #1 #2 #4 #8 #10); chat off. Remaining work
+for a full curriculum: `docs/content/ADD_A_COURSE.md` § Remaining work.
+
+**Outstanding review:** every French and Japanese key and instruction was checked by Claude only; listening keys
+come from machine transcripts (Whisper). A native French speaker and a Japanese teacher need to review them.
+Known source typo kept as quoted: Tex 07.1 "un cadeauà Tex" (publisher HTML `cadeau&agrave;`). The
+`independent-review` gate (fresh reviewer) has not been run on this branch.
