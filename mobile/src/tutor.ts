@@ -121,6 +121,12 @@ export function frenchCues(pack: Db, unit: Unit): string {
   return lessonContext(pack, unit.id) + (ws.length ? `\nChapter words (French = English, from the course): ${ws.join('; ')}` : '');
 }
 
+/** Whether a message during a quiz answers it. A message ending in '?' asks the tutor instead, unless it is not
+ * wrong or the course item is itself a question ("Woher kommst du?", "Comment ça va ?"). */
+export function answersQuiz(targets: string[], text: string, verdict: string): boolean {
+  return !text.endsWith('?') || verdict !== 'wrong' || targets.some(t => t.trim().endsWith('?'));
+}
+
 /** turn() for the French pilot pack: the code's French quiz, else practice with the scoped French prompt (if one
  * is synced and the model is loaded), else the app's notice. No German grounding, rule, course answer, verdict,
  * pointer or prompt runs here. */
@@ -136,9 +142,7 @@ async function frenchTurn(
 ): Promise<Turn> {
   if (quiz?.asked) {
     const v = quizCheckFrench(quiz.asked[1], text);
-    // French course items can be questions ("Comment ça va ?"): '?' asks the tutor only if it is not an answer
-    const answers = !text.endsWith('?') || v !== 'wrong' || quiz.asked[1].some(t => t.trim().endsWith('?'));
-    if (answers) {
+    if (answersQuiz(quiz.asked[1], text, v)) {
       const ok = v === 'right' || v === 'case';
       const [next, ...rest] = quiz.queue;
       const said = frenchQuizStrings(language).says[v](quiz.asked[1].join(' / '));
@@ -186,10 +190,10 @@ export async function turn(
   if (pack && packTarget(pack) === 'fr') {
     return frenchTurn(ctx, pack, language, unit, quiz, messages, text, onText);
   }
+  // the quiz is code: checked against the course's own list, the model is not called
+  const v = quiz?.asked ? quizCheck(quiz.asked[1], text) : null;
   // a question during the quiz goes to the tutor; the quiz word stays open
-  if (quiz?.asked && !text.endsWith('?')) {
-    // the quiz is code: checked against the course's own list, the model is not called
-    const v = quizCheck(quiz.asked[1], text);
+  if (quiz?.asked && v && answersQuiz(quiz.asked[1], text, v)) {
     const ok = v === 'right' || v === 'case';
     const [next, ...rest] = quiz.queue;
     const said = quizSays(v, quiz.asked[1].join(' / '), language);

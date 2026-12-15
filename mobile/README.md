@@ -132,7 +132,7 @@ python3 scripts/phone/iphone_mirror.py shot /tmp/iphone.png   # also: tap X Y, t
 npx jest && npx tsc --noEmit && npx eslint App.tsx src __tests__ scripts
 ```
 
-## Beta install (`beta/de-fr-1`, version 1.0 build 2)
+## Beta install (`beta/de-fr-1`, version 1.0 build 3)
 
 Direct install on a wired, trusted iPhone (bundle `app.ibeto.tutor`, existing
 signing team); installing over an existing iBeto keeps its model, packs and
@@ -143,7 +143,7 @@ cd mobile && npm install && (cd ios && pod install)
 npx react-native run-ios --mode Release --device "<device name>" --extra-params -allowProvisioningUpdates
 ```
 
-Android (`com.ibeto`, versionCode 2): `cd android && ./gradlew assembleRelease`,
+Android (`com.ibeto`, versionCode 3): `cd android && ./gradlew assembleRelease`,
 then `adb install -r app/build/outputs/apk/release/app-release.apk`.
 
 In the app, tap the course name in the header (German or French) to choose a
@@ -151,3 +151,13 @@ course, then **Course** → a chapter → **Start this lesson** → **Quiz**. Fr
 is built in; German offers its pack download (0.16 GB) on first use. Lessons and
 quizzes work offline and without the AI model; free conversation needs the
 model and is marked experimental.
+
+UI checks on throwaway devices (each one taps the Release app; answers come
+from the packs):
+
+```bash
+# iOS: new simulator, XCUITest target IBetoUITests (no Simulator window needed)
+.venv/bin/python -m scripts.phone.ios_beta_ui --de DE_V2_PACK --fr mobile/assets/packs/fr.pack.sqlite --v1 DE_V1_PACK --shots DIR
+# Android: QA emulator
+.venv/bin/python -m scripts.phone.android_beta_ui --apk APK --de DE_V2_PACK --fr mobile/assets/packs/fr.pack.sqlite --shots DIR
+```

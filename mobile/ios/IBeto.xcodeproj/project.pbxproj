@@ -11,16 +11,31 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		761780EF2CA45674006654EF /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EE2CA45674006654EF /* SceneDelegate.swift */; };
+		782976E2D26AA74B1E434AAC /* BetaUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 338A0E62A4D5192D146007F7 /* BetaUITests.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		9FAADC75F6EFB96FCEC82044 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
 		A1BE70F2C0DE000000000001 /* fr.pack.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = A1BE70F2C0DE000000000002 /* fr.pack.sqlite */; };
+		F8CAD909DF348FA0DFEAC5DC /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 06A9B7704CA089B733F9664B /* Foundation.framework */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		2EC70233B1BF35FD8EC38072 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 13B07F861A680F5B00A75B9A;
+			remoteInfo = IBeto;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		06A9B7704CA089B733F9664B /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		092A6BD7D5110A749B701C3F /* IBetoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IBetoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07F961A680F5B00A75B9A /* IBeto.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IBeto.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = IBeto/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = IBeto/Info.plist; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = IBeto/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		338A0E62A4D5192D146007F7 /* BetaUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BetaUITests.swift; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-IBeto.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IBeto.debug.xcconfig"; path = "Target Support Files/Pods-IBeto/Pods-IBeto.debug.xcconfig"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-IBeto.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IBeto.release.xcconfig"; path = "Target Support Files/Pods-IBeto/Pods-IBeto.release.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-IBeto.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-IBeto.a"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -37,6 +52,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				0C80B921A6F3F58F76C31292 /* libPods-IBeto.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8E24053135008B6EBA549E50 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F8CAD909DF348FA0DFEAC5DC /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -62,8 +85,26 @@
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				5DCACB8F33CDC322A6C60F78 /* libPods-IBeto.a */,
+				5B80D2BA778A3A6A27D4C354 /* iOS */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		3464C4B6F208B9D3DCF4F8D3 /* IBetoUITests */ = {
+			isa = PBXGroup;
+			children = (
+				338A0E62A4D5192D146007F7 /* BetaUITests.swift */,
+			);
+			name = IBetoUITests;
+			path = IBetoUITests;
+			sourceTree = "<group>";
+		};
+		5B80D2BA778A3A6A27D4C354 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				06A9B7704CA089B733F9664B /* Foundation.framework */,
+			);
+			name = iOS;
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
@@ -81,6 +122,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				3464C4B6F208B9D3DCF4F8D3 /* IBetoUITests */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -91,6 +133,7 @@
 			isa = PBXGroup;
 			children = (
 				13B07F961A680F5B00A75B9A /* IBeto.app */,
+				092A6BD7D5110A749B701C3F /* IBetoUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -128,6 +171,24 @@
 			productReference = 13B07F961A680F5B00A75B9A /* IBeto.app */;
 			productType = "com.apple.product-type.application";
 		};
+		2D38590ADD2148ADD2A3DC2E /* IBetoUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2144D2D8FA5E3DF2C0CECD80 /* Build configuration list for PBXNativeTarget "IBetoUITests" */;
+			buildPhases = (
+				B8D4A72D3744155D10BF9380 /* Sources */,
+				8E24053135008B6EBA549E50 /* Frameworks */,
+				02F6E28D47CD0F0146B18264 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F972CBDDF34E63DB861DE385 /* PBXTargetDependency */,
+			);
+			name = IBetoUITests;
+			productName = IBetoUITests;
+			productReference = 092A6BD7D5110A749B701C3F /* IBetoUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -155,11 +216,19 @@
 			projectRoot = "";
 			targets = (
 				13B07F861A680F5B00A75B9A /* IBeto */,
+				2D38590ADD2148ADD2A3DC2E /* IBetoUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		02F6E28D47CD0F0146B18264 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		13B07F8E1A680F5B00A75B9A /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -258,16 +327,51 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B8D4A72D3744155D10BF9380 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				782976E2D26AA74B1E434AAC /* BetaUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		F972CBDDF34E63DB861DE385 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = IBeto;
+			target = 13B07F861A680F5B00A75B9A /* IBeto */;
+			targetProxy = 2EC70233B1BF35FD8EC38072 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		044638DF9A04FC2403876592 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = N8P26XYP8H;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				PRODUCT_BUNDLE_IDENTIFIER = app.ibeto.tutor.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = IBeto;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 3B4392A12AC88292D35C810B /* Pods-IBeto.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = N8P26XYP8H;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = IBeto/Info.plist;
@@ -298,7 +402,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = N8P26XYP8H;
 				INFOPLIST_FILE = IBeto/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
@@ -320,6 +424,23 @@
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
+		};
+		2E2801B9BB1EDA3D48CBBE09 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = N8P26XYP8H;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				PRODUCT_BUNDLE_IDENTIFIER = app.ibeto.tutor.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = IBeto;
+			};
+			name = Debug;
 		};
 		83CBBA201A601CBA00E9B192 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -485,6 +606,15 @@
 			buildConfigurations = (
 				13B07F941A680F5B00A75B9A /* Debug */,
 				13B07F951A680F5B00A75B9A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2144D2D8FA5E3DF2C0CECD80 /* Build configuration list for PBXNativeTarget "IBetoUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				044638DF9A04FC2403876592 /* Release */,
+				2E2801B9BB1EDA3D48CBBE09 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

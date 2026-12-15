@@ -43,7 +43,7 @@ test.each([
 import {aux4Db, FIXTURES} from '../test-utils/packDb';
 import {TOPIC_PROMPT} from '../src/generated/systemPrompt';
 import {quizItems, units, VERDICT_FOOTER, type Db, type Unit} from '../src/pack';
-import {modelAbsentSays, prepareModel, quizStart, turn, type ModelIO, type ModelPhase} from '../src/tutor';
+import {modelAbsentSays, prepareModel, quizStart, turn, type ModelIO, type ModelPhase, type Quiz} from '../src/tutor';
 
 const pack = aux4Db({topics: 1});
 function fakeCtx(sent: string[]) {
@@ -110,6 +110,22 @@ test('course-only: with no model a quiz answer is checked by code', async () => 
   expect(r.route).toBe('quiz:right');
   expect(r.quiz!.right).toBe(1);
   expect(r.quiz!.done).toBe(1);
+});
+
+test("German quiz and '?': a course answer that is a question is graded, not sent to the tutor", async () => {
+  const u = quizUnit();
+  const asked: Quiz = {queue: [], asked: ['Where do you come from?(informal)', ['Woher kommst du?']], right: 0, done: 0};
+  const r = await turn(null, pack, 'English', u, asked, [], 'Woher kommst du?', () => {});
+  expect(r.route).toBe('quiz:right');
+  expect(r.quiz!.right).toBe(1);
+  const wrong = await turn(null, pack, 'English', u, asked, [], 'Wie heißt du?', () => {});
+  expect(wrong.route).toBe('quiz:wrong');
+  // a right answer with a stray '?' is graded too; a real question leaves the word open
+  const plain: Quiz = {queue: [], asked: ['house', ['das Haus']], right: 0, done: 0};
+  expect((await turn(null, pack, 'English', u, plain, [], 'das Haus?', () => {})).route).toBe('quiz:right');
+  const q = await turn(null, pack, 'English', u, plain, [], 'Is it neuter?', () => {});
+  expect(q.route).toBe('no-model');
+  expect(q.quiz).toBe(plain);
 });
 
 test('course-only: with no model a question gets a code notice, nothing generated; the quiz word stays open', async () => {
