@@ -183,5 +183,29 @@
     ]
    }
   ]
- }
+ },
+ "activities": [
+  {
+   "id": "tb11",
+   "exercise": "Exercice 11",
+   "page": 95,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 11. Le monde de Tex Décrivez le portrait physique et moral d’un des animaux de Tex’s French Grammar",
+   "title": "Le monde de Tex",
+   "instructions": "Exercice 11 (textbook p. 95), adapted for one learner: in class, groups read their descriptions aloud and guess the animal. Here you write the description and compare it with the textbook's model.",
+   "items": [
+    {
+     "prompt": "Décrivez le portrait physique et moral d’un des animaux de Tex’s French Grammar (Tex the armadillo, or another animal from the grammar). Write two or three sentences, then end with « Qui est-ce? ».",
+     "reference": "Cet animal a un grand nez pointu, de petits yeux et une grande bouche. Cet animal est débrouillard mais paresseux, intelligent et honnête. Qui est-ce? (C’est Tex.)",
+     "cues": "Did you use avoir for the body (il a un grand nez, de petits yeux) and être for character (il est débrouillard, paresseux)? Do the adjectives agree with the nouns, and do grand/petit come before the noun?"
+    },
+    {
+     "prompt": "Êtes-vous d’accord avec cette description de Tex: « Cet animal est débrouillard mais paresseux, intelligent et honnête »? Pourquoi ou pourquoi pas?",
+     "reference": "Nous sommes d’accord parce que Tex a un grand nez pointu et de petits yeux. Il est très débrouillard et intelligent, mais nous ne sommes pas d’accord parce que Tex n’est pas honnête. Il est quelquefois un peu malhonnête.",
+     "cues": "Did you give a reason with parce que, and use ne … pas for what you disagree with (Tex n’est pas honnête)? The model is the textbook's (its « débroullard » corrected to « débrouillard »)."
+    }
+   ]
+  }
+ ]
 }

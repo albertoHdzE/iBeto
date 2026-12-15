@@ -54,6 +54,11 @@ recreate it from this log if the job dir is gone), then items 2-6 of the list ab
 
 ## 2026-12-15 — checkpoint 3 (all 60 recordings keyed; publisher coverage ledger)
 
+> **Erratum (2026-12-15, checkpoint 8):** the ledger written here missed textbook chapter 4 *Exercice 11. Le monde
+> de Tex* (p. 95; the PDF text reads "Exercice11." and the inventory pattern required a space), so its "every
+> textbook exercise" claim was wrong by one row (1161 rows, not 1162). Found by an independent reviewer, confirmed
+> by Codex; corrected in checkpoint 8, where ch04 rows after c04-025 move up by one id.
+
 - Listening keys for ch. 08-13 and the four earlier gaps (01_ex25, 02_ex06, 06_ex21, 08_ex28): Whisper skipped
   30-s windows on some files; re-transcribing silence-delimited chunks (mlx whisper-large-v3) recovered them.
   Items where two transcripts disagree or the forms are homophones are left out and named in the instructions
@@ -267,3 +272,23 @@ wins). Python 151 passed / 2 skipped, Jest 3962 passed, tsc and eslint clean.
 **Next:** B3 inventory reconciliation (ch04 Ex. 11 *Le monde de Tex*, heading check independent of the parser,
 dated erratum), then B4 missing rows. Device evidence for B1/B2 (build 5 over build 4 with saved progress) waits
 for B6.
+
+## 2026-12-15 — checkpoint 8: B3 (part) — textbook headings reconciled independently of the inventory parser
+
+- Independent check (`tests/test_fi_coverage.py::test_every_textbook_heading_is_in_the_ledger`): every
+  `Exercice`/`Dictogloss` heading read from the PDF in **layout** mode with a looser pattern, per chapter, against
+  the ledger's textbook rows (set and page). Before the fix the only difference in chapters 00-13 was ch04
+  Exercice 11 (p. 95); no numbering gaps, no repeated headings, no page mismatches. Culture-note headings: 39 in
+  layout mode = 39 ledger rows.
+- Cause: `EXERCISE` required whitespace between "Exercice" and its number; the -raw text has "Exercice11.". Fixed
+  (`\s*`). Erratum added under checkpoint 3.
+- **Row ids:** the inserted row is c04-025; the ledger's later ch04 rows (old c04-025 … c04-055) shift by one id.
+  Ids are positional; references to ch04 rows written before this checkpoint use the old numbering.
+- Missing task added: `fi-04-tb11` *Le monde de Tex* (status adapted, textbook p. 95, quote-checked): write a
+  physical and moral portrait ending in « Qui est-ce? », then agree or disagree with the model; self-assessed
+  against the textbook's two models (its « débroullard » corrected in the reference). Packs rebuilt (fr 272
+  activities, 3060 items). Python 153 passed / 2 skipped; Jest 3962 passed; ledger `--check` up to date.
+
+**Next (B3 rest):** replace the "covered" heuristics with reviewed mappings — audit the 267 covered rows (64
+wildcard `fi-NN-v*` vocabulary references, 189 exercises mapped to a nearby grammar drill; e.g. ch01 Ex. 24, 27-29)
+from the actual exercise instructions, with concrete activity ids and evidence, then the 395 excluded rows.

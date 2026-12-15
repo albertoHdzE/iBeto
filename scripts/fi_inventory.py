@@ -54,7 +54,7 @@ PHO_FORMS = {  # how each kind of phonetics exercise is practised (francais_inte
     "struck": "repeat and decide, self-assessed against the publisher's answer page",
     "paragraph": "mark the groups while listening, self-assessed against the publisher's answer page",
 }
-EXERCISE = re.compile(r"^(Exercice|Dictogloss)\s+(\d+)\s*[.:]\s*(.*)$")
+EXERCISE = re.compile(r"^(Exercice|Dictogloss)\s*(\d+)\s*[.:]\s*(.*)$")
 
 
 def toc_links(raw: Path, n: int) -> list[tuple[str, str]]:

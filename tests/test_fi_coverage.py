@@ -180,3 +180,26 @@ def test_build4_step_positions_map_to_steps(pack):
     assert len(legacy) == 360  # build 4's French steps
     keys = set(pack.execute("SELECT unit_id, coalesce(activity_id, note_id) FROM step"))
     assert set(legacy) <= keys
+
+
+RAW_PDF = Path(os.environ.get("FI_RAW", Path.home() / "ibeto-data/raw/fi")) / "FrancaisInteractif-textbook.pdf"
+
+
+@pytest.mark.skipif(not RAW_PDF.exists(), reason="the pinned textbook PDF is not on this machine")
+def test_every_textbook_heading_is_in_the_ledger():
+    """Exercise and Dictogloss headings read from the PDF in layout mode with a looser pattern than the inventory's
+    (which reads -raw text line by line and missed chapter 4's "Exercice11." until 2026-12-15): same set, same page."""
+    import subprocess
+
+    from ibeto.packs.francais_interactif import CHAPTERS
+
+    rows = {(r["chapter"], r["section"].split(".")[0]): r["anchor"] for r in ledger() if r["source"] == "textbook"}
+    for n, _, first, last in CHAPTERS:
+        text = subprocess.run(["pdftotext", "-f", str(first), "-l", str(last), "-layout", str(RAW_PDF), "-"],
+                              capture_output=True, text=True, check=True).stdout
+        found = {}
+        for i, page in enumerate(text.split("\f")):
+            for m in re.finditer(r"(Exercice|Dictogloss)\s*(\d+)\s*[.:]\s*\S", page):
+                found.setdefault(f"{m.group(1)} {int(m.group(2))}", f"p. {first + i}")
+        ours = {s: a for (c, s), a in rows.items() if c == f"{n:02}" and re.fullmatch(r"(Exercice|Dictogloss) \d+", s)}
+        assert found == ours, (n, set(found) ^ set(ours))
