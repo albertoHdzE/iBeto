@@ -263,6 +263,86 @@
      "reference": "Elles habitent aux États-Unis."
     }
    ]
+  },
+  "02_ex06": {
+   "page": 40,
+   "quote": "Ecoutez et décidez si le verbe est au singulier ou au pluriel",
+   "grading": "choice",
+   "instructions": "Play the recording. Is the verb singular, plural, or impossible to tell by ear? Listen for liaison: ils_aiment has a [z], il regarde and ils regardent sound the same.",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "impossible à distinguer"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel",
+      "impossible à distinguer"
+     ],
+     "reference": "Ils regardent la télévision. (= il regarde: same sound)"
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel",
+      "impossible à distinguer"
+     ],
+     "reference": "Elles adorent les Teletubbies. (liaison [z])"
+    },
+    {
+     "prompt": "Phrase 3",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel",
+      "impossible à distinguer"
+     ],
+     "reference": "Elles écoutent de la musique classique. (liaison [z])"
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "impossible à distinguer"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel",
+      "impossible à distinguer"
+     ],
+     "reference": "Ils jouent de la guitare. (= il joue: same sound)"
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "impossible à distinguer"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel",
+      "impossible à distinguer"
+     ],
+     "reference": "Ils voyagent beaucoup. (= il voyage: same sound)"
+    },
+    {
+     "prompt": "Phrase 6",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel",
+      "impossible à distinguer"
+     ],
+     "reference": "Il aime parler français. (no liaison)"
+    }
+   ]
   }
  }
 }

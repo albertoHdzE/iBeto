@@ -53,19 +53,21 @@ LISTENING_CHAPTERS = range(1, 14)  # chapter 00 has no listening page (404)
 PILOT_ALIASES = {"fi-01": "salutations", "fi-02": "la salle de classe", "fi-03": "la date"}
 
 SOURCES = {
-    "fi": ("Français interactif, 4th edition (2019)",
+    "fi": ("Français interactif, 4th edition (2019), with its Testez-vous! self-tests",
            "Karen Kelton, Nancy Guilloteau, Carl Blyth · COERLL, University of Texas at Austin",
-           "CC BY 4.0 (textbook) / CC BY 3.0 (website)", f"{FI}/",
-           "Chapters 00-13: vocabulary lists, phonetics lessons and recordings, listening recordings, textbook "
-           "exercises and culture notes, adapted by iBeto for individual phone practice (English instructions, "
-           "answer keys and accepted forms, self-assessment cues and model answers written by iBeto; audio "
-           "re-encoded to 32 kbit/s AAC). Licences: https://creativecommons.org/licenses/by/4.0/ and "
-           "https://creativecommons.org/licenses/by/3.0/"),
+           "CC BY 4.0 (textbook, self-tests) / CC BY 3.0 (website, recordings)", f"{FI}/",
+           ("Chapters 00-13: vocabulary lists, phonetics lessons and recordings, listening recordings, textbook "
+            "exercises and the publisher's Testez-vous! answer keys, adapted by iBeto for individual phone "
+            "practice: English instructions, keys for the listening exercises (written by iBeto from the "
+            "recordings and checked against the textbook), accepted forms, self-assessment cues and model "
+            "answers written by iBeto; pair and class tasks rewritten for one learner; audio re-encoded to "
+            "32 kbit/s AAC. Licences: https://creativecommons.org/licenses/by/4.0/ and "
+            "https://creativecommons.org/licenses/by/3.0/")),
     "tex": ("Tex's French Grammar", "COERLL / Department of French and Italian, University of Texas at Austin",
             "CC BY 3.0", "https://www.laits.utexas.edu/tex/",
-            "Grammar explanations and examples for the points each chapter assigns, split into sections; "
-            "Texercise prompts with answer keys written by iBeto. Licence: "
-            "https://creativecommons.org/licenses/by/3.0/"),
+            ("Grammar explanations and examples for the points each chapter assigns, split into sections; for "
+             "si clauses (no publisher self-test) Tex's example sentences are used as fill-in items. Licence: "
+             "https://creativecommons.org/licenses/by/3.0/")),
 }
 
 
@@ -185,6 +187,12 @@ def vocabulary(raw: Path, chapter: int) -> list[dict]:
             a, b = clean(a), clean(b)
             if kind == "h":
                 topic, gloss_topic = a, b
+            elif gloss_topic in ("...", "…"):  # two French columns "infinitive: form ..." (irregular participles)
+                for cell in (a, b):
+                    if m := re.fullmatch(r"([^:]+):\s*(.+?)\s*(?:\.\.\.|…)?", cell):
+                        rows.append((m.group(2), f"{m.group(1)} (passé composé)"))
+            elif a and not b and (m := re.fullmatch(r"(\d+)\s+(.+)", a)):  # number lists: "21 vingt et un"
+                rows.append((m.group(2).replace(", ", " / "), m.group(1)))
             elif a and b:
                 rows.append((a, b))
         if rows:
@@ -480,6 +488,11 @@ class Course:
         quiz_vocab, quiz_grammar = [], []
         # vocabulary: the lists, then one practice set per section
         vocab = vocabulary(self.raw, n)
+        for anchor, spec in cur.get("vocabulary", {}).items():  # lists the site leaves empty, from the textbook
+            for target, number in spec["rows"]:
+                self.quoted(spec["page"], f"{number} {target}", f"ch{n:02} vocabulary {anchor}")
+            vocab.append({"anchor": anchor, "topic": spec["topic"], "gloss_topic": spec["gloss_topic"], "audio": None,
+                          "rows": [tuple(r) for r in spec["rows"]]})
         ord_ = 0
         for sec in vocab:
             for target, gloss in sec["rows"]:
@@ -490,17 +503,21 @@ class Course:
             by_gloss: dict[str, dict] = {}
             for target, gloss in sec["rows"]:
                 forms = accepted_forms(target)
-                if forms is None:
+                if forms is None:  # a pattern to complete ("Je m'appelle ..."): open, self-assessed
+                    by_gloss.setdefault(gloss, {"prompt": gloss, "grading": "self", "reference": target,
+                                                "cues": "Complete the pattern about yourself, then compare."})
                     continue
                 it = by_gloss.setdefault(gloss, {"prompt": gloss, "answers": [], "reference": target})
-                it["answers"] += [f for f in forms if f not in it["answers"]]
+                if "answers" in it:
+                    it["answers"] += [f for f in forms if f not in it["answers"]]
             items = list(by_gloss.values())
             if items:
                 self.activity(f"fi-{n:02}-v{sec['anchor']}", unit, "vocabulary",
                               f"Vocabulaire: {sec['topic']}" + (f" ({sec['gloss_topic']})" if sec["gloss_topic"] else ""),
                               "Give the French for each English expression, as the chapter's vocabulary list has it.",
                               "exact", items, f"{FI}/voc/{n:02}/#{sec['anchor']}")
-                quiz_vocab += items[:: max(1, len(items) // 2)][:2]
+                graded = [i for i in items if i.get("answers")]
+                quiz_vocab += graded[:: max(1, len(graded) // 2)][:2]
         # grammar: Tex's explanation, then the publisher's self-test for that point
         points = toc_grammar(self.raw, n)
         tests = match_tests(points, testez_vous(self.raw, n)) if points else {}
@@ -519,6 +536,15 @@ class Course:
                 self.activity(f"fi-{n:02}-tv-{slug}", unit, "grammar", f"Testez-vous: {test['title']}",
                               test["instructions"], "exact", items, f"{QUIZ}/{n:02}/ ({test['title']})")
                 quiz_grammar += [i for i in items if i.get("answers")][:1]
+            elif slug in cur.get("grammar", {}):  # no publisher self-test: items made from the explanation's examples
+                g = cur["grammar"][slug]
+                text = _squash(" ".join(b for _, b in page["sections"]))
+                for it in g["items"]:
+                    if _squash(it["reference"]) not in text:
+                        raise ValueError(f"ch{n:02} {slug}: reference not in Tex's page: {it['reference']!r}")
+                self.activity(f"fi-{n:02}-tex-{slug}", unit, "grammar", g["title"], g["instructions"], "exact",
+                              g["items"], f"{TEX}/{slug}.html", source="tex")
+                quiz_grammar += g["items"][:1]
             else:
                 self.problems.append(f"ch{n:02} {slug}: no Testez-vous set (explanation only)")
         # pronunciation
@@ -539,6 +565,10 @@ class Course:
                 self.problems.append(f"ch{n:02} listening {stem}: not keyed")
                 continue
             self.quoted(spec["page"], spec["quote"], f"ch{n:02} {stem}")
+            if spec.get("reading"):  # the text the exercise is about, as a reading step before it
+                self.quoted(spec["page"], spec["reading"], f"ch{n:02} {stem} reading")
+                self.note(f"fi-{n:02}-l-{stem}-text", unit, f"Texte: {ltitle}", f"{FI}/listening/{n:02}/", "fi",
+                          [(ltitle, spec["reading"])])
             self.activity(f"fi-{n:02}-l-{stem}", unit, "listening", ltitle, spec["instructions"], spec["grading"],
                           spec["items"], f"{FI}/listening/{n:02}/ · textbook p. {spec['page']}",
                           audio=self.audio(url))

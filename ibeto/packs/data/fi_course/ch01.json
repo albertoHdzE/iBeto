@@ -509,6 +509,48 @@
      "reference": "Que veut dire stagiaire ? Stagiaire veut dire « intern »."
     }
    ]
+  },
+  "01_ex25": {
+   "page": 30,
+   "quote": "Listen as your teacher gives the addresses and telephone numbers",
+   "grading": "exact",
+   "instructions": "Play the recording and write the house number and the phone number (in pairs of digits) for Blake and Karen. The publisher's recording does not include Laila, so her row is left out.",
+   "items": [
+    {
+     "prompt": "Blake : ____ rue M. Dutarte (house number)",
+     "answers": [
+      "20",
+      "vingt"
+     ],
+     "reference": "Blake, 20 rue M. Dutarte"
+    },
+    {
+     "prompt": "Blake : téléphone",
+     "answers": [
+      "04 12 39 56 28",
+      "0412395628",
+      "04.12.39.56.28"
+     ],
+     "reference": "04 12 39 56 28 (zéro quatre, douze, trente-neuf, cinquante-six, vingt-huit)"
+    },
+    {
+     "prompt": "Karen : ____ rue Chambonnet (house number)",
+     "answers": [
+      "17",
+      "dix-sept"
+     ],
+     "reference": "Karen, 17 rue Chambonnet"
+    },
+    {
+     "prompt": "Karen : téléphone",
+     "answers": [
+      "06 45 24 16 32",
+      "0645241632",
+      "06.45.24.16.32"
+     ],
+     "reference": "06 45 24 16 32 (zéro six, quarante-cinq, vingt-quatre, seize, trente-deux)"
+    }
+   ]
   }
  }
 }

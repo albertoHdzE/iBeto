@@ -370,5 +370,139 @@
     }
    ]
   }
+ },
+ "vocabulary": {
+  "029": {
+   "page": 61,
+   "topic": "les nombres cardinaux 70-100",
+   "gloss_topic": "cardinal numbers 70-100",
+   "note": "publisher exception: the site's list 029 is empty; the rows are the textbook's chapter 3 vocabulary page",
+   "rows": [
+    [
+     "soixante-dix",
+     "70"
+    ],
+    [
+     "soixante et onze",
+     "71"
+    ],
+    [
+     "soixante-douze",
+     "72"
+    ],
+    [
+     "soixante-treize",
+     "73"
+    ],
+    [
+     "soixante-quatorze",
+     "74"
+    ],
+    [
+     "soixante-quinze",
+     "75"
+    ],
+    [
+     "soixante-seize",
+     "76"
+    ],
+    [
+     "soixante-dix-sept",
+     "77"
+    ],
+    [
+     "soixante-dix-huit",
+     "78"
+    ],
+    [
+     "soixante-dix-neuf",
+     "79"
+    ],
+    [
+     "quatre-vingts",
+     "80"
+    ],
+    [
+     "quatre-vingt-un",
+     "81"
+    ],
+    [
+     "quatre-vingt-deux",
+     "82"
+    ],
+    [
+     "quatre-vingt-trois",
+     "83"
+    ],
+    [
+     "quatre-vingt-quatre",
+     "84"
+    ],
+    [
+     "quatre-vingt-cinq",
+     "85"
+    ],
+    [
+     "quatre-vingt-six",
+     "86"
+    ],
+    [
+     "quatre-vingt-sept",
+     "87"
+    ],
+    [
+     "quatre-vingt-huit",
+     "88"
+    ],
+    [
+     "quatre-vingt-neuf",
+     "89"
+    ],
+    [
+     "quatre-vingt-dix",
+     "90"
+    ],
+    [
+     "quatre-vingt-onze",
+     "91"
+    ],
+    [
+     "quatre-vingt-douze",
+     "92"
+    ],
+    [
+     "quatre-vingt-treize",
+     "93"
+    ],
+    [
+     "quatre-vingt-quatorze",
+     "94"
+    ],
+    [
+     "quatre-vingt-quinze",
+     "95"
+    ],
+    [
+     "quatre-vingt-seize",
+     "96"
+    ],
+    [
+     "quatre-vingt-dix-sept",
+     "97"
+    ],
+    [
+     "quatre-vingt-dix-huit",
+     "98"
+    ],
+    [
+     "quatre-vingt-dix-neuf",
+     "99"
+    ],
+    [
+     "cent",
+     "100"
+    ]
+   ]
+  }
  }
 }

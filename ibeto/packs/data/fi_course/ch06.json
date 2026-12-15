@@ -243,6 +243,102 @@
      "reference": "Dimanche, la famille est allée à l'église."
     }
    ]
+  },
+  "06_ex21": {
+   "page": 153,
+   "quote": "habituelles de Tex (tout le temps) ou ses activités au passé (hier)",
+   "grading": "choice",
+   "instructions": "Play the recording. Does each sentence describe what Tex does all the time (present) or what he did yesterday (passé composé)?",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "tout le temps"
+     ],
+     "choices": [
+      "tout le temps",
+      "hier"
+     ],
+     "reference": "Il travaille dans son bureau."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "hier"
+     ],
+     "choices": [
+      "tout le temps",
+      "hier"
+     ],
+     "reference": "Il a fini un livre."
+    },
+    {
+     "prompt": "Phrase 3",
+     "answers": [
+      "hier"
+     ],
+     "choices": [
+      "tout le temps",
+      "hier"
+     ],
+     "reference": "Il a pris un sandwich."
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "hier"
+     ],
+     "choices": [
+      "tout le temps",
+      "hier"
+     ],
+     "reference": "Il a répondu aux e-mails."
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "hier"
+     ],
+     "choices": [
+      "tout le temps",
+      "hier"
+     ],
+     "reference": "Il a préparé son dîner."
+    },
+    {
+     "prompt": "Phrase 6",
+     "answers": [
+      "tout le temps"
+     ],
+     "choices": [
+      "tout le temps",
+      "hier"
+     ],
+     "reference": "Il écoute la musique."
+    },
+    {
+     "prompt": "Phrase 7",
+     "answers": [
+      "hier"
+     ],
+     "choices": [
+      "tout le temps",
+      "hier"
+     ],
+     "reference": "Il a visité un musée."
+    },
+    {
+     "prompt": "Phrase 8",
+     "answers": [
+      "hier"
+     ],
+     "choices": [
+      "tout le temps",
+      "hier"
+     ],
+     "reference": "Il a dîné au restaurant."
+    }
+   ]
   }
  }
 }

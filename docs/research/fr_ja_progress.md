@@ -51,3 +51,21 @@ distinguer"). Items whose recording is unclear are left out and named in the ins
 02_ex06 and 06_ex21 (transcript incomplete): re-transcribe or key by ear.
 Next: keys for ch. 08-13 (`uv run python $CLAUDE_JOB_DIR/tmp/digest.py N` printed exercise + transcript;
 recreate it from this log if the job dir is gone), then items 2-6 of the list above.
+
+## 2026-12-15 — checkpoint 3 (all 60 recordings keyed; publisher coverage ledger)
+
+- Listening keys for ch. 08-13 and the four earlier gaps (01_ex25, 02_ex06, 06_ex21, 08_ex28): Whisper skipped
+  30-s windows on some files; re-transcribing silence-delimited chunks (mlx whisper-large-v3) recovered them.
+  Items where two transcripts disagree or the forms are homophones are left out and named in the instructions
+  (11_ex08 sentences 3-4, 13_ex16 sentence 5). 11_ex11 (mock bac) answers are iBeto's; the recording only asks.
+- 13.4 si clauses: no publisher self-test, so `fi-13-tex-tac3` uses Tex's own example sentences (checked
+  against the Tex page). Vocabulary: number lists ("21 vingt et un") and the irregular-participle table are
+  parsed; pattern rows ("Je m'appelle ...") become self-assessed items; ch03 list 029 is empty on the site, so
+  its rows come from the textbook page (quote-checked). Lists still empty: ch00 alphabet (003), ch07 expressions (057).
+- Build: 14 units, 1,571 words, 266 activities, 2,921 items, 94 notes, 136 recordings, no importer problems.
+- Ledger: `scripts/fi_inventory.py` → `docs/content/fi_coverage.csv` (1,161 rows from outlines, vocabulary
+  pages, self-tests, listening pages and every textbook exercise/culture note; not from the pack).
+  `tests/test_fi_coverage.py` checks the pack against it (`FR_PACK=<build>` until the shipped pack is replaced).
+  Status: 326 implemented, 267 covered (duplicate practice), 395 excluded (294 videos, songs, web tasks,
+  worksheets, images), 173 missing: 119 pair/class communication tasks, 39 culture notes, 9 readings, 2 lists,
+  4 teacher-read listenings. These are the remaining French content work.

@@ -1,0 +1,282 @@
+{
+ "chapter": 9,
+ "listening": {
+  "09_ex18": {
+   "page": 221,
+   "quote": "Discrimination auditive avec lire, dire, écrire",
+   "grading": "choice",
+   "instructions": "Play the recording. Is the verb singular or plural? The plural forms have an extra consonant: lisent [z], disent [z], écrivent [v], conduisent [z].",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Il écrit beaucoup de e-mails."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils conduisent vite."
+    },
+    {
+     "prompt": "Phrase 3",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils ne lisent jamais le journal."
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Qu'est-ce qu'elle dit ?"
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils ne disent pas toujours la vérité."
+    },
+    {
+     "prompt": "Phrase 6",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils écrivent des poèmes."
+    }
+   ]
+  },
+  "09_ex21": {
+   "page": 222,
+   "quote": "mettez les phrases dans l’ordre",
+   "grading": "exact",
+   "instructions": "Play Marion Cotillard's day at the Oscars. Give the number (1-10) of each event in the order it happened.",
+   "items": [
+    {
+     "prompt": "Elle est arrivée à l'aéroport. — number in the story (1-10)",
+     "answers": [
+      "1"
+     ],
+     "reference": "1. Elle est arrivée à l'aéroport."
+    },
+    {
+     "prompt": "Elle est allée à son hôtel. — number in the story (1-10)",
+     "answers": [
+      "2"
+     ],
+     "reference": "2. Elle est allée à son hôtel."
+    },
+    {
+     "prompt": "Elle s'est couchée très tôt. — number in the story (1-10)",
+     "answers": [
+      "3"
+     ],
+     "reference": "3. Elle s'est couchée très tôt."
+    },
+    {
+     "prompt": "Elle s'est levée à 8 heures. — number in the story (1-10)",
+     "answers": [
+      "4"
+     ],
+     "reference": "4. Elle s'est levée à 8 heures."
+    },
+    {
+     "prompt": "Elle a pris son petit déjeuner. — number in the story (1-10)",
+     "answers": [
+      "5"
+     ],
+     "reference": "5. Elle a pris son petit déjeuner."
+    },
+    {
+     "prompt": "Elle a eu des interviews jusqu'à 13 heures. — number in the story (1-10)",
+     "answers": [
+      "6"
+     ],
+     "reference": "6. Elle a eu des interviews jusqu'à 13 heures."
+    },
+    {
+     "prompt": "Elle a attendu. — number in the story (1-10)",
+     "answers": [
+      "7"
+     ],
+     "reference": "7. Elle a attendu."
+    },
+    {
+     "prompt": "Il a lu le nom des nominées. — number in the story (1-10)",
+     "answers": [
+      "8"
+     ],
+     "reference": "8. Il a lu le nom des nominées."
+    },
+    {
+     "prompt": "Il a ouvert l'enveloppe. — number in the story (1-10)",
+     "answers": [
+      "9"
+     ],
+     "reference": "9. Il a ouvert l'enveloppe."
+    },
+    {
+     "prompt": "Il a dit son nom. — number in the story (1-10)",
+     "answers": [
+      "10"
+     ],
+     "reference": "10. Il a dit son nom."
+    }
+   ]
+  },
+  "09_ex22": {
+   "page": 223,
+   "quote": "Discrimination auditive avec vouloir, pou",
+   "grading": "choice",
+   "instructions": "Play the recording. Is the verb singular (veut, peut, doit) or plural (veulent, peuvent, doivent)?",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elles veulent sortir ce soir."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils ne peuvent pas conduire."
+    },
+    {
+     "prompt": "Phrase 3",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils ne doivent pas regarder trop la télévision."
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Est-ce qu'elles veulent se coucher tôt ce soir ?"
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils doivent faire leurs devoirs."
+    },
+    {
+     "prompt": "Phrase 6",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils ne peuvent pas lire."
+    }
+   ]
+  },
+  "09_Dictogloss1": {
+   "page": 225,
+   "quote": "Blake est dans la rue et il a envie d’appeler Laila",
+   "grading": "exact",
+   "instructions": "Play Blake's phone call, then complete each line with the words you hear.",
+   "items": [
+    {
+     "prompt": "Blake : Allô ! — Mme DeLeusse : Allô, oui, ____.",
+     "answers": [
+      "j'écoute"
+     ],
+     "reference": "Allô, oui, j'écoute."
+    },
+    {
+     "prompt": "Mme DeLeusse : Tu veux ____ ?",
+     "answers": [
+      "lui laisser un message"
+     ],
+     "reference": "Tu veux lui laisser un message ?"
+    },
+    {
+     "prompt": "Blake : Non, je peux ____.",
+     "answers": [
+      "rappeler plus tard"
+     ],
+     "reference": "Non, je peux rappeler plus tard."
+    },
+    {
+     "prompt": "Blake : Très bien, alors ____ que j'ai appelé…",
+     "answers": [
+      "dites-lui simplement",
+      "dites-lui"
+     ],
+     "reference": "Alors, dites-lui simplement que j'ai appelé."
+    },
+    {
+     "prompt": "… et que ____ vers 14h30.",
+     "answers": [
+      "je la rappelle"
+     ],
+     "reference": "… et que je la rappelle vers 14h30."
+    },
+    {
+     "prompt": "Mme DeLeusse : Pas de problème, ____. À plus tard, Blake.",
+     "answers": [
+      "je lui dis"
+     ],
+     "reference": "Pas de problème, je lui dis."
+    }
+   ]
+  }
+ }
+}

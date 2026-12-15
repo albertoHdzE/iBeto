@@ -1,0 +1,414 @@
+{
+ "chapter": 10,
+ "listening": {
+  "10_Dictogloss1a": {
+   "page": 236,
+   "quote": "Laila est tombée malade en France",
+   "grading": "exact",
+   "instructions": "Play Laila's visit to Docteur Dupont, then complete each line with the words you hear.",
+   "items": [
+    {
+     "prompt": "Docteur Dupont : Bonjour Mademoiselle. ____ ?",
+     "answers": [
+      "comment allez-vous"
+     ],
+     "reference": "Bonjour Mademoiselle. Comment allez-vous ?"
+    },
+    {
+     "prompt": "Laila : J'ai pris ma température ce matin et j'avais ____ de fièvre.",
+     "answers": [
+      "39,8",
+      "39.8",
+      "trente-neuf huit"
+     ],
+     "reference": "J'avais 39,8 de fièvre."
+    },
+    {
+     "prompt": "Docteur Dupont : Vous avez les symptômes d'____.",
+     "answers": [
+      "une grippe"
+     ],
+     "reference": "Vous avez les symptômes d'une grippe."
+    },
+    {
+     "prompt": "Docteur Dupont : Vous devez ____ pendant une semaine.",
+     "answers": [
+      "rester chez vous et vous reposer"
+     ],
+     "reference": "Vous devez rester chez vous et vous reposer pendant une semaine."
+    },
+    {
+     "prompt": "Docteur Dupont : Vous devez prendre assez de médicaments et de l'aspirine pendant ____.",
+     "answers": [
+      "5 jours",
+      "cinq jours"
+     ],
+     "reference": "… et de l'aspirine pendant 5 jours."
+    },
+    {
+     "prompt": "Laila : Merci, docteur. ____ ?",
+     "answers": [
+      "combien je vous dois"
+     ],
+     "reference": "Merci, docteur. Combien je vous dois ?"
+    },
+    {
+     "prompt": "Docteur Dupont : ____, Mademoiselle !",
+     "answers": [
+      "23 euros",
+      "vingt-trois euros"
+     ],
+     "reference": "23 euros, Mademoiselle !"
+    }
+   ]
+  },
+  "10_ex26": {
+   "page": 247,
+   "quote": "Vous allez entendre quelques monologues de personnes",
+   "grading": "choice",
+   "instructions": "Play each person describing a health problem and choose the logical advice.",
+   "items": [
+    {
+     "prompt": "Personne 1",
+     "answers": [
+      "Il faut faire plus d’exercice."
+     ],
+     "choices": [
+      "Il faut faire plus d’exercice.",
+      "Il est indispensable de manger plus.",
+      "Il vaut mieux prendre des somnifères."
+     ],
+     "reference": "« Je suis souvent fatiguée et j'ai beaucoup grossi récemment. » → Il faut faire plus d’exercice."
+    },
+    {
+     "prompt": "Personne 2",
+     "answers": [
+      "Il faut arrêter de fumer."
+     ],
+     "choices": [
+      "Il faut arrêter de fumer.",
+      "Il est essentiel de vous lever plus tard.",
+      "Il est nécessaire de faire du sport."
+     ],
+     "reference": "« J'ai des difficultés à faire du sport. En plus, j'ai mal à la gorge et je suis très nerveuse. » → Il faut arrêter de fumer."
+    },
+    {
+     "prompt": "Personne 3",
+     "answers": [
+      "Il faut prendre des médicaments."
+     ],
+     "choices": [
+      "Il est important de faire de l’exercice.",
+      "Il faut prendre des médicaments.",
+      "Il ne faut pas manger de chocolat."
+     ],
+     "reference": "« Je suis malade. J'ai de la fièvre et j'ai mal à la gorge. » → Il faut prendre des médicaments."
+    },
+    {
+     "prompt": "Personne 4",
+     "answers": [
+      "Il vaut mieux faire de la natation."
+     ],
+     "choices": [
+      "Il ne faut pas parler à vos amis.",
+      "Il est nécessaire de faire de la planche à voile.",
+      "Il vaut mieux faire de la natation."
+     ],
+     "reference": "« J'ai envie de faire du sport, mais le footing me fait mal aux genoux. » → Il vaut mieux faire de la natation."
+    },
+    {
+     "prompt": "Personne 5",
+     "answers": [
+      "Il est nécessaire de vous reposer."
+     ],
+     "choices": [
+      "Il faut prendre des somnifères.",
+      "Il faut mincir.",
+      "Il est nécessaire de vous reposer."
+     ],
+     "reference": "« Je fais du sport tout le temps. Je suis souvent malade et je suis toujours fatiguée. » → Il est nécessaire de vous reposer."
+    },
+    {
+     "prompt": "Personne 6",
+     "answers": [
+      "Il est important de prendre des vitamines."
+     ],
+     "choices": [
+      "Il est important de prendre des vitamines.",
+      "Il faut faire un régime.",
+      "Il est nécessaire de grossir."
+     ],
+     "reference": "« Je tombe souvent malade et j'ai des allergies. » → Il est important de prendre des vitamines."
+    },
+    {
+     "prompt": "Personne 7",
+     "answers": [
+      "Il est nécessaire de ne pas travailler le week-end."
+     ],
+     "choices": [
+      "Il faut travailler plus.",
+      "Il n’est pas essentiel de se détendre.",
+      "Il est nécessaire de ne pas travailler le week-end."
+     ],
+     "reference": "« Je suis très stressée. Je travaille 65 heures par semaine. » → Il est nécessaire de ne pas travailler le week-end."
+    },
+    {
+     "prompt": "Personne 8",
+     "answers": [
+      "Il est essentiel de porter des lunettes."
+     ],
+     "choices": [
+      "Il ne faut pas porter de lunettes de soleil.",
+      "Il est essentiel de porter des lunettes.",
+      "Il est indispensable de lire beaucoup."
+     ],
+     "reference": "« J'ai souvent mal aux yeux et à la tête. Je passe toute la journée devant l'ordinateur. » → Il est essentiel de porter des lunettes."
+    }
+   ]
+  },
+  "10_Dictogloss1b": {
+   "page": 252,
+   "quote": "Je ne suis pas Superman, mais je suis assez sportif",
+   "grading": "exact",
+   "instructions": "Dictogloss 2 (the publisher files it as Dictogloss 1b). Play the text, then complete each sentence with the words you hear.",
+   "items": [
+    {
+     "prompt": "Pour être en forme, ____ avec mes amis.",
+     "answers": [
+      "il est nécessaire de faire du sport"
+     ],
+     "reference": "Pour être en forme, il est nécessaire de faire du sport avec mes amis."
+    },
+    {
+     "prompt": "____, je ne suis pas motivé et je ne fais rien.",
+     "answers": [
+      "sans eux"
+     ],
+     "reference": "Sans eux, je ne suis pas motivé."
+    },
+    {
+     "prompt": "Sans eux, je ne suis pas motivé et ____.",
+     "answers": [
+      "je ne fais rien"
+     ],
+     "reference": "… et je ne fais rien."
+    },
+    {
+     "prompt": "Il y a un beau lac à côté de ____ et on y fait du footing ensemble.",
+     "answers": [
+      "chez lui"
+     ],
+     "reference": "Il y a un beau lac à côté de chez lui."
+    },
+    {
+     "prompt": "Moi, ____ trop le footing, mais avec lui c'est amusant.",
+     "answers": [
+      "je n'aime pas"
+     ],
+     "reference": "Moi, je n'aime pas trop le footing."
+    },
+    {
+     "prompt": "Moi, je n'aime pas trop le footing, mais ____ c'est amusant.",
+     "answers": [
+      "avec lui"
+     ],
+     "reference": "… mais avec lui c'est amusant."
+    },
+    {
+     "prompt": "Après, quand je rentre ____, ma femme et mes filles sont là.",
+     "answers": [
+      "chez moi"
+     ],
+     "reference": "Quand je rentre chez moi…"
+    },
+    {
+     "prompt": "Je dîne ____. (ma femme et mes filles)",
+     "answers": [
+      "avec elles"
+     ],
+     "reference": "Je dîne avec elles."
+    },
+    {
+     "prompt": "Ma femme prépare toujours un bon repas ____.",
+     "answers": [
+      "bien équilibré",
+      "équilibré"
+     ],
+     "reference": "un bon repas bien équilibré"
+    },
+    {
+     "prompt": "Comme ça, nous n'avons jamais besoin ____.",
+     "answers": [
+      "d'être au régime"
+     ],
+     "reference": "Nous n'avons jamais besoin d'être au régime."
+    }
+   ]
+  },
+  "10_ex20": {
+   "page": 244,
+   "quote": "Les interviews fictives des célébrités",
+   "grading": "exact",
+   "instructions": "Adapted for one learner: instead of interviewing a partner, play the publisher's reading of the two fictional interviews and answer the questions (qui, que, quoi) in a few words.",
+   "items": [
+    {
+     "prompt": "Tony Parker : À qui est-ce qu'il donne souvent des migraines ?",
+     "answers": [
+      "à sa femme",
+      "sa femme",
+      "à Eva",
+      "à Eva Longoria"
+     ],
+     "reference": "À sa femme (Eva Longoria), surtout pendant les matchs."
+    },
+    {
+     "prompt": "Tony Parker : Qui est-ce qui lui donne des migraines ?",
+     "answers": [
+      "sa belle-mère",
+      "la belle-mère"
+     ],
+     "reference": "Sa belle-mère."
+    },
+    {
+     "prompt": "Tony Parker : Qu'est-ce qui lui donne des migraines ?",
+     "answers": [
+      "lire beaucoup",
+      "lire"
+     ],
+     "reference": "Lire beaucoup."
+    },
+    {
+     "prompt": "Tony Parker : Avec qui est-ce qu'il part toujours en vacances ?",
+     "answers": [
+      "avec Eva",
+      "avec sa femme",
+      "Eva",
+      "sa femme",
+      "avec Eva Longoria"
+     ],
+     "reference": "Avec Eva, sa femme."
+    },
+    {
+     "prompt": "Tony Parker : Avec quoi est-ce qu'il part toujours en vacances ?",
+     "answers": [
+      "avec son passeport",
+      "son passeport"
+     ],
+     "reference": "Avec son passeport."
+    },
+    {
+     "prompt": "Tony Parker : À quoi est-ce qu'il pense pendant les matchs, si sa femme n'est pas là ?",
+     "answers": [
+      "à rien",
+      "rien"
+     ],
+     "reference": "À rien : il joue !"
+    },
+    {
+     "prompt": "Carla Bruni : Qu'est-ce qui la dérange ?",
+     "answers": [
+      "l'hypocrisie"
+     ],
+     "reference": "L'hypocrisie la dérange beaucoup."
+    },
+    {
+     "prompt": "Carla Bruni : Qui est-ce qui la dérange ?",
+     "answers": [
+      "personne"
+     ],
+     "reference": "Personne ne la dérange : elle est très patiente."
+    },
+    {
+     "prompt": "Carla Bruni : Qu'est-ce qu'elle admire beaucoup ?",
+     "answers": [
+      "les peintures de Picasso"
+     ],
+     "reference": "Les peintures de Picasso."
+    },
+    {
+     "prompt": "Carla Bruni : Qui est-ce qu'elle admire comme homme politique ?",
+     "answers": [
+      "le général de Gaulle",
+      "de Gaulle",
+      "le général de gaulle"
+     ],
+     "reference": "Le général de Gaulle (et son mari)."
+    }
+   ]
+  },
+  "10_ex10": {
+   "page": 240,
+   "quote": "Discrimination auditive avec mettre",
+   "grading": "choice",
+   "instructions": "Play the recording. Is the verb singular (met, [mɛ]) or plural (mettent, [mɛt])?",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils mettent des lunettes de soleil en été."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elle met une jolie jupe blanche."
+    },
+    {
+     "prompt": "Phrase 3",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Il met un imperméable quand il pleut."
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elles mettent des sweats pour faire de l'exercice."
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elles mettent des talons."
+    },
+    {
+     "prompt": "Phrase 6",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils mettent des baskets."
+    }
+   ]
+  }
+ }
+}

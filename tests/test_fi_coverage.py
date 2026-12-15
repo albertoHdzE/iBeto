@@ -1,0 +1,138 @@
+"""The French course pack against the reviewed publisher inventory (docs/content/fi_coverage.csv).
+
+The ledger is generated from the publisher's materials (scripts/fi_inventory.py), not from the pack, and
+reviewed; these tests check that the pack contains what the ledger claims and nothing it does not account for.
+The pack under test is the shipped one, or FR_PACK=<path> for a fresh build.
+"""
+
+import csv
+import json
+import os
+import re
+import sqlite3
+from collections import Counter
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+LEDGER = ROOT / "docs/content/fi_coverage.csv"
+PACK = Path(os.environ.get("FR_PACK", ROOT / "mobile/assets/packs/fr.pack.sqlite"))
+STATUSES = {"implemented", "adapted", "covered", "excluded", "missing"}
+
+
+def ledger() -> list[dict]:
+    return list(csv.DictReader(LEDGER.open(encoding="utf-8")))
+
+
+@pytest.fixture(scope="module")
+def pack():
+    con = sqlite3.connect(PACK)
+    if con.execute("SELECT value FROM meta WHERE key = 'format'").fetchone()[0] != "2":
+        pytest.skip(f"{PACK} is not a format-2 course pack")
+    yield con
+    con.close()
+
+
+def ids(con, table: str) -> set[str]:
+    return {r[0] for r in con.execute(f"SELECT id FROM {table}")}
+
+
+def test_ledger_is_well_formed():
+    rows = ledger()
+    assert {r["status"] for r in rows} <= STATUSES
+    assert len({r["row_id"] for r in rows}) == len(rows)
+    assert {r["chapter"] for r in rows} == {f"{n:02}" for n in range(14)}
+    for r in rows:
+        assert r["url"].startswith("https://"), r
+        assert r["rights"], r
+        if r["status"] in ("implemented", "adapted", "covered"):
+            assert r["pack_id"], r
+        if r["status"] in ("excluded", "missing"):
+            assert r["note"], r
+
+
+def test_every_claimed_pack_id_exists(pack):
+    activities, notes, units = ids(pack, "activity"), ids(pack, "note"), ids(pack, "unit")
+    missing = []
+    for r in ledger():
+        if r["status"] not in ("implemented", "adapted", "covered"):
+            continue
+        for pid in (p.strip() for p in r["pack_id"].split(";")):
+            if pid.endswith("*"):
+                ok = any(a.startswith(pid[:-1]) for a in activities)
+            else:
+                ok = pid in activities or pid in notes or pid in units
+            if not ok:
+                missing.append((r["row_id"], pid))
+    assert not missing, missing[:10]
+
+
+def test_every_pack_activity_is_accounted_for(pack):
+    named = set()
+    for r in ledger():
+        named |= {p.strip() for p in r["pack_id"].split(";") if p.strip()}
+    loose = []
+    for (aid,) in pack.execute("SELECT id FROM activity"):
+        if aid in named or re.fullmatch(r"fi-\d\d-(v\w+|quiz)", aid):  # vocabulary sets (fi-NN-v*) and the quizzes
+            continue
+        loose.append(aid)
+    assert not loose, loose[:10]
+
+
+def test_each_chapter_teaches_every_strand(pack):
+    kinds = Counter((u, k) for u, k in pack.execute("SELECT unit_id, kind FROM activity"))
+    for n in range(14):
+        unit = f"fi-c{n:02}"
+        assert kinds[(unit, "vocabulary")] >= 1, unit
+        assert kinds[(unit, "pronunciation")] == 1, unit
+        if n:
+            assert kinds[(unit, "grammar")] >= 1, unit
+            assert kinds[(unit, "listening")] >= 1, unit
+            assert kinds[(unit, "quiz")] == 1, unit
+
+
+def test_listening_rows_match_bundled_recordings(pack):
+    rows = [r for r in ledger() if r["source"] == "listening recording"]
+    assert len(rows) == 60
+    assert all(r["status"] == "implemented" for r in rows), [r["section"] for r in rows if r["status"] != "implemented"]
+    for r in rows:
+        a = pack.execute("SELECT audio_id FROM activity WHERE id = ?", (r["pack_id"],)).fetchone()
+        assert a and a[0], r["pack_id"]
+
+
+def test_late_chapter_content(pack):
+    """Chapter 13 is complete: the si-clause point (no publisher self-test) and the last recordings."""
+    for aid in ("fi-13-tex-tac3", "fi-13-l-13_ex25", "fi-13-l-13_Dictogloss1", "fi-12-l-12_ex32"):
+        assert pack.execute("SELECT 1 FROM activity WHERE id = ?", (aid,)).fetchone(), aid
+    steps = [k for (k,) in pack.execute("SELECT kind FROM step WHERE unit_id = 'fi-c13' ORDER BY ord")]
+    assert steps[0] == "vocabulary" and steps[-1] == "quiz"
+
+
+def test_items_with_several_answers_and_open_items(pack):
+    multi = [json.loads(a) for (a,) in pack.execute("SELECT answers FROM activity_item") if len(json.loads(a)) > 1]
+    assert len(multi) > 50
+    # publisher's alternatives kept, e.g. Testez-vous keys with "/" and dictogloss variants
+    assert any("dites-lui" in a for a in multi[0] + [x for m in multi for x in m])
+    for prompt, ref, cues in pack.execute(
+            "SELECT prompt, reference, cues FROM activity_item i JOIN activity a ON a.id = i.activity_id "
+            "WHERE a.grading = 'self' OR i.answers = '[]'"):
+        assert ref or cues, prompt
+    for answers, choices in pack.execute("SELECT answers, choices FROM activity_item WHERE choices IS NOT NULL"):
+        assert set(json.loads(answers)) <= set(json.loads(choices))
+
+
+def test_pilot_ids_are_mapped(pack):
+    rows = dict(pack.execute("SELECT alias, unit_id FROM unit_alias"))
+    assert rows == {"fi-01": "fi-c01", "fi-02": "fi-c01", "fi-03": "fi-c01"}
+
+
+def test_ledger_is_current():
+    raw = Path.home() / "ibeto-data/raw/fi"
+    if not raw.exists():
+        pytest.skip("publisher inputs not present")
+    import subprocess
+    import sys
+    r = subprocess.run([sys.executable, str(ROOT / "scripts/fi_inventory.py"), "--raw", str(raw), "--check"],
+                       capture_output=True, text=True, check=False)
+    assert r.returncode == 0, r.stderr or r.stdout

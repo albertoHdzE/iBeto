@@ -1,0 +1,442 @@
+{
+ "chapter": 13,
+ "listening": {
+  "13_ex16": {
+   "page": 314,
+   "quote": "Ecoutez et décidez si les phrases sont au futur ou au conditionnel",
+   "grading": "choice",
+   "instructions": "Play the recording. Is each verb in the future (ira, fera) or the conditional (irait, ferait)? Sentence 5 (je finirai / je finirais) is left out: the two forms can sound the same.",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "conditionnel"
+     ],
+     "choices": [
+      "futur",
+      "conditionnel"
+     ],
+     "reference": "Nous parlerions français."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "futur"
+     ],
+     "choices": [
+      "futur",
+      "conditionnel"
+     ],
+     "reference": "Les étudiants choisiront leur cours."
+    },
+    {
+     "prompt": "Phrase 3",
+     "answers": [
+      "conditionnel"
+     ],
+     "choices": [
+      "futur",
+      "conditionnel"
+     ],
+     "reference": "Il serait content."
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "futur"
+     ],
+     "choices": [
+      "futur",
+      "conditionnel"
+     ],
+     "reference": "Il fera beau."
+    },
+    {
+     "prompt": "Phrase 6",
+     "answers": [
+      "conditionnel"
+     ],
+     "choices": [
+      "futur",
+      "conditionnel"
+     ],
+     "reference": "Tu voudrais aller en France."
+    }
+   ]
+  },
+  "13_ex17": {
+   "page": 314,
+   "quote": "Ecoutez chaque phrase et décidez si c’est Joe-Bob qui parle",
+   "grading": "choice",
+   "instructions": "Play the recording. Who is speaking: Joe-Bob (blunt: present tense) or Edouard (polite: conditional)?",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "Edouard"
+     ],
+     "choices": [
+      "Joe-Bob",
+      "Edouard"
+     ],
+     "reference": "Je voudrais un thé."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "Edouard"
+     ],
+     "choices": [
+      "Joe-Bob",
+      "Edouard"
+     ],
+     "reference": "Pourriez-vous me suivre ?"
+    },
+    {
+     "prompt": "Phrase 3",
+     "answers": [
+      "Joe-Bob"
+     ],
+     "choices": [
+      "Joe-Bob",
+      "Edouard"
+     ],
+     "reference": "Tu peux m'aider ?"
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "Joe-Bob"
+     ],
+     "choices": [
+      "Joe-Bob",
+      "Edouard"
+     ],
+     "reference": "Nous voulons deux sandwiches."
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "Edouard"
+     ],
+     "choices": [
+      "Joe-Bob",
+      "Edouard"
+     ],
+     "reference": "J'aimerais vous parler."
+    },
+    {
+     "prompt": "Phrase 6",
+     "answers": [
+      "Edouard"
+     ],
+     "choices": [
+      "Joe-Bob",
+      "Edouard"
+     ],
+     "reference": "Nous voudrions deux tartes aux pommes, s'il vous plaît."
+    }
+   ]
+  },
+  "13_Dictogloss1": {
+   "page": 313,
+   "quote": "Cédric a quitté le lycée l’année dernière",
+   "grading": "exact",
+   "instructions": "Play the text about Cédric, then complete each sentence with the words you hear (mostly subjunctive).",
+   "items": [
+    {
+     "prompt": "D'abord, il veut que ses profs ____.",
+     "answers": [
+      "ne donnent pas de devoirs"
+     ],
+     "reference": "Il veut que ses profs ne donnent pas de devoirs."
+    },
+    {
+     "prompt": "De plus, il faut qu'il ____ tous les soirs.",
+     "answers": [
+      "étudie"
+     ],
+     "reference": "Il faut qu'il étudie tous les soirs."
+    },
+    {
+     "prompt": "… mais il a plutôt ____ avec ses copains.",
+     "answers": [
+      "envie de sortir"
+     ],
+     "reference": "Il a plutôt envie de sortir avec ses copains."
+    },
+    {
+     "prompt": "Il est content que sa copine ____ à l'université.",
+     "answers": [
+      "soit avec lui"
+     ],
+     "reference": "Il est content que sa copine soit avec lui à l'université."
+    },
+    {
+     "prompt": "… mais il doute qu'____ avec lui.",
+     "answers": [
+      "elle reste"
+     ],
+     "reference": "Il doute qu'elle reste avec lui."
+    },
+    {
+     "prompt": "Il est triste qu'____ avec ses amis et pas avec lui.",
+     "answers": [
+      "elle fasse la fête"
+     ],
+     "reference": "Il est triste qu'elle fasse la fête avec ses amis."
+    },
+    {
+     "prompt": "Ses copains veulent qu'____ à la sixième rue.",
+     "answers": [
+      "il aille",
+      "ils aillent"
+     ],
+     "reference": "Ses copains veulent qu'il aille à la sixième rue. (il aille and ils aillent sound the same)"
+    },
+    {
+     "prompt": "Il est possible que Cédric ____ ses cours à l'université.",
+     "answers": [
+      "ne réussisse pas"
+     ],
+     "reference": "Il est possible que Cédric ne réussisse pas ses cours."
+    }
+   ]
+  },
+  "13_ex07": {
+   "page": 310,
+   "quote": "Pierre, le petit frère de Franck parle de son avenir",
+   "grading": "self",
+   "instructions": "Read Pierre and Maria's dialogue (shown before this activity), then play the teacher's questions and answer each one in a French sentence. Compare with the model answer.",
+   "items": [
+    {
+     "prompt": "Pourquoi est-ce que les parents de Maria préparent une soirée ?",
+     "grading": "self",
+     "reference": "Pour fêter les fiançailles de Maria et Pierre."
+    },
+    {
+     "prompt": "Est-ce que Pierre veut se fiancer ?",
+     "grading": "self",
+     "reference": "Non, pas vraiment : il préfère qu'ils se pacsent."
+    },
+    {
+     "prompt": "Qu'est-ce qu'il propose à Maria ?",
+     "grading": "self",
+     "reference": "Il propose qu'ils se pacsent au lieu de se fiancer."
+    },
+    {
+     "prompt": "Qu'est-ce que Maria a annoncé à toutes ses copines ?",
+     "grading": "self",
+     "reference": "Qu'ils se marieront l'année prochaine."
+    },
+    {
+     "prompt": "Est-ce que Maria veut se pacser avec Pierre ? Pourquoi ou pourquoi pas ?",
+     "grading": "self",
+     "reference": "Non, elle ne se pacsera jamais : c'est le mariage ou rien."
+    }
+   ],
+   "reading": "Maria: Tu sais, mes parents ont bien commencé les préparatifs pour fêter nos fiançailles. La soirée commencera avec un apéritif dans le jardin et puis mes parents inviteront tout le monde à table dans la salle à manger pour un dîner intime. Dès qu’on décidera le menu pour la soirée, ma mère fera le nécessaire pour tout acheter et… Pierre: Mais attends, attends. J’ai une meilleure idée, moi. Au lieu de se fiancer, tu ne préfères pas qu’on se pacse? Ce sera plus pratique et moins compliqué si jamais on décide de rompre ou… Maria: Mais ça va pas, non? J’ai déjà annoncé à toutes mes copines que nous nous marierons l’année prochaine et maintenant, tu… Pierre: Oh écoute! Même si nous serons fiancés en décembre, je n’ai jamais dit que je voulais me marier l’année prochaine! Maria: Oh les hommes! Vous ne comprenez rien! En tout cas, je ne me pacserai jamais! C’est le mariage ou rien. Si tu décides d’être plus raisonnable, on en parlera. Mais pour l’instant, je n’ai plus envie d’être avec toi! Je m’en vais."
+  },
+  "13_ex25": {
+   "page": 317,
+   "quote": "Ecoutez et choisissez le temps ou le mode des verbes suivants",
+   "grading": "choice",
+   "instructions": "Play each sentence (twice) and choose the tense or mood of the verb given.",
+   "items": [
+    {
+     "prompt": "Phrase 1 — verbe : avoir",
+     "answers": [
+      "impératif"
+     ],
+     "choices": [
+      "présent",
+      "passé composé",
+      "imparfait",
+      "futur proche",
+      "futur simple",
+      "conditionnel",
+      "subjonctif",
+      "impératif"
+     ],
+     "reference": "Ayez de la patience."
+    },
+    {
+     "prompt": "Phrase 2 — verbe : aller",
+     "answers": [
+      "futur simple"
+     ],
+     "choices": [
+      "présent",
+      "passé composé",
+      "imparfait",
+      "futur proche",
+      "futur simple",
+      "conditionnel",
+      "subjonctif",
+      "impératif"
+     ],
+     "reference": "Tex et Tammy iront au Mexique pour les grandes vacances."
+    },
+    {
+     "prompt": "Phrase 3 — verbe : naître",
+     "answers": [
+      "passé composé"
+     ],
+     "choices": [
+      "présent",
+      "passé composé",
+      "imparfait",
+      "futur proche",
+      "futur simple",
+      "conditionnel",
+      "subjonctif",
+      "impératif"
+     ],
+     "reference": "Tex est né à Houston."
+    },
+    {
+     "prompt": "Phrase 4 — verbe : habiter",
+     "answers": [
+      "imparfait"
+     ],
+     "choices": [
+      "présent",
+      "passé composé",
+      "imparfait",
+      "futur proche",
+      "futur simple",
+      "conditionnel",
+      "subjonctif",
+      "impératif"
+     ],
+     "reference": "Quand Tammy était petite, elle habitait à Tyler."
+    },
+    {
+     "prompt": "Phrase 5 — verbe : visiter",
+     "answers": [
+      "futur proche"
+     ],
+     "choices": [
+      "présent",
+      "passé composé",
+      "imparfait",
+      "futur proche",
+      "futur simple",
+      "conditionnel",
+      "subjonctif",
+      "impératif"
+     ],
+     "reference": "Tex et Tammy vont visiter un musée ce week-end."
+    },
+    {
+     "prompt": "Phrase 6 — verbe : aller",
+     "answers": [
+      "subjonctif"
+     ],
+     "choices": [
+      "présent",
+      "passé composé",
+      "imparfait",
+      "futur proche",
+      "futur simple",
+      "conditionnel",
+      "subjonctif",
+      "impératif"
+     ],
+     "reference": "Il est possible qu'il aille aussi au cinéma."
+    },
+    {
+     "prompt": "Phrase 7 — verbe : faire",
+     "answers": [
+      "conditionnel"
+     ],
+     "choices": [
+      "présent",
+      "passé composé",
+      "imparfait",
+      "futur proche",
+      "futur simple",
+      "conditionnel",
+      "subjonctif",
+      "impératif"
+     ],
+     "reference": "Si elle gagnait à la loterie, elle ferait le tour du monde."
+    },
+    {
+     "prompt": "Phrase 8 — verbe : pleuvoir",
+     "answers": [
+      "présent"
+     ],
+     "choices": [
+      "présent",
+      "passé composé",
+      "imparfait",
+      "futur proche",
+      "futur simple",
+      "conditionnel",
+      "subjonctif",
+      "impératif"
+     ],
+     "reference": "S'il ne pleut pas, nous irons au parc."
+    }
+   ]
+  }
+ },
+ "grammar": {
+  "tac3": {
+   "title": "Les phrases avec si",
+   "instructions": "The publisher has no self-test for this point. These items are Tex's own example sentences (Tammy's quiz): give the verb form the si clause calls for (présent → présent/futur/impératif; imparfait → conditionnel; plus-que-parfait → conditionnel passé).",
+   "items": [
+    {
+     "prompt": "Si tu veux, tu ____ répondre aux questions, Tex. (pouvoir)",
+     "answers": [
+      "peux"
+     ],
+     "reference": "Si tu veux, tu peux répondre aux questions, Tex."
+    },
+    {
+     "prompt": "Qu'est-ce que vous ____ demain ... si vous trouvez l'amour de votre vie ? (faire)",
+     "answers": [
+      "ferez"
+     ],
+     "reference": "Qu'est-ce que vous ferez demain ... si vous trouvez l'amour de votre vie?"
+    },
+    {
+     "prompt": "Si vous étiez une voiture, que ____-vous ? (être)",
+     "answers": [
+      "seriez"
+     ],
+     "reference": "Si vous étiez une voiture, que seriez-vous?"
+    },
+    {
+     "prompt": "Si j'étais une voiture, je ____ la légendaire 2CV. (être)",
+     "answers": [
+      "serais"
+     ],
+     "reference": "Si j'étais une voiture, je serais la légendaire 2CV."
+    },
+    {
+     "prompt": "Si j'étais un fruit, je ____ le raisin pour pouvoir me transformer en vin. (choisir)",
+     "answers": [
+      "choisirais"
+     ],
+     "reference": "Si j'étais un fruit, je choisirais le raisin pour pouvoir me transformer en vin."
+    },
+    {
+     "prompt": "Si j'étais né à College Station, j'____ préféré Texas A&M à UT. (avoir)",
+     "answers": [
+      "aurais"
+     ],
+     "reference": "Si j'étais né à College Station, j'aurais préféré Texas A&M à UT."
+    },
+    {
+     "prompt": "Je n'aurais jamais répondu à un tel quizz, si je n'____ pas connu Tammy ! (avoir)",
+     "answers": [
+      "avais"
+     ],
+     "reference": "Je n'aurais jamais répondu à un tel quizz, si je n'avais pas connu Tammy!"
+    }
+   ]
+  }
+ }
+}

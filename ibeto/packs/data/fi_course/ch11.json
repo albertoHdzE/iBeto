@@ -1,0 +1,551 @@
+{
+ "chapter": 11,
+ "listening": {
+  "11_ex16": {
+   "page": 267,
+   "quote": "Discrimination auditive avec suivre et vivre",
+   "grading": "choice",
+   "instructions": "Play the recording. Is the verb singular (suit, vit) or plural (suivent, vivent: you hear the [v])?",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elle vit à Annecy."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils suivent toujours ce que dit le professeur en classe."
+    },
+    {
+     "prompt": "Phrase 3",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils suivent un cours d'anglais."
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elles vivent avec leurs parents."
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elles suivent les infos tous les jours."
+    },
+    {
+     "prompt": "Phrase 6",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils vivent en Provence."
+    }
+   ]
+  },
+  "11_ex03": {
+   "page": 258,
+   "quote": "pour déterminer le type de bac qui lui",
+   "grading": "self",
+   "instructions": "Adapted for one learner: play student A's questions and answer each one about yourself in a full French sentence (Oui, je… / Non, je ne… pas…). The type of bac each “oui” points to is in the model answer; the type with most “oui” suits you.",
+   "items": [
+    {
+     "prompt": "Est-ce que tu suis un cours d'informatique ?",
+     "grading": "self",
+     "reference": "Oui → bac S.",
+     "cues": "Did you answer with the verb in the je form (je suis, je me renseigne, je lis…) and ne… pas for a negative answer?"
+    },
+    {
+     "prompt": "Est-ce que tu te renseignes sur l'actualité ?",
+     "grading": "self",
+     "reference": "Oui → bac ES.",
+     "cues": "Did you answer with the verb in the je form (je suis, je me renseigne, je lis…) and ne… pas for a negative answer?"
+    },
+    {
+     "prompt": "Est-ce que tu lis des livres de philosophie ?",
+     "grading": "self",
+     "reference": "Oui → bac L.",
+     "cues": "Did you answer with the verb in the je form (je suis, je me renseigne, je lis…) and ne… pas for a negative answer?"
+    },
+    {
+     "prompt": "Est-ce que tu es mauvais en mathématiques ?",
+     "grading": "self",
+     "reference": "Oui → bac L.",
+     "cues": "Did you answer with the verb in the je form (je suis, je me renseigne, je lis…) and ne… pas for a negative answer?"
+    },
+    {
+     "prompt": "Est-ce que tu es bon en biologie ?",
+     "grading": "self",
+     "reference": "Oui → bac S.",
+     "cues": "Did you answer with the verb in the je form (je suis, je me renseigne, je lis…) and ne… pas for a negative answer?"
+    },
+    {
+     "prompt": "Est-ce que tu aimes faire des devoirs de physique ?",
+     "grading": "self",
+     "reference": "Oui → bac S.",
+     "cues": "Did you answer with the verb in the je form (je suis, je me renseigne, je lis…) and ne… pas for a negative answer?"
+    },
+    {
+     "prompt": "Est-ce que tu as toujours la moyenne ?",
+     "grading": "self",
+     "reference": "Oui → bac ES.",
+     "cues": "Did you answer with the verb in the je form (je suis, je me renseigne, je lis…) and ne… pas for a negative answer?"
+    },
+    {
+     "prompt": "Est-ce que tu parles une autre langue ?",
+     "grading": "self",
+     "reference": "Oui → bac L.",
+     "cues": "Did you answer with the verb in the je form (je suis, je me renseigne, je lis…) and ne… pas for a negative answer?"
+    },
+    {
+     "prompt": "Est-ce que tu rates tes examens d'histoire ?",
+     "grading": "self",
+     "reference": "Oui → bac S.",
+     "cues": "Did you answer with the verb in the je form (je suis, je me renseigne, je lis…) and ne… pas for a negative answer?"
+    },
+    {
+     "prompt": "Est-ce que tu réussis tes examens d'économie ?",
+     "grading": "self",
+     "reference": "Oui → bac ES.",
+     "cues": "Did you answer with the verb in the je form (je suis, je me renseigne, je lis…) and ne… pas for a negative answer?"
+    },
+    {
+     "prompt": "Est-ce que tu t'inscris en cours de sociologie ?",
+     "grading": "self",
+     "reference": "Oui → bac ES.",
+     "cues": "Did you answer with the verb in the je form (je suis, je me renseigne, je lis…) and ne… pas for a negative answer?"
+    },
+    {
+     "prompt": "Est-ce que tu fais des progrès ?",
+     "grading": "self",
+     "reference": "Oui → bac L.",
+     "cues": "Did you answer with the verb in the je form (je suis, je me renseigne, je lis…) and ne… pas for a negative answer?"
+    }
+   ]
+  },
+  "11_ex08": {
+   "page": 262,
+   "quote": "Discrimination auditive avec savoir et",
+   "grading": "choice",
+   "instructions": "Play the recording. Is the verb singular (sait, connaît) or plural (savent, connaissent)? Sentences 3 and 4 are left out: the two machine transcripts used to key them disagree.",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils savent la réponse."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elles connaissent la ville de Lyon."
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils connaissent Paris."
+    },
+    {
+     "prompt": "Phrase 6",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elles savent parler français."
+    }
+   ]
+  },
+  "11_ex29": {
+   "page": 273,
+   "quote": "Le professeur donne des conseils pendant la classe",
+   "grading": "choice",
+   "instructions": "Play the advice. Is it for all students (impersonal expression + infinitive) or for one student in particular (que tu + subjunctive)?",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "pour un étudiant"
+     ],
+     "choices": [
+      "pour tous les étudiants",
+      "pour un étudiant"
+     ],
+     "reference": "Il est important que tu suives un cours de philosophie."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "pour tous les étudiants"
+     ],
+     "choices": [
+      "pour tous les étudiants",
+      "pour un étudiant"
+     ],
+     "reference": "Il faut s'inscrire en automne."
+    },
+    {
+     "prompt": "Phrase 3",
+     "answers": [
+      "pour un étudiant"
+     ],
+     "choices": [
+      "pour tous les étudiants",
+      "pour un étudiant"
+     ],
+     "reference": "Il est essentiel que tu fasses un effort."
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "pour tous les étudiants"
+     ],
+     "choices": [
+      "pour tous les étudiants",
+      "pour un étudiant"
+     ],
+     "reference": "Il est indispensable d'aller en cours."
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "pour tous les étudiants"
+     ],
+     "choices": [
+      "pour tous les étudiants",
+      "pour un étudiant"
+     ],
+     "reference": "Il vaut mieux étudier le subjonctif."
+    },
+    {
+     "prompt": "Phrase 6",
+     "answers": [
+      "pour un étudiant"
+     ],
+     "choices": [
+      "pour tous les étudiants",
+      "pour un étudiant"
+     ],
+     "reference": "Il est nécessaire que tu aies la moyenne à tes examens."
+    }
+   ]
+  },
+  "11_ex31": {
+   "page": 274,
+   "quote": "Ecoutez les situations que votre professeur va lire",
+   "grading": "choice",
+   "instructions": "Play each situation and choose the logical advice.",
+   "items": [
+    {
+     "prompt": "Situation 1",
+     "answers": [
+      "Il est nécessaire qu’on fasse ses devoirs."
+     ],
+     "choices": [
+      "Il faut qu’on aille sur la sixième rue.",
+      "Il ne faut pas qu’on fume en classe.",
+      "Il est nécessaire qu’on fasse ses devoirs."
+     ],
+     "reference": "Pour réussir ses études à UT… Il est nécessaire qu’on fasse ses devoirs."
+    },
+    {
+     "prompt": "Situation 2",
+     "answers": [
+      "Il faut qu’on s’inscrive à UT."
+     ],
+     "choices": [
+      "Il est essentiel qu’on arrive en retard.",
+      "Il faut qu’on s’inscrive à UT.",
+      "Il est indispensable qu’on ait la moyenne."
+     ],
+     "reference": "Pour assister à des cours à UT… Il faut qu’on s’inscrive à UT."
+    },
+    {
+     "prompt": "Situation 3",
+     "answers": [
+      "Il est important qu’on aille voir les TA."
+     ],
+     "choices": [
+      "Il est important qu’on aille voir les TA.",
+      "Il vaut mieux qu’on ne parle pas espagnol.",
+      "Il est préférable qu’on étudie de temps en temps."
+     ],
+     "reference": "Pour bien parler français… Il est important qu’on aille voir les TA."
+    },
+    {
+     "prompt": "Situation 4",
+     "answers": [
+      "Il est nécessaire qu’on soit sérieux."
+     ],
+     "choices": [
+      "Il est essentiel qu’on soit bon en maths.",
+      "Il vaut mieux qu’on se couche de bonne heure.",
+      "Il est nécessaire qu’on soit sérieux."
+     ],
+     "reference": "Pour avoir la moyenne… Il est nécessaire qu’on soit sérieux."
+    },
+    {
+     "prompt": "Situation 5",
+     "answers": [
+      "Il est inévitable qu’on suive des cours de littérature."
+     ],
+     "choices": [
+      "Il ne faut pas qu’on sache parler français.",
+      "Il est inévitable qu’on suive des cours de littérature.",
+      "Il est préférable qu’on n’étudie pas trop."
+     ],
+     "reference": "Pour se spécialiser en anglais… Il est inévitable qu’on suive des cours de littérature."
+    }
+   ]
+  },
+  "11_Dictogloss1": {
+   "page": 277,
+   "quote": "Il est vrai que la vie universitaire en France est assez différente",
+   "grading": "exact",
+   "instructions": "Play the text about university in France, then complete each sentence with the words you hear.",
+   "items": [
+    {
+     "prompt": "Au début de leurs études, il faut que les étudiants français ____ immédiatement.",
+     "answers": [
+      "se spécialisent"
+     ],
+     "reference": "… il faut que les étudiants français se spécialisent immédiatement."
+    },
+    {
+     "prompt": "Il est aussi important ____ dans la faculté de leur choix…",
+     "answers": [
+      "qu'ils s'inscrivent"
+     ],
+     "reference": "Il est aussi important qu'ils s'inscrivent dans la faculté de leur choix."
+    },
+    {
+     "prompt": "… quand ils reçoivent leurs ____.",
+     "answers": [
+      "résultats du bac",
+      "résultats du bac."
+     ],
+     "reference": "… quand ils reçoivent leurs résultats du bac."
+    },
+    {
+     "prompt": "… même s'il faut qu'ils paient entre ____ et 270 euros pour une année scolaire.",
+     "answers": [
+      "140",
+      "cent quarante"
+     ],
+     "reference": "entre 140 et 270 euros"
+    },
+    {
+     "prompt": "L'année universitaire commence en général ____ et se termine en juin.",
+     "answers": [
+      "en octobre"
+     ],
+     "reference": "Elle commence en général en octobre et se termine en juin."
+    },
+    {
+     "prompt": "Bien sûr il est indispensable ____ en cours régulièrement…",
+     "answers": [
+      "qu'ils aillent"
+     ],
+     "reference": "Il est indispensable qu'ils aillent en cours régulièrement."
+    },
+    {
+     "prompt": "… et ____ leurs devoirs.",
+     "answers": [
+      "qu'ils fassent"
+     ],
+     "reference": "… et qu'ils fassent leurs devoirs."
+    },
+    {
+     "prompt": "Les étudiants français ____ souvent chez leurs parents.",
+     "answers": [
+      "vivent"
+     ],
+     "reference": "Les étudiants français vivent souvent chez leurs parents."
+    },
+    {
+     "prompt": "… mais ils vivent aussi en ____, dans des appartements ou dans des chambres.",
+     "answers": [
+      "résidence universitaire"
+     ],
+     "reference": "… en résidence universitaire."
+    },
+    {
+     "prompt": "Il est souvent nécessaire ____ un travail à mi-temps.",
+     "answers": [
+      "qu'ils aient"
+     ],
+     "reference": "Il est souvent nécessaire qu'ils aient un travail à mi-temps."
+    }
+   ]
+  },
+  "11_ex11": {
+   "page": 263,
+   "quote": "Bac blanc",
+   "grading": "exact",
+   "instructions": "Adapted for one learner: play the publisher's mock-bac questions and answer them yourself (2 points per right answer, as in the textbook). The recording gives the questions only; the answers are iBeto's. Questions whose answer depends on a convention (anode, hemophilia, Homo sapiens) are left out.",
+   "items": [
+    {
+     "prompt": "Baccalauréat S, mathématiques : à combien est égal i multiplié par i ?",
+     "answers": [
+      "moins 1"
+     ],
+     "reference": "moins 1",
+     "grading": "choice",
+     "choices": [
+      "moins 1",
+      "2i"
+     ]
+    },
+    {
+     "prompt": "Baccalauréat S, mathématiques : quelle est la limite de la fonction logarithme en zéro ?",
+     "answers": [
+      "moins l'infini"
+     ],
+     "reference": "moins l'infini",
+     "grading": "choice",
+     "choices": [
+      "plus l'infini",
+      "moins l'infini"
+     ]
+    },
+    {
+     "prompt": "Baccalauréat S, littérature : quel écrivain a écrit Les Misérables ?",
+     "answers": [
+      "Victor Hugo"
+     ],
+     "reference": "Victor Hugo"
+    },
+    {
+     "prompt": "Baccalauréat S, histoire-géographie : où se trouve l'ONU ?",
+     "answers": [
+      "New York"
+     ],
+     "reference": "New York",
+     "grading": "choice",
+     "choices": [
+      "Paris",
+      "New York"
+     ]
+    },
+    {
+     "prompt": "Baccalauréat S, philosophie : qui a écrit « Je pense donc je suis » ?",
+     "answers": [
+      "Descartes"
+     ],
+     "reference": "Descartes"
+    },
+    {
+     "prompt": "Baccalauréat ES, économie : quelle doctrine recommande la division du travail ?",
+     "answers": [
+      "le taylorisme"
+     ],
+     "reference": "le taylorisme",
+     "grading": "choice",
+     "choices": [
+      "le taylorisme",
+      "le fordisme"
+     ]
+    },
+    {
+     "prompt": "Baccalauréat ES, sociologie : qu'est-ce qui caractérise la société moderne ?",
+     "answers": [
+      "la solidarité organique"
+     ],
+     "reference": "la solidarité organique",
+     "grading": "choice",
+     "choices": [
+      "la solidarité mécanique",
+      "la solidarité organique"
+     ]
+    },
+    {
+     "prompt": "Baccalauréat ES, sociologie : quel auteur part de la rationalisation des activités humaines ?",
+     "answers": [
+      "Weber"
+     ],
+     "reference": "Weber",
+     "grading": "choice",
+     "choices": [
+      "Weber",
+      "Durkheim"
+     ]
+    },
+    {
+     "prompt": "Baccalauréat ES, mathématiques : quel est le nombre logique qui suit 1, 4, 9, 16 ?",
+     "answers": [
+      "25",
+      "vingt-cinq"
+     ],
+     "reference": "25"
+    },
+    {
+     "prompt": "Baccalauréat ES, littérature : qui a écrit Madame Bovary ?",
+     "answers": [
+      "Flaubert",
+      "Gustave Flaubert"
+     ],
+     "reference": "Flaubert"
+    },
+    {
+     "prompt": "Baccalauréat ES, philosophie : qui a écrit « L'existentialisme est un humanisme » ?",
+     "answers": [
+      "Sartre",
+      "Jean-Paul Sartre"
+     ],
+     "reference": "Sartre"
+    }
+   ]
+  }
+ }
+}

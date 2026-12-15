@@ -1,0 +1,310 @@
+{
+ "chapter": 12,
+ "listening": {
+  "12_ex06": {
+   "page": 285,
+   "quote": "Indicatif ou subjonctif?",
+   "grading": "choice",
+   "instructions": "Play the recording. Is the second conjugated verb in the indicative or the subjunctive?",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "subjonctif"
+     ],
+     "choices": [
+      "indicatif",
+      "subjonctif"
+     ],
+     "reference": "Il est possible que nous allions en France cet été."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "subjonctif"
+     ],
+     "choices": [
+      "indicatif",
+      "subjonctif"
+     ],
+     "reference": "Il est incroyable que tu sois en retard."
+    },
+    {
+     "prompt": "Phrase 3",
+     "answers": [
+      "indicatif"
+     ],
+     "choices": [
+      "indicatif",
+      "subjonctif"
+     ],
+     "reference": "Il est certain qu'il fera beau demain."
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "indicatif"
+     ],
+     "choices": [
+      "indicatif",
+      "subjonctif"
+     ],
+     "reference": "Je pense que vous avez l'air fatigué aujourd'hui."
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "subjonctif"
+     ],
+     "choices": [
+      "indicatif",
+      "subjonctif"
+     ],
+     "reference": "Je doute que les étudiants veuillent étudier ce week-end."
+    },
+    {
+     "prompt": "Phrase 6",
+     "answers": [
+      "subjonctif"
+     ],
+     "choices": [
+      "indicatif",
+      "subjonctif"
+     ],
+     "reference": "Il est impossible que je finisse mes devoirs avant minuit."
+    }
+   ]
+  },
+  "12_Dictogloss1": {
+   "page": 291,
+   "quote": "Depuis quelques mois, Toño cherche",
+   "grading": "exact",
+   "instructions": "Play the text about Toño's job search, then complete each sentence with the words you hear.",
+   "items": [
+    {
+     "prompt": "Depuis quelques mois, Toño cherche ____ qui offre beaucoup de congés.",
+     "answers": [
+      "un travail"
+     ],
+     "reference": "Toño cherche un travail qui offre beaucoup de congés."
+    },
+    {
+     "prompt": "… un travail qui offre beaucoup ____.",
+     "answers": [
+      "de congés"
+     ],
+     "reference": "… qui offre beaucoup de congés."
+    },
+    {
+     "prompt": "Le problème, c'est qu'____ comme professeur.",
+     "answers": [
+      "il veut travailler"
+     ],
+     "reference": "Le problème, c'est qu'il veut travailler comme professeur."
+    },
+    {
+     "prompt": "Un professeur est quelqu'un qui a ____.",
+     "answers": [
+      "un diplôme"
+     ],
+     "reference": "Un professeur est quelqu'un qui a un diplôme."
+    },
+    {
+     "prompt": "On cherche toujours des gens ____.",
+     "answers": [
+      "qui ont de l'expérience"
+     ],
+     "reference": "On cherche toujours des gens qui ont de l'expérience."
+    },
+    {
+     "prompt": "Donc il a besoin de ____ pour se préparer pour le marché du travail.",
+     "answers": [
+      "faire un stage"
+     ],
+     "reference": "Il a besoin de faire un stage."
+    },
+    {
+     "prompt": "… pour se préparer pour ____.",
+     "answers": [
+      "le marché du travail"
+     ],
+     "reference": "… pour se préparer pour le marché du travail."
+    }
+   ]
+  },
+  "12_Dictogloss2": {
+   "page": 298,
+   "quote": "Lucien Dolifère, vendeur en informatique",
+   "grading": "exact",
+   "instructions": "Play the conversation about a raise, then complete each line with the words you hear (comparatives and superlatives of adverbs).",
+   "items": [
+    {
+     "prompt": "M. Dolifère : Bonjour, Madame. Merci de me recevoir. ____ ?",
+     "answers": [
+      "comment allez-vous"
+     ],
+     "reference": "Comment allez-vous ?"
+    },
+    {
+     "prompt": "M. Dolifère : Bien merci. ____ vous voir pour vous parler d'une éventuelle augmentation de salaire.",
+     "answers": [
+      "je voulais"
+     ],
+     "reference": "Je voulais vous voir…"
+    },
+    {
+     "prompt": "… pour vous parler d'une éventuelle ____.",
+     "answers": [
+      "augmentation de salaire"
+     ],
+     "reference": "… d'une éventuelle augmentation de salaire."
+    },
+    {
+     "prompt": "Mme Zemour : … vos collègues sont des vendeurs qui ____ ici.",
+     "answers": [
+      "réussissent bien"
+     ],
+     "reference": "… des vendeurs qui réussissent bien ici."
+    },
+    {
+     "prompt": "… ce sont des employés extraordinaires ____ deux ans avant vous.",
+     "answers": [
+      "que j'ai embauchés"
+     ],
+     "reference": "… que j'ai embauchés deux ans avant vous."
+    },
+    {
+     "prompt": "M. Dolifère : À mon avis, ils travaillent ____.",
+     "answers": [
+      "aussi lentement que moi"
+     ],
+     "reference": "Ils travaillent aussi lentement que moi."
+    },
+    {
+     "prompt": "Mme Zemour : Chantal parle ____ aux clients.",
+     "answers": [
+      "plus poliment que vous"
+     ],
+     "reference": "Chantal parle plus poliment que vous aux clients."
+    },
+    {
+     "prompt": "… ils viennent au travail ____.",
+     "answers": [
+      "plus fréquemment que vous"
+     ],
+     "reference": "Ils viennent au travail plus fréquemment que vous."
+    },
+    {
+     "prompt": "M. Dolifère : C'est moi qui parle ____ de nos mauvais ordinateurs !",
+     "answers": [
+      "le plus honnêtement"
+     ],
+     "reference": "C'est moi qui parle le plus honnêtement de nos mauvais ordinateurs !"
+    },
+    {
+     "prompt": "Donc, c'est moi qui les aide ____ !",
+     "answers": [
+      "le mieux"
+     ],
+     "reference": "C'est moi qui les aide le mieux !"
+    }
+   ]
+  },
+  "12_ex32": {
+   "page": 299,
+   "quote": "Ecoutez chaque phrase et décidez si le verbe est au présent ou au futur",
+   "grading": "choice",
+   "instructions": "Play the recording. Is the verb in the present or the future? (Sentences 1 and 5 are the same in the publisher's recording.)",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "futur"
+     ],
+     "choices": [
+      "présent",
+      "futur"
+     ],
+     "reference": "Vous parlerez français."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "futur"
+     ],
+     "choices": [
+      "présent",
+      "futur"
+     ],
+     "reference": "Les étudiants choisiront leur cours."
+    },
+    {
+     "prompt": "Phrase 3",
+     "answers": [
+      "futur"
+     ],
+     "choices": [
+      "présent",
+      "futur"
+     ],
+     "reference": "Nous vendrons notre voiture."
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "présent"
+     ],
+     "choices": [
+      "présent",
+      "futur"
+     ],
+     "reference": "Il fait beau."
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "futur"
+     ],
+     "choices": [
+      "présent",
+      "futur"
+     ],
+     "reference": "Vous parlerez français."
+    },
+    {
+     "prompt": "Phrase 6",
+     "answers": [
+      "présent"
+     ],
+     "choices": [
+      "présent",
+      "futur"
+     ],
+     "reference": "Tu finis tes devoirs."
+    },
+    {
+     "prompt": "Phrase 7",
+     "answers": [
+      "présent"
+     ],
+     "choices": [
+      "présent",
+      "futur"
+     ],
+     "reference": "Ils répondent aux profs."
+    },
+    {
+     "prompt": "Phrase 8",
+     "answers": [
+      "futur"
+     ],
+     "choices": [
+      "présent",
+      "futur"
+     ],
+     "reference": "J'écrirai un roman."
+    }
+   ]
+  }
+ }
+}

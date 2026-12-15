@@ -1,0 +1,266 @@
+{
+ "chapter": 8,
+ "listening": {
+  "08_Dictogloss1": {
+   "page": 196,
+   "quote": "Pour commencer, Laila nous a présenté Madame Véronique de Leusse",
+   "grading": "exact",
+   "instructions": "Play the visit of Madame de Leusse's flat, then complete each sentence with the words you hear (article included).",
+   "items": [
+    {
+     "prompt": "Madame de Leusse a ____ à Lyon.",
+     "answers": [
+      "un grand appartement"
+     ],
+     "reference": "Madame de Leusse a un grand appartement à Lyon."
+    },
+    {
+     "prompt": "D'abord, elle nous a montré ____ et la salle à manger, deux belles pièces très claires.",
+     "answers": [
+      "le séjour"
+     ],
+     "reference": "Elle nous a montré le séjour et la salle à manger."
+    },
+    {
+     "prompt": "Ensuite, on a vu ____. Elle était moderne et bien équipée.",
+     "answers": [
+      "la cuisine"
+     ],
+     "reference": "Ensuite, on a vu la cuisine."
+    },
+    {
+     "prompt": "Ensuite, on a vu la cuisine. Elle était ____ et bien équipée.",
+     "answers": [
+      "moderne"
+     ],
+     "reference": "Elle était moderne et bien équipée."
+    },
+    {
+     "prompt": "Puis, nous avons visité ____, la salle de douche et les toilettes.",
+     "answers": [
+      "la lingerie"
+     ],
+     "reference": "Nous avons visité la lingerie, la salle de douche et les toilettes."
+    },
+    {
+     "prompt": "Après, nous sommes montés pour visiter ____.",
+     "answers": [
+      "les chambres"
+     ],
+     "reference": "Nous sommes montés pour visiter les chambres."
+    },
+    {
+     "prompt": "Dans ____, on a vu un ordinateur.",
+     "answers": [
+      "le couloir"
+     ],
+     "reference": "Dans le couloir, on a vu un ordinateur."
+    },
+    {
+     "prompt": "Elle avait ____ confortable, des tables de nuit et de grands placards.",
+     "answers": [
+      "un lit"
+     ],
+     "reference": "Elle avait un lit confortable, des tables de nuit et de grands placards."
+    }
+   ]
+  },
+  "08_ex22": {
+   "page": 203,
+   "quote": "Laila, Karen et Blake préparent une soirée américaine",
+   "grading": "exact",
+   "instructions": "Read each line and guess the missing pronoun (y, en, le, la, les, lui, leur), then play the recording to check.",
+   "items": [
+    {
+     "prompt": "Blake : Oui, on ____ va toujours avec Braxton et Hélène.",
+     "answers": [
+      "y"
+     ],
+     "reference": "Oui, on y va toujours avec Braxton et Hélène. (y = au restaurant)"
+    },
+    {
+     "prompt": "Laila : Tu ____ as téléphoné pour confirmer ?",
+     "answers": [
+      "leur"
+     ],
+     "reference": "Tu leur as téléphoné pour confirmer ? (leur = à Braxton et Hélène)"
+    },
+    {
+     "prompt": "Blake : Oui, je ____ ai appelés.",
+     "answers": [
+      "les"
+     ],
+     "reference": "Oui, je les ai appelés. (les = Braxton et Hélène, direct object)"
+    },
+    {
+     "prompt": "Laila : Oui, j'____ ai acheté. (des fleurs)",
+     "answers": [
+      "en"
+     ],
+     "reference": "Oui, j'en ai acheté. (en = des fleurs)"
+    },
+    {
+     "prompt": "Blake : Super ! On ____ va ?",
+     "answers": [
+      "y"
+     ],
+     "reference": "Super ! On y va ? (Shall we go?)"
+    }
+   ]
+  },
+  "08_ex31": {
+   "page": 207,
+   "quote": "Trouver un appartement",
+   "grading": "choice",
+   "instructions": "The publisher's recording for this exercise describes three houses (maisons A, B and C) to compare. Play it and choose the house each sentence describes. Adapted: the textbook's partner table becomes these questions.",
+   "items": [
+    {
+     "prompt": "Elle est bien située au centre-ville, très proche du métro.",
+     "answers": [
+      "Maison A"
+     ],
+     "choices": [
+      "Maison A",
+      "Maison B",
+      "Maison C"
+     ],
+     "reference": "Maison A : bien située au centre-ville, très proche du métro."
+    },
+    {
+     "prompt": "Elle a trois chambres, deux salles de bain, une grande cuisine et un salon confortable.",
+     "answers": [
+      "Maison A"
+     ],
+     "choices": [
+      "Maison A",
+      "Maison B",
+      "Maison C"
+     ],
+     "reference": "Maison A : trois chambres, deux salles de bain."
+    },
+    {
+     "prompt": "Elle a un rez-de-chaussée, une cave et un grenier.",
+     "answers": [
+      "Maison B"
+     ],
+     "choices": [
+      "Maison A",
+      "Maison B",
+      "Maison C"
+     ],
+     "reference": "Maison B : un rez-de-chaussée, une cave et un grenier."
+    },
+    {
+     "prompt": "Elle est à la campagne : il n'y a pas de transport en commun.",
+     "answers": [
+      "Maison B"
+     ],
+     "choices": [
+      "Maison A",
+      "Maison B",
+      "Maison C"
+     ],
+     "reference": "Maison B : à la campagne, loin de la ville."
+    },
+    {
+     "prompt": "La cuisine est petite, mais le salon est grand.",
+     "answers": [
+      "Maison C"
+     ],
+     "choices": [
+      "Maison A",
+      "Maison B",
+      "Maison C"
+     ],
+     "reference": "Maison C : la cuisine est petite, le salon est grand."
+    },
+    {
+     "prompt": "Elle est proche d'une piscine.",
+     "answers": [
+      "Maison C"
+     ],
+     "choices": [
+      "Maison A",
+      "Maison B",
+      "Maison C"
+     ],
+     "reference": "Maison C : proche d'une piscine."
+    }
+   ]
+  },
+  "08_ex28": {
+   "page": 206,
+   "quote": "Ecoutez et décidez si le verbe est au singulier ou au pluriel",
+   "grading": "choice",
+   "instructions": "Play the recording. Is the verb singular (vient, [vjɛ̃], nasal) or plural (viennent, [vjɛn], with n)?",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils viennent de boire un café."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils viennent de se réveiller."
+    },
+    {
+     "prompt": "Phrase 3",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elles viennent de Lyon."
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils viennent de Paris."
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elles viennent en classe 5 jours par semaine."
+    },
+    {
+     "prompt": "Phrase 6",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils viennent d'étudier l'impératif."
+    }
+   ]
+  }
+ }
+}
