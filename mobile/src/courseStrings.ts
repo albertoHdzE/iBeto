@@ -10,6 +10,9 @@
 //   rules; nothing here is meant as universal.
 import type {FrenchQuizVerdict, PackCoverage, QuizVerdict, Target} from './pack';
 
+/** A title closed as a sentence: no second stop after "Bonjour!" or "Ça va?". */
+const dot = (t: string) => (/[.!?…]$/u.test(t.trim()) ? t.trim() : `${t}.`);
+
 export type CourseLocale = 'English' | 'Spanish' | 'French' | 'Italian' | 'Portuguese';
 const LOCALES: CourseLocale[] = ['English', 'Spanish', 'French', 'Italian', 'Portuguese'];
 
@@ -35,7 +38,7 @@ export type CourseStrings = {
 
 const COURSE: Record<CourseLocale, CourseStrings> = {
   English: {
-    lessonStarted: t => `Lesson: ${t}. Ask me anything about this chapter, or tap Quiz to practise its words.`,
+    lessonStarted: t => `Lesson: ${dot(t)} Ask me anything about this chapter, or tap Quiz to practise its words.`,
     lessonLeft: t => `You left ${t}. Open Course to pick a chapter.`,
     quizEmpty: t => `${t} has no words to practise. Open Course for its grammar notes.`,
     quizStart: (t, ask) => `Quiz on ${t}. ${ask}`,
@@ -48,7 +51,7 @@ const COURSE: Record<CourseLocale, CourseStrings> = {
   },
   Spanish: {
     lessonStarted: t =>
-      `Lección: ${t}. Pregúntame lo que quieras sobre este capítulo, o toca "Quiz" para practicar sus palabras.`,
+      `Lección: ${dot(t)} Pregúntame lo que quieras sobre este capítulo, o toca "Quiz" para practicar sus palabras.`,
     lessonLeft: t => `Has salido de ${t}. Abre "Course" para elegir un capítulo.`,
     quizEmpty: t => `${t} no tiene palabras para practicar. Abre "Course" para ver sus notas de gramática.`,
     quizStart: (t, ask) => `Quiz sobre ${t}. ${ask}`,
@@ -62,7 +65,7 @@ const COURSE: Record<CourseLocale, CourseStrings> = {
   },
   French: {
     lessonStarted: t =>
-      `Leçon : ${t}. Pose-moi toutes tes questions sur ce chapitre, ou touche « Quiz » pour pratiquer ses mots.`,
+      `Leçon : ${dot(t)} Pose-moi toutes tes questions sur ce chapitre, ou touche « Quiz » pour pratiquer ses mots.`,
     lessonLeft: t => `Tu as quitté ${t}. Ouvre « Course » pour choisir un chapitre.`,
     quizEmpty: t => `${t} n'a pas de mots à pratiquer. Ouvre « Course » pour ses notes de grammaire.`,
     quizStart: (t, ask) => `Quiz sur ${t}. ${ask}`,
@@ -76,7 +79,7 @@ const COURSE: Record<CourseLocale, CourseStrings> = {
   },
   Italian: {
     lessonStarted: t =>
-      `Lezione: ${t}. Chiedimi qualsiasi cosa su questo capitolo, oppure tocca "Quiz" per esercitarti con le sue parole.`,
+      `Lezione: ${dot(t)} Chiedimi qualsiasi cosa su questo capitolo, oppure tocca "Quiz" per esercitarti con le sue parole.`,
     lessonLeft: t => `Hai lasciato ${t}. Apri "Course" per scegliere un capitolo.`,
     quizEmpty: t => `${t} non ha parole da esercitare. Apri "Course" per le sue note di grammatica.`,
     quizStart: (t, ask) => `Quiz su ${t}. ${ask}`,
@@ -90,7 +93,7 @@ const COURSE: Record<CourseLocale, CourseStrings> = {
   },
   Portuguese: {
     lessonStarted: t =>
-      `Lição: ${t}. Pergunte o que quiser sobre este capítulo ou toque em "Quiz" para praticar as palavras dele.`,
+      `Lição: ${dot(t)} Pergunte o que quiser sobre este capítulo ou toque em "Quiz" para praticar as palavras dele.`,
     lessonLeft: t => `Você saiu de ${t}. Abra "Course" para escolher um capítulo.`,
     quizEmpty: t => `${t} não tem palavras para praticar. Abra "Course" para ver as notas de gramática.`,
     quizStart: (t, ask) => `Quiz sobre ${t}. ${ask}`,
@@ -165,7 +168,7 @@ export function germanQuizStrings(language: string | null | undefined): PackQuiz
   return GERMAN_QUIZ[courseLocale(language)];
 }
 
-// French pilot pack only (internal, sideloaded; vocabulary only). Its quiz has no article rule; an accent error
+// French course pack only. Its quiz has no article rule; an accent error
 // is its own verdict. The cue is the course's English gloss, as for German.
 export type FrenchQuizStrings = {ask: (cue: string) => string; says: Record<FrenchQuizVerdict, (t: string) => string>};
 
@@ -221,7 +224,7 @@ export function frenchQuizStrings(language: string | null | undefined): FrenchQu
   return FRENCH_QUIZ[courseLocale(language)];
 }
 
-/** The app's French-pilot messages. Coverage is counted from the pack (packCoverage), never assumed. */
+/** The app's French-course messages. Coverage is counted from the pack (packCoverage), never assumed. */
 export type FrenchPilotStrings = {
   lessonStarted: (title: string) => string;
   quizEmpty: (title: string) => string;
@@ -235,58 +238,58 @@ export type FrenchPilotStrings = {
 
 const FRENCH_PILOT: Record<CourseLocale, FrenchPilotStrings> = {
   English: {
-    lessonStarted: t => `Lesson: ${t}. Tap Quiz to practise this French chapter's words.`,
+    lessonStarted: t => `Chapter: ${dot(t)} Open Path to work through its lessons and exercises, or tap Quiz to practise its words.`,
     quizEmpty: t => `${t} has no words to practise.`,
     coverage: c =>
-      `French pilot pack: ${c.units} chapters, ${c.words} words, ${c.notes} grammar notes, ${c.entries} dictionary entries.`,
+      `French course: ${c.units} chapters, ${c.words} words, ${c.notes} grammar notes, ${c.entries} dictionary entries.`,
     chatUnavailable: (cov, then) =>
-      `Open chat in French is not available in this pilot, and iBeto does not check French sentences. ${cov} ${then}`,
-    practise: 'Meanwhile, open Course, start a chapter and tap Quiz to practise its words.',
-    practiceAside: "French pilot: this reply is the AI model's own; it was not checked against a French course or dictionary.",
+      `Open chat in French is not available yet, and iBeto does not check free French sentences. ${cov} ${then}`,
+    practise: 'Meanwhile, open Course and start a chapter: its lessons and exercises are checked by the app.',
+    practiceAside: "French: this reply is the AI model's own; it was not checked against the French course or a dictionary.",
   },
   Spanish: {
-    lessonStarted: t => `Lección: ${t}. Toca "Quiz" para practicar las palabras de este capítulo de francés.`,
+    lessonStarted: t => `Capítulo: ${dot(t)} Abre "Path" para seguir sus lecciones y ejercicios, o toca "Quiz" para practicar sus palabras.`,
     quizEmpty: t => `${t} no tiene palabras para practicar.`,
     coverage: c =>
-      `Paquete piloto de francés: ${c.units} capítulos, ${c.words} palabras, ${c.notes} notas de gramática, ` +
+      `Curso de francés: ${c.units} capítulos, ${c.words} palabras, ${c.notes} notas de gramática, ` +
       `${c.entries} entradas de diccionario.`,
     chatUnavailable: (cov, then) =>
-      `El chat libre en francés no está disponible en este piloto, e iBeto no corrige frases en francés. ${cov} ${then}`,
-    practise: 'Mientras tanto, abre "Course", empieza un capítulo y toca "Quiz" para practicar sus palabras.',
-    practiceAside: 'Piloto de francés: esta respuesta es del modelo de IA; no se ha comprobado con un curso ni un diccionario de francés.',
+      `El chat libre en francés aún no está disponible, e iBeto no corrige frases libres en francés. ${cov} ${then}`,
+    practise: 'Mientras tanto, abre "Course" y empieza un capítulo: sus lecciones y ejercicios los corrige la app.',
+    practiceAside: 'Francés: esta respuesta es del modelo de IA; no se ha comprobado con el curso de francés ni con un diccionario.',
   },
   French: {
-    lessonStarted: t => `Leçon : ${t}. Touche « Quiz » pour pratiquer les mots de ce chapitre de français.`,
+    lessonStarted: t => `Chapitre : ${dot(t)} Ouvre « Path » pour suivre ses leçons et exercices, ou touche « Quiz » pour pratiquer ses mots.`,
     quizEmpty: t => `${t} n'a pas de mots à pratiquer.`,
     coverage: c =>
-      `Pack pilote de français : ${c.units} chapitres, ${c.words} mots, ${c.notes} notes de grammaire, ` +
+      `Cours de français : ${c.units} chapitres, ${c.words} mots, ${c.notes} notes de grammaire, ` +
       `${c.entries} entrées de dictionnaire.`,
     chatUnavailable: (cov, then) =>
-      `La conversation libre en français n'est pas disponible dans ce pilote, et iBeto ne corrige pas les phrases en français. ${cov} ${then}`,
-    practise: 'En attendant, ouvre « Course », commence un chapitre et touche « Quiz » pour pratiquer ses mots.',
-    practiceAside: "Pilote de français : cette réponse vient du modèle d'IA ; elle n'a pas été vérifiée avec un cours ni un dictionnaire de français.",
+      `La conversation libre en français n'est pas encore disponible, et iBeto ne corrige pas les phrases libres en français. ${cov} ${then}`,
+    practise: 'En attendant, ouvre « Course » et commence un chapitre : ses leçons et exercices sont corrigés par l\'app.',
+    practiceAside: "Français : cette réponse vient du modèle d'IA ; elle n'a pas été vérifiée avec le cours de français ni un dictionnaire.",
   },
   Italian: {
-    lessonStarted: t => `Lezione: ${t}. Tocca "Quiz" per esercitarti con le parole di questo capitolo di francese.`,
+    lessonStarted: t => `Capitolo: ${dot(t)} Apri "Path" per seguire le sue lezioni ed esercizi, o tocca "Quiz" per esercitarti con le sue parole.`,
     quizEmpty: t => `${t} non ha parole da esercitare.`,
     coverage: c =>
-      `Pacchetto pilota di francese: ${c.units} capitoli, ${c.words} parole, ${c.notes} note di grammatica, ` +
+      `Corso di francese: ${c.units} capitoli, ${c.words} parole, ${c.notes} note di grammatica, ` +
       `${c.entries} voci di dizionario.`,
     chatUnavailable: (cov, then) =>
-      `La chat libera in francese non è disponibile in questo pilota, e iBeto non corregge frasi in francese. ${cov} ${then}`,
-    practise: 'Intanto apri "Course", inizia un capitolo e tocca "Quiz" per esercitarti con le sue parole.',
-    practiceAside: 'Pilota di francese: questa risposta è del modello di IA; non è stata verificata con un corso o un dizionario di francese.',
+      `La chat libera in francese non è ancora disponibile, e iBeto non corregge frasi libere in francese. ${cov} ${then}`,
+    practise: 'Intanto apri "Course" e inizia un capitolo: le sue lezioni ed esercizi sono corretti dall\'app.',
+    practiceAside: 'Francese: questa risposta è del modello di IA; non è stata verificata con il corso di francese né con un dizionario.',
   },
   Portuguese: {
-    lessonStarted: t => `Lição: ${t}. Toque em "Quiz" para praticar as palavras deste capítulo de francês.`,
+    lessonStarted: t => `Capítulo: ${dot(t)} Abra "Path" para seguir as suas lições e exercícios, ou toque em "Quiz" para praticar as palavras.`,
     quizEmpty: t => `${t} não tem palavras para praticar.`,
     coverage: c =>
-      `Pacote piloto de francês: ${c.units} capítulos, ${c.words} palavras, ${c.notes} notas de gramática, ` +
+      `Curso de francês: ${c.units} capítulos, ${c.words} palavras, ${c.notes} notas de gramática, ` +
       `${c.entries} entradas de dicionário.`,
     chatUnavailable: (cov, then) =>
-      `O chat livre em francês não está disponível neste piloto, e o iBeto não corrige frases em francês. ${cov} ${then}`,
-    practise: 'Enquanto isso, abra "Course", comece um capítulo e toque em "Quiz" para praticar as palavras dele.',
-    practiceAside: 'Piloto de francês: esta resposta é do modelo de IA; não foi verificada com um curso nem um dicionário de francês.',
+      `O chat livre em francês ainda não está disponível, e o iBeto não corrige frases livres em francês. ${cov} ${then}`,
+    practise: 'Enquanto isso, abra "Course" e comece um capítulo: as lições e exercícios são corrigidos pelo app.',
+    practiceAside: 'Francês: esta resposta é do modelo de IA; não foi verificada com o curso de francês nem com um dicionário.',
   },
 };
 

@@ -68,6 +68,8 @@ import {
   type Quiz,
 } from './src/tutor';
 import {pendingSelftest, runSelftest} from './src/selftest';
+import {hasLessonPath, markDone, resolveAlias, unitStatus, type Progress} from './src/course';
+import {LessonView} from './src/LessonView';
 import {type ChatMessage, type ReplyStats} from './src/llm';
 
 type Phase = ModelPhase;
@@ -107,6 +109,8 @@ function Tutor() {
   const [showCourse, setShowCourse] = useState(false);
   const [showLanguage, setShowLanguage] = useState(false);
   const [quiz, setQuizState] = useState<Quiz | null>(null);
+  // the chapter's lesson path (packs with one): open or not, and a step to open first
+  const [lesson, setLesson] = useState<{focus: number | null} | null>(null);
   // Refs are read synchronously: a second tap before the re-render sees the first (double taps), and async work
   // that finishes after unmount does nothing.
   const mounted = useRef(true);
@@ -160,6 +164,21 @@ function Tutor() {
   const target = activeTarget(settings.target, packs);
   const pack: Db | null = packs[target] ?? null;
   const unit: Unit | null = (pack && settings.unit && units(pack).find(u => u.id === settings.unit)) || null;
+  const withPath = !!pack && hasLessonPath(pack);
+
+  // A chapter saved by an older pack (the French pilot's fi-01/02/03) moves to the chapter that now teaches it,
+  // opened at that topic; unknown ids are left as they are (the lesson bar simply does not show).
+  useEffect(() => {
+    const saved = settings.unit;
+    if (!pack || !saved || unit) {
+      return;
+    }
+    const moved = resolveAlias(pack, saved);
+    if (moved) {
+      updateSettings({unit: moved.unit});
+      setLesson({focus: moved.ord});
+    }
+  }, [pack, settings.unit, unit]);
 
   /** Switch course language: lesson, quiz and chat start afresh (nothing of one course reaches the other). */
   const switchTarget = (t: Target) => {
@@ -174,6 +193,7 @@ function Tutor() {
     }
     updateSettings({target: t, unit: null});
     setQuiz(null);
+    setLesson(null);
     setDraft('');
     setStats(null);
     setStreaming(null);
@@ -186,6 +206,15 @@ function Tutor() {
     setQuiz(null);
     setShowCourse(false);
     setMessages(m => [...m, lessonStarted(u, settingsRef.current.language, target)]);
+    if (pack && hasLessonPath(pack)) {
+      setLesson({focus: null});
+    }
+  };
+  const stepDone = (ord: number, result: {right: number; total: number}) => {
+    const id = settingsRef.current.unit;
+    if (id) {
+      updateSettings({progress: markDone(settingsRef.current.progress, id, ord, result)});
+    }
   };
   const leaveLesson = () => {
     const id = settingsRef.current.unit;
@@ -196,6 +225,7 @@ function Tutor() {
     lessonEpoch.current++;
     updateSettings({unit: null});
     setQuiz(null);
+    setLesson(null);
     if (left) {
       setMessages(m => [...m, lessonLeft(left, settingsRef.current.language)]);
     }
@@ -412,7 +442,7 @@ function Tutor() {
           </View>
         </View>
         <Text style={s.sub}>
-          {MODEL.name} · {ready ? 'offline' : 'not loaded'} · {pack ? (target === 'fr' ? `${TARGET_PACKS.fr.name} · vocabulary only` : `${germanOutdated ? 'older German pack' : DEFAULT_PACK.name} · retrieval v${retrieval(pack)}${factsStyle(pack) > 1 ? ` · facts v${factsStyle(pack)}` : ''}${enabledChecks(pack).map(c => ` · check ${c}`).join('')}`) : 'no language pack'}
+          {MODEL.name} · {ready ? 'offline' : 'not loaded'} · {pack ? (target === 'fr' ? `${TARGET_PACKS.fr.name} · lessons offline` : `${germanOutdated ? 'older German pack' : DEFAULT_PACK.name} · retrieval v${retrieval(pack)}${factsStyle(pack) > 1 ? ` · facts v${factsStyle(pack)}` : ''}${enabledChecks(pack).map(c => ` · check ${c}`).join('')}`) : 'no language pack'}
           {stats ? ` · ${stats.tokensPerSecond.toFixed(1)} tok/s` : ''}
         </Text>
         {target === 'de' && (!packs.de || germanOutdated || packProgress !== null) && (
@@ -440,6 +470,11 @@ function Tutor() {
             {unit.title}
             {quiz ? ` · quiz ${quiz.right}/${quiz.done}` : ''}
           </Text>
+          {withPath && (
+            <Pressable testID="open-path" onPress={() => setLesson({focus: null})}>
+              <Text style={s.link}>Path</Text>
+            </Pressable>
+          )}
           <Pressable onPress={quiz ? stopQuiz : startQuiz}>
             <Text style={s.link}>{quiz ? 'Stop quiz' : 'Quiz'}</Text>
           </Pressable>
@@ -449,7 +484,27 @@ function Tutor() {
         </View>
       )}
       <Credits dbs={TARGETS.flatMap(t => packs[t] ?? [])} visible={showCredits} onClose={() => setShowCredits(false)} />
-      {pack && <Course key={target} db={pack} visible={showCourse} onStart={startLesson} onClose={() => setShowCourse(false)} />}
+      {pack && (
+        <Course
+          key={target}
+          db={pack}
+          visible={showCourse}
+          progress={settings.progress}
+          onStart={startLesson}
+          onClose={() => setShowCourse(false)}
+        />
+      )}
+      {pack && unit && lesson && withPath && (
+        <LessonView
+          key={unit.id}
+          db={pack}
+          unit={unit}
+          progress={settings.progress}
+          focus={lesson.focus}
+          onDone={stepDone}
+          onClose={() => setLesson(null)}
+        />
+      )}
       <TargetPicker
         visible={showTarget}
         value={target}
@@ -469,7 +524,7 @@ function Tutor() {
       {shown.length === 0 && (
         <Text style={s.hint}>
           {target === 'fr'
-            ? 'French pilot: open Course, start a lesson and tap Quiz to practise its words.'
+            ? 'French: open Course and start a chapter. Its lessons, exercises and recordings work offline, without the AI model.'
             : !pack
               ? `German needs its language pack: get it above. Or tap ${targetName(target, 'English')} at the top to choose the French pilot, which is already installed.`
               : ready
@@ -561,7 +616,13 @@ function Credits({dbs, visible, onClose}: {dbs: Db[]; visible: boolean; onClose:
 }
 
 /** The course in the pack: chapters, then one chapter's words and grammar notes. */
-function Course({db, visible, onStart, onClose}: {db: Db; visible: boolean; onStart: (u: Unit) => void; onClose: () => void}) {
+function Course({db, visible, progress, onStart, onClose}: {
+  db: Db;
+  visible: boolean;
+  progress: Progress;
+  onStart: (u: Unit) => void;
+  onClose: () => void;
+}) {
   const [open, setOpen] = useState<Unit | null>(null);
   const [note, setNote] = useState<{id: string; title: string} | null>(null);
   const close = () => {
@@ -587,6 +648,7 @@ function Course({db, visible, onStart, onClose}: {db: Db; visible: boolean; onSt
                   <Text style={s.creditTitle}>{u.title}</Text>
                   <Text style={s.sub}>
                     Level {u.level} · {unitVocab(db, u.id).length} words · {unitNotes(db, u.id).length} grammar notes
+                    {hasLessonPath(db) ? ` · ${pathSays(unitStatus(db, u.id, progress))}` : ''}
                   </Text>
                 </Pressable>
               ))}
@@ -598,8 +660,8 @@ function Course({db, visible, onStart, onClose}: {db: Db; visible: boolean; onSt
                 <Text style={s.link}>‹ All chapters</Text>
               </Pressable>
               <Text style={[s.title, s.gap]}>{open.title}</Text>
-              <Pressable style={[s.btn, s.gap]} onPress={() => { setOpen(null); onStart(open); }}>
-                <Text style={s.btnText}>Start this lesson</Text>
+              <Pressable testID="start-chapter" style={[s.btn, s.gap]} onPress={() => { setOpen(null); onStart(open); }}>
+                <Text style={s.btnText}>{hasLessonPath(db) && unitStatus(db, open.id, progress).done ? 'Continue this chapter' : 'Start this chapter'}</Text>
               </Pressable>
               {unitNotes(db, open.id).length > 0 && <Text style={[s.creditTitle, s.gap]}>Grammar</Text>}
               {unitNotes(db, open.id).map(n => (
@@ -642,6 +704,9 @@ function Course({db, visible, onStart, onClose}: {db: Db; visible: boolean; onSt
   );
 }
 
+const pathSays = (st: {done: number; required: number; complete: boolean}) =>
+  st.complete ? 'completed' : st.done ? `${st.done}/${st.required} steps` : `${st.required} steps`;
+
 /** The language every reply is written in (ibeto/prompts/reply_language.md). */
 function Language({visible, target, value, onPick}: {visible: boolean; target: Target; value: string; onPick: (name: string) => void}) {
   return (
@@ -663,7 +728,7 @@ function Language({visible, target, value, onPick}: {visible: boolean; target: T
   );
 }
 
-/** The course language (shown only when the French pilot pack is installed); independent of the reply language.
+/** The course language (German, or French when its pack is installed); independent of the reply language.
  * Switching starts a new chat: lesson, quiz and conversation of one course never carry over to the other. */
 function TargetPicker({visible, value, options, installed, onPick}: {
   visible: boolean;
@@ -689,7 +754,7 @@ function TargetPicker({visible, value, options, installed, onPick}: {
                 <Text style={s.sub}>
                   {TARGET_PACKS[t].name}
                   {c
-                    ? ` · ${c.units} ${t === 'fr' ? 'lessons' : 'chapters'} · ${c.words} words${c.notes ? ' · grammar notes' : ''} · offline`
+                    ? ` · ${c.units} chapters · ${c.words} words${c.notes ? ' · grammar notes' : ''} · offline`
                     : ` · not installed yet (${GB(DEFAULT_PACK.bytes)} GB download)`}
                 </Text>
               </Pressable>
