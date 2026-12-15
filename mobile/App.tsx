@@ -762,7 +762,7 @@ function TargetPicker({visible, value, options, installed, onPick}: {
                 <Text style={s.sub}>
                   {TARGET_PACKS[t].name}
                   {c
-                    ? ` · ${c.units} chapters · ${c.words} words${c.notes ? ' · grammar notes' : ''} · offline`
+                    ? ` · ${c.units} chapter${c.units === 1 ? '' : 's'} · ${c.words} words${c.notes ? ' · grammar notes' : ''} · offline`
                     : ` · not installed yet (${GB(DEFAULT_PACK.bytes)} GB download)`}
                 </Text>
               </Pressable>

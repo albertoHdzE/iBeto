@@ -110,9 +110,9 @@ test('the shipped French and Japanese packs are the recipe, and the app expects 
   expect([SHIPPED_FR.length, sha(SHIPPED_FR)]).toEqual([BUNDLED.fr.bytes, BUNDLED.fr.sha256]);
   expect([SHIPPED_JA.length, sha(SHIPPED_JA)]).toEqual([BUNDLED.ja.bytes, BUNDLED.ja.sha256]);
   for (const t of ['fr', 'ja'] as const) {
-    const spec = {file: BUNDLED[t].file, bytes: BUNDLED[t].bytes, sha256: BUNDLED[t].sha256};
-    expect(TARGET_PACKS[t].bundled).toEqual(spec);
-    expect(expectedPack(t)).toEqual(spec);
+    const pinned = {file: BUNDLED[t].file, bytes: BUNDLED[t].bytes, sha256: BUNDLED[t].sha256};
+    expect(TARGET_PACKS[t].bundled).toEqual(pinned);
+    expect(expectedPack(t)).toEqual(pinned);
   }
   expect(expectedPack('de')).toBe(DEFAULT_PACK);
   expect(TARGET_PACKS.de.bundled).toBeNull();

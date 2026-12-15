@@ -70,7 +70,11 @@ export function LessonView({db, unit, progress, focus, onDone, onClose}: {
   return (
     <Modal visible animationType="slide" onRequestClose={() => (open ? back() : onClose())}>
       <SafeAreaView style={s.root}>
-        <ScrollView key={open ? `step-${open.ord}` : 'steps'} contentContainerStyle={s.page} keyboardShouldPersistTaps="handled">
+        <ScrollView
+          key={open ? `step-${open.ord}` : 'steps'}
+          contentContainerStyle={s.page}
+          keyboardShouldPersistTaps="handled"
+          automaticallyAdjustKeyboardInsets>
           {!open && (
             <>
               <Text accessibilityRole="button" style={s.link} onPress={onClose}>

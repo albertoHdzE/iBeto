@@ -8,6 +8,7 @@ answer is looked up in the same packs (ibeto.packs.lookup.quiz_items).
 """
 
 import argparse
+import json
 import re
 import time
 from pathlib import Path
@@ -72,10 +73,125 @@ def lesson(dev: Device, pack, title_prefix: str) -> str:
     unit = next(u for u in units(pack) if u["title"].startswith(title_prefix))
     dev.tap("Course")
     dev.tap(unit["title"])
-    dev.tap("Start this lesson")
+    dev.tap_id("start-chapter")
     dev.find([unit["title"]])  # the lesson bar
     dev.tap("Quiz")
     return unit["id"]
+
+
+def run_step(dev: Device, scn: str, title: str, st: dict, shots: Path) -> dict:
+    """One planned step of the lesson path (scripts/phone/course_plan.py), on screen; returns what was done."""
+    ord_ = st["ord"]
+    dev.tap_id(f"step-{ord_}")
+    dev.find([st["title"]], 20)
+    if st.get("reading"):
+        dev.screenshot(shots / f"{scn}_s{ord_}_reading.png")
+        dev.tap_id("reading-done")
+        return back_to_steps(dev, title) or {"ord": ord_, "read": True}
+    if st.get("play"):
+        dev.tap_id("play")
+        dev.find(["■ Stop"], 10, contains=True)  # a bundled recording is playing
+        dev.screenshot(shots / f"{scn}_s{ord_}_playing.png")
+        dev.tap_id("play")
+        dev.find(["▶ Play the recording"], 10, contains=True)
+    done = []
+    for i, x in enumerate(st["inputs"]):
+        x = (x | x["android"] if x["android"] else None) if "android" in x else x  # adb types ASCII only
+        if x is None:  # a French answer adb cannot type (no ASCII form): leave the step unfinished
+            return back_to_steps(dev, title) or {"ord": ord_, "items": done, "finished": False}
+        prompt = dev.by_id("item-prompt")[0]
+        if prompt != st["inputs"][i]["prompt"]:
+            raise RuntimeError(f"{scn} step {ord_} item {i}: shown {prompt!r}, planned {st['inputs'][i]['prompt']!r}")
+        if x["do"] == "self":
+            if x.get("play"):
+                dev.tap("▶ Listen", 10, prefix=True)
+                dev.find(["■ Stop"], 10, contains=True)
+                dev.screenshot(shots / f"{scn}_s{ord_}_i{i}_listening.png")
+                dev.tap("■ Stop", 10, prefix=True)
+            dev.tap_id("show-reference")
+            dev.tap_id("self-ok")
+            done.append("self")
+            continue
+        if x["do"] == "choice":
+            dev.tap_id(f"choice-{x['text']}")
+        else:
+            dev.tap_id("answer")
+            if x["text"].isascii():
+                dev.type(x["text"])
+            else:
+                dev.type_ja(x["text"])
+            dev.shell("input", "keyevent", "66")  # Enter: submit (the field checks the answer)
+        said = dev.by_id("verdict")[0]
+        if said != x["says"]:
+            dev.screenshot(shots / f"{scn}_s{ord_}_i{i}_unexpected.png")
+            raise RuntimeError(f"{scn} step {ord_} item {i} {x['text']!r}: said {said!r}, planned {x['says']!r}")
+        if said != "Right.":
+            dev.screenshot(shots / f"{scn}_s{ord_}_i{i}_verdict.png")
+        done.append(said)
+        dev.tap_id("next")
+    if st["finish"]:
+        score = dev.by_id("activity-score")[0]
+        want = st.get("score_android") or st["score"]
+        if score != want:
+            raise RuntimeError(f"{scn} step {ord_}: score {score!r}, planned {want!r}")
+        dev.screenshot(shots / f"{scn}_s{ord_}_score.png")
+        dev.tap_id("activity-finish")
+    return back_to_steps(dev, title) or {"ord": ord_, "items": done, "finished": st["finish"]}
+
+
+def back_to_steps(dev: Device, title: str):
+    if f"‹ {title}" in [label for label, _ in dev.labels()]:
+        dev.tap(f"‹ {title}")
+    dev.by_id("lesson-status")
+
+
+def ticked(dev: Device, ord_: int) -> bool:
+    return dev.on_screen(f"step-{ord_}")[0].startswith("✓")
+
+
+def course_paths(dev: Device, plan: dict, shots: Path) -> dict:
+    """French first, middle and last chapters, the Japanese preview (typed through the Japanese IME) and the German
+    quiz, offline; then a relaunch keeps the course and the finished steps."""
+    report, current = {}, None
+    for scn in plan["scenarios"]:
+        name = scn["row"].split(",")[0].split(" (")[0]
+        if current is None:
+            current = next(c for c in ("French", "Japanese", "German") if c in [label for label, _ in dev.labels()])
+        if name != current:
+            dev.switch_row(current, scn["row"], name)
+            current = name
+        dev.tap("Course")
+        dev.tap_scrolling(scn["title"], prefix=True)
+        dev.tap_id("start-chapter")
+        dev.by_id("lesson-status")
+        dev.screenshot(shots / f"{scn['name']}_steps.png")
+        report[scn["name"]] = [run_step(dev, scn["name"], scn["title"], st, shots) for st in scn["steps"]]
+        for r in report[scn["name"]]:
+            if (r.get("finished") or r.get("read")) and not ticked(dev, r["ord"]):
+                raise RuntimeError(f"{scn['name']} step {r['ord']} not ticked")
+        dev.screenshot(shots / f"{scn['name']}_done.png")
+        dev.tap_top("‹ Close")
+    dev.switch_row(current, "German, ", "German")
+    de = plan["german"]
+    dev.find(["German pack v2 · retrieval v2"], 30, contains=True)
+    pack = open_pack(str(de["pack"])) if "pack" in de else None
+    if pack:
+        report["german"] = quiz(dev, pack, lesson(dev, pack, "Kapitel 1"))
+        dev.screenshot(shots / "de_quiz.png")
+    last = plan["scenarios"][-1]
+    name = last["row"].split(",")[0].split(" (")[0]
+    dev.switch_row("German", last["row"], name)
+    dev.launch()
+    dev.find([name], 60)
+    dev.tap("Course")
+    dev.tap_scrolling(last["title"], prefix=True)
+    dev.tap_id("start-chapter")
+    kept = [r["ord"] for r in report[last["name"]] if r.get("finished") or r.get("read")]
+    if not all(ticked(dev, o) for o in kept):
+        raise RuntimeError("finished steps lost after relaunch")
+    dev.screenshot(shots / "relaunch_progress_kept.png")
+    report["relaunch_kept"] = kept
+    return report
 
 
 def airplane(dev: Device, on: bool):
@@ -86,12 +202,28 @@ def airplane(dev: Device, on: bool):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--serial", default="emulator-5554")
-    ap.add_argument("--apk", required=True)
+    ap.add_argument("--apk", help="the Release APK (required unless --paths)")
     ap.add_argument("--de", required=True, help="the German pack the app downloads (for the expected answers)")
-    ap.add_argument("--fr", required=True, help="the bundled French pack")
+    ap.add_argument("--fr", help="the bundled French pack (the full-run checks)")
     ap.add_argument("--shots", type=Path, required=True)
     ap.add_argument("--v1", help="German v1 pack: check the in-app update from it instead")
+    ap.add_argument("--paths", type=Path, help="plan.json (scripts/phone/course_plan.py): run the lesson paths on "
+                    "the installed app, offline, and stop")
     args = ap.parse_args()
+    if args.paths:
+        dev = Device(args.serial)
+        args.shots.mkdir(parents=True, exist_ok=True)
+        plan = json.loads(args.paths.read_text(encoding="utf-8"))
+        plan["german"]["pack"] = args.de
+        airplane(dev, True)
+        try:
+            dev.launch()
+            report = course_paths(dev, plan, args.shots)
+        finally:
+            airplane(dev, False)
+        (args.shots / "paths_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
+        print("Passed: lesson paths", json.dumps(report, ensure_ascii=False)[:600])
+        return
     dev = Device(args.serial)
     de, fr = open_pack(args.de), open_pack(args.fr)
     args.shots.mkdir(parents=True, exist_ok=True)
