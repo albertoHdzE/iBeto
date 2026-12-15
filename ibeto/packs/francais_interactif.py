@@ -674,6 +674,23 @@ def match_tests(points: list[tuple[str, str]], tests: list[dict]) -> dict[str, d
     return out
 
 
+def placed_tests(n: int, by_point: dict[str, dict]) -> dict[str, dict]:
+    """The self-tests by grammar point after the curated moves (chNN.json `testez_vous[cid].point`): a set whose
+    items drill another point than its title names is placed under that point and takes the title of the set it
+    replaces there (the publisher's title is kept as `published_title`). Moves must be a permutation of the
+    title matches, so no point loses or gains a set."""
+    moves = {cid: fix["point"] for cid, fix in curated(n).get("testez_vous", {}).items() if "point" in fix}
+    if not moves:
+        return by_point
+    by_id = {t["id"]: (slug, t) for slug, t in by_point.items()}
+    if set(moves) - set(by_id) or sorted(moves.values()) != sorted(by_id[c][0] for c in moves):
+        raise ValueError(f"ch{n:02}: testez_vous moves must swap matched sets among their points: {moves}")
+    out = dict(by_point)
+    for cid, point in moves.items():
+        out[point] = {**by_id[cid][1], "title": by_point[point]["title"], "published_title": by_id[cid][1]["title"]}
+    return out
+
+
 def encode_audio(src: Path, dest: Path) -> None:
     """32 kbit/s mono AAC (speech), deterministic for a given ffmpeg build (bitexact, no metadata)."""
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -892,7 +909,7 @@ class Course(LessonPath):
                                for i in graded[:: max(1, len(graded) // 2)][:2]]
         # grammar: Tex's explanation, then the publisher's self-test for that point
         points = toc_grammar(self.raw, n)
-        tests = match_tests(points, testez_vous(self.raw, n)) if points else {}
+        tests = placed_tests(n, match_tests(points, testez_vous(self.raw, n))) if points else {}
         if stray := set(cur.get("testez_vous", {})) - {t["id"] for t in tests.values()}:
             raise ValueError(f"ch{n:02}: curated corrections for self-tests the chapter does not have: {sorted(stray)}")
         for slug, label in points:
@@ -908,10 +925,15 @@ class Course(LessonPath):
                                       "cues": "Open answer: compare yours with the model answer."})
                     else:
                         items.append({"prompt": it["prompt"], "answers": it["answers"]})
+                published = test.get("published_title", test["title"])
+                if published != test["title"]:  # one credits note per swapped pair
+                    moved = (self.tv_source(test), f"ch{n:02}: {cur['testez_vous'][test['id']]['note']}")
+                    if moved not in self.adaptations:
+                        self.adaptations.append(moved)
                 self.activity(f"fi-{n:02}-tv-{slug}", unit, "grammar", f"Testez-vous: {test['title']}",
-                              instructions, "exact", items, f"{QUIZ}/{n:02}/ ({test['title']})",
+                              instructions, "exact", items, f"{QUIZ}/{n:02}/ ({published})",
                               source=self.tv_source(test))
-                self.tv_sets[self.tv_source(test)].append(f"{test['id']} “{test['title']}” (chapter {n:02})")
+                self.tv_sets[self.tv_source(test)].append(f"{test['id']} “{published}” (chapter {n:02})")
                 first = next((k for k, i in enumerate(items) if i.get("answers")), None)
                 if first is not None:  # with the set's instruction and its other blanks filled in
                     quiz_grammar.append({**items[first], "prompt": f"{instructions}\n{test['items'][first]['alone']}"})

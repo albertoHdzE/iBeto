@@ -12,6 +12,10 @@ against this ledger.
 Statuses: implemented (the objective is taught and practised in the app), adapted (pair/class task turned
 into a one-learner activity), covered (a duplicate practice of an objective implemented elsewhere: pack id
 says where), excluded (not usable: rights, online-only or video; the note says why), missing (no activity yet).
+
+Textbook exercises that are neither adapted nor a bundled recording take their status, skill, pack ids and
+evidence from the reviewed mapping docs/content/fi_exercise_review.csv (each read against the exercise's own
+instructions); an exercise the review does not list is missing. Nothing is marked covered by heuristic.
 """
 
 import argparse
@@ -35,12 +39,14 @@ from ibeto.packs.francais_interactif import (
     TEX,
     TEXTBOOK_URL,
     clean,
+    placed_tests,
     read_html,
     testez_vous,
     toc_grammar,
 )
 
 OUT = ROOT / "docs/content/fi_coverage.csv"
+REVIEW = ROOT / "docs/content/fi_exercise_review.csv"
 COLUMNS = ["row_id", "chapter", "source", "section", "objective", "activity_type", "url", "anchor", "rights",
            "pack_id", "status", "note"]
 SITE = "CC BY 3.0 (site footer)"
@@ -124,12 +130,19 @@ def curated_map(n: int) -> dict[str, str]:
         a["culture"]: f"fi-{n:02}-{a['id']}" for a in d.get("activities", []) if a.get("culture")}
 
 
+def review() -> dict[tuple[str, str], dict]:
+    """(chapter, 'Exercice N') -> the reviewed mapping of a textbook exercise (status, skill, pack ids, evidence)."""
+    return {(r["chapter"], r["exercise"]): r for r in csv.DictReader(REVIEW.open(encoding="utf-8"))}
+
+
 def keyed(n: int) -> set[str]:
     return set(curated(n).get("listening", {}))
 
 
 def rows(raw: Path) -> list[dict]:
     out: list[dict] = []
+    reviewed = review()
+    used: set[tuple[str, str]] = set()
 
     def add(n, source, section, objective, kind, url, anchor, rights, pack, status, note=""):
         out.append({"row_id": f"c{n:02}-{len([r for r in out if r['chapter'] == f'{n:02}']) + 1:03}",
@@ -167,6 +180,8 @@ def rows(raw: Path) -> list[dict]:
         # grammar points and the publisher's self-tests
         points = toc_grammar(raw, n)
         tv = tv_titles(raw, n)
+        by_point = placed_tests(n, {slug: t for slug, label in points
+                                    if (t := tv.get(_norm(re.sub(r"^\d+\.\d+\.\s*", "", label))))})
         own = curated(n).get("grammar", {})
         for i, (slug, label) in enumerate(points, 1):
             if slug in own:
@@ -174,14 +189,16 @@ def rows(raw: Path) -> list[dict]:
                     f"tex-{slug}; fi-{n:02}-tex-{slug}", "implemented",
                     "publisher exception: no Testez-vous set; items made from Tex's own example sentences")
                 continue
-            test = tv.get(_norm(re.sub(r"^\d+\.\d+\.\s*", "", label)))
+            test = by_point.get(slug)
             has_tv = test is not None
             fix = curated(n).get("testez_vous", {}).get(test["id"], {}).get("instructions") if test else None
             add(n, "grammar", label, f"grammar {n:02}.{i}", "grammar", f"{TEX}/{slug}.html", "", SITE,
                 f"tex-{slug}" + (f"; fi-{n:02}-tv-{slug}" if has_tv else ""),
                 "implemented" if has_tv else "missing",
                 (f"Tex's explanation + the publisher's Testez-vous items (publisher's keys; set {test['id']}, "
-                 f"{test['license']})" + (f"; instruction corrected: {fix['note']}" if fix else "")) if has_tv else
+                 f"{test['license']})" + (f"; instruction corrected: {fix['note']}" if fix else "")
+                 + (f"; placed by content, published as “{test['published_title']}”"
+                    if "published_title" in test else "")) if has_tv else
                 "explanation only: the publisher has no Testez-vous set for this point")
         # listening recordings
         stems = keyed(n)
@@ -216,16 +233,18 @@ def rows(raw: Path) -> list[dict]:
                     obj = f"grammar {n:02}.{grammar_at}" if grammar_at else "vocabulary / chapter opener"
                     pack, status, note = "", "missing", ""
                     hit = next((s for s in (stem, stem_alt) if s in stems), None)
+                    rev = reviewed.get((f"{n:02}", name))
+                    if rev and (name in cur or hit):
+                        raise SystemExit(f"{REVIEW}: {n:02} {name} is reviewed but already adapted or recorded")
                     if name in cur:
                         pack, status, note = cur[name], "adapted", "one-learner adaptation with model answer"
                     elif hit:
                         pack, status, note = f"fi-{n:02}-l-{hit}", "implemented", "listening activity with the recording"
-                    elif kind == "practice" and grammar_at and grammar_at <= len(points) and \
-                            points[grammar_at - 1][0] != "tac3" and tv:
-                        pack, status = f"fi-{n:02}-tv-{points[grammar_at - 1][0]}", "covered"
-                        note = "duplicate practice of a grammar objective drilled by the publisher's self-test"
-                    elif kind == "practice" and not grammar_at:
-                        pack, status, note = f"fi-{n:02}-v*", "covered", "vocabulary practice, drilled by the vocabulary sets"
+                    elif rev:
+                        used.add((f"{n:02}", name))
+                        pack, status, kind = rev["pack_id"], rev["status"], rev["skill"]
+                        note = "reviewed: " + rev["review"] + (f" (evidence: item '{rev['evidence']}')"
+                                                                if rev["evidence"] else "")
                     elif kind == "listening":
                         note = "teacher-read or class listening: no publisher recording"
                     elif kind == "communication":
@@ -253,13 +272,16 @@ def rows(raw: Path) -> list[dict]:
                 add(n, "internet activity", label, "culture: web task", "culture", url, "", SITE, "", "excluded",
                     "online task on third-party websites")
             elif href.endswith(".pdf") and "Fi_chapter" in href:
-                add(n, "chapter PDF", label, "chapter text", "structure", url, "", BOOK, unit, "covered",
-                    "same pages as the full textbook PDF, which is the pinned input")
+                add(n, "chapter PDF", label, "chapter text", "structure", url, "", BOOK, "", "excluded",
+                    "not a separate objective: the same pages as the pinned textbook PDF, whose exercises and "
+                    "culture notes are inventoried row by row")
             elif href.endswith(".pdf"):
                 add(n, "worksheet PDF", label, "video worksheet / vocabulary preparation", "practice", url, "", SITE, "",
                     "excluded", "worksheet for a video or for class preparation; not pinned")
         add(n, "textbook images", "photographs and illustrations", "-", "image", TEXTBOOK_URL, f"pp. {first}-{last}",
             "per image, mostly unattributed", "", "excluded", "no image is used in the app")
+    if set(reviewed) - used:
+        raise SystemExit(f"{REVIEW}: reviewed exercises not in the textbook inventory: {sorted(set(reviewed) - used)}")
     return out
 
 

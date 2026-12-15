@@ -59,11 +59,7 @@ def test_every_claimed_pack_id_exists(pack):
         if r["status"] not in ("implemented", "adapted", "covered"):
             continue
         for pid in (p.strip() for p in r["pack_id"].split(";")):
-            if pid.endswith("*"):
-                ok = any(a.startswith(pid[:-1]) for a in activities)
-            else:
-                ok = pid in activities or pid in notes or pid in units
-            if not ok:
+            if not (pid in activities or pid in notes or pid in units):  # no wildcards: every id is concrete
                 missing.append((r["row_id"], pid))
     assert not missing, missing[:10]
 
@@ -172,6 +168,37 @@ def test_corrected_publisher_wording_and_credits(pack):
     assert "indefinite" in rows["fi-tv"] and "075" in rows["fi-site"]
     by_source = dict(pack.execute("SELECT source, count(*) FROM activity GROUP BY source"))
     assert by_source["fi-tv-by3"] == 2 and by_source["fi-book"] == by_source.get("fi-book", 0) > 0
+
+
+REVIEW = ROOT / "docs/content/fi_exercise_review.csv"
+
+
+def evidence_found(con, pack_ids: str, evidence: str) -> bool:
+    """Does one of the activities named in pack_ids have an item whose prompt contains the evidence text?"""
+    acts = [p.strip() for p in pack_ids.split(";") if p.strip().startswith("fi-")]
+    return any(evidence in prompt for a in acts
+               for (prompt,) in con.execute("SELECT prompt FROM activity_item WHERE activity_id = ?", (a,)))
+
+
+def test_covered_exercises_cite_an_item_the_learner_practises(pack):
+    """Every textbook exercise counted as covered names concrete activities and quotes one of their items; the
+    ledger takes covered status from the reviewed mapping only (no heuristic: until 2026-12-15 every 'practice'
+    exercise was mapped to the drill of the nearest grammar heading, or to fi-NN-v*)."""
+    review = list(csv.DictReader(REVIEW.open(encoding="utf-8")))
+    covered = [r for r in review if r["status"] == "covered"]
+    assert len(covered) == 188
+    bad = [(r["chapter"], r["exercise"]) for r in covered if not evidence_found(pack, r["pack_id"], r["evidence"])]
+    assert not bad, bad
+    led = {(r["chapter"], r["section"].split(".")[0]): r for r in ledger() if r["source"] == "textbook"}
+    for r in review:
+        row = led[(r["chapter"], r["exercise"])]
+        assert (row["status"], row["pack_id"], row["activity_type"]) == (r["status"], r["pack_id"], r["skill"]), row
+    assert not [r for r in ledger() if r["status"] == "covered" and r["source"] != "textbook"]
+    # negative controls: a mapping to the wrong drill, or to a set of the wrong skill, does not pass
+    assert not evidence_found(pack, "fi-01-tv-virr1", "Sur ____ bureau")  # ch01 Ex. 14 (articles) on the être drill
+    assert not evidence_found(pack, "fi-10-tv-vim1", "Tex parle avec TAMMY ET BETTE?")  # disjunctive on il faut
+    assert not evidence_found(pack, "fi-01-v009", "It's September 1st.")  # dates on the numbers set
+    assert not evidence_found(pack, "tex-det2", "Quelle est ____ date?")  # a note is not practice
 
 
 def test_build4_step_positions_map_to_steps(pack):

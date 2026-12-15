@@ -292,3 +292,49 @@ for B6.
 **Next (B3 rest):** replace the "covered" heuristics with reviewed mappings — audit the 267 covered rows (64
 wildcard `fi-NN-v*` vocabulary references, 189 exercises mapped to a nearby grammar drill; e.g. ch01 Ex. 24, 27-29)
 from the actual exercise instructions, with concrete activity ids and evidence, then the 395 excluded rows.
+
+## 2026-12-15 — checkpoint 9: B3 (part 2) — the 253 heuristic "covered" textbook exercises reviewed
+
+- **Method.** Each exercise's own instructions were read in the pinned PDF (heading to next heading) and compared
+  with the pack's actual items. The verdicts live in `docs/content/fi_exercise_review.csv`, one row per
+  (chapter, exercise), with: skill, status, concrete pack ids, an evidence item (text of a prompt in one of those
+  activities) and the review. `scripts/fi_inventory.py` now takes covered status **only** from that file; the two
+  heuristic branches (nearest grammar heading -> its Testez-vous; no heading -> `fi-NN-v*`) are gone. Unreviewed
+  exercises are missing. The 14 chapter-PDF rows are now excluded (not a separate objective: the same pages
+  as the pinned textbook, inventoried row by row), so the ledger has no non-exercise covered rows.
+- **Rules applied.** Covered = a solo task whose language objective an activity makes the learner produce (or, for
+  recognition tasks such as vrai/faux, matching, bizarre/normal, produce in the harder direction); the review
+  names any part not practised (partner follow-ups, pictures not in the app). Partner, class and survey tasks →
+  missing (communication). Personal answers where the grammar is printed and only content is added → missing
+  (writing). Narrative ordering, documents and quizzes → missing (reading). Online-only, map-labelling and video
+  tasks → excluded with the substitute practice named.
+- **Result (253 rows):** 188 covered, 61 missing, 4 excluded. Of the old heuristic pointers: 70 grammar drills
+  kept, 75 replaced by a different activity (e.g. ch01 Ex. 14 articles were on the être drill → `fi-01-tv-det2`;
+  ch05 Ex. 34 inversion → `fi-05-tv-int3`; ch10 Ex. 31 disjunctive pronouns → `fi-10-tv-pro4`; ch12 Ex. 14-19
+  depuis/pendant → `fi-12-tv-prep1`), 27 wildcards made concrete in the same chapter, 16 pointed to another
+  chapter's set (e.g. ch02 Ex. 30 information questions → `fi-05-tv-int7`), 61 now missing and 4 excluded. The
+  brief's cases: ch01 Ex. 24 (sums with plus/moins/égal) missing; Ex. 27 (holiday dates) covered by
+  `fi-01-v010`; Ex. 28-29 (partner questions, birthday survey) missing.
+- **Missing by skill (61):** 19 communication, 21 writing, 16 reading, 5 practice (ch01 Ex. 3, 24; ch02 Ex. 20;
+  ch04 Ex. 27; ch10 Ex. 5). Per chapter (reviewed / covered / missing / excluded): 00 1/0/1/0, 01 22/11/11/0,
+  02 24/17/7/0, 03 20/16/2/2, 04 20/16/4/0, 05 20/15/5/0, 06 23/19/4/0, 07 19/11/7/1, 08 20/17/3/0,
+  09 14/10/3/1, 10 17/16/1/0, 11 13/8/5/0, 12 25/18/7/0, 13 15/14/1/0.
+- **Publisher defect found and fixed:** in chapter 9 the Testez-vous sets cid-48 and cid-52 carry each other's titles
+  (cid-48, "one-word negative sentences", asks for full negative sentences; cid-52, "alternate forms (1)", asks for
+  Personne!/Si!/Rien!). `placed_tests` (curated `testez_vous[cid].point` in `ch09.json`, which must be a swap of
+  title matches) puts each set after the explanation it drills, keeps the publisher title in `source_ref`, and the
+  correction is in the fi-tv credits. Step keys unchanged (`fi-09-tv-neg3` / `-neg5`).
+- **Ledger:** 1162 rows {implemented 326, covered 188, adapted 1, missing 234, excluded 413}; no wildcard ids.
+  New test `test_covered_exercises_cite_an_item_the_learner_practises`: every covered review row's evidence is
+  found in an item of its activities, the ledger agrees with the review, and four negative controls (wrong
+  drill, wrong skill set, wrong vocabulary set, a note instead of practice) are rejected.
+- Packs rebuilt and reproduced: fr sha256 2859cbbc… (272 activities, 3060 items, 141 recordings, unchanged
+  counts), ja 1c755d37… unchanged. Python 154 passed / 2 skipped; Jest 3962 passed; ruff clean on touched files;
+  ledger `--check` up to date.
+
+**Next (B3 rest):** the 413 excluded rows (294 videos, 56 worksheet PDFs, 17 internet activities, 14 songs, 14
+image rows, 14 chapter PDFs, 4 textbook exercises): group into unique learning objectives (videos by chapter and
+topic slug, e.g. one objective for the 7 "je me présente" interviews) and record for each a source-backed offline
+substitute, a demonstrable duplicate (activity ids + evidence, as in the exercise review) or an explicit gap;
+report per chapter and skill with denominators, keeping row counts and objective counts apart. Then B4 (the 234
+missing rows, incl. the 61 found here).

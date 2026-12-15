@@ -333,5 +333,15 @@
     ]
    }
   ]
+ },
+ "testez_vous": {
+  "cid-48": {
+   "point": "neg3",
+   "note": "the publisher's sets cid-48 and cid-52 carry each other's titles (cid-48, titled “one-word negative sentences”, asks for full negative sentences: Non, je n'ai parlé à personne; cid-52, titled “alternate forms (1)”, asks for one-word answers: Personne!, Si!, Rien!); iBeto places each set after the explanation it drills"
+  },
+  "cid-52": {
+   "point": "neg5",
+   "note": "the publisher's sets cid-48 and cid-52 carry each other's titles (cid-48, titled “one-word negative sentences”, asks for full negative sentences: Non, je n'ai parlé à personne; cid-52, titled “alternate forms (1)”, asks for one-word answers: Personne!, Si!, Rien!); iBeto places each set after the explanation it drills"
+  }
  }
 }
