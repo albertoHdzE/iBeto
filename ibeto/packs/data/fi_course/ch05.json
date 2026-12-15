@@ -1,0 +1,379 @@
+{
+ "chapter": 5,
+ "listening": {
+  "05_Dictogloss1": {
+   "page": 114,
+   "quote": "Aujourd’hui nous allons preparer une omelette au jambon et aux champignons.",
+   "grading": "exact",
+   "instructions": "Play the omelette recipe, then complete each step.",
+   "items": [
+    {
+     "prompt": "Dans une omelette au jambon, il y a ____, du jambon, du fromage, de la crème et de l'huile.",
+     "answers": [
+      "des œufs",
+      "des oeufs"
+     ],
+     "reference": "Il y a des œufs, du jambon, du fromage, de la crème et de l'huile."
+    },
+    {
+     "prompt": "Casser ____ et mélanger.",
+     "answers": [
+      "les œufs",
+      "les oeufs"
+     ],
+     "reference": "Cassez les œufs et mélangez."
+    },
+    {
+     "prompt": "Découper ____ et verser les morceaux dans le bol.",
+     "answers": [
+      "le jambon"
+     ],
+     "reference": "Découpez le jambon et versez les morceaux de jambon dans le bol."
+    },
+    {
+     "prompt": "Ajouter ____ et les champignons.",
+     "answers": [
+      "le fromage"
+     ],
+     "reference": "Ajoutez le fromage et les champignons."
+    },
+    {
+     "prompt": "Verser ____ dans le bol. Pas trop !",
+     "answers": [
+      "de la crème"
+     ],
+     "reference": "Versez de la crème dans le bol. Pas trop !"
+    },
+    {
+     "prompt": "Verser une cuillère ____ dans la poêle.",
+     "answers": [
+      "d'huile"
+     ],
+     "reference": "Versez une cuillère d'huile dans la poêle."
+    }
+   ]
+  },
+  "05_Dictogloss2": {
+   "page": 120,
+   "quote": "Tous les jours je bois",
+   "grading": "exact",
+   "instructions": "Play your teacher's food habits, then complete each sentence with the food or drink you hear (with its article).",
+   "items": [
+    {
+     "prompt": "Tous les jours je bois ____ au petit déjeuner.",
+     "answers": [
+      "du café au lait"
+     ],
+     "reference": "Je bois du café au lait au petit déjeuner."
+    },
+    {
+     "prompt": "… et je mange ____.",
+     "answers": [
+      "des céréales"
+     ],
+     "reference": "Je mange des céréales."
+    },
+    {
+     "prompt": "Je ne mange pas ____.",
+     "answers": [
+      "de pain"
+     ],
+     "reference": "Je ne mange pas de pain. (after a negation: de)"
+    },
+    {
+     "prompt": "Pour le déjeuner, je prends souvent ____ avec de la viande ou du poisson.",
+     "answers": [
+      "des légumes"
+     ],
+     "reference": "Je prends souvent des légumes avec de la viande ou du poisson."
+    },
+    {
+     "prompt": "J'aime beaucoup ____ ou le saumon.",
+     "answers": [
+      "la dinde"
+     ],
+     "reference": "J'aime beaucoup la dinde ou le saumon. (after aimer: the definite article)"
+    },
+    {
+     "prompt": "Je mange toujours ____ et de la salade.",
+     "answers": [
+      "du fromage"
+     ],
+     "reference": "Je mange toujours du fromage et de la salade."
+    }
+   ]
+  },
+  "05_ex16": {
+   "page": 125,
+   "quote": "Votre professeur va lire deux recettes.",
+   "grading": "exact",
+   "instructions": "Play the two recipes and answer each question in French, as the recording says it.",
+   "items": [
+    {
+     "prompt": "Le pho : quelle sorte de plat ?",
+     "answers": [
+      "une soupe",
+      "soupe",
+      "une soupe vietnamienne"
+     ],
+     "reference": "Le pho est une soupe vietnamienne."
+    },
+    {
+     "prompt": "Le pho : pays d'origine ? (adjective you hear)",
+     "answers": [
+      "vietnamienne",
+      "vietnamien",
+      "le Viêt Nam",
+      "le Vietnam"
+     ],
+     "reference": "Le pho est une soupe vietnamienne."
+    },
+    {
+     "prompt": "Le pho : quelle viande ?",
+     "answers": [
+      "le bœuf",
+      "du bœuf",
+      "bœuf",
+      "le boeuf",
+      "boeuf"
+     ],
+     "reference": "un kilo de bœuf"
+    },
+    {
+     "prompt": "Le fattouche : quelle sorte de plat ?",
+     "answers": [
+      "une salade",
+      "salade",
+      "une salade libanaise"
+     ],
+     "reference": "Le fattouche est une salade libanaise."
+    },
+    {
+     "prompt": "Le fattouche : pays d'origine ? (adjective you hear)",
+     "answers": [
+      "libanaise",
+      "libanais",
+      "le Liban"
+     ],
+     "reference": "Le fattouche est une salade libanaise."
+    }
+   ]
+  },
+  "05_ex19": {
+   "page": 126,
+   "quote": "Ecoutez et decidez si le verbe est au singulier ou au pluriel.",
+   "grading": "choice",
+   "instructions": "Play the recording. For each sentence, decide whether the verb is singular or plural (sentence 7 is left out: the recording repeats sentence 6).",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Il grossit en hiver."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elle finit les devoirs."
+    },
+    {
+     "prompt": "Phrase 3",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils grandissent vite."
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils obéissent à leurs parents."
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils choisissent les cours."
+    },
+    {
+     "prompt": "Phrase 6",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils réfléchissent aux problèmes."
+    },
+    {
+     "prompt": "Phrase 8",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elles ne grossissent pas."
+    }
+   ]
+  },
+  "05_ex23": {
+   "page": 128,
+   "quote": "Ecoutez chaque phrase et décidez si le verbe est au singulier ou au pluriel.",
+   "grading": "choice",
+   "instructions": "Play the recording. For each sentence, decide whether the verb is singular or plural.",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils ne comprennent pas le professeur."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elle apprend à nager."
+    },
+    {
+     "prompt": "Phrase 3",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elles ne prennent jamais le dessert."
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Il comprend la philosophie."
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elle surprend sa mère pour son anniversaire."
+    }
+   ]
+  },
+  "05_ex26": {
+   "page": 129,
+   "quote": "Ecoutez chaque phrase et décidez si le verbe est au singulier, au pluriel ou s’il",
+   "grading": "choice",
+   "instructions": "Play the recording. Singular, plural, or impossible to tell by ear? (croit/croient and voit/voient sound the same.)",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "impossible à distinguer"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel",
+      "impossible à distinguer"
+     ],
+     "reference": "Il ne croit pas au Père Noël."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel",
+      "impossible à distinguer"
+     ],
+     "reference": "Elles boivent trop de café."
+    },
+    {
+     "prompt": "Phrase 3",
+     "answers": [
+      "impossible à distinguer"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel",
+      "impossible à distinguer"
+     ],
+     "reference": "Elles ne voient jamais les films au cinéma."
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "impossible à distinguer"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel",
+      "impossible à distinguer"
+     ],
+     "reference": "Ils croient en Dieu."
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "impossible à distinguer"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel",
+      "impossible à distinguer"
+     ],
+     "reference": "Ils voient des étudiants."
+    }
+   ]
+  }
+ }
+}

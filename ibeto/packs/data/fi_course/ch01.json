@@ -1,0 +1,514 @@
+{
+ "chapter": 1,
+ "listening": {
+  "01_ex07": {
+   "page": 24,
+   "quote": "Listen and decide if the following sentences are singular or plural.",
+   "grading": "choice",
+   "instructions": "Play the recording. For each sentence, decide whether it is singular or plural.",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elle est professeure."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Il est de Chamonix."
+    },
+    {
+     "prompt": "Phrase 3",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elles sont de Lyon."
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Nous sommes d'Austin."
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils sont stagiaires."
+    },
+    {
+     "prompt": "Phrase 6",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Tu es étudiante ?"
+    }
+   ]
+  },
+  "01_ex12": {
+   "page": 26,
+   "quote": "Exercice 12. Masculin ou féminin ?",
+   "grading": "choice",
+   "instructions": "Play the recording. For each word, decide whether it is masculine or feminine.",
+   "items": [
+    {
+     "prompt": "Mot 1",
+     "answers": [
+      "masculin"
+     ],
+     "choices": [
+      "masculin",
+      "féminin"
+     ],
+     "reference": "le crayon"
+    },
+    {
+     "prompt": "Mot 2",
+     "answers": [
+      "féminin"
+     ],
+     "choices": [
+      "masculin",
+      "féminin"
+     ],
+     "reference": "la carte"
+    },
+    {
+     "prompt": "Mot 3",
+     "answers": [
+      "féminin"
+     ],
+     "choices": [
+      "masculin",
+      "féminin"
+     ],
+     "reference": "la fenêtre"
+    },
+    {
+     "prompt": "Mot 4",
+     "answers": [
+      "masculin"
+     ],
+     "choices": [
+      "masculin",
+      "féminin"
+     ],
+     "reference": "le stylo"
+    },
+    {
+     "prompt": "Mot 5",
+     "answers": [
+      "féminin"
+     ],
+     "choices": [
+      "masculin",
+      "féminin"
+     ],
+     "reference": "la craie"
+    },
+    {
+     "prompt": "Mot 6",
+     "answers": [
+      "féminin"
+     ],
+     "choices": [
+      "masculin",
+      "féminin"
+     ],
+     "reference": "l'étudiante"
+    },
+    {
+     "prompt": "Mot 7",
+     "answers": [
+      "masculin"
+     ],
+     "choices": [
+      "masculin",
+      "féminin"
+     ],
+     "reference": "l'ordinateur"
+    },
+    {
+     "prompt": "Mot 8",
+     "answers": [
+      "féminin"
+     ],
+     "choices": [
+      "masculin",
+      "féminin"
+     ],
+     "reference": "la télévision"
+    }
+   ]
+  },
+  "01_ex13": {
+   "page": 26,
+   "quote": "Exercice 13. Singulier ou pluriel?",
+   "grading": "choice",
+   "instructions": "Play the recording. For each word, decide whether it is singular or plural.",
+   "items": [
+    {
+     "prompt": "Mot 1",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "le bureau"
+    },
+    {
+     "prompt": "Mot 2",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "la chaise"
+    },
+    {
+     "prompt": "Mot 3",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "les étudiants"
+    },
+    {
+     "prompt": "Mot 4",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "le tableau"
+    },
+    {
+     "prompt": "Mot 5",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "le dictionnaire"
+    },
+    {
+     "prompt": "Mot 6",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "la fenêtre"
+    },
+    {
+     "prompt": "Mot 7",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "les professeurs"
+    },
+    {
+     "prompt": "Mot 8",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "le livre"
+    }
+   ]
+  },
+  "01_ex16": {
+   "page": 27,
+   "quote": "Exercice 16. Masculin ou féminin ?",
+   "grading": "choice",
+   "instructions": "Play the recording. For each word, decide whether it is masculine or feminine.",
+   "items": [
+    {
+     "prompt": "Mot 1",
+     "answers": [
+      "masculin"
+     ],
+     "choices": [
+      "masculin",
+      "féminin"
+     ],
+     "reference": "un professeur"
+    },
+    {
+     "prompt": "Mot 2",
+     "answers": [
+      "masculin"
+     ],
+     "choices": [
+      "masculin",
+      "féminin"
+     ],
+     "reference": "un livre"
+    },
+    {
+     "prompt": "Mot 3",
+     "answers": [
+      "féminin"
+     ],
+     "choices": [
+      "masculin",
+      "féminin"
+     ],
+     "reference": "une fenêtre"
+    },
+    {
+     "prompt": "Mot 4",
+     "answers": [
+      "masculin"
+     ],
+     "choices": [
+      "masculin",
+      "féminin"
+     ],
+     "reference": "un examen"
+    },
+    {
+     "prompt": "Mot 5",
+     "answers": [
+      "masculin"
+     ],
+     "choices": [
+      "masculin",
+      "féminin"
+     ],
+     "reference": "un stylo"
+    },
+    {
+     "prompt": "Mot 6",
+     "answers": [
+      "féminin"
+     ],
+     "choices": [
+      "masculin",
+      "féminin"
+     ],
+     "reference": "une étudiante"
+    },
+    {
+     "prompt": "Mot 7",
+     "answers": [
+      "féminin"
+     ],
+     "choices": [
+      "masculin",
+      "féminin"
+     ],
+     "reference": "une affiche"
+    },
+    {
+     "prompt": "Mot 8",
+     "answers": [
+      "masculin"
+     ],
+     "choices": [
+      "masculin",
+      "féminin"
+     ],
+     "reference": "un acteur"
+    }
+   ]
+  },
+  "01_ex17": {
+   "page": 27,
+   "quote": "Exercice 17. Singulier ou pluriel?",
+   "grading": "choice",
+   "instructions": "Play the recording. For each word, decide whether it is singular or plural.",
+   "items": [
+    {
+     "prompt": "Mot 1",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "des professeurs"
+    },
+    {
+     "prompt": "Mot 2",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "une craie"
+    },
+    {
+     "prompt": "Mot 3",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "une carte"
+    },
+    {
+     "prompt": "Mot 4",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "des stylos"
+    },
+    {
+     "prompt": "Mot 5",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "des chaises"
+    },
+    {
+     "prompt": "Mot 6",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "un livre"
+    },
+    {
+     "prompt": "Mot 7",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "une porte"
+    },
+    {
+     "prompt": "Mot 8",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "des ordinateurs"
+    }
+   ]
+  },
+  "01_ex20": {
+   "page": 28,
+   "quote": "reconstruct the text with as many details as possible.",
+   "grading": "exact",
+   "instructions": "Play the dialogue between Mme Meunier and her students, then fill in each missing word.",
+   "items": [
+    {
+     "prompt": "Chut ! ____ vos livres à la page 12.",
+     "answers": [
+      "Ouvrez"
+     ],
+     "reference": "Chut ! Ouvrez vos livres à la page 12."
+    },
+    {
+     "prompt": "Ah… ____ bien, Léonard !",
+     "answers": [
+      "Écoutez",
+      "Ecoutez"
+     ],
+     "reference": "Écoutez bien, Léonard, et levez le doigt."
+    },
+    {
+     "prompt": "Et ____ le doigt.",
+     "answers": [
+      "levez"
+     ],
+     "reference": "Écoutez bien, Léonard, et levez le doigt."
+    },
+    {
+     "prompt": "A la page 12, le premier dialogue. Vous ____ le dialogue ?",
+     "answers": [
+      "comprenez"
+     ],
+     "reference": "Vous comprenez le dialogue ?"
+    },
+    {
+     "prompt": "Non, je ne ____ pas.",
+     "answers": [
+      "comprends"
+     ],
+     "reference": "Non, je ne comprends pas."
+    },
+    {
+     "prompt": "Que ____ dire « stagiaire » ?",
+     "answers": [
+      "veut"
+     ],
+     "reference": "Que veut dire stagiaire ? Stagiaire veut dire « intern »."
+    }
+   ]
+  }
+ }
+}

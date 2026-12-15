@@ -1,0 +1,151 @@
+{
+ "chapter": 7,
+ "listening": {
+  "07_Dictogloss1": {
+   "page": 177,
+   "quote": "Les Guilloteau ont envie de",
+   "grading": "exact",
+   "instructions": "Play Franck's imagined party, then complete each sentence with the verb you hear.",
+   "items": [
+    {
+     "prompt": "Les Guilloteau ont envie de ____ l'anniversaire d'Audrey avec leur famille.",
+     "answers": [
+      "célébrer"
+     ],
+     "reference": "Les Guilloteau ont envie de célébrer l'anniversaire d'Audrey."
+    },
+    {
+     "prompt": "J'____ la porte. (verb: ouvrir)",
+     "answers": [
+      "ouvre"
+     ],
+     "reference": "J'ouvre la porte."
+    },
+    {
+     "prompt": "… et leurs enfants ____ dans la maison.",
+     "answers": [
+      "entrent"
+     ],
+     "reference": "Leurs enfants entrent dans la maison."
+    },
+    {
+     "prompt": "Ils nous ____ de petits cadeaux, des fleurs et des chocolats. (verb: offrir)",
+     "answers": [
+      "offrent"
+     ],
+     "reference": "Ils nous offrent de petits cadeaux."
+    },
+    {
+     "prompt": "Nous ____ tous les plats mais nous ne grossissons pas. (verb: finir)",
+     "answers": [
+      "finissons"
+     ],
+     "reference": "Nous finissons tous les plats."
+    },
+    {
+     "prompt": "Je ____ un peu de musique et tous les enfants dansent. (verb: choisir)",
+     "answers": [
+      "choisis"
+     ],
+     "reference": "Je choisis un peu de musique."
+    }
+   ]
+  },
+  "07_ex26": {
+   "page": 183,
+   "quote": "Ecoutez les phrases et décidez",
+   "grading": "choice",
+   "instructions": "Play the recording. Does each sentence describe what your teacher does now (present) or used to do (imparfait)?",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "maintenant"
+     ],
+     "choices": [
+      "maintenant",
+      "autrefois"
+     ],
+     "reference": "Je sors au restaurant pour fêter mon anniversaire."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "autrefois"
+     ],
+     "choices": [
+      "maintenant",
+      "autrefois"
+     ],
+     "reference": "J'offrais des cadeaux à mes sœurs."
+    },
+    {
+     "prompt": "Phrase 3",
+     "answers": [
+      "autrefois"
+     ],
+     "choices": [
+      "maintenant",
+      "autrefois"
+     ],
+     "reference": "J'allais souvent chez mes amis pour faire la fête."
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "maintenant"
+     ],
+     "choices": [
+      "maintenant",
+      "autrefois"
+     ],
+     "reference": "À Pâques, nous mangeons beaucoup de chocolat."
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "autrefois"
+     ],
+     "choices": [
+      "maintenant",
+      "autrefois"
+     ],
+     "reference": "Comme fête, je préférais la Saint-Valentin."
+    },
+    {
+     "prompt": "Phrase 6",
+     "answers": [
+      "maintenant"
+     ],
+     "choices": [
+      "maintenant",
+      "autrefois"
+     ],
+     "reference": "À Noël, nous allons toujours à la messe de minuit."
+    },
+    {
+     "prompt": "Phrase 7",
+     "answers": [
+      "autrefois"
+     ],
+     "choices": [
+      "maintenant",
+      "autrefois"
+     ],
+     "reference": "Nous fêtions la fête des mères chez ma tante."
+    },
+    {
+     "prompt": "Phrase 8",
+     "answers": [
+      "autrefois"
+     ],
+     "choices": [
+      "maintenant",
+      "autrefois"
+     ],
+     "reference": "Le 14 juillet, nous avions un pique-nique."
+    }
+   ]
+  }
+ }
+}

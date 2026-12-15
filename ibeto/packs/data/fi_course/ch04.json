@@ -1,0 +1,85 @@
+{
+ "chapter": 4,
+ "listening": {
+  "04_ex09": {
+   "page": 94,
+   "quote": "Écoutez les adjectifs suivants.",
+   "grading": "choice",
+   "instructions": "Play the recording. Does each adjective describe Jimmy Fallon (masculine form), Ellen DeGeneres (feminine form), or is it impossible to tell?",
+   "items": [
+    {
+     "prompt": "Adjectif 1",
+     "answers": [
+      "Ellen"
+     ],
+     "choices": [
+      "Jimmy",
+      "Ellen",
+      "impossible à distinguer"
+     ],
+     "reference": "intelligente"
+    },
+    {
+     "prompt": "Adjectif 2",
+     "answers": [
+      "impossible à distinguer"
+     ],
+     "choices": [
+      "Jimmy",
+      "Ellen",
+      "impossible à distinguer"
+     ],
+     "reference": "enthousiaste"
+    },
+    {
+     "prompt": "Adjectif 3",
+     "answers": [
+      "Jimmy"
+     ],
+     "choices": [
+      "Jimmy",
+      "Ellen",
+      "impossible à distinguer"
+     ],
+     "reference": "travailleur"
+    },
+    {
+     "prompt": "Adjectif 4",
+     "answers": [
+      "impossible à distinguer"
+     ],
+     "choices": [
+      "Jimmy",
+      "Ellen",
+      "impossible à distinguer"
+     ],
+     "reference": "drôle"
+    },
+    {
+     "prompt": "Adjectif 5",
+     "answers": [
+      "Jimmy"
+     ],
+     "choices": [
+      "Jimmy",
+      "Ellen",
+      "impossible à distinguer"
+     ],
+     "reference": "fou"
+    },
+    {
+     "prompt": "Adjectif 6",
+     "answers": [
+      "Ellen"
+     ],
+     "choices": [
+      "Jimmy",
+      "Ellen",
+      "impossible à distinguer"
+     ],
+     "reference": "intéressante"
+    }
+   ]
+  }
+ }
+}

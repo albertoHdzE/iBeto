@@ -1,0 +1,374 @@
+{
+ "chapter": 3,
+ "listening": {
+  "03_ex03": {
+   "page": 65,
+   "quote": "Votre professeur va lire les longueurs des fleuves français.",
+   "grading": "exact",
+   "instructions": "Play the recording and write the length of each river in kilometres (digits).",
+   "items": [
+    {
+     "prompt": "la Garonne : ____ km",
+     "answers": [
+      "575",
+      "575 km"
+     ],
+     "reference": "la Garonne : 575 km"
+    },
+    {
+     "prompt": "la Loire : ____ km",
+     "answers": [
+      "1020",
+      "1020 km"
+     ],
+     "reference": "la Loire : 1020 km"
+    },
+    {
+     "prompt": "le Rhin : ____ km",
+     "answers": [
+      "1325",
+      "1325 km"
+     ],
+     "reference": "le Rhin : 1325 km"
+    },
+    {
+     "prompt": "le Rhône : ____ km",
+     "answers": [
+      "800",
+      "800 km"
+     ],
+     "reference": "le Rhône : 800 km"
+    },
+    {
+     "prompt": "la Seine : ____ km",
+     "answers": [
+      "775",
+      "775 km"
+     ],
+     "reference": "la Seine : 775 km"
+    }
+   ]
+  },
+  "03_ex04": {
+   "page": 65,
+   "quote": "Ecoutez et complétez le tableau suivant.",
+   "grading": "exact",
+   "instructions": "Play the departures from Lyon. For each train, write its destination, then its departure time.",
+   "items": [
+    {
+     "prompt": "Train 1 (n° 5510) : destination ?",
+     "answers": [
+      "Dijon"
+     ],
+     "reference": "Le train numéro 5510 à destination de Dijon part à 14h45."
+    },
+    {
+     "prompt": "Train 1 (n° 5510) : heure de départ ?",
+     "answers": [
+      "14h45",
+      "14:45"
+     ],
+     "reference": "Le train numéro 5510 à destination de Dijon part à 14h45."
+    },
+    {
+     "prompt": "Train 2 (n° 4376) : destination ?",
+     "answers": [
+      "Strasbourg"
+     ],
+     "reference": "Le train numéro 4376 à destination de Strasbourg part à 15h03."
+    },
+    {
+     "prompt": "Train 2 (n° 4376) : heure de départ ?",
+     "answers": [
+      "15h03",
+      "15:03"
+     ],
+     "reference": "Le train numéro 4376 à destination de Strasbourg part à 15h03."
+    },
+    {
+     "prompt": "Train 3 (n° 1685) : destination ?",
+     "answers": [
+      "Marseille"
+     ],
+     "reference": "Le train numéro 1685 à destination de Marseille part à 18h25."
+    },
+    {
+     "prompt": "Train 3 (n° 1685) : heure de départ ?",
+     "answers": [
+      "18h25",
+      "18:25"
+     ],
+     "reference": "Le train numéro 1685 à destination de Marseille part à 18h25."
+    },
+    {
+     "prompt": "Train 4 (n° 9462) : destination ?",
+     "answers": [
+      "Paris-Gare de Lyon",
+      "Paris"
+     ],
+     "reference": "Le train numéro 9462 à destination de Paris-Gare de Lyon part à 22h30."
+    },
+    {
+     "prompt": "Train 4 (n° 9462) : heure de départ ?",
+     "answers": [
+      "22h30",
+      "22:30"
+     ],
+     "reference": "Le train numéro 9462 à destination de Paris-Gare de Lyon part à 22h30."
+    }
+   ]
+  },
+  "03_ex16": {
+   "page": 70,
+   "quote": "Ecoutez chaque phrase et décidez si le verbe est au singulier ou au pluriel.",
+   "grading": "choice",
+   "instructions": "Play the recording. For each sentence, decide whether the verb is singular or plural (sentence 3 is left out: its verb is not clear on the recording).",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils dorment beaucoup."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils sortent le week-end."
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils partent à cinq heures."
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils partent pour Paris."
+    },
+    {
+     "prompt": "Phrase 6",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils sortent le samedi."
+    }
+   ]
+  },
+  "03_Dictogloss1": {
+   "page": 72,
+   "quote": "C’est vendredi soir. Laila et Blake parlent au téléphone.",
+   "grading": "exact",
+   "instructions": "Play Laila and Blake's phone call, then complete the missing words.",
+   "items": [
+    {
+     "prompt": "Laila : Est-ce que tu ____ ce week-end ? (verb: to leave)",
+     "answers": [
+      "pars"
+     ],
+     "reference": "Est-ce que tu pars ce week-end ?"
+    },
+    {
+     "prompt": "Laila : Tu as envie de ____ avec nous ce soir ? (verb: to go out)",
+     "answers": [
+      "sortir"
+     ],
+     "reference": "Tu as envie de sortir avec nous ce soir ?"
+    },
+    {
+     "prompt": "Blake : Où est-ce que vous ____ ?",
+     "answers": [
+      "allez"
+     ],
+     "reference": "Où est-ce que vous allez ?"
+    },
+    {
+     "prompt": "Laila : On va à un ____ à Stubbs.",
+     "answers": [
+      "concert"
+     ],
+     "reference": "On va à un concert à Stubbs."
+    },
+    {
+     "prompt": "Laila : C'est du rock ____.",
+     "answers": [
+      "alternatif"
+     ],
+     "reference": "C'est du rock alternatif."
+    },
+    {
+     "prompt": "Blake : Non, je suis fatigué, je ne ____ pas bien. (verb: to sleep)",
+     "answers": [
+      "dors"
+     ],
+     "reference": "Non, je suis fatigué, je ne dors pas bien."
+    }
+   ]
+  },
+  "03_ex26": {
+   "page": 77,
+   "quote": "Ecoutez et décidez si les phrases sont au présent",
+   "grading": "choice",
+   "instructions": "Play the recording. Is each sentence in the present (every day) or the near future (next weekend)?",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "tous les jours"
+     ],
+     "choices": [
+      "tous les jours",
+      "le week-end prochain"
+     ],
+     "reference": "Tu fais tes devoirs."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "tous les jours"
+     ],
+     "choices": [
+      "tous les jours",
+      "le week-end prochain"
+     ],
+     "reference": "Elle écoute de la musique."
+    },
+    {
+     "prompt": "Phrase 3",
+     "answers": [
+      "tous les jours"
+     ],
+     "choices": [
+      "tous les jours",
+      "le week-end prochain"
+     ],
+     "reference": "Il fait beau et chaud."
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "le week-end prochain"
+     ],
+     "choices": [
+      "tous les jours",
+      "le week-end prochain"
+     ],
+     "reference": "Nous allons danser le swing."
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "tous les jours"
+     ],
+     "choices": [
+      "tous les jours",
+      "le week-end prochain"
+     ],
+     "reference": "Vous regardez la télé."
+    },
+    {
+     "prompt": "Phrase 6",
+     "answers": [
+      "le week-end prochain"
+     ],
+     "choices": [
+      "tous les jours",
+      "le week-end prochain"
+     ],
+     "reference": "Elles vont faire du ski."
+    },
+    {
+     "prompt": "Phrase 7",
+     "answers": [
+      "tous les jours"
+     ],
+     "choices": [
+      "tous les jours",
+      "le week-end prochain"
+     ],
+     "reference": "Ils étudient le français."
+    },
+    {
+     "prompt": "Phrase 8",
+     "answers": [
+      "le week-end prochain"
+     ],
+     "choices": [
+      "tous les jours",
+      "le week-end prochain"
+     ],
+     "reference": "Ils vont jouer au basket."
+    }
+   ]
+  },
+  "03_Dictogloss2": {
+   "page": 78,
+   "quote": "Aujourd’hui c’est vendredi.",
+   "grading": "exact",
+   "instructions": "Play Laila's plans for the weekend, then complete each sentence with the verb phrase you hear.",
+   "items": [
+    {
+     "prompt": "Ce soir, je ____ des amis au café.",
+     "answers": [
+      "vais rencontrer"
+     ],
+     "reference": "Ce soir, je vais rencontrer des amis au café."
+    },
+    {
+     "prompt": "Après, nous allons ____ et nous allons danser.",
+     "answers": [
+      "écouter de la musique"
+     ],
+     "reference": "Après, nous allons écouter de la musique et nous allons danser."
+    },
+    {
+     "prompt": "Samedi matin, je vais ____ avec ma mère.",
+     "answers": [
+      "faire une promenade"
+     ],
+     "reference": "Samedi matin, je vais faire une promenade avec ma mère."
+    },
+    {
+     "prompt": "… et nous allons visiter ____ au musée.",
+     "answers": [
+      "une exposition"
+     ],
+     "reference": "Nous allons visiter une exposition au musée."
+    },
+    {
+     "prompt": "Dimanche, je vais aller faire ____ et je vais étudier.",
+     "answers": [
+      "du vélo"
+     ],
+     "reference": "Dimanche, je vais aller faire du vélo et je vais étudier."
+    }
+   ]
+  }
+ }
+}

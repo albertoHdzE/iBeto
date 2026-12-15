@@ -41,3 +41,13 @@ Open (next steps, in order):
    Android MediaPlayer), progress, pilot ID migration; then the course registry for Japanese.
 6. Japanese: MHCC PDFs could not be downloaded here (mhcc.edu 403 to scripts); the user must save
    `jpn101-textbook.pdf` and `jpn101-worksheets.pdf` into `~/ibeto-data/raw/jpn101/`.
+
+## 2026-12-15 — checkpoint 2 (listening keys ch. 01-07)
+
+`ibeto/packs/data/fi_course/ch01..ch07.json` key 28 of the 60 recordings (from Whisper large-v3 transcripts,
+checked by Claude against the textbook exercise and French phonology, e.g. croit/croient = "impossible à
+distinguer"). Items whose recording is unclear are left out and named in the instructions. Build now:
+229 activities, 2,529 items, 104 recordings. Not keyable from the transcripts: 01_ex25 (numbers lost),
+02_ex06 and 06_ex21 (transcript incomplete): re-transcribe or key by ear.
+Next: keys for ch. 08-13 (`uv run python $CLAUDE_JOB_DIR/tmp/digest.py N` printed exercise + transcript;
+recreate it from this log if the job dir is gone), then items 2-6 of the list above.

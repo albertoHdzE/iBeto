@@ -1,0 +1,268 @@
+{
+ "chapter": 2,
+ "listening": {
+  "02_ex02": {
+   "page": 39,
+   "quote": "Ecoutez et décidez si le verbe est au singulier ou au pluriel.",
+   "grading": "choice",
+   "instructions": "Play the recording. For each sentence, decide whether the verb is singular or plural.",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils ont des enfants."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elle a 28 ans."
+    },
+    {
+     "prompt": "Phrase 3",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Il a un frère."
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elle a une grande famille."
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elles ont un chat."
+    },
+    {
+     "prompt": "Phrase 6",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Il a trois sœurs."
+    }
+   ]
+  },
+  "02_Dictogloss1": {
+   "page": 48,
+   "quote": "Oh non! Pas possible...il est déjà",
+   "grading": "exact",
+   "instructions": "Play the dialogue (a mother and her son at the station), then complete each line.",
+   "items": [
+    {
+     "prompt": "Oh non ! Pas possible… il est déjà ____ ! Allez vite ! (the time)",
+     "answers": [
+      "trois heures moins le quart",
+      "3 heures moins le quart"
+     ],
+     "reference": "Il est déjà trois heures moins le quart !"
+    },
+    {
+     "prompt": "Mais il est ____ ton train ?",
+     "answers": [
+      "à quelle heure"
+     ],
+     "reference": "Mais il est à quelle heure, ton train ?"
+    },
+    {
+     "prompt": "Voilà ! Le ____ à Paris, il est à 15 h pile. (the train)",
+     "answers": [
+      "TGV"
+     ],
+     "reference": "Voilà ! Le TGV à Paris, il est à 15 h pile."
+    },
+    {
+     "prompt": "Mais ____, encore quinze minutes. Pas de problème.",
+     "answers": [
+      "ça va"
+     ],
+     "reference": "Mais ça va, encore quinze minutes."
+    },
+    {
+     "prompt": "____ Maman. (leaving)",
+     "answers": [
+      "Au revoir"
+     ],
+     "reference": "Au revoir, Maman."
+    }
+   ]
+  },
+  "02_ex31": {
+   "page": 55,
+   "quote": "Ecrivez le pays que vous entendez",
+   "grading": "choice",
+   "instructions": "Play the recording. For each country you hear, choose the adjective for its continent.",
+   "items": [
+    {
+     "prompt": "Pays 1",
+     "answers": [
+      "africain"
+     ],
+     "choices": [
+      "africain",
+      "européen",
+      "américain",
+      "asiatique"
+     ],
+     "reference": "le Sénégal"
+    },
+    {
+     "prompt": "Pays 2",
+     "answers": [
+      "américain"
+     ],
+     "choices": [
+      "africain",
+      "européen",
+      "américain",
+      "asiatique"
+     ],
+     "reference": "le Canada"
+    },
+    {
+     "prompt": "Pays 3",
+     "answers": [
+      "asiatique"
+     ],
+     "choices": [
+      "africain",
+      "européen",
+      "américain",
+      "asiatique"
+     ],
+     "reference": "la Chine"
+    },
+    {
+     "prompt": "Pays 4",
+     "answers": [
+      "européen"
+     ],
+     "choices": [
+      "africain",
+      "européen",
+      "américain",
+      "asiatique"
+     ],
+     "reference": "l'Espagne"
+    },
+    {
+     "prompt": "Pays 5",
+     "answers": [
+      "africain"
+     ],
+     "choices": [
+      "africain",
+      "européen",
+      "américain",
+      "asiatique"
+     ],
+     "reference": "la Tunisie"
+    },
+    {
+     "prompt": "Pays 6",
+     "answers": [
+      "asiatique"
+     ],
+     "choices": [
+      "africain",
+      "européen",
+      "américain",
+      "asiatique"
+     ],
+     "reference": "le Vietnam"
+    }
+   ]
+  },
+  "02_Dictogloss2": {
+   "page": 57,
+   "quote": "Voici la famille de Franck Guilloteau.",
+   "grading": "exact",
+   "instructions": "Play Franck's description of his family photo, then complete each sentence.",
+   "items": [
+    {
+     "prompt": "Sur la photo, il y a ____, Caroline, et sa nièce, Natasha. (relation)",
+     "answers": [
+      "sa sœur",
+      "sa soeur"
+     ],
+     "reference": "Sur la photo, il y a sa sœur, Caroline, et sa nièce, Natasha."
+    },
+    {
+     "prompt": "Elles habitent ____. (country)",
+     "answers": [
+      "en Afrique du Sud"
+     ],
+     "reference": "Elles habitent en Afrique du Sud."
+    },
+    {
+     "prompt": "Il y a aussi ____ de Franck. (relation)",
+     "answers": [
+      "la mère"
+     ],
+     "reference": "Il y a aussi la mère de Franck."
+    },
+    {
+     "prompt": "Ils sont ____. (nationality)",
+     "answers": [
+      "français"
+     ],
+     "reference": "Ils sont français."
+    },
+    {
+     "prompt": "Sur la photo, il y a aussi ____ de Franck et leurs enfants, Camille et Audrey.",
+     "answers": [
+      "la femme"
+     ],
+     "reference": "Il y a aussi la femme de Franck et leurs enfants, Camille et Audrey."
+    },
+    {
+     "prompt": "Les filles sont françaises et ____.",
+     "answers": [
+      "américaines"
+     ],
+     "reference": "Les filles sont françaises et américaines."
+    },
+    {
+     "prompt": "Elles habitent ____ mais elles adorent voyager en France en été.",
+     "answers": [
+      "aux États-Unis",
+      "aux Etats-Unis"
+     ],
+     "reference": "Elles habitent aux États-Unis."
+    }
+   ]
+  }
+ }
+}

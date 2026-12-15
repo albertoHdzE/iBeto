@@ -1,0 +1,248 @@
+{
+ "chapter": 6,
+ "listening": {
+  "06_ex06": {
+   "page": 144,
+   "quote": "Ecoutez et décidez si le verbe est au singulier ou au pluriel. Ensuite écrivez la",
+   "grading": "choice",
+   "instructions": "Play the recording. For each sentence, decide whether the verb is singular or plural.",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils attendent des amis."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elle rend visite à un ami."
+    },
+    {
+     "prompt": "Phrase 3",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Ils rendent les devoirs au prof."
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elle entend le téléphone."
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Il vend la voiture."
+    },
+    {
+     "prompt": "Phrase 6",
+     "answers": [
+      "pluriel"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Elles répondent aux questions."
+    },
+    {
+     "prompt": "Phrase 7",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Il perd son temps."
+    },
+    {
+     "prompt": "Phrase 8",
+     "answers": [
+      "singulier"
+     ],
+     "choices": [
+      "singulier",
+      "pluriel"
+     ],
+     "reference": "Il attend le bus."
+    }
+   ]
+  },
+  "06_ex30": {
+   "page": 158,
+   "quote": "Ecoutez les phrases et décidez si l’auxiliaire de chaque phrase au passé",
+   "grading": "choice",
+   "instructions": "Play the recording. Is the auxiliary of each passé composé avoir or être?",
+   "items": [
+    {
+     "prompt": "Phrase 1",
+     "answers": [
+      "avoir"
+     ],
+     "choices": [
+      "avoir",
+      "être"
+     ],
+     "reference": "Ils ont étudié."
+    },
+    {
+     "prompt": "Phrase 2",
+     "answers": [
+      "être"
+     ],
+     "choices": [
+      "avoir",
+      "être"
+     ],
+     "reference": "Elle est allée au concert."
+    },
+    {
+     "prompt": "Phrase 3",
+     "answers": [
+      "avoir"
+     ],
+     "choices": [
+      "avoir",
+      "être"
+     ],
+     "reference": "Nous avons étudié."
+    },
+    {
+     "prompt": "Phrase 4",
+     "answers": [
+      "être"
+     ],
+     "choices": [
+      "avoir",
+      "être"
+     ],
+     "reference": "Ils sont allés en Europe."
+    },
+    {
+     "prompt": "Phrase 5",
+     "answers": [
+      "être"
+     ],
+     "choices": [
+      "avoir",
+      "être"
+     ],
+     "reference": "Je suis allée à l'école."
+    },
+    {
+     "prompt": "Phrase 6",
+     "answers": [
+      "être"
+     ],
+     "choices": [
+      "avoir",
+      "être"
+     ],
+     "reference": "Je suis partie."
+    },
+    {
+     "prompt": "Phrase 7",
+     "answers": [
+      "avoir"
+     ],
+     "choices": [
+      "avoir",
+      "être"
+     ],
+     "reference": "Vous avez fait du ski."
+    },
+    {
+     "prompt": "Phrase 8",
+     "answers": [
+      "avoir"
+     ],
+     "choices": [
+      "avoir",
+      "être"
+     ],
+     "reference": "Ils ont dansé."
+    }
+   ]
+  },
+  "06_Dictogloss1": {
+   "page": 161,
+   "quote": "Dictogloss 1. Le week-end du professeur",
+   "grading": "exact",
+   "instructions": "Play your teacher's weekend, then complete each sentence with the passé composé you hear.",
+   "items": [
+    {
+     "prompt": "Samedi, je ____ au parc pour faire une promenade.",
+     "answers": [
+      "suis allée",
+      "suis allé"
+     ],
+     "reference": "Samedi, je suis allée au parc pour faire une promenade."
+    },
+    {
+     "prompt": "J'____ une amie et nous avons parlé ensemble pendant longtemps.",
+     "answers": [
+      "ai rencontré"
+     ],
+     "reference": "J'ai rencontré une amie."
+    },
+    {
+     "prompt": "On ____ un café et puis je suis rentrée chez moi.",
+     "answers": [
+      "a pris"
+     ],
+     "reference": "On a pris un café."
+    },
+    {
+     "prompt": "L'après-midi, j'____ dans le jardin avec mes filles.",
+     "answers": [
+      "ai travaillé"
+     ],
+     "reference": "L'après-midi, j'ai travaillé dans le jardin avec mes filles."
+    },
+    {
+     "prompt": "Le soir, Audrey et ses amis ____ pour aller au cinéma.",
+     "answers": [
+      "sont sortis"
+     ],
+     "reference": "Audrey et ses amis sont sortis pour aller au cinéma."
+    },
+    {
+     "prompt": "Dimanche, la famille ____ à l'église.",
+     "answers": [
+      "est allée"
+     ],
+     "reference": "Dimanche, la famille est allée à l'église."
+    }
+   ]
+  }
+ }
+}
