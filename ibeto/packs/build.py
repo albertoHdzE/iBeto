@@ -18,7 +18,7 @@ from pathlib import Path
 
 from ibeto.packs.dib import add_course
 from ibeto.packs.dictionary import KAIKKI_SOURCE, read_kaikki
-from ibeto.packs.francais_interactif import add_french_pilot
+from ibeto.packs.francais_interactif import add_french_course
 from ibeto.packs.grimm import add_grammar
 from ibeto.packs.lookup import CHECKS_AUX, FACTS_V2, GROUNDING_CONFIG
 
@@ -124,27 +124,30 @@ def add_dictionary(con: sqlite3.Connection, lines, lang: str) -> int:
     return n
 
 
-def build_french(page: Path, out: Path, built: str | None = None) -> int:
-    """The French pilot pack from the Français interactif chapter 1 page, written to `out` only once complete
-    (no half-built file under the final name). Returns the number of vocabulary rows."""
+def build_french(raw: Path, out: Path, audio_dir: Path, built: str | None = None) -> dict:
+    """The French course pack from the pinned Français interactif inputs in `raw`, written to `out` only once
+    complete (no half-built file under the final name); its recordings are encoded into `audio_dir`."""
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as scratch:
         staged = Path(scratch) / "fr.pack.sqlite"
         con = create(staged, "fr", built)
+        con.execute("UPDATE meta SET value = '2' WHERE key = 'format'")
         try:
             with con:
-                rows = add_french_pilot(con, page)
+                counts = add_french_course(con, raw, audio_dir)
+            con.execute("VACUUM")
         finally:
             con.close()
         staged.replace(out)
-    return rows
+    return counts
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("lang", choices=sorted(LANGS))
     ap.add_argument("--kaikki", help="kaikki.org JSONL for the German pack")
-    ap.add_argument("--fi", type=Path, help="Français interactif chapter 1 vocabulary HTML (fr pilot)")
+    ap.add_argument("--fi", type=Path, help="dir with the pinned Français interactif inputs (fr)")
+    ap.add_argument("--audio", type=Path, help="dir the French recordings are encoded into (fr)")
     ap.add_argument("--dib", help="dir with Deutsch im Blick voc{N}.html pages (de only)")
     ap.add_argument("--grimm", help="dir with Grimm Grammar <slug>.html pages (de only)")
     ap.add_argument("--out", required=True)
@@ -154,10 +157,10 @@ def main() -> None:
         ap.error("--built takes YYYY-MM-DD")
     out = Path(args.out).expanduser()
     if args.lang == "fr":
-        if not args.fi or args.kaikki or args.dib or args.grimm:
-            ap.error("the French vocabulary pilot takes --fi and --out")
-        rows = build_french(args.fi.expanduser(), out, args.built)
-        print(f"{out}: French pilot, 3 lessons, {rows} vocabulary items")
+        if not args.fi or not args.audio or args.kaikki or args.dib or args.grimm:
+            ap.error("the French course takes --fi, --audio and --out")
+        counts = build_french(args.fi.expanduser(), out, args.audio.expanduser(), args.built)
+        print(f"{out}: {counts}")
         return
     if not args.kaikki or args.fi:
         ap.error("the German pack requires --kaikki and does not use --fi")

@@ -95,3 +95,56 @@ CREATE TABLE false_friend (
   source TEXT NOT NULL REFERENCES source(id)
 );
 CREATE INDEX false_friend_word ON false_friend(word COLLATE NOCASE);
+
+-- Lesson path (format 2; absent in packs built before it) ----------------------------
+-- A chapter is an ordered list of steps: readings (grammar, pronunciation, culture notes in `note`)
+-- and activities the app asks and grades by code. `required` steps make up "chapter completed".
+CREATE TABLE IF NOT EXISTS audio (
+  id TEXT PRIMARY KEY,             -- e.g. "fi-l-03_ex03"
+  file TEXT NOT NULL,              -- shipped next to the pack, e.g. "fr/03_ex03.m4a"
+  bytes INTEGER NOT NULL,
+  sha256 TEXT NOT NULL,
+  url TEXT NOT NULL,               -- the publisher's original recording
+  source TEXT NOT NULL REFERENCES source(id)
+);
+
+CREATE TABLE IF NOT EXISTS activity (
+  id TEXT PRIMARY KEY,             -- e.g. "fi-03-tb13" (textbook exercise 13), "fi-03-taf1" (Texercise)
+  unit_id TEXT NOT NULL REFERENCES unit(id),
+  kind TEXT NOT NULL,              -- vocabulary | grammar | pronunciation | listening | culture | reading
+                                   -- | communication | quiz
+  title TEXT NOT NULL,
+  instructions TEXT NOT NULL,      -- in English, the learner's task
+  grading TEXT NOT NULL,           -- exact: accepted forms; choice: one of `choices`; self: reference + cues
+  audio_id TEXT REFERENCES audio(id),
+  source_ref TEXT NOT NULL,        -- where the source teaches it: URL#anchor or "textbook p. 64, Exercice 3"
+  source TEXT NOT NULL REFERENCES source(id)
+);
+
+CREATE TABLE IF NOT EXISTS activity_item (
+  activity_id TEXT NOT NULL REFERENCES activity(id),
+  ord INTEGER NOT NULL,
+  prompt TEXT NOT NULL,
+  answers TEXT NOT NULL,           -- JSON list of accepted forms (exact, choice); [] for self
+  choices TEXT,                    -- JSON list (choice) or NULL
+  reference TEXT,                  -- model answer shown after the learner's (self; optional otherwise)
+  cues TEXT,                       -- self-assessment cues (self) or a hint
+  audio_id TEXT REFERENCES audio(id)
+);
+CREATE INDEX IF NOT EXISTS activity_item_activity ON activity_item(activity_id);
+
+CREATE TABLE IF NOT EXISTS step (
+  unit_id TEXT NOT NULL REFERENCES unit(id),
+  ord INTEGER NOT NULL,
+  kind TEXT NOT NULL,              -- as activity.kind, or "reading" for a note
+  note_id TEXT REFERENCES note(id),
+  activity_id TEXT REFERENCES activity(id),
+  required INTEGER NOT NULL
+);
+
+-- Old lesson IDs that now live inside a chapter (the French pilot's fi-01..fi-03 = chapter 1 topics).
+CREATE TABLE IF NOT EXISTS unit_alias (
+  alias TEXT PRIMARY KEY,
+  unit_id TEXT NOT NULL REFERENCES unit(id),
+  topic TEXT NOT NULL
+);

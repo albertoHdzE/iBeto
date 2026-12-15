@@ -1,0 +1,1445 @@
+{
+ "source": "Français interactif / Tex's French Grammar (COERLL)",
+ "files": {
+  "FrancaisInteractif-textbook.pdf": {
+   "url": "https://laits.utexas.edu/fi/FrancaisInteractif-textbook.pdf",
+   "sha256": "7b990fe2688c8d1cd61d3e32cabd53f4db8f1d08c0ea7ec3f84e24c1a8c357ee",
+   "bytes": 25032616
+  },
+  "aud/listening/01_ex07.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/01_ex07.mp3",
+   "sha256": "6eb9cace56004c2de2635bb61fbe3022564ad873a11c0d20e8aba9fa74b55c1e",
+   "bytes": 677336
+  },
+  "aud/listening/01_ex12.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/01_ex12.mp3",
+   "sha256": "81dcda234d0fe7a67f72e9263a51520c6fd368126f88972c7ed2f6fba0f2144e",
+   "bytes": 638380
+  },
+  "aud/listening/01_ex13.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/01_ex13.mp3",
+   "sha256": "f6564ef79f74b2f1cd84840595c621be516325564430ebb23f5c1bb571699dfe",
+   "bytes": 571011
+  },
+  "aud/listening/01_ex16.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/01_ex16.mp3",
+   "sha256": "fecbbf28c727c50aa68b8485355e84376783bd5dc8b9af6ebfa35cc235f04b57",
+   "bytes": 651452
+  },
+  "aud/listening/01_ex17.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/01_ex17.mp3",
+   "sha256": "b65d678d6d6a485aa3d00cdb8a8b353753dd338bb0804a43beee86588d922d47",
+   "bytes": 660584
+  },
+  "aud/listening/01_ex20.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/01_ex20.mp3",
+   "sha256": "b4bc1a8aba6b8bedb2e324ce4746574bd635dc6ab9360f60dd3c6981c4ce27e7",
+   "bytes": 577599
+  },
+  "aud/listening/01_ex25.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/01_ex25.mp3",
+   "sha256": "c41be1a1806dcd35406023f1f62fea9910271ad68c41645306f7136e4dee0254",
+   "bytes": 786275
+  },
+  "aud/listening/02_Dictogloss1.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/02_Dictogloss1.mp3",
+   "sha256": "517443c2482de5822390aadfe65ab5f6c1e7fac1b6f203329087a4f47bdbd365",
+   "bytes": 563440
+  },
+  "aud/listening/02_Dictogloss2.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/02_Dictogloss2.mp3",
+   "sha256": "6511c4da439f0dc80bb45ec42e8c07b96749f39cefeaeea22d6194bb4b0e0f3c",
+   "bytes": 879564
+  },
+  "aud/listening/02_ex02.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/02_ex02.mp3",
+   "sha256": "40fc928f825ec4e2c02549482c89d5acede1216bac7382203b6c4560c8777604",
+   "bytes": 872525
+  },
+  "aud/listening/02_ex06.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/02_ex06.mp3",
+   "sha256": "ad1e1e9932db54ff7cc8697d2775fe5357b03e5f3cb9ff72eeba21c05f051f7a",
+   "bytes": 750107
+  },
+  "aud/listening/02_ex31.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/02_ex31.mp3",
+   "sha256": "c2775b17e83b12ba1c62372eacdf535511f981a0cf5251a2eab30181369bf033",
+   "bytes": 741084
+  },
+  "aud/listening/03_Dictogloss1.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/03_Dictogloss1.mp3",
+   "sha256": "dd432497dfd1956ca2c2d4c40bf42dea0b03f1f2760da74891743a27a46b0a8a",
+   "bytes": 689460
+  },
+  "aud/listening/03_Dictogloss2.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/03_Dictogloss2.mp3",
+   "sha256": "93d4579e79a0966d0caf3b089406aef56bc93c47b172d741fee20b7b68230982",
+   "bytes": 618272
+  },
+  "aud/listening/03_ex03.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/03_ex03.mp3",
+   "sha256": "745237673c9c26412aacfd4d12a2e3d13c0f22b1d8b9167c8e633f6392f0c7b6",
+   "bytes": 524018
+  },
+  "aud/listening/03_ex04.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/03_ex04.mp3",
+   "sha256": "76e1834ec791a2c9dd2f8caefb7ef1383ed4560b489a58b9595a643166fb335f",
+   "bytes": 1269282
+  },
+  "aud/listening/03_ex16.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/03_ex16.mp3",
+   "sha256": "99f2726235a8488f6e205caa3c296d630c1b812fa3ac2da58ddbc946497d2ee1",
+   "bytes": 757629
+  },
+  "aud/listening/03_ex26.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/03_ex26.mp3",
+   "sha256": "976997c3504e7002603ce320d9c010edcee119116a660b1b7fc79da0a6310257",
+   "bytes": 888145
+  },
+  "aud/listening/04_ex09.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/04_ex09.mp3",
+   "sha256": "0b23d66f6d0e94b83fa24ed5758d3c144997ca9f0d23422892838de9d687ca47",
+   "bytes": 766581
+  },
+  "aud/listening/05_Dictogloss1.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/05_Dictogloss1.mp3",
+   "sha256": "848aec550a0daeb9572bbfeab2708c3da3306bcc185ee7e54605656d158805e8",
+   "bytes": 943558
+  },
+  "aud/listening/05_Dictogloss2.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/05_Dictogloss2.mp3",
+   "sha256": "966017fbced2a6e97d6717abb4e115cc129c169ea7ea796a0af1f1a8a1008eed",
+   "bytes": 750002
+  },
+  "aud/listening/05_ex16.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/05_ex16.mp3",
+   "sha256": "1ba52097da10746b7113171529f1f46c62b66fca0dae1e2b58331744c66322ce",
+   "bytes": 1172125
+  },
+  "aud/listening/05_ex19.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/05_ex19.mp3",
+   "sha256": "d9d2f188aeeb1c4b4c8abea8b46d59471af12d05b5f41b27dc6c05d2eed3cf13",
+   "bytes": 853411
+  },
+  "aud/listening/05_ex23.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/05_ex23.mp3",
+   "sha256": "17e6bc63930e9c0b310aebc691dece8359b507459890c194f5591f3700d27529",
+   "bytes": 715591
+  },
+  "aud/listening/05_ex26.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/05_ex26.mp3",
+   "sha256": "1c19a357da648139acc50e58328045b28cf5d670f9e62514c97e3d7b8aeb027f",
+   "bytes": 552390
+  },
+  "aud/listening/06_Dictogloss1.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/06_Dictogloss1.mp3",
+   "sha256": "dccd062d7d1ae9d9d50826eea8f3efaed6971799244e0e34b4f6ef0eb644ddf2",
+   "bytes": 865947
+  },
+  "aud/listening/06_ex06.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/06_ex06.mp3",
+   "sha256": "bc61c38ccb7c20d023343960c8e442f2d146e03a6b18ad824e6754e63a5e45fc",
+   "bytes": 862465
+  },
+  "aud/listening/06_ex21.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/06_ex21.mp3",
+   "sha256": "49dce9b8e25a7339f5a1e72d7e77b392875151c214ebb98e638bc0c4317c42c1",
+   "bytes": 1002284
+  },
+  "aud/listening/06_ex30.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/06_ex30.mp3",
+   "sha256": "046d54eb9d0d7c4bbe669951097da5cec2be38a5ff420b9b0b34d9e28d620e90",
+   "bytes": 941156
+  },
+  "aud/listening/07_Dictogloss1.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/07_Dictogloss1.mp3",
+   "sha256": "3bc92fc397598efc9cce340feefb3a55ee41edee389902a8ec3497cf5c3e2ba0",
+   "bytes": 745141
+  },
+  "aud/listening/07_ex26.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/07_ex26.mp3",
+   "sha256": "15b57960221627572485f71b5afd9f95bbf85551a909fafe3dc72255f18f9301",
+   "bytes": 1103486
+  },
+  "aud/listening/08_Dictogloss1.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/08_Dictogloss1.mp3",
+   "sha256": "5ea539a65536fd437b7a6b5a4cc7c030c8173343e25fcde9c1535cdb98e6bfd5",
+   "bytes": 1391921
+  },
+  "aud/listening/08_ex22.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/08_ex22.mp3",
+   "sha256": "77ef0158c430593a6120b1d42e4bfe3eec680be40109dab2cb99e9932416f638",
+   "bytes": 591500
+  },
+  "aud/listening/08_ex28.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/08_ex28.mp3",
+   "sha256": "559454240df42725c1a8f986658b004f7d1cbf4ca1f2f10af63028b98e655c3c",
+   "bytes": 412135
+  },
+  "aud/listening/08_ex31.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/08_ex31.mp3",
+   "sha256": "3ebca5480222e5cdf52fe44351d3dc9ff6e895a9330884df39e68c43f413c9bc",
+   "bytes": 1210021
+  },
+  "aud/listening/09_Dictogloss1.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/09_Dictogloss1.mp3",
+   "sha256": "f8eff803cb197794797b476444b98bd13e186cb6d2046a1782688452b3af8681",
+   "bytes": 1013812
+  },
+  "aud/listening/09_ex18.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/09_ex18.mp3",
+   "sha256": "5430fc0477abfa888758d8f314ea6485ac90e25f33538af7d2c3117abe3e52ac",
+   "bytes": 791370
+  },
+  "aud/listening/09_ex21.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/09_ex21.mp3",
+   "sha256": "0e61fe087cfd896515f8ae3fd2c51627cb278a79bc9badc566c73dc352e5b535",
+   "bytes": 1673987
+  },
+  "aud/listening/09_ex22.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/09_ex22.mp3",
+   "sha256": "bfb06b6aa0dd37484ebf46dc3ad40e824324d67a81983cc2a8668c517d11821e",
+   "bytes": 621815
+  },
+  "aud/listening/10_Dictogloss1a.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/10_Dictogloss1a.mp3",
+   "sha256": "c520434b969a67ea085efba318db9e19b5af304d7dd48d4a5bac7d0e88225659",
+   "bytes": 851397
+  },
+  "aud/listening/10_Dictogloss1b.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/10_Dictogloss1b.mp3",
+   "sha256": "f69d01579e889091676875a4e9d473e5ee44ca82f061e852d22394256c9bc548",
+   "bytes": 1170808
+  },
+  "aud/listening/10_ex10.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/10_ex10.mp3",
+   "sha256": "bd599f1f28071ae16537099e20ff2dcd533031909dd7300a3558e4c985b0f9ff",
+   "bytes": 745779
+  },
+  "aud/listening/10_ex20.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/10_ex20.mp3",
+   "sha256": "6dcc33744dfe8f892580c275fceab8598aafd69f5c8c80c5156e5e073ca5b386",
+   "bytes": 3424174
+  },
+  "aud/listening/10_ex26.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/10_ex26.mp3",
+   "sha256": "fdf606cac16019d8557ea6d237908896c29d16a02c86c48e3bd46df0b143bd6d",
+   "bytes": 1125017
+  },
+  "aud/listening/11_Dictogloss1.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/11_Dictogloss1.mp3",
+   "sha256": "22eecc069b2e61dc4d56642209bae7862ed4a6d9b0ae18b1d7cdfc2265f88e49",
+   "bytes": 1855561
+  },
+  "aud/listening/11_ex03.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/11_ex03.mp3",
+   "sha256": "ca300d05a91eee3e16a99379eed753928e8380b04701c89de67959bf61e2b6d1",
+   "bytes": 2269120
+  },
+  "aud/listening/11_ex08.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/11_ex08.mp3",
+   "sha256": "9c0e721d0b3d48829b7f12b18b842e917c594000ce3ebf36eaa27c0c26820614",
+   "bytes": 792909
+  },
+  "aud/listening/11_ex11.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/11_ex11.mp3",
+   "sha256": "5c2214b33bddb766c0e8ac63854fba8583b8b9006ab221075921a6ba4f27f87a",
+   "bytes": 6240042
+  },
+  "aud/listening/11_ex16.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/11_ex16.mp3",
+   "sha256": "169dea809abe5756c642b5723792a0f8f3455227b370db1bbc3a9a694e7dda25",
+   "bytes": 655891
+  },
+  "aud/listening/11_ex29.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/11_ex29.mp3",
+   "sha256": "17554a3e8497e145e22b3d6603df38ce8f031e15c2af279318edc42c87c09de6",
+   "bytes": 848685
+  },
+  "aud/listening/11_ex31.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/11_ex31.mp3",
+   "sha256": "9c2d54e454835a859f4de937a35a25826f88659e5c31642ecf95db4d526858f8",
+   "bytes": 589325
+  },
+  "aud/listening/12_Dictogloss1.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/12_Dictogloss1.mp3",
+   "sha256": "44a678961015b462a288c4b5e57172edd264c73010f1d1479d3a141ed3cd6e74",
+   "bytes": 776545
+  },
+  "aud/listening/12_Dictogloss2.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/12_Dictogloss2.mp3",
+   "sha256": "67995c3f688952aed41eb15f4c91629ee50f1ef61186c80028f42f02852e5f2a",
+   "bytes": 1478863
+  },
+  "aud/listening/12_ex06.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/12_ex06.mp3",
+   "sha256": "1ff6378de94d9d1607abff084918f39dadef058db30ca672e82273b52f356502",
+   "bytes": 736023
+  },
+  "aud/listening/12_ex32.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/12_ex32.mp3",
+   "sha256": "d622da03a04f4dc9f0e2f35b2af62bc1e96d5cd3ff3a964cfb34134b7d0fdbba",
+   "bytes": 923542
+  },
+  "aud/listening/13_Dictogloss1.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/13_Dictogloss1.mp3",
+   "sha256": "1e508ea6571cf08f974ac9c6d9ddc3a34a5899bce61291e5b8e22d80dd3b4366",
+   "bytes": 1488280
+  },
+  "aud/listening/13_ex07.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/13_ex07.mp3",
+   "sha256": "ee1098f56aab338c57629b803b476d0b6e9da0c76099c7c5db1e322eeee584e2",
+   "bytes": 506287
+  },
+  "aud/listening/13_ex16.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/13_ex16.mp3",
+   "sha256": "2f4731be051f5749564754484a94129004e7d56a899303914316624489f7cbc7",
+   "bytes": 739166
+  },
+  "aud/listening/13_ex17.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/13_ex17.mp3",
+   "sha256": "defc5a409f94879c183bae75893934c9079935cdbb71d9447d4fdf5224a786ac",
+   "bytes": 613041
+  },
+  "aud/listening/13_ex25.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/listening/13_ex25.mp3",
+   "sha256": "efbfbf74f02796874d77232abd6d724293461db16dfc4838f27824b9abef2b6d",
+   "bytes": 997928
+  },
+  "aud/pho/001.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/001.mp3",
+   "sha256": "2f3067e5173f2b8d87a3e8baa5620894b5f26e12969eb34a148527256c1d715a",
+   "bytes": 805867
+  },
+  "aud/pho/002.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/002.mp3",
+   "sha256": "919cfcc0e0f1063b2353e05eaee0b9e96dd9803742138689c9ea597accd665d9",
+   "bytes": 201749
+  },
+  "aud/pho/003.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/003.mp3",
+   "sha256": "ea338863bb1ece3727ffc3a3d89a732f89ea83ce72775f9ae77b01158662322c",
+   "bytes": 182126
+  },
+  "aud/pho/004.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/004.mp3",
+   "sha256": "5c0823daebd562f0010b66fc18286a6f75a8472917495abfc6acee6a05a5c5b6",
+   "bytes": 274223
+  },
+  "aud/pho/005.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/005.mp3",
+   "sha256": "0c596e4d86bbe303a341a01f4d040040e918fc9a84e2878f14198cc52364c1be",
+   "bytes": 194239
+  },
+  "aud/pho/006.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/006.mp3",
+   "sha256": "a49459ba09daac104eada3b3ab25a4f30e68540da873febdd178dc932a4b81eb",
+   "bytes": 109275
+  },
+  "aud/pho/007.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/007.mp3",
+   "sha256": "ba8fdd90f98bca2a50fd3d3f0c701e9cceb980bffb0676c462fd19ec5a93276b",
+   "bytes": 163882
+  },
+  "aud/pho/008.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/008.mp3",
+   "sha256": "c7207754ef3c6dec087e7c2c8a22cd58f33e786adfcda643be52f65df2c75c8d",
+   "bytes": 142879
+  },
+  "aud/pho/009.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/009.mp3",
+   "sha256": "0b1c04d2839ee1641ec48541e70bad0c18680c16a7071c9bb919d0a90efae751",
+   "bytes": 1411406
+  },
+  "aud/pho/010.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/010.mp3",
+   "sha256": "c18a0eb514f14111ed47b58d1f4241e5e96e7d88fd5671951d76c0f9fee23fd2",
+   "bytes": 481886
+  },
+  "aud/pho/011.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/011.mp3",
+   "sha256": "a13e09d4cab200561860face3d0cc4eed53e71c46a5a5c2bf19124e2299a6ebc",
+   "bytes": 397249
+  },
+  "aud/pho/012.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/012.mp3",
+   "sha256": "c143fcd1b431b43e57c48766a39beff366dd61c33897e3f0538b6b8cbf028d53",
+   "bytes": 2020791
+  },
+  "aud/pho/013.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/013.mp3",
+   "sha256": "c5e417d76a54f27b841637d939e7a3b9d8ab02d3f403cd5d6c132de708a8a47b",
+   "bytes": 462848
+  },
+  "aud/pho/014.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/014.mp3",
+   "sha256": "d6e5cc57ed81f222282b13bdb7f3341ff21b5c292d6f23564da8afea3e152b9d",
+   "bytes": 660982
+  },
+  "aud/pho/015.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/015.mp3",
+   "sha256": "b34f3575b1f240e5aaedd7152d8862c9fda8074e60317a1130184427f546f0a1",
+   "bytes": 502888
+  },
+  "aud/pho/016.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/016.mp3",
+   "sha256": "cd8223bbee8cec489e0acb543f521a499f6e4460502e69d50115f35877b0a81f",
+   "bytes": 539823
+  },
+  "aud/pho/017.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/017.mp3",
+   "sha256": "c666b423955445358f12d6044a7352b0602159c8e2d4bbe424486308b9bff4c0",
+   "bytes": 567024
+  },
+  "aud/pho/018.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/018.mp3",
+   "sha256": "4a25086b0439185a154d20fee8858591d8df1feb30d33089bbab061ecc7997bd",
+   "bytes": 497330
+  },
+  "aud/pho/019.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/019.mp3",
+   "sha256": "dfa39b11c1b7882c0372db66be41ca23fb3a164766f98dddd521ddac48791db8",
+   "bytes": 660396
+  },
+  "aud/pho/020.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/020.mp3",
+   "sha256": "413dc986e1569da162c25ef8215f768075563716140c6da84ce9c6b5a71c5ff0",
+   "bytes": 153851
+  },
+  "aud/pho/021.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/021.mp3",
+   "sha256": "a3a2f6410b26d7887b63207cce9ea9645685924f2ee496bc4be45ff8811ab44b",
+   "bytes": 100561
+  },
+  "aud/pho/022.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/022.mp3",
+   "sha256": "48693f9ed7f94e497d253373ddba7f74da748fdc84f27c8e768bfcd53f1ef042",
+   "bytes": 219826
+  },
+  "aud/pho/023.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/023.mp3",
+   "sha256": "b03685b23ae7d2b016451b26ea4545225b804d9c7e989aecb9a795bc2d315f0d",
+   "bytes": 309582
+  },
+  "aud/pho/024.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/024.mp3",
+   "sha256": "16cfd9e3ef72666c571b9447fc2d872553e3b57d8bcb1ab6e7358d0b45872cdd",
+   "bytes": 233159
+  },
+  "aud/pho/025.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/025.mp3",
+   "sha256": "a1f33bd5213736dbcb4727ffb5257fdf5399af83b751d9fdf728ec4686688fac",
+   "bytes": 140831
+  },
+  "aud/pho/026.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/026.mp3",
+   "sha256": "2588da666b5cffb7aff5b8aa9d7a5b09a985ebf6f42d16dbe591d9dc3506c4c6",
+   "bytes": 394629
+  },
+  "aud/pho/027.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/027.mp3",
+   "sha256": "1751fe667be9abd5a7cfbca25516d452a219d33f266451092edeb8078ed70001",
+   "bytes": 640064
+  },
+  "aud/pho/028.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/028.mp3",
+   "sha256": "d9f8281dec90d6ccc3c9ae0fb50408f1d05e7f0ebc715493768afd8e7b7f7968",
+   "bytes": 434009
+  },
+  "aud/pho/029.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/029.mp3",
+   "sha256": "fb8dd2bb045b5173779bf3da7b5e5185ca819c00c78b3f852a426adb5fb54c26",
+   "bytes": 287932
+  },
+  "aud/pho/030.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/030.mp3",
+   "sha256": "7fa35dada472a027cd3cfdf8d5f0296e4be9c00a289e17d3dbae5a8f6aed9852",
+   "bytes": 219650
+  },
+  "aud/pho/031.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/031.mp3",
+   "sha256": "ce2600ae1085dab5c49d7b531e15158c33d3bacf9458a96666f93fb7b84f0e7c",
+   "bytes": 553127
+  },
+  "aud/pho/032.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/032.mp3",
+   "sha256": "22a527f2ec963339e2bf8de814e5fd20b3351c80fdd9ba19e1fb46f36e67ee80",
+   "bytes": 1209762
+  },
+  "aud/pho/033.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/033.mp3",
+   "sha256": "e8afedf7977a661621d20ce73d91f1c114b9176855d733e31903e5b68491a857",
+   "bytes": 537454
+  },
+  "aud/pho/034.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/034.mp3",
+   "sha256": "d34aa604f08aac8afb225a6e1b0f2d3f3b586cebdd41fc95f8e6de9f5c68c3de",
+   "bytes": 678118
+  },
+  "aud/pho/035.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/035.mp3",
+   "sha256": "08afb1297ca08a0ab05b3b30718f808bf98fbf4f23aa687c860c56a249848535",
+   "bytes": 583220
+  },
+  "aud/pho/036.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/036.mp3",
+   "sha256": "76ba4a70085fdfb083b101ef5dec7df3a289f42d225356562118fa36e7064d81",
+   "bytes": 757990
+  },
+  "aud/pho/037.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/037.mp3",
+   "sha256": "7246ece1c62327a7f4c4d701d51b49192d730c931dfd0070a217b34969901a7c",
+   "bytes": 466066
+  },
+  "aud/pho/038.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/038.mp3",
+   "sha256": "a044b952aae1007a5c231518ae1ecf58d5cc2d4b3ebc09bd1eb17e4730c70975",
+   "bytes": 449658
+  },
+  "aud/pho/039.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/039.mp3",
+   "sha256": "1e531598021ca227d4c48880e1641f07bfd1cb7be36a32e33bd708dd2e747c18",
+   "bytes": 292028
+  },
+  "aud/pho/040.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/040.mp3",
+   "sha256": "28118a86f5cfbc1e878b5a355e2388c6034a8a064fd858a2e4140e165dd62689",
+   "bytes": 384711
+  },
+  "aud/pho/041.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/041.mp3",
+   "sha256": "c4ebe610194e59f0a7f7bb8136e8c64fa2b9941cadd2a8d55f15dcb542b23159",
+   "bytes": 384794
+  },
+  "aud/pho/042.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/042.mp3",
+   "sha256": "b3a2f18bedaeb1ab03a6a8b90ada6b88f039bb7d3141d29e9e3bf80e234000f8",
+   "bytes": 416852
+  },
+  "aud/pho/043.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/043.mp3",
+   "sha256": "7608ccf6bd46796647d991249c4c1f741420d592561cc7b240d2d2b16d6d36cc",
+   "bytes": 386795
+  },
+  "aud/pho/044.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/044.mp3",
+   "sha256": "358bef0ad12296b6a8ee253e6579adf46e7bf8954ed8a2b9b211765167e0ecd3",
+   "bytes": 263252
+  },
+  "aud/pho/045.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/045.mp3",
+   "sha256": "162517ebd5b1446dfb040c3ee5935201f8401b0b6af779cc19f86469f39d8dde",
+   "bytes": 306740
+  },
+  "aud/pho/046.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/046.mp3",
+   "sha256": "66fc72760484789a81ace5cda24c65c10a520334e2c20bfc1f9504cd59d55922",
+   "bytes": 382969
+  },
+  "aud/pho/047.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/047.mp3",
+   "sha256": "b927d2f5f250f18dba4b7d1959f5e661522ddcbff86af77d42b80c494d047d96",
+   "bytes": 402369
+  },
+  "aud/pho/048.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/048.mp3",
+   "sha256": "eeefcb31748c23ea2b21c506fe7ef5ebd7573c37d23769ae02e68f2bb77f35ad",
+   "bytes": 373099
+  },
+  "aud/pho/049.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/049.mp3",
+   "sha256": "1b9e7ebadcffacf68737bb7a5c5e6170599a14078e3fd220563c7f3937baa7ea",
+   "bytes": 457937
+  },
+  "aud/pho/050.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/050.mp3",
+   "sha256": "88fe3d7f4ac6a315a2e42e967fa29775a92a27f705769838d08a318af6985b0d",
+   "bytes": 752724
+  },
+  "aud/pho/051.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/051.mp3",
+   "sha256": "dc9dbb010f039ef8a592c69511b722fb632e0a58f8026eeb4cc1c9a267896be1",
+   "bytes": 823986
+  },
+  "aud/pho/052.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/052.mp3",
+   "sha256": "81d839ee22338c2d31ccbacda448040e6e5558c91d1883032f44754eba84df59",
+   "bytes": 574213
+  },
+  "aud/pho/053.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/053.mp3",
+   "sha256": "5d9467a04e7b489aecd81d5b033ae192403e97c46462758a87fe75994a5feb76",
+   "bytes": 596072
+  },
+  "aud/pho/056.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/056.mp3",
+   "sha256": "d2ba7966a2e987f1b88374de100accdc6e8698de8f44a1ba44dd91957098f46a",
+   "bytes": 197130
+  },
+  "aud/pho/057.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/057.mp3",
+   "sha256": "82723f04ab5c7a2819e6015c10f0eddec9e8d8668c9a84dffeaa4d86e03f74ab",
+   "bytes": 1464926
+  },
+  "aud/pho/058.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/058.mp3",
+   "sha256": "4c2e963a84d871ec6eae8d75e17f5fc4aceb4e05498bf4151b7ba46b072bc473",
+   "bytes": 515197
+  },
+  "aud/pho/059.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/059.mp3",
+   "sha256": "288099edfc35591f47f341b195a672f484460258019abf26901872c1b979bf67",
+   "bytes": 459483
+  },
+  "aud/pho/060.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/060.mp3",
+   "sha256": "205ddcd4311dd6119cdf666255b222119747e6f32624f44e30d5194d1f7f2fe9",
+   "bytes": 487069
+  },
+  "aud/pho/061.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/061.mp3",
+   "sha256": "1fa81eed409858dcab3a4ec14c736672c103bbbea60d8eef307952df90881061",
+   "bytes": 746935
+  },
+  "aud/pho/062.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/062.mp3",
+   "sha256": "ce8fa3c58841c735868b42687cd52fccffa18f89d73ecaf353cc2fbb4f0be024",
+   "bytes": 955538
+  },
+  "aud/pho/063.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/063.mp3",
+   "sha256": "58de9a5734c06dcc10f5e66d2986c1380be77c9086c63e9239017ddaa0c1870e",
+   "bytes": 292321
+  },
+  "aud/pho/064.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/064.mp3",
+   "sha256": "0917172d24e6422753a61a64e40527d9aaa9a1ba195f315de1bf940502df357e",
+   "bytes": 269834
+  },
+  "aud/pho/065.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/065.mp3",
+   "sha256": "c0e05480cf1abf7ce5a36b7db51729b4e210b52dab284232b675cb336c8039da",
+   "bytes": 237693
+  },
+  "aud/pho/066.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/066.mp3",
+   "sha256": "d55e21c8cc691b72e4e2b7c35b258366373436aa5b80744d06d43d0e64c23899",
+   "bytes": 305654
+  },
+  "aud/pho/067.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/067.mp3",
+   "sha256": "4563075bab960d83f67674e68eccdf2e02d902ec824077ef29b4055055a51fb1",
+   "bytes": 995432
+  },
+  "aud/pho/068.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/068.mp3",
+   "sha256": "54d60cded7ef2e6a68ec099429b5a93e7973dd6094c76b06cf220659a2da9a20",
+   "bytes": 86350
+  },
+  "aud/pho/069.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/069.mp3",
+   "sha256": "0930368a5414c6aea63033409e85988743819c8f22c85fefd856496a17690f25",
+   "bytes": 138115
+  },
+  "aud/pho/070.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/070.mp3",
+   "sha256": "ec96566c0ffdaec75990b26f3e9c7c0f8ea027e05d2bab6ed2eeffc023aa9e4f",
+   "bytes": 173996
+  },
+  "aud/pho/071.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/071.mp3",
+   "sha256": "af1b2e9259c7f2743e4ba1eb3ca68f5872cd627d6466d0aa8aa84b86c77a6259",
+   "bytes": 192658
+  },
+  "aud/pho/072.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/072.mp3",
+   "sha256": "1d7693b272192486f29b2937f75f0ffae0700f203417299eecdb75853b0b3356",
+   "bytes": 123695
+  },
+  "aud/pho/073.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/073.mp3",
+   "sha256": "dffdfc8399ba0c55b8b2c29a537bd7d9d1ae7864036a594a32fe025072975269",
+   "bytes": 86407
+  },
+  "aud/pho/074.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/074.mp3",
+   "sha256": "482994619d9628863745b55c4b55b99d37a2c899200118f5af241544911e8d19",
+   "bytes": 281119
+  },
+  "aud/pho/076.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/076.mp3",
+   "sha256": "180819d38a53ac6529e6dd5b22c9537b5caf21e2cc986a5b70c0797558850547",
+   "bytes": 94575
+  },
+  "aud/pho/077.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/077.mp3",
+   "sha256": "d9636f484961cd9872eac823e8b4b1cdaa3853a91fcf087a44ff239b719d083f",
+   "bytes": 94542
+  },
+  "aud/pho/078.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/078.mp3",
+   "sha256": "dd8f7e44bad5d98f34175a6e4dc52cef2db5f12745b2af5cc9d40d854a97371d",
+   "bytes": 289196
+  },
+  "aud/pho/079.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/079.mp3",
+   "sha256": "38c1712df6b4a549b89d775ec56e29e6161978d09b3227ee823c9cb20b4654a2",
+   "bytes": 1222372
+  },
+  "aud/pho/080.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/080.mp3",
+   "sha256": "42ff029bc6bf8c66673f06e2c48623ea53d91582d2219634989fc2dd2bf856ec",
+   "bytes": 450163
+  },
+  "aud/pho/081.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/081.mp3",
+   "sha256": "9233465c937c9dd19973e18791cfabcac07124fac639a34cfdb579026c1a6693",
+   "bytes": 219972
+  },
+  "aud/pho/082.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/082.mp3",
+   "sha256": "9de29be1fa81a395d7d6edef7bd4759f8538b7bed0da7abc13ea1de7975c32e8",
+   "bytes": 210526
+  },
+  "aud/pho/083.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/pho/083.mp3",
+   "sha256": "ee0478b9e39606e75bf7f11d32928312c3dfd0a98555e55a380a3e40acad82e8",
+   "bytes": 1041366
+  },
+  "listening/01.html": {
+   "url": "https://www.laits.utexas.edu/fi/listening/01/index.html",
+   "sha256": "918b69ad2765574883fc2ee211a83d2ca1f9c160f6ae430513e336d392d08728",
+   "bytes": 24217
+  },
+  "listening/02.html": {
+   "url": "https://www.laits.utexas.edu/fi/listening/02/index.html",
+   "sha256": "51fdd1ec7ee635b27755aafb86c527e5f45608bd781d507aa9231aaead524bf2",
+   "bytes": 23126
+  },
+  "listening/03.html": {
+   "url": "https://www.laits.utexas.edu/fi/listening/03/index.html",
+   "sha256": "49de95f6300b0bae06574df6875b33665c21a5cb10d43c9fa82254f89e216825",
+   "bytes": 23689
+  },
+  "listening/04.html": {
+   "url": "https://www.laits.utexas.edu/fi/listening/04/index.html",
+   "sha256": "42271e640048a036a20282260c3939cda40ba8e5abeaf480b35a1a96d533fd29",
+   "bytes": 20969
+  },
+  "listening/05.html": {
+   "url": "https://www.laits.utexas.edu/fi/listening/05/index.html",
+   "sha256": "ebdb61c6800512584e299b23ef28aedc62adcf0c04a70a4ab46c79d080a6eb57",
+   "bytes": 23737
+  },
+  "listening/06.html": {
+   "url": "https://www.laits.utexas.edu/fi/listening/06/index.html",
+   "sha256": "8df2e6541e5958d6a31c21c25c32657609cbc9e77af7d40d84752a57121c0b0f",
+   "bytes": 22598
+  },
+  "listening/07.html": {
+   "url": "https://www.laits.utexas.edu/fi/listening/07/index.html",
+   "sha256": "94efef6a91af06a14301202714fafb7a9a89dfc2d180c2065bbb4632c9053ffa",
+   "bytes": 21533
+  },
+  "listening/08.html": {
+   "url": "https://www.laits.utexas.edu/fi/listening/08/index.html",
+   "sha256": "3864ea06f73eda6f5167e9ef32d4b0d4bbd794cd5c5c7aa31b4877f5db17e15e",
+   "bytes": 22609
+  },
+  "listening/09.html": {
+   "url": "https://www.laits.utexas.edu/fi/listening/09/index.html",
+   "sha256": "750082ed1dea292b94e488acf8cb0a53ccdbddec26f9b56d6a075b43c1d53954",
+   "bytes": 22675
+  },
+  "listening/10.html": {
+   "url": "https://www.laits.utexas.edu/fi/listening/10/index.html",
+   "sha256": "9f3bcdfaba42dfac7462f9a805381e3c110023dde22e06a9770507a8c9a2b645",
+   "bytes": 23187
+  },
+  "listening/11.html": {
+   "url": "https://www.laits.utexas.edu/fi/listening/11/index.html",
+   "sha256": "ab12073ca78945df12d1cee6784a2a786a993c0d49c8cd54050221cc04ca9874",
+   "bytes": 24290
+  },
+  "listening/12.html": {
+   "url": "https://www.laits.utexas.edu/fi/listening/12/index.html",
+   "sha256": "f1d41abc828c1821aedd9ffa651b5245ea49991a08b79a2c59c8d89884de439e",
+   "bytes": 22611
+  },
+  "listening/13.html": {
+   "url": "https://www.laits.utexas.edu/fi/listening/13/index.html",
+   "sha256": "64f4d2f8a50f9e9bc1d0513e077cee1e4c7b12c127f4df35bf87f132fee375ff",
+   "bytes": 23161
+  },
+  "pho/00.html": {
+   "url": "https://www.laits.utexas.edu/fi/html/pho/00/",
+   "sha256": "7e85ab831e1e998e205f0bf0c8a96b8ad99db9475116dee96fc887a329610728",
+   "bytes": 22480
+  },
+  "pho/01.html": {
+   "url": "https://www.laits.utexas.edu/fi/html/pho/01.html",
+   "sha256": "e1e68759eb2ac44c3ef3c2ea0188826ef616f3b0da07396ae3547fc91fb3b680",
+   "bytes": 25995
+  },
+  "pho/02.html": {
+   "url": "https://www.laits.utexas.edu/fi/html/pho/02.html",
+   "sha256": "443bf4d0efc58175381208297a45d5385f166bae7f150a5e51f7d359848de600",
+   "bytes": 41969
+  },
+  "pho/03.html": {
+   "url": "https://www.laits.utexas.edu/fi/html/pho/03.html",
+   "sha256": "74f1683559dc50a35aeeb706bf8e841cec92f2fc3594aeea114561ce0280bf62",
+   "bytes": 33968
+  },
+  "pho/04.html": {
+   "url": "https://www.laits.utexas.edu/fi/html/pho/04.html",
+   "sha256": "a9c8195831764b6e2c4127247c049614ec2158cb9fd4ffeb0a9d63956a57c0c4",
+   "bytes": 27516
+  },
+  "pho/05.html": {
+   "url": "https://www.laits.utexas.edu/fi/html/pho/05.html",
+   "sha256": "bd74c6dc214717e511e68cad68f1ab167ef2d79b783d10686d9486fbb7646d3b",
+   "bytes": 28031
+  },
+  "pho/06.html": {
+   "url": "https://www.laits.utexas.edu/fi/html/pho/06.html",
+   "sha256": "806dc68dca563e5dd4569257725cab8da4460467682225a7b1f8a68606eb4347",
+   "bytes": 30477
+  },
+  "pho/07.html": {
+   "url": "https://www.laits.utexas.edu/fi/html/pho/07.html",
+   "sha256": "79c45e8b63b636eac0c9385ab14704ef9999578c722c6fe2686d0a705e078d66",
+   "bytes": 27893
+  },
+  "pho/08.html": {
+   "url": "https://www.laits.utexas.edu/fi/html/pho/08.html",
+   "sha256": "a76423bd633431591ab75f73660f4a1c5d34905df27edb84ec5a991390d4a8a7",
+   "bytes": 32831
+  },
+  "pho/09.html": {
+   "url": "https://www.laits.utexas.edu/fi/html/pho/09.html",
+   "sha256": "9b265ea6574f01f462be94750566359b2d7d951faee30e4d5ac3b84148b0c79b",
+   "bytes": 29084
+  },
+  "pho/10.html": {
+   "url": "https://www.laits.utexas.edu/fi/html/pho/10.html",
+   "sha256": "9058ab8d9e9d316d03f949d7deb6aabf3592535e0ef2eeac2d42203baab1cd90",
+   "bytes": 29985
+  },
+  "pho/11.html": {
+   "url": "https://www.laits.utexas.edu/fi/html/pho/11.html",
+   "sha256": "869c28bea8f8f072f282fefcd79d0907d125d56e7e52352224d9d8fa87838c54",
+   "bytes": 27318
+  },
+  "pho/12.html": {
+   "url": "https://www.laits.utexas.edu/fi/html/pho/12.html",
+   "sha256": "3618e7a35397f36381148322eb12ab0372004cae6fd3b190e98e3d5ab3fc0e8c",
+   "bytes": 27715
+  },
+  "pho/13.html": {
+   "url": "https://www.laits.utexas.edu/fi/html/pho/13.html",
+   "sha256": "22be7b14ca306102a89ac17553b2bfd51b06e4a5691b27f53ee9674bb92ea3d2",
+   "bytes": 36102
+  },
+  "tex/adj1.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/adj1.html",
+   "sha256": "ef9a6687362c85224b1d26c99648f438fbbda18d1aececaaa00930eb3eb82006",
+   "bytes": 20088
+  },
+  "tex/adj2.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/adj2.html",
+   "sha256": "d3592ecd502204170734cf1575a6594b870a2e72ee25126a603a808c2e70aaee",
+   "bytes": 34549
+  },
+  "tex/adj3.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/adj3.html",
+   "sha256": "e1a7c02a341b714a2671a7128148e44e6aa91d0025ee0b52efad431609261753",
+   "bytes": 33504
+  },
+  "tex/adj4.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/adj4.html",
+   "sha256": "555ac44386fbfa28f3b73eccf707a4a4b66321e7a2db347939de65b6875e8664",
+   "bytes": 39553
+  },
+  "tex/adj6.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/adj6.html",
+   "sha256": "002138474d97f9070b5b5dbb7895c89cbc04014f7cd97497686d8d97dc30b6d4",
+   "bytes": 32730
+  },
+  "tex/adj8.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/adj8.html",
+   "sha256": "1e7913ba6d06ee5327d76c55375f39b219e3e8e1e50027bdee38787276fa990b",
+   "bytes": 42301
+  },
+  "tex/adv1.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/adv1.html",
+   "sha256": "84ed1bf67850c02129429d11176b9830b9a94d069e3bd11d2fb21f46a5f16b23",
+   "bytes": 20176
+  },
+  "tex/adv2.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/adv2.html",
+   "sha256": "bfdfc208b13408b21a1e3c43b63b6147f3e77dcb6964aa66bd1d7c7424a79124",
+   "bytes": 48778
+  },
+  "tex/adv4.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/adv4.html",
+   "sha256": "8ccb75c1d05f328fb2962254032610c1bac68ea9f4f3dea70bdbe345fbeba193",
+   "bytes": 32491
+  },
+  "tex/adv5.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/adv5.html",
+   "sha256": "f633c5a8c194b6978f21aa5c2496c1ada99672ef140006d393099fc67d4b51d9",
+   "bytes": 26557
+  },
+  "tex/det2.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/det2.html",
+   "sha256": "082315d69f1057f6f78edcddd98905bf4b5db4664f0adae0da6758f233e38393",
+   "bytes": 47139
+  },
+  "tex/det3.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/det3.html",
+   "sha256": "597649a5aee6d04339d6cf91c23edcab2bc102167b0996ce315e3c87a8584ead",
+   "bytes": 27922
+  },
+  "tex/det4.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/det4.html",
+   "sha256": "c61de8a627e8f06c8d78fc9c07f44be2f7aed0010e07c585665393b5303c286d",
+   "bytes": 40371
+  },
+  "tex/det5.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/det5.html",
+   "sha256": "bfd10e92d7932194b0ef3fbe2f8667f1a8f133aaebdda5c3c337e3be0aac5ac3",
+   "bytes": 37503
+  },
+  "tex/det6.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/det6.html",
+   "sha256": "fc63c5130fa7d8a8c8372b2536794d7942c13f5f995d44492d176a0f331a1e0c",
+   "bytes": 32944
+  },
+  "tex/det7.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/det7.html",
+   "sha256": "9533e1104eb0ac6fee00008d9dcb3064f53625d05bf8d50f018e9d3ccff2258e",
+   "bytes": 33104
+  },
+  "tex/det8.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/det8.html",
+   "sha256": "88a0e53f0cf8dd8da23ee28ec7785509f3d34791749b28036c6a60bb4a34d698",
+   "bytes": 36833
+  },
+  "tex/int2.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/int2.html",
+   "sha256": "370806ea6373ca83e5ffb47d9085f36b8bbf25feeaecc6c27bb81d62a26082b9",
+   "bytes": 32645
+  },
+  "tex/int3.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/int3.html",
+   "sha256": "1cd9334b4a8118b05f6f28b80ccd2630c92db61edc7064a89e061c8ee48b7b86",
+   "bytes": 36807
+  },
+  "tex/int4.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/int4.html",
+   "sha256": "0e5e27e55077602592e59a2aabd6040c63db1d41755efe34542acc491d0d3d03",
+   "bytes": 29848
+  },
+  "tex/int5.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/int5.html",
+   "sha256": "5683a0cc14bc6fc4457864c9cbb9ec53f4cdd98f63524e442d1f900db71442ee",
+   "bytes": 33711
+  },
+  "tex/int7.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/int7.html",
+   "sha256": "05d23770bc347cb9fbd9ae648fb01d0e799c4625c136250083ac056663d94bf1",
+   "bytes": 32238
+  },
+  "tex/neg2.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/neg2.html",
+   "sha256": "056391b93d57cfbd5585a40df360700f2a53b07703d2742cccfc0681c3ec13d1",
+   "bytes": 29030
+  },
+  "tex/neg3.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/neg3.html",
+   "sha256": "f2d1f36c61734e3d0c0ca67586cb06f65a4f065f2de465c84b5ecce6a1b65a7b",
+   "bytes": 34635
+  },
+  "tex/neg5.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/neg5.html",
+   "sha256": "69bd92c3e8137d9d2baad89779154700d63ea03185e256c09085573fe3bd7897",
+   "bytes": 29567
+  },
+  "tex/no1.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/no1.html",
+   "sha256": "02d2ea96f68fadb82a3952666a4fc311f0c5359dfc8bfbb0eb0fb258f281c7ef",
+   "bytes": 24231
+  },
+  "tex/no3.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/no3.html",
+   "sha256": "cda373ce49f2164bc7816cf478cd7983dff73faf148c74163b0ad5eb7c6b5137",
+   "bytes": 38263
+  },
+  "tex/no4.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/no4.html",
+   "sha256": "f6b3ea2c99ec4fcae126c1c33e47e8387eed5e4347550f55752ed9ef4c8de658",
+   "bytes": 31074
+  },
+  "tex/pre2.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/pre2.html",
+   "sha256": "1b0350813ab81ac4c3c7dba3c82d0b503ae1e5497330139bf11611b866e86f92",
+   "bytes": 27811
+  },
+  "tex/pre3.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/pre3.html",
+   "sha256": "2f5d688f60c6b90be5c4e7ff79daab5e40ddec4ff68941274d86ebd16763853c",
+   "bytes": 37144
+  },
+  "tex/prep1.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/prep1.html",
+   "sha256": "8424a8759285336a6426ed28b50560d5a78770efba198b2a04ae898911d4aaaa",
+   "bytes": 33153
+  },
+  "tex/pro2.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/pro2.html",
+   "sha256": "1af4542c16d0944ef8d962e57b65d7938bf2fd00fdeba93564f2ca1caab8aebe",
+   "bytes": 36132
+  },
+  "tex/pro3.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/pro3.html",
+   "sha256": "0dd62d00ee6f7ab68ddbaceed99aaf13cb7e806484641a8625946d1515713d7f",
+   "bytes": 34206
+  },
+  "tex/pro4.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/pro4.html",
+   "sha256": "6be8a1a400a79fa10c617178cf79a715442767adc00d3ebfea26d10fbaf75de9",
+   "bytes": 32834
+  },
+  "tex/pro5.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/pro5.html",
+   "sha256": "08201b264c66f070358984c2fe47762efd685c2b5190602a3dc4df60323dde23",
+   "bytes": 39858
+  },
+  "tex/pro6.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/pro6.html",
+   "sha256": "be516ad38bf1c833847ec7252d3eba1b09ed27f3a99904340bdc7fb6b097157f",
+   "bytes": 33155
+  },
+  "tex/pro7.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/pro7.html",
+   "sha256": "d7b0debfac07cfd847afa6de65e718f79786535a0fced152ef8db4c544e8f415",
+   "bytes": 36822
+  },
+  "tex/pro8.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/pro8.html",
+   "sha256": "ae77109281fb1e4ffc54c731a846deab8b3bdbac11c447f8f68a088138e91333",
+   "bytes": 33734
+  },
+  "tex/pror1.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/pror1.html",
+   "sha256": "a79a252c31ae3679425bc9bac58467d17ed4035680d61b7aaa2859d45c592aa2",
+   "bytes": 33133
+  },
+  "tex/tac1.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/tac1.html",
+   "sha256": "3141191488428fca89afc2b9eedf2fa4ab7319774dfc884b66ad82e7c5f58087",
+   "bytes": 51936
+  },
+  "tex/tac3.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/tac3.html",
+   "sha256": "5102bc730bcdef02a8ee474dd24e57e226ce1151090d5d7049c1735485707c2f",
+   "bytes": 40398
+  },
+  "tex/taf1.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/taf1.html",
+   "sha256": "bd14b1acca89b0f7cbfc79e565db8d7b3c4af7f803b27246267dd71a032c96f0",
+   "bytes": 34287
+  },
+  "tex/taf2.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/taf2.html",
+   "sha256": "a0bd4c626bfd72a02f37cd2e5ac9656836bc111ae58066cd913271441bd301d6",
+   "bytes": 35722
+  },
+  "tex/taf3.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/taf3.html",
+   "sha256": "c9e1e15d4e41898503070e32e02f66e1c6ebc923cc38faf50bcd8cbf53480db6",
+   "bytes": 41864
+  },
+  "tex/taf4.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/taf4.html",
+   "sha256": "39c47879d9c21d848897b64ae13f55536c4cb49b489d6563a0a61cddfd0e7957",
+   "bytes": 40761
+  },
+  "tex/tai1.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/tai1.html",
+   "sha256": "1b89445dcb5271cd3c74ecb9d5c765a42fd766705fa747868a3f58cba7133ad2",
+   "bytes": 44252
+  },
+  "tex/tap2.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/tap2.html",
+   "sha256": "d956193144699980a1f5da85c6fd2f709370964c728031afde2b9d1cac14f4b5",
+   "bytes": 44771
+  },
+  "tex/tap3.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/tap3.html",
+   "sha256": "b02f82841b050346df3cb4db89c0330e9023fa3781c5a4c3938a8b5a35f9e608",
+   "bytes": 39928
+  },
+  "tex/tap4.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/tap4.html",
+   "sha256": "9de5810d6c1340f0575f84311e2f67d48d319a132bec067c30ef4047bcc4e401",
+   "bytes": 38297
+  },
+  "tex/tap5.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/tap5.html",
+   "sha256": "86e94b05900a67fe78ec60a4609ee95ee7fb7f9c238029dac66286005a2aa385",
+   "bytes": 38953
+  },
+  "tex/tap6.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/tap6.html",
+   "sha256": "64d78a28245e5249c6bdd8365b171b26b36a0cf47ae442c2b85536a98c309e3e",
+   "bytes": 31451
+  },
+  "tex/tap7.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/tap7.html",
+   "sha256": "10789bcde8dfb3160a28d51042afa799d1ac499bf1e65045d5b102981d0b778c",
+   "bytes": 31607
+  },
+  "tex/tap8.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/tap8.html",
+   "sha256": "76dcddfc673546452ffd13bb083aff598ed2eedcf255bb2dee2bdfce91bb3dc4",
+   "bytes": 36078
+  },
+  "tex/tas1.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/tas1.html",
+   "sha256": "fc4d9fb041f49d66f5914acd7659832fade5ca698af31e79472984cf80144827",
+   "bytes": 43363
+  },
+  "tex/tas2.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/tas2.html",
+   "sha256": "ae38eb073eeb1b94f37e76df35a21561144046e2035bad493afadd5e20ef265f",
+   "bytes": 43762
+  },
+  "tex/tas3a.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/tas3a.html",
+   "sha256": "bc8baa6acb344eea3e9c474babe257eca82ed74d5fb098838276a129a556a11c",
+   "bytes": 32218
+  },
+  "tex/tas3b.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/tas3b.html",
+   "sha256": "1e18fff55750e080f50b12b514636d3d83110f4a8638941d71ad846d1df7ac1a",
+   "bytes": 43697
+  },
+  "tex/tas4.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/tas4.html",
+   "sha256": "d87ffc274d45c2ac216dc10c83b9a64cc80c5d2184e5da6b7ce5de4c44f5512c",
+   "bytes": 42127
+  },
+  "tex/ver1.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/ver1.html",
+   "sha256": "385680ab726574f78c9acafbfb8550214dd161b8329d97c075113ffab1eb1570",
+   "bytes": 55387
+  },
+  "tex/ver2.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/ver2.html",
+   "sha256": "10dcc9ae753311b8b07464529f240ab79c443fd6560a0779fa4c03f17eea010c",
+   "bytes": 52181
+  },
+  "tex/vim1.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/vim1.html",
+   "sha256": "5d0192bd309fe17bd550358492240ff0036b64daaf17277710b5a3df11febc68",
+   "bytes": 39175
+  },
+  "tex/vir1.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/vir1.html",
+   "sha256": "8faf2fc2b6bee3438f45d42525d8f4426e035531ad31c1ed4505f8d0d454b4f5",
+   "bytes": 48118
+  },
+  "tex/vir2.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/vir2.html",
+   "sha256": "d633bd98c3419f4efb054ad3b28a2757e344eb4b29d8a88fad4e588e5690204a",
+   "bytes": 35113
+  },
+  "tex/vir3.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/vir3.html",
+   "sha256": "654379e1cb5506efcceed0a658f0d1391cbf569dca48e5e31bfec370d278f7cb",
+   "bytes": 48581
+  },
+  "tex/virr1.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/virr1.html",
+   "sha256": "4a090cf9cd57bb0816d33c998c13e2fa43ffc2707d25555c6feb8a4392d144a6",
+   "bytes": 38146
+  },
+  "tex/virr10.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/virr10.html",
+   "sha256": "1ba488ae4249612649d3a402789f7b76cdcc0e5db9bda38e06e58a66e45d5cc8",
+   "bytes": 36575
+  },
+  "tex/virr11.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/virr11.html",
+   "sha256": "99d4605dedd224bb3f00e28b95c15120f379430a8c9ad9851432e1418f7cb679",
+   "bytes": 49407
+  },
+  "tex/virr2.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/virr2.html",
+   "sha256": "27a6d9d3f96387772a7cbf0e2f96c106acd992569b6dcfaf55e373874c3ebac7",
+   "bytes": 45541
+  },
+  "tex/virr4.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/virr4.html",
+   "sha256": "40bad4fe4f155a3ae5ef51aeabecc11fea7aaf034635320664d1381f6beb7f27",
+   "bytes": 38425
+  },
+  "tex/virr5.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/virr5.html",
+   "sha256": "27a2a517c32e641b522b82fa4e0f174f6811fc18323c9e1138dd4e9eaddc883b",
+   "bytes": 38479
+  },
+  "tex/virr6.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/virr6.html",
+   "sha256": "ef3fe8b15427d5cfbc8d26f7c25aa550d1041b764f84cc758d9174a21c491957",
+   "bytes": 32597
+  },
+  "tex/virr8.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/virr8.html",
+   "sha256": "8fded1c72b860a108794c1cab8f197803b420cd8e8408b5c129cbcff63ffe829",
+   "bytes": 45639
+  },
+  "tex/virr9.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/virr9.html",
+   "sha256": "70afaf7df570367a06965bb6f3389276a92ba9967d88a2ec24e62f42bc0a379d",
+   "bytes": 29786
+  },
+  "tex/vm1.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/vm1.html",
+   "sha256": "b6a40efb7ff55b435f708b36526e08b758bbf7fdfde5159a652a9db99ed91c70",
+   "bytes": 33328
+  },
+  "tex/vpr1.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/vpr1.html",
+   "sha256": "fd37e27640ba906111f9e491092451ffc42f90c6fb8ac8785b1631e31fff1ceb",
+   "bytes": 39632
+  },
+  "tex/vre1.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/vre1.html",
+   "sha256": "906166761816f7daf98ac7d6eaeef9c687d47af5679c8aba699c84e4b10baad8",
+   "bytes": 47463
+  },
+  "tex/vre2.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/vre2.html",
+   "sha256": "6b35fea4c04dbe4c27a810f20e70188a41ec29715288ca55f05b5caf33d99271",
+   "bytes": 45734
+  },
+  "tex/vre3.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/vre3.html",
+   "sha256": "29f9c6248e4a5a16fed454af0de47344f145360d9f5707615fa8059d5a506a7b",
+   "bytes": 49054
+  },
+  "tex/vre4.html": {
+   "url": "https://www.laits.utexas.edu/tex/gr/vre4.html",
+   "sha256": "7e10586de77e6080d2f4c0a52d20d128a03f8204fafd7be99a32963f1dd4b8b8",
+   "bytes": 46958
+  },
+  "toc/00.html": {
+   "url": "https://www.laits.utexas.edu/fi/toc/00/",
+   "sha256": "58fdde71deac27c94f69cab0098af3ea85ee294e2d95b2d770342b502a4108e6",
+   "bytes": 30130
+  },
+  "toc/01.html": {
+   "url": "https://www.laits.utexas.edu/fi/toc/01/",
+   "sha256": "cc2c758d9e21d8526329adcc0d52d0e2dc67818b2a83fb768687b3f4d071dd06",
+   "bytes": 37651
+  },
+  "toc/02.html": {
+   "url": "https://www.laits.utexas.edu/fi/toc/02/",
+   "sha256": "3fb4fc0bcea7a7ecaee2395adb13317637294e176733e3d10d49b49a83918659",
+   "bytes": 38854
+  },
+  "toc/03.html": {
+   "url": "https://www.laits.utexas.edu/fi/toc/03/",
+   "sha256": "f6ea6dd1ef9c55248fe26603727b328227b2abcc0ab9326693658c1b69cdc3e3",
+   "bytes": 39897
+  },
+  "toc/04.html": {
+   "url": "https://www.laits.utexas.edu/fi/toc/04/",
+   "sha256": "43299141a85fe18c8906758448b525a396d3485086f7c0afe8d4afd98e975dbb",
+   "bytes": 38704
+  },
+  "toc/05.html": {
+   "url": "https://www.laits.utexas.edu/fi/toc/05/",
+   "sha256": "bbea9c28f91efdff9572d0fef38ec15a30158fdf9bf47d0da027ecc972ac163e",
+   "bytes": 40236
+  },
+  "toc/06.html": {
+   "url": "https://www.laits.utexas.edu/fi/toc/06/",
+   "sha256": "e9a10e2eddf840608f8887e65f90fa04ced007c81770bd54be365937fd360f86",
+   "bytes": 36848
+  },
+  "toc/07.html": {
+   "url": "https://www.laits.utexas.edu/fi/toc/07/",
+   "sha256": "a5271feda53a7156cdefde3d1eed1c17fe77b01ca42ed477279cb67db5e2bd2a",
+   "bytes": 38443
+  },
+  "toc/08.html": {
+   "url": "https://www.laits.utexas.edu/fi/toc/08/",
+   "sha256": "e6c56e8e0dd81aad39f17215228cefcc10310891690fd16d21cbe101d2a7f9f0",
+   "bytes": 38737
+  },
+  "toc/09.html": {
+   "url": "https://www.laits.utexas.edu/fi/toc/09/",
+   "sha256": "0498e58d6786cce31c1697314b774f0c2e7baadc04c9e59d071fab4cf6fb0f1e",
+   "bytes": 35659
+  },
+  "toc/10.html": {
+   "url": "https://www.laits.utexas.edu/fi/toc/10/",
+   "sha256": "29320bf3032565d032d28302f2005a31890c3b1e9256ac26615a424d0f3229b4",
+   "bytes": 37920
+  },
+  "toc/11.html": {
+   "url": "https://www.laits.utexas.edu/fi/toc/11/",
+   "sha256": "cca242d16e69df8bc979a692c29b37cf41db0d260783e49f22e9fd04863e0a74",
+   "bytes": 38552
+  },
+  "toc/12.html": {
+   "url": "https://www.laits.utexas.edu/fi/toc/12/",
+   "sha256": "bac14089e61b58af005eb2b61a9275bba8a3e3e1f6c0197928c40fc502c546f1",
+   "bytes": 39858
+  },
+  "toc/13.html": {
+   "url": "https://www.laits.utexas.edu/fi/toc/13/",
+   "sha256": "8ad6fca71c8942228f7eee6db2742446d06de108a2834c4176013c090946de12",
+   "bytes": 36241
+  },
+  "tv/01.html": {
+   "url": "https://fi-quiz.coerll.utexas.edu/quiz/tv/01/",
+   "sha256": "aaebf749b7d33b641d8e1c2b1faee5a2646d974bbd13d820de6c4f73bcc50f27",
+   "bytes": 125838
+  },
+  "tv/02.html": {
+   "url": "https://fi-quiz.coerll.utexas.edu/quiz/tv/02/",
+   "sha256": "8300832490eacc88f9ea92a56b02a537afef71d1b9abc3413606bb69673f8322",
+   "bytes": 136098
+  },
+  "tv/03.html": {
+   "url": "https://fi-quiz.coerll.utexas.edu/quiz/tv/03/",
+   "sha256": "2b16ade53c6df2ff9643bd2c5abde132086de58e00f3cae7a3b6381764c30918",
+   "bytes": 127614
+  },
+  "tv/04.html": {
+   "url": "https://fi-quiz.coerll.utexas.edu/quiz/tv/04/",
+   "sha256": "3e9a6b27023e2c09d180a39be5b1978d5289136eabe643186c0a55ba04b19422",
+   "bytes": 125570
+  },
+  "tv/05.html": {
+   "url": "https://fi-quiz.coerll.utexas.edu/quiz/tv/05/",
+   "sha256": "00b379cfe5f21ef3041f9b38348816b1e64caaa1fe72957db8a42670566f5d89",
+   "bytes": 129446
+  },
+  "tv/06.html": {
+   "url": "https://fi-quiz.coerll.utexas.edu/quiz/tv/06/",
+   "sha256": "297fb9d630fdc60dc65f43ed606a00c7cf7eeb42d972da5ccb50f21e72480a90",
+   "bytes": 121037
+  },
+  "tv/07.html": {
+   "url": "https://fi-quiz.coerll.utexas.edu/quiz/tv/07/",
+   "sha256": "66214418163c00a7ec8be567c23f7aa16e7428cd6ed182b723a47591e6edc74c",
+   "bytes": 127271
+  },
+  "tv/08.html": {
+   "url": "https://fi-quiz.coerll.utexas.edu/quiz/tv/08/",
+   "sha256": "3578b555d4a815a62c169481d717041765a437395ae6efa307020d4d2bbd055f",
+   "bytes": 120961
+  },
+  "tv/09.html": {
+   "url": "https://fi-quiz.coerll.utexas.edu/quiz/tv/09/",
+   "sha256": "9b4264bfe30a743c1f84d4d0a9fc5431fd1c9003ea67d889e4c2fce1a0f79923",
+   "bytes": 125693
+  },
+  "tv/10.html": {
+   "url": "https://fi-quiz.coerll.utexas.edu/quiz/tv/10/",
+   "sha256": "7b0ddbabcbd836c351aff1d465adfceee264a253144018521b31dcfa8204f3c4",
+   "bytes": 116325
+  },
+  "tv/11.html": {
+   "url": "https://fi-quiz.coerll.utexas.edu/quiz/tv/11/",
+   "sha256": "5a45cbd9af8200e147a5d3892991abecd816ca8a6f57109c9336c19bccfca944",
+   "bytes": 124924
+  },
+  "tv/12.html": {
+   "url": "https://fi-quiz.coerll.utexas.edu/quiz/tv/12/",
+   "sha256": "305e9c033921a3f61d908b632f85ceb2912021d328eeae6f7987ae59f34636f4",
+   "bytes": 128335
+  },
+  "tv/13.html": {
+   "url": "https://fi-quiz.coerll.utexas.edu/quiz/tv/13/",
+   "sha256": "d637d1d7c6913a5894ce8640e75584232730b067a5d0252c828ba1b2153fbfcd",
+   "bytes": 111709
+  },
+  "voc/00.html": {
+   "url": "https://www.laits.utexas.edu/fi/voc/00/",
+   "sha256": "932424504c1969549d2fae0fe0950bef9364a1d7f96108fb754e9d2b2fc2af46",
+   "bytes": 28822
+  },
+  "voc/01.html": {
+   "url": "https://www.laits.utexas.edu/fi/voc/01/",
+   "sha256": "c9be3d51f378ad0cfa6455351981f230a52d28b76f5834ed008373e9f21cb462",
+   "bytes": 43588
+  },
+  "voc/02.html": {
+   "url": "https://www.laits.utexas.edu/fi/voc/02/",
+   "sha256": "724e71c31156dc926b9be1013dac0ac845152374ce592a8999f15003f060e37b",
+   "bytes": 49507
+  },
+  "voc/03.html": {
+   "url": "https://www.laits.utexas.edu/fi/voc/03/",
+   "sha256": "0106d6859247b0d034de316a4f1e17c571c7dd3b57d863030fc082f54e2170df",
+   "bytes": 43972
+  },
+  "voc/04.html": {
+   "url": "https://www.laits.utexas.edu/fi/voc/04/",
+   "sha256": "12e6c561eeba2043e9768e016cd1e3207dec0ec162b43781a54db37a9c450cdf",
+   "bytes": 41907
+  },
+  "voc/05.html": {
+   "url": "https://www.laits.utexas.edu/fi/voc/05/",
+   "sha256": "6b4a2ff0068102aef4b4f146750901f0903c3ae757a9398ed09a99e5b49ee6ed",
+   "bytes": 55786
+  },
+  "voc/06.html": {
+   "url": "https://www.laits.utexas.edu/fi/voc/06/",
+   "sha256": "dfe9a0d9388b74e025fc41523ecbe53636399a57e1a27a5a0846db491377add3",
+   "bytes": 44013
+  },
+  "voc/07.html": {
+   "url": "https://www.laits.utexas.edu/fi/voc/07/",
+   "sha256": "247484f843094d038f2ec0638ccf0973340fd64adbc3c5b6089dcb5229317e1c",
+   "bytes": 34090
+  },
+  "voc/08.html": {
+   "url": "https://www.laits.utexas.edu/fi/voc/08/",
+   "sha256": "211f8097b1cc84d5af04b4654db71709dad0ba7ccd31e18d4a9d4e8324c1d161",
+   "bytes": 47377
+  },
+  "voc/09.html": {
+   "url": "https://www.laits.utexas.edu/fi/voc/09/",
+   "sha256": "ed4c3c1de0dec31c88045b9177611d80ecd10607697b197e49372360cfeb97c9",
+   "bytes": 42063
+  },
+  "voc/10.html": {
+   "url": "https://www.laits.utexas.edu/fi/voc/10/",
+   "sha256": "64361f2f3727f5001ec5d950d8fd352f7996926b273eb86860731d42dc82a149",
+   "bytes": 44291
+  },
+  "voc/11.html": {
+   "url": "https://www.laits.utexas.edu/fi/voc/11/",
+   "sha256": "301bb3bce5b6432359c7224bdee0f9fc067026567c62d3c08315aa81a2af0b56",
+   "bytes": 37637
+  },
+  "voc/12.html": {
+   "url": "https://www.laits.utexas.edu/fi/voc/12/",
+   "sha256": "5ab29f704a7dfabc59a8f9932eacbb1e96f9eee2181078209af83d77cb5aea49",
+   "bytes": 36009
+  },
+  "voc/13.html": {
+   "url": "https://www.laits.utexas.edu/fi/voc/13/",
+   "sha256": "b831de3ce9e0da5b3ec49d636aa585ffad26b4defbad7d61b1cc54e93c3374f2",
+   "bytes": 39671
+  }
+ }
+}
