@@ -344,5 +344,104 @@
     }
    ]
   }
+ },
+ "vocabulary_items": {
+  "018": [
+   {
+    "row": "tomber amoureux (de) /amoureuse (de)",
+    "items": [
+     {
+      "prompt": "to fall in love",
+      "answers": [
+       "tomber amoureux",
+       "tomber amoureuse",
+       "tomber amoureux de",
+       "tomber amoureuse de"
+      ]
+     }
+    ]
+   },
+   {
+    "row": "au foot / au tennis / aux cartes",
+    "why": "the list writes these under 'jouer...'",
+    "items": [
+     {
+      "prompt": "to play soccer",
+      "answers": [
+       "jouer au foot"
+      ]
+     },
+     {
+      "prompt": "to play tennis",
+      "answers": [
+       "jouer au tennis"
+      ]
+     },
+     {
+      "prompt": "to play cards",
+      "answers": [
+       "jouer aux cartes"
+      ]
+     }
+    ]
+   },
+   {
+    "row": "de la guitare / du piano",
+    "why": "the list writes these under 'jouer...'",
+    "items": [
+     {
+      "prompt": "to play the guitar",
+      "answers": [
+       "jouer de la guitare"
+      ]
+     },
+     {
+      "prompt": "to play the piano",
+      "answers": [
+       "jouer du piano"
+      ]
+     }
+    ]
+   }
+  ],
+  "019": [
+   {
+    "row": "peu / un peu",
+    "items": [
+     {
+      "prompt": "little",
+      "answers": [
+       "peu"
+      ]
+     },
+     {
+      "prompt": "a little",
+      "answers": [
+       "un peu"
+      ]
+     }
+    ]
+   }
+  ],
+  "020": [
+   {
+    "row": "la Guyane française / guyanais(e)",
+    "items": [
+     {
+      "prompt": "French Guyana",
+      "answers": [
+       "la Guyane française"
+      ]
+     },
+     {
+      "prompt": "Guyanese",
+      "answers": [
+       "guyanais",
+       "guyanaise"
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

@@ -1,0 +1,19 @@
+{
+ "chapter": 0,
+ "vocabulary_items": {
+  "002": [
+   {
+    "row": "les mathématiques/les maths (f)",
+    "items": [
+     {
+      "prompt": "math",
+      "answers": [
+       "les mathématiques",
+       "les maths"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

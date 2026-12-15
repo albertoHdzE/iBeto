@@ -340,5 +340,55 @@
     }
    ]
   }
+ },
+ "vocabulary_items": {
+  "049": [
+   {
+    "row": "lhôtel de ville (m)",
+    "fix": [
+     "l’hôtel de ville (m)",
+     "city hall, mayor’s office"
+    ],
+    "page": 138,
+    "quote": "l’hôtel de ville (m) city hall, mayor’s office",
+    "why": "publisher exception: the site drops the apostrophes; the textbook has them",
+    "items": [
+     {
+      "prompt": "city hall, mayor’s office",
+      "answers": [
+       "l'hôtel de ville"
+      ]
+     }
+    ]
+   }
+  ],
+  "055": [
+   {
+    "row": "il est mort / elle est mort(e)",
+    "why": "with elle the participle agrees: only 'morte'",
+    "items": [
+     {
+      "prompt": "mourir (passé composé)",
+      "answers": [
+       "il est mort",
+       "elle est morte"
+      ]
+     }
+    ]
+   },
+   {
+    "row": "il est né / elle est né(e)",
+    "why": "with elle the participle agrees: only 'née'",
+    "items": [
+     {
+      "prompt": "naître (passé composé)",
+      "answers": [
+       "il est né",
+       "elle est née"
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

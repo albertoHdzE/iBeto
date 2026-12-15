@@ -81,5 +81,107 @@
     }
    ]
   }
+ },
+ "vocabulary_items": {
+  "032": [
+   {
+    "row": "J'ai les cheveux blonds / bruns / châtain (invariable) / roux.",
+    "items": [
+     {
+      "prompt": "I have blond hair.",
+      "answers": [
+       "J'ai les cheveux blonds."
+      ]
+     },
+     {
+      "prompt": "I have brown hair.",
+      "answers": [
+       "J'ai les cheveux bruns."
+      ]
+     },
+     {
+      "prompt": "I have light brown (chestnut) hair.",
+      "answers": [
+       "J'ai les cheveux châtain."
+      ]
+     },
+     {
+      "prompt": "I have red hair.",
+      "answers": [
+       "J'ai les cheveux roux."
+      ]
+     }
+    ]
+   },
+   {
+    "row": "Il a les cheveux longs / courts / bouclés / raides.",
+    "items": [
+     {
+      "prompt": "He has long hair.",
+      "answers": [
+       "Il a les cheveux longs."
+      ]
+     },
+     {
+      "prompt": "He has short hair.",
+      "answers": [
+       "Il a les cheveux courts."
+      ]
+     },
+     {
+      "prompt": "He has curly hair.",
+      "answers": [
+       "Il a les cheveux bouclés."
+      ]
+     },
+     {
+      "prompt": "He has straight hair.",
+      "answers": [
+       "Il a les cheveux raides."
+      ]
+     }
+    ]
+   },
+   {
+    "row": "Il a le visage carré / long / rond.",
+    "items": [
+     {
+      "prompt": "He has a square face.",
+      "answers": [
+       "Il a le visage carré."
+      ]
+     },
+     {
+      "prompt": "He has a long face.",
+      "answers": [
+       "Il a le visage long."
+      ]
+     },
+     {
+      "prompt": "He has a round face.",
+      "answers": [
+       "Il a le visage rond."
+      ]
+     }
+    ]
+   },
+   {
+    "row": "Il a le nez retroussé / pointu.",
+    "items": [
+     {
+      "prompt": "He has a snub nose.",
+      "answers": [
+       "Il a le nez retroussé."
+      ]
+     },
+     {
+      "prompt": "He has a pointed nose.",
+      "answers": [
+       "Il a le nez pointu."
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

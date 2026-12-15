@@ -186,3 +186,49 @@ for a full curriculum: `docs/content/ADD_A_COURSE.md` § Remaining work.
 come from machine transcripts (Whisper). A native French speaker and a Japanese teacher need to review them.
 Known source typo kept as quoted: Tex 07.1 "un cadeauà Tex" (publisher HTML `cadeau&agrave;`). The
 `independent-review` gate (fresh reviewer) has not been run on this branch.
+
+## 2026-12-15 — checkpoint 6: follow-up brief (`french_beta_completion_followup.md`), batch B1 in progress
+
+Baseline `cc94c82` (build 4). Scope: the committed brief. Work items: B1 build-4 defects · B2 stable progress ·
+B3 inventory reconciliation · B4 missing rows · B5 coverage tests · B6 release, devices, review, iPhone build 5.
+
+**Reproduced on the shipped build-4 packs** (`mobile/__tests__/answerRegressions.test.ts` +
+`fixtures/answer_regressions.json`, learner answers with intended verdicts, run through `course.checkItem`; build-4
+verdicts recorded in `docs/research/data/fr_beta5/regressions_build4.json`): 60 of 71 cases failed, e.g.
+`les mathématiques` → wrong, `une fonctionnaire` → wrong (practice and ch12 quiz), `elle est mort` → **right**
+(wrong French accepted), `私は田中です。` → right for "Write in hiragana"; paired prompts ("on your right/left",
+"half-time/full-time position", "retired man/woman") did not exist.
+
+**Done in this batch (not yet in the shipped packs):**
+- `francais_interactif.py`: `accepted_forms`/`row_items` replace the old slash rule: parallel forms/glosses become one
+  item each; bracketed endings give both forms (`algérien(ne)`); restating brackets are alternatives; short
+  complements optional; `+ infinitif` asks for the expression; footnote rows give no item; holiday rows accept the
+  name with or without the date; in-word slashes only for a whitelisted word pair (`IN_WORD_PAIRS`); anything the
+  rules cannot read raises and needs a curated entry. 19 curated rows in `data/fi_course/chNN.json`
+  `vocabulary_items` (ch00.json is new), incl. three publisher exceptions fixed from the textbook and quote-checked:
+  ch05 *apprendre* rows have swapped glosses on the site (textbook p. 112), ch06 `lhôtel de ville` (p. 138).
+- Japanese: "Write in hiragana" no longer accepts the kanji form (reference shows it); `quizCheckJapanese` gives
+  `script` for kanji where kana is asked.
+- With a fresh build (`$CLAUDE_JOB_DIR/tmp/b5`, PACKS_DIR=...) 64/72 cases pass; the 8 left are the phonetics tasks.
+
+**Next (B1 rest), in order:**
+1. Phonetics: replace `phonetics()` with the event parser prototyped in the job dir (HTMLParser: AUDIO/ROW/TEXT/
+   HEAD events; skip `<script>` = the nine `var myPlayer = videojs(...)` prompts in ch07/ch09; a clip = rows after
+   its audio, cue = the rule text before it). Pin the publisher answer pages `pho/01|08|11|13_lprof_ans.html`
+   (`https://www.laits.utexas.edu/fi/html/pho/NN_lprof_ans.html`, CC BY 3.0 footer) and `aud/pho/075.mp3`
+   (publisher exception: pho/12 links 074 twice; 075 = "Un client honnête.", checked with Whisper large-v3).
+   Curated tasks: `fi-01-pho-accents` (exact, key 01_lprof_ans), `fi-08-pho-lprof` (choice [e]/[ɛ] etc., 18 words in 3
+   recordings 046-048, key from 08_lprof_ans, word in the first or second column: 1 café [e], 2 chaise [ɛ], 3 buffet [e],
+   4 cuisinière [ɛ], 5 pièce [ɛ], 6 rez-de-chaussée [e], 7 banlieue [ø], 8 ordinateur [œ], 9 traiteur [œ], 10 deux [ø],
+   11 immeuble [œ], 12 fleuve [œ], 13 hôtel [o], 14 bureau [o], 15 école [ɔ], 16 métro [o], 17 téléphone [ɔ], 18 propre [ɔ]), `fi-10-pho-lprof` (choose the word with the nasal
+   vowel, 10 pairs on pho/10 itself), `fi-11-pho-lprof` (self, reference = deleted e in brackets from 11_lprof_ans),
+   `fi-13-pho-groupes` (self, reference with slashes from 13_lprof_ans). Ledger rows for these tasks.
+2. Quiz items answerable alone: prefix each quiz item with its set's instruction; fill sibling blanks ("…") with
+   their keys in the quiz (ch13 item 7 needs "SI + IMPARFAIT → CONDITIONNEL").
+3. Instruction corrections recorded as adaptations: cid-18 "definite" → "indefinite" (un/une/des), cid-15 "0R".
+4. Credits: split source `fi` into textbook / site / Testez-vous rows; the two CC BY 3.0 sets (cid-2328, cid-70)
+   get their own source row; `changes` text generated from what the pack actually adapts (no "pair and class
+   tasks rewritten" while none are).
+5. Rebuild shipped packs (`python -m ibeto.packs.bundled`), update recipe hashes, full checks, commit B1.
+Then B2 (progress keyed by step id, not ord: `normalizeProgress` drops non-numeric keys today; add a
+`step_legacy` map from build-4 ords) before any new step is inserted (B4).

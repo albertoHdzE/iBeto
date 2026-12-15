@@ -278,5 +278,60 @@
     }
    ]
   }
+ },
+ "vocabulary_items": {
+  "073": [
+   {
+    "row": "avec / sans sous-titres",
+    "items": [
+     {
+      "prompt": "with subtitles",
+      "answers": [
+       "avec sous-titres"
+      ]
+     },
+     {
+      "prompt": "without subtitles",
+      "answers": [
+       "sans sous-titres"
+      ]
+     }
+    ]
+   }
+  ],
+  "078": [
+   {
+    "row": "Je vous le / la passe.",
+    "items": [
+     {
+      "prompt": "I'm putting you through to him. (I'm connecting you to him.)",
+      "answers": [
+       "Je vous le passe."
+      ]
+     },
+     {
+      "prompt": "I'm putting you through to her. (I'm connecting you to her.)",
+      "answers": [
+       "Je vous la passe."
+      ]
+     }
+    ]
+   }
+  ],
+  "080": [
+   {
+    "row": "surfer / aller (sur internet)",
+    "items": [
+     {
+      "prompt": "to surf (the web)",
+      "answers": [
+       "surfer",
+       "surfer sur internet",
+       "aller sur internet"
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

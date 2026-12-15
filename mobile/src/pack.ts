@@ -1215,8 +1215,8 @@ export function quizCheckFrench(targets: string[], answer: string): FrenchQuizVe
   return 'wrong';
 }
 
-/** Japanese verdicts: `script` = the answer is in another script than asked (katakana or romaji for hiragana, kana
- * for romaji); `small` = only a small/large kana differs (っ/つ, ゃ/や); `voicing` = only a voicing mark differs
+/** Japanese verdicts: `script` = the answer is in another script than asked (katakana, romaji or kanji for hiragana,
+ * kana for romaji); `small` = only a small/large kana differs (っ/つ, ゃ/や); `voicing` = only a voicing mark differs
  * (か/が, は/ぱ). Neither is accepted: they change the word. */
 export type JapaneseQuizVerdict = 'right' | 'script' | 'small' | 'voicing' | 'wrong';
 
@@ -1232,6 +1232,7 @@ const unSmall = (x: string) => x.replace(/[ぁぃぅぇぉっゃゅょゎ]/gu, c
 const unVoice = (x: string) => x.normalize('NFD').replace(/[゙゚]/gu, '').normalize('NFC');
 const isLatin = (x: string) => /^[\p{Script=Latin}\d\s'.,!?-]+$/u.test(x);
 const hasKana = (x: string) => /[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(x);
+const hasHan = (x: string) => /\p{Script=Han}/u.test(x);
 
 /** Check a Japanese answer against the item's accepted forms (each written out in the pack, e.g. both "tookyoo"
  * and "tōkyō"). */
@@ -1244,7 +1245,11 @@ export function quizCheckJapanese(targets: string[], answer: string): JapaneseQu
   if (ts.includes(a)) {
     return 'right';
   }
-  if (ts.some(t => KATA_HIRA(t) === KATA_HIRA(a)) || ts.every(t => isLatin(t) !== isLatin(a) && (hasKana(t) || hasKana(a)))) {
+  if (
+    ts.some(t => KATA_HIRA(t) === KATA_HIRA(a)) ||
+    ts.every(t => isLatin(t) !== isLatin(a) && (hasKana(t) || hasKana(a))) ||
+    (hasHan(a) && !ts.some(hasHan)) // kanji where the item asks for kana
+  ) {
     return 'script';
   }
   if (ts.some(t => unSmall(t) === unSmall(a))) {

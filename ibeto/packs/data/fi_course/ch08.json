@@ -262,5 +262,26 @@
     }
    ]
   }
+ },
+ "vocabulary_items": {
+  "062": [
+   {
+    "row": "un lecteur DVD / MP3",
+    "items": [
+     {
+      "prompt": "DVD player",
+      "answers": [
+       "un lecteur DVD"
+      ]
+     },
+     {
+      "prompt": "MP3 player",
+      "answers": [
+       "un lecteur MP3"
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

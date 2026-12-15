@@ -375,5 +375,59 @@
     }
    ]
   }
+ },
+ "vocabulary_items": {
+  "037": [
+   {
+    "row": "une/de la laitue",
+    "items": [
+     {
+      "prompt": "lettuce",
+      "answers": [
+       "une laitue",
+       "de la laitue"
+      ]
+     }
+    ]
+   }
+  ],
+  "048": [
+   {
+    "row": "(apprendre à quelqu'un)",
+    "fix": [
+     "(apprendre à quelqu’un)",
+     "(to teach someone)"
+    ],
+    "page": 112,
+    "quote": "(apprendre à quelqu’un) (to teach someone)",
+    "why": "publisher exception: the site's list swaps the glosses of these two rows; the textbook has them right",
+    "items": [
+     {
+      "prompt": "to teach someone",
+      "answers": [
+       "apprendre à quelqu'un"
+      ]
+     }
+    ]
+   },
+   {
+    "row": "apprendre",
+    "fix": [
+     "apprendre",
+     "to learn"
+    ],
+    "page": 112,
+    "quote": "apprendre to learn",
+    "why": "publisher exception: glosses swapped on the site",
+    "items": [
+     {
+      "prompt": "to learn",
+      "answers": [
+       "apprendre"
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

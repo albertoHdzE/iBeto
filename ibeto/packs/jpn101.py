@@ -156,9 +156,11 @@ class Starter(LessonPath):
         for s in cur["sentences"]:
             self.quoted("worksheets", s["page"], s["kana"], "sentence")
             self.quoted("worksheets", s["page"], s.get("quote", s["romaji"]), "sentence")
-            answers = [s["kana"].replace(" ", "")] + ([s["kanji"]] if s.get("kanji") else [])
-            items.append({"prompt": f"Write in hiragana: {s['romaji']} ({s['english']})", "answers": answers,
-                          "reference": s["kana"]})
+            # hiragana only: the kanji form is the reading item's prompt, never an accepted answer here (the
+            # build-4 pack accepted 私は田中です。 for "Write in hiragana"; the checker now says 'script')
+            ref = s["kana"] + (f" (with kanji: {s['kanji']})" if s.get("kanji") else "")
+            items.append({"prompt": f"Write in hiragana: {s['romaji']} ({s['english']})",
+                          "answers": [s["kana"].replace(" ", "")], "reference": ref})
             if s.get("kanji"):  # kanji with its reading (worksheets p. 9 gives both forms of the sentence)
                 items.append({"prompt": f"Read the kanji: {s['kanji']} Type the sentence in hiragana.",
                               "answers": [s["kana"].replace(" ", "")], "reference": f"{s['kana']} ({s['romaji']})"})

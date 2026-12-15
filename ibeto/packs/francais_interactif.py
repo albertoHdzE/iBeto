@@ -207,18 +207,116 @@ def vocabulary(raw: Path, chapter: int) -> list[dict]:
     return out
 
 
-ALT = re.compile(r"\s+/\s+")
+ALT = re.compile(r"\s+/\s+")  # "A / B"; "A/B" with one-sided spacing is an in-word slash (_in_word)
+# notes that are not part of an answer: gender/number marks, [slang], a footnote star
+NOTE_MARK = re.compile(r"\s*\((?:f|m|f pl|m pl|pl|invariable)\)|\s*\[[^\]]*\]|\s+\*$")
+# a bracketed ending: "algérien(ne)", "africain (e)", "Prénom(s)": the form with and without it
+SUFFIX = re.compile(r"(?<=\w)\s?\((e|ne|le|se|s|es|x)\)")
+DATE = r"le (?:premier|1er|\d+) \w+"
+IN_WORD = re.compile(r"(?<=\S)\s?/(?=\S)|(?<=\S)/\s?(?=\S)")  # "il/elle", "un/une", "right/left"
+
+
+def _brackets(form: str) -> list[str]:
+    """The answers one written form stands for. A bracketed ending gives both forms; a bracket that restates the
+    form ("du vin blanc (du blanc)", "Comment tu t'appelles? (Comment t'appelles-tu?)") is an alternative; a short
+    complement ("un tableau (noir)", "à côté (de)") is optional; a longer bracket is a note ("une école (6 ans à 11
+    ans)", "une quiche (lorraine, au saumon, etc.)")."""
+    form = NOTE_MARK.sub("", form).strip()
+    m = SUFFIX.search(form)
+    if m:
+        return [*_brackets(form[:m.start()] + form[m.end():]), *_brackets(form[:m.start()] + m.group(1) + form[m.end():])]
+    m = re.search(r"\s*\(([^()]*)\)", form)
+    if not m:
+        return [form] if form else []
+    inner, bare = m.group(1).strip(), " ".join((form[:m.start()] + " " + form[m.end():]).split())
+    bare = re.sub(r"\s+([?!.])", r"\1", bare)
+    if not bare:  # the whole row is bracketed: a proverb or an example ("(Qui cherche, trouve!)")
+        return _brackets(inner)
+    shared = {w for w in re.findall(r"\w{4,}", inner.lower())} & {w for w in re.findall(r"\w{4,}", bare.lower())}
+    if inner.split()[0].lower() == bare.split()[0].lower() or shared:
+        return [*_brackets(bare), *_brackets(inner)]
+    if len(inner.split()) <= 3 and not re.search(r"[,\d?]|etc", inner) and not any(w[0].isupper() for w in inner.split()):
+        full = " ".join((form[:m.start()] + " " + inner + " " + form[m.end():]).split())
+        return [*_brackets(bare), *_brackets(re.sub(r"\s+([?!.])", r"\1", full))]
+    return _brackets(bare)
+
+
+# word pairs a slash may join inside a phrase ("il/elle", "un/une", "his/her"); any other in-word slash ("une/de
+# la laitue", "à mi-temps/à plein temps") is ambiguous and needs a curated entry in data/fi_course/chNN.json
+IN_WORD_PAIRS = {("il", "elle"), ("ils", "elles"), ("un", "une"), ("le", "la"), ("his", "her"), ("he", "she"),
+                 ("man", "woman"), ("right", "left"), ("droite", "gauche"), ("well", "poorly")}
+
+
+def _in_word(form: str) -> list[str]:
+    """'Comment s'appelle-t-il/elle?' -> both sentences: a slash inside a phrase joins two single words (split at
+    spaces, hyphens and apostrophes) of a known pair (IN_WORD_PAIRS)."""
+    form = re.sub(r"(?<=\w)/ (?=\w)", "/", form)  # "un/ une comptable"
+    m = IN_WORD.search(form)
+    if not m:
+        return [form]
+    left = re.search(r"[^\s'’/-]+$", form[:m.start()])
+    right = re.match(r"[^\s'’/?!.,;:()-]+", form[m.end():])
+    if not left or not right or (left.group(0).lower(), right.group(0).lower()) not in IN_WORD_PAIRS:
+        raise ValueError(f"in-word slash needs a curated entry: {form!r}")
+    head, tail = form[:left.start()], form[m.end() + right.end():]
+    if IN_WORD.search(tail):
+        raise ValueError(f"in-word slash needs a curated entry: {form!r}")
+    return [head + left.group(0) + tail, head + right.group(0) + tail]
 
 
 def accepted_forms(target: str) -> list[str] | None:
     """The answers a vocabulary row accepts, or None if it is a cue rather than a complete form (an ellipsis to
-    complete, a slot such as 'quelqu'un'). 'A / B' accepts either; a bracketed note ('(f)', '(m pl)') is not
-    part of the answer."""
+    complete, a slot such as 'quelqu'un'). 'A / B' accepts either; see _brackets and _in_word for the rest."""
     if any(m in target for m in ("...", "…", "_")):
         return None
-    base = re.sub(r"\s*\([^)]*\)", "", target).strip()
-    forms = [f.strip() for f in ALT.split(base) if f.strip()]
-    return forms or None
+    out: list[str] = []
+    for alt in ALT.split(target.strip().rstrip("/").strip()):
+        for f in _brackets(alt):
+            for g in _in_word(f):
+                if re.search(r"\betc\b", g):  # an open list ("avoir mal à la tête, au dos, etc"): a cue
+                    return None
+                if g and g not in out:
+                    out.append(g)
+    return out or None
+
+
+def row_items(target: str, gloss: str) -> list[dict]:
+    """The practice items for one vocabulary row (prompt = the English, answers = the accepted French). A row that
+    pairs several forms with as many glosses ("le printemps / au printemps" = "spring / in the spring", "sur votre
+    droite/gauche" = "on your right/left") gives one item per pair; otherwise one item accepts every form. A pattern
+    to complete is self-assessed; a row ending "+ infinitif" asks for the expression; a footnote gives no item."""
+    target, gloss = target.strip(), re.sub(r"\s+\*$", "", gloss.strip())
+    if target.startswith("*"):
+        return []
+    if m := re.fullmatch(r"(.+?)\s*\+\s*infinitif", target):
+        return [{"prompt": gloss, "answers": [m.group(1)], "reference": target}]
+    if m := re.fullmatch(rf"(.+?), ({DATE})|({DATE}), (.+)", NOTE_MARK.sub("", target)):  # a holiday and its date
+        name = m.group(1) or m.group(4)
+        return [{"prompt": gloss, "answers": [*accepted_forms(name), NOTE_MARK.sub("", target)], "reference": target}]
+    forms = accepted_forms(target)
+    if forms is None:
+        return [{"prompt": gloss, "grading": "self", "reference": target,
+                 "cues": "Complete the pattern about yourself, then compare."}]
+    t_alts = [a for a in ALT.split(target.rstrip("/").strip()) if a]
+    words = [len(NOTE_MARK.sub("", a).split()) for a in t_alts]
+    if len(t_alts) > 1 and (
+            (words[0] >= 3 and max(words[1:]) == 1)  # "un lecteur DVD / MP3": the pieces share a head
+            or (words[0] == 1 and words[-1] >= 2 and "'" not in t_alts[0])  # "avec / sans sous-titres": a tail
+            or any(re.search(r"\b(le|la|les|un|une|des|de|du|à|au|aux|en)$", a) for a in t_alts[:-1])):
+        raise ValueError(f"the forms share words; needs a curated entry: {target!r}")
+    g_alts = [a for a in ALT.split(gloss.rstrip("/").strip()) if a]
+    try:
+        if len(t_alts) == 1 and IN_WORD.search(NOTE_MARK.sub("", target)):
+            t_alts = _in_word(NOTE_MARK.sub("", target))
+        if len(g_alts) == 1 and IN_WORD.search(gloss):
+            g_alts = _in_word(gloss)
+    except ValueError:
+        pass
+    if 1 < len(t_alts) != len(g_alts) > 1:
+        raise ValueError(f"forms and glosses do not pair up; needs a curated entry: {target!r} = {gloss!r}")
+    if 1 < len(t_alts) == len(g_alts) and len(set(g_alts)) == len(g_alts):
+        return [{"prompt": g, "answers": accepted_forms(t) or [], "reference": t} for t, g in zip(t_alts, g_alts)]
+    return [{"prompt": gloss, "answers": forms, "reference": target}]
 
 
 def tex_page(raw: Path, slug: str) -> dict:
@@ -452,23 +550,35 @@ class Course(LessonPath):
                 self.quoted(spec["page"], f"{number} {target}", f"ch{n:02} vocabulary {anchor}")
             vocab.append({"anchor": anchor, "topic": spec["topic"], "gloss_topic": spec["gloss_topic"], "audio": None,
                           "rows": [tuple(r) for r in spec["rows"]]})
+        # rows whose accepted forms the rules cannot read (shared words, ambiguous slashes, publisher typos), keyed
+        # by the row as the site writes it; a "fix" replaces the listed row, quoted from the textbook page
+        fixes = {(a, f["row"]): f for a, lst in cur.get("vocabulary_items", {}).items() for f in lst}
+        used = set()
         ord_ = 0
         for sec in vocab:
-            for target, gloss in sec["rows"]:
+            for i, (target, gloss) in enumerate(sec["rows"]):
+                if f := fixes.get((sec["anchor"], target)):
+                    used.add((sec["anchor"], target))
+                    if "fix" in f:
+                        self.quoted(f["page"], f["quote"], f"ch{n:02} vocabulary fix {target!r}")
+                        sec["rows"][i] = target, gloss = tuple(f["fix"])
                 self.con.execute("INSERT INTO unit_vocab VALUES (?,?,?,?,?,NULL,'fi')",
                                  (unit, ord_, sec["topic"], target, gloss))
                 ord_ += 1
+        if set(fixes) - used:
+            raise ValueError(f"ch{n:02}: curated vocabulary rows not on the page: {sorted(set(fixes) - used)}")
+        by_fixed = {tuple(f.get("fix", (f["row"],))): f for f in fixes.values()}
         for sec in vocab:
             by_gloss: dict[str, dict] = {}
             for target, gloss in sec["rows"]:
-                forms = accepted_forms(target)
-                if forms is None:  # a pattern to complete ("Je m'appelle ..."): open, self-assessed
-                    by_gloss.setdefault(gloss, {"prompt": gloss, "grading": "self", "reference": target,
-                                                "cues": "Complete the pattern about yourself, then compare."})
-                    continue
-                it = by_gloss.setdefault(gloss, {"prompt": gloss, "answers": [], "reference": target})
-                if "answers" in it:
-                    it["answers"] += [f for f in forms if f not in it["answers"]]
+                f = next((v for k, v in by_fixed.items() if k[0] == target), None)
+                for it in (f["items"] if f else row_items(target, gloss)):
+                    prev = by_gloss.get(it["prompt"])
+                    if prev and prev.get("answers") and it.get("answers"):  # same English, another French form
+                        prev["answers"] += [a for a in it["answers"] if a not in prev["answers"]]
+                        prev["reference"] = f"{prev.get('reference') or ''} / {it.get('reference') or target}"
+                    elif not prev:
+                        by_gloss[it["prompt"]] = {"reference": target, **it}
             items = list(by_gloss.values())
             if items:
                 self.activity(f"fi-{n:02}-v{sec['anchor']}", unit, "vocabulary",

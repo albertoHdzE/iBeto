@@ -1,0 +1,570 @@
+[
+ {
+  "pack": "fr",
+  "activity": "fi-00-v002",
+  "prompt": "math",
+  "answer": "les mathématiques",
+  "verdict": "right",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-00-v002",
+  "prompt": "math",
+  "answer": "les maths",
+  "verdict": "right",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-00-v002",
+  "prompt": "math",
+  "answer": "les mathematiques",
+  "verdict": "accent",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-00-v002",
+  "prompt": "math",
+  "answer": "la math",
+  "verdict": "wrong",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-12-v093",
+  "prompt": "civil servant, government worker",
+  "answer": "un fonctionnaire",
+  "verdict": "right",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-12-v093",
+  "prompt": "civil servant, government worker",
+  "answer": "une fonctionnaire",
+  "verdict": "right",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-12-v093",
+  "prompt": "civil servant, government worker",
+  "answer": "un fonctionaire",
+  "verdict": "wrong",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-12-v093",
+  "prompt": "civil servant, government worker",
+  "answer": "fonctionnaire",
+  "verdict": "wrong",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-12-quiz",
+  "prompt_end": "civil servant, government worker",
+  "answer": "une fonctionnaire",
+  "verdict": "right",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-12-quiz",
+  "prompt_end": "civil servant, government worker",
+  "answer": "un fonctionnaire",
+  "verdict": "right",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-12-v093",
+  "prompt": "accountant",
+  "answer": "une comptable",
+  "verdict": "right",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-12-v093",
+  "prompt": "accountant",
+  "answer": "un comptable",
+  "verdict": "right",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-12-v093",
+  "prompt": "secretary",
+  "answer": "une secretaire",
+  "verdict": "accent",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-02-v013",
+  "prompt": "child",
+  "answer": "une enfant",
+  "verdict": "right",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-02-v013",
+  "prompt": "child",
+  "answer": "un enfant",
+  "verdict": "right",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-02-v014",
+  "prompt": "friend",
+  "answer": "une camarade",
+  "verdict": "right",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-05-v037",
+  "prompt": "lettuce",
+  "answer": "de la laitue",
+  "verdict": "right",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-05-v037",
+  "prompt": "lettuce",
+  "answer": "une laitue",
+  "verdict": "right",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-05-v037",
+  "prompt": "lettuce",
+  "answer": "une de la laitue",
+  "verdict": "wrong",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-06-v051",
+  "prompt": "on your right",
+  "answer": "sur votre droite",
+  "verdict": "right",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-06-v051",
+  "prompt": "on your right",
+  "answer": "sur votre gauche",
+  "verdict": "wrong",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-06-v051",
+  "prompt": "on your left",
+  "answer": "sur votre gauche",
+  "verdict": "right",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-12-v092",
+  "prompt": "half-time position",
+  "answer": "un poste à mi-temps",
+  "verdict": "right",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-12-v092",
+  "prompt": "full-time position",
+  "answer": "un poste à plein temps",
+  "verdict": "right",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-12-v092",
+  "prompt": "full-time position",
+  "answer": "un poste à mi-temps",
+  "verdict": "wrong",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-01-v006",
+  "prompt": "What's his/her name?",
+  "answer": "Comment s'appelle-t-elle?",
+  "verdict": "right",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-01-v006",
+  "prompt": "What's his/her name?",
+  "answer": "Comment s'appelle-t-il ?",
+  "verdict": "right",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-01-v006",
+  "prompt": "What do they do?",
+  "answer": "Qu'est-ce qu'elles font?",
+  "verdict": "right",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-01-v006",
+  "prompt": "What do they do?",
+  "answer": "Qu'est-ce qu'elle fait?",
+  "verdict": "wrong",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-01-v006",
+  "prompt": "retired man",
+  "answer": "retraité",
+  "verdict": "right",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-01-v006",
+  "prompt": "retired woman",
+  "answer": "retraitée",
+  "verdict": "right",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-01-v006",
+  "prompt": "retired woman",
+  "answer": "retraite",
+  "verdict": "accent",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-02-v018",
+  "prompt": "to fall in love",
+  "answer": "tomber amoureuse",
+  "verdict": "right",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-02-v018",
+  "prompt": "to fall in love",
+  "answer": "tomber amoureux de",
+  "verdict": "right",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-02-v018",
+  "prompt": "classical music",
+  "answer": "la musique classique",
+  "verdict": "right",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-02-v018",
+  "prompt": "classical music",
+  "answer": "le jazz",
+  "verdict": "wrong",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-02-v018",
+  "prompt": "to play soccer",
+  "answer": "jouer au foot",
+  "verdict": "right",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-02-v018",
+  "prompt": "to play the piano",
+  "answer": "jouer du piano",
+  "verdict": "right",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-02-v018",
+  "prompt": "to play the piano",
+  "answer": "jouer de la guitare",
+  "verdict": "wrong",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-02-v020",
+  "prompt": "Algerian",
+  "answer": "algérienne",
+  "verdict": "right",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-02-v020",
+  "prompt": "Algerian",
+  "answer": "algérien",
+  "verdict": "right",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-02-v020",
+  "prompt": "Algeria",
+  "answer": "l'Algérie",
+  "verdict": "right",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-02-v020",
+  "prompt": "Algeria",
+  "answer": "algérien",
+  "verdict": "wrong",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-04-v032",
+  "prompt": "He has a round face.",
+  "answer": "Il a le visage rond.",
+  "verdict": "right",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-04-v032",
+  "prompt": "He has a round face.",
+  "answer": "Il a le visage carré.",
+  "verdict": "wrong",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-06-v055",
+  "prompt": "mourir (passé composé)",
+  "answer": "elle est morte",
+  "verdict": "right",
+  "got": "wrong"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-06-v055",
+  "prompt": "mourir (passé composé)",
+  "answer": "elle est mort",
+  "verdict": "wrong",
+  "got": "right"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-08-v062",
+  "prompt": "MP3 player",
+  "answer": "un lecteur MP3",
+  "verdict": "right",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-08-v062",
+  "prompt": "MP3 player",
+  "answer": "MP3",
+  "verdict": "wrong",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-09-v078",
+  "prompt_end": "I'm putting you through to her.",
+  "answer": "Je vous la passe.",
+  "verdict": "right",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-09-v078",
+  "prompt_end": "I'm putting you through to her.",
+  "answer": "Je vous le passe.",
+  "verdict": "wrong",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-10-v082",
+  "prompt": "to go jogging",
+  "answer": "faire du jogging",
+  "verdict": "right",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-10-v082",
+  "prompt": "to go jogging",
+  "answer": "le jogging",
+  "verdict": "wrong",
+  "got": "0 items with that prompt"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-13-quiz",
+  "prompt_end": "Si nous avons les moyens, nous ferons un don. ____",
+  "answer": "Si nous avions les moyens, nous ferions un don.",
+  "verdict": "right",
+  "got": "right"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-01-pho-accents",
+  "prompt": "Vous etes d'ou?",
+  "answer": "Vous êtes d'où?",
+  "verdict": "right",
+  "got": "no such activity"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-01-pho-accents",
+  "prompt": "Vous etes d'ou?",
+  "answer": "Vous etes d'ou?",
+  "verdict": "accent",
+  "got": "no such activity"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-01-pho-accents",
+  "prompt": "Ca va?",
+  "answer": "Ça va?",
+  "verdict": "right",
+  "got": "no such activity"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-08-pho-lprof",
+  "prompt": "Word 1",
+  "answer": "[e]",
+  "verdict": "right",
+  "got": "no such activity"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-08-pho-lprof",
+  "prompt": "Word 2",
+  "answer": "[e]",
+  "verdict": "wrong",
+  "got": "no such activity"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-08-pho-lprof",
+  "prompt": "Word 18",
+  "answer": "[ɔ]",
+  "verdict": "right",
+  "got": "no such activity"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-10-pho-lprof",
+  "prompt": "Pair 1",
+  "answer": "main",
+  "verdict": "right",
+  "got": "no such activity"
+ },
+ {
+  "pack": "fr",
+  "activity": "fi-10-pho-lprof",
+  "prompt": "Pair 1",
+  "answer": "ma",
+  "verdict": "wrong",
+  "got": "no such activity"
+ },
+ {
+  "pack": "ja",
+  "activity": "jpn-01-sentences",
+  "prompt": "Write in hiragana: Watashi wa Tanaka des. (I am Tanaka.)",
+  "answer": "私は田中です。",
+  "verdict": "script",
+  "got": "right"
+ },
+ {
+  "pack": "ja",
+  "activity": "jpn-01-sentences",
+  "prompt": "Write in hiragana: Watashi wa Tanaka des. (I am Tanaka.)",
+  "answer": "わたしは たなかです。",
+  "verdict": "right",
+  "got": "right"
+ },
+ {
+  "pack": "ja",
+  "activity": "jpn-01-sentences",
+  "prompt": "Write in hiragana: Watashi wa Tanaka des. (I am Tanaka.)",
+  "answer": "わたしはたなかです",
+  "verdict": "right",
+  "got": "right"
+ },
+ {
+  "pack": "ja",
+  "activity": "jpn-01-sentences",
+  "prompt": "Write in hiragana: Watashi wa Tanaka des. (I am Tanaka.)",
+  "answer": "わたしわたなかです。",
+  "verdict": "wrong",
+  "got": "wrong"
+ },
+ {
+  "pack": "ja",
+  "activity": "jpn-01-sentences",
+  "prompt": "Read the kanji: 私は田中です。 Type the sentence in hiragana.",
+  "answer": "わたしはたなかです。",
+  "verdict": "right",
+  "got": "right"
+ },
+ {
+  "pack": "ja",
+  "activity": "jpn-01-sentences",
+  "prompt": "Read the kanji: 私は田中です。 Type the sentence in hiragana.",
+  "answer": "私は田中です。",
+  "verdict": "script",
+  "got": "wrong"
+ },
+ {
+  "pack": "ja",
+  "activity": "jpn-01-quiz",
+  "prompt": "Write in hiragana: Watashi wa Tanaka des. (I am Tanaka.)",
+  "answer": "私は田中です。",
+  "verdict": "script",
+  "got": "right"
+ },
+ {
+  "pack": "ja",
+  "activity": "jpn-01-quiz",
+  "prompt": "Write in hiragana: Watashi wa Tanaka des. (I am Tanaka.)",
+  "answer": "わたしはたなかです。",
+  "verdict": "right",
+  "got": "right"
+ },
+ {
+  "pack": "ja",
+  "activity": "jpn-01-quiz",
+  "prompt": "Read the kanji: 私は田中です。 Type the sentence in hiragana.",
+  "answer": "私は田中です。",
+  "verdict": "script",
+  "got": "wrong"
+ }
+]

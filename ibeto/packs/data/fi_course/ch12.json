@@ -306,5 +306,46 @@
     }
    ]
   }
+ },
+ "vocabulary_items": {
+  "092": [
+   {
+    "row": "un poste à mi-temps/à plein temps",
+    "items": [
+     {
+      "prompt": "half-time position",
+      "answers": [
+       "un poste à mi-temps"
+      ]
+     },
+     {
+      "prompt": "full-time position",
+      "answers": [
+       "un poste à plein temps"
+      ]
+     }
+    ]
+   }
+  ],
+  "095": [
+   {
+    "row": "embaucher / être embauché(e)",
+    "items": [
+     {
+      "prompt": "to hire",
+      "answers": [
+       "embaucher"
+      ]
+     },
+     {
+      "prompt": "to be hired",
+      "answers": [
+       "être embauché",
+       "être embauchée"
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

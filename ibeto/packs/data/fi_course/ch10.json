@@ -410,5 +410,43 @@
     }
    ]
   }
+ },
+ "vocabulary_items": {
+  "082": [
+   {
+    "row": "le footing / le jogging / faire du footing / du jogging",
+    "items": [
+     {
+      "prompt": "jogging",
+      "answers": [
+       "le footing",
+       "le jogging"
+      ]
+     },
+     {
+      "prompt": "to go jogging",
+      "answers": [
+       "faire du footing",
+       "faire du jogging"
+      ]
+     }
+    ]
+   }
+  ],
+  "085": [
+   {
+    "row": "à la mode / branché(e)",
+    "items": [
+     {
+      "prompt": "in fashion",
+      "answers": [
+       "à la mode",
+       "branché",
+       "branchée"
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

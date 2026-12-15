@@ -552,5 +552,21 @@
     }
    ]
   }
+ },
+ "vocabulary_items": {
+  "009": [
+   {
+    "row": "un / une",
+    "items": [
+     {
+      "prompt": "1",
+      "answers": [
+       "un",
+       "une"
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

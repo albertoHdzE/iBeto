@@ -147,5 +147,21 @@
     }
    ]
   }
+ },
+ "vocabulary_items": {
+  "056": [
+   {
+    "row": "La pâque juive / Pessach",
+    "items": [
+     {
+      "prompt": "Passover",
+      "answers": [
+       "la pâque juive",
+       "Pessach"
+      ]
+     }
+    ]
+   }
+  ]
  }
 }
