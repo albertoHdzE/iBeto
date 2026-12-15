@@ -110,3 +110,23 @@ small kana, long vowels, voicing stay distinct; katakana for a hiragana item →
 replace `Target` union + `TARGET_PACKS`/`TARGETS` + `packMatches` + `activeTarget` + `normalizeSettings` +
 `courseStrings` target names with a manifest (`assets/packs.json` entries carry lang, name, endonym, features
 {chat, grounding, quiz}, script); Japanese chat off (`features.chat=false`). Recipe doc `docs/content/ADD_A_COURSE.md`.
+
+## 2026-12-15 — checkpoint 4 (M3 app, M4 registry + Japanese starter; build 4 on the iPhone)
+
+- `90d90ca` bundled French pack (14 ch., 266 activities, 2,921 items) + 136 recordings (`mobile/assets/audio/fr`,
+  30 MB AAC); recipe pins inputs, pack sha and an audio digest; `python -m ibeto.packs.bundled` reproduces both
+  packs byte-identically. Native players: `ios/IBeto/IBetoAudio.m`, `android/.../AudioModule.kt`; JS `src/audio.ts`.
+- `8c03368` lesson path: `src/course.ts` (steps, items, `checkItem`, progress, `resolveAlias`), `src/LessonView.tsx`
+  (Path screen: readings, exact/choice/self items, recordings, score), progress in settings (atomic .part save),
+  pilot fi-01/02/03 → fi-c01 at its topic; French wording no longer "pilot".
+- `b12f37c` registry `mobile/assets/packs.json` (de/fr/ja: lang, names, script, chat grounded|practice|none,
+  preview) → `src/courses.ts`; `Target` is any registry id; iOS ships `assets/packs` as a folder (no per-pack
+  Xcode entry). Japanese: `ibeto/packs/jpn101.py` + `data/jpn101_course.json` (worksheets #1 #2 #4 #8 #10, 41 words,
+  sentences incl. 私は田中です。; every quote checked on its PDF page, every pair against the romaji chart),
+  `quizCheckJapanese` (NFKC, spaces, final 。; verdicts script/small/voicing), chat 'none'. Shared row writers in
+  `ibeto/packs/lesson_path.py`. Build number 4 (iOS + Android).
+- Checks: pytest 141 passed / 2 skipped; Jest 3,882; tsc, eslint clean. Release build 4 installed on Espinosa phone
+  over build 3 (devicectl: app.ibeto.tutor 1.0 (4)); user testing pending.
+- Remaining: `docs/content/ADD_A_COURSE.md` recipe; simulator/Pixel runs and screenshots; on-device checks of the
+  pilot upgrade and offline audio; 173 missing French ledger rows (communication, culture, readings); native-speaker
+  review (all keys reviewed by Claude only); final report.
