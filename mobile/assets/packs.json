@@ -1,0 +1,15 @@
+{
+  "fr": {
+    "file": "fr.pack.sqlite",
+    "name": "French pilot pack",
+    "bytes": 114688,
+    "sha256": "62a5e1c4211ccedb7caf27328206ab7045fba143efad1a78947518dc2057f41a",
+    "built": "2026-12-14",
+    "units": 3,
+    "words": 66,
+    "source": {
+      "url": "https://laits.utexas.edu/fi/voc/01/",
+      "sha256": "c9be3d51f378ad0cfa6455351981f230a52d28b76f5834ed008373e9f21cb462"
+    }
+  }
+}

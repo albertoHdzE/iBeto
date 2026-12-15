@@ -7,13 +7,15 @@
 import * as FS from '@dr.pogodin/react-native-fs';
 import {initLlama, type LlamaContext} from 'llama.rn';
 
+import * as PROMPTS from './generated/systemPrompt';
 import {LESSON_PROMPT, REPLY_LANGUAGE_PROMPT, SYSTEM_PROMPT, TOPIC_PROMPT} from './generated/systemPrompt';
 import type {Download, ModelSpec} from './models';
+import type {CourseTopic} from './courseAnswers';
 
 /** content: what the model said or the learner wrote. aside: a line written by code under it (the chapter
  * pointer, the check's footer). code: the whole message is the app's (quiz, lesson notices). Neither an aside nor
  * a code message is ever sent to the model (modelHistory). */
-export type ChatMessage = {role: 'user' | 'assistant'; content: string; aside?: string; code?: boolean};
+export type ChatMessage = {role: 'user' | 'assistant'; content: string; aside?: string; code?: boolean; courseTopic?: CourseTopic};
 
 /** What the model sees of the conversation: no app-written message, no aside. */
 export const modelHistory = (h: ChatMessage[]) =>
@@ -39,16 +41,30 @@ export async function isDownloaded(m: ModelSpec): Promise<boolean> {
   return Number(st.size) === m.bytes;
 }
 
-/** Download to a .part file, verify the size, then move into place.
- * Used for models (default dir) and language packs (src/packStore.ts PACK_DIR). */
+/** Download to a .part file, verify the size, then move into place. Used for the model (language packs are
+ * installed by src/packStore.ts installPack, which also checks the SHA-256 and keeps the old pack until then). */
 export async function download(
   m: Download,
   onProgress: (fraction: number) => void,
   dir: string = MODEL_DIR,
 ): Promise<void> {
-  await FS.mkdir(dir);
+  const part = await downloadPart(m, onProgress, dir);
   const dest = `${dir}/${m.file}`;
-  const part = `${dest}.part`;
+  if (await FS.exists(dest)) {
+    await FS.unlink(dest);
+  }
+  await FS.moveFile(part, dest);
+}
+
+/** Download `m` to `<dir>/<file>.part` and check its size; returns that path. The file under the final name is
+ * not touched. */
+export async function downloadPart(
+  m: Download,
+  onProgress: (fraction: number) => void,
+  dir: string,
+): Promise<string> {
+  await FS.mkdir(dir);
+  const part = `${dir}/${m.file}.part`;
   if (await FS.exists(part)) {
     await FS.unlink(part);
   }
@@ -68,10 +84,7 @@ export async function download(
     await FS.unlink(part);
     throw new Error(`download incomplete: ${st.size} of ${m.bytes} bytes`);
   }
-  if (await FS.exists(dest)) {
-    await FS.unlink(dest);
-  }
-  await FS.moveFile(part, dest);
+  return part;
 }
 
 export async function load(
@@ -102,9 +115,10 @@ export async function reply(
   onText: (soFar: string) => void,
   facts = '',
   setup = '',
+  base: string = SYSTEM_PROMPT,
 ): Promise<{text: string; raw: string; stats: ReplyStats}> {
   let raw = '';
-  const system = [SYSTEM_PROMPT, setup, facts].filter(Boolean).join('\n\n');
+  const system = [base, setup, facts].filter(Boolean).join('\n\n');
   const res = await ctx.completion(
     {
       messages: [{role: 'system', content: system}, ...modelHistory(history)],
@@ -141,4 +155,18 @@ export function tutorSetup(language: string, lesson: string | null, topic = fals
     parts.push(TOPIC_PROMPT);
   }
   return parts.join('\n\n');
+}
+
+/** French pilot practice prompt, or null. Its owner would be ibeto/prompts/french_practice.md, generated as
+ * FRENCH_PRACTICE_PROMPT by scripts/sync-prompt.js; until that is synced this is null and French chat gets the
+ * app's notice instead (no German prompt is ever reused for French). */
+export function frenchPracticePrompt(): string | null {
+  const p = (PROMPTS as unknown as Record<string, unknown>).FRENCH_PRACTICE_PROMPT;
+  return typeof p === 'string' && p.trim() ? p : null;
+}
+
+/** The whole system prompt for French practice: the French prompt ({language} = reply language) and the
+ * chapter's cues from the pack (frenchCues), if a lesson is open. Nothing German is included. */
+export function frenchPracticeSetup(prompt: string, language: string, cues: string | null): string {
+  return [prompt.split('{language}').join(language), cues].filter(Boolean).join('\n\n');
 }

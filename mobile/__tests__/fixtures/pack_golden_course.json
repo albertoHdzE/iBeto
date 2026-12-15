@@ -24,8 +24,7 @@
     {
      "gloss": "Hello!",
      "targets": [
-      "Hallo!",
-      "Guten Tag!"
+      "Hallo!"
      ],
      "checks": {
       "Hallo!": "right",
@@ -45,6 +44,19 @@
       "Guten Morgen": "right",
       "guten morgen": "case",
       "das Guten Morgen": "wrong",
+      "xyz": "wrong"
+     }
+    },
+    {
+     "gloss": "Hello (“good day”).",
+     "targets": [
+      "Guten Tag!"
+     ],
+     "checks": {
+      "Guten Tag!": "right",
+      "Guten Tag": "right",
+      "guten tag": "case",
+      "das Guten Tag": "wrong",
       "xyz": "wrong"
      }
     },
@@ -319,14 +331,26 @@
     {
      "gloss": "Pleased to meet you.",
      "targets": [
-      "Freut mich!",
-      "Angenehm."
+      "Freut mich!"
      ],
      "checks": {
       "Freut mich!": "right",
       "Freut mich": "right",
       "freut mich": "case",
       "das Freut mich": "wrong",
+      "xyz": "wrong"
+     }
+    },
+    {
+     "gloss": "(here) Pleased to meet you.",
+     "targets": [
+      "Angenehm."
+     ],
+     "checks": {
+      "Angenehm.": "right",
+      "Angenehm": "right",
+      "angenehm": "case",
+      "das Angenehm": "wrong",
       "xyz": "wrong"
      }
     },
@@ -443,14 +467,26 @@
     {
      "gloss": "Where do you come from?(informal)",
      "targets": [
-      "Woher kommst du?",
-      "Woher kommen Sie?"
+      "Woher kommst du?"
      ],
      "checks": {
       "Woher kommst du?": "right",
       "Woher kommst du": "right",
       "woher kommst du": "case",
       "das Woher kommst du": "wrong",
+      "xyz": "wrong"
+     }
+    },
+    {
+     "gloss": "Where do you come from? (formal)",
+     "targets": [
+      "Woher kommen Sie?"
+     ],
+     "checks": {
+      "Woher kommen Sie?": "right",
+      "Woher kommen Sie": "right",
+      "woher kommen sie": "case",
+      "das Woher kommen Sie": "wrong",
       "xyz": "wrong"
      }
     },
@@ -1236,14 +1272,26 @@
     {
      "gloss": "How old are you?",
      "targets": [
-      "Wie alt bist du?",
-      "Wie alt sind Sie?"
+      "Wie alt bist du?"
      ],
      "checks": {
       "Wie alt bist du?": "right",
       "Wie alt bist du": "right",
       "wie alt bist du": "case",
       "das Wie alt bist du": "wrong",
+      "xyz": "wrong"
+     }
+    },
+    {
+     "gloss": "How old are you? (formal)",
+     "targets": [
+      "Wie alt sind Sie?"
+     ],
+     "checks": {
+      "Wie alt sind Sie?": "right",
+      "Wie alt sind Sie": "right",
+      "wie alt sind sie": "case",
+      "das Wie alt sind Sie": "wrong",
       "xyz": "wrong"
      }
     },
@@ -2559,8 +2607,7 @@
     {
      "gloss": "to study (for an exam)",
      "targets": [
-      "lernen",
-      "studieren"
+      "lernen"
      ],
      "checks": {
       "lernen": "right",
@@ -2647,6 +2694,17 @@
       "der studentenausweis": "case",
       "Studentenausweis": "article",
       "das Studentenausweis": "wrong",
+      "xyz": "wrong"
+     }
+    },
+    {
+     "gloss": "to study (as a major, specialization)",
+     "targets": [
+      "studieren"
+     ],
+     "checks": {
+      "studieren": "right",
+      "das studieren": "wrong",
       "xyz": "wrong"
      }
     },
@@ -2799,22 +2857,9 @@
      }
     },
     {
-     "gloss": "(Vorlesungsverzeichnisse)",
-     "targets": [
-      "das Vorlesungsverzeichnis"
-     ],
-     "checks": {
-      "das Vorlesungsverzeichnis": "right",
-      "das vorlesungsverzeichnis": "case",
-      "Vorlesungsverzeichnis": "article",
-      "xyz": "wrong"
-     }
-    },
-    {
      "gloss": "exam (usually final exam at the end of one’s studies)",
      "targets": [
-      "das Examen (Examen)",
-      "die Klausur (Klausuren)"
+      "das Examen (Examen)"
      ],
      "checks": {
       "das Examen (Examen)": "right",
@@ -2875,6 +2920,20 @@
       "das Klassenzimmer": "right",
       "das klassenzimmer": "case",
       "Klassenzimmer": "article",
+      "xyz": "wrong"
+     }
+    },
+    {
+     "gloss": "exam (written during a course)",
+     "targets": [
+      "die Klausur (Klausuren)"
+     ],
+     "checks": {
+      "die Klausur (Klausuren)": "right",
+      "die Klausur": "right",
+      "die klausur": "case",
+      "Klausur": "article",
+      "das Klausur": "wrong",
       "xyz": "wrong"
      }
     },
@@ -4463,14 +4522,26 @@
     {
      "gloss": "paper towel",
      "targets": [
-      "das Papiertuch (Papiertücher)",
-      "das Zewa (Zewas)"
+      "das Papiertuch (Papiertücher)"
      ],
      "checks": {
       "das Papiertuch (Papiertücher)": "right",
       "das Papiertuch": "right",
       "das papiertuch": "case",
       "Papiertuch": "article",
+      "xyz": "wrong"
+     }
+    },
+    {
+     "gloss": "paper towel (brand name, like Kleenex)",
+     "targets": [
+      "das Zewa (Zewas)"
+     ],
+     "checks": {
+      "das Zewa (Zewas)": "right",
+      "das Zewa": "right",
+      "das zewa": "case",
+      "Zewa": "article",
       "xyz": "wrong"
      }
     },
@@ -8197,8 +8268,7 @@
     {
      "gloss": "underwear (men)",
      "targets": [
-      "die Unterhose (Unterhosen)",
-      "die Unterwäsche"
+      "die Unterhose (Unterhosen)"
      ],
      "checks": {
       "die Unterhose (Unterhosen)": "right",
@@ -8206,6 +8276,19 @@
       "die unterhose": "case",
       "Unterhose": "article",
       "das Unterhose": "wrong",
+      "xyz": "wrong"
+     }
+    },
+    {
+     "gloss": "underwear (women)",
+     "targets": [
+      "die Unterwäsche"
+     ],
+     "checks": {
+      "die Unterwäsche": "right",
+      "die unterwäsche": "case",
+      "Unterwäsche": "article",
+      "das Unterwäsche": "wrong",
       "xyz": "wrong"
      }
     },
@@ -8818,19 +8901,6 @@
       "die pizzeria": "case",
       "Pizzeria": "article",
       "das Pizzeria": "wrong",
-      "xyz": "wrong"
-     }
-    },
-    {
-     "gloss": "(Eintrittskarten)",
-     "targets": [
-      "die Eintrittskarte"
-     ],
-     "checks": {
-      "die Eintrittskarte": "right",
-      "die eintrittskarte": "case",
-      "Eintrittskarte": "article",
-      "das Eintrittskarte": "wrong",
       "xyz": "wrong"
      }
     },
@@ -9868,8 +9938,7 @@
     {
      "gloss": "twin (male)",
      "targets": [
-      "der Zwillingsbruder (Zwillingsbrüder)",
-      "die Zwillingsschwester (Zwillingsschwestern)"
+      "der Zwillingsbruder (Zwillingsbrüder)"
      ],
      "checks": {
       "der Zwillingsbruder (Zwillingsbrüder)": "right",
@@ -9877,6 +9946,20 @@
       "der zwillingsbruder": "case",
       "Zwillingsbruder": "article",
       "das Zwillingsbruder": "wrong",
+      "xyz": "wrong"
+     }
+    },
+    {
+     "gloss": "twin (female)",
+     "targets": [
+      "die Zwillingsschwester (Zwillingsschwestern)"
+     ],
+     "checks": {
+      "die Zwillingsschwester (Zwillingsschwestern)": "right",
+      "die Zwillingsschwester": "right",
+      "die zwillingsschwester": "case",
+      "Zwillingsschwester": "article",
+      "das Zwillingsschwester": "wrong",
       "xyz": "wrong"
      }
     },
@@ -10232,8 +10315,7 @@
     {
      "gloss": "carnival (in southern Germany)",
      "targets": [
-      "Fasching",
-      "(der) Karneval"
+      "Fasching"
      ],
      "checks": {
       "Fasching": "right",
@@ -10351,6 +10433,18 @@
       "(der) Karfreitag": "right",
       "(der) karfreitag": "case",
       "das (der) Karfreitag": "wrong",
+      "xyz": "wrong"
+     }
+    },
+    {
+     "gloss": "carnival (in Northern / Western Germany)",
+     "targets": [
+      "(der) Karneval"
+     ],
+     "checks": {
+      "(der) Karneval": "right",
+      "(der) karneval": "case",
+      "das (der) Karneval": "wrong",
       "xyz": "wrong"
      }
     },
@@ -11822,18 +11916,6 @@
      }
     },
     {
-     "gloss": "(there is a list of countries in Chapter 1)",
-     "targets": [
-      "(eine Liste von Ländern finden Sie im Kapitel 1)"
-     ],
-     "checks": {
-      "(eine Liste von Ländern finden Sie im Kapitel 1)": "right",
-      "(eine liste von ländern finden sie im kapitel 1)": "right",
-      "das (eine Liste von Ländern finden Sie im Kapitel 1)": "wrong",
-      "xyz": "wrong"
-     }
-    },
-    {
      "gloss": "the Atlantic Ocean",
      "targets": [
       "der Atlantische Ozean"
@@ -12173,8 +12255,7 @@
     {
      "gloss": "map",
      "targets": [
-      "die Karte (Karten)",
-      "die Landkarte"
+      "die Karte (Karten)"
      ],
      "checks": {
       "die Karte (Karten)": "right",
@@ -12182,6 +12263,19 @@
       "die karte": "case",
       "Karte": "article",
       "das Karte": "wrong",
+      "xyz": "wrong"
+     }
+    },
+    {
+     "gloss": "map (i.e. of a country)",
+     "targets": [
+      "die Landkarte"
+     ],
+     "checks": {
+      "die Landkarte": "right",
+      "die landkarte": "case",
+      "Landkarte": "article",
+      "das Landkarte": "wrong",
       "xyz": "wrong"
      }
     },
@@ -12401,8 +12495,7 @@
     {
      "gloss": "to miss",
      "targets": [
-      "vermissen",
-      "verpassen"
+      "vermissen"
      ],
      "checks": {
       "vermissen": "right",
@@ -12420,6 +12513,17 @@
       "Ich vermisse dich": "right",
       "ich vermisse dich": "case",
       "das Ich vermisse dich": "wrong",
+      "xyz": "wrong"
+     }
+    },
+    {
+     "gloss": "to miss (the train, flight)",
+     "targets": [
+      "verpassen"
+     ],
+     "checks": {
+      "verpassen": "right",
+      "das verpassen": "wrong",
       "xyz": "wrong"
      }
     },
@@ -21211,8 +21315,7 @@
     {
      "gloss": "citizen (male)",
      "targets": [
-      "der Bürger (Bürger)",
-      "die Bürgerin (Bürgerinnen)"
+      "der Bürger (Bürger)"
      ],
      "checks": {
       "der Bürger (Bürger)": "right",
@@ -21220,6 +21323,20 @@
       "der bürger": "case",
       "Bürger": "article",
       "das Bürger": "wrong",
+      "xyz": "wrong"
+     }
+    },
+    {
+     "gloss": "citizen (female)",
+     "targets": [
+      "die Bürgerin (Bürgerinnen)"
+     ],
+     "checks": {
+      "die Bürgerin (Bürgerinnen)": "right",
+      "die Bürgerin": "right",
+      "die bürgerin": "case",
+      "Bürgerin": "article",
+      "das Bürgerin": "wrong",
       "xyz": "wrong"
      }
     },
@@ -21253,8 +21370,7 @@
     {
      "gloss": "resident (male)",
      "targets": [
-      "der Einwohner (Einwohner)",
-      "die Einwohnerin (Einwohnerinnen)"
+      "der Einwohner (Einwohner)"
      ],
      "checks": {
       "der Einwohner (Einwohner)": "right",
@@ -21262,6 +21378,20 @@
       "der einwohner": "case",
       "Einwohner": "article",
       "das Einwohner": "wrong",
+      "xyz": "wrong"
+     }
+    },
+    {
+     "gloss": "resident (female)",
+     "targets": [
+      "die Einwohnerin (Einwohnerinnen)"
+     ],
+     "checks": {
+      "die Einwohnerin (Einwohnerinnen)": "right",
+      "die Einwohnerin": "right",
+      "die einwohnerin": "case",
+      "Einwohnerin": "article",
+      "das Einwohnerin": "wrong",
       "xyz": "wrong"
      }
     },

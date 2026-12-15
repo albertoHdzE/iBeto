@@ -45,11 +45,11 @@ export type Download = {url: string; file: string; bytes: number; sha256: string
 export const PACKS: (Download & {lang: string; name: string})[] = [
   {
     lang: 'de',
-    name: 'German pack v1',
-    url: 'https://github.com/albertoHdzE/iBeto/releases/download/pack-de-v1/de.pack.sqlite',
+    name: 'German pack v2',
+    url: 'https://github.com/albertoHdzE/iBeto/releases/download/pack-de-v2/de.pack.sqlite',
     file: 'de.pack.sqlite',
     bytes: 157655040,
-    sha256: '0f428e88e83b61387a77675d6ebb14744fd3bf85f5894436d7713f040594db2f',
+    sha256: '2eb6c07b33acd89b8e22fb73704815b2fb5aaa5a706ff9cc7e4fe31fd09d4982',
   },
 ];
 export const DEFAULT_PACK = PACKS[0];

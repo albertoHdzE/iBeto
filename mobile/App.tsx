@@ -25,32 +25,52 @@ import {
   credits,
   enabledChecks,
   factsStyle,
+  noteSections,
   retrieval,
+  packCoverage,
   units,
   unitNotes,
   unitVocab,
   type Db,
+  type Target,
   type Unit,
 } from './src/pack';
-import {DEFAULT_SETTINGS, loadSettings, REPLY_LANGUAGES, saveSettings, type Settings} from './src/settings';
-import {openInstalledPack, PACK_DIR} from './src/packStore';
-import {lessonLeft, lessonStarted, quizStart, quizStop, turn, type Quiz} from './src/tutor';
-import {pendingSelftest, runSelftest} from './src/selftest';
 import {
-  download,
-  isDownloaded,
-  load,
-  type ChatMessage,
-  type ReplyStats,
-} from './src/llm';
+  activeTarget,
+  DEFAULT_SETTINGS,
+  loadSettings,
+  REPLY_LANGUAGES,
+  saveSettings,
+  type Settings,
+} from './src/settings';
+import {
+  closePack,
+  germanPackOutdated,
+  installPack,
+  openInstalledPack,
+  openInstalledPacks,
+  preparePacks,
+  TARGET_PACKS,
+  TARGETS,
+} from './src/packStore';
+import {targetName} from './src/courseStrings';
+import {
+  lessonLeft,
+  lessonStarted,
+  prepareModel,
+  quizStart,
+  quizStop,
+  releaseQuietly,
+  stopGeneration,
+  targetSwitchedSays,
+  turn,
+  type ModelPhase,
+  type Quiz,
+} from './src/tutor';
+import {pendingSelftest, runSelftest} from './src/selftest';
+import {type ChatMessage, type ReplyStats} from './src/llm';
 
-type Phase =
-  | {kind: 'checking'}
-  | {kind: 'need-download'}
-  | {kind: 'downloading'; fraction: number}
-  | {kind: 'loading'; pct: number}
-  | {kind: 'ready'}
-  | {kind: 'error'; message: string};
+type Phase = ModelPhase;
 
 const MODEL = DEFAULT_MODEL;
 
@@ -74,133 +94,283 @@ function Tutor() {
   const [streaming, setStreaming] = useState<string | null>(null);
   const [stats, setStats] = useState<ReplyStats | null>(null);
   const ctx = useRef<LlamaContext | null>(null);
-  const [pack, setPack] = useState<Db | null>(null);
+  // installed packs by course language: German is downloaded in the app, the French pilot ships with it
+  const [packs, setPacks] = useState<Partial<Record<Target, Db>>>({});
+  const packsRef = useRef<Partial<Record<Target, Db>>>({});
+  packsRef.current = packs;
+  // the installed German pack is not the verified one the app offers (e.g. pack-de-v1): an update is offered
+  const [germanOutdated, setGermanOutdated] = useState(false);
+  const [showTarget, setShowTarget] = useState(false);
   const [showCredits, setShowCredits] = useState(false);
   const [packProgress, setPackProgress] = useState<number | null>(null);
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const [showCourse, setShowCourse] = useState(false);
   const [showLanguage, setShowLanguage] = useState(false);
-  const [quiz, setQuiz] = useState<Quiz | null>(null);
+  const [quiz, setQuizState] = useState<Quiz | null>(null);
+  // Refs are read synchronously: a second tap before the re-render sees the first (double taps), and async work
+  // that finishes after unmount does nothing.
+  const mounted = useRef(true);
+  const modelBusy = useRef(false);
+  const packBusy = useRef(false);
+  const sending = useRef(false);
+  const quizRef = useRef<Quiz | null>(null);
+  const lessonEpoch = useRef(0); // bumped by every lesson/quiz action: a reply finishing later does not undo it
+  const chatEpoch = useRef(0); // bumped by a course switch: a reply finishing later is dropped, not shown in the new chat
+  const settingsRef = useRef<Settings>(DEFAULT_SETTINGS);
+  const settingsLoaded = useRef(false);
+  const settingsPatch = useRef<Partial<Settings>>({});
 
   useEffect(() => {
-    loadSettings().then(setSettings);
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
   }, []);
-  const updateSettings = (s: Settings) => {
-    setSettings(s);
-    saveSettings(s).catch(() => {}); // the setting still applies this session
+
+  const setQuiz = (q: Quiz | null) => {
+    quizRef.current = q;
+    setQuizState(q);
   };
+
+  useEffect(() => {
+    loadSettings().then(loaded => {
+      // a change made before the file was read is merged into it, not saved over it (keeps the stored settings)
+      const patch = settingsPatch.current;
+      const next = {...loaded, ...patch};
+      settingsLoaded.current = true;
+      settingsRef.current = next;
+      if (mounted.current) {
+        setSettings(next);
+      }
+      if (Object.keys(patch).length > 0) {
+        saveSettings(next).catch(() => {});
+      }
+    });
+  }, []);
+  const updateSettings = (patch: Partial<Settings>) => {
+    const next = {...settingsRef.current, ...patch};
+    settingsRef.current = next;
+    setSettings(next);
+    if (settingsLoaded.current) {
+      saveSettings(next).catch(() => {}); // the setting still applies this session
+    } else {
+      settingsPatch.current = {...settingsPatch.current, ...patch};
+    }
+  };
+  const target = activeTarget(settings.target, packs);
+  const pack: Db | null = packs[target] ?? null;
   const unit: Unit | null = (pack && settings.unit && units(pack).find(u => u.id === settings.unit)) || null;
 
+  /** Switch course language: lesson, quiz and chat start afresh (nothing of one course reaches the other). */
+  const switchTarget = (t: Target) => {
+    setShowTarget(false);
+    if (t === target || (!packs[t] && !TARGET_PACKS[t].download)) {
+      return; // German without its pack is still chosen: its download link shows
+    }
+    lessonEpoch.current++;
+    chatEpoch.current++;
+    if (sending.current) {
+      stopGeneration(ctx.current);
+    }
+    updateSettings({target: t, unit: null});
+    setQuiz(null);
+    setDraft('');
+    setStats(null);
+    setStreaming(null);
+    setMessages([targetSwitchedSays(packs[t] ?? null, t, settingsRef.current.language)]);
+  };
+
   const startLesson = (u: Unit) => {
-    updateSettings({...settings, unit: u.id});
+    lessonEpoch.current++;
+    updateSettings({unit: u.id});
     setQuiz(null);
     setShowCourse(false);
-    setMessages(m => [...m, lessonStarted(u)]);
+    setMessages(m => [...m, lessonStarted(u, settingsRef.current.language, target)]);
   };
   const leaveLesson = () => {
-    updateSettings({...settings, unit: null});
+    const id = settingsRef.current.unit;
+    if (!id) {
+      return; // a second tap
+    }
+    const left = pack ? units(pack).find(u => u.id === id) : undefined;
+    lessonEpoch.current++;
+    updateSettings({unit: null});
     setQuiz(null);
-    if (unit) {
-      setMessages(m => [...m, lessonLeft(unit)]);
+    if (left) {
+      setMessages(m => [...m, lessonLeft(left, settingsRef.current.language)]);
     }
   };
   const startQuiz = () => {
-    if (!pack || !unit) {
+    if (!pack || !unit || quizRef.current) {
       return;
     }
-    const q = quizStart(pack, unit);
+    lessonEpoch.current++;
+    const q = quizStart(pack, unit, 'random', settingsRef.current.language);
     setQuiz(q.quiz);
-    setMessages(m => [...m, q.message]);
+    // an empty chapter's notice once, however often Quiz is tapped
+    setMessages(m => (m[m.length - 1]?.content === q.message.content ? m : [...m, q.message]));
   };
   const stopQuiz = () => {
-    if (quiz) {
-      setMessages(m => [...m, quizStop(quiz)]);
+    const q = quizRef.current;
+    if (!q) {
+      return; // a second tap
     }
+    lessonEpoch.current++;
     setQuiz(null);
+    setMessages(m => [...m, quizStop(q, settingsRef.current.language)]);
   };
 
   useEffect(() => {
-    openInstalledPack()
-      .then(setPack)
-      .catch(() => setPack(null)); // no pack: the tutor still works, ungrounded
+    // finish or undo an interrupted pack update, install the bundled French pack, then open what is there
+    packBusy.current = true;
+    preparePacks()
+      .then(async problems => {
+        const found = await openInstalledPacks();
+        if (mounted.current) {
+          setPacks(found);
+          for (const p of problems) {
+            setMessages(m => [...m, {role: 'assistant', content: `⚠️ language pack: ${p}`, code: true}]);
+          }
+        }
+        if (found.de && (await germanPackOutdated().catch(() => false)) && mounted.current) {
+          setGermanOutdated(true);
+        }
+      })
+      .catch(() => {}) // no pack: the tutor still works, ungrounded
+      .finally(() => {
+        packBusy.current = false;
+      });
   }, []);
 
+  /** Download the verified German pack (first install, or the update from an older pack). The old pack stays
+   * open and usable until the new file is complete and checked; settings are not touched. */
   const getPack = async () => {
+    if (packBusy.current) {
+      return;
+    }
+    packBusy.current = true;
     try {
       setPackProgress(0);
-      await download(DEFAULT_PACK, setPackProgress, PACK_DIR);
-      setPack(await openInstalledPack());
+      await installPack(DEFAULT_PACK, f => mounted.current && setPackProgress(f), () => {
+        if (sending.current) {
+          chatEpoch.current++; // a reply still reading the old pack is dropped, not shown half-grounded
+          stopGeneration(ctx.current);
+        }
+        closePack(packsRef.current.de);
+        setPacks(cur => ({...cur, de: undefined}));
+      });
+      const p = await openInstalledPack('de');
+      if (mounted.current) {
+        setPacks(cur => ({...cur, de: p ?? undefined}));
+        setGermanOutdated(false);
+      }
     } catch (e) {
-      setMessages(m => [...m, {role: 'assistant', content: `⚠️ pack download: ${String(e)}`, code: true}]);
+      if (mounted.current) {
+        setMessages(m => [...m, {role: 'assistant', content: `⚠️ pack download: ${String(e)}`, code: true}]);
+      }
     } finally {
-      setPackProgress(null);
+      packBusy.current = false;
+      if (mounted.current) {
+        setPackProgress(null);
+      }
     }
   };
 
-  const loadModel = useCallback(async () => {
+  // One model operation at a time (start-up check, Download, Retry, Download again); see prepareModel.
+  const prepare = useCallback(async (mode: 'check' | 'download' | 'redownload') => {
+    if (modelBusy.current || ctx.current) {
+      return; // a second tap, or already loaded
+    }
+    modelBusy.current = true;
     try {
-      setPhase({kind: 'loading', pct: 0});
-      ctx.current = await load(MODEL, pct => setPhase({kind: 'loading', pct}));
-      setPhase({kind: 'ready'});
-    } catch (e) {
-      setPhase({kind: 'error', message: String(e)});
+      const c = await prepareModel(MODEL, mode, setPhase, () => mounted.current);
+      if (c) {
+        ctx.current = c;
+        setPhase({kind: 'ready'});
+      }
+    } finally {
+      modelBusy.current = false;
     }
   }, []);
 
   useEffect(() => {
-    isDownloaded(MODEL)
-      .then(ok => (ok ? loadModel() : setPhase({kind: 'need-download'})))
-      .catch(e => setPhase({kind: 'error', message: String(e)}));
+    prepare('check');
     return () => {
-      ctx.current?.release();
+      const c = ctx.current;
+      ctx.current = null;
+      if (c) {
+        stopGeneration(c).finally(() => releaseQuietly(c));
+      }
     };
-  }, [loadModel]);
-
-  const startDownload = async () => {
-    try {
-      setPhase({kind: 'downloading', fraction: 0});
-      await download(MODEL, fraction => setPhase({kind: 'downloading', fraction}));
-      await loadModel();
-    } catch (e) {
-      setPhase({kind: 'error', message: String(e)});
-    }
-  };
+  }, [prepare]);
 
   const send = async () => {
     const text = draft.trim();
-    if (!text || !ctx.current || streaming !== null) {
+    if (!text || sending.current) {
       return;
     }
-    setMessages([...messages, {role: 'user', content: text}]);
+    sending.current = true;
+    const base = messages;
+    const epoch = lessonEpoch.current;
+    const chat = chatEpoch.current;
+    const live = () => mounted.current && chat === chatEpoch.current;
+    // no model (absent, downloading, loading, failed): quiz and pack verdicts still answer, by code (tutor.turn)
+    const model = phase.kind === 'ready' ? ctx.current : null;
+    setMessages([...base, {role: 'user', content: text}]);
     setDraft('');
     setStreaming('');
     try {
-      const r = await turn(ctx.current, pack, settings.language, unit, quiz, messages, text, setStreaming);
-      setMessages(r.messages);
-      setQuiz(r.quiz);
+      const r = await turn(model, pack, settings.language, unit, quizRef.current, base, text, t => {
+        if (live()) {
+          setStreaming(t);
+        }
+      });
+      if (!live()) {
+        return; // unmounted, or the course was switched meanwhile: this reply belongs to the old chat
+      }
+      // a lesson/quiz action taken during the reply keeps its message (after the reply) and its quiz state
+      setMessages(cur => [...r.messages, ...cur.slice(base.length + 1)]);
+      if (epoch === lessonEpoch.current) {
+        setQuiz(r.quiz);
+      }
       if (r.stats) {
         setStats(r.stats);
       }
     } catch (e) {
-      setMessages(m => [...m, {role: 'assistant', content: `⚠️ ${String(e)}`, code: true}]);
+      if (live()) {
+        setMessages(m => [...m, {role: 'assistant', content: `⚠️ ${String(e)}`, code: true}]);
+      }
     } finally {
-      setStreaming(null);
+      sending.current = false;
+      if (mounted.current) {
+        setStreaming(null);
+      }
     }
   };
 
   // on-device self-test (src/selftest.ts): runs once when the Mac has copied a script in
   const [selftest, setSelftest] = useState<string | null>(null);
+  const selftestQueue = useRef(Promise.resolve());
   useEffect(() => {
-    if (phase.kind !== 'ready' || !ctx.current || !pack) {
-      return; // waits for the pack too: the script is consumed on read
+    if (!Object.keys(packs).length || (phase.kind !== 'ready' && phase.kind !== 'need-download' && phase.kind !== 'error')) {
+      return;
     }
-    pendingSelftest().then(async script => {
-      if (!script || !ctx.current) {
+    selftestQueue.current = selftestQueue.current.then(async () => {
+      if (!mounted.current) {
+        return;
+      }
+      const model = ctx.current;
+      const script = await pendingSelftest(!!model);
+      if (!script || !mounted.current) {
         return;
       }
       setSelftest(`Self-test "${script.name}" starting…`);
       try {
-        await runSelftest(ctx.current, pack, script, (done, total, m) => {
+        const testPack = packs[script.target ?? 'de'];
+        if (!testPack) {
+          throw new Error('The course requested by the test is missing.');
+        }
+        await runSelftest(model, testPack, script, (done, total, m) => {
           setMessages(m);
           setSelftest(`Self-test "${script.name}": ${done}/${total}`);
         });
@@ -208,14 +378,11 @@ function Tutor() {
       } catch (e) {
         setSelftest(`Self-test failed: ${String(e)}`);
       }
-    });
-  }, [phase.kind, pack]);
+    }).catch(e => setSelftest(`Self-test failed: ${String(e)}`));
+  }, [phase.kind, packs]);
 
-  const stop = () => ctx.current?.stopCompletion();
-
-  if (phase.kind !== 'ready') {
-    return <Setup phase={phase} onDownload={startDownload} onRetry={loadModel} />;
-  }
+  const stop = () => stopGeneration(ctx.current);
+  const ready = phase.kind === 'ready';
 
   const shown =
     streaming !== null ? [...messages, {role: 'assistant' as const, content: streaming || '…'}] : messages;
@@ -233,6 +400,9 @@ function Tutor() {
                 <Text style={s.link}>Course</Text>
               </Pressable>
             )}
+            <Pressable onPress={() => setShowTarget(true)}>
+              <Text style={s.link}>{targetName(target, 'English')}</Text>
+            </Pressable>
             <Pressable onPress={() => setShowLanguage(true)}>
               <Text style={s.link}>{REPLY_LANGUAGES.find(([, n]) => n === settings.language)?.[0] ?? settings.language}</Text>
             </Pressable>
@@ -242,19 +412,27 @@ function Tutor() {
           </View>
         </View>
         <Text style={s.sub}>
-          {MODEL.name} · offline · {pack ? `${DEFAULT_PACK.name} · retrieval v${retrieval(pack)}${factsStyle(pack) > 1 ? ` · facts v${factsStyle(pack)}` : ''}${enabledChecks(pack).map(c => ` · check ${c}`).join('')}` : 'no language pack'}
+          {MODEL.name} · {ready ? 'offline' : 'not loaded'} · {pack ? (target === 'fr' ? `${TARGET_PACKS.fr.name} · vocabulary only` : `${germanOutdated ? 'older German pack' : DEFAULT_PACK.name} · retrieval v${retrieval(pack)}${factsStyle(pack) > 1 ? ` · facts v${factsStyle(pack)}` : ''}${enabledChecks(pack).map(c => ` · check ${c}`).join('')}`) : 'no language pack'}
           {stats ? ` · ${stats.tokensPerSecond.toFixed(1)} tok/s` : ''}
         </Text>
-        {!pack && (
+        {target === 'de' && (!packs.de || germanOutdated || packProgress !== null) && (
           <Pressable onPress={packProgress === null ? getPack : undefined}>
             <Text style={s.link}>
-              {packProgress === null
-                ? `Get the ${DEFAULT_PACK.name} (${GB(DEFAULT_PACK.bytes)} GB, verified facts)`
-                : `Downloading pack… ${(packProgress * 100).toFixed(0)}%`}
+              {packProgress !== null
+                ? `Downloading the German pack… ${(packProgress * 100).toFixed(0)}%`
+                : packs.de
+                  ? `Update to the ${DEFAULT_PACK.name} (${GB(DEFAULT_PACK.bytes)} GB). Your lessons and settings stay.`
+                  : `Get the ${DEFAULT_PACK.name} (${GB(DEFAULT_PACK.bytes)} GB, verified facts)`}
             </Text>
           </Pressable>
         )}
       </View>
+      <Setup
+        phase={phase}
+        onDownload={() => prepare('download')}
+        onRetry={() => prepare('check')}
+        onRedownload={() => prepare('redownload')}
+      />
       {selftest && <Text style={s.hint}>{selftest}</Text>}
       {unit && (
         <View style={s.lessonBar}>
@@ -270,20 +448,33 @@ function Tutor() {
           </Pressable>
         </View>
       )}
-      <Credits db={pack} visible={showCredits} onClose={() => setShowCredits(false)} />
-      {pack && <Course db={pack} visible={showCourse} onStart={startLesson} onClose={() => setShowCourse(false)} />}
+      <Credits dbs={TARGETS.flatMap(t => packs[t] ?? [])} visible={showCredits} onClose={() => setShowCredits(false)} />
+      {pack && <Course key={target} db={pack} visible={showCourse} onStart={startLesson} onClose={() => setShowCourse(false)} />}
+      <TargetPicker
+        visible={showTarget}
+        value={target}
+        options={TARGETS.filter(t => packs[t] || TARGET_PACKS[t].download)}
+        installed={packs}
+        onPick={switchTarget}
+      />
       <Language
         visible={showLanguage}
+        target={target}
         value={settings.language}
         onPick={language => {
-          updateSettings({...settings, language});
+          updateSettings({language});
           setShowLanguage(false);
         }}
       />
       {shown.length === 0 && (
         <Text style={s.hint}>
-          Try: "How do you say I'm hungry in German?" or write to me in any
-          language.
+          {target === 'fr'
+            ? 'French pilot: open Course, start a lesson and tap Quiz to practise its words.'
+            : !pack
+              ? `German needs its language pack: get it above. Or tap ${targetName(target, 'English')} at the top to choose the French pilot, which is already installed.`
+              : ready
+                ? 'Open Course to start a chapter, or try: "How do you say I\'m hungry in German?"'
+                : 'Open Course to study a chapter and practise its words. Chat needs the AI model.'}
         </Text>
       )}
       <FlatList
@@ -298,12 +489,19 @@ function Tutor() {
           </View>
         )}
       />
+      {!quiz && (
+        <Text style={s.experimental}>
+          Free conversation is experimental: AI replies can be wrong. Lessons and quizzes are checked by the app.
+        </Text>
+      )}
       <View style={s.inputRow}>
         <TextInput
           style={s.input}
           value={draft}
           onChangeText={setDraft}
-          placeholder={quiz ? 'Your answer in German (or ask with ?)…' : 'Message iBeto…'}
+          placeholder={
+            quiz ? `Your answer in ${targetName(target, 'English')} (or ask with ?)…` : ready ? 'Message iBeto…' : 'Chat needs the AI model (see above)…'
+          }
           multiline
         />
         {streaming !== null ? (
@@ -320,9 +518,13 @@ function Tutor() {
   );
 }
 
-/** Required by docs/content/SOURCES.md: every pack credits the sources it is built from. */
-function Credits({db, visible, onClose}: {db: Db | null; visible: boolean; onClose: () => void}) {
-  const rows = db ? credits(db) : [];
+/** Required by docs/content/SOURCES.md: every pack credits the sources it is built from (every installed pack,
+ * whichever course is shown; a source two packs share is listed once). */
+function Credits({dbs, visible, onClose}: {dbs: Db[]; visible: boolean; onClose: () => void}) {
+  if (!visible) {
+    return null;
+  }
+  const rows = dbs.flatMap(credits).filter((r, i, all) => all.findIndex(x => x.url === r.url && x.title === r.title) === i);
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
       <SafeAreaView style={s.root}>
@@ -336,7 +538,7 @@ function Credits({db, visible, onClose}: {db: Db | null; visible: boolean; onClo
             <Text style={[s.body, s.gap]}>No language pack installed.</Text>
           )}
           {rows.map(r => (
-            <View key={r.url} style={s.creditItem}>
+            <View key={`${r.url} ${r.title}`} style={s.creditItem}>
               <Text style={s.creditTitle}>{r.title}</Text>
               <Text style={s.sub}>{r.author}</Text>
               <Text style={s.sub}>Licence: {r.license}</Text>
@@ -361,15 +563,21 @@ function Credits({db, visible, onClose}: {db: Db | null; visible: boolean; onClo
 /** The course in the pack: chapters, then one chapter's words and grammar notes. */
 function Course({db, visible, onStart, onClose}: {db: Db; visible: boolean; onStart: (u: Unit) => void; onClose: () => void}) {
   const [open, setOpen] = useState<Unit | null>(null);
+  const [note, setNote] = useState<{id: string; title: string} | null>(null);
   const close = () => {
+    setNote(null);
     setOpen(null);
     onClose();
   };
-  const vocab = open ? unitVocab(db, open.id) : [];
+  if (!visible) {
+    return null;
+  }
+  const vocab = open && !note ? unitVocab(db, open.id) : [];
+  const sections = note ? noteSections(db, note.id) : [];
   return (
-    <Modal visible={visible} animationType="slide" onRequestClose={close}>
+    <Modal visible={visible} animationType="slide" onRequestClose={() => note ? setNote(null) : open ? setOpen(null) : close()}>
       <SafeAreaView style={s.root}>
-        <ScrollView contentContainerStyle={s.credits}>
+        <ScrollView key={note?.id ?? open?.id ?? 'chapters'} contentContainerStyle={s.credits}>
           {!open && (
             <>
               <Text style={s.title}>Course</Text>
@@ -384,7 +592,7 @@ function Course({db, visible, onStart, onClose}: {db: Db; visible: boolean; onSt
               ))}
             </>
           )}
-          {open && (
+          {open && !note && (
             <>
               <Pressable onPress={() => setOpen(null)}>
                 <Text style={s.link}>‹ All chapters</Text>
@@ -393,9 +601,9 @@ function Course({db, visible, onStart, onClose}: {db: Db; visible: boolean; onSt
               <Pressable style={[s.btn, s.gap]} onPress={() => { setOpen(null); onStart(open); }}>
                 <Text style={s.btnText}>Start this lesson</Text>
               </Pressable>
-              <Text style={[s.creditTitle, s.gap]}>Grammar</Text>
+              {unitNotes(db, open.id).length > 0 && <Text style={[s.creditTitle, s.gap]}>Grammar</Text>}
               {unitNotes(db, open.id).map(n => (
-                <Text key={n.id} style={s.link} onPress={() => Linking.openURL(n.url)}>
+                <Text key={n.id} accessibilityRole="button" style={s.link} onPress={() => setNote({id: n.id, title: n.title})}>
                   {n.title}
                 </Text>
               ))}
@@ -410,6 +618,21 @@ function Course({db, visible, onStart, onClose}: {db: Db; visible: boolean; onSt
               ))}
             </>
           )}
+          {note && open && (
+            <>
+              <Text accessibilityRole="button" style={s.link} onPress={() => setNote(null)}>‹ {open.title}</Text>
+              <Text style={[s.title, s.gap]}>{note.title}</Text>
+              {!sections.length && <Text style={s.gap}>This reading is missing from the installed pack.</Text>}
+              {sections.map((section, i) => (
+                <View key={i} style={s.gap}>
+                  {section.heading && section.heading !== sections[i - 1]?.heading ? (
+                    <Text style={s.creditTitle}>{section.heading}</Text>
+                  ) : null}
+                  <Text selectable style={s.msg}>{section.body}</Text>
+                </View>
+              ))}
+            </>
+          )}
           <Pressable style={[s.btn, s.gap]} onPress={close}>
             <Text style={s.btnText}>Close</Text>
           </Pressable>
@@ -420,13 +643,15 @@ function Course({db, visible, onStart, onClose}: {db: Db; visible: boolean; onSt
 }
 
 /** The language every reply is written in (ibeto/prompts/reply_language.md). */
-function Language({visible, value, onPick}: {visible: boolean; value: string; onPick: (name: string) => void}) {
+function Language({visible, target, value, onPick}: {visible: boolean; target: Target; value: string; onPick: (name: string) => void}) {
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={() => onPick(value)}>
       <SafeAreaView style={s.root}>
         <View style={s.credits}>
           <Text style={s.title}>Reply language</Text>
-          <Text style={[s.sub, s.gap]}>iBeto always answers in this language, even when you write German.</Text>
+          <Text style={[s.sub, s.gap]}>
+            Choose the language for explanations and feedback while studying {targetName(target, 'English')}.
+          </Text>
           {REPLY_LANGUAGES.map(([label, name]) => (
             <Pressable key={name} style={s.creditItem} onPress={() => onPick(name)}>
               <Text style={[s.creditTitle, name === value && s.link]}>{label}</Text>
@@ -438,47 +663,112 @@ function Language({visible, value, onPick}: {visible: boolean; value: string; on
   );
 }
 
+/** The course language (shown only when the French pilot pack is installed); independent of the reply language.
+ * Switching starts a new chat: lesson, quiz and conversation of one course never carry over to the other. */
+function TargetPicker({visible, value, options, installed, onPick}: {
+  visible: boolean;
+  value: Target;
+  options: Target[];
+  installed: Partial<Record<Target, Db>>;
+  onPick: (t: Target) => void;
+}) {
+  return (
+    <Modal visible={visible} animationType="slide" onRequestClose={() => onPick(value)}>
+      <SafeAreaView style={s.root}>
+        <View style={s.credits}>
+          <Text style={s.title}>Course language</Text>
+          <Text style={[s.sub, s.gap]}>
+            Switching starts a new chat. Your reply language stays as it is.
+          </Text>
+          {options.map(t => {
+            const db = installed[t];
+            const c = db ? packCoverage(db) : null;
+            return (
+              <Pressable key={t} style={s.creditItem} onPress={() => onPick(t)}>
+                <Text style={[s.creditTitle, t === value && s.link]}>{targetName(t, 'English')}</Text>
+                <Text style={s.sub}>
+                  {TARGET_PACKS[t].name}
+                  {c
+                    ? ` · ${c.units} ${t === 'fr' ? 'lessons' : 'chapters'} · ${c.words} words${c.notes ? ' · grammar notes' : ''} · offline`
+                    : ` · not installed yet (${GB(DEFAULT_PACK.bytes)} GB download)`}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      </SafeAreaView>
+    </Modal>
+  );
+}
+
+/** What to do about each failed step. Retry re-checks the file: if it is missing, Download is offered. */
+const MODEL_ERROR_SAYS: Record<'check' | 'download' | 'load', string> = {
+  check: 'Could not check the AI model file. Tap Retry.',
+  download: `The AI model download stopped. Check the internet connection and that ${GB(MODEL.bytes)} GB are free, then tap Retry.`,
+  load: 'The AI model did not load. Tap Retry; if it keeps failing, close other apps or download the model again.',
+};
+
+/** The model's status, above the chat: the course, quiz, credits and language work whatever it says. */
 function Setup({
   phase,
   onDownload,
   onRetry,
+  onRedownload,
 }: {
   phase: Phase;
   onDownload: () => void;
   onRetry: () => void;
+  onRedownload: () => void;
 }) {
+  if (phase.kind === 'ready') {
+    return null;
+  }
   return (
-    <View style={s.center}>
-      <Text style={s.title}>iBeto</Text>
-      <Text style={s.sub}>Offline language tutor</Text>
-      {phase.kind === 'checking' && <ActivityIndicator style={s.gap} />}
+    <View style={s.status} accessibilityLiveRegion="polite">
+      {phase.kind === 'checking' && (
+        <View style={s.statusRow}>
+          <ActivityIndicator />
+          <Text style={s.statusText}>Checking the AI model…</Text>
+        </View>
+      )}
       {phase.kind === 'need-download' && (
         <>
-          <Text style={[s.body, s.gap]}>
-            iBeto runs entirely on your phone. It needs a one-time download of
-            its language model ({MODEL.name}, {GB(MODEL.bytes)} GB). After that
-            it works with no internet.
+          <Text style={s.statusText}>
+            Download the AI model ({GB(MODEL.bytes)} GB) for free conversation (experimental). Lessons and quizzes work without it.
           </Text>
-          <Pressable style={[s.btn, s.gap]} onPress={onDownload}>
-            <Text style={s.btnText}>Download model</Text>
-          </Pressable>
+          <View style={s.statusRow}>
+            <Pressable style={s.btn} accessibilityRole="button" onPress={onDownload}>
+              <Text style={s.btnText}>Download model</Text>
+            </Pressable>
+          </View>
         </>
       )}
       {phase.kind === 'downloading' && (
-        <Text style={[s.body, s.gap]}>
-          Downloading… {(phase.fraction * 100).toFixed(0)}% of{' '}
-          {GB(MODEL.bytes)} GB
+        <Text style={s.statusText}>
+          Downloading the AI model… {(phase.fraction * 100).toFixed(0)}% of {GB(MODEL.bytes)} GB. You can use the
+          course meanwhile.
         </Text>
       )}
       {phase.kind === 'loading' && (
-        <Text style={[s.body, s.gap]}>Loading model… {phase.pct}%</Text>
+        <View style={s.statusRow}>
+          <ActivityIndicator />
+          <Text style={s.statusText}>Loading the AI model… {phase.pct}%</Text>
+        </View>
       )}
       {phase.kind === 'error' && (
         <>
-          <Text style={[s.error, s.gap]}>{phase.message}</Text>
-          <Pressable style={[s.btn, s.gap]} onPress={onRetry}>
-            <Text style={s.btnText}>Retry</Text>
-          </Pressable>
+          <Text style={s.statusError}>{MODEL_ERROR_SAYS[phase.step]}</Text>
+          <Text style={s.sub}>{phase.message}</Text>
+          <View style={s.statusRow}>
+            <Pressable style={s.btn} accessibilityRole="button" onPress={onRetry}>
+              <Text style={s.btnText}>Retry</Text>
+            </Pressable>
+            {phase.step === 'load' && (
+              <Pressable style={s.btn} accessibilityRole="button" onPress={onRedownload}>
+                <Text style={s.btnText}>Download again</Text>
+              </Pressable>
+            )}
+          </View>
         </>
       )}
     </View>
@@ -487,7 +777,6 @@ function Setup({
 
 const s = StyleSheet.create({
   root: {flex: 1, backgroundColor: '#fafafa'},
-  center: {flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24},
   header: {padding: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: '#ccc'},
   title: {fontSize: 24, fontWeight: '700'},
   headerRow: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'},
@@ -501,6 +790,10 @@ const s = StyleSheet.create({
     backgroundColor: '#eef4ff',
   },
   lessonTitle: {flex: 1, fontSize: 14, fontWeight: '600'},
+  status: {padding: 12, gap: 8, backgroundColor: '#fff8e1', borderBottomWidth: StyleSheet.hairlineWidth, borderColor: '#ccc'},
+  statusRow: {flexDirection: 'row', alignItems: 'center', gap: 8},
+  statusText: {flexShrink: 1, fontSize: 14, lineHeight: 20},
+  statusError: {fontSize: 14, lineHeight: 20, color: '#b00020'},
   link: {color: '#1f6feb', fontSize: 14},
   credits: {padding: 20},
   creditItem: {marginTop: 16, gap: 2},
@@ -516,6 +809,7 @@ const s = StyleSheet.create({
   bot: {alignSelf: 'flex-start', backgroundColor: '#ececec'},
   msg: {fontSize: 16, lineHeight: 22},
   aside: {fontSize: 13, lineHeight: 18, color: '#555', marginTop: 8, fontStyle: 'italic'},
+  experimental: {fontSize: 12, color: '#8a5a00', paddingHorizontal: 16, paddingTop: 4},
   inputRow: {flexDirection: 'row', padding: 8, alignItems: 'flex-end'},
   input: {
     flex: 1,

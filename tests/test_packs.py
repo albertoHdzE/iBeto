@@ -793,3 +793,21 @@ def test_course_golden(tmp_path):
         path.write_text(json.dumps(golden, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     assert json.loads(path.read_text(encoding="utf-8")) == golden, \
         "course golden changed: regenerate it (IBETO_REGEN_GOLDEN=1) and update mobile/src/pack.ts"
+
+
+def test_quiz_keeps_meanings_apart():
+    """Review 2026-12-14 F1: bracket text that changes the meaning must not merge two quiz items, and a gloss that is
+    only bracket text is not a question."""
+    from ibeto.packs.lookup import quiz_check, quiz_items, quiz_key, unit_vocab, units
+    con = open_pack(str(GOLDEN_DIR / "pack_golden_v2f2aux3.sqlite"))
+    asked = {u["id"]: dict(quiz_items(con, u["id"])) for u in units(con)}
+    d1, d2, d6 = asked["dib-01"], asked["dib-02"], asked["dib-06"]
+    assert quiz_check(d1["Where do you come from?(informal)"], "Woher kommen Sie?") == "wrong"
+    assert quiz_check(d1["Where do you come from? (formal)"], "Woher kommen Sie?") == "right"
+    assert d2["to study (for an exam)"] == ["lernen"] and d6["to miss (the train, flight)"] == ["verpassen"]
+    assert all(re.sub(r"\([^)]*\)", "", g).strip() for a in asked.values() for g in a)
+    for u, items in asked.items():          # every target of a question has that question's gloss
+        gloss_of = {}
+        for r in unit_vocab(con, u):
+            gloss_of.setdefault(r["target"], set()).add(quiz_key(r["gloss"]))
+        assert all(quiz_key(g) in gloss_of[t] for g, ts in items.items() for t in ts)

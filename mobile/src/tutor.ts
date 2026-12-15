@@ -1,33 +1,55 @@
 // One tutor turn and the lesson/quiz actions, shared by the chat screen (App.tsx) and the on-device self-test
 // (selftest.ts), so a scripted run goes through exactly the code a learner's message does.
 import type {LlamaContext} from 'llama.rn';
+import {courseAnswer} from './courseAnswers';
+import {
+  courseStrings,
+  frenchPilotStrings,
+  frenchQuizStrings,
+  germanQuizStrings,
+  targetSwitched,
+} from './courseStrings';
 
 import {
   coursePointer,
   grounding,
   lessonContext,
+  packCoverage,
+  packTarget,
   quizCheck,
+  quizCheckFrench,
   quizItems,
   topicNotes,
+  unitVocab,
   VERDICT_FOOTER,
   VERDICT_WHY,
   verdictReply,
   type Db,
   type QuizVerdict,
+  type Target,
   type Unit,
 } from './pack';
-import {reply, tutorSetup, type ChatMessage, type ReplyStats} from './llm';
+import {
+  download,
+  frenchPracticePrompt,
+  frenchPracticeSetup,
+  isDownloaded,
+  load,
+  reply,
+  tutorSetup,
+  type ChatMessage,
+  type ReplyStats,
+} from './llm';
+import type {ModelSpec} from './models';
 
 export type Quiz = {queue: [string, string[]][]; asked: [string, string[]] | null; right: number; done: number};
 
-/** The quiz's words to the learner, written by code: the verdict is quizCheck's, the answer the course's. */
-const QUIZ_SAYS: Record<QuizVerdict, (t: string) => string> = {
-  right: t => `Right! ${t}`,
-  case: t => `Right, but mind the capital letters: ${t}`,
-  article: t => `Almost: German nouns go with their article: ${t}`,
-  wrong: t => `Not quite. The course says: ${t}`,
-};
-const quizAsk = (q: [string, string[]]) => `How do you say "${q[0]}" in German?`;
+/** The quiz's words to the learner, written by code: the verdict is quizCheck's, the answer the course's. The
+ * wording is the German pack's (courseStrings.ts GERMAN_QUIZ), in the reply language; the scoring is unchanged. */
+const quizSays = (v: QuizVerdict, t: string, language?: string) => germanQuizStrings(language).says[v](t);
+/** The question for a quiz word, in the wording of the pack's course (German unless the pack is French). */
+const quizAsk = (q: [string, string[]], language?: string, target: Target = 'de') =>
+  (target === 'fr' ? frenchQuizStrings(language) : germanQuizStrings(language)).ask(q[0]);
 
 function shuffled<T>(xs: T[]): T[] {
   const a = [...xs];
@@ -42,17 +64,35 @@ function shuffled<T>(xs: T[]): T[] {
 // "From the course: ..." line in the history made Granite write its own, with chapters that do not exist.
 const byCode = (content: string): ChatMessage => ({role: 'assistant', content, code: true});
 
-export const lessonStarted = (u: Unit) =>
-  byCode(`Lesson: ${u.title}. Ask me anything about this chapter, or tap Quiz to practise its words.`);
-export const lessonLeft = (u: Unit) => byCode(`You left ${u.title}. Open Course to pick a chapter.`);
+// `language` (all below): the reply language, as in settings.ts; omitted or unknown -> the English wording.
+export const lessonStarted = (u: Unit, language?: string, target: Target = 'de') =>
+  byCode(target === 'fr' ? frenchPilotStrings(language).lessonStarted(u.title) : courseStrings(language).lessonStarted(u.title));
+export const lessonLeft = (u: Unit, language?: string) => byCode(courseStrings(language).lessonLeft(u.title));
 
-export function quizStart(pack: Db, unit: Unit, order: 'random' | 'course' = 'random'): {quiz: Quiz; message: ChatMessage} {
-  const items = quizItems(pack, unit.id);
-  const [first, ...rest] = order === 'random' ? shuffled(items) : items;
-  return {quiz: {queue: rest, asked: first, right: 0, done: 0}, message: byCode(`Quiz on ${unit.title}. ${quizAsk(first)}`)};
+/** The app's notice after the learner switched course language (the chat starts afresh with it). French adds
+ * what the pack actually holds. */
+export function targetSwitchedSays(pack: Db | null, target: Target, language?: string): ChatMessage {
+  const said = targetSwitched(target, language);
+  return byCode(target === 'fr' && pack ? `${said} ${frenchPilotStrings(language).coverage(packCoverage(pack))}` : said);
 }
 
-export const quizStop = (quiz: Quiz) => byCode(`Quiz over: ${quiz.right} of ${quiz.done} right.`);
+/** quiz is null when the chapter has no words to practise (the message says so). */
+export function quizStart(pack: Db, unit: Unit, order: 'random' | 'course' = 'random', language?: string):
+  {quiz: Quiz | null; message: ChatMessage} {
+  const items = quizItems(pack, unit.id);
+  const say = courseStrings(language);
+  const target = packTarget(pack);
+  if (items.length === 0) {
+    return {quiz: null,
+      message: byCode(target === 'fr' ? frenchPilotStrings(language).quizEmpty(unit.title) : say.quizEmpty(unit.title))};
+  }
+  const [first, ...rest] = order === 'random' ? shuffled(items) : items;
+  return {quiz: {queue: rest, asked: first, right: 0, done: 0},
+    message: byCode(say.quizStart(unit.title, quizAsk(first, language, target)))};
+}
+
+export const quizStop = (quiz: Quiz, language?: string) =>
+  byCode(courseStrings(language).quizStop(quiz.right, quiz.done));
 
 export type Turn = {messages: ChatMessage[]; quiz: Quiz | null; stats: ReplyStats | null; facts: string; route: string;
   raw?: string};
@@ -61,10 +101,80 @@ export type Turn = {messages: ChatMessage[]; quiz: Quiz | null; stats: ReplyStat
 // not left to the model's memory (Review 7 F1: it said "sehen, hören, wissen take sein")
 const WHY = /^\W*(why|warum|wieso|weshalb|por ?qu[eé]|perch[eé]|pourquoi)\b[^.!?]{0,30}\?*\s*$/iu;
 
+/** What the app says, by code, to a message only the model could answer while the model is not loaded. */
+export function modelAbsentSays(pack: Db | null, quiz: Quiz | null, language?: string): string {
+  const say = courseStrings(language);
+  const target = packTarget(pack);
+  const then = quiz?.asked
+    ? say.absentQuizOpen(quizAsk(quiz.asked, language, target))
+    : pack
+      ? target === 'fr' ? frenchPilotStrings(language).practise : say.absentCourse
+      : say.absentNoPack;
+  return say.modelAbsent(then);
+}
+
+const FR_CUE_WORDS = 30;
+
+/** The open chapter's cues for French practice, from the pack only: its title/level line and its first words. */
+export function frenchCues(pack: Db, unit: Unit): string {
+  const ws = unitVocab(pack, unit.id).slice(0, FR_CUE_WORDS).map(v => `${v.target} = ${v.gloss}`);
+  return lessonContext(pack, unit.id) + (ws.length ? `\nChapter words (French = English, from the course): ${ws.join('; ')}` : '');
+}
+
+/** turn() for the French pilot pack: the code's French quiz, else practice with the scoped French prompt (if one
+ * is synced and the model is loaded), else the app's notice. No German grounding, rule, course answer, verdict,
+ * pointer or prompt runs here. */
+async function frenchTurn(
+  ctx: LlamaContext | null,
+  pack: Db,
+  language: string,
+  unit: Unit | null,
+  quiz: Quiz | null,
+  messages: ChatMessage[],
+  text: string,
+  onText: (soFar: string) => void,
+): Promise<Turn> {
+  if (quiz?.asked) {
+    const v = quizCheckFrench(quiz.asked[1], text);
+    // French course items can be questions ("Comment ça va ?"): '?' asks the tutor only if it is not an answer
+    const answers = !text.endsWith('?') || v !== 'wrong' || quiz.asked[1].some(t => t.trim().endsWith('?'));
+    if (answers) {
+      const ok = v === 'right' || v === 'case';
+      const [next, ...rest] = quiz.queue;
+      const said = frenchQuizStrings(language).says[v](quiz.asked[1].join(' / '));
+      return {
+        messages: [...messages, {role: 'user', content: text, code: true},
+          byCode(`${said}\n\n${next ? quizAsk(next, language, 'fr') : courseStrings(language).lastWord}`)],
+        quiz: {queue: rest, asked: next ?? null, right: quiz.right + (ok ? 1 : 0), done: quiz.done + 1},
+        stats: null, facts: '', route: `quiz:${v}`,
+      };
+    }
+  }
+  const fp = frenchPilotStrings(language);
+  const prompt = frenchPracticePrompt();
+  if (!prompt) {
+    const then = quiz?.asked ? courseStrings(language).absentQuizOpen(quizAsk(quiz.asked, language, 'fr')) : fp.practise;
+    return {messages: [...messages, {role: 'user', content: text, code: true},
+      byCode(fp.chatUnavailable(fp.coverage(packCoverage(pack)), then))],
+      quiz, stats: null, facts: '', route: 'fr:unavailable'};
+  }
+  if (!ctx) {
+    return {messages: [...messages, {role: 'user', content: text, code: true}, byCode(modelAbsentSays(pack, quiz, language))],
+      quiz, stats: null, facts: '', route: 'no-model'};
+  }
+  const history: ChatMessage[] = [...messages, {role: 'user', content: text}];
+  const system = frenchPracticeSetup(prompt, language, unit ? frenchCues(pack, unit) : null);
+  const out = await reply(ctx, history, onText, '', '', system);
+  return {messages: [...history, {role: 'assistant', content: out.text, aside: fp.practiceAside}],
+    quiz, stats: out.stats, facts: '', route: 'fr:model', raw: out.raw};
+}
+
 /** The learner's message `text` after `messages`: a quiz answer (code), a haben/sein verdict (code) or a model
- * reply with the pack's grounding and, under it, the chapter pointer (code). */
+ * reply with the pack's grounding and, under it, the chapter pointer (code). With no model (ctx null: absent,
+ * downloading, loading or failed) the first two still work and nothing else is generated: the app says so, by
+ * code, and the exchange is code-only so the model never sees a question it did not answer. */
 export async function turn(
-  ctx: LlamaContext,
+  ctx: LlamaContext | null,
   pack: Db | null,
   language: string,
   unit: Unit | null,
@@ -73,27 +183,42 @@ export async function turn(
   text: string,
   onText: (soFar: string) => void,
 ): Promise<Turn> {
+  if (pack && packTarget(pack) === 'fr') {
+    return frenchTurn(ctx, pack, language, unit, quiz, messages, text, onText);
+  }
   // a question during the quiz goes to the tutor; the quiz word stays open
   if (quiz?.asked && !text.endsWith('?')) {
     // the quiz is code: checked against the course's own list, the model is not called
     const v = quizCheck(quiz.asked[1], text);
     const ok = v === 'right' || v === 'case';
     const [next, ...rest] = quiz.queue;
-    const said = QUIZ_SAYS[v](quiz.asked[1].join(' / '));
+    const said = quizSays(v, quiz.asked[1].join(' / '), language);
     return {
       messages: [...messages, {role: 'user', content: text, code: true},
-        byCode(next ? `${said}\n\n${quizAsk(next)}` : `${said}\n\nThat was the last word.`)],
+        byCode(`${said}\n\n${next ? quizAsk(next, language) : courseStrings(language).lastWord}`)],
       quiz: {queue: rest, asked: next ?? null, right: quiz.right + (ok ? 1 : 0), done: quiz.done + 1},
       stats: null, facts: '', route: `quiz:${v}`,
     };
   }
   const history: ChatMessage[] = [...messages, {role: 'user', content: text}];
+  const course = courseAnswer(pack, language, text, messages[messages.length - 1]?.courseTopic);
+  if (course) {
+    return {messages: [...messages, {role: 'user', content: text, code: true},
+      {...byCode(course.text), aside: course.credit, courseTopic: course.topic}],
+      quiz, stats: null, facts: '', route: `course:${course.topic}`};
+  }
   // check aux5 (§27.4): a flagged sentence gets the pack's own reply; the model is not called
   const fixed = pack ? verdictReply(pack, text) : '';
   if (fixed) {
     const body = fixed.endsWith(VERDICT_FOOTER) ? fixed.slice(0, -VERDICT_FOOTER.length).trim() : fixed;
     return {messages: [...history, {role: 'assistant', content: body, aside: VERDICT_FOOTER}],
       quiz, stats: null, facts: '', route: 'verdict'};
+  }
+  if (!ctx) {
+    const pointer = pack ? coursePointer(pack, text, unit?.id ?? null) : '';
+    return {messages: [...messages, {role: 'user', content: text, code: true},
+      {...byCode(modelAbsentSays(pack, quiz, language)), ...(pointer ? {aside: pointer} : {})}],
+      quiz, stats: null, facts: '', route: 'no-model'};
   }
   const last = messages[messages.length - 1];
   const why = pack && last?.aside === VERDICT_FOOTER && WHY.test(text);
@@ -106,4 +231,87 @@ export async function turn(
   const pointer = pack && !why ? coursePointer(pack, text, unit?.id ?? null) : '';
   return {messages: [...history, {role: 'assistant', content: out.text, ...(pointer ? {aside: pointer} : {})}],
     quiz, stats: out.stats, facts, route: why ? 'model:why' : topic ? 'model:topic' : 'model', raw: out.raw};
+}
+
+/** Where the on-device model is. The app works without it (course, quiz, credits, language); chat needs 'ready'. */
+export type ModelPhase =
+  | {kind: 'checking'}
+  | {kind: 'need-download'}
+  | {kind: 'downloading'; fraction: number}
+  | {kind: 'loading'; pct: number}
+  | {kind: 'ready'}
+  | {kind: 'error'; step: 'check' | 'download' | 'load'; message: string};
+
+export type ModelIO = {
+  isDownloaded: (m: ModelSpec) => Promise<boolean>;
+  download: (m: ModelSpec, onProgress: (fraction: number) => void) => Promise<void>;
+  load: (m: ModelSpec, onProgress?: (pct: number) => void) => Promise<LlamaContext>;
+};
+const MODEL_IO: ModelIO = {isDownloaded, download: (m, p) => download(m, p), load};
+
+/** The native implementation can return void even though llama.rn declares a promise. */
+export async function stopGeneration(ctx: Pick<LlamaContext, 'stopCompletion'> | null): Promise<void> {
+  try {
+    await ctx?.stopCompletion();
+  } catch {
+    // The generation may already have ended while the user was switching screens.
+  }
+}
+
+export async function releaseQuietly(ctx: LlamaContext | null | undefined): Promise<void> {
+  try {
+    await ctx?.release();
+  } catch {
+    // already released or never fully loaded: nothing left to free
+  }
+}
+
+/** Get the model to a loaded context, reporting each phase through `show`. mode 'check' (start-up and Retry)
+ * re-checks the file: complete -> load it, missing or incomplete -> 'need-download' (no download without a tap);
+ * 'download' fetches it if missing, then loads; 'redownload' fetches it even if present (a file that will not
+ * load). Returns the context, or null on failure, on 'need-download', or when `alive()` turned false meanwhile
+ * (unmounted: a context loaded too late is released, nothing more is shown). The caller marks 'ready'. */
+export async function prepareModel(
+  m: ModelSpec,
+  mode: 'check' | 'download' | 'redownload',
+  show: (p: ModelPhase) => void,
+  alive: () => boolean,
+  io: ModelIO = MODEL_IO,
+): Promise<LlamaContext | null> {
+  const say = (p: ModelPhase) => {
+    if (alive()) {
+      show(p);
+    }
+  };
+  let step: 'check' | 'download' | 'load' = 'check';
+  try {
+    say({kind: 'checking'});
+    const present = await io.isDownloaded(m);
+    if (!alive()) {
+      return null;
+    }
+    if (!present && mode === 'check') {
+      say({kind: 'need-download'});
+      return null;
+    }
+    if (!present || mode === 'redownload') {
+      step = 'download';
+      say({kind: 'downloading', fraction: 0});
+      await io.download(m, fraction => say({kind: 'downloading', fraction}));
+      if (!alive()) {
+        return null; // the verified file stays: the next start loads it
+      }
+    }
+    step = 'load';
+    say({kind: 'loading', pct: 0});
+    const ctx = await io.load(m, pct => say({kind: 'loading', pct}));
+    if (!alive()) {
+      await releaseQuietly(ctx);
+      return null;
+    }
+    return ctx;
+  } catch (e) {
+    say({kind: 'error', step, message: e instanceof Error ? e.message : String(e)});
+    return null;
+  }
 }

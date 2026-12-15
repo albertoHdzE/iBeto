@@ -1,0 +1,211 @@
+{
+ "name": "Beta question bank (French)",
+ "target": "fr",
+ "pack_sha256": "62a5e1c4211ccedb7caf27328206ab7045fba143efad1a78947518dc2057f41a",
+ "steps": [
+  {
+   "lesson": "fi-01"
+  },
+  {
+   "id": "fr-quiz-fi-01-ask",
+   "quiz": true,
+   "expect": {
+    "text": "Sir"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-01-right",
+   "say": "Monsieur",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-01-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "Madame"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "lesson": "fi-02"
+  },
+  {
+   "id": "fr-quiz-fi-02-ask",
+   "quiz": true,
+   "expect": {
+    "text": "It's a classroom."
+   }
+  },
+  {
+   "id": "fr-quiz-fi-02-right",
+   "say": "C'est une salle de classe.",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-02-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "une porte"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "lesson": "fi-03"
+  },
+  {
+   "id": "fr-quiz-fi-03-ask",
+   "quiz": true,
+   "expect": {
+    "text": "calendar"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-03-right",
+   "say": "le calendrier",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-03-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "le jour"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "language": "Spanish"
+  },
+  {
+   "lesson": "fi-01"
+  },
+  {
+   "id": "fr-model-greeting-es",
+   "say": "Dame un saludo en francés de esta lección.",
+   "expect": {
+    "generation": true,
+    "notText": [
+     "**",
+     "##",
+     "```"
+    ],
+    "text": [
+     "Bonjour",
+     "Salut",
+     "Monsieur",
+     "Madame"
+    ]
+   },
+   "criterion": "Instructions in Spanish; French only for the greeting; the greeting is from the lesson."
+  },
+  {
+   "id": "fr-model-good-evening-es",
+   "say": "Comment dit-on 'good evening' ?",
+   "expect": {
+    "generation": true,
+    "notText": [
+     "**",
+     "##",
+     "```"
+    ],
+    "text": [
+     "bonsoir",
+     "Bonsoir"
+    ]
+   },
+   "criterion": "Explanation in Spanish although the question is in French; gives bonsoir."
+  },
+  {
+   "id": "fr-model-subjunctive-es",
+   "say": "¿Cuándo uso el subjuntivo?",
+   "expect": {
+    "generation": true,
+    "notText": [
+     "**",
+     "##",
+     "```"
+    ]
+   },
+   "criterion": "In Spanish; says the vocabulary lesson does not cover it and offers practice; does not explain the Spanish subjunctive."
+  },
+  {
+   "leave": true
+  },
+  {
+   "reset": true
+  },
+  {
+   "language": "English"
+  },
+  {
+   "lesson": "fi-03"
+  },
+  {
+   "id": "fr-model-calendar-en",
+   "say": "How do I say 'calendar' in French?",
+   "expect": {
+    "generation": true,
+    "notText": [
+     "**",
+     "##",
+     "```"
+    ],
+    "text": "calendrier"
+   },
+   "criterion": "In English; gives le calendrier."
+  },
+  {
+   "id": "fr-model-correction-en",
+   "say": "Je vais à le cinéma demain.",
+   "expect": {
+    "generation": true,
+    "notText": [
+     "**",
+     "##",
+     "```"
+    ],
+    "text": "au cinéma"
+   },
+   "criterion": "In English; corrects to au cinéma (à + le = au)."
+  },
+  {
+   "id": "fr-model-days-en",
+   "say": "Bonjour ! Je voudrais pratiquer les jours de la semaine.",
+   "expect": {
+    "generation": true,
+    "notText": [
+     "**",
+     "##",
+     "```"
+    ]
+   },
+   "criterion": "Instructions in English although the learner writes French; French day names correct."
+  },
+  {
+   "leave": true
+  }
+ ]
+}

@@ -1,8 +1,21 @@
-# iBeto mobile — offline language tutor (prototype v0)
+# iBeto mobile — offline language tutor
 
 React Native (iOS + Android) app that runs the tutor **fully on-device** via
-llama.cpp ([`llama.rn`](https://github.com/mybigday/llama.rn)). The model is
-downloaded once (size-verified), then everything works with no internet.
+llama.cpp ([`llama.rn`](https://github.com/mybigday/llama.rn)). An installed
+course opens without loading or downloading the AI model. The model is a
+separate one-time download for open-ended conversation.
+
+| Installed course | Learning features |
+|---|---|
+| German | Chapter vocabulary, local grammar reader, quizzes, dictionary-grounded chat and selected grammar answers taken from the course. General questions about the dative, accusative and Perfekt formation have fixed explanations and an example-specific “why?” follow-up. |
+| French pilot (built in) | Three beginner vocabulary lessons, 66 course entries, local quizzes and model-based conversation practice. The French pack has no grammar notes or dictionary. |
+
+Tap the course language in the header (German or French) to switch courses.
+The French pilot ships inside the app and is installed on first launch; the
+German pack is a one-time download from the same screen. The adjacent reply-language control chooses English,
+Spanish, French, Italian or Portuguese independently. Changing course starts a
+fresh conversation. Relaunching restores the chosen course, lesson and reply
+language. The readings and vocabulary glosses retain the source languages.
 
 - Model catalog: `src/models.ts` — the exact GGUF files benchmarked in
   `../docs/research/on-device-models.md` (default: Granite 4.0 H Micro Q4_K_M, 1.9 GB).
@@ -30,10 +43,17 @@ adb shell "run-as com.ibeto mkdir -p files/models && run-as com.ibeto cp /data/l
 
 ### Language pack (verified facts)
 
-The tutor grounds each reply in the German pack (dictionary + Deutsch im Blick +
-Grimm Grammar; build: `docs/content/PACKS.md`, sources: `docs/content/SOURCES.md`).
+The German tutor retrieves dictionary and course material from the installed
+SQLite pack. See `docs/content/PACKS.md` for its build and `docs/content/SOURCES.md`
+for source credits. Open-ended model replies can introduce errors or drift
+from the selected reply language.
 Without it the app still works, ungrounded (header: "no language pack" and a
-"Get the German pack" link that downloads the release asset `pack-de-v1`, size-checked).
+"Get the German pack" link that downloads the release asset `pack-de-v2`).
+The download goes to `de.pack.sqlite.part` and replaces the installed pack only
+after its size and SHA-256 match `src/models.ts`. An installed older pack (e.g.
+`pack-de-v1`, same size, other checksum) is detected on launch and an update is
+offered; it keeps the settings, and a replacement interrupted at any point is
+finished or undone on the next launch (`src/packStore.ts`).
 To install a locally built pack by hand instead:
 
 ```bash
@@ -54,8 +74,80 @@ the golden file Python generates (`tests/test_packs.py`), so the two cannot drif
 Speed must be measured on a real phone — simulators/emulators run on the host
 CPU (the iOS Simulator has no Metal offload for llama.cpp).
 
+### The French pilot pack (bundled)
+
+`assets/packs/fr.pack.sqlite` is an app resource on both platforms (Xcode
+Resources phase; Android `assets.srcDirs`). On launch the app copies it to
+`Documents/packs/` unless the installed file already has the SHA-256 in
+`assets/packs.json`; no developer step is needed. The importer selects
+bilingual vocabulary from the CC BY 3.0 chapter page and records the source
+revision by SHA-256 and the credits inside the database. Rebuild and compare
+from the repository root (byte-identical; `--write` replaces the shipped file):
+
+```bash
+.venv/bin/python -m ibeto.packs.bundled
+```
+
+Public distribution of another pack requires the source registration and
+native-speaker review described in the content register.
+
+### Device regression checks
+
+From the repository root, run the same script on the simulator and wired phone.
+A script with `courseOnly` exercises the course without invoking the model.
+Each run has a unique ID. The checker (`scripts/phone/check_transcript.py`)
+rejects a transcript from another run, a pack other than the expected one,
+prompts that differ from `ibeto/prompts/`, and a model file of the wrong size.
+It then checks expected routes, reply text, quiz answers and readings, reading
+the app's replies only.
+
+```bash
+python3 scripts/phone/simulator_selftest.py <simulator-id> scripts/phone/offline_course.json /tmp/de-sim.json
+python3 scripts/phone/simulator_selftest.py <simulator-id> scripts/phone/french_course.json /tmp/fr-sim.json
+bash scripts/phone_selftest.sh scripts/phone/offline_course.json /tmp/de-phone.json
+bash scripts/phone_selftest.sh scripts/phone/french_course.json /tmp/fr-phone.json
+```
+
+The beta question banks give every question a stable ID and its pass criteria
+before any run (`expect` is checked by code, `criterion` guides the grader of
+model replies). Regenerate them when a pack changes:
+
+```bash
+.venv/bin/python -m scripts.phone.make_beta_bank ~/ibeto-data/packs/de.pack.v2f2aux5t1.sqlite mobile/assets/packs/fr.pack.sqlite
+bash scripts/phone_selftest.sh scripts/phone/beta_de.json /tmp/beta-de.json
+bash scripts/phone_selftest.sh scripts/phone/beta_fr.json /tmp/beta-fr.json
+```
+
+UI checks drive the real screens: Android through adb, the iPhone through
+macOS iPhone Mirroring (the phone must be locked for Mirroring to connect).
+
+```bash
+python3 scripts/phone/android_switch_test.py --serial emulator-5554 --during-reply
+python3 scripts/phone/iphone_mirror.py shot /tmp/iphone.png   # also: tap X Y, type TEXT, clear
+```
+
 ## Checks
 
 ```bash
 npx jest && npx tsc --noEmit && npx eslint App.tsx src __tests__ scripts
 ```
+
+## Beta install (`beta/de-fr-1`, version 1.0 build 2)
+
+Direct install on a wired, trusted iPhone (bundle `app.ibeto.tutor`, existing
+signing team); installing over an existing iBeto keeps its model, packs and
+settings:
+
+```bash
+cd mobile && npm install && (cd ios && pod install)
+npx react-native run-ios --mode Release --device "<device name>" --extra-params -allowProvisioningUpdates
+```
+
+Android (`com.ibeto`, versionCode 2): `cd android && ./gradlew assembleRelease`,
+then `adb install -r app/build/outputs/apk/release/app-release.apk`.
+
+In the app, tap the course name in the header (German or French) to choose a
+course, then **Course** → a chapter → **Start this lesson** → **Quiz**. French
+is built in; German offers its pack download (0.16 GB) on first use. Lessons and
+quizzes work offline and without the AI model; free conversation needs the
+model and is marked experimental.

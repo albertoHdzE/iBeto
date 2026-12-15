@@ -11,12 +11,14 @@ import collections
 import json
 import re
 import sqlite3
+import tempfile
 import time
 from importlib.resources import files
 from pathlib import Path
 
 from ibeto.packs.dib import add_course
 from ibeto.packs.dictionary import KAIKKI_SOURCE, read_kaikki
+from ibeto.packs.francais_interactif import add_french_pilot
 from ibeto.packs.grimm import add_grammar
 from ibeto.packs.lookup import CHECKS_AUX, FACTS_V2, GROUNDING_CONFIG
 
@@ -35,6 +37,7 @@ noun sentence masculine feminine neuter""".split()
 # fixture extracted from one) carries the same list; tests check it against a fresh derivation.
 _HOMOGRAPHS = Path(__file__).with_name("de_english_homographs.json")
 LANGS = {
+    "fr": {"name": "French", "endonym": "Français", "articles": {}},
     "de": {"name": "German", "endonym": "Deutsch", "articles": {"m": "der", "f": "die", "n": "das"},
            "grounding": {"cue_words": _DE_CUES,
                          "name_cues": GROUNDING_CONFIG["name_cues"]
@@ -82,7 +85,9 @@ def grounding_config(lang: str, retrieval: int | None = None, facts: int | None 
     return cfg | {"checks": [checks]} if checks else cfg
 
 
-def create(out: Path, lang: str) -> sqlite3.Connection:
+def create(out: Path, lang: str, built: str | None = None) -> sqlite3.Connection:
+    """A new empty pack at `out`. `built` (YYYY-MM-DD) is the date recorded in its meta, today by default;
+    fixing it makes a rebuild from the same source byte-identical (the bundled French pack)."""
     if out.exists():
         out.unlink()
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -90,7 +95,7 @@ def create(out: Path, lang: str) -> sqlite3.Connection:
     con.executescript(files("ibeto.packs").joinpath("schema.sql").read_text())
     meta = {"format": str(PACK_FORMAT), "lang": lang, "name": LANGS[lang]["name"],
             "endonym": LANGS[lang]["endonym"],
-            "license": "CC BY-SA 4.0", "built": time.strftime("%Y-%m-%d"),
+            "license": "CC BY-SA 4.0", "built": built or time.strftime("%Y-%m-%d"),
             "articles": json.dumps(LANGS[lang]["articles"], ensure_ascii=False),
             "grounding": json.dumps(grounding_config(lang), ensure_ascii=False)}
     con.executemany("INSERT INTO meta VALUES (?,?)", meta.items())
@@ -119,16 +124,44 @@ def add_dictionary(con: sqlite3.Connection, lines, lang: str) -> int:
     return n
 
 
+def build_french(page: Path, out: Path, built: str | None = None) -> int:
+    """The French pilot pack from the Français interactif chapter 1 page, written to `out` only once complete
+    (no half-built file under the final name). Returns the number of vocabulary rows."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out.parent) as scratch:
+        staged = Path(scratch) / "fr.pack.sqlite"
+        con = create(staged, "fr", built)
+        try:
+            with con:
+                rows = add_french_pilot(con, page)
+        finally:
+            con.close()
+        staged.replace(out)
+    return rows
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("lang", choices=sorted(LANGS))
-    ap.add_argument("--kaikki", required=True, help="kaikki.org JSONL for this language")
+    ap.add_argument("--kaikki", help="kaikki.org JSONL for the German pack")
+    ap.add_argument("--fi", type=Path, help="Français interactif chapter 1 vocabulary HTML (fr pilot)")
     ap.add_argument("--dib", help="dir with Deutsch im Blick voc{N}.html pages (de only)")
     ap.add_argument("--grimm", help="dir with Grimm Grammar <slug>.html pages (de only)")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--built", help="date recorded in the pack (YYYY-MM-DD); default today")
     args = ap.parse_args()
+    if args.built and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.built):
+        ap.error("--built takes YYYY-MM-DD")
     out = Path(args.out).expanduser()
-    con = create(out, args.lang)
+    if args.lang == "fr":
+        if not args.fi or args.kaikki or args.dib or args.grimm:
+            ap.error("the French vocabulary pilot takes --fi and --out")
+        rows = build_french(args.fi.expanduser(), out, args.built)
+        print(f"{out}: French pilot, 3 lessons, {rows} vocabulary items")
+        return
+    if not args.kaikki or args.fi:
+        ap.error("the German pack requires --kaikki and does not use --fi")
+    con = create(out, args.lang, args.built)
     with open(Path(args.kaikki).expanduser(), encoding="utf-8") as f:
         n = add_dictionary(con, f, args.lang)
     if args.dib:

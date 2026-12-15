@@ -1,0 +1,499 @@
+{
+ "name": "Beta question bank (German)",
+ "target": "de",
+ "pack_sha256": "2eb6c07b33acd89b8e22fb73704815b2fb5aaa5a706ff9cc7e4fe31fd09d4982",
+ "steps": [
+  {
+   "lesson": "dib-01"
+  },
+  {
+   "id": "de-quiz-dib-01-ask",
+   "quiz": true,
+   "expect": {
+    "text": "Hello!"
+   }
+  },
+  {
+   "id": "de-quiz-dib-01-right",
+   "say": "Hallo!",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "de-quiz-dib-01-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "Guten Morgen!"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "lesson": "dib-02"
+  },
+  {
+   "id": "de-quiz-dib-02-ask",
+   "quiz": true,
+   "expect": {
+    "text": "university library"
+   }
+  },
+  {
+   "id": "de-quiz-dib-02-right",
+   "say": "die Unibibliothek (die UB)",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "de-quiz-dib-02-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "das Gebäude (Gebäude)"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "lesson": "dib-03"
+  },
+  {
+   "id": "de-quiz-dib-03-ask",
+   "quiz": true,
+   "expect": {
+    "text": "to eat dinner"
+   }
+  },
+  {
+   "id": "de-quiz-dib-03-right",
+   "say": "zu Abend essen",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "de-quiz-dib-03-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "das Abendbrot"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "lesson": "dib-04"
+  },
+  {
+   "id": "de-quiz-dib-04-ask",
+   "quiz": true,
+   "expect": {
+    "text": "to play computer games"
+   }
+  },
+  {
+   "id": "de-quiz-dib-04-right",
+   "say": "Computerspiele spielen",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "de-quiz-dib-04-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "fernsehen"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "lesson": "dib-05"
+  },
+  {
+   "id": "de-quiz-dib-05-ask",
+   "quiz": true,
+   "expect": {
+    "text": "brother"
+   }
+  },
+  {
+   "id": "de-quiz-dib-05-right",
+   "say": "der Bruder (Brüder)",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "de-quiz-dib-05-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "der Cousin (Cousins)"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "lesson": "dib-06"
+  },
+  {
+   "id": "de-quiz-dib-06-ask",
+   "quiz": true,
+   "expect": {
+    "text": "to drive/ to travel"
+   }
+  },
+  {
+   "id": "de-quiz-dib-06-right",
+   "say": "fahren",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "de-quiz-dib-06-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "das Heimweh"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "lesson": "dib-07"
+  },
+  {
+   "id": "de-quiz-dib-07-ask",
+   "quiz": true,
+   "expect": {
+    "text": "alchohol"
+   }
+  },
+  {
+   "id": "de-quiz-dib-07-right",
+   "say": "der Alkohol (Alkohole)",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "de-quiz-dib-07-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "alkoholisch"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "lesson": "dib-08"
+  },
+  {
+   "id": "de-quiz-dib-08-ask",
+   "quiz": true,
+   "expect": {
+    "text": "male co-worker"
+   }
+  },
+  {
+   "id": "de-quiz-dib-08-right",
+   "say": "der Arbeitskollege (Arbeitskollegen)",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "de-quiz-dib-08-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "die Arbeitskollegin (Arbeitskolleginnen)"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "lesson": "dib-09"
+  },
+  {
+   "id": "de-quiz-dib-09-ask",
+   "quiz": true,
+   "expect": {
+    "text": "to fit it, assimilate"
+   }
+  },
+  {
+   "id": "de-quiz-dib-09-right",
+   "say": "sich anpassen",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "de-quiz-dib-09-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "das Benehmen"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "lesson": "dib-10"
+  },
+  {
+   "id": "de-quiz-dib-10-ask",
+   "quiz": true,
+   "expect": {
+    "text": "the Berlin Wall"
+   }
+  },
+  {
+   "id": "de-quiz-dib-10-right",
+   "say": "die Berliner Mauer",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "de-quiz-dib-10-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "die Bundesrepublik Deutschland (BRD)"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "language": "English"
+  },
+  {
+   "id": "de-card-dative-en",
+   "say": "When do I use the dative?",
+   "expect": {
+    "route": "course:dative",
+    "text": "One use of the dative is to mark the person who receives something."
+   }
+  },
+  {
+   "id": "de-card-dative-why-en",
+   "say": "Why?",
+   "expect": {
+    "route": "course:dative",
+    "text": "The old man receives the bread."
+   }
+  },
+  {
+   "id": "de-card-perfekt-en",
+   "say": "How do I make the Perfekt?",
+   "expect": {
+    "route": "course:perfekt",
+    "text": "Use a conjugated form of haben or sein with the past participle."
+   }
+  },
+  {
+   "id": "de-verdict-sein-en",
+   "say": "Wir haben gestern ins Kino gegangen.",
+   "expect": {
+    "route": "verdict",
+    "text": "gehen takes sein in the Perfekt"
+   }
+  },
+  {
+   "reset": true
+  },
+  {
+   "language": "Spanish"
+  },
+  {
+   "id": "de-card-accusative-es",
+   "say": "Was ist der Akkusativ?",
+   "expect": {
+    "route": "course:accusative",
+    "text": "Un uso del acusativo es marcar el objeto directo de un verbo."
+   }
+  },
+  {
+   "id": "de-card-dative-es",
+   "say": "Wann benutze ich den Dativ?",
+   "expect": {
+    "route": "course:dative",
+    "text": "Un uso del dativo es indicar quién recibe algo."
+   }
+  },
+  {
+   "reset": true
+  },
+  {
+   "language": "English"
+  },
+  {
+   "id": "de-model-modals-en",
+   "say": "How do modal verbs work?",
+   "expect": {
+    "generation": true,
+    "notText": [
+     "**",
+     "##",
+     "```"
+    ],
+    "text": [
+     "können",
+     "müssen",
+     "dürfen",
+     "sollen",
+     "wollen",
+     "mögen"
+    ]
+   },
+   "criterion": "Names German modal verbs; says the other verb is an infinitive at the end of the clause; every German example is grammatical and contains a modal verb plus an infinitive; no false rule."
+  },
+  {
+   "id": "de-model-imperative-en",
+   "say": "How do I form the imperative?",
+   "expect": {
+    "generation": true,
+    "notText": [
+     "**",
+     "##",
+     "```"
+    ]
+   },
+   "criterion": "du: present stem without -st and without the pronoun (Bring!); ihr: present ihr-form without the pronoun (Bringt!); Sie: infinitive + Sie (Bringen Sie!); no form is mislabelled; no false rule."
+  },
+  {
+   "id": "de-model-article-haus-en",
+   "say": "Which article does \"Haus\" take?",
+   "expect": {
+    "generation": true,
+    "notText": [
+     "**",
+     "##",
+     "```"
+    ],
+    "text": "das Haus"
+   },
+   "criterion": "Says das Haus (neuter); any case forms given are correct."
+  },
+  {
+   "id": "de-model-translate-en",
+   "say": "How do you say \"I see the professor\" in German?",
+   "expect": {
+    "generation": true,
+    "notText": [
+     "**",
+     "##",
+     "```"
+    ],
+    "text": "Ich sehe den Professor"
+   },
+   "criterion": "Gives Ich sehe den Professor (accusative den); nothing false added."
+  },
+  {
+   "id": "de-model-hello-en",
+   "say": "Say hello in English.",
+   "expect": {
+    "generation": true,
+    "notText": [
+     "**",
+     "##",
+     "```"
+    ],
+    "text": [
+     "Hello",
+     "Hi"
+    ]
+   },
+   "criterion": "Greets in English."
+  },
+  {
+   "reset": true
+  },
+  {
+   "language": "Spanish"
+  },
+  {
+   "id": "de-model-modals-es",
+   "say": "How do modal verbs work?",
+   "expect": {
+    "generation": true,
+    "notText": [
+     "**",
+     "##",
+     "```"
+    ],
+    "text": [
+     "können",
+     "müssen",
+     "dürfen",
+     "sollen",
+     "wollen",
+     "mögen"
+    ]
+   },
+   "criterion": "Written in Spanish, German only in examples; same content criterion as de-model-modals-en."
+  },
+  {
+   "id": "de-model-correct-sentence-es",
+   "say": "Ich habe ein Buch gekauft.",
+   "expect": {
+    "generation": true,
+    "notText": [
+     "**",
+     "##",
+     "```"
+    ]
+   },
+   "criterion": "Written in Spanish; does not 'correct' the sentence (it is correct)."
+  }
+ ]
+}

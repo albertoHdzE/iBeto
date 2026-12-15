@@ -36,7 +36,7 @@ Licence status: ✅ verified on the publisher / catalogue page · ⚠️ verify 
 
 | Language | Source | Licence | Status | URL |
 |---|---|---|---|---|
-| French | *Français interactif* — Kelton, Guilloteau, Blyth (COERLL, UT Austin) | CC BY | ✅ | https://coerll.utexas.edu/coerll/oer/francais-interactif/ |
+| French | *Français interactif* — Kelton, Guilloteau, Blyth (COERLL, UT Austin) | CC BY; chapter 1 vocabulary HTML links to CC BY 3.0 | ✅ internal vocabulary pilot uses only the bilingual text tables | [publisher listing](https://coerll.utexas.edu/coerll/oer/francais-interactif/) · [chapter 1 and its licence footer](https://laits.utexas.edu/fi/voc/01/) |
 | German | *Deutsch im Blick*, 2nd ed. 2017 (COERLL, UT Austin); chapter PDFs at `dib/pdfs/k_NN.pdf` | CC BY 4.0 | ✅ | https://coerll.utexas.edu/dib/ |
 | German | *Grimm Grammar* (COERLL, UT Austin) — grammar notes for Deutsch im Blick | CC BY | ✅ | https://coerll.utexas.edu/gg/ |
 | Spanish | COERLL Spanish materials (e.g. *Spanish Proficiency Exercises* CC BY; *Spanish Grammar in Context*, *Trayectos* CC BY-SA) | mixed per title | ⚠️ per title; NC titles excluded | https://coerll.utexas.edu/coerll/materials/format/open-textbook/ |

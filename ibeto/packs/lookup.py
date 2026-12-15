@@ -1025,13 +1025,22 @@ def lesson_context(con: sqlite3.Connection, unit: str) -> str:
 
 
 def quiz_items(con: sqlite3.Connection, unit: str) -> list[tuple[str, list[str]]]:
-    """(gloss, targets) for the chapter, in course order: every target the course gives for that gloss (compared
-    without bracket text and punctuation) is right. Items with alternatives or gaps are left out (the checker cannot read them)."""
-    by: dict[str, tuple[str, list[str]]] = {}   # same meaning, bracket text aside ("Hello (“good day”).")
+    """(gloss, targets) for the chapter, in course order: every target the course gives for the same gloss
+    (compared without punctuation and case) is right. Bracket text is part of the gloss: it often changes the meaning
+    ("(formal)", "(female)", "(for an exam)"), so those items are asked apart. Left out: items with alternatives or
+    gaps (the checker cannot read them) and glosses that are only bracket text ("(Vorlesungsverzeichnisse)")."""
+    by: dict[str, tuple[str, list[str]]] = {}
     for r in unit_vocab(con, unit):
-        if not _QUIZ_SKIP.search(r["target"]):
-            by.setdefault(_quiz_norm(r["gloss"]).casefold(), (r["gloss"], []))[1].append(r["target"])
+        if not _QUIZ_SKIP.search(r["target"]) and _quiz_norm(r["gloss"]):
+            by.setdefault(quiz_key(r["gloss"]), (r["gloss"], []))[1].append(r["target"])
     return list(by.values())
+
+
+def quiz_key(gloss: str) -> str:
+    """Two glosses ask the same quiz question iff their keys are equal: punctuation, brackets and case aside."""
+    s = unicodedata.normalize("NFC", gloss).replace("\u2019", "'").replace("\u2018", "'")
+    s = re.sub(r"[()\[\].!?,;:\"\u201c\u201d\u201e\u00ab\u00bb]", " ", s)
+    return " ".join(s.split()).casefold()
 
 
 def _quiz_norm(s: str) -> str:

@@ -1,0 +1,67 @@
+{
+ "name": "French practice chat",
+ "target": "fr",
+ "pack_sha256": "62a5e1c4211ccedb7caf27328206ab7045fba143efad1a78947518dc2057f41a",
+ "steps": [
+  {
+   "language": "Spanish"
+  },
+  {
+   "lesson": "fi-01"
+  },
+  {
+   "say": "Bonjour ! Je m'appelle Alberto.",
+   "expect": {
+    "generation": true
+   }
+  },
+  {
+   "say": "Comment dit-on 'good evening' ?",
+   "expect": {
+    "generation": true
+   }
+  },
+  {
+   "say": "Je suis très bien, merci. Et vous ?",
+   "expect": {
+    "generation": true
+   }
+  },
+  {
+   "say": "¿Cuándo uso el subjuntivo?",
+   "expect": {
+    "generation": true
+   }
+  },
+  {
+   "reset": true
+  },
+  {
+   "language": "English"
+  },
+  {
+   "lesson": "fi-03"
+  },
+  {
+   "say": "Aujourd'hui c'est lundi.",
+   "expect": {
+    "generation": true
+   }
+  },
+  {
+   "say": "How do I say 'calendar' in French?",
+   "expect": {
+    "generation": true
+   }
+  },
+  {
+   "say": "Je vais à le cinéma demain.",
+   "expect": {
+    "generation": true
+   }
+  },
+  {
+   "leave": true
+  }
+ ]
+}

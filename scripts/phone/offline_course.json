@@ -1,0 +1,17 @@
+{
+  "name": "Offline course",
+  "courseOnly": true,
+  "steps": [
+    {"lesson": "dib-02"},
+    {"readFirstNote": true, "expect": {"reading": true}},
+    {"quiz": true},
+    {"say": "die Unibibliothek", "expect": {"route": "quiz:right"}},
+    {"stopQuiz": true},
+    {"say": "Wann benutze ich den Dativ?", "expect": {"route": "course:dative", "text": "who receives"}},
+    {"say": "Why?", "expect": {"route": "course:dative", "text": "indirect object"}},
+    {"say": "How do I make the Perfekt?", "expect": {"route": "course:perfekt", "text": "stem mach-"}},
+    {"language": "Spanish"},
+    {"say": "Was ist der Akkusativ?", "expect": {"route": "course:accusative", "text": "objeto directo"}},
+    {"leave": true}
+  ]
+}

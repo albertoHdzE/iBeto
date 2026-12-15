@@ -1,0 +1,56 @@
+{
+ "name": "French vocabulary pilot",
+ "target": "fr",
+ "pack_sha256": "62a5e1c4211ccedb7caf27328206ab7045fba143efad1a78947518dc2057f41a",
+ "courseOnly": true,
+ "steps": [
+  {
+   "language": "Spanish"
+  },
+  {
+   "lesson": "fi-01"
+  },
+  {
+   "quiz": true,
+   "expect": {
+    "text": "Sir"
+   }
+  },
+  {
+   "say": "Monsieur",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "lesson": "fi-03"
+  },
+  {
+   "quiz": true,
+   "expect": {
+    "text": "calendar"
+   }
+  },
+  {
+   "say": "le calendrier",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "say": "Wann benutze ich den Dativ?",
+   "expect": {
+    "route": "no-model"
+   }
+  },
+  {
+   "leave": true
+  }
+ ]
+}

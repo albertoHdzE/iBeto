@@ -922,6 +922,14 @@ export function unitNotes(db: Db, unit: string): Row[] {
   );
 }
 
+/** Full course reading in its original order, including chunks beyond the tutor prompt budget. */
+export function noteSections(db: Db, noteId: string): {heading: string; body: string}[] {
+  return db.all(
+    'SELECT heading, body FROM note_chunk WHERE note_id = ? ORDER BY CAST(ord AS INTEGER), rowid',
+    [noteId],
+  ) as {heading: string; body: string}[];
+}
+
 // Topic routing (port of lookup.py, §28.2): a message naming a course grammar topic gets that topic's notes,
 // and the app names the chapter that teaches it (coursePointer).
 const TOPIC_SKIP = new Set(['fragen', 'wissen', 'verben', 'plural', 'articles']);
@@ -1090,16 +1098,29 @@ function quizNorm(x: string): string {
 export function quizItems(db: Db, unit: string): [string, string[]][] {
   const by = new Map<string, [string, string[]]>();
   for (const r of unitVocab(db, unit)) {
-    if (QUIZ_SKIP.test(r.target)) {
+    if (QUIZ_SKIP.test(r.target) || !quizNorm(r.gloss)) {
       continue;
     }
-    const key = pyCasefold(quizNorm(r.gloss));
+    const key = quizKey(r.gloss);
     if (!by.has(key)) {
       by.set(key, [r.gloss, []]);
     }
     by.get(key)![1].push(r.target);
   }
   return [...by.values()];
+}
+
+/** See lookup.py quiz_key(): bracket text is part of the question ("(formal)", "(female)"). */
+export function quizKey(gloss: string): string {
+  return pyCasefold(
+    gloss
+      .normalize('NFC')
+      .replace(/[’‘]/gu, "'")
+      .replace(/[()[\].!?,;:"“”„«»]/gu, ' ')
+      .split(/\s+/u)
+      .filter(Boolean)
+      .join(' '),
+  );
 }
 
 /** See lookup.py quiz_check(). */
@@ -1115,6 +1136,78 @@ export function quizCheck(targets: string[], answer: string): QuizVerdict {
   const bare = (t: string) => (t.includes(' ') && QUIZ_ARTICLES.has(t.slice(0, t.indexOf(' '))) ? t.slice(t.indexOf(' ') + 1) : null);
   if (ts.some(t => bare(t) !== null && pyCasefold(bare(t)!) === pyCasefold(a))) {
     return 'article';
+  }
+  return 'wrong';
+}
+
+// --- target course (app-only, no lookup.py counterpart): which language a pack teaches. German is the original
+// setup; French is an internal, sideloaded pilot pack (same schema, vocabulary only), never grounded or checked.
+export type Target = 'de' | 'fr';
+
+/** The pack's meta 'lang' (e.g. 'de', 'fr'), or null if it names none. */
+export function packLang(db: Db): string | null {
+  return meta(db).lang ?? null;
+}
+
+/** The course a pack teaches: 'fr' only for a pack that says so; anything else is the German setup. */
+export function packTarget(db: Db | null): Target {
+  return db && packLang(db) === 'fr' ? 'fr' : 'de';
+}
+
+/** Is `db` a pack for `target`? French must say lang 'fr'; German keeps the original rule (no lang, or 'de'). */
+export function packMatches(db: Db, target: Target): boolean {
+  let lang: string | null;
+  try {
+    lang = packLang(db);
+  } catch {
+    return false; // not a pack (no meta table)
+  }
+  return target === 'fr' ? lang === 'fr' : lang === null || lang === 'de';
+}
+
+export type PackCoverage = {units: number; words: number; notes: number; entries: number};
+
+/** What the pack actually holds, counted (the French notices state it, not a claim about it). */
+export function packCoverage(db: Db): PackCoverage {
+  const n = (table: string) => Number(db.all(`SELECT COUNT(*) AS n FROM ${table}`)[0]?.n ?? 0);
+  return {units: n('unit'), words: n('unit_vocab'), notes: n('note'), entries: n('entry')};
+}
+
+/** French quiz verdicts: no article rule; a missing or wrong accent is its own verdict and is not scored right. */
+export type FrenchQuizVerdict = 'right' | 'case' | 'accent' | 'wrong';
+
+function frNorm(x: string): string {
+  return x
+    .normalize('NFC')
+    .replace(/[’‘ʼ`´]/gu, "'")
+    .replace(/\([^)]*\)/gu, ' ')
+    .replace(/[.!?,;:"“”„«»…]/gu, ' ')
+    .replace(/\s*'\s*/gu, "'") // "l' ami" = "l'ami"
+    .split(/\s+/u)
+    .filter(Boolean)
+    .join(' ');
+}
+const frLower = (x: string) => x.toLowerCase();
+const frLowerFirst = (x: string) => frLower(first(x)) + Array.from(x).slice(1).join('');
+const frBase = (x: string) =>
+  frLower(x).replace(/œ/gu, 'oe').replace(/æ/gu, 'ae').normalize('NFD').replace(/\p{M}/gu, '').normalize('NFC');
+
+/** Check a French quiz answer against the course's targets: punctuation, apostrophe style and spacing do not
+ * matter, nor a capital on the first letter; other case differences are 'case' (scored right); accents must match. */
+export function quizCheckFrench(targets: string[], answer: string): FrenchQuizVerdict {
+  const a = frNorm(answer);
+  const ts = targets.map(frNorm).filter(Boolean);
+  if (!a) {
+    return 'wrong';
+  }
+  if (ts.some(t => t === a || frLowerFirst(t) === frLowerFirst(a))) {
+    return 'right';
+  }
+  if (ts.some(t => frLower(t) === frLower(a))) {
+    return 'case';
+  }
+  if (ts.some(t => frBase(t) === frBase(a))) {
+    return 'accent';
   }
   return 'wrong';
 }
