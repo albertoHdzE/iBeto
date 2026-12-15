@@ -2,6 +2,7 @@
 import * as FS from '@dr.pogodin/react-native-fs';
 
 import {normalizeProgress, type Progress} from './course';
+import {DEFAULT_COURSE, TARGETS} from './courses';
 import type {Target} from './pack';
 
 /** Languages a reply can be written in: label shown to the learner -> name given to the model. */
@@ -13,11 +14,11 @@ export const REPLY_LANGUAGES: [string, string][] = [
   ['Português', 'Portuguese'],
 ];
 
-/** target: the course language the learner picked ('de' unless the French pack is installed and chosen);
+/** target: the course language the learner picked (a registry id, src/courses.ts; German by default);
  * independent of `language`, the reply language. progress: the lesson-path steps finished, by chapter id (chapter
  * ids are unique across courses). */
 export type Settings = {language: string; unit: string | null; target: Target; progress: Progress};
-export const DEFAULT_SETTINGS: Settings = {language: 'English', unit: null, target: 'de', progress: {}};
+export const DEFAULT_SETTINGS: Settings = {language: 'English', unit: null, target: DEFAULT_COURSE, progress: {}};
 
 const FILE = `${FS.DocumentDirectoryPath}/settings.json`;
 const PART = `${FILE}.part`;
@@ -28,15 +29,15 @@ export function normalizeSettings(raw: unknown): Settings {
   return {
     language: REPLY_LANGUAGES.find(([, name]) => name === s.language)?.[1] ?? DEFAULT_SETTINGS.language,
     unit: typeof s.unit === 'string' ? s.unit : null,
-    target: s.target === 'fr' ? 'fr' : 'de',
+    target: typeof s.target === 'string' && TARGETS.includes(s.target) ? s.target : DEFAULT_COURSE,
     progress: normalizeProgress(s.progress),
   };
 }
 
 /** The course shown: the saved target if its pack is installed, else German (the original setup). The saved
- * choice is kept, so French comes back once its pack is there again. */
+ * choice is kept, so that course comes back once its pack is there again. */
 export function activeTarget(saved: Target | null | undefined, installed: Partial<Record<Target, unknown>>): Target {
-  return saved === 'fr' && installed.fr ? 'fr' : 'de';
+  return saved && saved !== DEFAULT_COURSE && installed[saved] ? saved : DEFAULT_COURSE;
 }
 
 /** The saved settings. A save is written to settings.json.part and then moved into place, so the file is never

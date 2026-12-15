@@ -2,7 +2,7 @@
 // unit_alias): a chapter's steps in order, its activities and their items, grading by code, and the learner's
 // progress. Everything here works without the AI model. Packs without a lesson path (the German pack) keep the
 // chapter view and the chat quiz of ./pack.
-import {packLang, quizCheck, quizCheckFrench, type Db, type Row} from './pack';
+import {packLang, quizChecker, type AnyQuizVerdict, type Db, type Row} from './pack';
 
 export type Grading = 'exact' | 'choice' | 'self';
 export type Step = {
@@ -119,13 +119,8 @@ export function activityItems(db: Db, id: string): Item[] {
 
 // --- grading ------------------------------------------------------------------------------------------------
 /** right: accepted; case: accepted with a capitalisation note; others are not accepted and say why. */
-export type ItemVerdict = 'right' | 'case' | 'accent' | 'article' | 'wrong' | 'self';
+export type ItemVerdict = AnyQuizVerdict | 'self';
 export type Checked = {verdict: ItemVerdict; correct: boolean; expected: string[]};
-
-/** The answer checker for the pack's language: French keeps accents meaningful (`accent` is not accepted). */
-function checker(lang: string | null): (targets: string[], answer: string) => ItemVerdict {
-  return lang === 'fr' ? quizCheckFrench : quizCheck;
-}
 
 /** Grade one answer. `exact`: one of the item's accepted forms (as the language's checker reads it); `choice`:
  * one of the accepted choices, exactly; `self`: never graded by code (the learner compares with the reference). */
@@ -138,7 +133,7 @@ export function checkItem(db: Db, act: Activity, item: Item, answer: string): Ch
     const ok = expected.includes(answer);
     return {verdict: ok ? 'right' : 'wrong', correct: ok, expected};
   }
-  const verdict = checker(packLang(db))(expected, answer);
+  const verdict = quizChecker(packLang(db))(expected, answer);
   return {verdict, correct: verdict === 'right' || verdict === 'case', expected};
 }
 

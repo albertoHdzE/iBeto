@@ -1140,21 +1140,24 @@ export function quizCheck(targets: string[], answer: string): QuizVerdict {
   return 'wrong';
 }
 
-// --- target course (app-only, no lookup.py counterpart): which language a pack teaches. German is the original
-// setup; French is an internal, sideloaded pilot pack (same schema, vocabulary only), never grounded or checked.
-export type Target = 'de' | 'fr';
+// --- target course (app-only, no lookup.py counterpart): which language a pack teaches, by its meta 'lang' (the
+// registry, src/courses.ts, lists the courses). German is the original setup: a pack naming no language is German,
+// and only German is grounded and checked.
+export type Target = string;
 
 /** The pack's meta 'lang' (e.g. 'de', 'fr'), or null if it names none. */
 export function packLang(db: Db): string | null {
   return meta(db).lang ?? null;
 }
 
-/** The course a pack teaches: 'fr' only for a pack that says so; anything else is the German setup. */
+/** The course a pack teaches: its meta 'lang'; a pack naming none (or 'de') is the German setup. */
 export function packTarget(db: Db | null): Target {
-  return db && packLang(db) === 'fr' ? 'fr' : 'de';
+  const lang = db ? packLang(db) : null;
+  return lang && lang !== 'de' ? lang : 'de';
 }
 
-/** Is `db` a pack for `target`? French must say lang 'fr'; German keeps the original rule (no lang, or 'de'). */
+/** Is `db` a pack for `target`? A course pack must name its language; German keeps the original rule (no lang, or
+ * 'de'). */
 export function packMatches(db: Db, target: Target): boolean {
   let lang: string | null;
   try {
@@ -1162,7 +1165,7 @@ export function packMatches(db: Db, target: Target): boolean {
   } catch {
     return false; // not a pack (no meta table)
   }
-  return target === 'fr' ? lang === 'fr' : lang === null || lang === 'de';
+  return target === 'de' ? lang === null || lang === 'de' : lang === target;
 }
 
 export type PackCoverage = {units: number; words: number; notes: number; entries: number};
@@ -1210,4 +1213,52 @@ export function quizCheckFrench(targets: string[], answer: string): FrenchQuizVe
     return 'accent';
   }
   return 'wrong';
+}
+
+/** Japanese verdicts: `script` = the answer is in another script than asked (katakana or romaji for hiragana, kana
+ * for romaji); `small` = only a small/large kana differs (っ/つ, ゃ/や); `voicing` = only a voicing mark differs
+ * (か/が, は/ぱ). Neither is accepted: they change the word. */
+export type JapaneseQuizVerdict = 'right' | 'script' | 'small' | 'voicing' | 'wrong';
+
+const JA_FINAL = /[。．.!！]+$/u;
+/** How a Japanese answer is compared: NFKC (full/half width alike; a combining voicing mark joins its kana), case
+ * and spaces ignored (ASCII, ideographic), a final 。 optional. Small kana, long vowels and voicing are kept. */
+export function jaNorm(x: string): string {
+  return x.normalize('NFKC').toLowerCase().replace(/[\s　]+/gu, '').replace(JA_FINAL, '');
+}
+const KATA_HIRA = (x: string) => x.replace(/[ァ-ヶ]/gu, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+const SMALL_KANA: Record<string, string> = {ぁ: 'あ', ぃ: 'い', ぅ: 'う', ぇ: 'え', ぉ: 'お', っ: 'つ', ゃ: 'や', ゅ: 'ゆ', ょ: 'よ', ゎ: 'わ'};
+const unSmall = (x: string) => x.replace(/[ぁぃぅぇぉっゃゅょゎ]/gu, c => SMALL_KANA[c]);
+const unVoice = (x: string) => x.normalize('NFD').replace(/[゙゚]/gu, '').normalize('NFC');
+const isLatin = (x: string) => /^[\p{Script=Latin}\d\s'.,!?-]+$/u.test(x);
+const hasKana = (x: string) => /[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(x);
+
+/** Check a Japanese answer against the item's accepted forms (each written out in the pack, e.g. both "tookyoo"
+ * and "tōkyō"). */
+export function quizCheckJapanese(targets: string[], answer: string): JapaneseQuizVerdict {
+  const a = jaNorm(answer);
+  const ts = targets.map(jaNorm).filter(Boolean);
+  if (!a) {
+    return 'wrong';
+  }
+  if (ts.includes(a)) {
+    return 'right';
+  }
+  if (ts.some(t => KATA_HIRA(t) === KATA_HIRA(a)) || ts.every(t => isLatin(t) !== isLatin(a) && (hasKana(t) || hasKana(a)))) {
+    return 'script';
+  }
+  if (ts.some(t => unSmall(t) === unSmall(a))) {
+    return 'small';
+  }
+  if (ts.some(t => unVoice(t) === unVoice(a))) {
+    return 'voicing';
+  }
+  return 'wrong';
+}
+
+export type AnyQuizVerdict = QuizVerdict | FrenchQuizVerdict | JapaneseQuizVerdict;
+
+/** The answer checker for a pack language: French and Japanese have their own; anything else is German's. */
+export function quizChecker(lang: string | null): (targets: string[], answer: string) => AnyQuizVerdict {
+  return lang === 'fr' ? quizCheckFrench : lang === 'ja' ? quizCheckJapanese : quizCheck;
 }

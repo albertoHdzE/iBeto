@@ -82,10 +82,10 @@ android {
         applicationId "com.ibeto"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 3
+        versionCode 4
         versionName "1.0"
     }
-    // the French pilot pack ships with the app (asset packs/fr.pack.sqlite, recipe mobile/assets/packs.json)
+    // the bundled course packs and recordings ship with the app (assets packs/, audio/; registry mobile/assets/packs.json)
     sourceSets {
         main {
             assets.srcDirs += ['../../assets']

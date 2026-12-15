@@ -8,7 +8,8 @@
 // - GERMAN_QUIZ: the German pack's quiz wording. Its question names German, its 'article' feedback states a
 //   German rule and its cues are the course's English glosses. A future pack brings its own table with its own
 //   rules; nothing here is meant as universal.
-import type {FrenchQuizVerdict, PackCoverage, QuizVerdict, Target} from './pack';
+import type {AnyQuizVerdict, FrenchQuizVerdict, PackCoverage, QuizVerdict, Target} from './pack';
+import {course} from './courses';
 
 /** A title closed as a sentence: no second stop after "Bonjour!" or "Ça va?". */
 const dot = (t: string) => (/[.!?…]$/u.test(t.trim()) ? t.trim() : `${t}.`);
@@ -297,11 +298,7 @@ export function frenchPilotStrings(language: string | null | undefined): FrenchP
   return FRENCH_PILOT[courseLocale(language)];
 }
 
-/** Name of each course language in each reply language, and the notice after switching course. */
-const TARGET_NAMES: Record<Target, Record<CourseLocale, string>> = {
-  de: {English: 'German', Spanish: 'alemán', French: 'allemand', Italian: 'tedesco', Portuguese: 'alemão'},
-  fr: {English: 'French', Spanish: 'francés', French: 'français', Italian: 'francese', Portuguese: 'francês'},
-};
+/** The notice after switching course; each course's name in each reply language is in the registry. */
 const SWITCHED: Record<CourseLocale, (name: string) => string> = {
   English: n => `Course language: ${n}.`,
   Spanish: n => `Idioma del curso: ${n}.`,
@@ -311,9 +308,118 @@ const SWITCHED: Record<CourseLocale, (name: string) => string> = {
 };
 
 export function targetName(target: Target, language: string | null | undefined): string {
-  return TARGET_NAMES[target][courseLocale(language)];
+  return course(target).names[courseLocale(language)];
 }
 
 export function targetSwitched(target: Target, language: string | null | undefined): string {
   return SWITCHED[courseLocale(language)](targetName(target, language));
+}
+
+// Any other course (e.g. the Japanese preview): the course's name comes from the registry, in the reply language.
+// Its quiz verdicts are its checker's (quizChecker): script, small kana and voicing say why an answer is refused.
+export type OtherCourseStrings = {
+  lessonStarted: (title: string) => string;
+  quizEmpty: (title: string) => string;
+  coverage: (c: PackCoverage, name: string, preview: boolean) => string;
+  chatUnavailable: (name: string, coverage: string, then: string) => string;
+  practise: string;
+  ask: (cue: string, name: string) => string;
+  says: Record<AnyQuizVerdict, (t: string) => string>;
+};
+
+const OTHER: Record<CourseLocale, OtherCourseStrings> = {
+  English: {
+    lessonStarted: t => `Chapter: ${dot(t)} Open Path to work through its lessons and exercises, or tap Quiz to practise its words.`,
+    quizEmpty: t => `${t} has no words to practise.`,
+    coverage: (c, n, p) => `${n[0].toUpperCase()}${n.slice(1)} course${p ? ' (preview)' : ''}: ${c.units} chapter(s), ${c.words} words, ${c.notes} readings.`,
+    chatUnavailable: (n, cov, then) => `Open chat in ${n} is not available: iBeto has not verified a model for it. ${cov} ${then}`,
+    practise: 'Meanwhile, open Course and start a chapter: its lessons and exercises are checked by the app.',
+    ask: (cue, n) => `How do you write "${cue}" in ${n}?`,
+    says: {
+      right: t => `Right! ${t}`,
+      case: t => `Right, but mind the capital letters: ${t}`,
+      accent: t => `Almost: mind the accents: ${t}`,
+      article: t => `Almost: mind the article: ${t}`,
+      script: t => `Not accepted: write it in the script asked for: ${t}`,
+      small: t => `Not accepted: mind the small letters (っ ゃ ゅ ょ): ${t}`,
+      voicing: t => `Not accepted: mind the voicing marks (゛ ゜): ${t}`,
+      wrong: t => `Not quite. The course says: ${t}`,
+    },
+  },
+  Spanish: {
+    lessonStarted: t => `Capítulo: ${dot(t)} Abre "Path" para seguir sus lecciones y ejercicios, o toca "Quiz" para practicar sus palabras.`,
+    quizEmpty: t => `${t} no tiene palabras para practicar.`,
+    coverage: (c, n, p) => `Curso de ${n}${p ? ' (versión preliminar)' : ''}: ${c.units} capítulo(s), ${c.words} palabras, ${c.notes} lecturas.`,
+    chatUnavailable: (n, cov, then) => `El chat libre en ${n} no está disponible: iBeto no ha verificado un modelo para ello. ${cov} ${then}`,
+    practise: 'Mientras tanto, abre "Course" y empieza un capítulo: sus lecciones y ejercicios los corrige la app.',
+    ask: (cue, n) => `¿Cómo se escribe "${cue}" en ${n}?`,
+    says: {
+      right: t => `¡Correcto! ${t}`,
+      case: t => `Correcto, pero ojo con las mayúsculas: ${t}`,
+      accent: t => `Casi: ojo con los acentos: ${t}`,
+      article: t => `Casi: ojo con el artículo: ${t}`,
+      script: t => `No aceptado: escríbelo en la escritura pedida: ${t}`,
+      small: t => `No aceptado: ojo con las letras pequeñas (っ ゃ ゅ ょ): ${t}`,
+      voicing: t => `No aceptado: ojo con las marcas de sonorización (゛ ゜): ${t}`,
+      wrong: t => `No del todo. El curso dice: ${t}`,
+    },
+  },
+  French: {
+    lessonStarted: t => `Chapitre : ${dot(t)} Ouvre « Path » pour suivre ses leçons et exercices, ou touche « Quiz » pour pratiquer ses mots.`,
+    quizEmpty: t => `${t} n'a pas de mots à pratiquer.`,
+    coverage: (c, n, p) => `Cours de ${n}${p ? ' (aperçu)' : ''} : ${c.units} chapitre(s), ${c.words} mots, ${c.notes} lectures.`,
+    chatUnavailable: (n, cov, then) => `La conversation libre en ${n} n'est pas disponible : iBeto n'a pas vérifié de modèle pour cela. ${cov} ${then}`,
+    practise: "En attendant, ouvre « Course » et commence un chapitre : ses leçons et exercices sont corrigés par l'app.",
+    ask: (cue, n) => `Comment écrit-on « ${cue} » en ${n} ?`,
+    says: {
+      right: t => `Juste ! ${t}`,
+      case: t => `Juste, mais attention aux majuscules : ${t}`,
+      accent: t => `Presque : attention aux accents : ${t}`,
+      article: t => `Presque : attention à l'article : ${t}`,
+      script: t => `Non accepté : écris-le dans l'écriture demandée : ${t}`,
+      small: t => `Non accepté : attention aux petits caractères (っ ゃ ゅ ょ) : ${t}`,
+      voicing: t => `Non accepté : attention aux signes de voisement (゛ ゜) : ${t}`,
+      wrong: t => `Pas tout à fait. Le cours dit : ${t}`,
+    },
+  },
+  Italian: {
+    lessonStarted: t => `Capitolo: ${dot(t)} Apri "Path" per seguire le sue lezioni ed esercizi, o tocca "Quiz" per esercitarti con le sue parole.`,
+    quizEmpty: t => `${t} non ha parole da esercitare.`,
+    coverage: (c, n, p) => `Corso di ${n}${p ? ' (anteprima)' : ''}: ${c.units} capitolo/i, ${c.words} parole, ${c.notes} letture.`,
+    chatUnavailable: (n, cov, then) => `La chat libera in ${n} non è disponibile: iBeto non ha verificato un modello per questo. ${cov} ${then}`,
+    practise: "Intanto apri \"Course\" e inizia un capitolo: le sue lezioni ed esercizi sono corretti dall'app.",
+    ask: (cue, n) => `Come si scrive "${cue}" in ${n}?`,
+    says: {
+      right: t => `Giusto! ${t}`,
+      case: t => `Giusto, ma attenzione alle maiuscole: ${t}`,
+      accent: t => `Quasi: attenzione agli accenti: ${t}`,
+      article: t => `Quasi: attenzione all'articolo: ${t}`,
+      script: t => `Non accettato: scrivilo nella scrittura richiesta: ${t}`,
+      small: t => `Non accettato: attenzione ai caratteri piccoli (っ ゃ ゅ ょ): ${t}`,
+      voicing: t => `Non accettato: attenzione ai segni di sonorizzazione (゛ ゜): ${t}`,
+      wrong: t => `Non proprio. Il corso dice: ${t}`,
+    },
+  },
+  Portuguese: {
+    lessonStarted: t => `Capítulo: ${dot(t)} Abra "Path" para seguir as suas lições e exercícios, ou toque em "Quiz" para praticar as palavras.`,
+    quizEmpty: t => `${t} não tem palavras para praticar.`,
+    coverage: (c, n, p) => `Curso de ${n}${p ? ' (prévia)' : ''}: ${c.units} capítulo(s), ${c.words} palavras, ${c.notes} leituras.`,
+    chatUnavailable: (n, cov, then) => `O chat livre em ${n} não está disponível: o iBeto não verificou um modelo para isso. ${cov} ${then}`,
+    practise: 'Enquanto isso, abra "Course" e comece um capítulo: as lições e exercícios são corrigidos pelo app.',
+    ask: (cue, n) => `Como se escreve "${cue}" em ${n}?`,
+    says: {
+      right: t => `Certo! ${t}`,
+      case: t => `Certo, mas atenção às maiúsculas: ${t}`,
+      accent: t => `Quase: atenção aos acentos: ${t}`,
+      article: t => `Quase: atenção ao artigo: ${t}`,
+      script: t => `Não aceito: escreva na escrita pedida: ${t}`,
+      small: t => `Não aceito: atenção às letras pequenas (っ ゃ ゅ ょ): ${t}`,
+      voicing: t => `Não aceito: atenção às marcas de sonorização (゛ ゜): ${t}`,
+      wrong: t => `Não exatamente. O curso diz: ${t}`,
+    },
+  },
+};
+
+export function otherCourseStrings(language: string | null | undefined): OtherCourseStrings {
+  return OTHER[courseLocale(language)];
 }

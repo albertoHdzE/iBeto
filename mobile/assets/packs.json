@@ -1,5 +1,31 @@
 {
+  "de": {
+    "lang": "de",
+    "delivery": "download",
+    "script": "latin",
+    "chat": "grounded",
+    "preview": false,
+    "names": {
+      "English": "German",
+      "Spanish": "alemán",
+      "French": "allemand",
+      "Italian": "tedesco",
+      "Portuguese": "alemão"
+    }
+  },
   "fr": {
+    "lang": "fr",
+    "delivery": "bundled",
+    "script": "latin",
+    "chat": "practice",
+    "preview": false,
+    "names": {
+      "English": "French",
+      "Spanish": "francés",
+      "French": "français",
+      "Italian": "francese",
+      "Portuguese": "francês"
+    },
     "file": "fr.pack.sqlite",
     "name": "French course (Français interactif, chapters 0-13)",
     "built": "2026-12-15",
@@ -19,5 +45,32 @@
       "sha256": "48cb841dad2ad20fd690f8f3a91b2ca785f8384accd7c0758c4f0342d6bb71e4"
     },
     "ffmpeg": "8.1.1"
+  },
+  "ja": {
+    "lang": "ja",
+    "delivery": "bundled",
+    "script": "japanese",
+    "chat": "none",
+    "preview": true,
+    "names": {
+      "English": "Japanese",
+      "Spanish": "japonés",
+      "French": "japonais",
+      "Italian": "giapponese",
+      "Portuguese": "japonês"
+    },
+    "file": "ja.pack.sqlite",
+    "name": "Japanese starter (JPN101 hiragana, preview)",
+    "built": "2026-12-15",
+    "bytes": 163840,
+    "sha256": "08dae26a9f7f6a2eeb6c97cfcb8acf3c2ad2611f912ee2b6e89a923d53ba00df",
+    "units": 1,
+    "words": 41,
+    "activities": 7,
+    "items": 99,
+    "source": {
+      "inputs": "ibeto/packs/data/jpn101_inputs.json",
+      "sha256": "2f2da1fcdc9af29afc52a475a6bcb680bf031f8cbcc622dadf4a631463eaa722"
+    }
   }
 }

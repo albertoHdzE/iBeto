@@ -4,7 +4,7 @@ import * as FS from '@dr.pogodin/react-native-fs';
 import {open} from '@op-engineering/op-sqlite';
 import {Platform} from 'react-native';
 
-import BUNDLED from '../assets/packs.json';
+import {COURSES, TARGETS, type PackFile} from './courses';
 import {downloadPart} from './llm';
 import {packMatches, type Db, type Target} from './pack';
 import {DEFAULT_PACK, type Download} from './models';
@@ -16,20 +16,17 @@ export const PACK_FILE = DEFAULT_PACK.file;
 // (/sdcard/Android/data/<app>/files), not the private Documents dir of a release build.
 export const PACK_DIRS = [PACK_DIR, ...(FS.ExternalDirectoryPath ? [`${FS.ExternalDirectoryPath}/packs`] : [])];
 
-/** A pack file the app can verify: its name, size and SHA-256. */
-export type PackFile = {file: string; bytes: number; sha256: string};
+export {TARGETS, type PackFile};
 
-/** One course the app can show. German is downloaded from the release asset (`download`); the French pilot pack
- * is shipped inside the app (`bundled`, mobile/assets/packs.json, rebuilt by `python -m ibeto.packs.bundled`) and
+/** One course's pack, from the registry (src/courses.ts, mobile/assets/packs.json): downloaded from a release
+ * asset (`download`, German) or shipped inside the app (`bundled`, rebuilt by `python -m ibeto.packs.bundled`) and
  * installed on launch. */
 export type TargetPack = {target: Target; file: string; name: string; download: Download | null; bundled: PackFile | null};
-export const TARGET_PACKS: Record<Target, TargetPack> = {
-  de: {target: 'de', file: DEFAULT_PACK.file, name: DEFAULT_PACK.name, download: DEFAULT_PACK, bundled: null},
-  fr: {target: 'fr', file: BUNDLED.fr.file, name: BUNDLED.fr.name, download: null, bundled: BUNDLED.fr},
-};
-export const TARGETS: Target[] = ['de', 'fr'];
+export const TARGET_PACKS: Record<Target, TargetPack> = Object.fromEntries(
+  COURSES.map(c => [c.id, {target: c.id, file: c.file, name: c.name, download: c.download, bundled: c.bundled}]),
+);
 
-/** The pack the app verifies for `target`: the downloadable German pack or the bundled French one. */
+/** The pack the app verifies for `target`: its download or its bundled file. */
 export const expectedPack = (target: Target): PackFile => TARGET_PACKS[target].download ?? TARGET_PACKS[target].bundled!;
 
 /** The first supported dir holding `file`, or null. */
@@ -142,32 +139,45 @@ export async function recoverPacks(): Promise<void> {
   }
 }
 
-/** Install the French pilot pack shipped in the app, unless the installed one is already that file. No developer
- * step: the pack is an app resource (iOS bundle, Android asset `packs/<file>`). */
+/** Install every pack shipped in the app, unless the installed one is already that file. No developer step: the
+ * packs are app resources (iOS bundle folder `packs/`, Android asset `packs/<file>`, both from mobile/assets/packs).
+ * One that fails is reported; the others are still installed. */
 export async function installBundledPacks(): Promise<void> {
+  const failed: string[] = [];
   for (const t of TARGETS) {
     const spec = TARGET_PACKS[t].bundled;
     if (!spec) {
       continue;
     }
-    const dest = `${PACK_DIR}/${spec.file}`;
-    if (await isPack(dest, spec)) {
-      continue;
+    try {
+      await installBundled(spec, TARGET_PACKS[t].name);
+    } catch (e) {
+      failed.push(String(e instanceof Error ? e.message : e));
     }
-    await FS.mkdir(PACK_DIR);
-    const part = `${dest}.part`;
-    await unlinkIfThere(part);
-    if (Platform.OS === 'android') {
-      await FS.copyFileAssets(`packs/${spec.file}`, part);
-    } else {
-      await FS.copyFile(`${FS.MainBundlePath}/${spec.file}`, part);
-    }
-    if (!(await isPack(part, spec))) {
-      await unlinkIfThere(part);
-      throw new Error(`the ${TARGET_PACKS[t].name} shipped with the app does not match its checksum`);
-    }
-    await replaceWithPart(part, dest);
   }
+  if (failed.length) {
+    throw new Error(failed.join('; '));
+  }
+}
+
+async function installBundled(spec: PackFile, name: string): Promise<void> {
+  const dest = `${PACK_DIR}/${spec.file}`;
+  if (await isPack(dest, spec)) {
+    return;
+  }
+  await FS.mkdir(PACK_DIR);
+  const part = `${dest}.part`;
+  await unlinkIfThere(part);
+  if (Platform.OS === 'android') {
+    await FS.copyFileAssets(`packs/${spec.file}`, part);
+  } else {
+    await FS.copyFile(`${FS.MainBundlePath}/packs/${spec.file}`, part);
+  }
+  if (!(await isPack(part, spec))) {
+    await unlinkIfThere(part);
+    throw new Error(`the ${name} shipped with the app does not match its checksum`);
+  }
+  await replaceWithPart(part, dest);
 }
 
 /** Recover, then install the bundled packs; each failure is reported, none stops the app. */

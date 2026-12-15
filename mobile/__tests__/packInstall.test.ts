@@ -86,6 +86,8 @@ const path = require('path');
 
 const sha = (b: Buffer) => createHash('sha256').update(b).digest('hex');
 const SHIPPED_FR: Buffer = readFileSync(path.resolve(__dirname, '../assets/packs', BUNDLED.fr.file));
+const SHIPPED_JA: Buffer = readFileSync(path.resolve(__dirname, '../assets/packs', BUNDLED.ja.file));
+const JA = '/doc/packs/ja.pack.sqlite';
 const DE = '/doc/packs/de.pack.sqlite';
 const FR = '/doc/packs/fr.pack.sqlite';
 const SETTINGS = '/doc/settings.json';
@@ -99,22 +101,28 @@ beforeEach(() => {
   mockFiles.clear();
   mockMtime.clear();
   mockBundle.clear();
-  mockBundle.set(`/bundle/${BUNDLED.fr.file}`, SHIPPED_FR);
+  mockBundle.set(`/bundle/packs/${BUNDLED.fr.file}`, SHIPPED_FR);
+  mockBundle.set(`/bundle/packs/${BUNDLED.ja.file}`, SHIPPED_JA);
   Object.assign(mockNet, {body: V2, status: 200, failAfter: null});
 });
 
-test('the shipped French pack is the recipe, and the app expects exactly it', () => {
+test('the shipped French and Japanese packs are the recipe, and the app expects exactly them', () => {
   expect([SHIPPED_FR.length, sha(SHIPPED_FR)]).toEqual([BUNDLED.fr.bytes, BUNDLED.fr.sha256]);
-  expect(TARGET_PACKS.fr.bundled).toEqual(BUNDLED.fr);
-  expect(expectedPack('fr')).toBe(BUNDLED.fr);
+  expect([SHIPPED_JA.length, sha(SHIPPED_JA)]).toEqual([BUNDLED.ja.bytes, BUNDLED.ja.sha256]);
+  for (const t of ['fr', 'ja'] as const) {
+    const spec = {file: BUNDLED[t].file, bytes: BUNDLED[t].bytes, sha256: BUNDLED[t].sha256};
+    expect(TARGET_PACKS[t].bundled).toEqual(spec);
+    expect(expectedPack(t)).toEqual(spec);
+  }
   expect(expectedPack('de')).toBe(DEFAULT_PACK);
   expect(TARGET_PACKS.de.bundled).toBeNull();
 });
 
-test('first launch installs the bundled French pack; a later launch leaves it alone', async () => {
+test('first launch installs the bundled packs; a later launch leaves them alone', async () => {
   expect(await preparePacks()).toEqual([]);
   expect(sha(mockFiles.get(FR)!)).toBe(BUNDLED.fr.sha256);
-  expect([...mockFiles.keys()].sort()).toEqual([FR]); // no .part or .old left, German not invented
+  expect(sha(mockFiles.get(JA)!)).toBe(BUNDLED.ja.sha256);
+  expect([...mockFiles.keys()].sort()).toEqual([FR, JA]); // no .part or .old left, German not invented
   const t = mockMtime.get(FR);
   await installBundledPacks();
   expect(mockMtime.get(FR)).toBe(t);
@@ -127,12 +135,13 @@ test('a different French file (older sideload, damaged copy) is replaced by the 
   expect(mockFiles.has(`${FR}.old`)).toBe(false);
 });
 
-test('a damaged bundle is refused and the installed French pack is kept', async () => {
-  mockBundle.set(`/bundle/${BUNDLED.fr.file}`, Buffer.from('truncated'));
+test('a damaged bundle is refused and the installed French pack is kept; the other course still installs', async () => {
+  mockBundle.set(`/bundle/packs/${BUNDLED.fr.file}`, Buffer.from('truncated'));
   mockWrite(FR, Buffer.from('previous'));
   await expect(installBundledPacks()).rejects.toThrow('checksum');
   expect(mockFiles.get(FR)!.toString()).toBe('previous');
   expect(mockFiles.has(`${FR}.part`)).toBe(false);
+  expect(sha(mockFiles.get(JA)!)).toBe(BUNDLED.ja.sha256);
 });
 
 test('German v1 is detected as outdated (same size, other checksum); v2 is current', async () => {

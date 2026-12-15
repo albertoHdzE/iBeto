@@ -37,6 +37,9 @@ const SAYS: Record<string, string> = {
   case: 'Right; mind the capital letters.',
   accent: 'Not accepted: check the accents.',
   article: 'Not accepted: check the article.',
+  script: 'Not accepted: write it in the script asked for.',
+  small: 'Not accepted: mind the small letters (っ ゃ ゅ ょ).',
+  voicing: 'Not accepted: mind the voicing marks (゛ ゜).',
   wrong: 'Not quite.',
 };
 

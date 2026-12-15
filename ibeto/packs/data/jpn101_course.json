@@ -1,0 +1,69 @@
+{
+ "unit": {"id": "jpn-01", "title": "JPN101 · Hiragana: first words and sentences (preview)", "level": "First year"},
+ "words": [
+  {"worksheet": "#1. Hiragana あ～お", "page": 37, "pairs": [
+   ["あい", "ai", "love"], ["おい", "oi", "nephew"], ["いう", "iu", "to say"], ["いえ", "ie", "house"],
+   ["あおい", "aoi", "blue"], ["いいえ", "iie", "no"], ["あう", "au", "to meet"], ["うえ", "ue", "up, top"],
+   ["え", "e", "drawing"]]},
+  {"worksheet": "#2. Hiragana か～こ", "page": 39, "pairs": [
+   ["いけ", "ike", "pond"], ["かぐ", "kagu", "furniture"], ["こい", "koi", "carp"], ["あき", "aki", "autumn"],
+   ["あかい", "akai", "red"], ["えき", "eki", "train station"], ["かお", "kao", "face"], ["ごご", "gogo", "pm"]]},
+  {"worksheet": "#4. Hiragana た～と", "page": 43, "pairs": [
+   ["とおい", "tooi", "far"], ["どこ", "doko", "where"], ["そっと", "sotto", "gently"], ["ちかい", "chikai", "near"],
+   ["きって", "kitte", "postal stamp"], ["たかい", "takai", "high; expensive"], ["あつい", "atsui", "hot"],
+   ["ただ", "tada", "free of charge"]]},
+  {"worksheet": "#8. Hiragana や～よ", "page": 51, "pairs": [
+   ["おちゃ", "ocha", "tea"], ["ゆか", "yuka", "floor"], ["よみます", "yomimasu", "to read"], ["おゆ", "oyu", "hot water"],
+   ["じしょ", "jisho", "dictionary"], ["しゅみ", "shumi", "hobby"], ["やさい", "yasai", "vegetable"],
+   ["やおや", "yaoya", "green grocer"]]},
+  {"worksheet": "#10. Hiragana わ～ん & Long Sound", "page": 55, "pairs": [
+   ["ほんとう", "hontoo", "real"], ["せんせい", "sensee", "teacher"], ["とうきょう", "tookyoo", "Tokyo"],
+   ["ばんごう", "bangoo", "number"], ["えいが", "eega", "movie"], ["きょう", "kyoo", "today"],
+   ["めいし", "meeshi", "name card"], ["としょかん", "toshokan", "library"]]}
+ ],
+ "sentences": [
+  {"page": 9, "kana": "わたしは たなかです。", "romaji": "Watashi wa Tanaka des.", "english": "I am Tanaka.",
+   "kanji": "私は田中です。"},
+  {"page": 9, "kana": "まいにち あさごはんをたべます。", "romaji": "Mainichi asagohan o tabemas.",
+   "english": "I eat breakfast every day."},
+  {"page": 9, "kana": "きょう がっこうへいきます。", "romaji": "Kyoo gakkoo e ikimas.", "english": "Today I go to school."},
+  {"page": 55, "kana": "べんきょうを します。", "romaji": "benkyoo o shimasu.", "english": "I study.", "quote": "benkyoo o shimasu. (I study.)"},
+  {"page": 55, "kana": "たなかさんは がくせいです。", "romaji": "tanaka-san wa gakusee desu.", "english": "Mr. Tanaka is a student.",
+   "quote": "tanaka-san wa gakusee desu. (Mr. Tanaka is a student.)"}
+ ],
+ "notes": [
+  {"id": "jpn-ws-writing", "title": "Writing hiragana words and sentences", "pdf": "worksheets",
+   "sections": [
+    {"page": 8, "heading": "Small letters", "lines": [
+     "Small letters っ ゃ ゅ ょ should be about a quarter size of large letters.",
+     "It is often hard to recognize the size difference between the large letters and small letters when they are typed.",
+     "がっこう", "ひゃく"]},
+    {"page": 8, "heading": "Long vowels", "lines": [
+     "When a word contains long vowels oo, often う is used after a Hiragana which ends with o sound.",
+     "がっこう", "こうえん",
+     "When a word contains long vowels ee, often い is used after a Hiragana which ends with e sound.",
+     "えいが",
+     "Long vowel aa ⇒ spell with あ", "Long vowel ii ⇒ spell with い", "Long vowel uu ⇒ spell with う",
+     "Long vowel ee ⇒ spell with い", "Long vowel oo ⇒ spell with う"]},
+    {"page": 9, "heading": "Particles", "lines": [
+     "Particles wa, e, o are spelled with は, へ, and を respectively.",
+     "わたしは たなかです。(Watashi wa Tanaka des.)",
+     "まいにち あさごはんをたべます。(Mainichi asagohan o tabemas.)",
+     "きょう がっこうへいきます。(Kyoo gakkoo e ikimas.)"]},
+    {"page": 9, "heading": "Space", "lines": [
+     "In general, there will not be any space between words or phrases. (If you see them, think that they are for Japanese language learners.)",
+     "When using Hiragana only, go ahead and put a space after a particle.",
+     "When you start using Katakana and Kanji, you will know why spaces are not necessary.",
+     "わたしは たなかです。", "私は田中です。"]},
+    {"page": 9, "heading": "Period", "lines": [
+     "Japanese sentences end with period “。”.",
+     "When the sentence is long, “、” might be used."]}
+   ]},
+  {"id": "jpn-tb-roomaji", "title": "Roomaji: long sounds", "pdf": "textbook",
+   "sections": [
+    {"page": 17, "heading": "Roomaji", "lines": [
+     "Roomaji will be used in Japanese language class until the students are able to read at least Hiragana.",
+     "Long sound can be spelled with:", "aa or ā", "ii or ī", "uu or ū", "ee or ē", "oo or ō"]}
+   ]}
+ ]
+}

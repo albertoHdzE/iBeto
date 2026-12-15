@@ -20,6 +20,7 @@ from ibeto.packs.dib import add_course
 from ibeto.packs.dictionary import KAIKKI_SOURCE, read_kaikki
 from ibeto.packs.francais_interactif import add_french_course
 from ibeto.packs.grimm import add_grammar
+from ibeto.packs.jpn101 import add_japanese_starter
 from ibeto.packs.lookup import CHECKS_AUX, FACTS_V2, GROUNDING_CONFIG
 
 PACK_FORMAT = 1
@@ -38,6 +39,7 @@ noun sentence masculine feminine neuter""".split()
 _HOMOGRAPHS = Path(__file__).with_name("de_english_homographs.json")
 LANGS = {
     "fr": {"name": "French", "endonym": "Français", "articles": {}},
+    "ja": {"name": "Japanese", "endonym": "日本語", "articles": {}},
     "de": {"name": "German", "endonym": "Deutsch", "articles": {"m": "der", "f": "die", "n": "das"},
            "grounding": {"cue_words": _DE_CUES,
                          "name_cues": GROUNDING_CONFIG["name_cues"]
@@ -142,12 +144,31 @@ def build_french(raw: Path, out: Path, audio_dir: Path, built: str | None = None
     return counts
 
 
+def build_japanese(raw: Path, out: Path, built: str | None = None) -> dict:
+    """The Japanese starter pack (JPN101 preview) from the pinned PDFs in `raw`, written to `out` only once
+    complete."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out.parent) as scratch:
+        staged = Path(scratch) / out.name
+        con = create(staged, "ja", built)
+        con.execute("UPDATE meta SET value = '2' WHERE key = 'format'")
+        try:
+            with con:
+                counts = add_japanese_starter(con, raw)
+            con.execute("VACUUM")
+        finally:
+            con.close()
+        staged.replace(out)
+    return counts
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("lang", choices=sorted(LANGS))
     ap.add_argument("--kaikki", help="kaikki.org JSONL for the German pack")
     ap.add_argument("--fi", type=Path, help="dir with the pinned Français interactif inputs (fr)")
     ap.add_argument("--audio", type=Path, help="dir the French recordings are encoded into (fr)")
+    ap.add_argument("--jpn101", type=Path, help="dir with the pinned JPN101 PDFs (ja)")
     ap.add_argument("--dib", help="dir with Deutsch im Blick voc{N}.html pages (de only)")
     ap.add_argument("--grimm", help="dir with Grimm Grammar <slug>.html pages (de only)")
     ap.add_argument("--out", required=True)
@@ -156,6 +177,11 @@ def main() -> None:
     if args.built and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.built):
         ap.error("--built takes YYYY-MM-DD")
     out = Path(args.out).expanduser()
+    if args.lang == "ja":
+        if not args.jpn101 or args.fi or args.kaikki:
+            ap.error("the Japanese starter takes --jpn101 and --out")
+        print(f"{out}: {build_japanese(args.jpn101.expanduser(), out, args.built)}")
+        return
     if args.lang == "fr":
         if not args.fi or not args.audio or args.kaikki or args.dib or args.grimm:
             ap.error("the French course takes --fi, --audio and --out")

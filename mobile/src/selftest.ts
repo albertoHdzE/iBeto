@@ -54,7 +54,7 @@ export async function runSelftest(
     model_file: DEFAULT_MODEL.file, model_bytes: DEFAULT_MODEL.bytes,
     // measured on the device (review 2026-12-14 F8): the two fields above are the catalog's
     model_bytes_on_device: await FS.stat(modelPath(DEFAULT_MODEL)).then(st => Number(st.size)).catch(() => null),
-    prompts: target === 'fr' ? {FRENCH_PRACTICE_PROMPT} : {SYSTEM_PROMPT, REPLY_LANGUAGE_PROMPT, LESSON_PROMPT, TOPIC_PROMPT},
+    prompts: target !== 'de' ? {FRENCH_PRACTICE_PROMPT} : {SYSTEM_PROMPT, REPLY_LANGUAGE_PROMPT, LESSON_PROMPT, TOPIC_PROMPT},
   };
   for (const [i, step] of script.steps.entries()) {
     const before = messages.length;

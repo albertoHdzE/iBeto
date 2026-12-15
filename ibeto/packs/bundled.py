@@ -1,14 +1,15 @@
 """Packs shipped inside the app (mobile/assets/packs/ and their recordings in mobile/assets/audio/), rebuilt from
 their registered, pinned sources.
 
-The recipe is mobile/assets/packs.json: for each bundled course the pinned inputs (their SHA-256), the build date
-written into the pack, the SHA-256 and size the app checks before installing the pack on first launch, and a digest
-of the recordings (each file's SHA-256 is in the pack's `audio` table). A rebuild from the same inputs with the
-same ffmpeg build is byte-identical.
+The recipe is mobile/assets/packs.json, the app's course registry: every course's metadata (language, names,
+script, chat support, preview) and, for each course with "delivery": "bundled", the pinned inputs (their SHA-256),
+the build date written into the pack, the SHA-256 and size the app checks before installing the pack on first
+launch, and a digest of the recordings (each file's SHA-256 is in the pack's `audio` table). A rebuild from the
+same inputs with the same ffmpeg build is byte-identical.
 
-    python -m ibeto.packs.bundled              # rebuild from ~/ibeto-data/raw/fi, compare with the shipped files
-    python -m ibeto.packs.bundled --fi DIR     # the same from another copy of the pinned inputs
-    python -m ibeto.packs.bundled --write      # replace the shipped pack and recordings (then update the recipe)
+    python -m ibeto.packs.bundled                  # rebuild every bundled pack, compare with the shipped files
+    python -m ibeto.packs.bundled --only ja        # one course
+    python -m ibeto.packs.bundled --write          # replace the shipped files (then update the recipe)
 """
 
 import argparse
@@ -20,8 +21,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from ibeto.packs.build import build_french
-from ibeto.packs.francais_interactif import INPUTS
+from ibeto.packs import francais_interactif, jpn101
+from ibeto.packs.build import build_french, build_japanese
 
 MOBILE = Path(__file__).resolve().parents[2] / "mobile"
 RECIPE = MOBILE / "assets/packs.json"
@@ -60,29 +61,44 @@ def audio_digest(pack: Path, audio_root: Path) -> dict:
 
 
 def describe(pack: Path, audio_root: Path) -> dict:
-    """What the recipe records about a built pack: size, hash, counts and its recordings."""
+    """What the recipe records about a built pack: size, hash, counts and (if it has any) its recordings."""
     con = sqlite3.connect(f"file:{pack}?mode=ro", uri=True)
     try:
         count = lambda t: con.execute(f"SELECT count(*) FROM {t}").fetchone()[0]
-        counts = {t: count(t) for t in ("unit", "unit_vocab", "activity", "activity_item")}
+        counts = {t: count(t) for t in ("unit", "unit_vocab", "activity", "activity_item", "audio")}
     finally:
         con.close()
-    return {"bytes": pack.stat().st_size, "sha256": sha256(pack), "units": counts["unit"],
-            "words": counts["unit_vocab"], "activities": counts["activity"], "items": counts["activity_item"],
-            "audio": audio_digest(pack, audio_root)}
+    out = {"bytes": pack.stat().st_size, "sha256": sha256(pack), "units": counts["unit"],
+           "words": counts["unit_vocab"], "activities": counts["activity"], "items": counts["activity_item"]}
+    return out | ({"audio": audio_digest(pack, audio_root)} if counts["audio"] else {})
 
 
-def rebuild_french(raw: Path, scratch: Path) -> tuple[Path, Path, dict]:
-    """Rebuild the French course pack and its recordings into `scratch`; raise if the pinned inputs are not the
+# course -> (pinned inputs file, default raw dir, builder(raw, pack, audio dir, built) -> counts)
+BUILDERS = {
+    "fr": (francais_interactif.INPUTS, "~/ibeto-data/raw/fi",
+           lambda raw, pack, audio, built: build_french(raw, pack, audio, built)),
+    "ja": (jpn101.INPUTS, "~/ibeto-data/raw/jpn101",
+           lambda raw, pack, audio, built: build_japanese(raw, pack, built)),
+}
+KEYS = ("bytes", "sha256", "units", "words", "activities", "items", "audio")
+
+
+def bundled() -> list[str]:
+    return [c for c, spec in recipe().items() if spec.get("delivery") == "bundled"]
+
+
+def rebuild(course: str, raw: Path, scratch: Path) -> tuple[Path, Path, dict]:
+    """Rebuild a bundled course's pack (and recordings) into `scratch`; raise if its pinned inputs are not the
     recipe's. Returns (pack, audio root, description)."""
-    fr = recipe()["fr"]
-    if sha256(INPUTS) != fr["source"]["sha256"]:
-        raise SystemExit(f"{INPUTS} changed ({sha256(INPUTS)}); the recipe pins {fr['source']['sha256']}. "
+    spec = recipe()[course]
+    inputs, _, build = BUILDERS[course]
+    if sha256(inputs) != spec["source"]["sha256"]:
+        raise SystemExit(f"{inputs} changed ({sha256(inputs)}); the recipe pins {spec['source']['sha256']}. "
                          "Review the inputs before updating the recipe.")
-    pack, audio = scratch / fr["file"], scratch / "audio"
-    counts = build_french(raw, pack, audio, fr["built"])
+    pack, audio = scratch / spec["file"], scratch / "audio"
+    counts = build(raw, pack, audio, spec["built"])
     if counts["problems"]:
-        raise SystemExit(f"importer problems: {counts['problems'][:5]}")
+        raise SystemExit(f"{course}: importer problems: {counts['problems'][:5]}")
     return pack, audio, describe(pack, audio)
 
 
@@ -92,28 +108,38 @@ def ffmpeg_version() -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--fi", type=Path, default=Path("~/ibeto-data/raw/fi"), help="pinned Français interactif inputs")
-    ap.add_argument("--write", action="store_true", help="replace the shipped pack and recordings with the rebuild")
+    ap.add_argument("--only", choices=sorted(BUILDERS), help="one course (default: every bundled course)")
+    ap.add_argument("--fi", type=Path, help="pinned Français interactif inputs (default ~/ibeto-data/raw/fi)")
+    ap.add_argument("--jpn101", type=Path, help="pinned JPN101 PDFs (default ~/ibeto-data/raw/jpn101)")
+    ap.add_argument("--write", action="store_true", help="replace the shipped packs and recordings with the rebuild")
     args = ap.parse_args()
-    fr = recipe()["fr"]
-    shipped = SHIPPED / fr["file"]
-    with tempfile.TemporaryDirectory() as scratch:
-        pack, audio, built = rebuild_french(args.fi.expanduser(), Path(scratch))
-        keys = ("bytes", "sha256", "units", "words", "activities", "items", "audio")
-        same = all(built[k] == fr.get(k) for k in keys)
-        if args.write:
-            shutil.copyfile(pack, shipped)
-            for d in {p.parent.relative_to(audio) for p in audio.rglob("*.m4a")}:
-                shutil.rmtree(AUDIO / d, ignore_errors=True)
-                shutil.copytree(audio / d, AUDIO / d)
-            print(f"wrote {shipped} and {AUDIO}: {json.dumps(built)} ({ffmpeg_version()})"
-                  + ("" if same else "\nupdate the recipe with these values"))
-            return
-    if not same:
-        raise SystemExit(f"Rebuild {json.dumps(built)} differs from the recipe {json.dumps({k: fr.get(k) for k in keys})}")
-    if describe(shipped, AUDIO) != built:
-        raise SystemExit(f"{shipped} or {AUDIO} is not the recipe's")
-    print(f"reproduced {fr['file']} and {built['audio']['files']} recordings: sha256 {built['sha256']} = shipped")
+    raws = {"fr": args.fi, "ja": args.jpn101}
+    failed = []
+    for course in [args.only] if args.only else bundled():
+        spec = recipe()[course]
+        raw = (raws[course] or Path(BUILDERS[course][1])).expanduser()
+        shipped = SHIPPED / spec["file"]
+        with tempfile.TemporaryDirectory() as scratch:
+            pack, audio, built = rebuild(course, raw, Path(scratch))
+            same = all(built.get(k) == spec.get(k) for k in KEYS)
+            if args.write:
+                shutil.copyfile(pack, shipped)
+                for d in {p.parent.relative_to(audio) for p in audio.rglob("*.m4a")}:
+                    shutil.rmtree(AUDIO / d, ignore_errors=True)
+                    shutil.copytree(audio / d, AUDIO / d)
+                print(f"{course}: wrote {shipped}: {json.dumps(built)}" + (f" ({ffmpeg_version()})" if "audio" in built else "")
+                      + ("" if same else "\n  update the recipe with these values"))
+                continue
+        if not same:
+            failed.append(f"{course}: rebuild {json.dumps(built)} differs from the recipe "
+                          f"{json.dumps({k: spec.get(k) for k in KEYS if k in spec or k in built})}")
+        elif describe(shipped, AUDIO) != built:
+            failed.append(f"{course}: {shipped} or its recordings are not the recipe's")
+        else:
+            print(f"{course}: reproduced {spec['file']}" + (f" and {built['audio']['files']} recordings" if "audio" in built
+                                                         else "") + f": sha256 {built['sha256']} = shipped")
+    if failed:
+        raise SystemExit("\n".join(failed))
 
 
 if __name__ == "__main__":

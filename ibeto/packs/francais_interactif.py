@@ -29,6 +29,10 @@ import subprocess
 import urllib.request
 from pathlib import Path
 
+from ibeto.packs.lesson_path import LessonPath
+from ibeto.packs.lesson_path import pdf_page as textbook_page
+from ibeto.packs.lesson_path import squash as _squash
+
 FI = "https://www.laits.utexas.edu/fi"
 TEX = "https://www.laits.utexas.edu/tex/gr"
 MEDIA = "https://media.la.utexas.edu:443/fi/aud"
@@ -366,17 +370,6 @@ def listening(raw: Path, chapter: int) -> list[tuple[str, str]]:
 
 # --- textbook ----------------------------------------------------------------------------------------------
 
-def _squash(s: str) -> str:
-    s = s.replace("’", "'").replace("‘", "'").replace("ʼ", "'").replace("«", '"').replace("»", '"')
-    s = s.replace("“", '"').replace("”", '"').replace("…", "...").replace("œ", "oe").replace("ﬁ", "fi")
-    return re.sub(r"\s+", "", s).lower()
-
-
-def textbook_page(pdf: Path, page: int) -> str:
-    return subprocess.run(["pdftotext", "-f", str(page), "-l", str(page), "-raw", str(pdf), "-"],
-                          capture_output=True, text=True, check=True).stdout
-
-
 def in_textbook(pdf: Path, page: int, quote: str, cache: dict) -> bool:
     """Is `quote` on that page of the textbook (whitespace, apostrophe and quote styles ignored)?"""
     if page not in cache:
@@ -417,15 +410,15 @@ def encode_audio(src: Path, dest: Path) -> None:
                     "-movflags", "+faststart", str(dest)], check=True)
 
 
-class Course:
+class Course(LessonPath):
     """Writes the French course into an open pack (schema.sql), chapter by chapter."""
 
     def __init__(self, con: sqlite3.Connection, raw: Path, audio_dir: Path):
-        self.con, self.raw, self.audio_dir = con, raw, audio_dir
+        super().__init__(con, "fi")
+        self.raw, self.audio_dir = raw, audio_dir
         self.pdf = raw / "FrancaisInteractif-textbook.pdf"
         self.pages: dict = {}
         self.problems: list[str] = []
-        self.steps: dict[str, int] = {}
 
     # rows
     def audio(self, url: str) -> str:
@@ -440,40 +433,6 @@ class Course:
         self.con.execute("INSERT INTO audio VALUES (?,?,?,?,?,?)",
                          (aid, file, out.stat().st_size, sha256(out), url.replace(":443", ""), "fi"))
         return aid
-
-    def step(self, unit: str, kind: str, note: str | None = None, activity: str | None = None) -> None:
-        n = self.steps.get(unit, 0)
-        self.steps[unit] = n + 1
-        self.con.execute("INSERT INTO step VALUES (?,?,?,?,?,1)", (unit, n, kind, note, activity))
-
-    def activity(self, aid: str, unit: str, kind: str, title: str, instructions: str, grading: str,
-                 items: list[dict], source_ref: str, source: str = "fi", audio: str | None = None) -> str:
-        if not items:
-            raise ValueError(f"{aid}: no items")
-        self.con.execute("INSERT INTO activity VALUES (?,?,?,?,?,?,?,?,?)",
-                         (aid, unit, kind, title, instructions, grading, audio, source_ref, source))
-        for i, it in enumerate(items):
-            g = it.get("grading", grading)
-            answers = it.get("answers", [])
-            if g in ("exact", "choice") and not answers:
-                raise ValueError(f"{aid} item {i}: no accepted answer")
-            if g == "choice" and not set(answers) <= set(it["choices"]):
-                raise ValueError(f"{aid} item {i}: answer not among the choices")
-            if g == "self" and not (it.get("reference") or it.get("cues")):
-                raise ValueError(f"{aid} item {i}: an open item needs a reference response or cues")
-            self.con.execute("INSERT INTO activity_item VALUES (?,?,?,?,?,?,?,?)", (
-                aid, i, it["prompt"], json.dumps(answers, ensure_ascii=False),
-                json.dumps(it["choices"], ensure_ascii=False) if it.get("choices") else None,
-                it.get("reference"), it.get("cues"), it.get("audio")))
-        self.step(unit, kind, activity=aid)
-        return aid
-
-    def note(self, nid: str, unit: str, title: str, url: str, source: str, sections: list[tuple[str, str]]) -> None:
-        self.con.execute("INSERT INTO note VALUES (?,?,?,?)", (nid, title, url, source))
-        self.con.executemany("INSERT INTO note_chunk VALUES (?,?,?,?)",
-                             [(nid, i, h, b) for i, (h, b) in enumerate(sections)])
-        self.con.execute("INSERT INTO unit_note VALUES (?,?)", (unit, nid))
-        self.step(unit, "reading", note=nid)
 
     def quoted(self, page: int, quote: str, where: str) -> None:
         if not in_textbook(self.pdf, page, quote, self.pages):

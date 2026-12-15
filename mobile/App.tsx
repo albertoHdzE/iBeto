@@ -70,6 +70,7 @@ import {
 import {pendingSelftest, runSelftest} from './src/selftest';
 import {hasLessonPath, markDone, resolveAlias, unitStatus, type Progress} from './src/course';
 import {LessonView} from './src/LessonView';
+import {course} from './src/courses';
 import {type ChatMessage, type ReplyStats} from './src/llm';
 
 type Phase = ModelPhase;
@@ -442,7 +443,7 @@ function Tutor() {
           </View>
         </View>
         <Text style={s.sub}>
-          {MODEL.name} · {ready ? 'offline' : 'not loaded'} · {pack ? (target === 'fr' ? `${TARGET_PACKS.fr.name} · lessons offline` : `${germanOutdated ? 'older German pack' : DEFAULT_PACK.name} · retrieval v${retrieval(pack)}${factsStyle(pack) > 1 ? ` · facts v${factsStyle(pack)}` : ''}${enabledChecks(pack).map(c => ` · check ${c}`).join('')}`) : 'no language pack'}
+          {MODEL.name} · {ready ? 'offline' : 'not loaded'} · {pack ? (target !== 'de' ? `${TARGET_PACKS[target].name} · lessons offline${course(target).chat === 'none' ? ' · no chat' : ''}` : `${germanOutdated ? 'older German pack' : DEFAULT_PACK.name} · retrieval v${retrieval(pack)}${factsStyle(pack) > 1 ? ` · facts v${factsStyle(pack)}` : ''}${enabledChecks(pack).map(c => ` · check ${c}`).join('')}`) : 'no language pack'}
           {stats ? ` · ${stats.tokensPerSecond.toFixed(1)} tok/s` : ''}
         </Text>
         {target === 'de' && (!packs.de || germanOutdated || packProgress !== null) && (
@@ -523,10 +524,10 @@ function Tutor() {
       />
       {shown.length === 0 && (
         <Text style={s.hint}>
-          {target === 'fr'
-            ? 'French: open Course and start a chapter. Its lessons, exercises and recordings work offline, without the AI model.'
+          {target !== 'de'
+            ? `${targetName(target, 'English')}${course(target).preview ? ' (preview)' : ''}: open Course and start a chapter. Its lessons and exercises work offline, without the AI model.`
             : !pack
-              ? `German needs its language pack: get it above. Or tap ${targetName(target, 'English')} at the top to choose the French pilot, which is already installed.`
+              ? `German needs its language pack: get it above. Or tap ${targetName(target, 'English')} at the top to choose another course, which is already installed.`
               : ready
                 ? 'Open Course to start a chapter, or try: "How do you say I\'m hungry in German?"'
                 : 'Open Course to study a chapter and practise its words. Chat needs the AI model.'}
@@ -555,7 +556,11 @@ function Tutor() {
           value={draft}
           onChangeText={setDraft}
           placeholder={
-            quiz ? `Your answer in ${targetName(target, 'English')} (or ask with ?)…` : ready ? 'Message iBeto…' : 'Chat needs the AI model (see above)…'
+            quiz
+              ? `Your answer in ${targetName(target, 'English')} (or ask with ?)…`
+              : course(target).chat === 'none'
+                ? `Chat in ${targetName(target, 'English')} is not available: use Course`
+                : ready ? 'Message iBeto…' : 'Chat needs the AI model (see above)…'
           }
           multiline
         />
@@ -750,7 +755,10 @@ function TargetPicker({visible, value, options, installed, onPick}: {
             const c = db ? packCoverage(db) : null;
             return (
               <Pressable key={t} style={s.creditItem} onPress={() => onPick(t)}>
-                <Text style={[s.creditTitle, t === value && s.link]}>{targetName(t, 'English')}</Text>
+                <Text style={[s.creditTitle, t === value && s.link]}>
+                  {targetName(t, 'English')}
+                  {course(t).preview ? ' (preview)' : ''}
+                </Text>
                 <Text style={s.sub}>
                   {TARGET_PACKS[t].name}
                   {c

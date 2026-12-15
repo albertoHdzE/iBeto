@@ -7,8 +7,11 @@ import {
   frenchPilotStrings,
   frenchQuizStrings,
   germanQuizStrings,
+  otherCourseStrings,
+  targetName,
   targetSwitched,
 } from './courseStrings';
+import {course} from './courses';
 
 import {
   coursePointer,
@@ -17,7 +20,7 @@ import {
   packCoverage,
   packTarget,
   quizCheck,
-  quizCheckFrench,
+  quizChecker,
   quizItems,
   topicNotes,
   unitVocab,
@@ -47,9 +50,12 @@ export type Quiz = {queue: [string, string[]][]; asked: [string, string[]] | nul
 /** The quiz's words to the learner, written by code: the verdict is quizCheck's, the answer the course's. The
  * wording is the German pack's (courseStrings.ts GERMAN_QUIZ), in the reply language; the scoring is unchanged. */
 const quizSays = (v: QuizVerdict, t: string, language?: string) => germanQuizStrings(language).says[v](t);
-/** The question for a quiz word, in the wording of the pack's course (German unless the pack is French). */
+/** The question for a quiz word, in the wording of the pack's course (German, French, or any other course by its
+ * registry name). */
 const quizAsk = (q: [string, string[]], language?: string, target: Target = 'de') =>
-  (target === 'fr' ? frenchQuizStrings(language) : germanQuizStrings(language)).ask(q[0]);
+  target === 'de' ? germanQuizStrings(language).ask(q[0])
+    : target === 'fr' ? frenchQuizStrings(language).ask(q[0])
+      : otherCourseStrings(language).ask(q[0], targetName(target, language));
 
 function shuffled<T>(xs: T[]): T[] {
   const a = [...xs];
@@ -66,14 +72,20 @@ const byCode = (content: string): ChatMessage => ({role: 'assistant', content, c
 
 // `language` (all below): the reply language, as in settings.ts; omitted or unknown -> the English wording.
 export const lessonStarted = (u: Unit, language?: string, target: Target = 'de') =>
-  byCode(target === 'fr' ? frenchPilotStrings(language).lessonStarted(u.title) : courseStrings(language).lessonStarted(u.title));
+  byCode((target === 'de' ? courseStrings(language) : target === 'fr' ? frenchPilotStrings(language)
+    : otherCourseStrings(language)).lessonStarted(u.title));
 export const lessonLeft = (u: Unit, language?: string) => byCode(courseStrings(language).lessonLeft(u.title));
 
-/** The app's notice after the learner switched course language (the chat starts afresh with it). French adds
- * what the pack actually holds. */
+/** What a course other than German says about its pack: what it actually holds, counted. */
+const coverageSays = (pack: Db, target: Target, language?: string) =>
+  target === 'fr' ? frenchPilotStrings(language).coverage(packCoverage(pack))
+    : otherCourseStrings(language).coverage(packCoverage(pack), targetName(target, language), course(target).preview);
+
+/** The app's notice after the learner switched course language (the chat starts afresh with it). Courses other
+ * than German add what the pack actually holds. */
 export function targetSwitchedSays(pack: Db | null, target: Target, language?: string): ChatMessage {
   const said = targetSwitched(target, language);
-  return byCode(target === 'fr' && pack ? `${said} ${frenchPilotStrings(language).coverage(packCoverage(pack))}` : said);
+  return byCode(target !== 'de' && pack ? `${said} ${coverageSays(pack, target, language)}` : said);
 }
 
 /** quiz is null when the chapter has no words to practise (the message says so). */
@@ -84,7 +96,8 @@ export function quizStart(pack: Db, unit: Unit, order: 'random' | 'course' = 'ra
   const target = packTarget(pack);
   if (items.length === 0) {
     return {quiz: null,
-      message: byCode(target === 'fr' ? frenchPilotStrings(language).quizEmpty(unit.title) : say.quizEmpty(unit.title))};
+      message: byCode((target === 'de' ? say : target === 'fr' ? frenchPilotStrings(language)
+        : otherCourseStrings(language)).quizEmpty(unit.title))};
   }
   const [first, ...rest] = order === 'random' ? shuffled(items) : items;
   return {quiz: {queue: rest, asked: first, right: 0, done: 0},
@@ -108,7 +121,8 @@ export function modelAbsentSays(pack: Db | null, quiz: Quiz | null, language?: s
   const then = quiz?.asked
     ? say.absentQuizOpen(quizAsk(quiz.asked, language, target))
     : pack
-      ? target === 'fr' ? frenchPilotStrings(language).practise : say.absentCourse
+      ? target === 'de' ? say.absentCourse : target === 'fr' ? frenchPilotStrings(language).practise
+        : otherCourseStrings(language).practise
       : say.absentNoPack;
   return say.modelAbsent(then);
 }
@@ -127,10 +141,12 @@ export function answersQuiz(targets: string[], text: string, verdict: string): b
   return !text.endsWith('?') || verdict !== 'wrong' || targets.some(t => t.trim().endsWith('?'));
 }
 
-/** turn() for the French pilot pack: the code's French quiz, else practice with the scoped French prompt (if one
- * is synced and the model is loaded), else the app's notice. No German grounding, rule, course answer, verdict,
- * pointer or prompt runs here. */
-async function frenchTurn(
+/** turn() for a course other than German: the code's quiz with the course's checker, else (French only: chat
+ * 'practice' in the registry) practice with the scoped French prompt if one is synced and the model is loaded,
+ * else the app's notice. No German grounding, rule, course answer, verdict, pointer or prompt runs here; a course
+ * with chat 'none' (Japanese) never reaches the model. */
+async function courseTurn(
+  target: Target,
   ctx: LlamaContext | null,
   pack: Db,
   language: string,
@@ -141,26 +157,31 @@ async function frenchTurn(
   onText: (soFar: string) => void,
 ): Promise<Turn> {
   if (quiz?.asked) {
-    const v = quizCheckFrench(quiz.asked[1], text);
+    const v = quizChecker(target)(quiz.asked[1], text);
     if (answersQuiz(quiz.asked[1], text, v)) {
       const ok = v === 'right' || v === 'case';
       const [next, ...rest] = quiz.queue;
-      const said = frenchQuizStrings(language).says[v](quiz.asked[1].join(' / '));
+      const says: Record<string, (t: string) => string> =
+        target === 'fr' ? frenchQuizStrings(language).says : otherCourseStrings(language).says;
+      const said = says[v](quiz.asked[1].join(' / '));
       return {
         messages: [...messages, {role: 'user', content: text, code: true},
-          byCode(`${said}\n\n${next ? quizAsk(next, language, 'fr') : courseStrings(language).lastWord}`)],
+          byCode(`${said}\n\n${next ? quizAsk(next, language, target) : courseStrings(language).lastWord}`)],
         quiz: {queue: rest, asked: next ?? null, right: quiz.right + (ok ? 1 : 0), done: quiz.done + 1},
         stats: null, facts: '', route: `quiz:${v}`,
       };
     }
   }
   const fp = frenchPilotStrings(language);
-  const prompt = frenchPracticePrompt();
+  const prompt = course(target).chat === 'practice' && target === 'fr' ? frenchPracticePrompt() : null;
   if (!prompt) {
-    const then = quiz?.asked ? courseStrings(language).absentQuizOpen(quizAsk(quiz.asked, language, 'fr')) : fp.practise;
+    const other = otherCourseStrings(language);
+    const practise = target === 'fr' ? fp.practise : other.practise;
+    const then = quiz?.asked ? courseStrings(language).absentQuizOpen(quizAsk(quiz.asked, language, target)) : practise;
+    const cov = coverageSays(pack, target, language);
     return {messages: [...messages, {role: 'user', content: text, code: true},
-      byCode(fp.chatUnavailable(fp.coverage(packCoverage(pack)), then))],
-      quiz, stats: null, facts: '', route: 'fr:unavailable'};
+      byCode(target === 'fr' ? fp.chatUnavailable(cov, then) : other.chatUnavailable(targetName(target, language), cov, then))],
+      quiz, stats: null, facts: '', route: `${target}:unavailable`};
   }
   if (!ctx) {
     return {messages: [...messages, {role: 'user', content: text, code: true}, byCode(modelAbsentSays(pack, quiz, language))],
@@ -187,8 +208,8 @@ export async function turn(
   text: string,
   onText: (soFar: string) => void,
 ): Promise<Turn> {
-  if (pack && packTarget(pack) === 'fr') {
-    return frenchTurn(ctx, pack, language, unit, quiz, messages, text, onText);
+  if (pack && packTarget(pack) !== 'de') {
+    return courseTurn(packTarget(pack), ctx, pack, language, unit, quiz, messages, text, onText);
   }
   // the quiz is code: checked against the course's own list, the model is not called
   const v = quiz?.asked ? quizCheck(quiz.asked[1], text) : null;
@@ -205,11 +226,11 @@ export async function turn(
     };
   }
   const history: ChatMessage[] = [...messages, {role: 'user', content: text}];
-  const course = courseAnswer(pack, language, text, messages[messages.length - 1]?.courseTopic);
-  if (course) {
+  const answer = courseAnswer(pack, language, text, messages[messages.length - 1]?.courseTopic);
+  if (answer) {
     return {messages: [...messages, {role: 'user', content: text, code: true},
-      {...byCode(course.text), aside: course.credit, courseTopic: course.topic}],
-      quiz, stats: null, facts: '', route: `course:${course.topic}`};
+      {...byCode(answer.text), aside: answer.credit, courseTopic: answer.topic}],
+      quiz, stats: null, facts: '', route: `course:${answer.topic}`};
   }
   // check aux5 (§27.4): a flagged sentence gets the pack's own reply; the model is not called
   const fixed = pack ? verdictReply(pack, text) : '';
