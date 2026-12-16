@@ -15,6 +15,12 @@ phone, self-assessment cues and reference responses. They are iBeto's adaptation
 
     python -m ibeto.packs.francais_interactif fetch --raw ~/ibeto-data/raw/fi   # download + verify pins
     python -m ibeto.packs.francais_interactif pin --raw ~/ibeto-data/raw/fi     # (re)write the pins
+
+Review inputs (data/fi_review_inputs.json, same commands with --review) are the publisher's assets the build
+does not read but the coverage review cites: the video pages (interview transcripts), the video and
+vocabulary-preparation worksheets, the Interlude review exercises and the vocabulary list recordings. They are
+pinned apart so that pinning them does not change the packs. Songs and internet activities are not pinned: their
+worksheets carry third-party lyrics or point at third-party sites.
 """
 
 from __future__ import annotations
@@ -41,6 +47,7 @@ QUIZ = "https://fi-quiz.coerll.utexas.edu/quiz/tv"  # "Testez-vous!" self-tests 
 TEXTBOOK_URL = "https://laits.utexas.edu/fi/FrancaisInteractif-textbook.pdf"
 DATA = Path(__file__).with_name("data")
 INPUTS = DATA / "fi_inputs.json"
+REVIEW_INPUTS = DATA / "fi_review_inputs.json"
 CURATED = DATA / "fi_course"
 
 # chapter, title, first and last textbook page (4th edition PDF page = printed page)
@@ -113,6 +120,45 @@ def toc_grammar(raw: Path, chapter: int) -> list[tuple[str, str]]:
         r'href="https://utexas\.pressbooks\.pub/texfrenchgrammar/chapter/([^/"]+)/"[^>]*>(.*?)</a>', t, re.DOTALL)]
 
 
+def toc_links(raw: Path, n: int) -> list[tuple[str, str]]:
+    """(href, label) of the chapter page's links to videos, internet activities, songs and PDF files."""
+    t = read_html(raw / f"toc/{n:02}.html")
+    body = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", t[t.find("<body"):], flags=re.DOTALL)
+    out = []
+    for href, label in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', body, re.DOTALL):
+        label = clean(label)
+        if label and ("fivideo/" in href or "/act/" in href or "/chansons/" in href or "files/" in href):
+            out.append((html.unescape(href), label))
+    return out
+
+
+def asset_url(href: str) -> str:
+    return href if href.startswith("http") else f"{FI}/{href.replace('../../', '')}"
+
+
+def review_path(url: str) -> str | None:
+    """Where a review input is kept under the raw directory, or None if the asset is not pinned for review: video
+    pages and the site's worksheet PDFs are; the textbook's own chapter, preface and glossary PDFs (the pinned
+    textbook), songs and internet activities are not."""
+    if m := re.search(r"/fivideo/([^/]+)/?$", url):
+        return f"fivideo/{m.group(1)}.html"
+    if (m := re.search(r"/sites/default/files/([^/]+\.pdf)$", url)) and not m.group(1).startswith("Fi_"):
+        return f"files/{m.group(1)}"
+    return None
+
+
+def review_input_urls(raw: Path) -> dict[str, str]:
+    """The review inputs (see the module docstring) and where they come from; the chapter pages must be present."""
+    urls = {}
+    for n, *_ in CHAPTERS:
+        for href, _ in toc_links(raw, n):
+            if rel := review_path(asset_url(href)):
+                urls[rel] = asset_url(href)
+        for u in re.findall(r'https://media\.la\.utexas\.edu:443/fi/aud/(voc/[^"\']+\.mp3)', read_html(raw / f"voc/{n:02}.html")):
+            urls[f"aud/{u}"] = f"{MEDIA}/{u}"
+    return dict(sorted(urls.items()))
+
+
 def input_urls(raw: Path) -> dict[str, str]:
     """Every input file (path under `raw`) and where it comes from. The page list is fixed; the grammar pages
     and recordings are the ones those pages link to, so the pages must be present first (fetch does that)."""
@@ -143,11 +189,15 @@ def input_urls(raw: Path) -> dict[str, str]:
     return dict(sorted(urls.items()))
 
 
-def fetch(raw: Path) -> int:
+def _urls(raw: Path, review: bool) -> dict[str, str]:
+    return review_input_urls(raw) if review else input_urls(raw)
+
+
+def fetch(raw: Path, review: bool = False) -> int:
     """Download missing inputs (pages first, then what they link to). Returns the number downloaded."""
     n = 0
     for _ in range(2):  # second pass: grammar pages and recordings named by the pages
-        for rel, url in input_urls(raw).items():
+        for rel, url in _urls(raw, review).items():
             p = raw / rel
             if p.exists():
                 continue
@@ -158,14 +208,14 @@ def fetch(raw: Path) -> int:
     return n
 
 
-def pins() -> dict:
-    return json.loads(INPUTS.read_text(encoding="utf-8"))
+def pins(review: bool = False) -> dict:
+    return json.loads((REVIEW_INPUTS if review else INPUTS).read_text(encoding="utf-8"))
 
 
-def verify(raw: Path) -> None:
+def verify(raw: Path, review: bool = False) -> None:
     """Every pinned input present with its SHA-256, and no input the pages link to left unpinned."""
-    pinned = pins()["files"]
-    wanted = input_urls(raw)
+    pinned = pins(review)["files"]
+    wanted = _urls(raw, review)
     if set(wanted) != set(pinned):
         raise SystemExit(f"Inputs differ from the pins: missing pins {sorted(set(wanted) - set(pinned))[:5]}, "
                          f"stale pins {sorted(set(pinned) - set(wanted))[:5]}")
@@ -175,11 +225,13 @@ def verify(raw: Path) -> None:
                          "Review the change before re-pinning.")
 
 
-def write_pins(raw: Path) -> None:
+def write_pins(raw: Path, review: bool = False) -> None:
     files = {rel: {"url": url, "sha256": sha256(raw / rel), "bytes": (raw / rel).stat().st_size}
-             for rel, url in input_urls(raw).items()}
-    INPUTS.write_text(json.dumps({"source": "Français interactif / Tex's French Grammar (COERLL)",
-                                  "files": files}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+             for rel, url in _urls(raw, review).items()}
+    source = "Français interactif (COERLL): review inputs, not read by the build" if review else \
+        "Français interactif / Tex's French Grammar (COERLL)"
+    (REVIEW_INPUTS if review else INPUTS).write_text(json.dumps({"source": source, "files": files},
+                                                                ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 # --- parsers -----------------------------------------------------------------------------------------------
@@ -1037,17 +1089,18 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("action", choices=["fetch", "pin", "verify"])
     ap.add_argument("--raw", type=Path, default=Path("~/ibeto-data/raw/fi"))
+    ap.add_argument("--review", action="store_true", help="the review inputs (fi_review_inputs.json) instead")
     args = ap.parse_args()
-    raw = args.raw.expanduser()
+    raw, review = args.raw.expanduser(), args.review
     if args.action == "fetch":
-        print(f"downloaded {fetch(raw)} files")
-        verify(raw)
+        print(f"downloaded {fetch(raw, review)} files")
+        verify(raw, review)
         print("all inputs match their pins")
     elif args.action == "pin":
-        write_pins(raw)
-        print(f"pinned {len(pins()['files'])} files in {INPUTS}")
+        write_pins(raw, review)
+        print(f"pinned {len(pins(review)['files'])} files in {REVIEW_INPUTS if review else INPUTS}")
     else:
-        verify(raw)
+        verify(raw, review)
         print("all inputs match their pins")
 
 

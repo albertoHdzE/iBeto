@@ -201,6 +201,56 @@ def test_covered_exercises_cite_an_item_the_learner_practises(pack):
     assert not evidence_found(pack, "tex-det2", "Quelle est ____ date?")  # a note is not practice
 
 
+OBJECTIVES = ROOT / "docs/content/fi_excluded_review.csv"
+REVIEW_PINS = ROOT / "ibeto/packs/data/fi_review_inputs.json"
+DECISIONS = {"duplicate", "substitute", "gap", "not-an-objective"}
+
+
+def unpinned_sources(objective: dict, rows: dict[str, dict]) -> list[str]:
+    """Sources a substitute cites that are not pinned review inputs ('rows': the objective's own row pages)."""
+    from ibeto.packs.francais_interactif import review_path
+    pinned = set(json.loads(REVIEW_PINS.read_text(encoding="utf-8"))["files"])
+    cited = []
+    for s in filter(None, objective["source"].split(";")):
+        cited += [review_path(rows[r]["url"]) or rows[r]["url"] for r in objective["rows"].split(";")
+                  if rows[r]["source"] == "video"] if s == "rows" else [s]
+    return [s for s in cited if s not in pinned] if cited else ["(no source)"]
+
+
+def test_excluded_rows_are_reviewed_as_objectives(pack):
+    """Every excluded row belongs to a reviewed objective; a duplicate quotes an item of the activities it names, a
+    substitute cites pinned publisher inputs, and only rows that teach nothing (chapter PDFs, images, preface,
+    glossary) are not objectives."""
+    rows = {r["row_id"]: r for r in ledger()}
+    objs = list(csv.DictReader(OBJECTIVES.open(encoding="utf-8")))
+    cited = {rid for o in objs for rid in o["rows"].split(";")}
+    assert cited == {r for r, x in rows.items() if x["status"] == "excluded"}
+    assert {o["decision"] for o in objs} <= DECISIONS and len({o["objective"] for o in objs}) == len(objs)
+    for o in objs:
+        kinds = {rows[r]["source"] for r in o["rows"].split(";")}
+        if o["decision"] == "duplicate":
+            assert evidence_found(pack, o["pack_id"], o["evidence"]), o["objective"]
+        if o["pack_id"]:
+            assert evidence_found(pack, o["pack_id"], o["evidence"]), o["objective"]
+        if o["decision"] == "substitute":
+            assert not unpinned_sources(o, rows), (o["objective"], unpinned_sources(o, rows))
+        if o["decision"] == "not-an-objective":
+            assert kinds <= {"chapter PDF", "textbook images", "worksheet PDF"}, o["objective"]
+            assert kinds != {"worksheet PDF"} or "404" in o["review"], o["objective"]
+        if "-int-" in o["objective"]:
+            assert all("interviews" in rows[r]["url"] or "vid_int" in rows[r]["url"] for r in o["rows"].split(";"))
+        assert o["review"], o["objective"]
+    counted = [o for o in objs if o["decision"] != "not-an-objective"]
+    assert (len(objs), len(counted)) == (195, 165)
+    assert Counter(o["decision"] for o in counted) == {"gap": 95, "substitute": 67, "duplicate": 3}
+    # negative controls: a substitute citing a third-party song worksheet or nothing, and a duplicate with an item
+    # of another set, do not pass
+    song = {"rows": "c05-104", "source": "https://www.laits.utexas.edu/fi/chansons/05/ch_05.pdf"}
+    assert unpinned_sources(song, rows)
+    assert unpinned_sources({"rows": "c05-104", "source": ""}, rows)
+    assert not evidence_found(pack, "fi-04-tv-adj6", "J'obéis A MES PARENTS.")
+
+
 def test_build4_step_positions_map_to_steps(pack):
     """Saved build-4 progress is keyed by position; every build-4 position names a step of the same chapter."""
     legacy = pack.execute("SELECT unit_id, step_key FROM step_legacy").fetchall()

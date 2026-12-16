@@ -338,3 +338,92 @@ topic slug, e.g. one objective for the 7 "je me présente" interviews) and recor
 substitute, a demonstrable duplicate (activity ids + evidence, as in the exercise review) or an explicit gap;
 report per chapter and skill with denominators, keeping row counts and objective counts apart. Then B4 (the 234
 missing rows, incl. the 61 found here).
+
+## 2026-12-15 — checkpoint 10: B3 done — the 413 excluded rows reviewed as learning objectives
+
+- **Method.** Every publisher-owned excluded asset was downloaded and read: the 294 video pages, the 54 reachable
+  worksheet PDFs (vocabulary preparation, vocabulary-in-context and interview worksheets, the Interlude review),
+  the 17 internet-activity pages and their handouts, and the 14 song pages and worksheets. Video pages, worksheets
+  and the vocabulary list recordings (103) are pinned as **review inputs**
+  (`ibeto/packs/data/fi_review_inputs.json`, 451 files, `python -m ibeto.packs.francais_interactif fetch|pin|verify
+  --review`). They are kept apart from the build inputs, so the packs do not change. Songs and internet activities
+  are not pinned: their worksheets print third-party lyrics or point at third-party sites. `toc_links` moved from
+  `scripts/fi_inventory.py` into the importer, which owns input parsing.
+- **What the assets are.** Interview pages (189) each carry the French transcript and an English translation (CC BY
+  3.0). Introduction and vocabulary-in-context pages are YouTube embeds with no transcript. The preface and glossary
+  links return 404; both texts are in the pinned textbook (the Glossaire is p. 321-345). The Interlude PDF (linked
+  from chapter 8) has 16 review exercises for chapters 0-7. Song worksheets print the lyrics.
+- **Review file.** `docs/content/fi_excluded_review.csv` has one row per objective: `objective, chapter, skill, rows,
+  decision, pack_id, evidence, source, review`. Decisions:
+  - *duplicate*: activity ids plus an item as evidence.
+  - *substitute*: a source-backed offline alternative, citing pinned inputs, to be built in B4.
+  - *gap*: no offline open source.
+  - *not-an-objective*: chapter PDFs, image rows, preface, glossary.
+  Worksheets join the objectives they serve (a row may serve several). The inventory appends each excluded row's
+  objectives to its note and fails if an excluded row has none. Video notes no longer say "not substituted".
+- **Row counts and objective counts are kept apart.** The 413 excluded rows make 195 entries: 165 learning
+  objectives and 30 not-an-objective entries.
+
+| ch | excluded rows | objectives | duplicate | substitute | gap | not an objective (entries) |
+|---|---|---|---|---|---|---|
+| 00 | 8 | 3 | 0 | 0 | 3 | 4 |
+| 01 | 29 | 12 | 0 | 6 | 6 | 2 |
+| 02 | 30 | 13 | 0 | 5 | 8 | 2 |
+| 03 | 39 | 15 | 0 | 5 | 10 | 2 |
+| 04 | 33 | 12 | 0 | 5 | 7 | 2 |
+| 05 | 37 | 15 | 0 | 4 | 11 | 2 |
+| 06 | 26 | 9 | 0 | 3 | 6 | 2 |
+| 07 | 34 | 11 | 0 | 4 | 7 | 2 |
+| 08 | 32 | 30 | 3 | 16 | 11 | 2 |
+| 09 | 20 | 9 | 0 | 2 | 7 | 2 |
+| 10 | 31 | 8 | 0 | 4 | 4 | 2 |
+| 11 | 33 | 10 | 0 | 5 | 5 | 2 |
+| 12 | 38 | 9 | 0 | 5 | 4 | 2 |
+| 13 | 23 | 9 | 0 | 3 | 6 | 2 |
+| all | 413 | 165 | 3 | 67 | 95 | 30 |
+
+  Chapter 8 includes the 16 Interlude objectives (they review chapters 0-7).
+
+| skill | objectives | duplicate | substitute | gap |
+|---|---|---|---|---|
+| listening | 116 | 0 | 41 | 75 |
+| reading | 20 | 0 | 1 | 19 |
+| vocabulary | 13 | 0 | 13 | 0 |
+| communication | 8 | 0 | 8 | 0 |
+| practice | 6 | 3 | 2 | 1 |
+| culture | 2 | 0 | 2 | 0 |
+
+- **By kind:**
+  - **Interviews.** 35 topic objectives, all substitute: read the transcripts, fill the worksheet table, answer the
+    questions about yourself with the transcripts as models. Listening to the speakers stays unsubstituted.
+  - **Vocabulary in context.** 52 objectives: 6 substitute, 46 gap. The 6 substitutes are the listen-and-repeat or
+    write-the-words tasks (numbers 1-10, days, months, continents, countries, colours); the publisher's list
+    recording carries the same words. The 46 gaps ask about the scene itself, and the scene exists only on YouTube.
+    Each gap names the list and set holding the words.
+  - **Introductions.** 14 gaps.
+  - **Vocabulary preparation.** 13 substitutes. The list recordings cover listen, repeat and write. English→French
+    recall is already practised: item quoted from `fi-NN-v…`. French→English and the associations made for class
+    are noted as not practised.
+  - **Interlude.** 16 objectives:
+    - 3 duplicates: Ex. 11 → `fi-07-tv-pro5`/`pro8`; Ex. 14 and 15 → `fi-04-tv-adj6`.
+    - 13 substitutes: the exercise itself, adapted for one learner.
+    - Ex. 4 is not a duplicate: `det5`/`det8` do not drill *de* after negation or the definite article after
+      *aimer*.
+    - Ex. 16 (superlatives of adjectives) shows the course has no superlative set.
+  - **Gaps for third-party or online content.** 14 songs (third-party recording and lyrics), 17 internet
+    activities (live third-party sites), and 4 textbook exercises (website, map, video).
+- **Test.** `test_excluded_rows_are_reviewed_as_objectives` checks four things:
+  - every excluded row belongs to an objective, and only excluded rows do;
+  - duplicates and partial pack ids quote an item of their activities;
+  - substitutes cite only pinned review inputs;
+  - only PDFs, images and 404 worksheets are not-an-objective.
+  It also pins the counts. Negative controls are rejected: a song worksheet as a source, a substitute with no
+  source, and an item of another set. Planted defects (an unpinned recording, a changed evidence item) both made it
+  fail.
+- Ledger unchanged in counts: 1162 rows {implemented 326, covered 188, adapted 1, missing 234, excluded 413}.
+- Packs not rebuilt (build inputs unchanged); `bundled` reproduces fr 2859cbbc… (141 recordings) and ja 1c755d37…
+  = shipped. Python 155 passed / 2 skipped; ruff clean on touched files; ledger `--check` up to date.
+
+**Next (B4):** build, in this order: the 234 missing rows (incl. the 61 from checkpoint 9), the 67 substitutes
+(35 interview transcript tasks, 13 vocabulary-preparation and 6 list-recording tasks that need the list recordings
+moved from review inputs into the build inputs, 13 Interlude exercises). Gaps stay listed for the reviewers.

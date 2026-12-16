@@ -16,6 +16,11 @@ says where), excluded (not usable: rights, online-only or video; the note says w
 Textbook exercises that are neither adapted nor a bundled recording take their status, skill, pack ids and
 evidence from the reviewed mapping docs/content/fi_exercise_review.csv (each read against the exercise's own
 instructions); an exercise the review does not list is missing. Nothing is marked covered by heuristic.
+
+Excluded rows (videos, worksheets, songs, internet activities, images, chapter PDFs, online/map/video exercises)
+are grouped into learning objectives in docs/content/fi_excluded_review.csv: each objective records a duplicate
+(activity ids and an item as evidence), a source-backed offline substitute (pinned inputs), a gap, or that the
+row is not a learning objective. Each excluded row's note names its objectives.
 """
 
 import argparse
@@ -38,15 +43,19 @@ from ibeto.packs.francais_interactif import (
     LISTENING_CHAPTERS,
     TEX,
     TEXTBOOK_URL,
+    asset_url,
     clean,
     placed_tests,
     read_html,
+    review_path,
     testez_vous,
     toc_grammar,
+    toc_links,
 )
 
 OUT = ROOT / "docs/content/fi_coverage.csv"
 REVIEW = ROOT / "docs/content/fi_exercise_review.csv"
+OBJECTIVES = ROOT / "docs/content/fi_excluded_review.csv"
 COLUMNS = ["row_id", "chapter", "source", "section", "objective", "activity_type", "url", "anchor", "rights",
            "pack_id", "status", "note"]
 SITE = "CC BY 3.0 (site footer)"
@@ -61,17 +70,6 @@ PHO_FORMS = {  # how each kind of phonetics exercise is practised (francais_inte
     "paragraph": "mark the groups while listening, self-assessed against the publisher's answer page",
 }
 EXERCISE = re.compile(r"^(Exercice|Dictogloss)\s*(\d+)\s*[.:]\s*(.*)$")
-
-
-def toc_links(raw: Path, n: int) -> list[tuple[str, str]]:
-    t = read_html(raw / f"toc/{n:02}.html")
-    body = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", t[t.find("<body"):], flags=re.DOTALL)
-    out = []
-    for href, label in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', body, re.DOTALL):
-        label = clean(label)
-        if label and ("fivideo/" in href or "/act/" in href or "/chansons/" in href or "files/" in href):
-            out.append((html.unescape(href), label))
-    return out
 
 
 def voc_sections(raw: Path, n: int) -> list[tuple[str, str, bool]]:
@@ -133,6 +131,11 @@ def curated_map(n: int) -> dict[str, str]:
 def review() -> dict[tuple[str, str], dict]:
     """(chapter, 'Exercice N') -> the reviewed mapping of a textbook exercise (status, skill, pack ids, evidence)."""
     return {(r["chapter"], r["exercise"]): r for r in csv.DictReader(REVIEW.open(encoding="utf-8"))}
+
+
+def objectives() -> list[dict]:
+    """The reviewed learning objectives of the excluded rows (docs/content/fi_excluded_review.csv)."""
+    return list(csv.DictReader(OBJECTIVES.open(encoding="utf-8")))
 
 
 def keyed(n: int) -> set[str]:
@@ -261,10 +264,10 @@ def rows(raw: Path) -> list[dict]:
                         "reading + comprehension check" if pack else "culture note not yet turned into an activity")
         # site assets: videos, worksheets, songs, internet activities
         for href, label in toc_links(raw, n):
-            url = href if href.startswith("http") else f"{FI}/{href.replace('../../', '')}"
+            url = asset_url(href)
             if "fivideo/" in href:
                 add(n, "video", label, "video: vocabulary in context / interviews", "video", url, "", SITE, "",
-                    "excluded", "video not bundled (size, offline app); its objective is not substituted")
+                    "excluded", f"YouTube embed, not bundled; page pinned for review ({review_path(url)})")
             elif "/chansons/" in href:
                 add(n, "song", label, "culture: song", "culture", url, "", "third party (artist's recording and lyrics)", "",
                     "excluded", "third-party song: not covered by the publisher's licence")
@@ -276,12 +279,26 @@ def rows(raw: Path) -> list[dict]:
                     "not a separate objective: the same pages as the pinned textbook PDF, whose exercises and "
                     "culture notes are inventoried row by row")
             elif href.endswith(".pdf"):
+                rel = review_path(url)
                 add(n, "worksheet PDF", label, "video worksheet / vocabulary preparation", "practice", url, "", SITE, "",
-                    "excluded", "worksheet for a video or for class preparation; not pinned")
+                    "excluded", f"worksheet for a video or for class preparation, pinned for review ({rel})" if rel
+                    else "the link returns 404 (checked 2026-12-15); the same pages are in the pinned textbook")
         add(n, "textbook images", "photographs and illustrations", "-", "image", TEXTBOOK_URL, f"pp. {first}-{last}",
             "per image, mostly unattributed", "", "excluded", "no image is used in the app")
     if set(reviewed) - used:
         raise SystemExit(f"{REVIEW}: reviewed exercises not in the textbook inventory: {sorted(set(reviewed) - used)}")
+    by_row: dict[str, list[str]] = {}
+    for o in objectives():
+        for rid in o["rows"].split(";"):
+            by_row.setdefault(rid, []).append(f"{o['objective']} ({o['decision']})")
+    excluded = {r["row_id"] for r in out if r["status"] == "excluded"}
+    if set(by_row) != excluded:
+        raise SystemExit(f"{OBJECTIVES}: rows not excluded {sorted(set(by_row) - excluded)[:5]}, "
+                         f"excluded rows without an objective {sorted(excluded - set(by_row))[:5]}")
+    for r in out:
+        if r["row_id"] in by_row:
+            ids = by_row[r["row_id"]]
+            r["note"] += f"; objective{'s' if len(ids) > 1 else ''}: " + ", ".join(ids)
     return out
 
 
