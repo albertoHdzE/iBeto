@@ -690,10 +690,14 @@ def listening(raw: Path, chapter: int) -> list[tuple[str, str]]:
 # --- textbook ----------------------------------------------------------------------------------------------
 
 def in_textbook(pdf: Path, page: int, quote: str, cache: dict) -> bool:
-    """Is `quote` on that page of the textbook (whitespace, apostrophe and quote styles ignored)?"""
+    """Is `quote` on that page of the textbook (whitespace, apostrophe and quote styles ignored)? The narrow
+    sidebar columns break words across lines with a hyphen ("ex-\\nchange") among real ones ("baby-\\nsitter"),
+    so a quote that does not match as printed is compared with the hyphens dropped from both."""
     if page not in cache:
-        cache[page] = _squash(textbook_page(pdf, page))
-    return _squash(quote) in cache[page]
+        text = _squash(textbook_page(pdf, page))
+        cache[page] = (text, text.replace("-", ""))
+    q = _squash(quote)
+    return q in cache[page][0] or q.replace("-", "") in cache[page][1]
 
 
 # --- the course --------------------------------------------------------------------------------------------
@@ -796,6 +800,36 @@ class Course(LessonPath):
     def quoted(self, page: int, quote: str, where: str) -> None:
         if not in_textbook(self.pdf, page, quote, self.pages):
             raise ValueError(f"{where}: not on textbook page {page}: {quote[:80]!r}")
+
+    def book_activity(self, n: int, unit: str, a: dict) -> None:
+        """A textbook exercise or culture note adapted for one learner (chNN.json `activities`).
+
+        `quote` (the exercise's instruction or the note's heading) is checked on `page`. `reading` is the text
+        the learner reads first, a string or a list of paragraphs, each checked on `page` or on one of
+        `reading_pages`; it becomes a note before the activity. `errata` are [as printed, corrected] pairs: the
+        reading is checked as printed, shown corrected, and each correction is credited."""
+        where = f"ch{n:02} {a['id']}"
+        self.quoted(a["page"], a["quote"], where)
+        if a.get("reading"):
+            paras = [a["reading"]] if isinstance(a["reading"], str) else a["reading"]
+            pages = a.get("reading_pages", [a["page"]])
+            for p in paras:
+                if not any(in_textbook(self.pdf, pg, p, self.pages) for pg in pages):
+                    raise ValueError(f"{where} reading: not on textbook pages {pages}: {p[:80]!r}")
+            text = "\n\n".join(paras)
+            for printed, fixed in a.get("errata", []):
+                if printed not in text:
+                    raise ValueError(f"{where}: erratum {printed!r} is not in the reading")
+                text = text.replace(printed, fixed)
+                self.adaptations.append(("fi-book", (f"ch{n:02} “{a['title']}”: « {printed} » corrected to "
+                                                     f"« {fixed} » (textbook p. {a['page']})")))
+            self.note(f"fi-{n:02}-{a['id']}-text", unit, a["title"], f"{FI}/toc/{n:02}/", "fi-book",
+                      [(a["title"], text)])
+        elif a.get("errata"):
+            raise ValueError(f"{where}: errata without a reading")
+        self.activity(f"fi-{n:02}-{a['id']}", unit, a["kind"], a["title"], a["instructions"], a["grading"],
+                      a["items"], f"textbook p. {a['page']}" + (f", {a['exercise']}" if a.get("exercise") else ""),
+                      source="fi-book")
 
     # pronunciation
     def phonetics(self, n: int, unit: str, spec: dict) -> None:
@@ -911,8 +945,9 @@ class Course(LessonPath):
         # vocabulary: the lists, then one practice set per section
         vocab = vocabulary(self.raw, n)
         for anchor, spec in cur.get("vocabulary", {}).items():  # lists the site leaves empty, from the textbook
-            for target, number in spec["rows"]:
-                self.quoted(spec["page"], f"{number} {target}", f"ch{n:02} vocabulary {anchor}")
+            for target, gloss in spec["rows"]:  # printed "70 soixante-dix" or, `"order": "target"`, "Bonne Année! Happy…"
+                self.quoted(spec["page"], f"{target} {gloss}" if spec.get("order") == "target" else f"{gloss} {target}",
+                            f"ch{n:02} vocabulary {anchor}")
             vocab.append({"anchor": anchor, "topic": spec["topic"], "gloss_topic": spec["gloss_topic"], "audio": None,
                           "rows": [tuple(r) for r in spec["rows"]], "book": spec["page"]})
             self.adaptations.append(("fi-book", (f"ch{n:02} list “{spec['topic']}”: the site's list is empty; "
@@ -1018,14 +1053,7 @@ class Course(LessonPath):
                           audio=self.audio(url), source="fi-book")
         # textbook activities adapted for one learner: culture notes, readings, practice, communication
         for a in cur.get("activities", []):
-            self.quoted(a["page"], a["quote"], f"ch{n:02} {a['id']}")
-            if a.get("reading"):
-                self.note(f"fi-{n:02}-{a['id']}-text", unit, a["title"], f"{FI}/toc/{n:02}/", "fi-book",
-                          [(a["title"], a["reading"])])
-                self.quoted(a["page"], a["reading"], f"ch{n:02} {a['id']} reading")
-            self.activity(f"fi-{n:02}-{a['id']}", unit, a["kind"], a["title"], a["instructions"], a["grading"],
-                          a["items"], f"textbook p. {a['page']}" + (f", {a['exercise']}" if a.get("exercise") else ""),
-                          source="fi-book")
+            self.book_activity(n, unit, a)
         # chapter quiz: a fixed sample of the chapter's own items
         quiz = quiz_vocab[:6] + quiz_grammar[:6]
         if quiz:

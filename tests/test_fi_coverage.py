@@ -192,8 +192,17 @@ def test_covered_exercises_cite_an_item_the_learner_practises(pack):
     led = {(r["chapter"], r["section"].split(".")[0]): r for r in ledger() if r["source"] == "textbook"}
     for r in review:
         row = led[(r["chapter"], r["exercise"])]
-        assert (row["status"], row["pack_id"], row["activity_type"]) == (r["status"], r["pack_id"], r["skill"]), row
-    assert not [r for r in ledger() if r["status"] == "covered" and r["source"] != "textbook"]
+        assert row["activity_type"] == r["skill"], row
+        if r["status"] == "missing" and row["status"] == "adapted":  # reviewed missing, then adapted (B4)
+            assert row["pack_id"].startswith(f"fi-{r['chapter']}-") and not r["pack_id"], row
+            continue
+        assert (row["status"], row["pack_id"]) == (r["status"], r["pack_id"]), row
+    # covered rows outside the exercise review (a vocabulary list the site leaves empty) quote their evidence
+    other = [r for r in ledger() if r["status"] == "covered" and r["source"] != "textbook"]
+    assert [r["row_id"] for r in other] == ["c00-004"]
+    for r in other:
+        quoted = re.search(r"\(evidence: item '(.+)'\)$", r["note"])
+        assert quoted and evidence_found(pack, r["pack_id"], quoted.group(1)), r
     # negative controls: a mapping to the wrong drill, or to a set of the wrong skill, does not pass
     assert not evidence_found(pack, "fi-01-tv-virr1", "Sur ____ bureau")  # ch01 Ex. 14 (articles) on the être drill
     assert not evidence_found(pack, "fi-10-tv-vim1", "Tex parle avec TAMMY ET BETTE?")  # disjunctive on il faut
@@ -241,8 +250,8 @@ def test_excluded_rows_are_reviewed_as_objectives(pack):
             assert all("interviews" in rows[r]["url"] or "vid_int" in rows[r]["url"] for r in o["rows"].split(";"))
         assert o["review"], o["objective"]
     counted = [o for o in objs if o["decision"] != "not-an-objective"]
-    assert (len(objs), len(counted)) == (195, 165)
-    assert Counter(o["decision"] for o in counted) == {"gap": 95, "substitute": 67, "duplicate": 3}
+    assert (len(objs), len(counted)) == (197, 167)
+    assert Counter(o["decision"] for o in counted) == {"gap": 97, "substitute": 67, "duplicate": 3}
     # negative controls: a substitute citing a third-party song worksheet or nothing, and a duplicate with an item
     # of another set, do not pass
     song = {"rows": "c05-104", "source": "https://www.laits.utexas.edu/fi/chansons/05/ch_05.pdf"}
@@ -280,3 +289,34 @@ def test_every_textbook_heading_is_in_the_ledger():
                 found.setdefault(f"{m.group(1)} {int(m.group(2))}", f"p. {first + i}")
         ours = {s: a for (c, s), a in rows.items() if c == f"{n:02}" and re.fullmatch(r"(Exercice|Dictogloss) \d+", s)}
         assert found == ours, (n, set(found) ^ set(ours))
+
+
+def app_kind_labels() -> set[str]:
+    """The activity kinds the lesson screen labels (mobile/src/LessonView.tsx KIND)."""
+    src = (ROOT / "mobile/src/LessonView.tsx").read_text(encoding="utf-8")
+    block = re.search(r"const KIND: Record<string, string> = \{(.*?)\};", src, re.DOTALL).group(1)
+    return set(re.findall(r"^\s*(\w+):", block, re.MULTILINE))
+
+
+def test_adapted_rows_are_one_learner_activities(pack):
+    """B4: every adapted textbook row is a textbook-sourced activity of its own chapter whose instructions cite the
+    page, whose kind the app labels, and whose open items carry a model answer or a self-check; a culture note is
+    read (its note) before it is practised."""
+    labels = app_kind_labels()
+    adapted = [r for r in ledger() if r["status"] == "adapted"]
+    assert adapted and all(r["source"] == "textbook" for r in adapted)
+    for r in adapted:
+        row = pack.execute("SELECT unit_id, kind, instructions, source FROM activity WHERE id = ?",
+                           (r["pack_id"],)).fetchone()
+        assert row, r
+        _, kind, instructions, source = row
+        assert source == "fi-book" and r["pack_id"].startswith(f"fi-{r['chapter']}-"), r
+        assert f"textbook p. {r['anchor'][3:]}" in instructions or r["activity_type"] == "culture", r
+        assert kind in labels, (r["pack_id"], kind)
+        for prompt, answers, reference, cues in pack.execute(
+                "SELECT prompt, answers, reference, cues FROM activity_item WHERE activity_id = ?", (r["pack_id"],)):
+            assert json.loads(answers) or reference or cues, (r["pack_id"], prompt)
+        if r["activity_type"] == "culture":
+            assert pack.execute("SELECT 1 FROM note WHERE id = ?", (f"{r['pack_id']}-text",)).fetchone(), r
+    # negative control: a kind the app does not label is caught
+    assert "practice" not in labels and "writing" in labels

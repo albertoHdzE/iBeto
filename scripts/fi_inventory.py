@@ -121,11 +121,12 @@ def curated(n: int) -> dict:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
-def curated_map(n: int) -> dict[str, str]:
-    """Textbook exercise -> curated activity id (adapted activities), from the reviewed chNN.json files."""
-    d = curated(n)
-    return {a["exercise"]: f"fi-{n:02}-{a['id']}" for a in d.get("activities", []) if a.get("exercise")} | {
-        a["culture"]: f"fi-{n:02}-{a['id']}" for a in d.get("activities", []) if a.get("culture")}
+def curated_map(n: int) -> dict[str, tuple[str, str]]:
+    """Textbook exercise or culture note -> (curated activity id, skill) of its one-learner adaptation, from the
+    chNN.json files. The skill is the activity's kind unless the entry names another (`skill`, e.g. practice);
+    it was checked against the exercise's own instructions when the adaptation was written."""
+    acts = curated(n).get("activities", [])
+    return {a.get("exercise") or a["culture"]: (f"fi-{n:02}-{a['id']}", a.get("skill", a["kind"])) for a in acts}
 
 
 def review() -> dict[tuple[str, str], dict]:
@@ -160,6 +161,11 @@ def rows(raw: Path) -> list[dict]:
         # vocabulary
         from_book = curated(n).get("vocabulary", {})
         for anchor, head, has_rows in voc_sections(raw, n):
+            if not has_rows and (cov := curated(n).get("vocabulary_covered", {}).get(anchor)):
+                add(n, "vocabulary", head, f"vocabulary: {head}", "vocabulary", f"{FI}/voc/{n:02}/", f"#{anchor}", SITE,
+                    cov["pack_id"], "covered", f"publisher exception: the site's list is empty (recording only); "
+                    f"{cov['review']} (evidence: item '{cov['evidence']}')")
+                continue
             if not has_rows and anchor not in from_book:
                 add(n, "vocabulary", head, f"vocabulary: {head}", "vocabulary", f"{FI}/voc/{n:02}/", f"#{anchor}", SITE,
                     "", "missing", "publisher exception: the site's list is empty (recording only); not yet taken "
@@ -216,6 +222,7 @@ def rows(raw: Path) -> list[dict]:
                     "bundled recording, keyed by iBeto from the textbook exercise" if stem in stems else "not keyed yet")
         # textbook: exercises and culture notes
         cur = curated_map(n)
+        seen: set[str] = set()
         grammar_at = None
         for pno, text in textbook(raw, first, last):
             lines = text.splitlines()
@@ -229,6 +236,7 @@ def rows(raw: Path) -> list[dict]:
                     body = " ".join(lines[li:li + 8])
                     kind = kind_of(head, body)
                     name = f"{head} {num}"
+                    seen.add(name)
                     stem = f"{n:02}_{'ex' if head == 'Exercice' else 'Dictogloss'}{num:02}" if head == "Exercice" \
                         else f"{n:02}_Dictogloss{num}"
                     stem_alt = DICTOGLOSS_FILES.get((n, num), f"{n:02}_Dictogloss{num}a") if head == "Dictogloss" \
@@ -237,10 +245,15 @@ def rows(raw: Path) -> list[dict]:
                     pack, status, note = "", "missing", ""
                     hit = next((s for s in (stem, stem_alt) if s in stems), None)
                     rev = reviewed.get((f"{n:02}", name))
-                    if rev and (name in cur or hit):
-                        raise SystemExit(f"{REVIEW}: {n:02} {name} is reviewed but already adapted or recorded")
+                    if rev and (hit or (name in cur and rev["status"] != "missing")):
+                        raise SystemExit(f"{REVIEW}: {n:02} {name} is reviewed {rev['status']} but also adapted "
+                                         "or recorded")
                     if name in cur:
-                        pack, status, note = cur[name], "adapted", "one-learner adaptation with model answer"
+                        if rev:
+                            used.add((f"{n:02}", name))
+                        (pack, kind), status = cur[name], "adapted"
+                        note = "one-learner adaptation with a model answer or self-check" + (
+                            f" (reviewed missing: {rev['review']})" if rev else "")
                     elif hit:
                         pack, status, note = f"fi-{n:02}-l-{hit}", "implemented", "listening activity with the recording"
                     elif rev:
@@ -258,10 +271,13 @@ def rows(raw: Path) -> list[dict]:
                         status, note)
                 if line.strip() == "NOTE CULTURELLE" and li + 1 < len(lines):
                     topic = lines[li + 1].strip()
-                    pack = cur.get(f"NOTE CULTURELLE {topic}", "")
+                    seen.add(f"NOTE CULTURELLE {topic}")
+                    pack = cur.get(f"NOTE CULTURELLE {topic}", ("",))[0]
                     add(n, "textbook", f"Note culturelle: {topic}", "culture", "culture", TEXTBOOK_URL, f"p. {pno}",
                         BOOK, pack, "adapted" if pack else "missing",
                         "reading + comprehension check" if pack else "culture note not yet turned into an activity")
+        if stray := set(cur) - seen:
+            raise SystemExit(f"ch{n:02}.json: adapted activities name no textbook exercise or note: {sorted(stray)}")
         # site assets: videos, worksheets, songs, internet activities
         for href, label in toc_links(raw, n):
             url = asset_url(href)

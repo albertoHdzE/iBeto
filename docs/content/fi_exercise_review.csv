@@ -8,7 +8,7 @@ chapter,exercise,skill,status,pack_id,evidence,review
 01,Exercice 8,communication,missing,,,"groups of three read eight sentences with être about the class and react vrai/faux; the answers depend on the class"
 01,Exercice 9,communication,missing,,,class survey: ask classmates where they are from (Tu es d'où?) and group by city
 01,Exercice 10,practice,covered,fi-01-tv-virr1,Nous ____ étudiants.,complete a paragraph with the present forms of être: the Testez-vous items are the same fill-in with être
-01,Exercice 11,reading,missing,,,"answer Qui est-ce? / Il est d'où? / Qu'est-ce qu'il fait? about photographs in the textbook (images are not in the app); fi-01-v006 gives the questions as vocabulary only"
+01,Exercice 11,writing,missing,,,"answer Qui est-ce? / Il est d'où? / Qu'est-ce qu'il fait? about photographs in the textbook (images are not in the app); fi-01-v006 gives the questions as vocabulary only"
 01,Exercice 14,practice,covered,fi-01-tv-det2,Sur ____ bureau,complete a paragraph about the classroom with le/la/les: the Testez-vous items are the same fill-in with the definite article
 01,Exercice 15,inductive,covered,tex-det4; fi-01-tv-det4,Il y a ____ examen mercredi.,work out when un and une are used (the gender of the noun): Tex's explanation and the Testez-vous items practise the same choice
 01,Exercice 18,practice,covered,fi-01-tv-det4,Il y a ____ examen mercredi.,complete a paragraph about the classroom with un/une/des: the Testez-vous items are the same fill-in with the indefinite article
@@ -28,7 +28,7 @@ chapter,exercise,skill,status,pack_id,evidence,review
 02,Exercice 5,practice,covered,fi-02-v018,to listen to...,"match eight activity sentences (Ils regardent la télévision ...) to drawings: the pastimes vocabulary set asks for the same verbs and phrases; the drawings are not in the app"
 02,Exercice 7,practice,covered,fi-02-tv-ver1,Est-ce que tu ____ au foot?,"part B completes sentences with a logical -er verb from a list, as the Testez-vous items do; part A (true/false about the Simpsons) is not practised"
 02,Exercice 9,practice,covered,fi-02-tv-ver1,Est-ce que tu ____ au foot?,complete sentences with the logical verb from a list in the right present form: the Testez-vous items are the same task
-02,Exercice 10,reading,missing,,,"read a page of the Université Jean-Moulin student handbook on sports (image of the document) and discuss expectations; no reading of it in the app"
+02,Exercice 10,reading,excluded,,,"read a page of the Université Jean-Moulin Lyon 3 student handbook on sports and answer questions; the page is a scanned third-party brochure reproduced as an image in the textbook, not in the app"
 02,Exercice 11,writing,missing,,,"complete four sentences about yourself (name, nationality, address, favourite pastimes)"
 02,Exercice 12,inductive,covered,tex-int4; fi-02-tv-int4,____ est ta nationalité?,"match personal questions with their quel equivalents (Comment tu t'appelles? = Quel est ton nom?) and work out the forms of quel: Tex's explanation and the Testez-vous items practise the same questions"
 02,Exercice 14,reading,covered,fi-02-v018; fi-02-v013,to listen to...,"match eight sentences about Madame Guilloteau's family to what follows from them (Mes filles aiment le ballet -> Elles dansent souvent): a recognition task over the pastimes and family words, which those vocabulary sets practise in production"
@@ -66,6 +66,7 @@ chapter,exercise,skill,status,pack_id,evidence,review
 03,Exercice 34,inductive,covered,tex-pre3; fi-03-tv-pre3,mais je ne suis pas ____ Austin.,"work out de / d' / du / des for where someone is from: Tex's explanation and the Testez-vous items practise the same choice"
 03,Exercice 35,practice,covered,fi-03-tv-pre3,mais je ne suis pas ____ Austin.,"match famous people to their country with de / du / des (Albert Camus est d'Algérie): the Testez-vous items practise the same prepositions"
 03,Exercice 37,image,excluded,,,"label rivers, mountains, cities and regions on a map of France in the textbook (image); the names are practised in fi-03-v023 and fi-03-v025"
+04,Exercice 1,communication,excluded,,,"decide whether five sentences describe a caricature of the Mona Lisa; the caricature is reprinted with permission from www.magixl.com (not an open image, not in the app)"
 04,Exercice 2,inductive,covered,tex-det3; fi-04-tv-det3,Il a ____ cheveux raides.,"work out le/la/les versus un/de with body parts and adjectives (Elle a le menton carré, de grands yeux): Tex's explanation and the Testez-vous items practise the same choice"
 04,Exercice 3,practice,covered,fi-04-v030; fi-04-v032,forehead,"say which writer has small eyes, a big forehead, a pointed nose ... from photographs (not in the app): the face and physical description sets practise the same phrases in production"
 04,Exercice 4,practice,covered,fi-04-v032,He has curly hair.,"say which of three singers has long, short, curly or straight hair, from photographs (not in the app): the physical description set practises the same phrases in production"

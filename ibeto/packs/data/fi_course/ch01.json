@@ -595,5 +595,617 @@
     "note": "typo in the publisher's instruction (0R with a zero) corrected to OR"
    }
   }
- }
+ },
+ "activities": [
+  {
+   "id": "nc-tu-vous",
+   "culture": "NOTE CULTURELLE ‘Tu’ ou ‘Vous’?",
+   "page": 22,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE ‘Tu’ ou ‘Vous’? Forms of address",
+   "title": "Note culturelle: ‘Tu’ ou ‘Vous’?",
+   "reading": "When introducing oneself for the first time, does one use the informal French pronoun ‘tu’ or the formal ‘vous’? In general, ‘tu’ is used with friends, family, and children. ‘Vous’ is used to express politeness, formality, and social distance. ‘Vous’ is the form of address used for all formal situations.",
+   "instructions": "Read the culture note (textbook p. 22), then choose tu or vous for each person you speak to.",
+   "items": [
+    {
+     "prompt": "You greet your French professor.",
+     "choices": [
+      "tu",
+      "vous"
+     ],
+     "answers": [
+      "vous"
+     ]
+    },
+    {
+     "prompt": "You ask a friend how she is.",
+     "choices": [
+      "tu",
+      "vous"
+     ],
+     "answers": [
+      "tu"
+     ]
+    },
+    {
+     "prompt": "You ask a child his name.",
+     "choices": [
+      "tu",
+      "vous"
+     ],
+     "answers": [
+      "tu"
+     ]
+    },
+    {
+     "prompt": "You speak to a salesperson at the market, whom you do not know.",
+     "choices": [
+      "tu",
+      "vous"
+     ],
+     "answers": [
+      "vous"
+     ]
+    },
+    {
+     "prompt": "You speak to your brother.",
+     "choices": [
+      "tu",
+      "vous"
+     ],
+     "answers": [
+      "tu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb01",
+   "exercise": "Exercice 1",
+   "page": 22,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 1. Salutations polies Using the dialogue suggestions below, greet three students formally.",
+   "title": "Salutations polies",
+   "instructions": "Exercice 1 (textbook p. 22), adapted for one learner: in class you greet three students formally. Here you meet Monsieur Dubois and say your part of the dialogue at each step, aloud or in writing, then compare with the model (built from the textbook's dialogue suggestions).",
+   "items": [
+    {
+     "prompt": "Greet Monsieur Dubois formally and tell him your name.",
+     "reference": "Bonjour, Monsieur. Je m’appelle Laila.",
+     "cues": "Bonjour + Monsieur; je m’appelle + your name."
+    },
+    {
+     "prompt": "Ask him his name (formal).",
+     "reference": "Et vous, comment vous appelez-vous?",
+     "cues": "With vous: comment vous appelez-vous?"
+    },
+    {
+     "prompt": "He answers: « Moi, je m’appelle Jean Dubois. » Ask him how he is (formal).",
+     "reference": "Comment allez-vous?",
+     "cues": "Formal: comment allez-vous? (not comment vas-tu?)"
+    },
+    {
+     "prompt": "He says: « Je vais très bien, merci. Et vous? » Answer him.",
+     "reference": "Je vais bien, merci. (Très bien / Pas mal, merci.)",
+     "cues": "Je vais très bien / bien / pas mal / mal, merci."
+    },
+    {
+     "prompt": "Say good-bye to him.",
+     "reference": "Au revoir, Monsieur.",
+     "cues": "Au revoir + Monsieur."
+    }
+   ]
+  },
+  {
+   "id": "tb02",
+   "exercise": "Exercice 2",
+   "page": 22,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 2. Salutations familières Using the informal dialogue suggestions below, greet two students",
+   "title": "Salutations familières",
+   "instructions": "Exercice 2 (textbook p. 22), adapted for one learner: in class you greet two students informally. Here you meet Blake, a student, and say your part at each step, aloud or in writing, then compare with the model (built from the textbook's dialogue suggestions).",
+   "items": [
+    {
+     "prompt": "Greet Blake informally and tell him your name.",
+     "reference": "Salut, je m’appelle Laila.",
+     "cues": "Informal: salut (not bonjour, Monsieur)."
+    },
+    {
+     "prompt": "Ask him his name (informal).",
+     "reference": "Et toi, comment t’appelles-tu? (Comment tu t’appelles?)",
+     "cues": "With tu: comment t’appelles-tu?"
+    },
+    {
+     "prompt": "He answers: « Moi, je m’appelle Blake. » Ask him how he is (informal).",
+     "reference": "Comment vas-tu? (Comment ça va?)",
+     "cues": "Informal: comment vas-tu? or comment ça va?"
+    },
+    {
+     "prompt": "He says: « Je vais très bien. Et toi? » Answer him.",
+     "reference": "Je vais très bien, merci.",
+     "cues": "Je vais très bien / pas mal / mal, merci."
+    },
+    {
+     "prompt": "Tell him you will see him soon.",
+     "reference": "À bientôt!",
+     "cues": "À bientôt (soon) or à tout à l’heure (later today)."
+    }
+   ]
+  },
+  {
+   "id": "tb03",
+   "exercise": "Exercice 3",
+   "page": 22,
+   "kind": "vocabulary",
+   "skill": "practice",
+   "grading": "self",
+   "quote": "Exercice 3. Répondez! Would you be prepared to greet your host family in Lyon? Give logical responses to the following greetings or farewells.",
+   "title": "Répondez!",
+   "instructions": "Exercice 3 (textbook p. 22): give a logical response to each greeting or farewell, then compare with the model response (several answers are possible).",
+   "items": [
+    {
+     "prompt": "Bonjour, Mademoiselle.",
+     "reference": "Bonjour, Madame. (Bonjour, Monsieur.)",
+     "cues": "Answer a greeting with a greeting, and a title."
+    },
+    {
+     "prompt": "Au revoir, Monsieur.",
+     "reference": "Au revoir, Madame. (Au revoir, Monsieur.)",
+     "cues": "Answer a farewell with a farewell."
+    },
+    {
+     "prompt": "Comment allez-vous?",
+     "reference": "Je vais bien, merci. Et vous?",
+     "cues": "Say how you are, then ask back with vous."
+    },
+    {
+     "prompt": "Salut.",
+     "reference": "Salut!",
+     "cues": "Salut is informal: answer informally."
+    },
+    {
+     "prompt": "Ça va?",
+     "reference": "Ça va bien, merci. Et toi?",
+     "cues": "Ça va bien; ask back with toi."
+    },
+    {
+     "prompt": "A demain!",
+     "reference": "À demain!",
+     "cues": "Repeat the farewell."
+    }
+   ]
+  },
+  {
+   "id": "nc-faire-connaissance",
+   "culture": "NOTE CULTURELLE Faire connaissance",
+   "page": 23,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE Faire connaissance Getting to know someone",
+   "title": "Note culturelle: Faire connaissance",
+   "reading": [
+    "In France, friends and family members exchange kisses on alternating cheeks to say hello and goodbye. This action is expressed by the French phrase ‘faire la bise’. While the number of kisses exchanged varies by region, the most common practice is two kisses, one on each cheek, although it is not uncommon to exchange three or even four.",
+    "In an informal situation, young adults will most often ‘faire la bise’. Older adults or men would normally shake hands. In a formal situtation, it is necessary to shake hands with everyone. A ‘bise’ is always given to children.",
+    "Contrary to the hug in the United States, kisses are exchanged with friends and family members that one sees everyday. In France, hugging is reserved for more intimate (romantic) relationships."
+   ],
+   "errata": [
+    [
+     "situtation",
+     "situation"
+    ],
+    [
+     "sees everyday",
+     "sees every day"
+    ]
+   ],
+   "instructions": "Read the culture note (textbook p. 23), then answer the questions.",
+   "items": [
+    {
+     "prompt": "Two young friends meet in a café in Lyon. What do they most often do?",
+     "choices": [
+      "faire la bise",
+      "shake hands",
+      "hug"
+     ],
+     "answers": [
+      "faire la bise"
+     ]
+    },
+    {
+     "prompt": "You meet people at a formal reception. What do you do?",
+     "choices": [
+      "shake hands with everyone",
+      "faire la bise",
+      "hug"
+     ],
+     "answers": [
+      "shake hands with everyone"
+     ]
+    },
+    {
+     "prompt": "You say hello to a child of your host family.",
+     "choices": [
+      "a bise",
+      "a handshake",
+      "a hug"
+     ],
+     "answers": [
+      "a bise"
+     ]
+    },
+    {
+     "prompt": "What is the most common number of kisses?",
+     "choices": [
+      "two",
+      "one",
+      "four"
+     ],
+     "answers": [
+      "two"
+     ]
+    },
+    {
+     "prompt": "In France, hugging is reserved for…",
+     "choices": [
+      "more intimate (romantic) relationships",
+      "colleagues",
+      "children"
+     ],
+     "answers": [
+      "more intimate (romantic) relationships"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb04",
+   "exercise": "Exercice 4",
+   "page": 23,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 4. Salut! In this photo Toño is meeting his host family in Lyon for the first time.",
+   "title": "Salut!",
+   "instructions": "Exercice 4 (textbook p. 23), adapted for one learner: as homework you write a brief dialogue of six sentences and act it out with a partner in class. Here you write the dialogue, read it aloud, and compare with the model.",
+   "items": [
+    {
+     "prompt": "Toño, a UT student, meets his host mother in Lyon for the first time. Write their dialogue in six sentences: greetings, names, where Toño is from, how they are.",
+     "reference": "La mère: Bonjour! Comment vous appelez-vous?\nToño: Bonjour, Madame. Je m’appelle Toño.\nLa mère: Moi, je m’appelle Hélène. Vous êtes d’où?\nToño: Je suis d’Austin. Comment allez-vous?\nLa mère: Je vais très bien, merci. Et vous?\nToño: Très bien, merci!",
+     "cues": "Did you use vous for a first meeting with an adult, greet before anything else, and use je suis de (d’ before a vowel) for where Toño is from?"
+    }
+   ]
+  },
+  {
+   "id": "tb05",
+   "exercise": "Exercice 5",
+   "page": 23,
+   "kind": "communication",
+   "grading": "exact",
+   "quote": "Exercice 5. Ça s’écrit comment? Introduce yourself to a classmate who will ask you to spell your last name.",
+   "title": "Ça s’écrit comment?",
+   "instructions": "Exercice 5 (textbook p. 23), adapted for one learner: in class partners spell their last names to each other with the French alphabet. Here you spell names with the French letter names (say them aloud as you write), and write down names spelled to you. The letter names: a, bé, cé, dé, e, effe, gé, ache, i, ji, ka, elle, emme, enne, o, pé, ku, erre, esse, té, u, vé, double vé, iks, i grec, zède.",
+   "items": [
+    {
+     "prompt": "Laila Kiblawi is asked: « Kiblawi, ça s’écrit comment? » Spell it with the French letter names.",
+     "grading": "self",
+     "reference": "K-I-B-L-A-W-I: ka, i, bé, elle, a, double vé, i.",
+     "cues": "W is double vé; I is i, and L is elle."
+    },
+    {
+     "prompt": "Ask Blake Dublin how to spell his last name.",
+     "grading": "self",
+     "reference": "Dublin, ça s’écrit comment?",
+     "cues": "Name + ça s’écrit comment?"
+    },
+    {
+     "prompt": "Blake spells: « dé, u, bé, elle, i, enne ». Write the name.",
+     "answers": [
+      "Dublin"
+     ]
+    },
+    {
+     "prompt": "Your professor spells: « emme, e, u, enne, i, e, erre ». Write the name.",
+     "answers": [
+      "Meunier"
+     ]
+    },
+    {
+     "prompt": "Now spell your own last name aloud with the French letter names, then write the letters.",
+     "grading": "self",
+     "cues": "Check each letter against the list in the instructions: e is e (as in le), i is i, and j is ji."
+    }
+   ]
+  },
+  {
+   "id": "tb08",
+   "exercise": "Exercice 8",
+   "page": 24,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 8. Vrai ou faux? Are the following sentences true or false? In groups of three,",
+   "title": "Vrai ou faux?",
+   "instructions": "Exercice 8 (textbook p. 24), adapted for one learner: in class one student reads statements about the class and the others react. Here each statement is said to you: react with C’est vrai or C’est faux and answer with the right form of être. The model is one possible answer.",
+   "items": [
+    {
+     "prompt": "« Toi, tu es de San Antonio. »",
+     "reference": "C’est faux! Je suis de Dallas. (C’est vrai, je suis de San Antonio.)",
+     "cues": "Tu es → je suis."
+    },
+    {
+     "prompt": "« Le professeur de français est de Paris. »",
+     "reference": "C’est vrai, il est de Paris. (C’est faux, il est de Lyon.)",
+     "cues": "Le professeur → il est (or elle est)."
+    },
+    {
+     "prompt": "« Vous êtes à l’université du Texas. » (said to you and your classmates)",
+     "reference": "C’est vrai, nous sommes à l’université du Texas.",
+     "cues": "Vous êtes → nous sommes."
+    },
+    {
+     "prompt": "« Nous sommes étudiants. » (said by your classmates about themselves)",
+     "reference": "C’est vrai, vous êtes étudiants.",
+     "cues": "Nous sommes → vous êtes."
+    },
+    {
+     "prompt": "« Toi, tu es chanteur (chanteuse). »",
+     "reference": "C’est faux! Je suis étudiant(e).",
+     "cues": "No article before a profession: je suis étudiant, il est chanteur."
+    }
+   ]
+  },
+  {
+   "id": "tb09",
+   "exercise": "Exercice 9",
+   "page": 24,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 9. Tu es d’où? Find students in your class who are from the same city as you.",
+   "title": "Tu es d’où?",
+   "instructions": "Exercice 9 (textbook p. 24), adapted for one learner: in class you ask classmates where they are from and group yourselves by city. Here you say each turn of the model exchange, aloud or in writing, then compare.",
+   "items": [
+    {
+     "prompt": "Ask a classmate where he or she is from.",
+     "reference": "Tu es d’où?",
+     "cues": "Informal, with tu."
+    },
+    {
+     "prompt": "Your classmate asks you: « Tu es d’où? » Answer (say you are from Dallas) and ask back.",
+     "reference": "Je suis de Dallas. Et toi?",
+     "cues": "Je suis de + city; et toi?"
+    },
+    {
+     "prompt": "Your classmate answers: « Je suis de Dallas. » Say that you are too.",
+     "reference": "Moi aussi! Je suis de Dallas.",
+     "cues": "Moi aussi = me too."
+    },
+    {
+     "prompt": "Report to the class: there are five students from Dallas.",
+     "reference": "Il y a cinq étudiants de Dallas.",
+     "cues": "Il y a + number + noun."
+    }
+   ]
+  },
+  {
+   "id": "tb11",
+   "exercise": "Exercice 11",
+   "page": 25,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 11. Présentations Answer the following questions according to the photos below.",
+   "title": "Présentations",
+   "instructions": "Exercice 11 (textbook p. 25), adapted for one learner: the textbook's photos are not in the app, so you answer the same questions about famous people, as the exercise's homework asks (a photo of a famous person: who they are, where they are from, what they do). Write complete sentences, then compare with the model.",
+   "items": [
+    {
+     "prompt": "Marion Cotillard (an actress, born in Paris). Qui est-ce? Elle est d’où? Qu’est-ce qu’elle fait?",
+     "reference": "C’est Marion Cotillard. Elle est de Paris. Elle est actrice.",
+     "cues": "C’est + name; elle est de + city; elle est + profession, with no article (… there is NO article in French with professions)."
+    },
+    {
+     "prompt": "Omar Sy (an actor, born in Trappes, near Paris). Qui est-ce? Il est d’où? Qu’est-ce qu’il fait?",
+     "reference": "C’est Omar Sy. Il est de Trappes. Il est acteur.",
+     "cues": "Il for a man: il est acteur (elle est actrice for a woman)."
+    },
+    {
+     "prompt": "Your choice: a famous person you know. Qui est-ce? Il/Elle est d’où? Qu’est-ce qu’il/elle fait?",
+     "cues": "Three sentences: C’est …; Il/Elle est de …; Il/Elle est + profession (acteur/actrice, architecte, chanteur/chanteuse, journaliste, médecin, professeur…), with no article."
+    }
+   ]
+  },
+  {
+   "id": "tb24",
+   "exercise": "Exercice 24",
+   "page": 30,
+   "kind": "vocabulary",
+   "skill": "practice",
+   "grading": "exact",
+   "quote": "Exercice 24. Calculez! Write out the following arithmetic problems.",
+   "title": "Calculez!",
+   "instructions": "Exercice 24 (textbook p. 30): write out each arithmetic problem in words, with + plus / - moins / = égal (the textbook's words).",
+   "items": [
+    {
+     "prompt": "10 + 9 = 19",
+     "answers": [
+      "dix plus neuf égal dix-neuf",
+      "dix plus neuf égale dix-neuf"
+     ]
+    },
+    {
+     "prompt": "18 + 7 = 25",
+     "answers": [
+      "dix-huit plus sept égal vingt-cinq",
+      "dix-huit plus sept égale vingt-cinq"
+     ]
+    },
+    {
+     "prompt": "29 + 4 = 33",
+     "answers": [
+      "vingt-neuf plus quatre égal trente-trois",
+      "vingt-neuf plus quatre égale trente-trois"
+     ]
+    },
+    {
+     "prompt": "45 + 19 = 64",
+     "answers": [
+      "quarante-cinq plus dix-neuf égal soixante-quatre",
+      "quarante-cinq plus dix-neuf égale soixante-quatre"
+     ]
+    },
+    {
+     "prompt": "16 - 5 = 11",
+     "answers": [
+      "seize moins cinq égal onze",
+      "seize moins cinq égale onze"
+     ]
+    },
+    {
+     "prompt": "57 - 6 = 51",
+     "answers": [
+      "cinquante-sept moins six égal cinquante et un",
+      "cinquante-sept moins six égale cinquante et un"
+     ]
+    },
+    {
+     "prompt": "36 + 13 = 49",
+     "answers": [
+      "trente-six plus treize égal quarante-neuf",
+      "trente-six plus treize égale quarante-neuf"
+     ]
+    },
+    {
+     "prompt": "34 - 7 = 27",
+     "answers": [
+      "trente-quatre moins sept égal vingt-sept",
+      "trente-quatre moins sept égale vingt-sept"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb28",
+   "exercise": "Exercice 28",
+   "page": 31,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 28. Répondez! Answer the following questions with a partner.",
+   "title": "Répondez!",
+   "instructions": "Exercice 28 (textbook p. 31), adapted for one learner: answer each question about today aloud or in writing, as you would to a partner. Your answers depend on the day; the model shows the form.",
+   "items": [
+    {
+     "prompt": "On est quel jour aujourd’hui?",
+     "reference": "On est lundi. (Aujourd’hui, c’est lundi.)",
+     "cues": "Days of the week are not capitalized: lundi, mardi…"
+    },
+    {
+     "prompt": "Quelle est la date aujourd’hui?",
+     "reference": "C’est le deux octobre. (C’est le premier septembre.)",
+     "cues": "C’est le + number + month; the first of the month is le premier; months are not capitalized."
+    },
+    {
+     "prompt": "Quelle est la date de l’examen?",
+     "reference": "C’est le trente août.",
+     "cues": "C’est le + number + month."
+    },
+    {
+     "prompt": "Now ask your partner the first question.",
+     "reference": "On est quel jour aujourd’hui? (C’est quel jour?)",
+     "cues": "Quel jour = what day."
+    }
+   ]
+  },
+  {
+   "id": "tb29",
+   "exercise": "Exercice 29",
+   "page": 31,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 29. C’est quand ton anniversaire? Find the students in your class who have birthdays in the same month as you.",
+   "title": "C’est quand ton anniversaire?",
+   "instructions": "Exercice 29 (textbook p. 31), adapted for one learner: in class you ask classmates their birthdays and group yourselves by month. Here you say each turn, aloud or in writing, then compare with the model.",
+   "items": [
+    {
+     "prompt": "Ask a classmate when his or her birthday is.",
+     "reference": "C’est quand, ton anniversaire?",
+     "cues": "Informal, with ton."
+    },
+    {
+     "prompt": "Your classmate asks you: « C’est quand, ton anniversaire? » Answer (your birthday is May 2).",
+     "reference": "C’est le 2 mai. (C’est le deux mai.)",
+     "cues": "C’est le + number + month."
+    },
+    {
+     "prompt": "Report to your teacher: Laila’s birthday is May 2 and Blake’s is October 21.",
+     "reference": "L’anniversaire de Laila, c’est le deux mai. L’anniversaire de Blake, c’est le vingt et un octobre.",
+     "cues": "Vingt et un, with et; months are not capitalized."
+    }
+   ]
+  },
+  {
+   "id": "tb30",
+   "exercise": "Exercice 30",
+   "page": 32,
+   "kind": "reading",
+   "grading": "choice",
+   "quote": "Exercice 30. Paris - Gare de Lyon. Look at the group train ticket that the Lyon Program used to travel from Paris to Lyon",
+   "title": "Paris - Gare de Lyon",
+   "instructions": "Exercice 30 (textbook p. 32): read the group train ticket and answer the questions. The ticket is a photo in the textbook; iBeto transcribes what it prints: « PARIS GARE LYON → LYON PART DIEU · 37 ADULT · Départ 30/05 à 15H54 de PARIS GARE LYON · Arriv. à 17H57 à LYON PART DIEU · TGV 6621 ». TGV = Train à Grande Vitesse (bullet train).",
+   "items": [
+    {
+     "prompt": "Comment s’appelle la gare (train station) à Paris?",
+     "choices": [
+      "la gare de Lyon",
+      "la gare de la Part-Dieu",
+      "la gare du Nord"
+     ],
+     "answers": [
+      "la gare de Lyon"
+     ]
+    },
+    {
+     "prompt": "Comment s’appelle la gare à Lyon?",
+     "choices": [
+      "la gare de la Part-Dieu",
+      "la gare de Lyon",
+      "la gare de Paris"
+     ],
+     "answers": [
+      "la gare de la Part-Dieu"
+     ]
+    },
+    {
+     "prompt": "Il y a combien de voyageurs?",
+     "choices": [
+      "trente-sept",
+      "vingt-sept",
+      "seize"
+     ],
+     "answers": [
+      "trente-sept"
+     ]
+    },
+    {
+     "prompt": "Quelle est la date du départ?",
+     "choices": [
+      "le trente mai",
+      "le treize mai",
+      "le trente mars"
+     ],
+     "answers": [
+      "le trente mai"
+     ]
+    },
+    {
+     "prompt": "Quel est le numéro du train?",
+     "choices": [
+      "6621",
+      "6611",
+      "1621"
+     ],
+     "answers": [
+      "6621"
+     ]
+    }
+   ]
+  }
+ ]
 }

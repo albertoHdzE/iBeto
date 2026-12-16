@@ -162,6 +162,84 @@
      }
     ]
    }
+  ],
+  "057": [
+   {
+    "row": "Bonne Année!",
+    "items": [
+     {
+      "prompt": "Happy New Year!",
+      "answers": [
+       "Bonne Année!",
+       "Bonne année!"
+      ]
+     }
+    ]
+   },
+   {
+    "row": "Bon (Joyeux) anniversaire!",
+    "items": [
+     {
+      "prompt": "Happy Birthday!",
+      "answers": [
+       "Bon anniversaire!",
+       "Joyeux anniversaire!"
+      ]
+     }
+    ]
+   },
+   {
+    "row": "Meilleurs Voeux!",
+    "items": [
+     {
+      "prompt": "Best wishes!",
+      "answers": [
+       "Meilleurs Voeux!",
+       "Meilleurs vœux!",
+       "Meilleurs voeux!"
+      ]
+     }
+    ]
+   }
   ]
+ },
+ "vocabulary": {
+  "057": {
+   "page": 164,
+   "topic": "expressions",
+   "gloss_topic": "expressions",
+   "order": "target",
+   "note": "publisher exception: the site's list 057 is empty (recording only); the rows are the textbook's chapter 7 vocabulary page",
+   "rows": [
+    [
+     "Bonne Année!",
+     "Happy New Year!"
+    ],
+    [
+     "Bonne fête!",
+     "Happy Saint’s Day!"
+    ],
+    [
+     "Bon (Joyeux) anniversaire!",
+     "Happy Birthday!"
+    ],
+    [
+     "Meilleurs Voeux!",
+     "Best wishes!"
+    ],
+    [
+     "Poisson d’avril!",
+     "April Fool!"
+    ],
+    [
+     "Joyeuses Pâques!",
+     "Happy Easter!"
+    ],
+    [
+     "Joyeux Noël!",
+     "Merry Christmas!"
+    ]
+   ]
+  }
  }
 }

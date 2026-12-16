@@ -29,6 +29,7 @@ const KIND: Record<string, string> = {
   listening: 'Listening',
   culture: 'Culture',
   communication: 'Speaking',
+  writing: 'Writing',
   quiz: 'Chapter quiz',
 };
 

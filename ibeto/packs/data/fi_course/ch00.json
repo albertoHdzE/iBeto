@@ -15,5 +15,41 @@
     ]
    }
   ]
- }
+ },
+ "vocabulary_covered": {
+  "003": {
+   "pack_id": "fi-00-pho",
+   "evidence": "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z",
+   "review": "the letters are practised in the chapter's phonetics lesson (l'alphabet), listen and repeat with the publisher's recording"
+  }
+ },
+ "activities": [
+  {
+   "id": "tb01",
+   "exercise": "Exercice 1",
+   "page": 16,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 1. Je me présente A. Complete the following sentences.",
+   "title": "Je me présente",
+   "instructions": "Exercice 1 (textbook p. 16), adapted for one learner: in class you introduce yourself to two classmates, note what they say, then introduce one of them to the class. Here you write (or say aloud) each part, then compare with the model.",
+   "items": [
+    {
+     "prompt": "A. Présentez-vous: complete the three sentences about yourself.\nJe me présente. Je m’appelle … . Je suis de … (ville). Je suis étudiant(e) en … (matière).",
+     "reference": "Je me présente. Je m’appelle Robert. Je suis de Fort Worth. Je suis étudiant en maths.",
+     "cues": "Did you write étudiant for a man and étudiante for a woman? The subject (matière) comes after en, with no article: étudiant en maths, étudiante en français."
+    },
+    {
+     "prompt": "B. A classmate tells you: « Je m’appelle Laila. Je suis de Houston. Je suis étudiante en commerce. » Write the three sentences about her.\nElle s’appelle … . Elle est de … . Elle est étudiante en … .",
+     "reference": "Elle s’appelle Laila. Elle est de Houston. Elle est étudiante en commerce.",
+     "cues": "Je m’appelle becomes elle s’appelle, je suis becomes elle est."
+    },
+    {
+     "prompt": "C. Introduce Laila to the class, as in the textbook's model: « Je vous présente Robert. Il est de Fort Worth. Il est étudiant en maths. »",
+     "reference": "Je vous présente Laila. Elle est de Houston. Elle est étudiante en commerce.",
+     "cues": "Did you start with Je vous présente…, and use elle and étudiante for Laila?"
+    }
+   ]
+  }
+ ]
 }

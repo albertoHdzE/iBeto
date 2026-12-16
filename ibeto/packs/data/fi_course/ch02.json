@@ -443,5 +443,748 @@
     ]
    }
   ]
- }
+ },
+ "activities": [
+  {
+   "id": "nc-famille",
+   "culture": "NOTE CULTURELLE La famille",
+   "page": 38,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE La famille En français, on utilise les mêmes mots",
+   "title": "Note culturelle: La famille",
+   "reading": "En français, on utilise les mêmes mots pour parler des “in-laws” et des “step relatives”. Par exemple, une belle-mère peut être une “stepmother” ou une “mother-in-law”. C’est le contexte qui donne son sens (meaning) au mot. Comprenez-vous le sens de beau-père, belle-soeur ou beau-frère ?!",
+   "instructions": "Read the culture note (textbook p. 38), then choose what each word can mean.",
+   "items": [
+    {
+     "prompt": "une belle-mère",
+     "choices": [
+      "a stepmother or a mother-in-law",
+      "a grandmother",
+      "a beautiful mother"
+     ],
+     "answers": [
+      "a stepmother or a mother-in-law"
+     ]
+    },
+    {
+     "prompt": "un beau-père",
+     "choices": [
+      "a stepfather or a father-in-law",
+      "a grandfather",
+      "an uncle"
+     ],
+     "answers": [
+      "a stepfather or a father-in-law"
+     ]
+    },
+    {
+     "prompt": "une belle-soeur",
+     "choices": [
+      "a sister-in-law",
+      "a cousin",
+      "a niece"
+     ],
+     "answers": [
+      "a sister-in-law"
+     ]
+    },
+    {
+     "prompt": "un beau-frère",
+     "choices": [
+      "a brother-in-law",
+      "a cousin",
+      "a nephew"
+     ],
+     "answers": [
+      "a brother-in-law"
+     ]
+    },
+    {
+     "prompt": "What tells you which meaning of belle-mère is meant?",
+     "choices": [
+      "the context",
+      "the article",
+      "the spelling"
+     ],
+     "answers": [
+      "the context"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb03",
+   "exercise": "Exercice 3",
+   "page": 39,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 3. Tu as quel âge? Trouvez les étudiants qui ont le même âge que vous.",
+   "title": "Tu as quel âge?",
+   "instructions": "Exercice 3 (textbook p. 39), adapted for one learner: in class you ask classmates their age and find the oldest and the youngest. Here you say each turn, aloud or in writing, then compare with the model.",
+   "items": [
+    {
+     "prompt": "Ask a classmate how old he or she is.",
+     "reference": "Tu as quel âge?",
+     "cues": "Age is said with avoir: tu as…"
+    },
+    {
+     "prompt": "Your classmate asks you: « Tu as quel âge? » Answer: you are nineteen.",
+     "reference": "J’ai dix-neuf ans.",
+     "cues": "J’ai + number + ans (not je suis)."
+    },
+    {
+     "prompt": "Your classmates’ answers: Blake, 22; Laila, 19; Karen, 20. Qui est le plus âgé (la plus âgée)? Quel âge est-ce qu’il/elle a?",
+     "reference": "Blake est le plus âgé. Il a vingt-deux ans.",
+     "cues": "Il a + number + ans."
+    },
+    {
+     "prompt": "Qui est le plus jeune (la plus jeune)? Quel âge est-ce qu’il/elle a?",
+     "reference": "Laila est la plus jeune. Elle a dix-neuf ans.",
+     "cues": "La plus jeune for a woman; elle a … ans."
+    }
+   ]
+  },
+  {
+   "id": "nc-anglicismes",
+   "culture": "NOTE CULTURELLE Les anglicismes",
+   "page": 41,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE Les anglicismes préférés des Français",
+   "title": "Note culturelle: Les anglicismes préférés des Français",
+   "reading": "Le français, comme toutes les langues vivantes, emprunte à d’autres (borrows from others) des mots (words) et des expressions. Certains anglicismes (d’origine anglaise): le tunnel, le week-end, la baby-sitter, le parking, le hip-hop, le mail (l’email), bloguer, etc. ont enrichi le vocabulaire français.",
+   "instructions": "Read the culture note (textbook p. 41), then answer its questions. The open questions have many answers: compare yours with the examples.",
+   "items": [
+    {
+     "prompt": "Lequel est un anglicisme? (Which one is an anglicism?)",
+     "choices": [
+      "le week-end",
+      "la fenêtre",
+      "le cahier"
+     ],
+     "answers": [
+      "le week-end"
+     ]
+    },
+    {
+     "prompt": "Lequel est un anglicisme?",
+     "choices": [
+      "le parking",
+      "la chaise",
+      "le stylo"
+     ],
+     "answers": [
+      "le parking"
+     ]
+    },
+    {
+     "prompt": "Quels mots anglais sont d’origine française? (Give at least 5 English words of French origin.)",
+     "grading": "self",
+     "reference": "For example: ballet, café, restaurant, menu, souvenir, rendez-vous, bureau, boutique, déjà vu.",
+     "cues": "Think of food, dance, fashion and diplomacy."
+    },
+    {
+     "prompt": "Quelles villes américaines ont des noms français?",
+     "grading": "self",
+     "reference": "For example: La Nouvelle-Orléans (New Orleans), Saint-Louis, Detroit, Baton Rouge, Des Moines, Boise.",
+     "cues": "Look along the Mississippi and the Great Lakes."
+    },
+    {
+     "prompt": "Combien de personnes dans le monde parlent français? (Guess! The answer is in the note ‘Le français’ in this chapter.)",
+     "choices": [
+      "160 millions",
+      "16 millions",
+      "1 milliard"
+     ],
+     "answers": [
+      "160 millions"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb08",
+   "exercise": "Exercice 8",
+   "page": 41,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 8. Tes passe-temps Posez des questions à vos camarades de classe.",
+   "title": "Tes passe-temps",
+   "instructions": "Exercice 8 (textbook p. 41), adapted for one learner: in class you ask classmates these questions and collect a signature for each « oui ». Here each question is asked to you: answer with a full sentence, oui or non, then compare with the model (yours may be the other answer).",
+   "items": [
+    {
+     "prompt": "Est-ce que tu téléphones souvent à tes parents?",
+     "reference": "Oui, je téléphone souvent à mes parents.",
+     "cues": "Tu téléphones → je téléphone; tes parents → mes parents."
+    },
+    {
+     "prompt": "Est-ce que tu tombes souvent amoureux/amoureuse?",
+     "reference": "Non, je ne tombe pas souvent amoureux (amoureuse).",
+     "cues": "Ne … pas goes around the verb: je ne tombe pas."
+    },
+    {
+     "prompt": "Est-ce que tu joues au foot?",
+     "reference": "Oui, je joue au foot.",
+     "cues": "Jouer à for a sport: je joue au foot."
+    },
+    {
+     "prompt": "Est-ce que tu détestes la télévision?",
+     "reference": "Non, je ne déteste pas la télévision.",
+     "cues": "After détester and aimer the article stays: la télévision."
+    },
+    {
+     "prompt": "Est-ce que tu aimes étudier?",
+     "reference": "Oui, j’aime étudier.",
+     "cues": "J’aime + infinitive; je → j’ before a vowel."
+    },
+    {
+     "prompt": "Est-ce que tu voyages beaucoup?",
+     "reference": "Non, je ne voyage pas beaucoup.",
+     "cues": "Beaucoup follows the verb."
+    },
+    {
+     "prompt": "Est-ce que tu joues du piano?",
+     "reference": "Oui, je joue du piano.",
+     "cues": "Jouer de for an instrument: je joue du piano."
+    },
+    {
+     "prompt": "Est-ce que tu chantes?",
+     "reference": "Non, je ne chante pas.",
+     "cues": "Je chante / je ne chante pas."
+    },
+    {
+     "prompt": "Est-ce que tu adores le hip-hop?",
+     "reference": "Oui, j’adore le hip-hop.",
+     "cues": "J’adore + definite article."
+    },
+    {
+     "prompt": "Est-ce que tu écoutes de la musique classique?",
+     "reference": "Non, je n’écoute pas de musique classique. (Oui, j’écoute de la musique classique.)",
+     "cues": "After a negation, de la becomes de: pas de musique."
+    }
+   ]
+  },
+  {
+   "id": "tb11",
+   "exercise": "Exercice 11",
+   "page": 44,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 11. C’est moi. Complétez les phrases suivantes.",
+   "title": "C’est moi.",
+   "instructions": "Exercice 11 (textbook p. 44): complete the sentences about yourself, then compare with the model.",
+   "items": [
+    {
+     "prompt": "Mon nom est … et mes prénoms sont … .",
+     "reference": "Mon nom est Martin et mes prénoms sont Laura Anne.",
+     "cues": "Le nom = the last name; les prénoms = the first names."
+    },
+    {
+     "prompt": "Ma nationalité est … .",
+     "reference": "Ma nationalité est américaine.",
+     "cues": "La nationalité is feminine, so the adjective is too: américaine, française, mexicaine."
+    },
+    {
+     "prompt": "Mon adresse (f) est … .",
+     "reference": "Mon adresse est 25 rue Chambonnet, à Lyon.",
+     "cues": "Mon, not ma, before a feminine noun that starts with a vowel: mon adresse."
+    },
+    {
+     "prompt": "Mes passe-temps préférés sont … .",
+     "reference": "Mes passe-temps préférés sont le cinéma, la musique et le tennis.",
+     "cues": "Mes for a plural; each pastime with its article (le, la, les)."
+    }
+   ]
+  },
+  {
+   "id": "tb13",
+   "exercise": "Exercice 13",
+   "page": 45,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 13. Et votre camarade? Posez des questions à un camarade pour compléter les phrases suivantes.",
+   "title": "Et votre camarade?",
+   "instructions": "Exercice 13 (textbook p. 45), adapted for one learner: in class you ask a classmate questions and complete the sentences about him or her. Here Blake has answered; ask the questions and write the sentences about him, then compare with the model.",
+   "items": [
+    {
+     "prompt": "Ask Blake what his favourite pastimes are (with tes).",
+     "reference": "Quels sont tes passe-temps préférés?",
+     "cues": "Tes for a plural you are asking about; quels agrees with passe-temps."
+    },
+    {
+     "prompt": "Blake says: « Mon nom est Dublin et mes prénoms sont Blake Thomas. » Complete: Son nom est … et ses prénoms sont … .",
+     "reference": "Son nom est Dublin et ses prénoms sont Blake Thomas.",
+     "cues": "His (or her) is son, sa, ses, by the noun that follows: son nom, ses prénoms."
+    },
+    {
+     "prompt": "Blake says: « Ma nationalité est américaine. » Complete: Sa nationalité est … .",
+     "reference": "Sa nationalité est américaine.",
+     "cues": "Sa before a feminine noun: sa nationalité."
+    },
+    {
+     "prompt": "Blake says: « Mon adresse est 10 rue Dutarte. » Complete: Son adresse est … .",
+     "reference": "Son adresse est 10 rue Dutarte.",
+     "cues": "Son before a feminine noun that starts with a vowel: son adresse."
+    },
+    {
+     "prompt": "Blake says: « Mes passe-temps préférés sont le tennis et la musique. » Complete: Ses passe-temps préférés sont … .",
+     "reference": "Ses passe-temps préférés sont le tennis et la musique.",
+     "cues": "Ses for a plural."
+    }
+   ]
+  },
+  {
+   "id": "tb15",
+   "exercise": "Exercice 15",
+   "page": 46,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 15. Votre famille. Maintenant, pensez à votre famille.",
+   "title": "Votre famille",
+   "instructions": "Exercice 15 (textbook p. 46): say what the members of your family do, with -er verbs (Modèle: Mon cousin étudie tout le temps). Your sentences will differ from the model; check the verb endings.",
+   "items": [
+    {
+     "prompt": "Ma mère et mon père … .",
+     "reference": "Ma mère et mon père travaillent beaucoup.",
+     "cues": "Two people = ils: the verb ends in -ent (travaillent, voyagent)."
+    },
+    {
+     "prompt": "Mes grands-parents … .",
+     "reference": "Mes grands-parents voyagent souvent.",
+     "cues": "Plural subject: -ent."
+    },
+    {
+     "prompt": "Mes amis … .",
+     "reference": "Mes amis regardent la télévision et jouent au foot.",
+     "cues": "Plural subject: -ent, for each verb."
+    },
+    {
+     "prompt": "Ma soeur / Mon frère … .",
+     "reference": "Ma sœur étudie la biologie. (Mon frère joue du piano.)",
+     "cues": "One person = il/elle: the verb ends in -e."
+    },
+    {
+     "prompt": "Mon oncle … .",
+     "reference": "Mon oncle habite à Dallas.",
+     "cues": "Habiter à + city."
+    },
+    {
+     "prompt": "Ma tante … .",
+     "reference": "Ma tante adore la musique classique.",
+     "cues": "Adorer + definite article."
+    }
+   ]
+  },
+  {
+   "id": "tb18",
+   "exercise": "Exercice 18",
+   "page": 47,
+   "kind": "communication",
+   "grading": "choice",
+   "quote": "Exercice 18. Ma famille. A. Préparez une description de votre famille.",
+   "title": "Ma famille",
+   "instructions": "Exercice 18 (textbook p. 47), adapted for one learner: in class you describe your family to a partner, who draws your family tree and checks it with questions (… n’est-ce pas?). Here you describe your family, check a description with n’est-ce pas, and read Marie’s description as if you were drawing her tree.",
+   "items": [
+    {
+     "prompt": "A. Describe your family in four or five sentences (who they are, their names).",
+     "grading": "self",
+     "reference": "Dans ma famille, il y a cinq personnes. Mon père s’appelle Jean et ma mère s’appelle Sophie. J’ai un frère, Paul, et une sœur, Anne. J’ai aussi une grand-mère, Louise.",
+     "cues": "Il y a + number of people; j’ai un frère / une sœur; mon père s’appelle…"
+    },
+    {
+     "prompt": "Your partner said: « J’ai un frère, Paul, et une sœur, Anne. » Check that Anne is her sister.",
+     "grading": "self",
+     "reference": "Anne, c’est ta sœur, n’est-ce pas?",
+     "cues": "Statement + n’est-ce pas? (the textbook's example)."
+    },
+    {
+     "prompt": "Your partner asks: « Tu as un frère et une sœur, n’est-ce pas? » You have two brothers. Correct the information.",
+     "grading": "self",
+     "reference": "Non, j’ai deux frères.",
+     "cues": "Non + the right information, with avoir."
+    },
+    {
+     "prompt": "Marie: « Mon père s’appelle Jean et ma mère s’appelle Sophie. J’ai un frère, Luc. Ma grand-mère s’appelle Louise; c’est la mère de mon père. » Qui est Louise pour Luc?",
+     "choices": [
+      "sa grand-mère",
+      "sa mère",
+      "sa tante"
+     ],
+     "answers": [
+      "sa grand-mère"
+     ]
+    },
+    {
+     "prompt": "Dans la famille de Marie, qui est Jean pour Sophie?",
+     "choices": [
+      "son mari",
+      "son frère",
+      "son fils"
+     ],
+     "answers": [
+      "son mari"
+     ]
+    },
+    {
+     "prompt": "Dans la famille de Marie, qui est Luc pour Jean?",
+     "choices": [
+      "son fils",
+      "son frère",
+      "son père"
+     ],
+     "answers": [
+      "son fils"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nc-heure-officielle",
+   "culture": "NOTE CULTURELLE L’heure officielle",
+   "page": 48,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE L’heure officielle L’heure officielle des Français est l’heure militaire",
+   "title": "Note culturelle: L’heure officielle",
+   "reading": "L’heure officielle des Français est l’heure militaire, comme disent les Américains (“military time”). La journée des Français a 24 heures, de minuit (00 am) à 23 heures (11pm). En France, les horaires sont à l’heure officielle dans les gares, les aéroports, les programmes de télévision ou de cinéma. Ainsi, il n’y a pas de confusion: 4 heures (4am) est différent de 16 heures (4pm).",
+   "instructions": "Read the culture note (textbook p. 48), then answer.",
+   "items": [
+    {
+     "prompt": "16 heures, c’est…",
+     "choices": [
+      "4 pm",
+      "4 am",
+      "6 pm"
+     ],
+     "answers": [
+      "4 pm"
+     ]
+    },
+    {
+     "prompt": "Le train part à 21 heures. C’est…",
+     "choices": [
+      "le soir",
+      "le matin"
+     ],
+     "answers": [
+      "le soir"
+     ]
+    },
+    {
+     "prompt": "Où trouve-t-on l’heure officielle en France?",
+     "choices": [
+      "dans les gares et les aéroports",
+      "seulement à l’université",
+      "seulement à la radio"
+     ],
+     "answers": [
+      "dans les gares et les aéroports"
+     ]
+    },
+    {
+     "prompt": "Your film is at 8 pm. Write the time in official time, in words.",
+     "grading": "exact",
+     "answers": [
+      "vingt heures"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb20",
+   "exercise": "Exercice 20",
+   "page": 49,
+   "kind": "vocabulary",
+   "skill": "practice",
+   "grading": "exact",
+   "quote": "Exercice 20. Le cinéma Le film Amélie est à quelle heure?",
+   "title": "Le cinéma",
+   "instructions": "Exercice 20 (textbook p. 49): Le film Amélie est à quelle heure? Write out the showings in official (twenty-four hour) time. The cinema's sign is a photo in the textbook; iBeto transcribes its times. Modèle: à 14h10: quatorze heures dix.",
+   "items": [
+    {
+     "prompt": "à 16h30",
+     "answers": [
+      "seize heures trente",
+      "à seize heures trente"
+     ]
+    },
+    {
+     "prompt": "à 19h30",
+     "answers": [
+      "dix-neuf heures trente",
+      "à dix-neuf heures trente"
+     ]
+    },
+    {
+     "prompt": "à 21h55",
+     "answers": [
+      "vingt et une heures cinquante-cinq",
+      "à vingt et une heures cinquante-cinq",
+      "vingt-et-une heures cinquante-cinq"
+     ]
+    },
+    {
+     "prompt": "Le mercredi, le samedi et le dimanche, il y a aussi une séance à 11h45.",
+     "answers": [
+      "onze heures quarante-cinq",
+      "à onze heures quarante-cinq"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb22",
+   "exercise": "Exercice 22",
+   "page": 49,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 22. A quelle heure? Posez les questions suivantes à un camarade de classe",
+   "title": "A quelle heure?",
+   "instructions": "Exercice 22 (textbook p. 49), adapted for one learner: in class you ask a classmate these questions and compare your answers. Here each question is asked to you: answer with a time, aloud or in writing. The model shows one possible answer.",
+   "items": [
+    {
+     "prompt": "En général, à quelle heure est-ce que tu étudies?",
+     "reference": "J’étudie à vingt heures.",
+     "cues": "Tu étudies → j’étudie; à + time."
+    },
+    {
+     "prompt": "A quelle heure est-ce que tu écoutes de la musique?",
+     "reference": "J’écoute de la musique à dix-sept heures.",
+     "cues": "J’ before a vowel."
+    },
+    {
+     "prompt": "A quelle heure est-ce que tu regardes la télé?",
+     "reference": "Je regarde la télé à vingt et une heures.",
+     "cues": "Vingt et une heures: une, because heure is feminine."
+    },
+    {
+     "prompt": "Est-ce que tu travailles? A quelle heure?",
+     "reference": "Oui, je travaille à quatorze heures. (Non, je ne travaille pas.)",
+     "cues": "Answer oui or non first."
+    },
+    {
+     "prompt": "A quelle heure est-ce que tu téléphones à tes parents?",
+     "reference": "Je téléphone à mes parents à dix-neuf heures.",
+     "cues": "Tes parents → mes parents."
+    },
+    {
+     "prompt": "A quelle heure est-ce que tu rencontres tes amis?",
+     "reference": "Je rencontre mes amis à midi.",
+     "cues": "Midi (noon) and minuit (midnight) need no heures."
+    }
+   ]
+  },
+  {
+   "id": "tb23",
+   "exercise": "Exercice 23",
+   "page": 50,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 23. Tu as raison! A. Posez les questions suivantes à un camarade.",
+   "title": "Tu as raison!",
+   "instructions": "Exercice 23 (textbook p. 50), adapted for one learner: in class you check what you think you know about a classmate, who confirms or corrects it. Here you ask the questions with n’est-ce pas or est-ce que, then answer a classmate's questions. Modèle: Oui, je m’appelle… / Mais non, je m’appelle…",
+   "items": [
+    {
+     "prompt": "A. You think your classmate is called Paul. Check.",
+     "reference": "Tu t’appelles Paul, n’est-ce pas?",
+     "cues": "Statement + n’est-ce pas?"
+    },
+    {
+     "prompt": "You think she is French. Check.",
+     "reference": "Tu es française, n’est-ce pas?",
+     "cues": "Française for a woman."
+    },
+    {
+     "prompt": "You think he lives in Lyon. Check.",
+     "reference": "Tu habites à Lyon, n’est-ce pas?",
+     "cues": "Habiter à + city."
+    },
+    {
+     "prompt": "Ask whether she likes jazz, with est-ce que.",
+     "reference": "Est-ce que tu aimes le jazz?",
+     "cues": "Est-ce que + statement."
+    },
+    {
+     "prompt": "B. A classmate asks: « Tu t’appelles Paul, n’est-ce pas? » Your name is Marc.",
+     "reference": "Mais non, je m’appelle Marc.",
+     "cues": "Mais non to correct."
+    },
+    {
+     "prompt": "A classmate asks: « Tu habites à Austin, n’est-ce pas? » You do.",
+     "reference": "Oui, j’habite à Austin.",
+     "cues": "Oui + the full sentence."
+    }
+   ]
+  },
+  {
+   "id": "tb26",
+   "exercise": "Exercice 26",
+   "page": 51,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 26. Nous n’aimons pas! A. Ecrivez cinq questions.",
+   "title": "Nous n’aimons pas!",
+   "instructions": "Exercice 26 (textbook p. 51), adapted for one learner: in class you ask classmates about their pastimes in groups of three and report what you have in common. Here you write the questions, answer one, and write the report with nous.",
+   "items": [
+    {
+     "prompt": "A. Write a question: does a classmate like French music?",
+     "reference": "Est-ce que tu aimes la musique française?",
+     "cues": "Est-ce que tu + verb."
+    },
+    {
+     "prompt": "Write a question: does a classmate watch television?",
+     "reference": "Est-ce que tu regardes la télévision?",
+     "cues": "Tu regardes, with -es."
+    },
+    {
+     "prompt": "Write three more questions of your own about pastimes (see the pastimes in the chapter's vocabulary list).",
+     "reference": "Est-ce que tu joues au tennis? Est-ce que tu écoutes la radio? Est-ce que tu aimes danser?",
+     "cues": "Est-ce que tu + verb in the tu form (-es)."
+    },
+    {
+     "prompt": "B. A classmate asks you: « Est-ce que tu aimes la musique française? » Answer yes, with enthusiasm.",
+     "reference": "Oui, j’adore la musique française.",
+     "cues": "J’adore + the article."
+    },
+    {
+     "prompt": "Now answer no.",
+     "reference": "Non, je n’aime pas la musique française.",
+     "cues": "Ne … pas around aimer: je n’aime pas."
+    },
+    {
+     "prompt": "C. Report to the class: you all like jazz, but not techno.",
+     "reference": "Nous aimons le jazz. Nous n’aimons pas la techno.",
+     "cues": "Nous + -ons."
+    },
+    {
+     "prompt": "C. Report: you all watch television, but you do not listen to the radio.",
+     "reference": "Nous regardons la télévision. Nous n’écoutons pas la radio.",
+     "cues": "Nous regardons; nous n’écoutons pas."
+    }
+   ]
+  },
+  {
+   "id": "tb27",
+   "exercise": "Exercice 27",
+   "page": 52,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 27. Tu es plutôt sérieux / sérieuse ou frivole? A. Décidez si chaque activité est un loisir",
+   "title": "Tu es plutôt sérieux / sérieuse ou frivole?",
+   "instructions": "Exercice 27 (textbook p. 52), adapted for one learner: in class you sort activities, compare how often you do them with a partner, and decide whether your partner is serious or frivolous. Here you sort the activities, say how often you do them with adverbs (beaucoup, parfois, un peu, rarement, quelquefois, souvent, toujours, ne … jamais), and decide about a partner from what he says.",
+   "items": [
+    {
+     "prompt": "A. Un loisir ou une obligation? voyager en France · écouter le professeur · travailler à Macdo · étudier le français · jouer aux cartes · rêver",
+     "reference": "Des loisirs: voyager en France, jouer aux cartes, rêver. Des obligations: écouter le professeur, travailler à Macdo, étudier le français (or a leisure, if you love French!).",
+     "cues": "Is everyone in the class likely to agree?"
+    },
+    {
+     "prompt": "B. Write four other activities and say whether each is un loisir or une obligation.",
+     "reference": "regarder la télévision: un loisir; travailler: une obligation; danser: un loisir; téléphoner à mes parents: une obligation (ou un loisir!).",
+     "cues": "Infinitives: regarder, danser, travailler…"
+    },
+    {
+     "prompt": "D. How often do you study? Answer with an adverb.",
+     "reference": "J’étudie beaucoup.",
+     "cues": "The adverb follows the verb (the textbook's model)."
+    },
+    {
+     "prompt": "D. How often do you play cards? Answer with ne … jamais if you never do.",
+     "reference": "Je ne joue jamais aux cartes.",
+     "cues": "Ne … jamais goes around the verb, like ne … pas."
+    },
+    {
+     "prompt": "E. Your partner says: « J’étudie toujours. Je ne joue jamais aux cartes. Je rêve rarement. » Is he plutôt sérieux or plutôt frivole? Explain in two sentences.",
+     "reference": "Il est plutôt sérieux. Il étudie toujours et il ne joue jamais aux cartes.",
+     "cues": "Il est plutôt…; then two reasons in the il form."
+    }
+   ]
+  },
+  {
+   "id": "nc-francais",
+   "culture": "NOTE CULTURELLE Le français",
+   "page": 54,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE Le français Le français n’est pas seulement (only) la langue des Français",
+   "title": "Note culturelle: Le français",
+   "reading": [
+    "Le français n’est pas seulement (only) la langue des Français: 160 millions de personnes de 49 pays différents sont francophones.",
+    "Le français est la langue maternelle de 70 millions d’Européens: Français, Belges Wallons, Suisses Romands, Luxembourgeois, Monégasques et Andorrans et de 6 millions de Canadiens principalement de la province du Québec.",
+    "Langue officielle de 31 pays d’Afrique, le français est couramment parlé au Maghreb (l’Algérie, la Tunisie, le Maroc) et au Liban. D’autres pays encore ont en commun la langue française notamment la Louisiane, Haïti, les Seychelles, Madagascar, l’Ile Maurice…",
+    "Le français est l’une des langues officielles des organismes internationaux (ONU, UNESCO, OCDE…) mais aussi la plus traduite (translated) dans le monde après l’anglais. Langue diplomatique du Vatican, avec l’italien, elle est aussi la langue officielle des jeux olympiques en hommage à Pierre de Coubertin, qui créa (created) les Olympiades modernes.",
+    "Enfin, l’Union postale universelle (169 pays membres) communique en français."
+   ],
+   "instructions": "Read the culture note (textbook p. 54), then answer.",
+   "items": [
+    {
+     "prompt": "Combien de personnes sont francophones?",
+     "choices": [
+      "160 millions",
+      "70 millions",
+      "6 millions"
+     ],
+     "answers": [
+      "160 millions"
+     ]
+    },
+    {
+     "prompt": "Le français est la langue maternelle de combien de Canadiens?",
+     "choices": [
+      "6 millions",
+      "70 millions",
+      "31 millions"
+     ],
+     "answers": [
+      "6 millions"
+     ]
+    },
+    {
+     "prompt": "Le français est langue officielle de combien de pays d’Afrique?",
+     "choices": [
+      "31",
+      "49",
+      "169"
+     ],
+     "answers": [
+      "31"
+     ]
+    },
+    {
+     "prompt": "Où le français est-il couramment parlé?",
+     "choices": [
+      "au Maghreb et au Liban",
+      "au Brésil",
+      "en Inde"
+     ],
+     "answers": [
+      "au Maghreb et au Liban"
+     ]
+    },
+    {
+     "prompt": "Le français est la langue officielle des jeux olympiques en hommage à…",
+     "choices": [
+      "Pierre de Coubertin",
+      "Louis XIV",
+      "Victor Hugo"
+     ],
+     "answers": [
+      "Pierre de Coubertin"
+     ]
+    },
+    {
+     "prompt": "Après l’anglais, le français est la langue la plus…",
+     "choices": [
+      "traduite",
+      "difficile",
+      "ancienne"
+     ],
+     "answers": [
+      "traduite"
+     ]
+    }
+   ]
+  }
+ ]
 }

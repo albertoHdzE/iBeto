@@ -504,5 +504,1030 @@
     ]
    ]
   }
- }
+ },
+ "activities": [
+  {
+   "id": "nc-hexagone",
+   "culture": "NOTE CULTURELLE L’Hexagone",
+   "page": 63,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE L’Hexagone La forme de la France ressemble à celle d’un hexagone.",
+   "title": "Note culturelle: L’Hexagone",
+   "reading": "La forme de la France ressemble à celle d’un hexagone. La superficie du pays est de 550 000 km2. La France est le plus grand des 27 pays qui forment l’Union européenne tandis que l’Allemagne est le plus peuplé. La capitale de la France est Paris.",
+   "instructions": "Read the culture note (textbook p. 63), then answer.",
+   "items": [
+    {
+     "prompt": "La forme de la France ressemble à…",
+     "choices": [
+      "un hexagone",
+      "un triangle",
+      "un cercle"
+     ],
+     "answers": [
+      "un hexagone"
+     ]
+    },
+    {
+     "prompt": "La superficie de la France est de…",
+     "choices": [
+      "550 000 km2",
+      "55 000 km2",
+      "5 500 000 km2"
+     ],
+     "answers": [
+      "550 000 km2"
+     ]
+    },
+    {
+     "prompt": "Le plus grand pays de l’Union européenne est…",
+     "choices": [
+      "la France",
+      "l’Allemagne",
+      "l’Italie"
+     ],
+     "answers": [
+      "la France"
+     ]
+    },
+    {
+     "prompt": "Le pays le plus peuplé de l’Union européenne est…",
+     "choices": [
+      "l’Allemagne",
+      "la France",
+      "l’Espagne"
+     ],
+     "answers": [
+      "l’Allemagne"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nc-departements",
+   "culture": "NOTE CULTURELLE Les départements",
+   "page": 64,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE Les départements de France La France métropolitaine est divisée en 96 départements.",
+   "title": "Note culturelle: Les départements de France",
+   "reading": "La France métropolitaine est divisée en 96 départements. Chaque département a un numéro, deux chiffres qui se trouvent sur les plaques d’immatriculation (license plates) et dans les codes postaux (zip). Par exemple, le numéro du département du Rhône est 69 (Lyon est dans ce département). Sur la droite des plaques d’immatriculation françaises, il y a une bande bleue obligatoire avec le numéro du département du propriétaire de la voiture et le logo de la région du département.",
+   "instructions": "Read the culture note (textbook p. 64), then answer.",
+   "items": [
+    {
+     "prompt": "La France métropolitaine a combien de départements?",
+     "choices": [
+      "96",
+      "69",
+      "27"
+     ],
+     "answers": [
+      "96"
+     ]
+    },
+    {
+     "prompt": "Où trouve-t-on le numéro du département?",
+     "choices": [
+      "sur les plaques d’immatriculation et dans les codes postaux",
+      "sur les billets de train",
+      "sur les cartes d’étudiant"
+     ],
+     "answers": [
+      "sur les plaques d’immatriculation et dans les codes postaux"
+     ]
+    },
+    {
+     "prompt": "Lyon est dans le département du Rhône. Quel est son numéro? Write it in words.",
+     "grading": "exact",
+     "answers": [
+      "soixante-neuf",
+      "69"
+     ]
+    },
+    {
+     "prompt": "La bande bleue des plaques d’immatriculation est…",
+     "choices": [
+      "sur la droite",
+      "sur la gauche",
+      "au centre"
+     ],
+     "answers": [
+      "sur la droite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nc-rhone-alpes",
+   "culture": "NOTE CULTURELLE Rhône-Alpes",
+   "page": 66,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE Rhône-Alpes La région Rhône-Alpes où se trouve Lyon",
+   "title": "Note culturelle: Rhône-Alpes",
+   "reading": "La région Rhône-Alpes où se trouve Lyon est la deuxième région de France en superficie, en économie et en population. Cette région offre des paysages très divers: montagnes, vignobles et douces vallées, champs de lavande et d’oliviers. En Rhône-Alpes, l’eau se trouve sous toutes les formes: neige et glaciers, fleuves, rivières et lacs.",
+   "instructions": "Read the culture note (textbook p. 66; in 2016 the region joined Auvergne to become Auvergne-Rhône-Alpes), then answer.",
+   "items": [
+    {
+     "prompt": "Quelle grande ville se trouve en Rhône-Alpes?",
+     "choices": [
+      "Lyon",
+      "Marseille",
+      "Paris"
+     ],
+     "answers": [
+      "Lyon"
+     ]
+    },
+    {
+     "prompt": "En superficie, en économie et en population, Rhône-Alpes est la … région de France.",
+     "choices": [
+      "deuxième",
+      "première",
+      "dixième"
+     ],
+     "answers": [
+      "deuxième"
+     ]
+    },
+    {
+     "prompt": "Quel paysage est dans la note?",
+     "choices": [
+      "des champs de lavande",
+      "des déserts",
+      "des plages tropicales"
+     ],
+     "answers": [
+      "des champs de lavande"
+     ]
+    },
+    {
+     "prompt": "Sous quelles formes se trouve l’eau en Rhône-Alpes?",
+     "choices": [
+      "neige et glaciers, fleuves, rivières et lacs",
+      "seulement la mer",
+      "seulement la pluie"
+     ],
+     "answers": [
+      "neige et glaciers, fleuves, rivières et lacs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nc-provence",
+   "culture": "NOTE CULTURELLE La Provence-",
+   "page": 68,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE La Provence-Alpes-Côte d’Azur La Provence-Alpes-Côte d’Azur est la première région de France",
+   "title": "Note culturelle: La Provence-Alpes-Côte d’Azur",
+   "reading": "La Provence-Alpes-Côte d’Azur est la première région de France pour l’accueil des touristes français et seconde pour les touristes étrangers. Située en bordure de la mer méditerranée, au sud-est de la France, la région est peuplée de 4,8 millions d’habitants, qui résident dans ses quatre grandes métropoles, Marseille, Nice, Toulon et Avignon.",
+   "errata": [
+    [
+     "la mer méditerranée",
+     "la mer Méditerranée"
+    ]
+   ],
+   "instructions": "Read the culture note (textbook p. 68), then answer.",
+   "items": [
+    {
+     "prompt": "Pour les touristes français, la Provence-Alpes-Côte d’Azur est la … région de France.",
+     "choices": [
+      "première",
+      "seconde",
+      "troisième"
+     ],
+     "answers": [
+      "première"
+     ]
+    },
+    {
+     "prompt": "Où se trouve la région?",
+     "choices": [
+      "au sud-est de la France",
+      "au nord-ouest de la France",
+      "au centre de la France"
+     ],
+     "answers": [
+      "au sud-est de la France"
+     ]
+    },
+    {
+     "prompt": "La région a combien d’habitants?",
+     "choices": [
+      "4,8 millions",
+      "48 millions",
+      "11 millions"
+     ],
+     "answers": [
+      "4,8 millions"
+     ]
+    },
+    {
+     "prompt": "Quelle ville n’est pas une des quatre grandes métropoles de la région?",
+     "choices": [
+      "Lyon",
+      "Marseille",
+      "Nice",
+      "Avignon"
+     ],
+     "answers": [
+      "Lyon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb10",
+   "exercise": "Exercice 10",
+   "page": 68,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 10. Tu es sportif? Posez les questions suivantes à vos camarades de classe.",
+   "title": "Tu es sportif?",
+   "instructions": "Exercice 10 (textbook p. 68), adapted for one learner: in class you ask classmates these questions. Here each one is asked to you: answer oui or non with a full sentence, then compare with the model (yours may be the other answer).",
+   "items": [
+    {
+     "prompt": "Est-ce que tu fais du ski en hiver?",
+     "reference": "Oui, je fais du ski en hiver. (Non, je ne fais pas de ski.)",
+     "cues": "After a negation, du/de la/des become de: je ne fais pas de ski."
+    },
+    {
+     "prompt": "Est-ce que tu fais des randonnées à la montagne?",
+     "reference": "Oui, je fais des randonnées à la montagne.",
+     "cues": "Tu fais → je fais."
+    },
+    {
+     "prompt": "Est-ce que tu fais souvent du bateau?",
+     "reference": "Non, je ne fais pas souvent de bateau.",
+     "cues": "Pas de after the negation."
+    },
+    {
+     "prompt": "Est-ce que tu fais du vélo le week-end?",
+     "reference": "Oui, je fais du vélo le week-end.",
+     "cues": "Faire du vélo."
+    },
+    {
+     "prompt": "Est-ce que tu fais une promenade tous les jours?",
+     "reference": "Oui, je fais une promenade tous les jours. (Non, je ne fais pas de promenade.)",
+     "cues": "Une becomes de after a negation too."
+    },
+    {
+     "prompt": "Est-ce que tu fais de la voile en été?",
+     "reference": "Non, je ne fais pas de voile en été.",
+     "cues": "De la → de after pas."
+    },
+    {
+     "prompt": "Est-ce que tu fais de la planche à voile?",
+     "reference": "Non, je ne fais pas de planche à voile.",
+     "cues": "De la → de after pas."
+    },
+    {
+     "prompt": "Est-ce que tu fais du ski nautique?",
+     "reference": "Oui, je fais du ski nautique.",
+     "cues": "Faire du ski nautique."
+    }
+   ]
+  },
+  {
+   "id": "tb12",
+   "exercise": "Exercice 12",
+   "page": 68,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 12. Et vous? Posez les questions suivantes à un camarade de classe et comparez vos réponses.",
+   "title": "Et vous?",
+   "instructions": "Exercice 12 (textbook p. 68), adapted for one learner: answer each question as you would to a classmate. Modèle: Qu’est-ce que tu aimes faire quand il neige? J’aime faire du ski.",
+   "items": [
+    {
+     "prompt": "Qu’est-ce que tu aimes faire quand il fait beau?",
+     "reference": "J’aime faire une promenade. (J’aime faire du vélo.)",
+     "cues": "J’aime + infinitive: faire…"
+    },
+    {
+     "prompt": "Qu’est-ce que tu aimes faire quand il fait froid?",
+     "reference": "J’aime faire du ski.",
+     "cues": "J’aime faire du / de la …"
+    },
+    {
+     "prompt": "Qu’est-ce que tu aimes faire quand il pleut?",
+     "reference": "J’aime regarder la télé. (J’aime aller au cinéma.)",
+     "cues": "Any infinitive after j’aime."
+    },
+    {
+     "prompt": "Qu’est-ce que tu aimes faire quand il fait chaud?",
+     "reference": "J’aime nager. (J’aime faire de la voile.)",
+     "cues": "Faire de la voile, faire du bateau, nager…"
+    }
+   ]
+  },
+  {
+   "id": "tb14",
+   "exercise": "Exercice 14",
+   "page": 69,
+   "kind": "reading",
+   "grading": "choice",
+   "quote": "Exercice 14. La Provence. Répondez aux questions suivantes.",
+   "title": "La Provence",
+   "reading": [
+    "LA PROVENCE Du Vendredi 27 juin au dimanche 29 juin",
+    "VENDREDI\nDépart en autocar vers 08h00.\nDéjeuner en cours de route.\nA 13.00 viste guidé du Palais des Papes, symbole de la puissance de la paupauté témoigne, par son architecture et son décor, de cette splendeur passée.\nArrivée en début d’après-midi aux Saintes Maries de la Mer.\nInstallation à l’hôtel : HOTEL CAMILLE, 13 ave de la plage\nAprès midi libre pour baignade à la plage.\nDépart à pied pour le dîner flamenco à 20.00 h au restaurant : EL CAMPO , 13 rue Victor Hugo",
+    "SAMEDI\nDépart après le petit déjeuner pour Arles.\nVisite à 10h de la ville : les arènes, le théâtre, l’Espace Van Gogh, le marché.\nDéjeuner libre\nRetour sur les Saintes Maries de la Mer. Fin d’après-midi libre.",
+    "DIMANCHE\nPetit déjeuner, Libération des chambres.\nDépart pour le célèbre Pont Du Gard. La beauté de cet édifice romain est due à sa simplicité et à sa grandeur. La hauteur et l’exceptionnelle largeur de ses voûtes ont contribué à le rendre célèbre et lui confère cette allure de légèreté surprenante.\nPique-nique au Pont du Gard.\n16h30 Retour direct sur Lyon en fin d’après midi\nArrivée prévue aux alentours de 19.00h/20.00h."
+   ],
+   "errata": [
+    [
+     "viste guidé",
+     "visite guidée"
+    ],
+    [
+     "paupauté",
+     "papauté"
+    ]
+   ],
+   "instructions": "Exercice 14 (textbook p. 69): read the itinerary of the Lyon program's excursion to Provence, then answer the questions.",
+   "items": [
+    {
+     "prompt": "Quel monument est-ce que les étudiants visitent vendredi?",
+     "choices": [
+      "le Palais des Papes",
+      "le Pont du Gard",
+      "les arènes d’Arles"
+     ],
+     "answers": [
+      "le Palais des Papes"
+     ]
+    },
+    {
+     "prompt": "Qu’est-ce que les étudiants font vendredi après-midi aux Saintes Maries de la Mer?",
+     "choices": [
+      "Ils vont à la plage.",
+      "Ils visitent Arles.",
+      "Ils font un pique-nique."
+     ],
+     "answers": [
+      "Ils vont à la plage."
+     ]
+    },
+    {
+     "prompt": "Où dînent les étudiants vendredi soir?",
+     "choices": [
+      "au restaurant El Campo",
+      "à l’hôtel Camille",
+      "au Pont du Gard"
+     ],
+     "answers": [
+      "au restaurant El Campo"
+     ]
+    },
+    {
+     "prompt": "Quelle ville est-ce que les étudiants visitent samedi?",
+     "choices": [
+      "Arles",
+      "Avignon",
+      "Marseille"
+     ],
+     "answers": [
+      "Arles"
+     ]
+    },
+    {
+     "prompt": "Qu’est-ce que les étudiants font dimanche?",
+     "choices": [
+      "Ils visitent le Pont du Gard et rentrent à Lyon.",
+      "Ils visitent le Palais des Papes.",
+      "Ils restent à la plage."
+     ],
+     "answers": [
+      "Ils visitent le Pont du Gard et rentrent à Lyon."
+     ]
+    },
+    {
+     "prompt": "A quelle heure est-ce que les étudiants arrivent à Lyon dimanche soir?",
+     "choices": [
+      "vers dix-neuf ou vingt heures",
+      "à seize heures trente",
+      "à huit heures"
+     ],
+     "answers": [
+      "vers dix-neuf ou vingt heures"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb15",
+   "exercise": "Exercice 15",
+   "page": 70,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 15. Typique ou pas typique?",
+   "title": "Typique ou pas typique?",
+   "instructions": "Exercice 15 (textbook p. 70), adapted for one learner: is each sentence typical of you? Answer in the je form with dormir, sortir and partir, then compare with the model (yours may be the other answer).",
+   "items": [
+    {
+     "prompt": "Tu dors huit heures par jour.",
+     "reference": "C’est typique: je dors huit heures par jour.",
+     "cues": "Dormir: je dors, tu dors, il dort."
+    },
+    {
+     "prompt": "Tu sors chaque soir.",
+     "reference": "Ce n’est pas typique: je ne sors pas chaque soir.",
+     "cues": "Sortir: je sors, tu sors, il sort."
+    },
+    {
+     "prompt": "Tu pars à cinq heures du matin pour aller en classe.",
+     "reference": "Ce n’est pas typique: je ne pars pas à cinq heures du matin.",
+     "cues": "Partir: je pars, tu pars, il part."
+    },
+    {
+     "prompt": "Tu pars pour la Louisiane en été.",
+     "reference": "C’est typique: je pars pour la Louisiane en été.",
+     "cues": "Je pars pour + place."
+    },
+    {
+     "prompt": "Tu dors en cours.",
+     "reference": "Ce n’est pas typique: je ne dors pas en cours!",
+     "cues": "Ne … pas around dors."
+    },
+    {
+     "prompt": "Tu sors le lundi soir.",
+     "reference": "Ce n’est pas typique: je ne sors pas le lundi soir.",
+     "cues": "Le lundi = on Mondays."
+    }
+   ]
+  },
+  {
+   "id": "tb18",
+   "exercise": "Exercice 18",
+   "page": 72,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 18. Quelles vacances? A. Choisissez un(e) étudiant(e) dans la classe que tout le monde connaît assez bien.",
+   "title": "Quelles vacances?",
+   "instructions": "Exercice 18 (textbook p. 72), adapted for one learner: in class, groups guess the holidays of a classmate who has left the room, then he or she gives the right answers. Here you describe the holidays of a friend you know well, with the stem-changing verbs préférer, acheter, essayer and emmener. The model is about Marc.",
+   "items": [
+    {
+     "prompt": "Your friend préfère aller … (quelle destination?)",
+     "reference": "Marc préfère aller à la plage.",
+     "cues": "Il préfère: è in the il form."
+    },
+    {
+     "prompt": "… préfère … (quelle saison?)",
+     "reference": "Il préfère l’été.",
+     "cues": "Préférer + definite article: l’été, l’hiver."
+    },
+    {
+     "prompt": "… préfère … (quelles activités?)",
+     "reference": "Il préfère nager et faire de la voile.",
+     "cues": "Préférer + infinitive."
+    },
+    {
+     "prompt": "… achète beaucoup de … (quelles choses?)",
+     "reference": "Il achète beaucoup de souvenirs.",
+     "cues": "Il achète (è); beaucoup de + noun, no article."
+    },
+    {
+     "prompt": "… essaie toujours … (de + verb / noun)",
+     "reference": "Il essaie toujours de parler français.",
+     "cues": "Essayer: il essaie (y → i); essayer de + infinitive."
+    },
+    {
+     "prompt": "… emmène … (qui?)",
+     "reference": "Il emmène sa sœur.",
+     "cues": "Emmener: il emmène (è)."
+    }
+   ]
+  },
+  {
+   "id": "tb19",
+   "exercise": "Exercice 19",
+   "page": 73,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 19. Quelles sont vos activités en vacances? Sondage (survey).",
+   "title": "Quelles sont vos activités en vacances?",
+   "instructions": "Exercice 19 (textbook p. 73), adapted for one learner: in class, groups of four find out who does each activity on holiday. Here you answer each survey question about yourself, then compare a group's answers. Modèle: Corey et moi, nous préférons regarder la télé, mais Tex et Tammy préfèrent sortir.",
+   "items": [
+    {
+     "prompt": "Qui préfère regarder la télévision?",
+     "reference": "Moi, je préfère regarder la télévision. (Moi, je préfère sortir.)",
+     "cues": "Je préfère (è)."
+    },
+    {
+     "prompt": "Qui voyage souvent à l’étranger?",
+     "reference": "Moi, je voyage souvent à l’étranger.",
+     "cues": "Je voyage."
+    },
+    {
+     "prompt": "Qui emmène ses parents?",
+     "reference": "Moi, j’emmène mes parents.",
+     "cues": "J’emmène (è); ses → mes."
+    },
+    {
+     "prompt": "Qui mange des plats exotiques?",
+     "reference": "Moi, je mange des plats exotiques.",
+     "cues": "Je mange."
+    },
+    {
+     "prompt": "Qui paie toujours son propre voyage?",
+     "reference": "Moi, je paie toujours mon propre voyage.",
+     "cues": "Payer: je paie (y → i); son → mon."
+    },
+    {
+     "prompt": "Qui essaie de parler une langue différente?",
+     "reference": "Moi, j’essaie de parler français.",
+     "cues": "J’essaie de + infinitive."
+    },
+    {
+     "prompt": "Compare: Laila and you buy a lot of souvenirs, but Blake and Karen prefer luxury hotels.",
+     "reference": "Laila et moi, nous achetons beaucoup de souvenirs, mais Blake et Karen préfèrent les hôtels de luxe.",
+     "cues": "Nous achetons (no accent with nous); ils préfèrent (è)."
+    }
+   ]
+  },
+  {
+   "id": "nc-ile-de-france",
+   "culture": "NOTE CULTURELLE L’Ile-de-France",
+   "page": 74,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE L’Ile-de-France L’Île-de-France, où on trouve Paris",
+   "title": "Note culturelle: L’Île-de-France",
+   "reading": "L’Île-de-France, où on trouve Paris, compte 11 millions d’habitants. C’est avant tout la «région capitale», centre administratif, politique, économique et culturel de la France. Sa tour Eiffel, symbole de la France, est le premier monument visité au monde.",
+   "instructions": "Read the culture note (textbook p. 74), then answer.",
+   "items": [
+    {
+     "prompt": "Quelle ville se trouve en Île-de-France?",
+     "choices": [
+      "Paris",
+      "Lyon",
+      "Nice"
+     ],
+     "answers": [
+      "Paris"
+     ]
+    },
+    {
+     "prompt": "L’Île-de-France compte combien d’habitants?",
+     "choices": [
+      "11 millions",
+      "4,8 millions",
+      "160 millions"
+     ],
+     "answers": [
+      "11 millions"
+     ]
+    },
+    {
+     "prompt": "Le premier monument visité au monde est…",
+     "choices": [
+      "la tour Eiffel",
+      "le Palais des Papes",
+      "le Pont du Gard"
+     ],
+     "answers": [
+      "la tour Eiffel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb21",
+   "exercise": "Exercice 21",
+   "page": 74,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 21. Et vous? Posez les questions suivantes à un partenaire. Comment est-ce que tu vas...",
+   "title": "Et vous?",
+   "instructions": "Exercice 21 (textbook p. 74), adapted for one learner: answer each question as you would to a partner: how do you get there? (en voiture, en avion, en train, en bus, à pied, à vélo).",
+   "items": [
+    {
+     "prompt": "Comment est-ce que tu vas chez tes parents?",
+     "reference": "Je vais chez mes parents en voiture.",
+     "cues": "Je vais + en voiture / en avion / à pied."
+    },
+    {
+     "prompt": "Comment est-ce que tu vas à Houston?",
+     "reference": "Je vais à Houston en voiture. (en bus)",
+     "cues": "En for vehicles you sit in."
+    },
+    {
+     "prompt": "Comment est-ce que tu vas à New York?",
+     "reference": "Je vais à New York en avion.",
+     "cues": "En avion."
+    },
+    {
+     "prompt": "Comment est-ce que tu vas à l’université?",
+     "reference": "Je vais à l’université à pied. (à vélo)",
+     "cues": "À pied, à vélo."
+    },
+    {
+     "prompt": "Comment est-ce que tu vas à Paris?",
+     "reference": "Je vais à Paris en avion.",
+     "cues": "Je vais à + city."
+    }
+   ]
+  },
+  {
+   "id": "tb22",
+   "exercise": "Exercice 22",
+   "page": 74,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 22. Comment ça va? Posez les questions suivantes à un partenaire.",
+   "title": "Comment ça va?",
+   "instructions": "Exercice 22 (textbook p. 74), adapted for one learner: answer the questions as you would to a partner.",
+   "items": [
+    {
+     "prompt": "Comment vas-tu?",
+     "reference": "Je vais bien, merci. Et toi?",
+     "cues": "Aller for health: je vais bien."
+    },
+    {
+     "prompt": "Et tes cours, est-ce qu’ils vont bien? Pourquoi ou pourquoi pas?",
+     "reference": "Oui, mes cours vont bien parce que j’aime mes professeurs. (Non, ils ne vont pas très bien parce que j’ai beaucoup d’examens.)",
+     "cues": "Ils vont; parce que + reason."
+    }
+   ]
+  },
+  {
+   "id": "tb23",
+   "exercise": "Exercice 23",
+   "page": 75,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 23. Le week-end A. En général, où est-ce que votre prof va le week-end?",
+   "title": "Le week-end",
+   "instructions": "Exercice 23 (textbook p. 75), adapted for one learner: in class, groups guess where the professor goes on weekends and then ask him or her. Here you ask the professor (with vous), say where you go, and compare with a partner. Modèle: Est-ce que vous allez au cinéma?",
+   "items": [
+    {
+     "prompt": "A. Ask your professor whether he goes to the sea.",
+     "reference": "Est-ce que vous allez à la mer?",
+     "cues": "Vous allez; à la before a feminine noun."
+    },
+    {
+     "prompt": "Ask whether he goes to the park.",
+     "reference": "Est-ce que vous allez au parc?",
+     "cues": "À + le = au."
+    },
+    {
+     "prompt": "Ask whether he goes to concerts.",
+     "reference": "Est-ce que vous allez au concert?",
+     "cues": "Au concert."
+    },
+    {
+     "prompt": "Ask whether he goes clubbing.",
+     "reference": "Est-ce que vous allez en boîte?",
+     "cues": "Aller en boîte."
+    },
+    {
+     "prompt": "B. Do you go to restaurants on weekends?",
+     "reference": "Oui, je vais au restaurant.",
+     "cues": "Je vais au restaurant."
+    },
+    {
+     "prompt": "Do you go to the university on weekends?",
+     "reference": "Non, je ne vais pas à l’université le week-end.",
+     "cues": "À l’ before a vowel."
+    },
+    {
+     "prompt": "C. Compare: you and your partner go to Jester to eat, but she often goes to Dallas and you stay in Austin.",
+     "reference": "Mon partenaire et moi, nous allons à Jester pour manger. Mais elle va souvent à Dallas et moi, je reste à Austin.",
+     "cues": "Nous allons; elle va; aller à + place + pour + infinitive."
+    }
+   ]
+  },
+  {
+   "id": "tb24",
+   "exercise": "Exercice 24",
+   "page": 76,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 24. Où est-ce que vous allez? Posez les questions suivantes à un partenaire.",
+   "title": "Où est-ce que vous allez?",
+   "instructions": "Exercice 24 (textbook p. 76), adapted for one learner: answer each question as you would to a partner. Modèle: Où est-ce que tu vas pour rencontrer des amis? Je vais au café pour rencontrer des amis.",
+   "items": [
+    {
+     "prompt": "Où est-ce que tu vas pour faire une promenade?",
+     "reference": "Je vais au parc pour faire une promenade.",
+     "cues": "Je vais + place + pour + infinitive."
+    },
+    {
+     "prompt": "Où est-ce que tu vas pour faire du ski?",
+     "reference": "Je vais à la montagne pour faire du ski.",
+     "cues": "À la montagne."
+    },
+    {
+     "prompt": "Où est-ce que tu vas pour dormir?",
+     "reference": "Je vais chez moi pour dormir.",
+     "cues": "Chez moi = home."
+    },
+    {
+     "prompt": "Où est-ce que tu vas pour faire du bateau?",
+     "reference": "Je vais au lac pour faire du bateau.",
+     "cues": "Au lac, à la mer."
+    },
+    {
+     "prompt": "Où est-ce que tu vas pour visiter un musée?",
+     "reference": "Je vais à Paris pour visiter un musée.",
+     "cues": "À + city."
+    },
+    {
+     "prompt": "Où est-ce que tu vas pour nager?",
+     "reference": "Je vais à la piscine pour nager. (à la mer)",
+     "cues": "À la piscine (pool)."
+    },
+    {
+     "prompt": "Où est-ce que tu vas pour faire du vélo?",
+     "reference": "Je vais au parc pour faire du vélo.",
+     "cues": "À + le = au."
+    }
+   ]
+  },
+  {
+   "id": "tb25",
+   "exercise": "Exercice 25",
+   "page": 76,
+   "kind": "grammar",
+   "skill": "practice",
+   "grading": "choice",
+   "quote": "Exercice 25. Grammaire interactive A. Et qu’est-ce que votre professeur va faire le week-end prochain",
+   "title": "Grammaire interactive: le futur proche",
+   "instructions": "Exercice 25 (textbook p. 76), adapted for one learner: in class, groups decide whether sentences about the professor's next weekend are true. Here you answer the textbook's questions about those sentences, then say what you are going to do next weekend.",
+   "items": [
+    {
+     "prompt": "« Votre professeur va aller en France. » « Votre professeur ne va pas dormir. » Do these sentences refer to the past, the present or the future?",
+     "choices": [
+      "the future",
+      "the present",
+      "the past"
+     ],
+     "answers": [
+      "the future"
+     ]
+    },
+    {
+     "prompt": "In « ne va pas dormir », what form is dormir?",
+     "choices": [
+      "an infinitive",
+      "a conjugated verb"
+     ],
+     "answers": [
+      "an infinitive"
+     ]
+    },
+    {
+     "prompt": "To express the future in French, you can use the conjugated form of the verb …",
+     "choices": [
+      "aller",
+      "être",
+      "avoir"
+     ],
+     "answers": [
+      "aller"
+     ]
+    },
+    {
+     "prompt": "… followed by an …",
+     "choices": [
+      "infinitive",
+      "adjective",
+      "article"
+     ],
+     "answers": [
+      "infinitive"
+     ]
+    },
+    {
+     "prompt": "Negation is placed around …",
+     "choices": [
+      "the conjugated form of aller",
+      "the infinitive"
+     ],
+     "answers": [
+      "the conjugated form of aller"
+     ]
+    },
+    {
+     "prompt": "Le week-end prochain, (écouter de la musique)? Say whether you are going to.",
+     "grading": "self",
+     "reference": "Le week-end prochain, je vais écouter de la musique.",
+     "cues": "Je vais + infinitive."
+    },
+    {
+     "prompt": "Le week-end prochain, (nager à Barton Springs)? Say that you are not going to.",
+     "grading": "self",
+     "reference": "Le week-end prochain, je ne vais pas nager à Barton Springs.",
+     "cues": "Ne … pas around vais."
+    },
+    {
+     "prompt": "Le week-end prochain, (danser en boîte)?",
+     "grading": "self",
+     "reference": "Le week-end prochain, je vais danser en boîte. (Je ne vais pas danser en boîte.)",
+     "cues": "Aller + infinitive."
+    }
+   ]
+  },
+  {
+   "id": "tb27",
+   "exercise": "Exercice 27",
+   "page": 77,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 27. Votre week-end. Posez des questions à vos camarades de classe.",
+   "title": "Votre week-end",
+   "instructions": "Exercice 27 (textbook p. 77), adapted for one learner: in class you ask classmates and collect a signature for each « oui ». Here each question is asked to you: answer with aller + infinitive, oui or non (yours may be the other answer).",
+   "items": [
+    {
+     "prompt": "Est-ce que tu vas rencontrer des amis vendredi soir?",
+     "reference": "Oui, je vais rencontrer des amis vendredi soir.",
+     "cues": "Je vais + infinitive."
+    },
+    {
+     "prompt": "Est-ce que tu vas sortir au restaurant?",
+     "reference": "Non, je ne vais pas sortir au restaurant.",
+     "cues": "Ne … pas around vais."
+    },
+    {
+     "prompt": "Est-ce que tu vas rentrer tard samedi soir?",
+     "reference": "Oui, je vais rentrer tard samedi soir.",
+     "cues": "Tard follows the infinitive."
+    },
+    {
+     "prompt": "Est-ce que tu vas regarder la télé?",
+     "reference": "Non, je ne vais pas regarder la télé.",
+     "cues": "The infinitive stays after pas."
+    },
+    {
+     "prompt": "Est-ce que tu vas acheter des livres?",
+     "reference": "Oui, je vais acheter des livres.",
+     "cues": "Acheter stays in the infinitive."
+    },
+    {
+     "prompt": "Est-ce que tu vas faire une promenade?",
+     "reference": "Oui, je vais faire une promenade.",
+     "cues": "Je vais faire…"
+    },
+    {
+     "prompt": "Est-ce que tu vas nager?",
+     "reference": "Non, je ne vais pas nager.",
+     "cues": "Je ne vais pas + infinitive."
+    },
+    {
+     "prompt": "Est-ce que tu vas faire du sport?",
+     "reference": "Oui, je vais faire du sport.",
+     "cues": "Faire du sport."
+    }
+   ]
+  },
+  {
+   "id": "tb28",
+   "exercise": "Exercice 28",
+   "page": 78,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 28. Ce week-end? A. Quels sont les projets de vos camarades de classe pour ce week-end",
+   "title": "Ce week-end?",
+   "instructions": "Exercice 28 (textbook p. 78), adapted for one learner: in class you ask classmates about their weekend plans and, as homework, write a paragraph about them. Here you write the questions, then the paragraph from your classmates' answers. Modèle: X va faire des randonnées avec son frère. Y va aller à Dallas. Moi, je vais rester à Austin.",
+   "items": [
+    {
+     "prompt": "A. Write three questions about a classmate's plans for this weekend.",
+     "reference": "Est-ce que tu vas sortir ce week-end? Est-ce que tu vas faire du sport? Est-ce que tu vas travailler?",
+     "cues": "Est-ce que tu vas + infinitive?"
+    },
+    {
+     "prompt": "Your classmates answer. Marc: « Je vais faire des randonnées avec mon frère. » Anne: « Je vais aller à Dallas. » Paul et Sophie: « Nous allons danser en boîte. » You stay in Austin. Write the paragraph.",
+     "reference": "Marc va faire des randonnées avec son frère. Anne va aller à Dallas. Paul et Sophie vont danser en boîte. Moi, je vais rester à Austin.",
+     "cues": "Il/elle va; ils vont; mon frère → son frère."
+    },
+    {
+     "prompt": "Devoirs: write six sentences about your own classmates' plans. Vary the verbs and the vocabulary.",
+     "cues": "Six sentences with va / vont / je vais + infinitive; at least one negative (ne va pas)."
+    }
+   ]
+  },
+  {
+   "id": "tb33",
+   "exercise": "Exercice 33",
+   "page": 81,
+   "kind": "communication",
+   "grading": "exact",
+   "quote": "Exercice 33. Et vous? Où est-ce que vous allez en vacances?",
+   "title": "Et vous? (en vacances)",
+   "instructions": "Exercice 33 (textbook p. 81), adapted for one learner: in class you ask a partner where he or she goes on holiday. Here you write each question with the right preposition (en, au, aux), then answer one. Modèle: Floride. Est-ce que tu vas en Floride? Oui, je vais (souvent) en Floride. ou Non, je ne vais jamais en Floride.",
+   "items": [
+    {
+     "prompt": "Mexique",
+     "answers": [
+      "Est-ce que tu vas au Mexique?",
+      "Tu vas au Mexique?"
+     ]
+    },
+    {
+     "prompt": "France",
+     "answers": [
+      "Est-ce que tu vas en France?",
+      "Tu vas en France?"
+     ]
+    },
+    {
+     "prompt": "Belgique",
+     "answers": [
+      "Est-ce que tu vas en Belgique?",
+      "Tu vas en Belgique?"
+     ]
+    },
+    {
+     "prompt": "Californie",
+     "answers": [
+      "Est-ce que tu vas en Californie?",
+      "Tu vas en Californie?"
+     ]
+    },
+    {
+     "prompt": "Colorado",
+     "answers": [
+      "Est-ce que tu vas au Colorado?",
+      "Tu vas au Colorado?",
+      "Est-ce que tu vas dans le Colorado?",
+      "Tu vas dans le Colorado?"
+     ]
+    },
+    {
+     "prompt": "Oregon",
+     "answers": [
+      "Est-ce que tu vas en Oregon?",
+      "Tu vas en Oregon?",
+      "Est-ce que tu vas dans l’Oregon?",
+      "Tu vas dans l’Oregon?"
+     ]
+    },
+    {
+     "prompt": "Louisiane",
+     "answers": [
+      "Est-ce que tu vas en Louisiane?",
+      "Tu vas en Louisiane?"
+     ]
+    },
+    {
+     "prompt": "Italie",
+     "answers": [
+      "Est-ce que tu vas en Italie?",
+      "Tu vas en Italie?"
+     ]
+    },
+    {
+     "prompt": "Japon",
+     "answers": [
+      "Est-ce que tu vas au Japon?",
+      "Tu vas au Japon?"
+     ]
+    },
+    {
+     "prompt": "Iowa",
+     "answers": [
+      "Est-ce que tu vas en Iowa?",
+      "Tu vas en Iowa?",
+      "Est-ce que tu vas dans l’Iowa?",
+      "Tu vas dans l’Iowa?"
+     ]
+    },
+    {
+     "prompt": "Your partner asks: « Est-ce que tu vas en Floride? » Answer.",
+     "grading": "self",
+     "reference": "Oui, je vais souvent en Floride. (Non, je ne vais jamais en Floride.)",
+     "cues": "En before feminine places and masculine ones that start with a vowel; au before other masculine ones."
+    }
+   ]
+  },
+  {
+   "id": "tb36",
+   "exercise": "Exercice 36",
+   "page": 82,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 36. Votre famille est d’où? Posez les questions suivantes à un partenaire.",
+   "title": "Votre famille est d’où?",
+   "instructions": "Exercice 36 (textbook p. 82), adapted for one learner: answer the questions about your ancestors as you would to a partner. Your answers will differ from the model; check the prepositions.",
+   "items": [
+    {
+     "prompt": "Tes parents sont d’où?",
+     "reference": "Mes parents sont de San Antonio.",
+     "cues": "Être de + city; tes → mes."
+    },
+    {
+     "prompt": "Tes grands-parents sont d’où?",
+     "reference": "Mes grands-parents sont du Mexique.",
+     "cues": "De + le = du (du Mexique); de France, d’Italie for feminine countries."
+    },
+    {
+     "prompt": "Tes arrière-grands-parents sont d’où?",
+     "reference": "Mes arrière-grands-parents sont d’Italie.",
+     "cues": "D’ before a vowel; des États-Unis for a plural."
+    }
+   ]
+  }
+ ]
 }

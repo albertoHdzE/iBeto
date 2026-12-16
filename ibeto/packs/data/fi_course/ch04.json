@@ -206,6 +206,631 @@
      "cues": "Did you give a reason with parce que, and use ne … pas for what you disagree with (Tex n’est pas honnête)? The model is the textbook's (its « débroullard » corrected to « débrouillard »)."
     }
    ]
+  },
+  {
+   "id": "tb05",
+   "exercise": "Exercice 5",
+   "page": 91,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 5. Allez, les Bleus! Posez les questions suivantes à un partenaire.",
+   "title": "Allez, les Bleus!",
+   "reading": "Kylian Mbappé, meilleur jeune footballeur de la Coupe du Monde 2018\nÉquipe Paris Saint-Germain\nKylian Mbappé Lottin\nNé le 20/12/1998\nTaille : 1,78\nPoids : 73 kg",
+   "instructions": "Exercice 5 (textbook p. 91), adapted for one learner: in class partners ask each other these questions about the player's card. Here you answer them from the card, in full sentences. Hair and eyes are from the textbook's photo (CC BY 4.0, Biser Todorov): he has brown eyes and short black hair.",
+   "items": [
+    {
+     "prompt": "Pendant la Coupe du Monde 2018 (juin-juillet), quel âge a-t-il?",
+     "reference": "Il a dix-neuf ans.",
+     "cues": "Avoir + age + ans. Born in December 1998, he is 19 in July 2018."
+    },
+    {
+     "prompt": "Quelle est sa taille?",
+     "reference": "Il fait un mètre soixante-dix-huit.",
+     "cues": "Il fait + height: 1,78 = un mètre soixante-dix-huit."
+    },
+    {
+     "prompt": "Combien est-ce qu’il pèse?",
+     "reference": "Il pèse soixante-treize kilos.",
+     "cues": "Peser: il pèse (è)."
+    },
+    {
+     "prompt": "De quelle couleur sont ses yeux?",
+     "reference": "Il a les yeux marron.",
+     "cues": "Marron never changes: les yeux marron."
+    },
+    {
+     "prompt": "De quelle couleur sont ses cheveux? Comment est-il coiffé?",
+     "reference": "Il a les cheveux noirs. Il a les cheveux courts.",
+     "cues": "Il a les cheveux + colour / length."
+    }
+   ]
+  },
+  {
+   "id": "tb06",
+   "exercise": "Exercice 6",
+   "page": 92,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 6. Le portrait physique A. Dessinez un visage.",
+   "title": "Le portrait physique",
+   "instructions": "Exercice 6 (textbook p. 92), adapted for one learner: in class a partner draws a face from your sentences. Here you write the descriptions, then compare with the model. Modèle: Voilà Tammy. Elle a de petits yeux noirs et un grand nez pointu. Elle a les cheveux raides et blonds...",
+   "items": [
+    {
+     "prompt": "A boy: small blue eyes, a big round nose, curly brown hair. Describe him in two sentences (Voilà Paul…).",
+     "reference": "Voilà Paul. Il a de petits yeux bleus et un gros nez rond. Il a les cheveux bouclés et bruns.",
+     "cues": "Des becomes de before an adjective placed before the noun: de petits yeux. Colour and shape adjectives follow the noun."
+    },
+    {
+     "prompt": "A woman: big green eyes, a small turned-up nose, long straight red hair.",
+     "reference": "Voilà Marie. Elle a de grands yeux verts et un petit nez retroussé. Elle a les cheveux longs, raides et roux.",
+     "cues": "Grand and petit go before the noun; vert, retroussé, raide, roux after. Les cheveux is plural: roux, raides."
+    },
+    {
+     "prompt": "Draw a face, then write 5 or 6 sentences about it. Mind the agreement of the adjectives.",
+     "cues": "Il/Elle a + les yeux / le nez / la bouche / les cheveux / le visage + adjectives. Check each adjective's gender and number, and its place."
+    }
+   ]
+  },
+  {
+   "id": "tb10",
+   "exercise": "Exercice 10",
+   "page": 94,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 10. Quelle est votre réaction? Lisez les phrases suivantes qui décrivent Tex et ses amis.",
+   "title": "Quelle est votre réaction?",
+   "instructions": "Exercice 10 (textbook p. 94), adapted for one learner: in class partners say whether each sentence about Tex's friends describes them too. Here you react for yourself (moi aussi! / pas moi!) with a full sentence, then report a partner's reactions (lui / elle aussi, pas lui / elle!).",
+   "items": [
+    {
+     "prompt": "Tammy a le nez pointu.",
+     "reference": "Pas moi! J’ai le nez rond. (Moi aussi! J’ai le nez pointu.)",
+     "cues": "J’ai le nez…"
+    },
+    {
+     "prompt": "Tex est souvent têtu.",
+     "reference": "Moi aussi! Je suis souvent têtu(e).",
+     "cues": "Têtu / têtue."
+    },
+    {
+     "prompt": "Rita a des amis sérieux et débrouillards.",
+     "reference": "Moi aussi! J’ai des amis sérieux et débrouillards.",
+     "cues": "Masculine plural adjectives: -s, -x."
+    },
+    {
+     "prompt": "Tammy est optimiste.",
+     "reference": "Pas moi! Je suis pessimiste.",
+     "cues": "Optimiste, pessimiste: the same for both genders."
+    },
+    {
+     "prompt": "Joe-Bob a un colocataire paresseux.",
+     "reference": "Pas moi! Mon colocataire est travailleur.",
+     "cues": "Paresseux / paresseuse; travailleur / travailleuse."
+    },
+    {
+     "prompt": "Tammy a des parents tolérants et généreux.",
+     "reference": "Moi aussi! J’ai des parents tolérants et généreux.",
+     "cues": "Généreux in the plural keeps its -x."
+    },
+    {
+     "prompt": "Your partner says: « Moi aussi! Je suis souvent têtue. » Report her reaction.",
+     "reference": "Elle aussi, elle est souvent têtue.",
+     "cues": "Lui aussi for a man, elle aussi for a woman."
+    },
+    {
+     "prompt": "Your partner says: « Pas moi! Je ne suis pas franc. » Report his reaction.",
+     "reference": "Pas lui! Il n’est pas franc.",
+     "cues": "Pas lui! / Pas elle!"
+    }
+   ]
+  },
+  {
+   "id": "tb13",
+   "exercise": "Exercice 13",
+   "page": 96,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 13. C’est qui? Avec un partenaire nommez:",
+   "title": "C’est qui?",
+   "instructions": "Exercice 13 (textbook p. 96), adapted for one learner: in class partners name an example of each. Here you write each example in a full sentence (… est un acteur amusant). The models are examples; yours will differ. Mind where each adjective goes.",
+   "items": [
+    {
+     "prompt": "un acteur amusant / un bon acteur",
+     "reference": "Jim Carrey est un acteur amusant. Denzel Washington est un bon acteur.",
+     "cues": "Amusant follows the noun; bon goes before it."
+    },
+    {
+     "prompt": "un vieil homme / un nouvel acteur",
+     "reference": "Mon grand-père est un vieil homme. Timothée Chalamet est un nouvel acteur.",
+     "cues": "Vieux and nouveau become vieil and nouvel before a vowel or mute h."
+    },
+    {
+     "prompt": "une chanteuse réservée / une jeune chanteuse",
+     "reference": "Ma sœur est une chanteuse réservée. Billie Eilish est une jeune chanteuse.",
+     "cues": "Jeune goes before the noun; réservé after, with -e for a woman."
+    },
+    {
+     "prompt": "un film intéressant / un beau film",
+     "reference": "Amélie est un film intéressant. Titanic est un beau film.",
+     "cues": "Beau goes before the noun (bel before a vowel)."
+    },
+    {
+     "prompt": "un grand pays / un petit pays",
+     "reference": "Le Canada est un grand pays. Le Luxembourg est un petit pays.",
+     "cues": "Grand and petit go before the noun."
+    },
+    {
+     "prompt": "une voiture française / une grosse voiture",
+     "reference": "La Renault Clio est une voiture française. Le Hummer est une grosse voiture.",
+     "cues": "Nationality follows the noun; gros (grosse) goes before it."
+    }
+   ]
+  },
+  {
+   "id": "tb17",
+   "exercise": "Exercice 17",
+   "page": 98,
+   "kind": "reading",
+   "grading": "choice",
+   "quote": "Exercice 17. Qui est-ce? Avec un partenaire nommez:",
+   "title": "Qui est-ce?",
+   "instructions": "Exercice 17 (textbook p. 98): read each description and name the person.",
+   "items": [
+    {
+     "prompt": "C’est une femme. Elle est anglaise. Elle est brune et mince. C’est la femme de Prince William. Qui est-ce?",
+     "choices": [
+      "C’est Kate Middleton.",
+      "C’est la reine Elizabeth.",
+      "C’est Adele."
+     ],
+     "answers": [
+      "C’est Kate Middleton."
+     ]
+    },
+    {
+     "prompt": "C’est un garçon. Il est amusant et débrouillard. Il n’est pas discipliné. C’est un personnage de la télévision. Son père s’appelle Homer. Qui est-ce?",
+     "choices": [
+      "C’est Bart Simpson.",
+      "C’est Tex.",
+      "C’est Mickey."
+     ],
+     "answers": [
+      "C’est Bart Simpson."
+     ]
+    },
+    {
+     "prompt": "C’est une femme. C’est une chanteuse canadienne. Elle a les cheveux châtains. Elle est riche et célèbre. Qui est-ce?",
+     "choices": [
+      "C’est Céline Dion.",
+      "C’est Beyoncé.",
+      "C’est Édith Piaf."
+     ],
+     "answers": [
+      "C’est Céline Dion."
+     ]
+    },
+    {
+     "prompt": "C’est un homme. C’est un joueur de tennis. Il est suisse. Il a les cheveux châtains et les yeux marron. Qui est-ce?",
+     "choices": [
+      "C’est Roger Federer.",
+      "C’est Rafael Nadal.",
+      "C’est Tony Parker."
+     ],
+     "answers": [
+      "C’est Roger Federer."
+     ]
+    },
+    {
+     "prompt": "Now write a description of your own in the same way (C’est un homme / une femme… Il/Elle est…), ending with Qui est-ce?",
+     "grading": "self",
+     "cues": "C’est + un/une + noun (C’est une chanteuse); il/elle est + adjective or nationality (Elle est canadienne)."
+    }
+   ]
+  },
+  {
+   "id": "tb19",
+   "exercise": "Exercice 19",
+   "page": 99,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 19. Une célébrité Est-ce que vous connaissez bien les célébrités internationales?",
+   "title": "Une célébrité",
+   "instructions": "Exercice 19 (textbook p. 99): describe two famous people (for example Sigmund Freud, Bill Gates, Albert Einstein, Céline Dion, Claude Monet) with C’est un(e) … (profession), Il/Elle est … (nationalité) and two adjectives.",
+   "items": [
+    {
+     "prompt": "Sigmund Freud (autrichien): C’est un(e) … (profession). Il est … (nationalité). Il est … et … (deux adjectifs).",
+     "reference": "C’est un psychanalyste. Il est autrichien. Il est intelligent et sérieux.",
+     "cues": "C’est un + profession with an article; il est + nationality with no article."
+    },
+    {
+     "prompt": "Claude Monet: C’est un(e) … (profession). Il est … (nationalité). Il est … et … (deux adjectifs).",
+     "reference": "C’est un peintre. Il est français. Il est célèbre et talentueux.",
+     "cues": "Nationalities are not capitalized in French: français."
+    },
+    {
+     "prompt": "A famous person of your choice.",
+     "cues": "Three sentences: C’est un(e) …; Il/Elle est …; Il/Elle est … et … . Do the adjectives agree?"
+    }
+   ]
+  },
+  {
+   "id": "tb23",
+   "exercise": "Exercice 23",
+   "page": 101,
+   "kind": "grammar",
+   "skill": "practice",
+   "grading": "choice",
+   "quote": "Exercice 23. Logique ou illogique?",
+   "title": "Logique ou illogique?",
+   "instructions": "Exercice 23 (textbook p. 101): is each sentence logical or not?",
+   "items": [
+    {
+     "prompt": "Les étudiants paresseux se réveillent tôt le matin.",
+     "choices": [
+      "logique",
+      "illogique"
+     ],
+     "answers": [
+      "illogique"
+     ]
+    },
+    {
+     "prompt": "Les dentistes se brossent les dents une fois par semaine.",
+     "choices": [
+      "logique",
+      "illogique"
+     ],
+     "answers": [
+      "illogique"
+     ]
+    },
+    {
+     "prompt": "Les sportifs se promènent tous les jours.",
+     "choices": [
+      "logique",
+      "illogique"
+     ],
+     "answers": [
+      "logique"
+     ]
+    },
+    {
+     "prompt": "Les petits enfants se couchent à 8 heures du soir.",
+     "choices": [
+      "logique",
+      "illogique"
+     ],
+     "answers": [
+      "logique"
+     ]
+    },
+    {
+     "prompt": "Les étudiants s’amusent en classe. Logique ou illogique? Say why.",
+     "grading": "self",
+     "reference": "C’est logique: les étudiants s’amusent en classe de français! (Pour certains, c’est illogique.)",
+     "cues": "Se + verb with ils/elles: ils s’amusent."
+    }
+   ]
+  },
+  {
+   "id": "tb24",
+   "exercise": "Exercice 24",
+   "page": 101,
+   "kind": "grammar",
+   "skill": "practice",
+   "grading": "self",
+   "quote": "Exercice 24. La journée typique de votre prof… A. Avec un partenaire, regardez les phrases suivantes",
+   "title": "La journée typique de votre prof…",
+   "instructions": "Exercice 24 (textbook p. 101), adapted for one learner: in class you guess the order of your professor's habits, then listen to him or her tell the day; that narration is not in the app. Here you put the habits in a logical order and compare them with your own day.",
+   "items": [
+    {
+     "prompt": "A. Put the professor's habits in a logical order:\na. Je vais à l’université.\nb. Je me lève en général à 7 heures et demie.\nc. Je m’habille lentement.\nd. Je me réveille avec difficulté.\ne. Je me lave.\nf. Je ne me couche jamais avant minuit.\ng. Je me brosse les dents avec soin.\nh. Je me coiffe en 2 minutes.",
+     "reference": "d, b, e, g, h, c, a, f: Je me réveille avec difficulté. Je me lève en général à 7 heures et demie. Je me lave. Je me brosse les dents avec soin. Je me coiffe en 2 minutes. Je m’habille lentement. Je vais à l’université. Je ne me couche jamais avant minuit. (The middle steps can come in another order.)",
+     "cues": "Se réveiller comes before se lever; se coucher ends the day."
+    },
+    {
+     "prompt": "C. Et vous? Which sentences are true for you? Rewrite two that are not, so that they are.",
+     "reference": "Je ne me réveille pas avec difficulté: je me réveille facilement. Je me couche avant minuit.",
+     "cues": "Ne … pas goes around the pronoun and the verb: je ne me réveille pas."
+    }
+   ]
+  },
+  {
+   "id": "tb25",
+   "exercise": "Exercice 25",
+   "page": 102,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 25. Vos habitudes? Est-ce que vous avez une bonne hygiène?",
+   "title": "Vos habitudes?",
+   "instructions": "Exercice 25 (textbook p. 102), adapted for one learner: in class you ask a partner these questions. Here each is asked to you: answer oui or non with a full sentence (yours may be the other answer).",
+   "items": [
+    {
+     "prompt": "Tu te laves toujours les mains avant de manger?",
+     "reference": "Oui, je me lave toujours les mains avant de manger.",
+     "cues": "Tu te laves → je me lave."
+    },
+    {
+     "prompt": "Tu te laves les cheveux tous les jours?",
+     "reference": "Non, je ne me lave pas les cheveux tous les jours.",
+     "cues": "Ne … pas around me + verb."
+    },
+    {
+     "prompt": "Tu te brosses les dents après chaque repas?",
+     "reference": "Oui, je me brosse les dents après chaque repas.",
+     "cues": "Je me brosse les dents (the article, not mes)."
+    },
+    {
+     "prompt": "Tu te brosses les cheveux trois ou quatre fois pendant la journée?",
+     "reference": "Non, je ne me brosse pas les cheveux trois ou quatre fois par jour.",
+     "cues": "Je ne me brosse pas…"
+    },
+    {
+     "prompt": "Tu te maquilles ou tu te rases tous les jours?",
+     "reference": "Oui, je me rase tous les jours. (Je me maquille tous les jours.)",
+     "cues": "Je me rase / je me maquille."
+    }
+   ]
+  },
+  {
+   "id": "tb26",
+   "exercise": "Exercice 26",
+   "page": 102,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 26. Votre journée Décrivez votre journée typique.",
+   "title": "Votre journée",
+   "instructions": "Exercice 26 (textbook p. 102): describe your typical day in at least 10 sentences, with at least 5 pronominal verbs, and vary your verbs. Then compare with the model.",
+   "items": [
+    {
+     "prompt": "Décrivez votre journée typique.",
+     "reference": "Je me réveille à sept heures et je me lève tout de suite. Je me douche et je me brosse les dents. Je m’habille vite. Je mange un croissant. Je vais à l’université à pied. J’ai des cours le matin. L’après-midi, je travaille à la bibliothèque. Le soir, je me repose et je regarde la télé. Je me couche à onze heures. Je ne m’ennuie jamais!",
+     "cues": "Count: ten sentences? Five pronominal verbs (me réveille, me lève, me douche, me brosse, m’habille, me repose, me couche)? The pronoun matches the subject: je me, tu te, il se."
+    }
+   ]
+  },
+  {
+   "id": "tb27",
+   "exercise": "Exercice 27",
+   "page": 102,
+   "kind": "grammar",
+   "skill": "practice",
+   "grading": "exact",
+   "quote": "Exercice 27. Les amoureux Regardez l’image et cochez la phrase qui est vraie.",
+   "title": "Les amoureux",
+   "instructions": "Exercice 27 (textbook p. 102), adapted for one learner: the textbook's photo shows two lovers in a street, their arms around each other, kissing. Here each verb comes with whether it is true of them (oui or non): write the sentence, affirmative or negative.",
+   "items": [
+    {
+     "prompt": "se disputer (non)",
+     "answers": [
+      "Ils ne se disputent pas."
+     ]
+    },
+    {
+     "prompt": "se fâcher (non)",
+     "answers": [
+      "Ils ne se fâchent pas."
+     ]
+    },
+    {
+     "prompt": "s’amuser (oui)",
+     "answers": [
+      "Ils s’amusent."
+     ]
+    },
+    {
+     "prompt": "s’embrasser (oui)",
+     "answers": [
+      "Ils s’embrassent."
+     ]
+    },
+    {
+     "prompt": "se marier (non: they are in the street, not at a wedding)",
+     "answers": [
+      "Ils ne se marient pas."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb28",
+   "exercise": "Exercice 28",
+   "page": 103,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 28. Tes habitudes. Posez ces questions à vos camarades.",
+   "title": "Tes habitudes",
+   "instructions": "Exercice 28 (textbook p. 103), adapted for one learner: in class you ask classmates these questions. Here each is asked to you: answer with a full sentence (yours may be the other answer).",
+   "items": [
+    {
+     "prompt": "Est-ce que tu t’amuses en classe?",
+     "reference": "Oui, je m’amuse en classe.",
+     "cues": "Tu t’amuses → je m’amuse."
+    },
+    {
+     "prompt": "Est-ce que tu te disputes souvent avec tes copains?",
+     "reference": "Non, je ne me dispute pas souvent avec mes copains.",
+     "cues": "Tes copains → mes copains."
+    },
+    {
+     "prompt": "Est-ce que tu t’ennuies pendant les vacances?",
+     "reference": "Non, je ne m’ennuie pas pendant les vacances.",
+     "cues": "S’ennuyer: je m’ennuie (y → i)."
+    },
+    {
+     "prompt": "Est-ce que tu te reposes le week-end?",
+     "reference": "Oui, je me repose le week-end.",
+     "cues": "Je me repose."
+    },
+    {
+     "prompt": "Est-ce que tu te couches toujours avant minuit?",
+     "reference": "Non, je ne me couche pas toujours avant minuit.",
+     "cues": "Ne … pas toujours = not always."
+    }
+   ]
+  },
+  {
+   "id": "tb29",
+   "exercise": "Exercice 29",
+   "page": 103,
+   "kind": "communication",
+   "grading": "choice",
+   "quote": "Exercice 29. Vous êtes perfectionniste ou fumiste? A. Avec un partenaire, décidez si les activités suivantes",
+   "title": "Vous êtes perfectionniste ou fumiste?",
+   "instructions": "Exercice 29 (textbook p. 103), adapted for one learner. Perfectionniste: quelqu’un qui est travailleur et ambitieux, très actif et sérieux, assez compétitif. Fumiste: quelqu’un qui est sociable, amusant, pas très sérieux et quelquefois un peu paresseux. A. Decide which type each activity describes. Then add activities and ask a partner's questions.",
+   "items": [
+    {
+     "prompt": "Il/Elle s’amuse tout le temps avec des amis.",
+     "choices": [
+      "perfectionniste",
+      "fumiste"
+     ],
+     "answers": [
+      "fumiste"
+     ]
+    },
+    {
+     "prompt": "Il/Elle se dépêche tout le temps.",
+     "choices": [
+      "perfectionniste",
+      "fumiste"
+     ],
+     "answers": [
+      "perfectionniste"
+     ]
+    },
+    {
+     "prompt": "Il/Elle se réveille à six heures du matin.",
+     "choices": [
+      "perfectionniste",
+      "fumiste"
+     ],
+     "answers": [
+      "perfectionniste"
+     ]
+    },
+    {
+     "prompt": "Il/Elle se lève à midi.",
+     "choices": [
+      "perfectionniste",
+      "fumiste"
+     ],
+     "answers": [
+      "fumiste"
+     ]
+    },
+    {
+     "prompt": "Il/Elle ne s’ennuie pas dans un cours de finance.",
+     "choices": [
+      "perfectionniste",
+      "fumiste"
+     ],
+     "answers": [
+      "perfectionniste"
+     ]
+    },
+    {
+     "prompt": "Il/Elle se couche à quatre heures du matin parce que les bars sont fermés (closed).",
+     "choices": [
+      "perfectionniste",
+      "fumiste"
+     ],
+     "answers": [
+      "fumiste"
+     ]
+    },
+    {
+     "prompt": "Il/Elle ne se repose jamais!",
+     "choices": [
+      "perfectionniste",
+      "fumiste"
+     ],
+     "answers": [
+      "perfectionniste"
+     ]
+    },
+    {
+     "prompt": "B. Add two activities for each type, with at least two pronominal verbs. (Modèle: Il/Elle se fâche rarement. → fumiste)",
+     "grading": "self",
+     "reference": "Perfectionniste: Il se lève tôt. Il étudie le week-end. Fumiste: Il se repose tout le temps. Il oublie ses devoirs.",
+     "cues": "Il/Elle se + verb in the il form."
+    },
+    {
+     "prompt": "C. Ask your partner, in a full question, whether he gets up at noon.",
+     "grading": "self",
+     "reference": "Tu te lèves à midi?",
+     "cues": "Modèle: Tu t’amuses tout le temps avec tes amis? (tu te / tu t’)."
+    }
+   ]
+  },
+  {
+   "id": "tb30",
+   "exercise": "Exercice 30",
+   "page": 105,
+   "kind": "grammar",
+   "skill": "practice",
+   "grading": "exact",
+   "quote": "Exercice 30. Vrai ou faux? Avec un partenaire, décidez si les phrases suivantes sont vraies ou fausses.",
+   "title": "Vrai ou faux? (le comparatif)",
+   "instructions": "Exercice 30 (textbook p. 105), adapted for one learner: in class partners decide whether comparisons of famous people are true. Here you write the textbook's comparisons from cues (+ plus … que, = aussi … que, − moins … que), then give your opinion on one. Make the adjective agree.",
+   "items": [
+    {
+     "prompt": "Tony Parker / Brad Pitt (+ grand)",
+     "answers": [
+      "Tony Parker est plus grand que Brad Pitt."
+     ]
+    },
+    {
+     "prompt": "Albert Einstein / Marie Curie (= intelligent)",
+     "answers": [
+      "Albert Einstein est aussi intelligent que Marie Curie."
+     ]
+    },
+    {
+     "prompt": "Oprah / Jimmy Fallon (= ambitieux)",
+     "answers": [
+      "Oprah est aussi ambitieuse que Jimmy Fallon."
+     ]
+    },
+    {
+     "prompt": "Venus Williams / Serena Williams (= travailleur)",
+     "answers": [
+      "Venus Williams est aussi travailleuse que Serena Williams."
+     ]
+    },
+    {
+     "prompt": "Your opinion: Jimmy Kimmel / Stephen Colbert (amusant). Vrai ou faux: « Jimmy Kimmel est plus amusant que Stephen Colbert »? Write the sentence you agree with.",
+     "grading": "self",
+     "reference": "Jimmy Kimmel est aussi amusant que Stephen Colbert. (Or: plus amusant / moins amusant que…: it is your opinion.)",
+     "cues": "Plus / aussi / moins + adjective + que."
+    }
+   ]
+  },
+  {
+   "id": "tb34",
+   "exercise": "Exercice 34",
+   "page": 106,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 34. A votre avis. Avec un partenaire, complétez les phrases suivantes.",
+   "title": "A votre avis",
+   "instructions": "Exercice 34 (textbook p. 106), adapted for one learner: complete each comparison with your own idea, then compare with the model.",
+   "items": [
+    {
+     "prompt": "… sont aussi patients que les parents.",
+     "reference": "Les grands-parents sont aussi patients que les parents.",
+     "cues": "A plural subject: sont, and the adjective in the plural."
+    },
+    {
+     "prompt": "… sont plus débrouillards que les enfants.",
+     "reference": "Les adolescents sont plus débrouillards que les enfants.",
+     "cues": "Plus … que."
+    },
+    {
+     "prompt": "… sont moins indépendants que les chats.",
+     "reference": "Les chiens sont moins indépendants que les chats.",
+     "cues": "Moins … que."
+    }
+   ]
   }
  ]
 }

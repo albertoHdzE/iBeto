@@ -427,3 +427,36 @@ missing rows, incl. the 61 found here).
 **Next (B4):** build, in this order: the 234 missing rows (incl. the 61 from checkpoint 9), the 67 substitutes
 (35 interview transcript tasks, 13 vocabulary-preparation and 6 list-recording tasks that need the list recordings
 moved from review inputs into the build inputs, 13 Interlude exercises). Gaps stay listed for the reviewers.
+
+## 2026-12-15 — checkpoint 11: B4 (part) — chapters 00-04 missing rows adapted for one learner
+
+- **Format** (owner: `Course.book_activity` in `ibeto/packs/francais_interactif.py`, entries in
+  `data/fi_course/chNN.json` `activities`). Each entry names its textbook exercise (`exercise`) or culture note
+  (`culture`), quotes its instruction on the page, and gives the one-learner version: a situation per item and a
+  model answer (`reference`) plus a self-check (`cues`), or a key (`answers`, typed or choice). Instructions say
+  what the class does and what the learner does instead. Culture notes and readings carry their text (`reading`,
+  a paragraph list checked on the page) as a note before the questions; publisher typos are fixed as `errata`
+  (checked as printed, shown corrected, credited). Quotes now also match with hyphens ignored (the sidebars
+  break words with hyphens among real ones). Step keys are the activity ids (`fi-NN-tbNN`, `fi-NN-nc-<slug>`), so
+  saved progress is unaffected. The app labels the new `writing` kind.
+- **Labels checked against each instruction**, not taken from `kind_of`: an entry's `kind` (or `skill`, e.g.
+  practice) is the ledger's activity type. Changed: ch01 Ex. 11 reading → writing (it asks for sentences about
+  people, not a text); ch03 Ex. 25 and ch04 Ex. 23, 24, 27, 30 communication/listening → practice; ch04 Ex. 17
+  communication → reading. ch04 Ex. 24's listening part (the professor tells the day) is not available: the
+  adaptation keeps the ordering and the comparison and says so.
+- **Gaps** (2, both reviewed as excluded objectives): ch02 Ex. 10 (a scanned third-party university brochure, text
+  only in the image) and ch04 Ex. 1 (a caricature reprinted by permission). Photos whose facts the task needs were
+  transcribed, not reproduced: the ch01 Ex. 30 train ticket, the ch02 Ex. 20 cinema times, the ch04 Ex. 27 scene.
+- **Vocabulary rows:** ch00 `l'alphabet` (site list empty, no textbook list) → covered by `fi-00-pho` (the
+  letters, listen and repeat), evidence in the ledger note, checked by the test; ch07 `expressions` → list from
+  textbook p. 164 (`"order": "target"`), with accepted forms for Bon/Joyeux anniversaire and Meilleurs vœux.
+- **Counts.** Chapters 00-04 had 68 missing rows: 65 adapted, 2 gaps, 1 covered (alphabet); plus the ch07 list.
+  Ledger: 1162 rows {implemented 327, covered 189, adapted 66, missing 165, excluded 415}. Objectives 167 (gap 97,
+  substitute 67, duplicate 3) + 30 not-an-objective.
+- **Tests.** `test_adapted_rows_are_one_learner_activities`: every adapted row is a textbook activity of its chapter
+  citing its page, of a kind the app labels, with keyed or modelled items, and culture notes have their reading.
+  Planted defects (an unlabelled kind, a removed culture reading) both fail it. The exercise-review test now lets a
+  reviewed-missing row become adapted (same skill). Pack fr 54b77bef… (338 activities, 3397 items, 141
+  recordings), ja unchanged 1c755d37…. Python 156 passed / 2 skipped; Jest 3962 passed; tsc clean.
+
+**Next:** chapters 05-13 the same way (165 missing rows), then the 67 substitutes.
