@@ -1448,5 +1448,256 @@
     }
    ]
   }
+ ],
+ "substitutes": [
+  {
+   "objective": "x10-int-la-forme-et-la-sante",
+   "form": "interviews",
+   "id": "int-la-forme-et-la-sante",
+   "interviews": "la-forme-et-la-sante",
+   "title": "Interviews: La forme et la santé",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_10.pdf",
+     "page": 2,
+     "quote": "Est-ce que vous êtes en bonne santé et en forme? Pourquoi ou pourquoi pas?"
+    },
+    {
+     "file": "files/vid_int_usa_10.pdf",
+     "page": 1,
+     "quote": "Est-ce que Laila, Blake et Karen sont tous en forme et en bonne santé? Justifiez votre réponse."
+    }
+   ],
+   "instructions": "In class, students watch the « La forme et la santé » interviews and fill in the worksheet's table. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French what one must do to be fit, whether he or she does it, whether he or she is in good health, and what one must not do. Compare with what the speaker says. Then answer the questions yourself.",
+   "table": {
+    "fr": "Qu’est-ce qu’il est important de faire pour être en forme? · Et lui / Et elle? Il / Elle le fait? · Est-ce qu’il / elle est en bonne santé? · Qu’est-ce qu’il ne faut pas faire pour être en forme / en bonne santé?",
+    "usa": "Qu’est-ce qu’il est important de faire pour être en forme? · Et lui / Et elle? Il / Elle le fait? · Est-ce qu’il / elle est en bonne santé? · Qu’est-ce qu’il ne faut pas faire pour être en forme / en bonne santé?"
+   },
+   "rows": {
+    "Franck": [
+     "il ne faut pas trop manger",
+     "surtout de bien dormir la nuit.",
+     "Non. Rarement. Je mange relativement bien,",
+     "je ne dors pas très bien la nuit.",
+     "Oui, heureusement.",
+     "il ne faut pas fumer, il est important de ne pas trop boire d'alcool"
+    ],
+    "J-C": [
+     "il est très important de faire beaucoup d'exercice et de manger bien, sainement.",
+     "avec le travail, j'ai du mal à garder mon régime de ... d'exercice.",
+     "Je suis en assez bonne santé.",
+     "pour ne pas rester en bonne santé, il faut manger des produits très gras ou bien manger beaucoup et surtout il ne faut pas faire d'exercice."
+    ],
+    "Stéphanie": [
+     "Il faut (euh) dormir ... huit heures par nuit. Il faut ... bien manger.",
+     "Je crois que j'ai.. j'ai de bonnes habitudes.",
+     "Je suis en très bonne santé.",
+     "Il ne faut pas fumer; il ne faut pas ... euh dormir irrégulièrement."
+    ],
+    "Virginie": [
+     "Il faut faire de l'exercice, il faut manger des repas équilibrés.",
+     "Oui, je fais beaucoup d'exercice et je mange bien.",
+     "J'espère.",
+     "Il ne faut pas fumer, il ne faut pas boire trop de vin"
+    ],
+    "Blake": [
+     "Il faut faire de la musculation, il faut faire du footing",
+     "de la musculation et un peu de footing.",
+     "Trois fois par semaine.",
+     "Il ne faut pas manger beaucoup de graisse et il ne faut pas regarder trop la télévision."
+    ],
+    "Karen": [
+     "il faut faire du jogging, il faut manger bien, il faut, il ne faut pas fumer, bien sûr, il ne faut pas boire trop d'alcool",
+     "Moi, je fume, moi, je ... je mange bien",
+     "Je fais du vélo, mais pas beaucoup, pas assez."
+    ],
+    "Laila": [
+     "il est nécessaire d'être sportive et de manger des légumes et des fruits.",
+     "Oui, je le fais,",
+     "je crois que je suis en bonne santé.",
+     "Il ne faut pas fumer",
+     "Aussi le fast-food n'est pas bon pour la santé."
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "Est-ce que vous êtes d’accord avec leurs conseils?",
+     "prompt": "Et vous? Est-ce que Franck, Virginie, Jean-Charles et Stéphanie donnent de bons conseils? Est-ce que vous êtes d’accord avec leurs conseils? Est-ce que vous êtes en bonne santé et en forme? Pourquoi ou pourquoi pas?",
+     "cues": "Ils donnent de bons conseils parce que… Je suis (je ne suis pas) en forme parce que je fais… / je ne fais pas assez de…"
+    },
+    {
+     "quote": "Quelles habitudes avez-vous en commun avec eux? À qui ressemblez-vous le plus? À qui ressemblez-vous le moins? Expliquez pourquoi. Écrivez un paragraphe de 10 phrases.",
+     "prompt": "Est-ce que Laila, Blake et Karen sont tous en forme et en bonne santé? Justifiez votre réponse. Quelles habitudes avez-vous en commun avec eux? À qui ressemblez-vous le plus? À qui ressemblez-vous le moins? Expliquez pourquoi. Écrivez un paragraphe de 10 phrases. Modèle: Je ressemble le plus à Laila parce que…",
+     "cues": "Blake est en forme parce qu'il fait de la musculation trois fois par semaine. Karen fume, donc… Je ressemble le plus à … parce que…"
+    }
+   ],
+   "ask": [
+    [
+     "qu'est-ce qu'il est nécessaire de faire pour être en forme?",
+     "Virginie",
+     "Et vous? Qu'est-ce qu'il est nécessaire de faire pour être en forme?"
+    ]
+   ]
+  },
+  {
+   "objective": "x10-int-les-passe-temps",
+   "form": "interviews",
+   "id": "int-les-passe-temps",
+   "interviews": "les-passe-temps",
+   "title": "Interviews: Les passe-temps",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_10.pdf",
+     "page": 1,
+     "quote": "Quels sont leurs passe-temps préférés?"
+    },
+    {
+     "file": "files/vid_int_usa_10.pdf",
+     "page": 2,
+     "quote": "Discutez les passe-temps avec un partenaire."
+    }
+   ],
+   "instructions": "In class, students watch the « Les passe-temps » interviews and fill in the worksheet's table, then ask a partner. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French his or her favourite pastimes. The interviewer also asks what is important to fight stress (Stéphanie answers only that): note it too. Compare with what the speaker says. Then answer the questions yourself.",
+   "table": {
+    "fr": "Quels sont leurs passe-temps préférés?",
+    "usa": "Quels sont leurs passe-temps préférés?"
+   },
+   "rows": {
+    "Franck": [
+     "j'aime faire de la bicyclette, j'aime nager, j'aime travailler sur ma voiture de course et j'aime jouer avec mes enfants et ma femme.",
+     "il faut se relaxer."
+    ],
+    "J-C": [
+     "j'adore travailler sur ma voiture.",
+     "J'ai une Aston Martin.",
+     "Il faut surtout bien dormir le soir",
+     "et surtout faire beaucoup d'exercice."
+    ],
+    "Stéphanie": [
+     "Faire du sport ... Hum ... avoir un passe-temps."
+    ],
+    "Virginie": [
+     "J'adore faire du footing.",
+     "il est indispensable de se relaxer."
+    ],
+    "Blake": [
+     "Le surf.",
+     "Au Mexique",
+     "j'aime bien sortir avec mes amis pour combattre le stress."
+    ],
+    "Karen": [
+     "Euh, je lis.",
+     "La lecture, oui.",
+     "il faut faire du yoga peut-être",
+     "il faut dormir assez."
+    ],
+    "Laila": [
+     "mon passe-temps préféré, est d'être sportive, de jouer au football",
+     "Aussi de sortir avec mes amis.",
+     "C'est très important, aussi d'avoir le temps pour être seul ou pour être avec des amis."
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "Est-ce que tu les fais souvent?",
+     "prompt": "Et vous? Quels sont vos passe-temps préférés? Est-ce que vous les faites souvent?",
+     "cues": "Mon passe-temps préféré, c'est… J'aime faire du / de la… Je le fais (les fais) souvent / deux fois par semaine."
+    }
+   ],
+   "ask": [
+    [
+     "important de faire pour combattre le stress?",
+     "Karen",
+     "Et vous? Qu'est-ce qu'il est important de faire pour combattre le stress?"
+    ]
+   ]
+  },
+  {
+   "objective": "x10-int-votre-look",
+   "form": "interviews",
+   "id": "int-votre-look",
+   "interviews": "votre-look",
+   "title": "Interviews: Votre look",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_10.pdf",
+     "page": 3,
+     "quote": "Qu’est-ce qu’il / elle met d’habitude?"
+    },
+    {
+     "file": "files/vid_int_usa_10.pdf",
+     "page": 2,
+     "quote": "Qu’est-ce que tu mets d’habitude?"
+    }
+   ],
+   "instructions": "In class, students watch the « Votre look » interviews and fill in the worksheet's table, then ask a partner. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French how he or she describes his or her look and what he or she usually wears. Compare with what the speaker says. Then answer the questions yourself.",
+   "table": {
+    "fr": "Comment est son look? · Qu’est-ce qu’il / elle met d’habitude?",
+    "usa": "Comment est son look? · Qu’est-ce qu’il / elle met d’habitude?"
+   },
+   "rows": {
+    "Franck": [
+     "je suis relativement décontracté, même au travail, mais souvent sérieux quand il s'agit de faire des présentations."
+    ],
+    "J-C": [
+     "je suis très naturel et décontracté.",
+     "En principe, ce sont des jeans",
+     "avec des chaussures de ville, mais surtout des tee-shirts, des polos.",
+     "avec ma femme je m'habille un peu plus avec des pantalons plus habillés et des chemises."
+    ],
+    "Stéphanie": [
+     "mon look est décontracté.",
+     "Pour moi, c'est ... d'abord être confortable.",
+     "des vêtements qui me laissent bouger (to move) comme ... comme je veux."
+    ],
+    "Virginie": [
+     "Je pense que j'ai un look décontracté. Je suis souvent en short, en jean."
+    ],
+    "Blake": [
+     "Mon look est très très décontracté, toujours le tee-shirt, le short et les sandales",
+     "jamais habillé."
+    ],
+    "Karen": [
+     "Je n'ai pas vraiment un look spécial.",
+     "je porte ce qui est confortable et ce qui n'est pas trop chaud."
+    ],
+    "Laila": [
+     "Je crois que mon look est unique.",
+     "j'aime porter des choses bizarres et un peu étranges, mais qui ont beaucoup de couleurs."
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "Qu’est-ce que tu mets d’habitude?",
+     "prompt": "Et vous? Quel est votre look? Qu’est-ce que vous mettez d’habitude?",
+     "cues": "Mon look est décontracté / habillé… D'habitude je mets un jean, un tee-shirt…"
+    }
+   ],
+   "ask": [
+    [
+     "quelle est la mode américaine?",
+     "Stéphanie",
+     "Et pour vous, qu'est-ce qui représente la mode américaine?"
+    ],
+    [
+     "pour la mode française?",
+     "Stéphanie",
+     "Et pour vous, comment est la mode française?"
+    ]
+   ]
+  },
+  {
+   "objective": "x10-prep",
+   "form": "prep",
+   "title": "Préparation du vocabulaire",
+   "worksheet": [
+    {
+     "file": "files/vocprep_10.pdf",
+     "page": 1,
+     "quote": "écrivez les mots pendant qu’on les prononce."
+    }
+   ],
+   "instructions": "Steps A-C of the publisher's vocabulary preparation, with the chapter's list recordings. For each list: listen to each word, repeat it aloud until you can say it accurately, then play the list again and write the words as they are spoken. Check what you wrote against the list. Step D (French for the English) is practised in the chapter's vocabulary sets; steps E-F (associations and « chassez l'intrus » made for class) are not part of the app."
+  }
  ]
 }

@@ -1847,5 +1847,284 @@
     }
    ]
   }
+ ],
+ "substitutes": [
+  {
+   "objective": "x11-int-a-luniversite",
+   "form": "interviews",
+   "id": "int-a-luniversite",
+   "interviews": "a-luniversite",
+   "title": "Interviews: À l’université",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_11.pdf",
+     "page": 2,
+     "quote": "donnez 3 conseils pour un lycéen / une lycéenne qui veut venir à UT."
+    },
+    {
+     "file": "files/vid_int_usa_11.pdf",
+     "page": 2,
+     "quote": "Qu’est-ce que Laila, Karen et Blake ont étudié au lycée?"
+    }
+   ],
+   "instructions": "In class, students watch the « À l’université » interviews and fill in the worksheet's table. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French what he or she studied or studies at university, the courses he or she takes this semester and (the students) whether he or she is happy with university life. Compare with what the speaker says. Then answer the questions yourself.",
+   "table": {
+    "fr": "Qu’est-ce que vous avez étudié à l’université? · Qu’est-ce que Stéphanie fait comme études? · Quels cours suivez-vous ce semestre?",
+    "usa": "Qu’est-ce qu’il / elle fait comme etudes? · Quels cours est-ce qu’il / elle suit ce semestre? · Est-ce qu’il / elle est content(e) de sa vie à l’université?"
+   },
+   "rows": {
+    "Franck": [
+     "J'ai étudié ingénieur, j'étais ingénieur mécanique.",
+     "Oui, très bien.",
+     "il faut qu'il travaille beaucoup, et il faut qu'il soit sérieux."
+    ],
+    "J-C": [
+     "Oui, je suis allé à UT.",
+     "J'ai étudié \"mechanical engineering.\""
+    ],
+    "Stéphanie": [
+     "Je fais des études de linguistiques appliquées.",
+     "Je vais suivre un cours de vieux français, un cours de ... hindi, une langue indienne,",
+     "le week end, une journée, j'étudie, et une journée, je me détends."
+    ],
+    "Virginie": [
+     "J'ai étudié l'économie et la littérature.",
+     "Il faut étudier et être bien organisé."
+    ],
+    "Blake": [
+     "Je suis un cours d'histoire russe et aussi un cours d'espagnol de linguistique.",
+     "Oui, je suis content avec ma vie. Je sors beaucoup avec mes amis, mais j'étudie beaucoup"
+    ],
+    "Karen": [
+     "Ah, le français et les mathématiques.",
+     "Ce semestre tous mes cours sont en français.",
+     "C'est un cours de littérature, littérature, un cours de linguistique, un cours, un cours de phonétique",
+     "Assez contente, assez contente."
+    ],
+    "Laila": [
+     "je fais la publicité, et le français et le commerce aussi. (correct form: de la publicité, du français et du commerce)",
+     "et de biopsychologie",
+     "Je suis toujours pressée, j'ai toujours beaucoup de choses à faire, je suis un peu stressée, mais aussi j'aime sortir",
+     "Oui, je suis très contente et j'adore Austin aussi, plus que Dallas."
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "Basé sur les réponses de Franck, Jean-Charles et Stéphanie, avec votre partenaire, donnez 3 conseils pour un lycéen / une lycéenne qui veut venir à UT.",
+     "prompt": "Et vous? D’après les réponses de Franck, Jean-Charles et Stéphanie, donnez 3 conseils pour un lycéen / une lycéenne qui veut venir à UT (ou à votre université).",
+     "cues": "Il faut que + subjonctif: il faut qu'il travaille beaucoup, qu'il soit sérieux, qu'il choisisse bien ses cours…"
+    },
+    {
+     "quote": "Qu’est-ce que vous avez en commun avec eux? Expliquez pourquoi. Écrivez un paragraphe de 8 phrases.",
+     "prompt": "Qu’est-ce que Laila, Karen et Blake ont étudié au lycée? Et qu’est-ce qu’ils étudient maintenant à l’université? Qu’est-ce que vous avez en commun avec eux? Expliquez pourquoi. Écrivez un paragraphe de 8 phrases.",
+     "cues": "Read the « Au lycée » transcripts too. Au lycée, Laila a étudié… À l'université, elle étudie… Comme Karen, j'ai étudié…"
+    }
+   ],
+   "ask": [
+    [
+     "Décrivez votre vie à l'université.",
+     "Laila",
+     "Et vous? Décrivez votre vie à l’université (ou au travail)."
+    ],
+    [
+     "Quels sont tes désirs",
+     "Karen",
+     "Et vous? Quels sont vos désirs ou vos craintes pour ce semestre?"
+    ]
+   ]
+  },
+  {
+   "objective": "x11-int-au-lycee",
+   "form": "interviews",
+   "id": "int-au-lycee",
+   "interviews": "au-lycee",
+   "title": "Interviews: Au lycée",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_11.pdf",
+     "page": 1,
+     "quote": "Est-ce que le lycée les a bien préparés pour l’université?"
+    },
+    {
+     "file": "files/vid_int_usa_11.pdf",
+     "page": 1,
+     "quote": "Est-ce que le lycée l’a bien préparé(e) pour l’université?"
+    }
+   ],
+   "instructions": "In class, students watch the « Au lycée » interviews and fill in the worksheet's table. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French what he or she studied at the lycée, the bac he or she took or what the bac is, when he or she left the lycée, and whether it prepared him or her well for university. Compare with what the speaker says. Then answer the questions yourself.",
+   "table": {
+    "fr": "Au lycée, qui a étudié... · Quel bac est-ce qu’ils ont passé? · Est-ce que le lycée les a bien préparés pour l’université?",
+    "usa": "Quand est-ce qu’il / elle a quitté le lycée? · Est-ce que le lycée l’a bien préparé(e) pour l’université? · Qu’est-ce qu’il / elle a étudié au lycée?"
+   },
+   "rows": {
+    "Franck": [
+     "C'est le baccalaureat.",
+     "qui a lieu à la fin de l'année de terminale",
+     "j'ai fait un bac C, donc mathématiques et physique."
+    ],
+    "J-C": [
+     "une terminale C, donc beaucoup de maths et de physique.",
+     "Un bac C.",
+     "mon lycée m'a très bien préparé pour l'université, surtout dans les matières scientifiques."
+    ],
+    "Stéphanie": [
+     "le Bac, c'est l'examen qu'on passe (to take) euh ... à la fin du lycée.",
+     "j'ai passé ce qu'on appelle le Bac littéraire",
+     "J'ai étudié surtout la littérature, la philosophie et les langues.",
+     "Oui, on étudie beaucoup, au lycée, en France."
+    ],
+    "Virginie": [
+     "Le bac c'est un examen très difficile qu'on passe à la fin de la terminale et qui nous permet de, d'être accepté à l'université.",
+     "J'ai étudié les sciences, les langues, les mathématiques."
+    ],
+    "Blake": [
+     "1999.",
+     "Je crois que oui, parce qu'il a les cours"
+    ],
+    "Karen": [
+     "J'ai quitté le lycée en 1997.",
+     "Oh non, mais je crois que c'était de ma faute.",
+     "La littérature, photographie, français,",
+     "les mathématiques."
+    ],
+    "Laila": [
+     "J'ai quitté le lycée l'année 2000.",
+     "Ah oui, oui.",
+     "On a fait des AP",
+     "j'ai étudié le français et l'histoire européenne et américaine"
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "donnez une définition du bac dans vos propres mots.",
+     "prompt": "Et vous? D’après Franck, Virginie, Jean-Charles et Stéphanie, donnez une définition du bac dans vos propres mots: « Le bac, qu’est-ce que c’est? »",
+     "reference": "Le bac, c'est un examen difficile et important qu'on passe à la fin du lycée, en terminale. Il permet d'aller à l'université. Il y a différentes sections: le bac littéraire, le bac scientifique…",
+     "cues": "C'est un examen qu'on passe…, qui permet de…"
+    }
+   ],
+   "ask": [
+    [
+     "Est-ce que votre lycée vous a bien préparé pour l'université?",
+     "J-C",
+     "Et vous? Est-ce que votre lycée vous a bien préparé(e) pour l’université?"
+    ],
+    [
+     "qu'est-ce que vous avez étudié au lycée?",
+     "Virginie"
+    ]
+   ]
+  },
+  {
+   "objective": "x11-int-les-universites",
+   "form": "interviews",
+   "id": "int-les-universites",
+   "interviews": "les-universites",
+   "title": "Interviews: Les universités",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_11.pdf",
+     "page": 2,
+     "quote": "Dans cette vidéo, Stéphanie parle de la plus grande différence entre les universités en France et aux États-Unis."
+    }
+   ],
+   "instructions": "In class, students watch Stéphanie's « Les universités » interview and say what the biggest difference between French and American universities is. The video is not in the app: read the transcript instead (the note before this activity). Write in French the difference Stéphanie names and compare with what she says. Then think of other differences.",
+   "table": {
+    "fr": "Quelle est cette différence ?",
+    "usa": "Quelle est cette différence ?"
+   },
+   "rows": {
+    "Stéphanie": [
+     "la vie sociale n'est pas aussi importante en France qu'elle est aux États-Unis.",
+     "Ici, il y a beauc' de ... beaucoup de clubs",
+     "en France, on va en cours, on prend ses notes et euh on s'en va à cinq heures et c'est tout. On rencontre pas vraiment des amis à la fac."
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "Quelles sont d’autres différences que vous connaissez déjà ? Est-ce que vous pouvez pensez à cinq différences ?",
+     "prompt": "Quelles sont d’autres différences que vous connaissez déjà entre les universités en France et aux États-Unis? Est-ce que vous pouvez penser à cinq différences? Notez les avantages et les désavantages de chaque (each) système.",
+     "cues": "En France, … Aux États-Unis, au contraire, … L'avantage du système français, c'est que… (the cost, the campus, the clubs and sports, the exams, choosing a major…)."
+    }
+   ]
+  },
+  {
+   "objective": "x11-int-villes-et-langues",
+   "form": "interviews",
+   "id": "int-villes-et-langues",
+   "interviews": "villes-et-langues",
+   "title": "Interviews: Villes et langues",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_11.pdf",
+     "page": 1,
+     "quote": "Quelles villes françaises connaissent-ils?"
+    },
+    {
+     "file": "files/vid_int_usa_11.pdf",
+     "page": 1,
+     "quote": "“Quelles langues est-ce que tu sais parler?”"
+    }
+   ],
+   "instructions": "In class, students watch the « Villes et langues » interviews and fill in the worksheet's table, then ask a partner. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French the French cities he or she knows and the languages he or she can speak. Compare with what the speaker says. Then answer the questions yourself.",
+   "table": {
+    "fr": "Quelles villes françaises connaissent-ils? · Quelles langues savent-ils parler?",
+    "usa": "Quelles villes françaises connaissent-ils? · Quelles langues savent-ils parler?"
+   },
+   "rows": {
+    "Franck": [
+     "Paris, je connais relativement bien, Cannes, Nice, Avignon.",
+     "Je sais parler le français, forcément.",
+     "Je parle l'anglais et le portugais."
+    ],
+    "J-C": [
+     "je connais assez bien Paris mais surtout le Midi de la France.",
+     "Nîmes, d'Avignon, et de Montpellier.",
+     "Le français, l'anglais et très très peu d'espagnol."
+    ],
+    "Stéphanie": [
+     "je connais Lyon, je connais Tours.",
+     "je sais parler l'anglais, l'allemand et un petit peu l'espagnol."
+    ],
+    "Virginie": [
+     "Je connais Paris, je connais Cannes, Nice, Brest.",
+     "Je parle l'anglais, le portugais et bien sûr le français."
+    ],
+    "Blake": [
+     "je connais bien sûr Paris, et aussi très bien Lyon, et un peu Avignon",
+     "Et Chamonix dans les Alpes, et aussi dans les Alpes, Annecy.",
+     "Je parle espagnol et français et anglais."
+    ],
+    "Karen": [
+     "Je connais Lyon, Paris, Bordeaux, je connais Annecy, Chamonix.",
+     "Je peux parler anglais et français et un peu d'espagnol.",
+     "Un peu de russe, un peu d'allemand, un peu, un peu de tchèque"
+    ],
+    "Laila": [
+     "Je connais Paris, Lyon, Avignon, Annecy, Chamonix et Saintes Maries de la Mer.",
+     "Je sais parler français, anglais, arabe et un peu d'espagnol",
+     "Mes langues maternelles étaient, sont anglais et arabe."
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "“Est-ce que tu es plutôt comme Blake, Laila, ou Karen? Expliquez.”",
+     "prompt": "Et vous? Quelles villes françaises est-ce que vous connaissez? Quelles langues est-ce que vous savez parler? Est-ce que vous êtes plutôt comme Blake, Laila ou Karen? Expliquez.",
+     "cues": "Connaître for places: je connais Paris. Savoir + infinitive: je sais parler anglais et un peu de français."
+    }
+   ]
+  },
+  {
+   "objective": "x11-prep",
+   "form": "prep",
+   "title": "Préparation du vocabulaire",
+   "worksheet": [
+    {
+     "file": "files/vocprep_11.pdf",
+     "page": 1,
+     "quote": "écrivez les mots pendant qu’on les prononce."
+    }
+   ],
+   "instructions": "Steps A-C of the publisher's vocabulary preparation, with the chapter's list recordings. For each list: listen to each word, repeat it aloud until you can say it accurately, then play the list again and write the words as they are spoken. Check what you wrote against the list. Step D (French for the English) is practised in the chapter's vocabulary sets; steps E-F (associations and « chassez l'intrus » made for class) are not part of the app."
+  }
  ]
 }

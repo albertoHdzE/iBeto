@@ -979,5 +979,988 @@
     }
    ]
   }
+ ],
+ "substitutes": [
+  {
+   "objective": "x08-int-chez-vous",
+   "form": "interviews",
+   "id": "int-chez-vous",
+   "interviews": "chez-vous",
+   "title": "Interviews: Chez vous",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_08.pdf",
+     "page": 1,
+     "quote": "Qu’est-ce que tu as comme meubles dans la cuisine? Dans la chambre? Dans le salon?"
+    },
+    {
+     "file": "files/vid_int_usa_08.pdf",
+     "page": 1,
+     "quote": "Regardez les vidéos et complétez les tableaux."
+    }
+   ],
+   "instructions": "In class, students watch the « Chez vous » interviews and fill in the worksheet's table, then ask a partner. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French the rooms of his or her home and the furniture he or she mentions. Compare with what the speaker says. Then answer the questions yourself.",
+   "table": {
+    "fr": "les pièces · les meubles",
+    "usa": "les pièces · les meubles"
+   },
+   "rows": {
+    "Franck": [
+     "J'ai une petite maison à Austin avec une piscine et un garage pour deux voitures.",
+     "Il y a deux chambres, une salle de bains,",
+     "Un living room et puis une salle à manger.",
+     "des antiquités ainsi que des meubles modernes."
+    ],
+    "J-C": [
+     "Il y a trois chambres avec un bureau, deux salles de bains, un séjour et une dinette (expression provençale; français standard: une salle à manger).",
+     "Nous avons des meubles modernes, mais nous avons aussi des meubles anciens comme une vieille armoire, une vieille commode et un vieux secrétaire."
+    ],
+    "Stéphanie": [
+     "c'est une maison avec trois chambres. Il y a un salon, une cuisine et deux salles de bains.",
+     "j'ai une bibliothèque, une table avec des chaises dans la cuisine. Il y a un sofa et un fauteuil."
+    ],
+    "Virginie": [
+     "J'habite dans un appartement. J'ai deux chambres, deux salles de bains, cuisine, salon.",
+     "J'ai un divan, une table, j'ai une chaise de bébé.",
+     "J'ai un lit dans la chambre, un lit pour Sébastien"
+    ],
+    "Blake": [
+     "Trois pièces, deux chambres.",
+     "Une salle de bain.",
+     "J'ai un canapé, un placard, une armoire, une moquette, une lampe.",
+     "Dans ma chambre j'ai un lit, un ordinateur, une chaise, une moquette, une lampe."
+    ],
+    "Karen": [
+     "Cinq pièces et deux salles de bain.",
+     "J'ai des étagères, une table basse, des fauteuils, un lit, des bureaux, des chaises"
+    ],
+    "Laila": [
+     "Trois chambres et six pièces.",
+     "il y a un canapé, grand canapé rouge,",
+     "Une table à dîner.",
+     "il y a une table basse et des chaises"
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "Qu’est-ce que tu as comme meubles dans la cuisine? Dans la chambre? Dans le salon?",
+     "prompt": "Et vous? Où habitez-vous? Dans un appartement, une résidence universitaire ou une maison? Qu’est-ce que vous avez comme meubles dans la cuisine? Dans la chambre? Dans le salon?",
+     "cues": "J'habite à … dans un appartement / une maison. Il y a … pièces. Dans la cuisine, j'ai une table et des chaises… Which speaker has the most furniture? (… a le plus de meubles.)"
+    }
+   ],
+   "ask": [
+    [
+     "Comment est votre maison ou appartement?",
+     "Virginie",
+     "Et vous? Comment est votre maison ou votre appartement?"
+    ]
+   ]
+  },
+  {
+   "objective": "x08-int-les-taches-domestiques",
+   "form": "interviews",
+   "id": "int-les-taches-domestiques",
+   "interviews": "les-taches-domestiques",
+   "title": "Interviews: Les tâches domestiques",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_08.pdf",
+     "page": 2,
+     "quote": "Qui fait quoi... La liste des tâches Qui les fait?"
+    },
+    {
+     "file": "files/vid_int_usa_08.pdf",
+     "page": 2,
+     "quote": "Comparez les 3 descriptions de leurs maisons et des tâches domestiques chez eux."
+    }
+   ],
+   "instructions": "In class, students watch « Les tâches domestiques » interviews and fill in the worksheet's table: the household chores and who does them in each home. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, list in French the chores (la cuisine, le ménage, la vaisselle, les courses…) and who does them. Compare with what the speaker says. Then answer about your home.",
+   "table": {
+    "fr": "La liste des tâches · Qui les fait?",
+    "usa": "La liste des tâches · Qui les fait?"
+   },
+   "rows": {
+    "Franck": [
+     "Ma femme.",
+     "La bonne.",
+     "La machine à laver la vaisselle.",
+     "Ma femme fait les courses."
+    ],
+    "J-C": [
+     "la plupart du temps c'est ma femme.",
+     "de passer la serpillière en bas et de passer l'aspirateur en haut et je fais le lit. Et ma femme, elle fait la poussière et elle nettoie les salles de bains.",
+     "la plupart du temps c'est moi qui fais la vaisselle, parce que c'est ma femme qui cuisine.",
+     "pour les courses on va à HEB."
+    ],
+    "Stéphanie": [
+     "La plupart du temps, c'est moi.",
+     "Il s'occupe de la salle de bains. Il fait les travaux qui sont plus difficiles dans le jardin.",
+     "Oui, la plupart du temps"
+    ],
+    "Virginie": [
+     "Malheureusement c'est moi.",
+     "C'est moi aussi.",
+     "Le lave-vaisselle.",
+     "Je vais souvent à HEB et à Central Market"
+    ],
+    "Blake": [
+     "nous mangeons toujours au restaurant.",
+     "Moi, ma camarade de chambre et moi,",
+     "je fais la vaisselle et elle fait quelque chose d'autre.",
+     "Je fais mes courses à l'HEB ou Central Market."
+    ],
+    "Karen": [
+     "la plupart du temps c'est moi qui la fais.",
+     "mon copain fait la vaisselle et moi je fais la lessive et il passe l'aspirateur.",
+     "Je fais les courses à HEB."
+    ],
+    "Laila": [
+     "tout le monde fait la cuisine et de temps en temps une fille fait la cuisine pour tout le monde et tout le monde fait le ménage après.",
+     "tout le monde fait la vaisselle.",
+     "Je fais mes courses à Central Market et Whole Foods."
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "Quelle situation est la plus similaire à votre situation et pourquoi? Quelle situation est la moins similaire à votre situation et pourquoi? Écrivez un paragraphe de 8 phrases.",
+     "prompt": "Comparez les maisons et les tâches domestiques chez Laila, Blake et Karen. Quelle situation est la plus similaire à votre situation et pourquoi? Quelle situation est la moins similaire à votre situation et pourquoi? Écrivez un paragraphe de 8 phrases.",
+     "cues": "La situation de … est la plus similaire à ma situation parce que… Chez moi, c'est … qui fait la cuisine / le ménage / la vaisselle / les courses."
+    }
+   ],
+   "ask": [
+    [
+     "Qui fait la cuisine chez vous?",
+     "J-C",
+     "Et vous? Qui fait la cuisine chez vous?"
+    ],
+    [
+     "Et qui fait le ménage?",
+     "Karen",
+     "Et vous? Qui fait le ménage chez vous? Et la vaisselle?"
+    ],
+    [
+     "où est-ce que vous faites vos courses?",
+     "Virginie",
+     "Et vous? Où est-ce que vous faites vos courses?"
+    ]
+   ]
+  },
+  {
+   "objective": "x08-prep",
+   "form": "prep",
+   "title": "Préparation du vocabulaire",
+   "worksheet": [
+    {
+     "file": "files/vocprep_08.pdf",
+     "page": 1,
+     "quote": "écrivez les mots pendant qu’on les prononce."
+    }
+   ],
+   "instructions": "Steps A-C of the publisher's vocabulary preparation, with the chapter's list recordings. For each list: listen to each word, repeat it aloud until you can say it accurately, then play the list again and write the words as they are spoken. Check what you wrote against the list. Step D (French for the English) is practised in the chapter's vocabulary sets; steps E-F (associations and « chassez l'intrus » made for class) are not part of the app."
+  },
+  {
+   "objective": "x08-lude-01",
+   "form": "exercise",
+   "id": "lude-01",
+   "document": "files/Interlude-Review-exercises-Ch0-7.pdf",
+   "exercise": "Exercice 1",
+   "page": 1,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 1. Les nouveaux camarades de classe A. Vous voulez connaître (get to know) votre partenaire.",
+   "title": "Interlude: Les nouveaux camarades de classe",
+   "instructions": "Interlude, Exercice 1 (the site's review worksheet for chapters 0-7, p. 1), adapted for one learner: in class you ask a new classmate these questions, fill in a table and introduce him or her to the class. Here A. write each question (tu, to a classmate), B. answer the questions yourself, C. introduce a friend the way you would introduce your classmate.",
+   "items": [
+    {
+     "prompt": "A. The question to ask his or her name (son nom).",
+     "reference": "Comment tu t’appelles? (Comment est-ce que tu t’appelles?)",
+     "cues": "S’appeler: tu t’appelles."
+    },
+    {
+     "prompt": "A. The question to ask his or her age (son âge).",
+     "reference": "Quel âge as-tu? (Tu as quel âge?)",
+     "cues": "Age takes avoir."
+    },
+    {
+     "prompt": "A. The question to ask his or her favourite colour (sa couleur préférée).",
+     "reference": "Quelle est ta couleur préférée?",
+     "cues": "La couleur is feminine: quelle, ta, préférée."
+    },
+    {
+     "prompt": "A. The question to ask his or her phone number (son numéro de téléphone).",
+     "reference": "Quel est ton numéro de téléphone?",
+     "cues": "Le numéro: quel, ton."
+    },
+    {
+     "prompt": "A. The question to ask his or her favourite pastimes (ses passe-temps préférés).",
+     "reference": "Quels sont tes passe-temps préférés?",
+     "cues": "Plural: quels sont tes … préférés."
+    },
+    {
+     "prompt": "B. Now answer the five questions about yourself (nom, âge, couleur préférée, numéro de téléphone, passe-temps préférés).",
+     "reference": "Je m’appelle Julie. J’ai dix-neuf ans. Ma couleur préférée est le bleu. Mon numéro de téléphone est le 06 12 34 56 78. Mes passe-temps préférés sont la lecture et le tennis.",
+     "cues": "Numbers by pairs in French: zéro six, douze, trente-quatre…"
+    },
+    {
+     "prompt": "C. Présentez un(e) ami(e) à la classe: son nom, son âge, sa couleur préférée, ses passe-temps préférés.",
+     "reference": "Je vous présente Marc. Il a vingt ans. Sa couleur préférée est le vert. Ses passe-temps préférés sont le football et la musique.",
+     "cues": "Il/Elle s’appelle…, il/elle a … ans, sa couleur préférée est…, ses passe-temps préférés sont…"
+    }
+   ]
+  },
+  {
+   "objective": "x08-lude-02",
+   "form": "exercise",
+   "id": "lude-02",
+   "document": "files/Interlude-Review-exercises-Ch0-7.pdf",
+   "exercise": "Exercice 2",
+   "page": 1,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 2. Test psychologique.",
+   "title": "Interlude: Test psychologique",
+   "instructions": "Interlude, Exercice 2 (the site's review worksheet for chapters 0-7, pp. 1-2), adapted for one learner. The worksheet's animals: les animaux de la ferme (une vache, un taureau, un boeuf, un coq, un poulet, un cheval, un canard, un cochon, une chèvre, un mouton); les animaux domestiques (un chien, un chat, un lapin, un oiseau, un poisson rouge, un perroquet, un serpent, une souris, un rat, une tortue); les animaux sauvages (un ours, un éléphant, un lion/une lionne, un tigre/une tigresse, un rhinocéros, un singe, un requin, un dauphin, une girafe, un zèbre). Vocabulaire utile: puissant (powerful), fidèle (faithful), fort (strong), rapide, lent (slow), beau, mignon, intelligent, drôle, courageux, gentil, calme, amusant, paresseux, têtu (revise the adjectives of chapter 4). A. Choose your three favourite animals and say why. B. In class you ask a partner; here write a friend's answers. C-D. Read your « profile » and say whether you agree.",
+   "items": [
+    {
+     "prompt": "A. 1. J’aime … parce que … (your favourite animal; modèle: J’aime les chevaux parce qu’ils sont puissants.)",
+     "reference": "J’aime les dauphins parce qu’ils sont intelligents.",
+     "cues": "Les + plural animal; the adjective agrees with ils or elles."
+    },
+    {
+     "prompt": "A. 2. J’aime … parce que … (your second animal)",
+     "reference": "J’aime les chiens parce qu’ils sont fidèles.",
+     "cues": "Un cheval → les chevaux; un oiseau → les oiseaux."
+    },
+    {
+     "prompt": "A. 3. J’aime … parce que … (your third animal)",
+     "reference": "J’aime les tortues parce qu’elles sont calmes.",
+     "cues": "Une tortue, une souris, une girafe → elles."
+    },
+    {
+     "prompt": "B. A friend loves monkeys (drôle), cats (indépendant) and horses (courageux). Write the three sentences: Il/Elle aime … parce que …",
+     "reference": "Il aime les singes parce qu’ils sont drôles. Il aime les chats parce qu’ils sont indépendants. Il aime les chevaux parce qu’ils sont courageux.",
+     "cues": "N’oubliez pas l’accord: courageux is the same in the masculine plural."
+    },
+    {
+     "prompt": "C. Résultats. Complete your profile with the adjectives of your answers in A: 1. Vous rêvez d’être … 2. Vous êtes … 3. Vous aimez les personnes qui sont …",
+     "reference": "1. Je rêve d’être intelligent(e). 2. Je suis fidèle. 3. J’aime les personnes qui sont calmes.",
+     "cues": "The adjective agrees with you (intelligente) and with les personnes (feminine plural: indépendantes)."
+    },
+    {
+     "prompt": "D. Etes-vous d’accord avec les résultats? Pourquoi ou pourquoi pas?",
+     "reference": "Je suis d’accord parce que je rêve d’être intelligent. (Je ne suis pas d’accord parce que je ne suis pas fidèle.)",
+     "cues": "Je suis d’accord / je ne suis pas d’accord parce que…"
+    }
+   ]
+  },
+  {
+   "objective": "x08-lude-03",
+   "form": "exercise",
+   "id": "lude-03",
+   "document": "files/Interlude-Review-exercises-Ch0-7.pdf",
+   "exercise": "Exercice 3",
+   "page": 3,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 3 : Etes-vous plutôt carnivore, herbivore ou omnivore ?",
+   "title": "Interlude: Carnivore, herbivore ou omnivore?",
+   "reading": [
+    "1 point pour chaque réponse ‘oui’ aux questions paires (even-numbered questions)",
+    "1 point pour chaque réponse ‘oui’ aux questions impaires (odd-numbered questions).",
+    "Tu es plutôt herbivore, comme les vaches ou les lapins.",
+    "Tu es plutôt omnivore, comme les ours ou les singes.",
+    "Tu es plutôt carnivore, comme les lions ou les requins."
+   ],
+   "errata": [
+    [
+     "réponse ‘oui’ aux questions paires",
+     "réponse ‘non’ aux questions paires"
+    ]
+   ],
+   "instructions": "Interlude, Exercice 3 (the site's review worksheet for chapters 0-7, p. 3), adapted for one learner: in class you ask a partner. Here each question is asked to you: answer with a full sentence, oui or non (revise the partitive article of chapter 5: after a negation, du / de la / des become de). Modèle: Est-ce que tu bois de l’eau? Oui, je bois de l’eau. / Non, je ne bois pas d’eau. Then count your score with the note before this activity: 0-3 points herbivore, 4-7 points omnivore, 8-10 points carnivore.",
+   "items": [
+    {
+     "prompt": "1. Est-ce que tu manges du bœuf ?",
+     "reference": "Oui, je mange du bœuf. (Non, je ne mange pas de bœuf.)",
+     "cues": "Negative: pas de bœuf."
+    },
+    {
+     "prompt": "2. Est-ce que tu manges de la salade ?",
+     "reference": "Oui, je mange de la salade. (Non, je ne mange pas de salade.)",
+     "cues": "De la → pas de."
+    },
+    {
+     "prompt": "3. Est-ce que tu manges du poulet ?",
+     "reference": "Oui, je mange du poulet. (Non, je ne mange pas de poulet.)",
+     "cues": "Du → pas de."
+    },
+    {
+     "prompt": "4. Est-ce que tu manges du tofu?",
+     "reference": "Non, je ne mange pas de tofu. (Oui, je mange du tofu.)",
+     "cues": "Du → pas de."
+    },
+    {
+     "prompt": "5. Est-ce que tu manges du poisson?",
+     "reference": "Oui, je mange du poisson. (Non, je ne mange pas de poisson.)",
+     "cues": "Du → pas de."
+    },
+    {
+     "prompt": "6. Est-ce que tu bois du jus de fruit ?",
+     "reference": "Oui, je bois du jus de fruit. (Non, je ne bois pas de jus de fruit.)",
+     "cues": "Boire: je bois."
+    },
+    {
+     "prompt": "7. Est-ce que tu bois du lait ?",
+     "reference": "Non, je ne bois pas de lait. (Oui, je bois du lait.)",
+     "cues": "Boire: je bois."
+    },
+    {
+     "prompt": "8. Est-ce que tu manges des céréales ?",
+     "reference": "Oui, je mange des céréales. (Non, je ne mange pas de céréales.)",
+     "cues": "Des → pas de."
+    },
+    {
+     "prompt": "9. Est-ce que tu manges des œufs ?",
+     "reference": "Oui, je mange des œufs. (Non, je ne mange pas d’œufs.)",
+     "cues": "Pas d’ before a vowel."
+    },
+    {
+     "prompt": "10. Est-ce que tu manges des légumes ?",
+     "reference": "Oui, je mange des légumes. (Non, je ne mange pas de légumes.)",
+     "cues": "Des → pas de."
+    },
+    {
+     "prompt": "B. Comptez: 1 point for each « oui » to the odd-numbered questions and 1 point for each « non » to the even-numbered ones. Quel est ton résultat?",
+     "reference": "J’ai cinq points: je suis plutôt omnivore, comme les ours ou les singes.",
+     "cues": "0-3 points: herbivore; 4-7 points: omnivore; 8-10 points: carnivore."
+    }
+   ]
+  },
+  {
+   "objective": "x08-lude-04",
+   "form": "exercise",
+   "id": "lude-04",
+   "document": "files/Interlude-Review-exercises-Ch0-7.pdf",
+   "exercise": "Exercice 4",
+   "page": 3,
+   "kind": "practice",
+   "grading": "self",
+   "quote": "Exercice 4. La chaîne alimentaire. Qu’est-ce que les animaux mangent? Complétez les phrases suivantes. Attention à l’article.",
+   "title": "Interlude: La chaîne alimentaire",
+   "instructions": "Interlude, Exercice 4 (the site's review worksheet for chapters 0-7, pp. 3-4): say what the animals eat. Attention à l’article: the partitive (du, de la, des) after manger; de after a negation and after an expression of quantity (beaucoup de, peu de); the definite article (le, la, les) after verbs of preference (aimer, adorer). Modèle: Les chats mangent du poisson, de la viande, des souris.",
+   "items": [
+    {
+     "prompt": "1. Les ours mangent …",
+     "reference": "Les ours mangent du poisson, du miel et des fruits.",
+     "cues": "Manger + du, de la, des."
+    },
+    {
+     "prompt": "2. Les vaches ne mangent jamais …",
+     "reference": "Les vaches ne mangent jamais de viande.",
+     "cues": "After ne … jamais: de."
+    },
+    {
+     "prompt": "3. Les serpents mangent …",
+     "reference": "Les serpents mangent des souris et des œufs.",
+     "cues": "Manger + du, de la, des."
+    },
+    {
+     "prompt": "4. Les oiseaux ne mangent pas …",
+     "reference": "Les oiseaux ne mangent pas de fromage.",
+     "cues": "After ne … pas: de."
+    },
+    {
+     "prompt": "5. Les souris adorent … (Rappel : Use a definite article with verbs of preference.)",
+     "reference": "Les souris adorent le fromage.",
+     "cues": "Adorer + le, la, les."
+    },
+    {
+     "prompt": "6. Les lapins mangent beaucoup de … (Rappel : No article after an expression of quantity with ‘de’)",
+     "reference": "Les lapins mangent beaucoup de carottes.",
+     "cues": "Beaucoup de + noun, no article."
+    },
+    {
+     "prompt": "7. Les chiens aiment …",
+     "reference": "Les chiens aiment la viande.",
+     "cues": "Aimer + le, la, les."
+    },
+    {
+     "prompt": "8. Les singes mangent peu de …",
+     "reference": "Les singes mangent peu de viande.",
+     "cues": "Peu de + noun, no article."
+    }
+   ]
+  },
+  {
+   "objective": "x08-lude-05",
+   "form": "exercise",
+   "id": "lude-05",
+   "document": "files/Interlude-Review-exercises-Ch0-7.pdf",
+   "exercise": "Exercice 5",
+   "page": 4,
+   "kind": "reading",
+   "grading": "choice",
+   "quote": "Exercice 5 : La carte postale de Laila.",
+   "title": "Interlude: La carte postale de Laila",
+   "reading": [
+    "Salut!",
+    "Un petit coucou de Provence où je passe 15 jours de supers vacances! C’est une très belle région! Je suis dans un hôtel à côté d’une vieille église. Elle est magnifique!",
+    "Il fait beau et chaud. Je fais du vélo tous les jours, je nage au lac et je sors souvent en boîte. Je découvre aussi les spécialités locales, la ratatouille, le lapin à la provençale, la tapenade, une purée d’olives, et le rosé de Provence. Je suis un peu triste parce que je rentre aux Etats-Unis le jour de la fête nationale, mais j’espère retourner en France l’année prochaine!",
+    "Bisous,",
+    "Laila"
+   ],
+   "instructions": "Interlude, Exercice 5 (the site's review worksheet for chapters 0-7, p. 4): read Laila's postcard (the note before this activity) and answer the worksheet's questions. In class you complete the table with a partner; here choose the answer, then answer one question in a full sentence in the passé composé.",
+   "items": [
+    {
+     "prompt": "1. Où est-ce qu’elle est allée?",
+     "choices": [
+      "en Provence",
+      "à Paris",
+      "en Normandie"
+     ],
+     "answers": [
+      "en Provence"
+     ]
+    },
+    {
+     "prompt": "2. Qu’est-ce qu’elle a fait?",
+     "choices": [
+      "Elle a fait du vélo, elle a nagé au lac et elle est sortie en boîte.",
+      "Elle a fait du ski et de la randonnée.",
+      "Elle a visité des musées."
+     ],
+     "answers": [
+      "Elle a fait du vélo, elle a nagé au lac et elle est sortie en boîte."
+     ]
+    },
+    {
+     "prompt": "3. Où était son hôtel?",
+     "choices": [
+      "à côté d’une vieille église",
+      "au bord du lac",
+      "dans le centre de Paris"
+     ],
+     "answers": [
+      "à côté d’une vieille église"
+     ]
+    },
+    {
+     "prompt": "4. Qu’est-ce qu’elle a mangé?",
+     "choices": [
+      "de la ratatouille, du lapin à la provençale et de la tapenade",
+      "du foie gras et des huîtres",
+      "des crêpes et du camembert"
+     ],
+     "answers": [
+      "de la ratatouille, du lapin à la provençale et de la tapenade"
+     ]
+    },
+    {
+     "prompt": "5. Qu’est-ce qu’elle a bu?",
+     "choices": [
+      "du rosé de Provence",
+      "du champagne",
+      "du jus d’orange"
+     ],
+     "answers": [
+      "du rosé de Provence"
+     ]
+    },
+    {
+     "prompt": "6. Quand est-ce qu’elle est rentrée aux Etats-Unis?",
+     "choices": [
+      "le jour de la fête nationale, le 14 juillet",
+      "le jour de Noël",
+      "l’année prochaine"
+     ],
+     "answers": [
+      "le jour de la fête nationale, le 14 juillet"
+     ]
+    },
+    {
+     "prompt": "Answer question 2 in a full sentence in the passé composé: Qu’est-ce qu’elle a fait?",
+     "grading": "self",
+     "reference": "Elle a fait du vélo tous les jours, elle a nagé au lac et elle est sortie souvent en boîte. Elle a aussi découvert les spécialités locales.",
+     "cues": "Sortir takes être: elle est sortie; découvrir → découvert."
+    }
+   ]
+  },
+  {
+   "objective": "x08-lude-06",
+   "form": "exercise",
+   "id": "lude-06",
+   "document": "files/Interlude-Review-exercises-Ch0-7.pdf",
+   "exercise": "Exercice 6",
+   "page": 5,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 6 : Les vacances de votre prof. Vrai ou faux ?",
+   "title": "Interlude: Les vacances de votre prof",
+   "instructions": "Interlude, Exercice 6 (the site's review worksheet for chapters 0-7, p. 5), adapted for one learner: in class, groups guess whether each sentence about the teacher's holidays is true or false. Here each sentence is about your last holidays: say vrai or faux and write it about yourself (je), in the affirmative or the negative, in the passé composé.",
+   "items": [
+    {
+     "prompt": "1. Votre prof n’est pas resté(e) à Austin pendant (during) les vacances. (Et vous, chez vous?)",
+     "reference": "Vrai: je ne suis pas resté(e) chez moi pendant les vacances. (Faux: je suis resté(e) chez moi.)",
+     "cues": "Rester takes être; ne … pas around the auxiliary."
+    },
+    {
+     "prompt": "2. Votre prof est allé(e) en France pendant les vacances.",
+     "reference": "Faux: je ne suis pas allé(e) en France pendant les vacances.",
+     "cues": "Aller takes être: je suis allé(e)."
+    },
+    {
+     "prompt": "3. Votre prof est parti(e) en vacances au Mexique.",
+     "reference": "Faux: je ne suis pas parti(e) en vacances au Mexique.",
+     "cues": "Partir takes être: je suis parti(e)."
+    },
+    {
+     "prompt": "4. Votre prof n’a pas répondu à ses e-mails pendant les vacances.",
+     "reference": "Faux: j’ai répondu à mes e-mails pendant les vacances.",
+     "cues": "Répondre → répondu."
+    },
+    {
+     "prompt": "5. Votre prof a rendu visite à sa famille pendant les vacances.",
+     "reference": "Vrai: j’ai rendu visite à ma famille pendant les vacances.",
+     "cues": "Rendre → rendu."
+    },
+    {
+     "prompt": "6. Votre prof a vu ses amis pendant les vacances.",
+     "reference": "Vrai: j’ai vu mes amis pendant les vacances.",
+     "cues": "Voir → vu."
+    },
+    {
+     "prompt": "7. Votre prof a appris le chinois pendant les vacances.",
+     "reference": "Faux: je n’ai pas appris le chinois pendant les vacances.",
+     "cues": "Apprendre → appris."
+    },
+    {
+     "prompt": "8. Votre prof a offert des cadeaux à sa famille pendant les vacances.",
+     "reference": "Vrai: j’ai offert des cadeaux à ma famille pendant les vacances.",
+     "cues": "Offrir → offert; negative: pas de cadeaux."
+    }
+   ]
+  },
+  {
+   "objective": "x08-lude-07",
+   "form": "exercise",
+   "id": "lude-07",
+   "document": "files/Interlude-Review-exercises-Ch0-7.pdf",
+   "exercise": "Exercice 7",
+   "page": 5,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 7. Et vos vacances? A. Ecrivez 4 questions sur les vacances de votre partenaire. Utilisez le passé composé.",
+   "title": "Interlude: Et vos vacances?",
+   "instructions": "Interlude, Exercice 7 (the site's review worksheet for chapters 0-7, p. 5), adapted for one learner: in class you write four questions, ask a partner and compare your holidays. Here A. write four questions in the passé composé (modèle: Qu’est-ce que tu as fait pendant les vacances? Est-ce que tu as voyagé en France?), B. answer them about your own holidays, with one interesting or original thing you did, C. say whether your holidays were memorable.",
+   "items": [
+    {
+     "prompt": "A. 1. Ask where your partner went (aller).",
+     "reference": "Où est-ce que tu es allé(e) pendant les vacances?",
+     "cues": "Aller takes être."
+    },
+    {
+     "prompt": "A. 2. Ask with whom he or she left (partir).",
+     "reference": "Avec qui est-ce que tu es parti(e)?",
+     "cues": "Partir takes être."
+    },
+    {
+     "prompt": "A. 3. Ask what he or she did (faire).",
+     "reference": "Qu’est-ce que tu as fait pendant les vacances?",
+     "cues": "Faire → fait."
+    },
+    {
+     "prompt": "A. 4. Ask whether he or she saw a film, read a book… (voir, lire).",
+     "reference": "Est-ce que tu as vu un bon film? Est-ce que tu as lu un livre?",
+     "cues": "Voir → vu; lire → lu."
+    },
+    {
+     "prompt": "B. Answer your four questions about your own holidays, with one very interesting or original thing you did.",
+     "reference": "Je suis allé(e) à la montagne. Je suis parti(e) avec mes amis. On a fait de la randonnée et j’ai fait du parapente pour la première fois! J’ai lu deux livres.",
+     "cues": "Être or avoir: je suis allé(e), je suis parti(e), j’ai fait, j’ai lu."
+    },
+    {
+     "prompt": "C. Est-ce que vous avez passé des vacances mémorables? Pourquoi ou pourquoi pas?",
+     "reference": "Oui, j’ai passé des vacances mémorables parce que j’ai fait du parapente pour la première fois.",
+     "cues": "Parce que + passé composé."
+    }
+   ]
+  },
+  {
+   "objective": "x08-lude-08",
+   "form": "exercise",
+   "id": "lude-08",
+   "document": "files/Interlude-Review-exercises-Ch0-7.pdf",
+   "exercise": "Exercice 8",
+   "page": 6,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "Exercice 8. Tourisme en France. A quoi correspond le pronom souligné?",
+   "title": "Interlude: Tourisme en France",
+   "instructions": "Interlude, Exercice 8 (the site's review worksheet for chapters 0-7, p. 6): what does the direct object pronoun (le, la, les) stand for? The pronoun agrees with it, and the place tells you which one. Revise the direct object pronouns of chapter 7.",
+   "items": [
+    {
+     "prompt": "1. On la visite à Paris.",
+     "choices": [
+      "la Statue de la liberté",
+      "l’Arc de Triomphe",
+      "la tour Eiffel"
+     ],
+     "answers": [
+      "la tour Eiffel"
+     ]
+    },
+    {
+     "prompt": "2. On les admire au Louvre.",
+     "choices": [
+      "la Pyramide",
+      "les tableaux",
+      "les touristes"
+     ],
+     "answers": [
+      "les tableaux"
+     ]
+    },
+    {
+     "prompt": "3. On le fabrique en Normandie.",
+     "choices": [
+      "le camembert",
+      "le cheddar",
+      "la pomme"
+     ],
+     "answers": [
+      "le camembert"
+     ]
+    },
+    {
+     "prompt": "4. On la cultive en Provence.",
+     "choices": [
+      "la lavande",
+      "le riz",
+      "le tournesol (sunflower)"
+     ],
+     "answers": [
+      "la lavande"
+     ]
+    },
+    {
+     "prompt": "5. On le visite dans la Vallée de la Loire.",
+     "choices": [
+      "le château de Chambord",
+      "le château de Versailles",
+      "la cathédrale d’Orléans"
+     ],
+     "answers": [
+      "le château de Chambord"
+     ]
+    }
+   ]
+  },
+  {
+   "objective": "x08-lude-09",
+   "form": "exercise",
+   "id": "lude-09",
+   "document": "files/Interlude-Review-exercises-Ch0-7.pdf",
+   "exercise": "Exercice 9",
+   "page": 6,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 9. Tu es écolo? Posez les questions suivantes à votre partenaire. Répondez avec des phrases complètes.",
+   "title": "Interlude: Tu es écolo?",
+   "instructions": "Interlude, Exercice 9 (the site's review worksheet for chapters 0-7, pp. 6-7), adapted for one learner: in class you ask a partner. Here each question is asked to you: answer with a full sentence, replacing the object with le, la, l’ or les (yours may be the other answer). Modèle: Est-ce que tu recycles les objets en plastique? Oui, je les recycle. / Non, je ne les recycle pas. Then count your points.",
+   "items": [
+    {
+     "prompt": "1. Est-ce que tu recycles les objets en plastique?",
+     "reference": "Oui, je les recycle. (Non, je ne les recycle pas.)",
+     "cues": "les objets → les"
+    },
+    {
+     "prompt": "2. Est-ce que tu recycles le papier?",
+     "reference": "Oui, je le recycle. (Non, je ne le recycle pas.)",
+     "cues": "le papier → le"
+    },
+    {
+     "prompt": "3. Est-ce que tu prends l’avion 10 fois par an ?",
+     "reference": "Non, je ne le prends pas 10 fois par an. (Oui, je le prends 10 fois par an.)",
+     "cues": "l’avion (masculine) → le"
+    },
+    {
+     "prompt": "4. Est-ce que tu allumes la lumière quand il fait jour ? (turn on the lights when it’s daytime)",
+     "reference": "Non, je ne l’allume pas quand il fait jour. (Oui, je l’allume.)",
+     "cues": "la lumière → l’ before a vowel"
+    },
+    {
+     "prompt": "5. Est-ce que tu recycles les bouteilles en verre?",
+     "reference": "Oui, je les recycle. (Non, je ne les recycle pas.)",
+     "cues": "les bouteilles → les"
+    },
+    {
+     "prompt": "6. Est-ce que tu fais la vaisselle avec un produit bio (organic product) ?",
+     "reference": "Oui, je la fais avec un produit bio. (Non, je ne la fais pas avec un produit bio.)",
+     "cues": "la vaisselle → la"
+    },
+    {
+     "prompt": "7. Est-ce que tu prends ta voiture pour aller à l’université?",
+     "reference": "Non, je ne la prends pas pour aller à l’université. (Oui, je la prends.)",
+     "cues": "ta voiture → la"
+    },
+    {
+     "prompt": "8. Est-ce que tu prends le bus pour aller à l’université?",
+     "reference": "Oui, je le prends pour aller à l’université. (Non, je ne le prends pas.)",
+     "cues": "le bus → le"
+    },
+    {
+     "prompt": "B. Comptez: 1 point for each « oui » to questions 1, 2, 5, 6 and 8, and 1 point for each « non » to questions 3, 4 and 7. Quel est ton résultat?",
+     "reference": "6-8 points: Tu es vraiment écolo ! La nature est très importante pour toi ! 3-5 points: Tu es un peu écolo ! Tu fais attention à l’environnement. 1-2 points: Tu n’es pas du tout écolo ! La pollution n’est pas un problème pour toi !",
+     "cues": "J’ai … points: je suis vraiment / un peu / pas du tout écolo."
+    }
+   ]
+  },
+  {
+   "objective": "x08-lude-10",
+   "form": "exercise",
+   "id": "lude-10",
+   "document": "files/Interlude-Review-exercises-Ch0-7.pdf",
+   "exercise": "Exercice 10",
+   "page": 7,
+   "kind": "culture",
+   "grading": "self",
+   "quote": "Exercice 10. Le langage des fleurs.",
+   "title": "Interlude: Le langage des fleurs",
+   "instructions": "Interlude, Exercice 10 (the site's review worksheet for chapters 0-7, p. 7): the language of flowers. Le muguet (lily of the valley): bonheur. La marguerite (daisy): innocence, pureté. La pâquerette (daisy): « J’ai de l’affection pour vous, je suis votre ami ». Le tournesol (sunflower): « Vous êtes mon soleil ». La rose rouge: amour, passion. La tulipe: déclaration d’amour. Quel type de fleurs est-ce qu’on offre…? Answer with the indirect object pronoun lui (one person) or leur (several). Modèle: à des enfants? On leur offre des marguerites. In class you compare with a partner; here compare with the model answer.",
+   "items": [
+    {
+     "prompt": "1. à des amis, le premier mai?",
+     "reference": "On leur offre du muguet.",
+     "cues": "Several people: leur. Le muguet is the flower of the first of May (bonheur)."
+    },
+    {
+     "prompt": "2. à sa copine / son copain?",
+     "reference": "On lui offre des tulipes (une déclaration d’amour) ou des roses rouges.",
+     "cues": "One person: lui."
+    },
+    {
+     "prompt": "3. à ses amis?",
+     "reference": "On leur offre des pâquerettes.",
+     "cues": "« Je suis votre ami »: les pâquerettes."
+    },
+    {
+     "prompt": "4. à sa femme / son mari?",
+     "reference": "On lui offre des roses rouges.",
+     "cues": "Amour, passion: les roses rouges; « Vous êtes mon soleil »: les tournesols."
+    }
+   ]
+  },
+  {
+   "objective": "x08-lude-12",
+   "form": "exercise",
+   "id": "lude-12",
+   "document": "files/Interlude-Review-exercises-Ch0-7.pdf",
+   "exercise": "Exercice 12",
+   "page": 8,
+   "kind": "communication",
+   "grading": "choice",
+   "quote": "Exercice 12. Est-ce que tu as de bons parents?",
+   "title": "Interlude: Est-ce que tu as de bons parents?",
+   "instructions": "Interlude, Exercice 12 (the site's review worksheet for chapters 0-7, p. 8), adapted for one learner: A. is te / t’ in each question direct or indirect? (Indirect when the verb takes à + person: donner, offrir, demander, téléphoner, obéir, rendre visite, parler à quelqu’un.) B. In class you ask partners; here answer about your parents. C. In class you compare your parents with your partners'; here compare them with a friend's parents.",
+   "items": [
+    {
+     "prompt": "1. Est-ce qu’ils t’appellent tous les jours ?",
+     "choices": [
+      "direct",
+      "indirect"
+     ],
+     "answers": [
+      "direct"
+     ]
+    },
+    {
+     "prompt": "2. Est-ce qu’ils te donnent beaucoup d’argent ?",
+     "choices": [
+      "direct",
+      "indirect"
+     ],
+     "answers": [
+      "indirect"
+     ]
+    },
+    {
+     "prompt": "3. Est-ce qu’ils t’offrent beaucoup de cadeaux ?",
+     "choices": [
+      "direct",
+      "indirect"
+     ],
+     "answers": [
+      "indirect"
+     ]
+    },
+    {
+     "prompt": "4. Est-ce qu’ils t’écoutent quand tu as un problème ?",
+     "choices": [
+      "direct",
+      "indirect"
+     ],
+     "answers": [
+      "direct"
+     ]
+    },
+    {
+     "prompt": "5. Est-ce qu’ils te demandent de l’argent ?",
+     "choices": [
+      "direct",
+      "indirect"
+     ],
+     "answers": [
+      "indirect"
+     ]
+    },
+    {
+     "prompt": "6. Est-ce qu’ils te téléphonent le dimanche matin ?",
+     "choices": [
+      "direct",
+      "indirect"
+     ],
+     "answers": [
+      "indirect"
+     ]
+    },
+    {
+     "prompt": "7. Est-ce qu’ils t’obéissent ?",
+     "choices": [
+      "direct",
+      "indirect"
+     ],
+     "answers": [
+      "indirect"
+     ]
+    },
+    {
+     "prompt": "8. Est-ce qu’ils t’admirent ?",
+     "choices": [
+      "direct",
+      "indirect"
+     ],
+     "answers": [
+      "direct"
+     ]
+    },
+    {
+     "prompt": "9. Est-ce qu’ils te rendent visite souvent ?",
+     "choices": [
+      "direct",
+      "indirect"
+     ],
+     "answers": [
+      "indirect"
+     ]
+    },
+    {
+     "prompt": "10. Est-ce qu’ils aiment te parler ?",
+     "choices": [
+      "direct",
+      "indirect"
+     ],
+     "answers": [
+      "indirect"
+     ]
+    },
+    {
+     "prompt": "B. Answer four of the questions about your parents.",
+     "grading": "self",
+     "reference": "Oui, ils m’appellent tous les jours. Non, ils ne me donnent pas beaucoup d’argent. Oui, ils m’écoutent quand j’ai un problème. Ils me rendent visite de temps en temps.",
+     "cues": "Te → me (m’) in your answer; ne … pas around me + verb."
+    },
+    {
+     "prompt": "C. Devoirs: dans un paragraphe de 8 phrases, comparez vos parents et les parents d’un(e) ami(e). Modèle: Mes parents m’appellent tous les jours mais leurs parents ne les appellent pas tous les jours.",
+     "grading": "self",
+     "reference": "Mes parents m’appellent tous les jours, mais les parents de Paul ne l’appellent pas souvent. Mes parents ne me donnent pas beaucoup d’argent, mais ses parents lui donnent beaucoup d’argent. Mes parents m’écoutent quand j’ai un problème. Ses parents l’écoutent aussi. Mes parents me rendent visite une fois par mois. Ses parents ne lui rendent jamais visite. Ils lui téléphonent le dimanche. Je pense que j’ai de bons parents!",
+     "cues": "Me / m’ for you; le / l’ (direct) or lui (indirect) for your friend."
+    }
+   ]
+  },
+  {
+   "objective": "x08-lude-13",
+   "form": "exercise",
+   "id": "lude-13",
+   "document": "files/Interlude-Review-exercises-Ch0-7.pdf",
+   "exercise": "Exercice 13",
+   "page": 9,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 13. Vous êtes d’accord? Comparez vos réponses avec la classe. Modifiez les phrases selon vos avis.",
+   "title": "Interlude: Vous êtes d’accord?",
+   "instructions": "Interlude, Exercice 13 (the site's review worksheet for chapters 0-7, p. 9), adapted for one learner: in class you compare with the class. Here say whether you agree with each comparison (d’accord / pas d’accord) and change the sentence to your opinion with plus … que, moins … que or aussi … que. The adjective agrees with the first noun.",
+   "items": [
+    {
+     "prompt": "1. Le tennis est plus amusant que le golf.",
+     "reference": "D’accord: le tennis est plus amusant que le golf.",
+     "cues": "Pas d’accord: le golf est plus amusant que le tennis."
+    },
+    {
+     "prompt": "2. Les films sont moins intéressants que l’art.",
+     "reference": "Pas d’accord: les films sont plus intéressants que l’art.",
+     "cues": "Intéressants agrees with les films."
+    },
+    {
+     "prompt": "3. Le jazz est aussi intellectuel que la musique classique.",
+     "reference": "Pas d’accord: la musique classique est plus intellectuelle que le jazz.",
+     "cues": "La musique → intellectuelle."
+    },
+    {
+     "prompt": "4. Le français est plus facile que le chinois.",
+     "reference": "D’accord: le français est plus facile que le chinois.",
+     "cues": "Pas d’accord: le français est aussi difficile que le chinois."
+    },
+    {
+     "prompt": "5. Les copains sont aussi importants que la famille.",
+     "reference": "Pas d’accord: la famille est plus importante que les copains.",
+     "cues": "La famille → importante."
+    },
+    {
+     "prompt": "6. Les vacances à la mer sont plus agréables que les vacances à la montagne.",
+     "reference": "Pas d’accord: les vacances à la montagne sont plus agréables que les vacances à la mer.",
+     "cues": "Les vacances is feminine plural: agréables."
+    }
+   ]
+  },
+  {
+   "objective": "x08-lude-16",
+   "form": "exercise",
+   "id": "lude-16",
+   "document": "files/Interlude-Review-exercises-Ch0-7.pdf",
+   "exercise": "Exercice 16",
+   "page": 10,
+   "kind": "practice",
+   "grading": "self",
+   "quote": "Exercice 16. Le meilleur et le pire! Comparez vos réponses avec un partenaire.",
+   "title": "Interlude: Le meilleur et le pire!",
+   "instructions": "Interlude, Exercice 16 (the site's review worksheet for chapters 0-7, p. 10): complete each sentence with your opinion. Superlatives: le / la / les + plus or moins + adjective; bon → le meilleur (la meilleure); mauvais → le pire or le plus mauvais (la pire, la plus mauvaise). In class you compare with a partner; here compare with the model answer.",
+   "items": [
+    {
+     "prompt": "1. Le meilleur sport est …",
+     "reference": "Le meilleur sport est le football.",
+     "cues": "Le sport (masculine): le meilleur."
+    },
+    {
+     "prompt": "2. Le pire passe-temps est …",
+     "reference": "Le pire passe-temps est de regarder la télé toute la journée.",
+     "cues": "Mauvais → le pire."
+    },
+    {
+     "prompt": "3. La plus mauvaise musique est …",
+     "reference": "La plus mauvaise musique est le heavy metal.",
+     "cues": "La musique (feminine): la plus mauvaise = la pire."
+    },
+    {
+     "prompt": "4. La meilleure musique est …",
+     "reference": "La meilleure musique est le jazz.",
+     "cues": "Feminine: la meilleure."
+    },
+    {
+     "prompt": "5. A vous! … est …",
+     "reference": "La plus belle ville est Paris.",
+     "cues": "Le/la meilleur(e), le/la pire, le/la plus + adjective (la plus belle, le plus intéressant)."
+    }
+   ]
+  }
  ]
 }

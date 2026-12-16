@@ -46,6 +46,7 @@ from ibeto.packs.francais_interactif import (
     TEX,
     TEXTBOOK_URL,
     asset_url,
+    builds_substitute,
     clean,
     placed_tests,
     read_html,
@@ -139,6 +140,11 @@ def review() -> dict[tuple[str, str], dict]:
 def objectives() -> list[dict]:
     """The reviewed learning objectives of the excluded rows (docs/content/fi_excluded_review.csv)."""
     return list(csv.DictReader(OBJECTIVES.open(encoding="utf-8")))
+
+
+def pinned(rel: str) -> str:
+    """How a site asset is pinned: as a build input (it builds a substitute) or for review only."""
+    return "as a build input" if builds_substitute(rel) else "for review"
 
 
 def keyed(n: int) -> set[str]:
@@ -284,8 +290,9 @@ def rows(raw: Path) -> list[dict]:
         for href, label in toc_links(raw, n):
             url = asset_url(href)
             if "fivideo/" in href:
+                rel = review_path(url)
                 add(n, "video", label, "video: vocabulary in context / interviews", "video", url, "", SITE, "",
-                    "excluded", f"YouTube embed, not bundled; page pinned for review ({review_path(url)})")
+                    "excluded", f"YouTube embed, not bundled; page pinned {pinned(rel)} ({rel})")
             elif "/chansons/" in href:
                 add(n, "song", label, "culture: song", "culture", url, "", "third party (artist's recording and lyrics)", "",
                     "excluded", "third-party song: not covered by the publisher's licence")
@@ -299,7 +306,7 @@ def rows(raw: Path) -> list[dict]:
             elif href.endswith(".pdf"):
                 rel = review_path(url)
                 add(n, "worksheet PDF", label, "video worksheet / vocabulary preparation", "practice", url, "", SITE, "",
-                    "excluded", f"worksheet for a video or for class preparation, pinned for review ({rel})" if rel
+                    "excluded", f"worksheet for a video or for class preparation, pinned {pinned(rel)} ({rel})" if rel
                     else "the link returns 404 (checked 2026-12-15); the same pages are in the pinned textbook")
         add(n, "textbook images", "photographs and illustrations", "-", "image", TEXTBOOK_URL, f"pp. {first}-{last}",
             "per image, mostly unattributed", "", "excluded", "no image is used in the app")

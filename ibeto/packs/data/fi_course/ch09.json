@@ -1462,5 +1462,124 @@
     }
    ]
   }
+ ],
+ "substitutes": [
+  {
+   "objective": "x09-int-les-medias",
+   "form": "interviews",
+   "id": "int-les-medias",
+   "interviews": "les-medias",
+   "title": "Interviews: Les médias",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_09.pdf",
+     "page": 1,
+     "quote": "Comment est-ce qu’il / elle se tient au courant?"
+    },
+    {
+     "file": "files/vid_int_usa_09.pdf",
+     "page": 1,
+     "quote": "Quelles habitudes avez-vous en commun avec Laila, Blake et Karen?"
+    }
+   ],
+   "instructions": "In class, students watch the « Les médias » interviews and fill in the worksheet's table. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French what he or she likes to watch on TV, his or her favourite series and film, what he or she listens to on the radio, whether he or she often surfs the Internet and (the French speakers) how he or she keeps up with the news. Compare with what the speaker says. Then answer the questions yourself.",
+   "table": {
+    "fr": "Qu’est-ce qu’il / elle aime regarder à la télé? · Quelle est sa série favorite? · Et son film favori? · Qu’est-ce qu’il / elle écoute à la radio? · Est-ce qu’il / elle surfe souvent sur Internet? · Comment est-ce qu’il / elle se tient au courant?",
+    "usa": "Qu’est-ce qu’il / elle aime regarder à la télé? · Quelle est sa série favorite? Et son film favori? · Qu’est-ce qu’il / elle écoute à la radio? · Est-ce qu’il / elle surfe souvent sur Internet?"
+   },
+   "rows": {
+    "Franck": [
+     "Je regarde des courses automobiles de Formule 1.",
+     "quelque chose qui s'appelle Junkyard Wars.",
+     "Mon film favori c'est sûrement Bladerunner.",
+     "J'écoute rarement la radio. J'écoute les informations sur NPR.",
+     "Tous les jours. Pour mon travail, ainsi que pour mes loisirs.",
+     "j'écoute les informations sur la radio sur NPR ainsi que sur CNN."
+    ],
+    "J-C": [
+     "surtout sur les, des shows sur la nature",
+     "et sur les animaux.",
+     "une série favorite? Euh, non, pas tellement.",
+     "j'aime bien la série des Godfather.",
+     "les stations radio qui font passer la musique des années 80.",
+     "très régulièrement.",
+     "c'est le soir en regardant la télévision. Je regarde les informations"
+    ],
+    "Stéphanie": [
+     "j'aime les documentaires. Euh j'aime les émissions d'archéologie",
+     "J'aime les (euh) les séries d'aventure",
+     "Un film préféré? Peut-être Le Parrain.",
+     "Oui, j'écoute NPR. C'est une radio ... c'est une radio d'informations.",
+     "Je fais beaucoup de recherches (research) par internet.",
+     "j'aime aussi lire les informations françaises ... euh ... Le Monde, Paris Match"
+    ],
+    "Virginie": [
+     "Je regarde surtout les informations et la météo.",
+     "J'aime beaucoup Law and Order.",
+     "Mon film favori, La Bella Vita",
+     "J'écoute du rap parce que mon fils adore le rap.",
+     "Je surfe surtout pour accéder à mes emails.",
+     "Je regarde les infos le soir et puis je surfe l'internet."
+    ],
+    "Blake": [
+     "je regarde les sports, les infos, peut-être Seinfeld.",
+     "Le basket, le foot",
+     "Seinfeld.",
+     "Oui, mon film favori est 'The Graduate.'",
+     "J'écoute la musique des années 70 et 80.",
+     "Pas souvent, mais quelquefois, par exemple, le site CNN.com."
+    ],
+    "Karen": [
+     "De temps en temps, j'aime regarder la télévision.",
+     "Ma série préférée, c'est les Simpsons",
+     "j'écoute les nouvelles",
+     "et aussi la musique classique.",
+     "Je ne surfe pas souvent",
+     "j'aime le site de Honda"
+    ],
+    "Laila": [
+     "J'aime regarder les Simpsons.",
+     "j'aime Seinfeld, et Friends, et Frasier.",
+     "Mon film favori, je crois, peut-être Pulp Fiction.",
+     "surtout le rock, le rock moderne.",
+     "pour collectionner les images, pour faire des recherches"
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "Quelles habitudes avez-vous en commun avec Laila, Blake et Karen? À qui ressemblez-vous le plus? Expliquez pourquoi? Écrivez un paragraphe de 8 phrases.",
+     "prompt": "Quelles habitudes avez-vous en commun avec Laila, Blake et Karen? À qui ressemblez-vous le plus? Expliquez pourquoi. Écrivez un paragraphe de 8 phrases.",
+     "cues": "Comme Laila, je regarde… / j'écoute… Je ressemble le plus à … parce que…"
+    }
+   ],
+   "ask": [
+    [
+     "qu'est-ce que vous aimez regarder à la télévision?",
+     "Stéphanie",
+     "Et vous? Qu'est-ce que vous aimez regarder à la télévision? Quel est votre film favori?"
+    ],
+    [
+     "Est-ce que vous surfez souvent l'internet?",
+     "Franck"
+    ],
+    [
+     "Comment est-ce que vous vous tenez au courant?",
+     "Virginie"
+    ]
+   ]
+  },
+  {
+   "objective": "x09-prep",
+   "form": "prep",
+   "title": "Préparation du vocabulaire",
+   "worksheet": [
+    {
+     "file": "files/vocprep_09.pdf",
+     "page": 1,
+     "quote": "écrivez les mots pendant qu’on les prononce."
+    }
+   ],
+   "instructions": "Steps A-C of the publisher's vocabulary preparation, with the chapter's list recordings. For each list: listen to each word, repeat it aloud until you can say it accurately, then play the list again and write the words as they are spoken. Check what you wrote against the list. Step D (French for the English) is practised in the chapter's vocabulary sets; steps E-F (associations and « chassez l'intrus » made for class) are not part of the app."
+  }
  ]
 }

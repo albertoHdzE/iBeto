@@ -29,20 +29,20 @@
     "file": "fr.pack.sqlite",
     "name": "French course (Français interactif, chapters 0-13)",
     "built": "2026-12-15",
-    "bytes": 1703936,
-    "sha256": "ce76f70abed466112b89b25aed068069f865a7e6be66f73da2d849b35add405f",
+    "bytes": 2494464,
+    "sha256": "bd33f9b7847b56af25020a8d2a849e8f76416b1d2622838b2cef25f85ef8a982",
     "units": 14,
     "words": 1578,
-    "activities": 500,
-    "items": 4405,
+    "activities": 567,
+    "items": 4956,
     "audio": {
-      "files": 141,
-      "bytes": 31543200,
-      "sha256": "c043b9eded721b156a8ae085b78ab4e0ef28d69d3b3a74cf2b491fa908ad5a75"
+      "files": 236,
+      "bytes": 56092349,
+      "sha256": "13926a57fb3a784e31169e5766a1cdeb93d4d7b96c6cd3f47d9e244c8b164192"
     },
     "source": {
       "inputs": "ibeto/packs/data/fi_inputs.json",
-      "sha256": "24c2a9101c71e71af291b1eecf3368c5c335e841f2990cdf8ef9845351e9e37c"
+      "sha256": "c8731a12a3b60f2b0268f384b79febc69c0b80b5eb38756f91f8072dd1b4c2e4"
     },
     "ffmpeg": "8.1.1"
   },

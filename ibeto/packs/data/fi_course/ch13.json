@@ -892,5 +892,402 @@
     }
    ]
   }
+ ],
+ "substitutes": [
+  {
+   "objective": "x13-int-dans-5-ans",
+   "form": "interviews",
+   "id": "int-dans-5-ans",
+   "interviews": "dans-5-ans",
+   "title": "Interviews: Dans 5 ans",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_13.pdf",
+     "page": 1,
+     "quote": "“Dans 5 ans, où habiteras-tu?”"
+    },
+    {
+     "file": "files/vid_int_usa_13.pdf",
+     "page": 1,
+     "quote": "Qui a des projets similaires aux vôtres (to yours)? Qui a les projets les plus différents?"
+    }
+   ],
+   "instructions": "In class, students watch the « Dans 5 ans » interviews and fill in the worksheet's table, then ask a partner. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French, in the future, where he or she will be and live in five years and whether he or she will be happy with his or her life. Compare with what the speaker says. Then answer the questions yourself.",
+   "table": {
+    "fr": "Dans 5 ans, où serez-vous, où habiterez-vous? · Serez-vous satisfait(e) de votre vie?",
+    "usa": "Dans 5 ans, où serez-vous, où habiterez-vous? · Serez-vous satisfait(e) de votre vie?"
+   },
+   "rows": {
+    "Franck": [
+     "J'habiterai à plusieurs endroits. Sûrement à Austin, peut-être en Provence, et puis peut-être en Afrique pendant l'année.",
+     "Et je serai semi-retraité",
+     "D'ici cinq ans, oui, ... d'ailleurs je suis assez satisfait de ma vie en ce moment."
+    ],
+    "J-C": [
+     "Dans cinq ans, j'habiterai toujours Austin. Je serai toujours marié avec un ou deux enfants.",
+     "j'habiterai aussi une maison en France l'été",
+     "je serai certainement plus heureux qu'aujourd'hui."
+    ],
+    "Stéphanie": [
+     "dans cinq ans, j'habiterai en Caroline du Sud, euh j'habiterai près de la mer, hum, je travaillerai pour une université, peut-être à mi-temps.",
+     "je serai heureuse."
+    ],
+    "Virginie": [
+     "j'aimerais rester à Austin au Texas. Je serai dans une maison et j'aurai certainement un deuxième enfant.",
+     "Très satisfaite, j'ai bien voyagé, donc, oui, très heureuse."
+    ],
+    "Blake": [
+     "Dans 5 ans, je serai au Mexique dans la plage (correct form: à la plage).",
+     "je serai enseignant et je serai très content avec ma vie (correct form: de ma vie)."
+    ],
+    "Karen": [
+     "Je serai probablement professeur dans une (correct form: un) collège privé, professeur de français ou de mathématiques.",
+     "J'espère ici à Austin, mais je voudrais voyager beaucoup en Europe et en Amérique du Sud et en Afrique.",
+     "Je crois que oui, je serai satisfaite."
+    ],
+    "Laila": [
+     "Dans 5 ans, je crois que je serai mariée avec un ou deux enfants",
+     "Une femme d'affaires.",
+     "soit en Europe, soit aux Etats-Unis.",
+     "Oui, oui, je serai très satisfaite."
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "“Dans 5 ans, où seras-tu?”",
+     "prompt": "Et vous? Imaginez votre situation idéale. Dans 5 ans, où serez-vous? Où habiterez-vous? Serez-vous satisfait(e) de votre vie?",
+     "cues": "Le futur: dans 5 ans, je serai…, j'habiterai…, je travaillerai…, j'aurai…"
+    },
+    {
+     "quote": "Comparez ce que Laila, Blake et Karen disent sur leur avenir. Dans 5 ans, où seront-ils et que feront-ils?",
+     "prompt": "Comparez ce que Laila, Blake et Karen disent sur leur avenir. Dans 5 ans, où seront-ils et que feront-ils? Qui a des projets similaires aux vôtres (to yours)? Qui a les projets les plus différents? Expliquez. Écrivez un paragraphe de 8 phrases.",
+     "cues": "Dans 5 ans, Laila sera mariée…, Blake sera enseignant au Mexique…, Karen sera professeur… Comme Karen, je…"
+    }
+   ],
+   "ask": [
+    [
+     "Est-ce que vous serez marié?",
+     "Blake",
+     "Et vous? Dans 5 ans, est-ce que vous serez marié(e)? Aurez-vous des enfants?"
+    ]
+   ]
+  },
+  {
+   "objective": "x13-int-si",
+   "form": "interviews",
+   "id": "int-si",
+   "interviews": "si",
+   "title": "Interviews: Si…",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_13.pdf",
+     "page": 2,
+     "quote": "Regardez les vidéos et décidez si les phrases sont vraies ou fausses. Corrigez les phrases si nécessaire."
+    }
+   ],
+   "instructions": "In class, students watch the « Si… » interviews and decide whether the worksheet's sentences about each speaker are true or false, correcting the false ones. The videos are not in the app: read the transcripts instead (the note before this activity). For each sentence choose vrai or faux, then read the correction. Then answer the questions yourself, with si + imparfait → conditionnel (or si + présent → futur).",
+   "discuss": [
+    {
+     "quote": "S’il gagne à la loterie, il fera un don.",
+     "prompt": "Franck: S’il gagne à la loterie, il fera un don.",
+     "choices": [
+      "vrai",
+      "faux"
+     ],
+     "answers": [
+      "vrai"
+     ],
+     "grading": "choice",
+     "says": [
+      "Franck",
+      "je ferai sûrement un don à ma charité"
+     ],
+     "reference": "Vrai: « je ferai sûrement un don à ma charité … favorite »."
+    },
+    {
+     "quote": "S’il était un animal, il serait un cheval parce que les chevaux sont rapides.",
+     "prompt": "Franck: S’il était un animal, il serait un cheval parce que les chevaux sont rapides.",
+     "choices": [
+      "vrai",
+      "faux"
+     ],
+     "answers": [
+      "faux"
+     ],
+     "grading": "choice",
+     "says": [
+      "Franck",
+      "Je serais sûrement un jaguar."
+     ],
+     "reference": "Faux: s’il était un animal, il serait un jaguar, parce que c’est un félin très rapide."
+    },
+    {
+     "quote": "S’il avait le temps, il voyagerait en France, en Afrique du Sud, et au Brésil.",
+     "prompt": "Franck: S’il avait le temps, il voyagerait en France, en Afrique du Sud, et au Brésil.",
+     "choices": [
+      "vrai",
+      "faux"
+     ],
+     "answers": [
+      "vrai"
+     ],
+     "grading": "choice",
+     "says": [
+      "Franck",
+      "peut-être aussi en Afrique du Sud voir mes soeurs et un petit tour au Brésil"
+     ],
+     "reference": "Vrai: il irait en France voir ses parents, en Afrique du Sud voir ses soeurs et au Brésil voir des anciens amis."
+    },
+    {
+     "quote": "S’il rencontrait une autre femme, Franck ne tromperait pas sa femme.",
+     "prompt": "Franck: S’il rencontrait une autre femme, Franck ne tromperait pas sa femme.",
+     "choices": [
+      "vrai",
+      "faux"
+     ],
+     "answers": [
+      "vrai"
+     ],
+     "grading": "choice",
+     "says": [
+      "Franck",
+      "je ne tromperais jamais ma femme."
+     ],
+     "reference": "Vrai: « je ne tromperais jamais ma femme »."
+    },
+    {
+     "quote": "Si elle gagne à la loterie, elle donnera de l’argent à sa famille.",
+     "prompt": "Virginie: Si elle gagne à la loterie, elle donnera de l’argent à sa famille.",
+     "choices": [
+      "vrai",
+      "faux"
+     ],
+     "answers": [
+      "vrai"
+     ],
+     "grading": "choice",
+     "says": [
+      "Virginie",
+      "je donnerai de l'argent à ma famille."
+     ],
+     "reference": "Vrai: elle achètera aussi une grande maison et fera le tour du monde."
+    },
+    {
+     "quote": "Si elle était un animal, elle serait une lionne parce qu’elle est agressive.",
+     "prompt": "Virginie: Si elle était un animal, elle serait une lionne parce qu’elle est agressive.",
+     "choices": [
+      "vrai",
+      "faux"
+     ],
+     "answers": [
+      "faux"
+     ],
+     "grading": "choice",
+     "says": [
+      "Virginie",
+      "c'est un animal qui est très très fort, qui aime ses petits lionceaux"
+     ],
+     "reference": "Faux: elle serait une lionne parce que c’est un animal très fort, qui aime ses petits, et parce qu’elle adore l’Afrique."
+    },
+    {
+     "quote": "Si elle rencontrait un autre homme, elle tromperait son mari.",
+     "prompt": "Virginie: Si elle rencontrait un autre homme, elle tromperait son mari.",
+     "choices": [
+      "vrai",
+      "faux"
+     ],
+     "answers": [
+      "faux"
+     ],
+     "grading": "choice",
+     "says": [
+      "Virginie",
+      "je ne tromperais pas mon mari"
+     ],
+     "reference": "Faux: elle ne tromperait pas son mari; elle est très heureuse avec lui."
+    },
+    {
+     "quote": "Elle serait très fâchée si son mari la trompait.",
+     "prompt": "Virginie: Elle serait très fâchée si son mari la trompait.",
+     "choices": [
+      "vrai",
+      "faux"
+     ],
+     "answers": [
+      "vrai"
+     ],
+     "grading": "choice",
+     "says": [
+      "Virginie",
+      "Ah oui, très fâchée"
+     ],
+     "reference": "Vrai: « très très très fâchée! »"
+    },
+    {
+     "quote": "S’il gagne à la loterie, il mettra tout son argent dans une caisse d’épargne.",
+     "prompt": "Jean-Charles: S’il gagne à la loterie, il mettra tout son argent dans une caisse d’épargne.",
+     "choices": [
+      "vrai",
+      "faux"
+     ],
+     "answers": [
+      "faux"
+     ],
+     "grading": "choice",
+     "says": [
+      "J-C",
+      "j'économiserai la moitié pour la retraite"
+     ],
+     "reference": "Faux: il économisera la moitié pour la retraite et avec l’autre moitié, il achètera une maison dans le Sud de la France."
+    },
+    {
+     "quote": "S’il était un animal, il serait un chien parce qu’il est fidèle.",
+     "prompt": "Jean-Charles: S’il était un animal, il serait un chien parce qu’il est fidèle.",
+     "choices": [
+      "vrai",
+      "faux"
+     ],
+     "answers": [
+      "vrai"
+     ],
+     "grading": "choice",
+     "says": [
+      "J-C",
+      "Je serais certainement un chien, euh, parce que je suis fidèle"
+     ],
+     "reference": "Vrai: fidèle, et toujours de bonne humeur."
+    },
+    {
+     "quote": "S’il avait beaucoup d’argent, il passerait les vacances en Polynésie Française.",
+     "prompt": "Jean-Charles: S’il avait beaucoup d’argent, il passerait les vacances en Polynésie Française.",
+     "choices": [
+      "vrai",
+      "faux"
+     ],
+     "answers": [
+      "vrai"
+     ],
+     "grading": "choice",
+     "says": [
+      "J-C",
+      "je passerais les vacances en Polynésie française"
+     ],
+     "reference": "Vrai: « je passerais les vacances en Polynésie française »."
+    },
+    {
+     "quote": "Il ne tromperait pas sa femme s’il rencontrait une autre femme.",
+     "prompt": "Jean-Charles: Il ne tromperait pas sa femme s’il rencontrait une autre femme.",
+     "choices": [
+      "vrai",
+      "faux"
+     ],
+     "answers": [
+      "faux"
+     ],
+     "grading": "choice",
+     "says": [
+      "J-C",
+      "Mais oui, bien sûr."
+     ],
+     "reference": "Faux: il dit (en riant) qu’il tromperait sa femme, « parce que je suis français »."
+    },
+    {
+     "quote": "Si elle gagne à la loterie, elle fera le tour du monde.",
+     "prompt": "Stéphanie: Si elle gagne à la loterie, elle fera le tour du monde.",
+     "choices": [
+      "vrai",
+      "faux"
+     ],
+     "answers": [
+      "faux"
+     ],
+     "grading": "choice",
+     "says": [
+      "Stéphanie",
+      "j'aimerais inviter des membres de ma famille pour un voyage"
+     ],
+     "reference": "Faux: elle voyagera et elle invitera des membres de sa famille pour un voyage, à Austin ou en France."
+    },
+    {
+     "quote": "Si elle était un animal, elle serait un oiseau parce qu’un oiseau est libre.",
+     "prompt": "Stéphanie: Si elle était un animal, elle serait un oiseau parce qu’un oiseau est libre.",
+     "choices": [
+      "vrai",
+      "faux"
+     ],
+     "answers": [
+      "vrai"
+     ],
+     "grading": "choice",
+     "says": [
+      "Stéphanie",
+      "Je serais un oiseau, parce que, euh, un oiseau c'est libre"
+     ],
+     "reference": "Vrai: « un oiseau c’est libre »."
+    },
+    {
+     "quote": "Si elle rencontrait un autre homme, elle tromperait son mari.",
+     "prompt": "Stéphanie: Si elle rencontrait un autre homme, elle tromperait son mari.",
+     "choices": [
+      "vrai",
+      "faux"
+     ],
+     "answers": [
+      "faux"
+     ],
+     "grading": "choice",
+     "says": [
+      "Stéphanie",
+      "Euh, non, non, non, parce que je, je pense que la fidelité c'est, c'est important"
+     ],
+     "reference": "Faux: elle ne tromperait pas son mari; la fidélité, c’est important pour elle."
+    },
+    {
+     "quote": "Si son mari la trompait, Stéphanie comprendrait.",
+     "prompt": "Stéphanie: Si son mari la trompait, Stéphanie comprendrait.",
+     "choices": [
+      "vrai",
+      "faux"
+     ],
+     "answers": [
+      "faux"
+     ],
+     "grading": "choice",
+     "says": [
+      "Stéphanie",
+      "qu'il ferait ses valises très, très vite."
+     ],
+     "reference": "Faux: elle serait fâchée et il ferait ses valises très, très vite."
+    }
+   ],
+   "ask": [
+    [
+     "Si vous gagnez à la loterie, qu'est-ce que vous ferez avec cet argent?",
+     "Virginie"
+    ],
+    [
+     "Si vous étiez un animal, quel animal seriez-vous et pourquoi?",
+     "Stéphanie"
+    ],
+    [
+     "si vous aviez beaucoup d'argent, où iriez-vous en vacances?",
+     "J-C",
+     "Et vous? Si vous aviez beaucoup d'argent, où iriez-vous en vacances?"
+    ]
+   ]
+  },
+  {
+   "objective": "x13-prep",
+   "form": "prep",
+   "title": "Préparation du vocabulaire",
+   "worksheet": [
+    {
+     "file": "files/vocprep_13.pdf",
+     "page": 1,
+     "quote": "écrivez les mots pendant qu’on les prononce."
+    }
+   ],
+   "instructions": "Steps A-C of the publisher's vocabulary preparation, with the chapter's list recordings. For each list: listen to each word, repeat it aloud until you can say it accurately, then play the list again and write the words as they are spoken. Check what you wrote against the list. Step D (French for the English) is practised in the chapter's vocabulary sets; steps E-F (associations and « chassez l'intrus » made for class) are not part of the app."
+  }
  ]
 }

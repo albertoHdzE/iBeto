@@ -110,7 +110,7 @@ test('chapters start with vocabulary and end with the chapter quiz; first, middl
 
 test('every recording the pack names is shipped in assets/audio with its size', () => {
   const rows = fr.all('SELECT file, bytes FROM audio');
-  expect(rows.length).toBe(141); // build 4: 136; + phonetics 062, 067, 075, 079, 083
+  expect(rows.length).toBe(236); // build 4: 136; + phonetics 062, 067, 075, 079, 083; + 95 list recordings (substitutes)
   for (const r of rows) {
     expect(fs.statSync(path.join(ASSETS, 'audio', r.file)).size).toBe(r.bytes);
   }

@@ -954,34 +954,55 @@ class Course(LessonPath):
         speaker's transcript (`rows`, each checked in it); the worksheet's own questions (`discuss`, checked in
         the worksheet); and interview questions put to the learner (`ask`: [question, speaker], the speaker's
         answer as the model; an optional third element is the prompt, when the question is not to be put as
-        it stands)."""
+        it stands). A worksheet without a table (true/false statements) has keyed `discuss` items instead
+        (`choices`, `answers`), each with the line of the speaker's that decides it (`says`: [speaker, line],
+        checked in his or her answers); every speaker is in `rows` or in a `says`. Publisher exception: `relabel` names a page's line whose speaker label was swapped with the
+        next line's (in the transcript and its translation); the labels are swapped back and the fix credited."""
         pages = interview_pages(self.raw, n, s["interviews"])
         if not pages:
             raise ValueError(f"{where}: no interview pages for {s['interviews']!r}")
-        if set(s["rows"]) != {label for label, _ in pages}:
-            raise ValueError(f"{where}: rows for {sorted(s['rows'])}, pages of {[label for label, _ in pages]}")
+        labels, rows = {label for label, _ in pages}, s.get("rows", {})
+        if (covered := set(rows) | {d["says"][0] for d in s.get("discuss", []) if "says" in d}) != labels:
+            raise ValueError(f"{where}: speakers {sorted(covered)}, pages of {sorted(labels)}")
+        if stray := {f["page"] for f in s.get("relabel", [])} - labels:
+            raise ValueError(f"{where}: relabel for pages it does not have: {sorted(stray)}")
         sheets = [w["file"] for w in s["worksheet"]]
-        for cols in s["table"].values():
+        if bool(rows) != ("table" in s):
+            raise ValueError(f"{where}: `rows` and `table` go together")
+        for cols in s.get("table", {}).values():
             if bad := [c for c in cols.split(" · ") if not any(_squash(c).replace("-", "") in self.whole(f) for f in sheets)]:
                 raise ValueError(f"{where}: table columns not in the worksheets: {bad}")
         sections, items, said = [], [], {}
+        own = lambda label: _squash(" ".join(x for w, x in said[label] if w))
         for label, rel in pages:
             t = interview(self.raw / rel)
+            for fix in (f for f in s.get("relabel", []) if f["page"] == label):
+                k = next((k for k, (_, x) in enumerate(t["fr"][:-1]) if _squash(x) == _squash(fix["line"])), None)
+                if k is None or t["fr"][k][0] == t["fr"][k + 1][0]:
+                    raise ValueError(f"{where}: {label} has no line {fix['line']!r} before another speaker's")
+                swapped = (t["fr"][k][0], t["fr"][k + 1][0])
+                for lines in (t["fr"], t["en"]):
+                    if len(lines) > k + 1 and (lines[k][0], lines[k + 1][0]) == swapped:
+                        lines[k], lines[k + 1] = (swapped[1], lines[k][1]), (swapped[0], lines[k + 1][1])
+                self.adaptations.append(("fi-site", f"ch{n:02} “{s['title']}”, {label}: {fix['note']}"))
             said[label] = t["fr"]
             line = lambda w, x: f"{w}: {x}" if w else f"Interviewer: {x}"
             sections.append((label, "\n".join(line(w, x) for w, x in t["fr"])))
             if t["en"]:
                 sections.append((f"{label} (English translation)", "\n".join(line(w, x) for w, x in t["en"])))
-            own = _squash(" ".join(x for w, x in t["fr"] if w))
-            if bad := [q for q in s["rows"][label] if _squash(q) not in own]:
+            if label not in rows:
+                continue
+            if bad := [q for q in rows[label] if _squash(q) not in own(label)]:
                 raise ValueError(f"{where}: not in {label}'s answers: {bad}")
             cols = s["table"]["fr" if "-les-fran" in rel else "usa"]
-            items.append({"prompt": f"{label}: {cols}", "reference": " … ".join(f"« {q} »" for q in s["rows"][label]),
+            items.append({"prompt": f"{label}: {cols}", "reference": " … ".join(f"« {q} »" for q in rows[label]),
                           "cues": f"Compare your answers with what {label} says."})
         for d in s.get("discuss", []):
             if not any(_squash(d["quote"]).replace("-", "") in self.whole(f) for f in sheets):
                 raise ValueError(f"{where}: not in the worksheets: {d['quote'][:80]!r}")
-            items.append({"prompt": d["prompt"], "reference": d.get("reference"), "cues": d["cues"]})
+            if "says" in d and _squash(d["says"][1]) not in own(d["says"][0]):
+                raise ValueError(f"{where}: not in {d['says'][0]}'s answers: {d['says'][1]!r}")
+            items.append({k: d[k] for k in ("prompt", "reference", "cues", "grading", "choices", "answers") if k in d})
         for question, label, *prompt in s.get("ask", []):
             lines = said[label]
             at = next((k for k, (w, x) in enumerate(lines) if not w and _squash(question) in _squash(x)), None)

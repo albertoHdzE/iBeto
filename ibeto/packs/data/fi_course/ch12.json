@@ -1255,5 +1255,342 @@
     }
    ]
   }
+ ],
+ "substitutes": [
+  {
+   "objective": "x12-int-depuis-quand",
+   "form": "interviews",
+   "id": "int-depuis-quand",
+   "interviews": "depuis-quand",
+   "title": "Interviews: Depuis quand?",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_12.pdf",
+     "page": 2,
+     "quote": "Depuis combien de temps est-ce qu’ils étudient l’anglais?"
+    },
+    {
+     "file": "files/vid_int_usa_12.pdf",
+     "page": 1,
+     "quote": "Depuis combien de temps est-ce qu’ils étudient le français?"
+    }
+   ],
+   "instructions": "In class, students watch the « Depuis quand? » interviews and fill in the worksheet's table. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French since when he or she has lived in Austin, how long he or she has studied English (the French speakers) or French (the students), and (the French speakers) when he or she left the lycée. Compare with what the speaker says. Then answer the questions yourself, with depuis, il y a or pendant.",
+   "table": {
+    "fr": "Depuis quand est-ce qu’ils habitent à Austin? · Depuis combien de temps est-ce qu’ils étudient l’anglais? · Quand est-ce qu’ils ont quitté le lycée?",
+    "usa": "Depuis quand est-ce qu’ils habitent à Austin? · Depuis combien de temps est-ce qu’ils étudient le français?"
+   },
+   "rows": {
+    "Franck": [
+     "Depuis mille neuf cent quatre-vingt-sept (1987), donc seize ans ... ça fait seize ans.",
+     "à l'âge normal ... c'est-à-dire vingt-deux ans."
+    ],
+    "J-C": [
+     "J'habite à Austin depuis le mois de septembre mille neuf cent quatre-vingt-sept (1987).",
+     "J'ai quitté le lycée au mois de juin mille neuf cent quatre-vingt-six (1986)."
+    ],
+    "Stéphanie": [
+     "J'habite à Austin depuis sep ans.",
+     "j'ai étudié l'anglais pendant ... une dizaine d'années."
+    ],
+    "Virginie": [
+     "Je suis arrivée à Austin il y a un an.",
+     "Oh, il y a longtemps. Dix-sept ans, dix-sept ans."
+    ],
+    "Blake": [
+     "J'habite à Austin depuis 1999.",
+     "J'étudie le français depuis 2 ans."
+    ],
+    "Karen": [
+     "Depuis 1998.",
+     "J'avais 10 ans, 11 ans."
+    ],
+    "Laila": [
+     "Seulement depuis l'année 2000.",
+     "Depuis 2 ans.",
+     "J'étudie le français depuis l'âge de 5 ans."
+    ]
+   },
+   "ask": [
+    [
+     "Depuis quand est-ce que vous habitez à Austin?",
+     "J-C",
+     "Et vous? Depuis quand est-ce que vous habitez dans votre ville?"
+    ],
+    [
+     "Depuis combien de temps est-ce que vous étudiez le français?",
+     "Blake"
+    ],
+    [
+     "Quand est-ce que vous avez quitté le lycée?",
+     "J-C"
+    ]
+   ]
+  },
+  {
+   "objective": "x12-int-le-metier-pour-vous",
+   "form": "interviews",
+   "id": "int-le-metier-pour-vous",
+   "interviews": "le-metier-pour-vous",
+   "title": "Interviews: Le métier pour vous",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_12.pdf",
+     "page": 3,
+     "quote": "Est-ce que vous êtes d’accord avec eux? Pourquoi ou pourquoi pas?"
+    },
+    {
+     "file": "files/vid_int_usa_12.pdf",
+     "page": 2,
+     "quote": "Quelle personne vous ressemble le plus et pourquoi?"
+    }
+   ],
+   "instructions": "In class, students watch the « Le métier pour vous » interviews and fill in the worksheet's table. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French the job that suits his or her personality best and least, why, and how the two jobs compare. Compare with what the speaker says. Then answer the questions yourself.",
+   "table": {
+    "fr": "Le métier le plus convenable pour votre personnalité? Pourquoi? · Le métier le moins convenable pour votre personnalité? Pourquoi? · Les aspects différents de ces deux métiers?",
+    "usa": "Le métier le plus convenable pour votre personnalité? Pourquoi? · Le métier le moins convenable pour votre personnalité? Pourquoi? · Les aspects différents de ces deux métiers?"
+   },
+   "rows": {
+    "Franck": [
+     "celui qui paie beaucoup.",
+     "Ben la même chose ... celui qui paie le moins."
+    ],
+    "J-C": [
+     "avoir des personnes qui travaillent pour vous et rester dans un ... rester dans une voie assez technique.",
+     "ce serait sûrement travailler dans les ventes, travailler avec les gens et vendre des produits, ce n'est pas du tout mon genre."
+    ],
+    "Stéphanie": [
+     "Le métier qui me convient le mieux, c'est professeur.",
+     "j'ai une liberté pour ... pour ... organiser mes activités avec la classe.",
+     "Le métier qui me convient le moins bien, c'est chirurgien.",
+     "on n'a pas droit à l'erreur.",
+     "être professeur, c'est un travail moins stressant que ... qu'être chirurgien."
+    ],
+    "Virginie": [
+     "Le métier le plus convenable pour moi sera le métier de professeur parce que j'adore le contact avec mes étudiants.",
+     "Le métier de caissière.",
+     "Le métier de professeur, il y a beaucoup de congés, c'est une atmosphère agréable. Le métier de caissière, (il) y a pas tellement de congés et les conditions de travail ne sont pas très bonnes."
+    ],
+    "Blake": [
+     "je crois qu'un enseignant, parce que j'aime bien travailler avec les jeunes",
+     "parce que je déteste les affaires.",
+     "le cadre travaille avec beaucoup de stress.",
+     "Mais le cadre n'a pas beaucoup de congés."
+    ],
+    "Karen": [
+     "Le métier le plus convenable pour moi, je crois que c'est professeur.",
+     "J'aime enseigner des choses.",
+     "Informaticienne.",
+     "L'informaticien reçoit plus d'argent que professeur, qu'un professeur."
+    ],
+    "Laila": [
+     "Je veux faire quelque chose où je peux voyager",
+     "je crois qu'un professeur est très honorable",
+     "mais ça ne paie pas beaucoup, surtout aux Etats-Unis.",
+     "Quelque chose qui est très répétitif, chaque jour de neuf heures à cinq heures, chaque jour, qui est très ennuyeux."
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "Est-ce que vous êtes d’accord avec eux? Pourquoi ou pourquoi pas?",
+     "prompt": "Et vous? Est-ce que Franck, Virginie, Jean-Charles et Stéphanie donnent de bonnes réponses? Est-ce que vous êtes d’accord avec eux? Pourquoi ou pourquoi pas?",
+     "cues": "Je suis d'accord avec Stéphanie: être professeur, c'est moins stressant que… Je ne suis pas d'accord avec Franck parce que…"
+    },
+    {
+     "quote": "Quelles professions est-ce qu’ils préfèrent? Quelles professions est-ce qu’ils n’aiment pas? Quelle personne vous ressemble le plus et pourquoi? Quelle personne vous ressemble le moins et pourquoi? Écrivez un paragraphe de 8 phrases.",
+     "prompt": "Comparez les préférences de Laila, Blake et Karen. Quelles professions est-ce qu’ils préfèrent? Quelles professions est-ce qu’ils n’aiment pas? Quelle personne vous ressemble le plus et pourquoi? Quelle personne vous ressemble le moins et pourquoi? Écrivez un paragraphe de 8 phrases.",
+     "cues": "Blake et Karen préfèrent… Karen n'aime pas… Blake me ressemble le plus parce que…"
+    }
+   ],
+   "ask": [
+    [
+     "Quel est le métier le plus convenable pour votre personnalité et pourquoi?",
+     "Virginie"
+    ]
+   ]
+  },
+  {
+   "objective": "x12-int-les-metiers",
+   "form": "interviews",
+   "id": "int-les-metiers",
+   "interviews": "les-metiers",
+   "title": "Interviews: Les métiers",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_12.pdf",
+     "page": 1,
+     "quote": "Les métiers pour une personne qui aime le contact avec le public?"
+    },
+    {
+     "file": "files/vid_int_usa_12.pdf",
+     "page": 1,
+     "quote": "selon Laila? selon Blake? selon Karen?"
+    }
+   ],
+   "instructions": "In class, students watch the « Les métiers » interviews and fill in the worksheet's table. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French the jobs he or she names: jobs that pay well, that require a degree, that are dangerous, for a creative person, for a person who likes contact with the public. Compare with what the speaker says. Then answer the questions yourself.",
+   "table": {
+    "fr": "Les métiers qui paient bien? · Les métiers qui exigent un diplôme? · Les métiers qui sont dangereux? · Les métiers pour une personne créative? · Les métiers pour une personne qui aime le contact avec le public?",
+    "usa": "Les métiers qui paient bien? · Les métiers qui exigent un diplôme? · Les métiers qui sont dangereux? · Les métiers pour une personne créative? · Les métiers pour une personne qui aime le contact avec le public?"
+   },
+   "relabel": [
+    {
+     "page": "Stéphanie",
+     "line": "Quels sont les métiers qui paient bien?",
+     "note": "publisher exception: the transcript (and its translation) labels the first question as Stéphanie's and her answer as the interviewer's; the two labels are swapped back"
+    }
+   ],
+   "rows": {
+    "Franck": [
+     "Généralement, les professions libérales ...",
+     "Comme un médecin ou un avocat ou notaire.",
+     "le médecin, ingénieur, avocat, notaire ...",
+     "policier, pompier par exemple.",
+     "On peut être chanteur, on peut être peintre, on peut être sculpteur, professeur même.",
+     "Ah, politicien, sans aucun doute."
+    ],
+    "J-C": [
+     "Les métiers qui paient bien ici, c'est avocat, docteur",
+     "métier comme architecte, métier comme avocat, ou métier comme ingénieur.",
+     "Les métiers dangereux, surtout pompier, euh, policier.",
+     "il faut travailler dans le marketing, ou dans les ventes ou dans le design.",
+     "travailler dans les ventes, être vendeur."
+    ],
+    "Stéphanie": [
+     "tous les métiers qui sont liés aux ordinateurs, aux sciences; les ingénieurs euh ... sont bien payés; la médecine, les avocats.",
+     "Pour être professeur ou instituteur, il faut un diplôme",
+     "faire de l'alpinisme, c'est dangereux. Être coureur automobile, c'est dangereux.",
+     "Écrivain, hmm acteur",
+     "être comédien, euh ... ou être professeur!"
+    ],
+    "Virginie": [
+     "Les médecins, les avocats, les ingénieurs, les PDG de compagnie, les cadres.",
+     "Un médecin a besoin d'un diplôme, un avocat a besoin d'un diplôme, un ingénieur aussi.",
+     "Le métier de pompier, de militaire et de policier.",
+     "Le métier d'artiste, de chanteur, de peintre.",
+     "je dirais le métier de professeur."
+    ],
+    "Blake": [
+     "Le PDG (correct form: no article)",
+     "le médecin, l' avocat, et l' ingénieur. (correct form: no article)",
+     "le policier et aussi un ouvrier, et bien sûr, le militaire. (correct form: no article)",
+     "un cuisinier, un artisan, et aussi un enseignant. (correct form: no article)",
+     "Un assistant social."
+    ],
+    "Karen": [
+     "Les métiers qui paient bien sont ingénieur, informaticien ...",
+     "Tous les métiers qui paient bien exigent un diplôme.",
+     "Les métiers qui sont dangereux sont professeur, professeur dans un lycée, agent de police, chauffeur de, d'un taxi ...",
+     "Artiste, sculpteur, c'est ça,",
+     "Homme d'affaires ou ingénieur"
+    ],
+    "Laila": [
+     "Les métiers qui paient bien sont en commerce (correct form: dans le commerce)",
+     "le commerce, mais aussi professeur et un avocat (correct form: no article) aussi.",
+     "Cascadeur, oui, de faire des sports extrêmes.",
+     "je crois que la publicité",
+     "Ambassadeur pour des pays"
+    ]
+   },
+   "ask": [
+    [
+     "Quel est un bon métier pour une personne qui est créative?",
+     "Franck",
+     "Et vous? Quel est un bon métier pour une personne qui est créative? Et pour une personne qui aime le contact avec le public?"
+    ],
+    [
+     "Quels sont les métiers qui sont dangereux?",
+     "Virginie"
+    ]
+   ]
+  },
+  {
+   "objective": "x12-int-les-vacances",
+   "form": "interviews",
+   "id": "int-les-vacances",
+   "interviews": "les-vacances",
+   "title": "Interviews: Les vacances",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_12.pdf",
+     "page": 2,
+     "quote": "Qui passera les meilleures vacances, Franck, Virginie, Jean-Charles ou Stéphanie?"
+    },
+    {
+     "file": "files/vid_int_usa_12.pdf",
+     "page": 2,
+     "quote": "Qu’est-ce qu’ils feront pendant les vacances? Qui a les projets les plus intéressants?"
+    }
+   ],
+   "instructions": "In class, students watch the « Les vacances » interviews and fill in the worksheet's table. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French, in the future, what he or she will do during the holidays. Compare with what the speaker says. Then answer the questions yourself.",
+   "table": {
+    "fr": "Qu’est-ce qu’il/elle fera pendant les vacances?",
+    "usa": "Qu’est-ce qu’il/elle fera pendant les vacances?"
+   },
+   "rows": {
+    "Franck": [
+     "Pendant les vacances, je travaillerai sur ma voiture de course et je ferai de l'exercice."
+    ],
+    "J-C": [
+     "je serai en France ...",
+     "dans le Sud de la France et puis, je rendrai visite à ma famille dans le Sud de la France."
+    ],
+    "Stéphanie": [
+     "je vais aller en Californie, à San Francisco.",
+     "j'irai voir le pont ... de San Francisco. Hum, j'irai visiter la chocolaterie",
+     "Je visiterai la ville."
+    ],
+    "Virginie": [
+     "J'irai voir mes parents à Caromb en Provence, j'irai faire les magasins ..."
+    ],
+    "Blake": [
+     "Je vais aller au Mexique par bus,",
+     "je vais aller en France.",
+     "Je vais enseigner dans une école secondaire,"
+    ],
+    "Karen": [
+     "je ferai des voyages en Europe ou en Amérique du Sud ou à Hawai."
+    ],
+    "Laila": [
+     "je vais passer le temps (correct form: du temps) avec ma famille à Dallas",
+     "cet été malheureusement je dois étudier un peu"
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "Qui passera les meilleures vacances, Franck, Virginie, Jean-Charles ou Stéphanie? Pourquoi ou pourquoi pas?",
+     "prompt": "Qui passera les meilleures vacances, Franck, Virginie, Jean-Charles ou Stéphanie? Pourquoi?",
+     "cues": "Le futur: Jean-Charles passera…, il rendra visite à… Stéphanie ira à San Francisco…"
+    },
+    {
+     "quote": "Avec lequel/laquelle (which one) est-ce que vous aimeriez aller en vacances? Pourquoi? Écrivez un paragraphe de 8 phrases.",
+     "prompt": "Comparez ce que Laila, Blake et Karen disent sur les vacances. Qu’est-ce qu’ils feront pendant les vacances? Qui a les projets les plus intéressants? Avec lequel/laquelle (which one) est-ce que vous aimeriez aller en vacances? Pourquoi? Écrivez un paragraphe de 8 phrases.",
+     "cues": "Laila passera du temps avec sa famille… Blake ira au Mexique et en France… J'aimerais aller en vacances avec … parce que…"
+    }
+   ],
+   "ask": [
+    [
+     "Qu'est-ce que vous ferez pendant les vacances?",
+     "Franck"
+    ],
+    [
+     "si tu avais assez d'argent pour faire un voyage de rêve, où irais-tu?",
+     "Karen",
+     "Et vous? Si vous aviez assez d'argent pour faire un voyage de rêve, où iriez-vous?"
+    ]
+   ]
+  },
+  {
+   "objective": "x12-prep",
+   "form": "prep",
+   "title": "Préparation du vocabulaire",
+   "worksheet": [
+    {
+     "file": "files/vocprep_12.pdf",
+     "page": 1,
+     "quote": "écrivez les mots pendant qu’on les prononce."
+    }
+   ],
+   "instructions": "Steps A-C of the publisher's vocabulary preparation, with the chapter's list recordings. For each list: listen to each word, repeat it aloud until you can say it accurately, then play the list again and write the words as they are spoken. Check what you wrote against the list. Step D (French for the English) is practised in the chapter's vocabulary sets; steps E-F (associations and « chassez l'intrus » made for class) are not part of the app."
+  }
  ]
 }

@@ -546,3 +546,35 @@ with a pinned source), then B5 coverage tests.
   - `test_ledger_is_current`;
   - credits: the shipped pack is old;
   - objectives: substitutes are not built yet.
+
+## 2026-12-15 — checkpoint 13: all 67 substitutes built, packs rebuilt
+
+- **Done (67 of 67).** Chapters 08-13 added to the 32 of part 1. The new ones:
+  - ch08: interviews `chez-vous`, `les-taches-domestiques`, prep, and the 13 Interlude exercises (form
+    `exercise`, `document: files/Interlude-Review-exercises-Ch0-7.pdf`, ids `lude-NN`, adapted for one learner;
+    keyed where the exercise has one answer: Ex. 5, 8, 12A).
+  - ch09: `les-medias`, prep. ch10: `la-forme-et-la-sante`, `les-passe-temps`, `votre-look`, prep.
+  - ch11: `a-luniversite`, `au-lycee`, `les-universites` (Stéphanie only), `villes-et-langues`, prep.
+  - ch12: `depuis-quand`, `le-metier-pour-vous`, `les-metiers`, `les-vacances`, prep. ch13: `dans-5-ans`, `si`, prep.
+- **Builder additions** (`Course.interviews`), each rejecting a planted defect:
+  - keyed `discuss` items (`choices`, `answers`) with `says` (the speaker's line that decides the key, checked in
+    that speaker's answers); `table`/`rows` optional together; every speaker must be in `rows` or a `says`.
+    Used for ch13 « Si… », whose worksheet is 16 vrai/faux statements, not a table; the corrections are the
+    references, which the app shows after checking.
+  - `relabel` (publisher exception, credited): ch12 « Les métiers », Stéphanie's page labels the first question as
+    hers and her answer as the interviewer's, in the transcript and the translation; swapped back.
+- **Errata credited:** Interlude Ex. 3 prints "1 point per 'oui'" for both the odd and the even questions, so the
+  score cannot separate herbivores from carnivores; read as 'non' for the even (vegetarian) questions.
+- Planted defects (scratch run, all rejected): exercise quote on the wrong page, erratum not in the reading, altered
+  reading, relabel line absent / on a missing page / omitted, `says` not in the speaker's answers, statement not on
+  the worksheet, a speaker left out, table without rows, rows without table.
+- **Review CSV:** every substitute has `pack_id` (its activity) and `evidence` (its first item's prompt).
+- **Ledger:** interview pages and worksheets now read "pinned as a build input"; the vocabulary-in-context video
+  pages stay "for review" (their substitutes use the list recordings). 1162 rows, unchanged statuses.
+- **Rebuild:** recipe source pin updated after checking the re-pin (293+451 → 678+66 pins, no overlap, union
+  identical to 5401b5b, `verify` and `verify --review` OK). fr pack: 500 → 567 activities, 4405 → 4956 items,
+  141 → 236 recordings (31.5 → 56.1 MB): the 95 added are all list recordings. 8 pinned list recordings are not
+  bundled and no substitute cites them (001-004: chapter 00 has no vocabulary preparation; 015, 029, 040, 057 were
+  left out of their prep sources in B3). `bundled` reproduces fr and ja byte-identically.
+- **State:** pytest 156 passed, 2 skipped; Jest 3962 passed (recording count pin 141 → 236); tsc clean; ruff clean.
+- **Next:** B4 is complete. The app grew by about 25 MB of list audio; check install size on the phone.
