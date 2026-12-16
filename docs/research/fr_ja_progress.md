@@ -496,3 +496,53 @@ moved from review inputs into the build inputs, 13 Interlude exercises). Gaps st
 
 **Next:** build the 67 substitute objectives of `docs/content/fi_excluded_review.csv` (decision `substitute`, each
 with a pinned source), then B5 coverage tests.
+
+## 2026-12-15 — checkpoint 13 (part): substitutes, builder done, chapters 01-07 curated (packs not rebuilt)
+
+- **Inputs moved, not changed.** The interview video pages (transcripts), every site worksheet PDF and the list
+  recordings are now build inputs (`builds_substitute`, `site_assets` in the importer): 678 build pins, 66 review
+  pins (introduction and vocabulary-in-context video pages). The union of the two pin files is byte-identical to
+  before (same paths, same SHA-256). The recipe's `fi_inputs.json` hash must be updated at the rebuild.
+- **Builder** (`Course.substitute`, chNN.json `substitutes`, each naming its `objective` in
+  `fi_excluded_review.csv`). Forms:
+  - `interviews`: the topic's transcripts as a note (French and the English translation where the page has one),
+    then a reading activity with one item per speaker for the worksheet's table, referenced by lines of that
+    speaker's transcript. It also has the worksheet's own questions (`discuss`) and interview questions put to
+    the learner (`ask`), each with a speaker's answer as the model.
+  - `prep`: one item per list recording (listen, repeat, write), with the list as the reference.
+  - `list`: a vocabulary-in-context task played over the list recording; its keys are checked against the list's
+    forms.
+  - `exercise`: a worksheet exercise through `book_activity` with `document`. It is for the Interlude and is not
+    yet used.
+
+  Every quote is checked: worksheet quotes on their page, table columns and discuss quotes in the worksheet,
+  `rows` in that speaker's own answers, and `ask` questions in that speaker's transcript. All of these rejected a
+  planted defect.
+- **Credits fixed.** The fi-book credit claimed "288 textbook listening exercises". It now counts the 60
+  listening exercises apart from the adapted activities. fi-site credits the substitutes. The credits test pins
+  both.
+- **Done (31 of 67).** Built and checked chapter by chapter:
+  - ch01: interviews ×2, prep, and the vocabulary-in-context tasks 1-10, days and months.
+  - ch02: interviews ×2, prep, continents and countries.
+  - ch03: interviews ×4 and prep.
+  - ch04: interviews ×3, prep and colours.
+  - ch05: interviews ×3 and prep.
+  - ch06: interviews ×2 and prep.
+  - ch07: interviews ×3 and prep.
+
+  The vocprep step C quote is English in ch01-03 and French from ch04 on (« écrivez les mots pendant qu'on les
+  prononce. »).
+- **Left (36).**
+  - ch08: interviews `chez-vous` and `les-taches-domestiques`, prep, and the 13 Interlude exercises (form
+    `exercise`, `document: files/Interlude-Review-exercises-Ch0-7.pdf`, 10 pages, ids `lude-NN`).
+  - ch09-13: their interviews and prep (see the CSV).
+- **Then:**
+  1. Fill each substitute's `pack_id` and an evidence item in `fi_excluded_review.csv`.
+  2. Regenerate the ledger. Interview rows' notes still say "pinned for review", so fix that wording in
+     `fi_inventory.py`.
+  3. Rebuild with `bundled --write` and update the recipe. The list recordings add about 108 min, roughly 26 MB.
+  4. Run pytest, Jest and tsc.
+- **State:** pytest 153 passed, 3 failed, as expected until the rebuild:
+  - `test_ledger_is_current`;
+  - credits: the shipped pack is old;
+  - objectives: substitutes are not built yet.

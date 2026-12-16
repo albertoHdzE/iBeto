@@ -1186,5 +1186,330 @@
     }
    ]
   }
+ ],
+ "substitutes": [
+  {
+   "objective": "x02-int-ma-famille",
+   "form": "interviews",
+   "id": "int-ma-famille",
+   "interviews": "ma-famille",
+   "title": "Interviews: Ma famille",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_02.pdf",
+     "page": 2,
+     "quote": "Ma famille"
+    },
+    {
+     "file": "files/vid_int_usa_02.pdf",
+     "page": 2,
+     "quote": "Comparez votre famille avec la famille de Laila, Blake ou Karen."
+    }
+   ],
+   "instructions": "In class, students watch the « Ma famille » interviews and fill in the worksheet's table. The videos are not in the app: read the transcripts instead (the note before this activity; Karen answers in English). For each speaker, fill in the row in French: a big or small family, and the brothers and sisters (and for the students, the parents) with their first names, where they live and their pastimes. Compare with what the speaker says. Then describe your own family.",
+   "table": {
+    "fr": "Famille: grande ou petite? · Frères et soeurs: prénoms, résidences, passe-temps",
+    "usa": "Famille: grande ou petite? · Parents: prénoms, résidences, passe-temps · Frères et soeurs: prénoms, résidences, passe-temps"
+   },
+   "rows": {
+    "Franck": [
+     "j'ai une grande famille. J'ai trois soeurs et un frère.",
+     "Mon frère Pierre habite à San José en Californie.",
+     "Ma soeur Virginie habite à Austin au Texas.",
+     "Ma soeur Barbara habite en Afrique au Botswana.",
+     "Il aime faire de la planche à voile, du vélo et de la natation.",
+     "faire du jogging et du shopping."
+    ],
+    "J-C": [
+     "j'ai une petite famille.",
+     "J'ai un frère, une soeur et mes parents.",
+     "Elle s'appelle Valérie.",
+     "Elle habite à Houston.",
+     "Mon frère, il est policier à Houston.",
+     "Ma soeur aime beaucoup lire et écrire.",
+     "Mon frère n'a pas beaucoup de passe-temps."
+    ],
+    "Stéphanie": [
+     "je viens d'une famille nombreuse. Nous sommes cinq enfants.",
+     "nous sommes quatre filles et un garçon.",
+     "le reste de ma famille habite en Europe."
+    ],
+    "Virginie": [
+     "J'ai deux soeurs, deux frères",
+     "Il habite à Austin au Texas.",
+     "il adore jouer avec ses deux petites filles.",
+     "Il habite en Californie à Sunnyvale.",
+     "Il aime beaucoup les bicyclettes",
+     "elle habite au Botswana, en Afrique.",
+     "elle aime beaucoup l'aérobique."
+    ],
+    "Blake": [
+     "j'ai seulement un frère.",
+     "Il s'appelle Bryce.",
+     "Ma mère, Becky, est une institutrice.",
+     "Et mon père, David, est le propriétaire d'une galerie.",
+     "Mon père aime la chasse.",
+     "Et ma mère aime parler avec ses amis."
+    ],
+    "Karen": [
+     "I have a little family",
+     "I have two brothers, whose names are Christian et Alan.",
+     "My mother's name is Marilyn.",
+     "my father whose name is Jorge.",
+     "He lives in Mexico City.",
+     "He likes to make music.",
+     "Christian lives in Houston and Alan lives in Lubbock.",
+     "Christian likes to study, study, study and Alan likes video games"
+    ],
+    "Laila": [
+     "j'ai une famille normale",
+     "J'ai deux soeurs aînées. Elles s'appellent Rania et Mona.",
+     "Mon père est médecin",
+     "Mon père aime bricoler et faire du jardinage et ma mère aime cuisiner et faire des courses."
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "Comparez votre famille avec la famille de Laila, Blake ou Karen. Ecrivez un bon paragraphe pour décrire votre famille. Écrivez au moins six phrases.",
+     "prompt": "Comparez votre famille avec la famille de Laila, Blake ou Karen. Écrivez un paragraphe d'au moins six phrases pour décrire votre famille.",
+     "cues": "Six sentences or more: a big or small family; your brothers and sisters and parents (first names, ages, where they live, pastimes); at least one comparison (Comme Laila, j'ai… / Blake a un frère, mais moi…)."
+    }
+   ],
+   "ask": [
+    [
+     "Vous avez une grande famille? Décrivez votre famille.",
+     "Franck"
+    ],
+    [
+     "Quel âge a votre frère?",
+     "J-C",
+     "Et vous? Quel âge a votre frère ou votre soeur?"
+    ]
+   ]
+  },
+  {
+   "objective": "x02-int-questions-personnelles",
+   "form": "interviews",
+   "id": "int-questions-personnelles",
+   "interviews": "questions-personnelles",
+   "title": "Interviews: Questions personnelles",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_02.pdf",
+     "page": 1,
+     "quote": "Regardez les vidéos et complétez les tableaux."
+    },
+    {
+     "file": "files/vid_int_usa_02.pdf",
+     "page": 1,
+     "quote": "Regardez les vidéos et complétez les fiches suivantes."
+    }
+   ],
+   "instructions": "In class, students watch the « Questions personnelles » interviews and fill in an identity card for each speaker. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, fill in the card in French, then compare with what the speaker says. Then answer the worksheet's questions and the interviewer's questions about yourself.",
+   "table": {
+    "fr": "Age · Nationalité · Résidence actuelle · Profession · Passe-temps",
+    "usa": "Age · Nationalité · Résidence actuelle · Profession · Passe-temps"
+   },
+   "rows": {
+    "Franck": [
+     "J'ai trente-sept ans.",
+     "Je suis français.",
+     "J'habite à Austin au Texas.",
+     "Je suis chef d'entreprise",
+     "J'aime nager, faire de la bicyclette et jouer avec mes enfants."
+    ],
+    "J-C": [
+     "J'ai trente-quatre ans.",
+     "Je suis français.",
+     "J'habite à Austin au Texas.",
+     "Je suis ingénieur en chef.",
+     "j'aime bien sortir au bord du lac, me promener. J'aime bien aussi travailler sur ma voiture."
+    ],
+    "Stéphanie": [
+     "J'ai 30 ans.",
+     "Je suis française.",
+     "J'habite à Austin au Texas.",
+     "Je suis étudiante à l'université du Texas.",
+     "J'aime faire la cuisine. J'aime jardiner. J'aime aussi faire les danses de bal."
+    ],
+    "Virginie": [
+     "J'ai trente-trois ans.",
+     "Je suis française.",
+     "J'habite au Texas à Austin.",
+     "Je suis professeur d'informatique.",
+     "J'aime nager, faire du footing, j'aime beaucoup voyager et j'aime beaucoup jouer avec mon petit garçon, Sébastien."
+    ],
+    "Blake": [
+     "J'ai vingt ans.",
+     "Je suis américain.",
+     "j'habite à Austin, pas loin d'ici.",
+     "Je suis étudiant.",
+     "J'aime bien le basket et tous les sports.",
+     "je joue un peu de la guitare."
+    ],
+    "Karen": [
+     "J'ai 22 ans.",
+     "J'ai deux nationalités, américaine et aussi mexicaine.",
+     "J'habite Austin.",
+     "Je suis étudiante.",
+     "J'aime bien jouer aux échecs, j'aime lire et aussi j'aime faire du vélo."
+    ],
+    "Laila": [
+     "J'ai vingt ans.",
+     "Je suis palestinienne, ma famille est palestinienne mais je suis des Etats-Unis.",
+     "J'habite à Dallas.",
+     "Je suis étudiante en français et en publicité",
+     "J'aime jouer au football et j'aime nager et faire du patinage à glace"
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "Qui est le plus âgé (the oldest)?",
+     "prompt": "Des Français à Austin (Franck, Jean-Charles, Stéphanie, Virginie): qui est le plus âgé?",
+     "reference": "Franck: « J'ai trente-sept ans. »",
+     "cues": "Compare the four ages in the transcripts."
+    },
+    {
+     "quote": "Qui est ingénieur?",
+     "prompt": "Des Français à Austin: qui est ingénieur?",
+     "reference": "Jean-Charles: « Je suis ingénieur en chef. »",
+     "cues": "Look at each speaker's « profession »."
+    },
+    {
+     "quote": "Qui adore jouer avec les enfants?",
+     "prompt": "Des Français à Austin: qui adore jouer avec les enfants?",
+     "reference": "Franck (« jouer avec mes enfants ») and Virginie (« jouer avec mon petit garçon, Sébastien »)",
+     "cues": "Two of them say it."
+    },
+    {
+     "quote": "Qui aime danser?",
+     "prompt": "Des Français à Austin: qui aime danser?",
+     "reference": "Stéphanie: « J'aime aussi faire les danses de bal. »",
+     "cues": "Look at the pastimes."
+    },
+    {
+     "quote": "Qui aime travailler sur les voitures?",
+     "prompt": "Des Français à Austin: qui aime travailler sur les voitures?",
+     "reference": "Jean-Charles: « J'aime bien aussi travailler sur ma voiture. »",
+     "cues": "Look at the pastimes."
+    },
+    {
+     "quote": "Est-ce que vous avez les mêmes passe-temps que Laila, Blake et Karen? Est-ce que vous aimez la même sorte de musique? Qui est-ce que vous préférez? Pourquoi? Écrivez un paragraphe de 6 phrases.",
+     "prompt": "Est-ce que vous avez les mêmes passe-temps que Laila, Blake et Karen? Est-ce que vous aimez la même sorte de musique? Qui est-ce que vous préférez? Pourquoi? Écrivez un paragraphe de 6 phrases.",
+     "cues": "Six sentences: your pastimes compared with theirs (Comme Blake, j'aime… / Karen aime…, mais moi…), the music you like, and whom you prefer and why (parce que…)."
+    }
+   ],
+   "ask": [
+    [
+     "Quel âge avez-vous?",
+     "Franck"
+    ],
+    [
+     "Et quelle est votre nationalité?",
+     "Virginie"
+    ],
+    [
+     "Où habitez-vous?",
+     "Virginie"
+    ],
+    [
+     "Qu'est-ce que vous faites dans la vie?",
+     "Virginie"
+    ],
+    [
+     "Quels sont vos passe-temps favoris?",
+     "Stéphanie"
+    ]
+   ]
+  },
+  {
+   "objective": "x02-prep",
+   "form": "prep",
+   "title": "Préparation du vocabulaire",
+   "worksheet": [
+    {
+     "file": "files/vocprep_02.pdf",
+     "page": 1,
+     "quote": "Listen to the vocabulary list again and write the words as they are spoken."
+    }
+   ],
+   "instructions": "Steps A-C of the publisher's vocabulary preparation, with the chapter's list recordings. For each list: listen to each word, repeat it aloud until you can say it accurately, then play the list again and write the words as they are spoken. Check what you wrote against the list. Step D (French for the English) is practised in the chapter's vocabulary sets; steps E-F (associations and « chassez l'intrus » made for class) are not part of the app."
+  },
+  {
+   "objective": "x02-voc-les-continents",
+   "form": "list",
+   "id": "vc-les-continents",
+   "list": "020",
+   "title": "Vocabulaire en contexte: les continents",
+   "worksheet": [
+    {
+     "file": "files/vid_voc_02.pdf",
+     "page": 3,
+     "quote": "Regardez la vidéo et répétez les continents après Mme Guilloteau. Quels sont les six continents?"
+    }
+   ],
+   "instructions": "In class, students watch Mme Guilloteau name the continents. The video is not in the app; the chapter's recording of the list « continents, pays, nationalités » has the same words. Play it and repeat the continents, then name the six continents.",
+   "grading": "self",
+   "items": [
+    {
+     "prompt": "Play the recording and repeat the names of the continents after the speaker.",
+     "reference": "l'Afrique, l'Amérique du Nord, l'Amérique du Sud, l'Asie, l'Océanie, l'Europe",
+     "cues": "Did you say each name as the recording does, with its article?"
+    },
+    {
+     "prompt": "Quels sont les six continents? Write them, with the article.",
+     "reference": "l'Afrique, l'Amérique du Nord, l'Amérique du Sud, l'Asie, l'Europe, l'Océanie",
+     "cues": "Six names, each with l'."
+    }
+   ]
+  },
+  {
+   "objective": "x02-voc-les-pays",
+   "form": "list",
+   "id": "vc-les-pays",
+   "list": "020",
+   "title": "Vocabulaire en contexte: les pays",
+   "worksheet": [
+    {
+     "file": "files/vid_voc_02.pdf",
+     "page": 3,
+     "quote": "Regardez la vidéo et répétez les pays après Mme Guilloteau. Puis complétez le tableau."
+    }
+   ],
+   "instructions": "In class, students watch Mme Guilloteau name countries, then sort them by continent. The video is not in the app; the chapter's recording of the list « continents, pays, nationalités » has the same countries. Play it and repeat the countries, then complete the table with countries of the list.",
+   "grading": "self",
+   "items": [
+    {
+     "prompt": "deux pays en Amérique du Nord:",
+     "reference": "le Canada, les Etats-Unis, le Mexique",
+     "cues": "Any two of these, with the article."
+    },
+    {
+     "prompt": "un pays en Amérique du Sud:",
+     "reference": "la Guyane française",
+     "cues": "With the article."
+    },
+    {
+     "prompt": "sept pays en Europe:",
+     "reference": "l'Allemagne, l'Angleterre, la Belgique, l'Espagne, la France, l'Italie, la Suisse",
+     "cues": "With the article: le, la or l'."
+    },
+    {
+     "prompt": "quatre pays en Afrique:",
+     "reference": "l'Algérie, le Maroc, le Sénégal, la Tunisie",
+     "cues": "With the article."
+    },
+    {
+     "prompt": "trois pays en Asie:",
+     "reference": "la Chine, le Japon, le Vietnam",
+     "cues": "With the article."
+    },
+    {
+     "prompt": "un pays en Océanie:",
+     "reference": "l'Australie",
+     "cues": "With the article."
+    }
+   ]
+  }
  ]
 }

@@ -8,7 +8,11 @@ data/fi_inputs.json:
   (listening/NN), all CC BY 3.0 (page footers);
 - Tex's French Grammar (tex/<slug>), the grammar explanations each chapter links to, CC BY 3.0 (page footers);
 - the fourth-edition textbook PDF, CC BY 4.0 (title page): exercises, culture notes; used through the curated
-  per-chapter files data/fi_course/chNN.json, whose every quoted passage is checked against the PDF page.
+  per-chapter files data/fi_course/chNN.json, whose every quoted passage is checked against the PDF page;
+- for the substitutes of the video and worksheet tasks (chNN.json `substitutes`), CC BY 3.0 (page footers): the
+  interview video pages (their French transcripts and English translations), the site's worksheets (interview
+  and vocabulary-in-context worksheets, vocabulary preparation, the Interlude review exercises) and the
+  vocabulary list recordings.
 
 The curated files hold what the source does not: answer keys and accepted forms, English instructions for the
 phone, self-assessment cues and reference responses. They are iBeto's adaptation and are labelled as such.
@@ -17,10 +21,9 @@ phone, self-assessment cues and reference responses. They are iBeto's adaptation
     python -m ibeto.packs.francais_interactif pin --raw ~/ibeto-data/raw/fi     # (re)write the pins
 
 Review inputs (data/fi_review_inputs.json, same commands with --review) are the publisher's assets the build
-does not read but the coverage review cites: the video pages (interview transcripts), the video and
-vocabulary-preparation worksheets, the Interlude review exercises and the vocabulary list recordings. They are
-pinned apart so that pinning them does not change the packs. Songs and internet activities are not pinned: their
-worksheets carry third-party lyrics or point at third-party sites.
+does not read but the coverage review cites: the introduction and vocabulary-in-context video pages (YouTube
+embeds without a transcript). They are pinned apart so that pinning them does not change the packs. Songs and
+internet activities are not pinned: their worksheets carry third-party lyrics or point at third-party sites.
 """
 
 from __future__ import annotations
@@ -32,6 +35,7 @@ import json
 import re
 import sqlite3
 import subprocess
+import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
@@ -137,9 +141,9 @@ def asset_url(href: str) -> str:
 
 
 def review_path(url: str) -> str | None:
-    """Where a review input is kept under the raw directory, or None if the asset is not pinned for review: video
-    pages and the site's worksheet PDFs are; the textbook's own chapter, preface and glossary PDFs (the pinned
-    textbook), songs and internet activities are not."""
+    """Where a site asset is kept under the raw directory, or None if it is not pinned: video pages and the site's
+    worksheet PDFs are; the textbook's own chapter, preface and glossary PDFs (the pinned textbook), songs and
+    internet activities are not."""
     if m := re.search(r"/fivideo/([^/]+)/?$", url):
         return f"fivideo/{m.group(1)}.html"
     if (m := re.search(r"/sites/default/files/([^/]+\.pdf)$", url)) and not m.group(1).startswith("Fi_"):
@@ -147,16 +151,31 @@ def review_path(url: str) -> str | None:
     return None
 
 
-def review_input_urls(raw: Path) -> dict[str, str]:
-    """The review inputs (see the module docstring) and where they come from; the chapter pages must be present."""
+def builds_substitute(rel: str) -> bool:
+    """Is this site asset read by the build for the substitutes (module docstring)? The interview pages (their
+    transcripts), the worksheets and the vocabulary list recordings are; the other video pages are review inputs."""
+    return rel.startswith(("files/", "aud/voc/")) or (rel.startswith("fivideo/") and "-interviews-" in rel)
+
+
+def site_assets(raw: Path) -> dict[str, str]:
+    """The pinned site assets (video pages, worksheets, list recordings) and where they come from; the chapter
+    outline and vocabulary pages must be present."""
     urls = {}
     for n, *_ in CHAPTERS:
-        for href, _ in toc_links(raw, n):
-            if rel := review_path(asset_url(href)):
-                urls[rel] = asset_url(href)
-        for u in re.findall(r'https://media\.la\.utexas\.edu:443/fi/aud/(voc/[^"\']+\.mp3)', read_html(raw / f"voc/{n:02}.html")):
-            urls[f"aud/{u}"] = f"{MEDIA}/{u}"
-    return dict(sorted(urls.items()))
+        if (raw / f"toc/{n:02}.html").exists():
+            for href, _ in toc_links(raw, n):
+                if rel := review_path(asset_url(href)):
+                    urls[rel] = asset_url(href)
+        if (raw / f"voc/{n:02}.html").exists():
+            for u in re.findall(r'https://media\.la\.utexas\.edu:443/fi/aud/(voc/[^"\']+\.mp3)',
+                                read_html(raw / f"voc/{n:02}.html")):
+                urls[f"aud/{u}"] = f"{MEDIA}/{u}"
+    return urls
+
+
+def review_input_urls(raw: Path) -> dict[str, str]:
+    """The review inputs (see the module docstring) and where they come from."""
+    return dict(sorted((rel, url) for rel, url in site_assets(raw).items() if not builds_substitute(rel)))
 
 
 def input_urls(raw: Path) -> dict[str, str]:
@@ -186,6 +205,7 @@ def input_urls(raw: Path) -> dict[str, str]:
     for n, *_ in CHAPTERS:  # recordings the page should link but does not (curated audio fixes)
         for fix in curated(n).get("phonetics", {}).get("audio", []):
             urls[f"aud/pho/{fix['use']}.mp3"] = f"{MEDIA}/pho/{fix['use']}.mp3"
+    urls |= {rel: url for rel, url in site_assets(raw).items() if builds_substitute(rel)}
     return dict(sorted(urls.items()))
 
 
@@ -687,6 +707,49 @@ def listening(raw: Path, chapter: int) -> list[tuple[str, str]]:
     return out
 
 
+def _transcript(block: str) -> list[tuple[str, str]]:
+    """(who, line) pairs of one transcript view: who is "" for the interviewer (span "ti") and the speaker's name
+    for their lines (span "ts", written "Name: line"). Some pages leave spans unclosed, so a line runs to the next
+    span; empty spans are dropped."""
+    parts = re.split(r'<span class="(ti|ts)">', block)
+    out = []
+    for cls, s in zip(parts[1::2], parts[2::2]):
+        s = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s))).strip()
+        if not s:
+            continue
+        m = re.match(r"([^:]{1,30}):\s*(.*)", s) if cls == "ts" else None
+        out.append((m.group(1).strip(), m.group(2)) if m else ("", s) if cls == "ti" else ("?", s))
+    return out
+
+
+def interview_pages(raw: Path, n: int, topic: str) -> list[tuple[str, str]]:
+    """The chapter's interview video pages on one topic, in the outline's order: (speaker label, path under raw).
+    `topic` is the slug the pages end with, unaccented ("je-me-presente")."""
+    out = []
+    for href, label in toc_links(raw, n):
+        url = asset_url(href)
+        rel = review_path(url)
+        slug = _unaccent(urllib.parse.unquote(url.rstrip("/").rsplit("/", 1)[1]))
+        if rel and "-interviews-" in slug and slug.endswith(f"-{topic}"):
+            out.append((label, rel))
+    return out
+
+
+def interview(path: Path) -> dict[str, list[tuple[str, str]]]:
+    """An interview video page's transcript, French ("fr") and the English translation ("en", empty on some
+    pages), as (who, line) pairs (see _transcript)."""
+    page = read_html(path)
+    out = {}
+    for key, view in (("fr", "transcript_view"), ("en", "translation_view")):
+        blocks = re.findall(rf'<div class="{view}"><p class="trans">(.*?)</p>\s*</div>', page, re.DOTALL)
+        if len(blocks) != 1:
+            raise ValueError(f"{path.name}: {len(blocks)} {view} blocks")
+        out[key] = _transcript(blocks[0])
+    if not out["fr"] or {w for w, _ in out["fr"]} - {""} == set():
+        raise ValueError(f"{path.name}: no speaker lines in the French transcript")
+    return out
+
+
 # --- textbook ----------------------------------------------------------------------------------------------
 
 def in_textbook(pdf: Path, page: int, quote: str, cache: dict) -> bool:
@@ -763,6 +826,7 @@ class Course(LessonPath):
         self.raw, self.audio_dir = raw, audio_dir
         self.pdf = raw / "FrancaisInteractif-textbook.pdf"
         self.pages: dict = {}
+        self.docs: dict[str, dict] = {}  # page caches of the site's PDFs (worksheets)
         self.problems: list[str] = []
         self.adaptations: list[tuple[str, str]] = []  # (source, what iBeto changed): corrections, for the credits
         self.tv_sets: dict[str, list[str]] = {"fi-tv": [], "fi-tv-by3": []}
@@ -797,39 +861,143 @@ class Course(LessonPath):
         self.adaptations.append((self.tv_source(test), f"ch{n:02} “{test['title']}”: {fix['note']}"))
         return fix["use"]
 
-    def quoted(self, page: int, quote: str, where: str) -> None:
-        if not in_textbook(self.pdf, page, quote, self.pages):
-            raise ValueError(f"{where}: not on textbook page {page}: {quote[:80]!r}")
+    def quoted(self, page: int, quote: str, where: str, document: str | None = None) -> None:
+        """`quote` is on that page of the textbook or of `document` (a pinned site PDF, path under raw)."""
+        pdf, cache = (self.raw / document, self.docs.setdefault(document, {})) if document else (self.pdf, self.pages)
+        if not in_textbook(pdf, page, quote, cache):
+            raise ValueError(f"{where}: not on {document or 'textbook'} page {page}: {quote[:80]!r}")
+
+    def whole(self, document: str) -> str:
+        """A pinned site PDF's whole text, squashed, hyphens dropped (for quotes whose page does not matter)."""
+        cache = self.docs.setdefault(document, {})
+        if "all" not in cache:
+            cache["all"] = _squash(subprocess.run(["pdftotext", "-raw", str(self.raw / document), "-"],
+                                                  capture_output=True, text=True, check=True).stdout).replace("-", "")
+        return cache["all"]
 
     def book_activity(self, n: int, unit: str, a: dict) -> None:
-        """A textbook exercise or culture note adapted for one learner (chNN.json `activities`).
+        """A textbook exercise or culture note adapted for one learner (chNN.json `activities`), or an exercise of
+        a site worksheet (`document`, a pinned PDF: chNN.json `substitutes` of form "exercise").
 
         `quote` (the exercise's instruction or the note's heading) is checked on `page`. `reading` is the text
         the learner reads first, a string or a list of paragraphs, each checked on `page` or on one of
         `reading_pages`; it becomes a note before the activity. `errata` are [as printed, corrected] pairs: the
         reading is checked as printed, shown corrected, and each correction is credited."""
-        where = f"ch{n:02} {a['id']}"
-        self.quoted(a["page"], a["quote"], where)
+        where, doc = f"ch{n:02} {a['id']}", a.get("document")
+        source, name = ("fi-site", f"{FI}/sites/default/files/{doc.rsplit('/', 1)[1]}") if doc else ("fi-book", "textbook")
+        self.quoted(a["page"], a["quote"], where, doc)
         if a.get("reading"):
             paras = [a["reading"]] if isinstance(a["reading"], str) else a["reading"]
             pages = a.get("reading_pages", [a["page"]])
             for p in paras:
-                if not any(in_textbook(self.pdf, pg, p, self.pages) for pg in pages):
-                    raise ValueError(f"{where} reading: not on textbook pages {pages}: {p[:80]!r}")
+                if not any(in_textbook(self.raw / doc if doc else self.pdf, pg, p,
+                                       self.docs.setdefault(doc, {}) if doc else self.pages) for pg in pages):
+                    raise ValueError(f"{where} reading: not on {name} pages {pages}: {p[:80]!r}")
             text = "\n\n".join(paras)
             for printed, fixed in a.get("errata", []):
                 if printed not in text:
                     raise ValueError(f"{where}: erratum {printed!r} is not in the reading")
                 text = text.replace(printed, fixed)
-                self.adaptations.append(("fi-book", (f"ch{n:02} “{a['title']}”: « {printed} » corrected to "
-                                                     f"« {fixed} » (textbook p. {a['page']})")))
-            self.note(f"fi-{n:02}-{a['id']}-text", unit, a["title"], f"{FI}/toc/{n:02}/", "fi-book",
+                self.adaptations.append((source, (f"ch{n:02} “{a['title']}”: « {printed} » corrected to "
+                                                  f"« {fixed} » ({name} p. {a['page']})")))
+            self.note(f"fi-{n:02}-{a['id']}-text", unit, a["title"], name if doc else f"{FI}/toc/{n:02}/", source,
                       [(a["title"], text)])
         elif a.get("errata"):
             raise ValueError(f"{where}: errata without a reading")
         self.activity(f"fi-{n:02}-{a['id']}", unit, a["kind"], a["title"], a["instructions"], a["grading"],
-                      a["items"], f"textbook p. {a['page']}" + (f", {a['exercise']}" if a.get("exercise") else ""),
-                      source="fi-book")
+                      a["items"], f"{name} p. {a['page']}" + (f", {a['exercise']}" if a.get("exercise") else ""),
+                      source=source)
+
+    # substitutes for the video and worksheet tasks (reviewed in docs/content/fi_excluded_review.csv)
+    def substitute(self, n: int, unit: str, s: dict, vocab: list[dict]) -> None:
+        """One reviewed substitute (chNN.json `substitutes`; `objective` names its row of the review). Forms:
+        "exercise", a worksheet exercise adapted like a textbook one (book_activity); "prep", the vocabulary
+        preparation: each list recording to listen to, repeat and write; "list", a vocabulary-in-context task
+        done with the list recording instead of the video, its keys checked against the list; "interviews",
+        the transcripts of one interview topic, then the worksheet's table and questions."""
+        where = f"ch{n:02} {s['objective']}"
+        if not s["objective"].startswith(f"x{n:02}-"):
+            raise ValueError(f"{where}: not an objective of chapter {n:02}")
+        for w in s.get("worksheet", []):
+            self.quoted(w["page"], w["quote"], where, w["file"])
+        ref = " · ".join(f"{FI}/sites/default/files/{w['file'].rsplit('/', 1)[1]}" for w in s.get("worksheet", []))
+        form = s["form"]
+        if form == "exercise":
+            self.book_activity(n, unit, s)
+        elif form == "prep":
+            items = [{"prompt": f"« {sec['topic']} »" + (f" ({sec['gloss_topic']})" if sec["gloss_topic"] else "")
+                      + "\nPlay the list and repeat each word aloud after the speaker. Then play it again and write "
+                        "the words as they are spoken.",
+                      "audio": self.audio(sec["audio"]), "reference": "\n".join(t for t, _ in sec["rows"]),
+                      "cues": "Check each word you wrote against the list: spelling, accents, the article."}
+                     for sec in vocab if sec.get("audio")]
+            self.activity(f"fi-{n:02}-prep", unit, "vocabulary", s["title"], s["instructions"], "self", items,
+                          f"{ref} · recordings: {FI}/voc/{n:02}/", source="fi-site")
+        elif form == "list":
+            (sec,) = [v for v in vocab if v["anchor"] == s["list"]]
+            listed = {_squash(re.sub(r"\(.*?\)", "", f)).rstrip(".?!") for t, _ in sec["rows"] for f in t.split("/")}
+            for i, it in enumerate(s["items"]):
+                words = it.get("answers") or re.split(r"[,;\n]\s*", it["reference"])
+                if stray := [w for w in words if _squash(w).rstrip(".?!") not in listed]:
+                    raise ValueError(f"{where} item {i}: not in the list « {sec['topic']} »: {stray}")
+            self.activity(f"fi-{n:02}-{s['id']}", unit, "listening", s["title"], s["instructions"], s["grading"],
+                          s["items"], f"{ref} · recording: {FI}/voc/{n:02}/#{sec['anchor']}",
+                          source="fi-site", audio=self.audio(sec["audio"]))
+        elif form == "interviews":
+            self.interviews(n, unit, s, where, ref)
+        else:
+            raise ValueError(f"{where}: unknown form {form!r}")
+
+    def interviews(self, n: int, unit: str, s: dict, where: str, ref: str) -> None:
+        """The topic's transcripts as a note, then: one item per speaker for the worksheet's table (`table`: its
+        columns for the French speakers, "fr", and the UT students, "usa"), referenced by lines of that
+        speaker's transcript (`rows`, each checked in it); the worksheet's own questions (`discuss`, checked in
+        the worksheet); and interview questions put to the learner (`ask`: [question, speaker], the speaker's
+        answer as the model; an optional third element is the prompt, when the question is not to be put as
+        it stands)."""
+        pages = interview_pages(self.raw, n, s["interviews"])
+        if not pages:
+            raise ValueError(f"{where}: no interview pages for {s['interviews']!r}")
+        if set(s["rows"]) != {label for label, _ in pages}:
+            raise ValueError(f"{where}: rows for {sorted(s['rows'])}, pages of {[label for label, _ in pages]}")
+        sheets = [w["file"] for w in s["worksheet"]]
+        for cols in s["table"].values():
+            if bad := [c for c in cols.split(" · ") if not any(_squash(c).replace("-", "") in self.whole(f) for f in sheets)]:
+                raise ValueError(f"{where}: table columns not in the worksheets: {bad}")
+        sections, items, said = [], [], {}
+        for label, rel in pages:
+            t = interview(self.raw / rel)
+            said[label] = t["fr"]
+            line = lambda w, x: f"{w}: {x}" if w else f"Interviewer: {x}"
+            sections.append((label, "\n".join(line(w, x) for w, x in t["fr"])))
+            if t["en"]:
+                sections.append((f"{label} (English translation)", "\n".join(line(w, x) for w, x in t["en"])))
+            own = _squash(" ".join(x for w, x in t["fr"] if w))
+            if bad := [q for q in s["rows"][label] if _squash(q) not in own]:
+                raise ValueError(f"{where}: not in {label}'s answers: {bad}")
+            cols = s["table"]["fr" if "-les-fran" in rel else "usa"]
+            items.append({"prompt": f"{label}: {cols}", "reference": " … ".join(f"« {q} »" for q in s["rows"][label]),
+                          "cues": f"Compare your answers with what {label} says."})
+        for d in s.get("discuss", []):
+            if not any(_squash(d["quote"]).replace("-", "") in self.whole(f) for f in sheets):
+                raise ValueError(f"{where}: not in the worksheets: {d['quote'][:80]!r}")
+            items.append({"prompt": d["prompt"], "reference": d.get("reference"), "cues": d["cues"]})
+        for question, label, *prompt in s.get("ask", []):
+            lines = said[label]
+            at = next((k for k, (w, x) in enumerate(lines) if not w and _squash(question) in _squash(x)), None)
+            if at is None:
+                raise ValueError(f"{where}: {label} is not asked {question!r}")
+            answer = []
+            for w, x in lines[at + 1:]:
+                if not w:
+                    break
+                answer.append(x)
+            items.append({"prompt": prompt[0] if prompt else f"Et vous? {question}",
+                          "reference": f"{label}: {' '.join(answer)}",
+                          "cues": f"Answer about yourself in French, in a full sentence; {label}'s answer is a model."})
+        self.note(f"fi-{n:02}-{s['id']}-text", unit, s["title"], ref, "fi-site", sections)
+        self.activity(f"fi-{n:02}-{s['id']}", unit, "reading", s["title"], s["instructions"], "self", items,
+                      ref, source="fi-site")
 
     # pronunciation
     def phonetics(self, n: int, unit: str, spec: dict) -> None:
@@ -1054,6 +1222,8 @@ class Course(LessonPath):
         # textbook activities adapted for one learner: culture notes, readings, practice, communication
         for a in cur.get("activities", []):
             self.book_activity(n, unit, a)
+        for sub in cur.get("substitutes", []):
+            self.substitute(n, unit, sub, vocab)
         # chapter quiz: a fixed sample of the chapter's own items
         quiz = quiz_vocab[:6] + quiz_grammar[:6]
         if quiz:
@@ -1071,17 +1241,24 @@ def credits(con: sqlite3.Connection, course: Course) -> dict[str, str]:
     errors = lambda sid: (f" Corrections and substitutions by iBeto: {'; '.join(fixed[sid])}." if fixed[sid] else "")
     own_keys = [f"chapter {n:02} {t['title']}" for n, t in course.pho_tasks if t["form"] == "pairs"]
     pho_tasks = len(course.pho_tasks)
+    glob = lambda pattern: one("SELECT count(*) FROM activity WHERE id GLOB ?", pattern)
     site = (f"{one('SELECT count(*) FROM activity WHERE kind = ? AND source = ?', 'vocabulary', 'fi-site')} vocabulary "
             f"lists ({one('SELECT count(*) FROM unit_vocab WHERE source = ?', 'fi-site')} rows) as typed recall, with "
             f"accepted forms written by iBeto; {one('SELECT count(*) FROM note WHERE id GLOB ?', 'pho-*')} phonetics "
             f"lessons as readings, their recordings as repeat-and-compare items with the rule each illustrates, and "
             f"{pho_tasks} listening exercises keyed from the publisher's answer pages"
             + (f" (key written by iBeto: {', '.join(own_keys)})" if own_keys else "")
+            + f"; substitutes for the video and worksheet tasks: {glob('fi-??-int-*')} interview topics as readings of "
+            f"the video pages' transcripts with the worksheet's table and questions, {glob('fi-??-prep')} vocabulary "
+            f"preparations and {glob('fi-??-vc-*')} vocabulary-in-context tasks done with the list recordings, "
+            f"{glob('fi-??-lude-*')} Interlude review exercises adapted for one learner"
             + f"; {one('SELECT count(*) FROM audio WHERE source = ?', 'fi-site')} recordings re-encoded to 32 kbit/s "
             f"AAC; English instructions and self-assessment cues written by iBeto." + errors("fi-site") + f" Licence: {BY3}")
-    book = (f"{one('SELECT count(*) FROM activity WHERE source = ?', 'fi-book')} textbook listening exercises with the "
-            f"site's recordings: English instructions and answer keys written by iBeto from the recordings, the "
-            f"exercise checked against its textbook page; "
+    book = (f"{glob('fi-??-l-*')} textbook listening exercises with the site's recordings: English instructions "
+            f"and answer keys written by iBeto from the recordings, the exercise checked against its textbook page; "
+            f"{one('SELECT count(*) FROM activity WHERE source = ? AND id NOT GLOB ?', 'fi-book', 'fi-??-l-*')} "
+            f"textbook exercises and culture notes adapted for one learner (a situation per item with a model answer "
+            f"and self-check cues, or a key; culture notes as readings), each checked against its textbook page; "
             f"{one('SELECT count(*) FROM unit_vocab WHERE source = ?', 'fi-book')} vocabulary rows taken from the "
             f"textbook where the site's list is empty or misprinted." + errors("fi-book") + f" Licence: {BY4}")
     tv = lambda sid, lic: (

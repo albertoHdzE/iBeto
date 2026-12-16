@@ -19,8 +19,10 @@ instructions); an exercise the review does not list is missing. Nothing is marke
 
 Excluded rows (videos, worksheets, songs, internet activities, images, chapter PDFs, online/map/video exercises)
 are grouped into learning objectives in docs/content/fi_excluded_review.csv: each objective records a duplicate
-(activity ids and an item as evidence), a source-backed offline substitute (pinned inputs), a gap, or that the
-row is not a learning objective. Each excluded row's note names its objectives.
+(activity ids and an item as evidence), a source-backed offline substitute (pinned inputs, built from chNN.json
+`substitutes`: activity ids and an item as evidence), a gap, or that the row is not a learning objective. The
+row stays excluded (the video or worksheet itself is not in the app); its note names its objectives and the
+activities that stand in for them.
 """
 
 import argparse
@@ -306,7 +308,8 @@ def rows(raw: Path) -> list[dict]:
     by_row: dict[str, list[str]] = {}
     for o in objectives():
         for rid in o["rows"].split(";"):
-            by_row.setdefault(rid, []).append(f"{o['objective']} ({o['decision']})")
+            by_row.setdefault(rid, []).append(f"{o['objective']} ({o['decision']}"
+                                              + (f": {o['pack_id']})" if o["pack_id"] else ")"))
     excluded = {r["row_id"] for r in out if r["status"] == "excluded"}
     if set(by_row) != excluded:
         raise SystemExit(f"{OBJECTIVES}: rows not excluded {sorted(set(by_row) - excluded)[:5]}, "

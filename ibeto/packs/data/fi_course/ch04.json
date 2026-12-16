@@ -832,5 +832,262 @@
     }
    ]
   }
+ ],
+ "substitutes": [
+  {
+   "objective": "x04-int-les-stereotypes",
+   "form": "interviews",
+   "id": "int-les-stereotypes",
+   "interviews": "les-stereotypes",
+   "title": "Interviews: Les stéréotypes",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_04.pdf",
+     "page": 2,
+     "quote": "Les stéréotypes"
+    },
+    {
+     "file": "files/vid_int_usa_04.pdf",
+     "page": 2,
+     "quote": "Selon vous (according to you), quels sont des stéréotypes des Français, des Américains et des Texans?"
+    }
+   ],
+   "instructions": "In class, students watch the « Les stéréotypes » interviews and fill in the worksheet's table. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, note in French the stereotypes he or she gives of the French and of the Americans (and, for the students, of the Texans), and whether the speaker sees himself or herself as typical. Compare with what the speaker says. Then give your own view.",
+   "table": {
+    "fr": "Stéréotypes des Français · Stéréotypes des Américains",
+    "usa": "Stéréotypes des Français · Stéréotypes des Américains · Stéréotypes des Texans · Vous êtes l'Américain(e) typique?"
+   },
+   "rows": {
+    "Franck": [
+     "ils sont, pour la plupart, arrogants",
+     "Généralement, pas très grands",
+     "Mais pour la plupart, ils sont très francs.",
+     "les Américains, ils aiment beaucoup manger",
+     "Ils ne sont pas toujours très sincères, mais pour la plupart, travailleurs.",
+     "Non, je (ne) suis pas le Français typique."
+    ],
+    "J-C": [
+     "ils sont assez renfermés sur eux-mêmes.",
+     "ils sont assez fainéants",
+     "les Américains sont trop aggressifs",
+     "ils se pensent être le centre du monde.",
+     "Alors, d'abord physiquement, non, pas du tout."
+    ],
+    "Stéphanie": [
+     "C'est peut-être le Californien. Il est grand, mince, blond. Il est sportif.",
+     "Il porte ... un chapeau de cow-boy",
+     "il est ... détendu (relaxed), il prend son temps.",
+     "Probablement un peu les deux."
+    ],
+    "Virginie": [
+     "Les Français sont assez petits, ils sont impatients, francs, arrogants",
+     "Les Américains seraient assez gros, travailleurs, pas très sincères",
+     "je ne suis pas la Française typique parce que je suis sportive et je ne fume pas."
+    ],
+    "Blake": [
+     "Pessimistes et un peu froids",
+     "Et, euh, sérieux."
+    ],
+    "Karen": [
+     "Ils mangent beaucoup de fromage, ils boivent trop de vin, ils fument trop",
+     "Ils sont impolis, ils portent des vêtements noirs, ils portent toujours une baguette.",
+     "Ils sont gros, ils mangent trop, ils sont stupides ... ils sont aggressifs.",
+     "J'espère que non."
+    ],
+    "Laila": [
+     "La personnalité américaine, selon les Français, est égoïste et gâtée et sportive",
+     "Un français, par exemple, est très maigre, très sérieux et ne sourit jamais",
+     "Le Texan typique est quelqu'un qui est \"cow-boy\", et qui a un cheval, qui habite à la campagne"
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "Selon vous (according to you), quels sont des stéréotypes des Français, des Américains et des Texans? Vous êtes l’Américain(e) typique? Le / la Texan(e) typique? Écrivez un paragraphe d’au moins 6 phrases.",
+     "prompt": "Et vous? Selon vous, quels sont des stéréotypes des Français, des Américains et des habitants de votre région? Vous êtes l'Américain(e) typique (or typical of your own country)? Écrivez un paragraphe d'au moins 6 phrases.",
+     "cues": "Six sentences or more, with adjectives that agree (Les Français sont…, Les Américaines sont…); then whether you are typical and why (Je suis / Je ne suis pas… parce que…)."
+    }
+   ],
+   "ask": [
+    [
+     "Est-ce que vous êtes le Français typique?",
+     "Franck",
+     "Et vous? Est-ce que vous êtes typique de votre pays? Pourquoi (pas)?"
+    ]
+   ]
+  },
+  {
+   "objective": "x04-int-votre-celebrite-favorite",
+   "form": "interviews",
+   "id": "int-votre-celebrite-favorite",
+   "interviews": "votre-celebrite-favorite",
+   "title": "Interviews: Votre célébrité favorite",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_04.pdf",
+     "page": 1,
+     "quote": "Votre célébrité favorite"
+    },
+    {
+     "file": "files/vid_int_usa_04.pdf",
+     "page": 1,
+     "quote": "Est-ce que vous avez une célébrité favorite? Comment est cette personne?"
+    }
+   ],
+   "instructions": "In class, students watch the « Votre célébrité favorite » interviews, fill in the worksheet's table, then ask a partner the same questions. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French who the celebrity is and what he or she is like. Compare with what the speaker says. Then answer the partner's questions yourself.",
+   "table": {
+    "fr": "Qui est votre célébrité favorite? · Comment est cette personne?",
+    "usa": "Description d'une célébrité · Qui est-ce?"
+   },
+   "rows": {
+    "Franck": [
+     "Je n'ai pas de célébrité favorite.",
+     "il faut reconnaitre Michael Schumacher.",
+     "il est très travailleur, très actif, très ambitieux, et donc a beaucoup de succès."
+    ],
+    "J-C": [
+     "Ma célébrité favorite est Jean-Paul Belmondo.",
+     "C'est un acteur français.",
+     "Physiquement il est assez petit, il a maintenant les cheveux blancs"
+    ],
+    "Virginie": [
+     "Je dirais Nelson Mandela.",
+     "c'est une personne qui est très tolérant, très optimiste, chaleureux",
+     "Et gentil, oui."
+    ],
+    "Blake": [
+     "C'est un homme, qui est petit et il n'a pas beaucoup de cheveux.",
+     "Il porte des lunettes et il est toujours stressé",
+     "C'est George Costanza."
+    ],
+    "Laila": [
+     "Il est très beau.",
+     "C'est un bon acteur.",
+     "Il est jeune."
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "“Qui est ta célébrité favorite?”",
+     "prompt": "Et vous? Qui est votre célébrité favorite?",
+     "cues": "Ma célébrité favorite est… C'est un acteur / une chanteuse / …"
+    },
+    {
+     "quote": "“Comment est cette personne?”",
+     "prompt": "Comment est cette personne? Écrivez un paragraphe d'au moins 6 phrases.",
+     "cues": "Six sentences: the portrait physique (Il/Elle est grand(e), a les cheveux…, les yeux…) and the portrait moral (Il/Elle est…), with adjectives that agree."
+    }
+   ]
+  },
+  {
+   "objective": "x04-int-votre-portrait",
+   "form": "interviews",
+   "id": "int-votre-portrait",
+   "interviews": "votre-portrait",
+   "title": "Interviews: Votre portrait",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_04.pdf",
+     "page": 1,
+     "quote": "Votre portrait"
+    },
+    {
+     "file": "files/vid_int_usa_04.pdf",
+     "page": 1,
+     "quote": "Votre portrait"
+    }
+   ],
+   "instructions": "In class, students watch the « Votre portrait » interviews and fill in the worksheet's table. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French his or her portrait physique and portrait moral. Compare with what the speaker says. Then describe yourself.",
+   "table": {
+    "fr": "Portrait physique · Portrait moral",
+    "usa": "Portrait physique · Portrait moral"
+   },
+   "rows": {
+    "Franck": [
+     "j'ai les cheveux bruns, les yeux marron, taille moyenne.",
+     "Je suis actif et travailleur et généralement généreux."
+    ],
+    "J-C": [
+     "je mesure 1m95, je suis blond, j'ai les yeux bleus et je suis très mince.",
+     "je suis d'assez bonne humeur, je suis agréable et je suis débrouillard."
+    ],
+    "Stéphanie": [
+     "je suis de taille moyenne. Je suis blonde",
+     "J' ai les yeux noisettes.",
+     "je suis sociable.",
+     "je suis ... un petit peu impatiente."
+    ],
+    "Virginie": [
+     "j'ai les cheveux châtains, raides, j'ai le visage assez rond, j'ai les yeux marron.",
+     "Je suis sportive, donc très active. Je suis ambitieuse aussi. Je (ne) suis pas très patiente, mais je suis gentille."
+    ],
+    "Blake": [
+     "je crois que je suis gentil, optimiste et un peu fou.",
+     "Et aussi, je suis grand."
+    ],
+    "Karen": [
+     "j'ai les yeux bleus. Je suis rousse. Je suis petite, pas très grande.",
+     "je suis intelligente.",
+     "Je suis drôle, je suis optimiste. Quelquefois je suis timide"
+    ],
+    "Laila": [
+     "Je suis brune et j'ai les yeux marron et je suis de taille moyenne.",
+     "Je suis très sociable, je suis bavarde",
+     "Je suis spontanée et curieuse."
+    ]
+   },
+   "ask": [
+    [
+     "Quel est votre portrait physique?",
+     "Virginie",
+     "Et vous? Quel est votre portrait physique?"
+    ],
+    [
+     "Et votre portrait moral?",
+     "Virginie",
+     "Et vous? Quel est votre portrait moral?"
+    ]
+   ]
+  },
+  {
+   "objective": "x04-prep",
+   "form": "prep",
+   "title": "Préparation du vocabulaire",
+   "worksheet": [
+    {
+     "file": "files/vocprep_04.pdf",
+     "page": 1,
+     "quote": "Écrivez chaque mot plusieurs fois jusqu’à ce que vous l’épeliez correctement."
+    }
+   ],
+   "instructions": "Steps A-C of the publisher's vocabulary preparation, with the chapter's list recordings. For each list: listen to each word, repeat it aloud until you can say it accurately, then play the list again and write the words as they are spoken. Check what you wrote against the list. Step D (French for the English) is practised in the chapter's vocabulary sets; steps E-F (associations and « chassez l'intrus » made for class) are not part of the app."
+  },
+  {
+   "objective": "x04-voc-les-couleurs-audrey",
+   "form": "list",
+   "id": "vc-les-couleurs",
+   "list": "031",
+   "title": "Vocabulaire en contexte: les couleurs",
+   "worksheet": [
+    {
+     "file": "files/vid_voc_04.pdf",
+     "page": 1,
+     "quote": "Regardez la video et répétez les couleurs après Audrey."
+    }
+   ],
+   "instructions": "In class, students watch Audrey say the colours and repeat after her. The video is not in the app; the chapter's recording of the list « les couleurs » has the same words. Play it, repeat each colour, then write them.",
+   "grading": "self",
+   "items": [
+    {
+     "prompt": "Play the recording and repeat each colour after the speaker, masculine and feminine.",
+     "reference": "blanc, blanche, bleu, bleue, gris, grise, jaune, marron, noir, noire, orange, rouge, vert, verte, violet, violette",
+     "cues": "Did you hear and say the final consonant of the feminine forms (blanche, grise, noire, verte, violette)?"
+    },
+    {
+     "prompt": "Write the ten colours of the list, with the feminine form where it differs.",
+     "reference": "blanc, blanche, bleu, bleue, gris, grise, jaune, marron, noir, noire, orange, rouge, vert, verte, violet, violette",
+     "cues": "marron and orange do not change; jaune and rouge already end in -e."
+    }
+   ]
+  }
  ]
 }

@@ -711,6 +711,1931 @@
    "sha256": "ee0478b9e39606e75bf7f11d32928312c3dfd0a98555e55a380a3e40acad82e8",
    "bytes": 1041366
   },
+  "aud/voc/001.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/001.mp3",
+   "sha256": "d2b501659602210289fafbfe83b46f787dd2a571b38f0fdb1a2c834166a977d8",
+   "bytes": 1125689
+  },
+  "aud/voc/002.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/002.mp3",
+   "sha256": "ed54629a25a4bf35e3a54148a5ab69eeddb788ba092d984f640d1d0e9c1b6ed2",
+   "bytes": 831572
+  },
+  "aud/voc/003.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/003.mp3",
+   "sha256": "870e082e1ed5417acbfabef168311dc968d51cc351f1dfa6e661b335a26b6a78",
+   "bytes": 714653
+  },
+  "aud/voc/004.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/004.mp3",
+   "sha256": "aa64320c13bf72aa8a90ed6b6f53bfa0f5024f3473ae8de177d1573132e70d68",
+   "bytes": 368097
+  },
+  "aud/voc/005.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/005.mp3",
+   "sha256": "1a826402eea6d224a7bb88065d8c5ff87c3edc1515d4b2147f733c97a0bb8659",
+   "bytes": 1447769
+  },
+  "aud/voc/006.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/006.mp3",
+   "sha256": "2b5d4e035a7339538f1ae220c2600d59d1cc9e3028ba18b8af58dfbcd9d9d3b5",
+   "bytes": 1509292
+  },
+  "aud/voc/007.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/007.mp3",
+   "sha256": "5c734f920d8702e1a958a0c9079348e4da1c77f535ffe5216a9555809522ed7b",
+   "bytes": 1501915
+  },
+  "aud/voc/008.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/008.mp3",
+   "sha256": "0b199c8c2ad425e0b11a6350d915c2ef57d13a0208f91a5d03d4dfb2d00fb7f7",
+   "bytes": 741919
+  },
+  "aud/voc/009.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/009.mp3",
+   "sha256": "cc01129f7b964d9e612d668bd1a2121b4c7a7f0030e03974ecb6706c636db4dd",
+   "bytes": 1400289
+  },
+  "aud/voc/010.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/010.mp3",
+   "sha256": "5d666fbe4477d5e73c3353a2ddbab6ca0b6a1ec1b0d655cef0500ee0910ad4f1",
+   "bytes": 1471226
+  },
+  "aud/voc/011.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/011.mp3",
+   "sha256": "b51f001c908134e57f4d9cabab49730fbe841cffae5b01c24954e82938125e1e",
+   "bytes": 611612
+  },
+  "aud/voc/012.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/012.mp3",
+   "sha256": "5ad6eb21350fad25b539a93b48ed6b6efded9a8b0e55568482a677ce9afe6b4a",
+   "bytes": 461761
+  },
+  "aud/voc/013.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/013.mp3",
+   "sha256": "41536edcef31e667abd08e59e0d1def37b89baaf5cae6cb225e8aa08b8cd4242",
+   "bytes": 1132105
+  },
+  "aud/voc/014.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/014.mp3",
+   "sha256": "d981afad6de5a768d1ad96f5aee13ab5ef22172ecc7cdac5e891547d2acc2417",
+   "bytes": 330564
+  },
+  "aud/voc/015.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/015.mp3",
+   "sha256": "da464e5b65e4fb892fe2da205f9c75904a1907b8c0fe3919299033b071624bad",
+   "bytes": 429726
+  },
+  "aud/voc/016.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/016.mp3",
+   "sha256": "88c788c58de1610036fde4bde6a43b9502a61b986583dc357d611e2d25a55b8f",
+   "bytes": 987596
+  },
+  "aud/voc/017.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/017.mp3",
+   "sha256": "3b1e6f77ba4891a09f163ac0a012db37379bc31a21a4547be6f02f2ab133e377",
+   "bytes": 515218
+  },
+  "aud/voc/018.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/018.mp3",
+   "sha256": "732e88dd1574ffa44ad12c12de4af9e3e5fda8237a95e87d37feadb2f12a9cdf",
+   "bytes": 1874024
+  },
+  "aud/voc/019.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/019.mp3",
+   "sha256": "0eb24308cb08d4fad72378a583ce4c4cbbb12962e594d9345ae10fe6481f9123",
+   "bytes": 573816
+  },
+  "aud/voc/020.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/020.mp3",
+   "sha256": "5952e236b5175c40d33c1ee41765e7e75dead8bc1cb80569c090945eb7f325c9",
+   "bytes": 2505895
+  },
+  "aud/voc/021.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/021.mp3",
+   "sha256": "cac79c24b97594f7cef2ce10a638d657146ca2b421c42f6418579dd71e300852",
+   "bytes": 840349
+  },
+  "aud/voc/022.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/022.mp3",
+   "sha256": "ebc25bf9fc25898f1fa017446d067cc584c5e0588a06b8be282f3f14efeac8b2",
+   "bytes": 422494
+  },
+  "aud/voc/023.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/023.mp3",
+   "sha256": "267f5ba7adb68419b4c21d2563faf9a9807a4e411ca75ebc61361e3de3dd96a1",
+   "bytes": 983207
+  },
+  "aud/voc/024.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/024.mp3",
+   "sha256": "a09a031ec8686f44b3296f387d410c2df57c92a2def2ef1b5314661924918deb",
+   "bytes": 500694
+  },
+  "aud/voc/025.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/025.mp3",
+   "sha256": "782bf3f6b6e12eb91a3fe54796cb7c81f303cff4e9eca7cb26632842cb99e4b0",
+   "bytes": 638533
+  },
+  "aud/voc/026.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/026.mp3",
+   "sha256": "2a5cf2dd9875a3f13183ef84f885860475976ad035d949269d3855c5a5e31fb7",
+   "bytes": 1028347
+  },
+  "aud/voc/027.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/027.mp3",
+   "sha256": "eb09356f3ce38355a095120685420f858350ca612095bbe5b4f1d4364b0348b0",
+   "bytes": 1514015
+  },
+  "aud/voc/028.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/028.mp3",
+   "sha256": "f2d279569e1e0a78188c243fa062cf71017fcddbde0d39f819483ff9ae43b440",
+   "bytes": 516088
+  },
+  "aud/voc/029.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/029.mp3",
+   "sha256": "fdb73816b734f394e1de5164d7feb1aab96b643f48de40967e6b013093d49115",
+   "bytes": 1413998
+  },
+  "aud/voc/030.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/030.mp3",
+   "sha256": "717ec06c7713d1d99bfc8c88f807ef1938d7c41a188e09eee081c5df0c5cdd5e",
+   "bytes": 731261
+  },
+  "aud/voc/031.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/031.mp3",
+   "sha256": "bb170050b822612b2452f673046cda05db619eba0722268bd820a2f8c1318e8a",
+   "bytes": 618975
+  },
+  "aud/voc/032.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/032.mp3",
+   "sha256": "8228af1a27cd30a00084282e01e2de9546a2548b88e26fceb3eefc7ccbeb45ec",
+   "bytes": 2465290
+  },
+  "aud/voc/033.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/033.mp3",
+   "sha256": "7a5c7822286bedf4cece581566c6c329e0c73414e935cc863df42247a347eda6",
+   "bytes": 2926174
+  },
+  "aud/voc/034.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/034.mp3",
+   "sha256": "47cdd60cda7baa09614084eb5b6b13ad8c81e0270e9a23aede72bbf198b48d97",
+   "bytes": 928831
+  },
+  "aud/voc/035.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/035.mp3",
+   "sha256": "f22c9bf7f90bd5f40ec7fbded935df2dc3c1bc1c50d57059819f40ce32582b71",
+   "bytes": 685504
+  },
+  "aud/voc/036.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/036.mp3",
+   "sha256": "867c840104de8894ca19890b4cc9508243d03f51792e8e64a3b188a2e6147478",
+   "bytes": 755022
+  },
+  "aud/voc/037.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/037.mp3",
+   "sha256": "9ae0b035200a2a39b64b997e0c1493f3aac8adf715b2a46c7577e36ffc32aec6",
+   "bytes": 1284827
+  },
+  "aud/voc/038.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/038.mp3",
+   "sha256": "b76e3eb0638433a5ed3ea6ffb1e95e2f58d712ab7d9c3b8987576f3f1c60e4cb",
+   "bytes": 433695
+  },
+  "aud/voc/039.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/039.mp3",
+   "sha256": "bc9993e553ee542589c0a1a7e9467e8fd935146ef69df11f209b5b277d662c8a",
+   "bytes": 292174
+  },
+  "aud/voc/040.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/040.mp3",
+   "sha256": "697b90d552ae3b0fac8e7e83d0a14c0d28888915b050aa6480d48d47d0a1b12f",
+   "bytes": 275414
+  },
+  "aud/voc/041.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/041.mp3",
+   "sha256": "deb8692a2bf45569f730134b73f789145f53604c9472f579948d4f1ac4a61133",
+   "bytes": 770781
+  },
+  "aud/voc/042.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/042.mp3",
+   "sha256": "7d312912b81f2c5e0d8cbad86ce6909de1fb420d3e8968ca48c94c8eca1f9c60",
+   "bytes": 781500
+  },
+  "aud/voc/043.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/043.mp3",
+   "sha256": "d9c217c4f137a917cc999b20a96007b2f392f8f8ceaf799f6082ee536261643e",
+   "bytes": 1104311
+  },
+  "aud/voc/044.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/044.mp3",
+   "sha256": "7547a26fe4fec369cf19ef29165dce75c0fe6baa367d8c55a3c3f2d06e963f76",
+   "bytes": 389559
+  },
+  "aud/voc/045.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/045.mp3",
+   "sha256": "4745df88e58240eb4456e40ecf0bd288f296ea468176c39cb98ae33ce3299269",
+   "bytes": 978359
+  },
+  "aud/voc/046.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/046.mp3",
+   "sha256": "07e4e37fc5f4a5405a9ec9094d1977b771ab20b6bdfa36d2b84dbbfcb049e60d",
+   "bytes": 698055
+  },
+  "aud/voc/047.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/047.mp3",
+   "sha256": "3bd687b22b148575880862e0ff87d67447ec7ba7d045928764ce05a10289c3e6",
+   "bytes": 496786
+  },
+  "aud/voc/048.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/048.mp3",
+   "sha256": "36d14cf081077c115348c23cbb26ba4abef553d3d707225f2f79be87b34c0d10",
+   "bytes": 1311747
+  },
+  "aud/voc/049.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/049.mp3",
+   "sha256": "03e3f758a50eef0f1c9fa43b3bb6679c431e56604726712c2fe616ac4ddd24ad",
+   "bytes": 2999839
+  },
+  "aud/voc/050.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/050.mp3",
+   "sha256": "4d8fa07e8c4071eb0578e1833519bac634f89666ecac7ecfb57287ee465ee09d",
+   "bytes": 497576
+  },
+  "aud/voc/051.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/051.mp3",
+   "sha256": "d2fbb40d38304908f07710f720e51f938bf16f6ac8459ae70beae6282b960757",
+   "bytes": 1179439
+  },
+  "aud/voc/052.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/052.mp3",
+   "sha256": "ab3639108323aea19ef426fd2a9335f03ed1a01566ac6160603e1c1948c96557",
+   "bytes": 763549
+  },
+  "aud/voc/053.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/053.mp3",
+   "sha256": "a352ef590565afaac9ffddad2faec7bf3e5abbba438171b7ff4bdedb32851d87",
+   "bytes": 593711
+  },
+  "aud/voc/054.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/054.mp3",
+   "sha256": "0c772d6350f1acfee255d161fd94d55024144db175ff6d6f268f3a38929c7af0",
+   "bytes": 790026
+  },
+  "aud/voc/055.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/055.mp3",
+   "sha256": "78c68ca3d30cc3804cf7b196ef40ea19f7a14a1fac6493b97bc0f880a3166118",
+   "bytes": 690343
+  },
+  "aud/voc/056.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/056.mp3",
+   "sha256": "b4f565746c72b93c0d9d6e04b1e38a138926201ff0696bd3654435e514a9929a",
+   "bytes": 1740403
+  },
+  "aud/voc/057.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/057.mp3",
+   "sha256": "bfe3cbd383d1bb378c8b9327b66a89282ca0e784fd1a67b3c84465a7c260176e",
+   "bytes": 347805
+  },
+  "aud/voc/058.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/058.mp3",
+   "sha256": "4c27e733ee7d0607fd9d5366fad031618f0aa89d5fcef2b555e8139383d5f95a",
+   "bytes": 1289780
+  },
+  "aud/voc/059.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/059.mp3",
+   "sha256": "207373103d0ee31a7db6bdb8e4ee9e29c7f5a287fb45f7e1fac3ca190cb4bbf8",
+   "bytes": 578999
+  },
+  "aud/voc/060.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/060.mp3",
+   "sha256": "d18179228ad3e9ce718483db503047f0cad23f773065794ef2d558a0a921e073",
+   "bytes": 301799
+  },
+  "aud/voc/061.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/061.mp3",
+   "sha256": "7eb1fc681ed31dfd202318deb17bc3ad9372bb6c0434ebcabe8a6da8a0268555",
+   "bytes": 357384
+  },
+  "aud/voc/062.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/062.mp3",
+   "sha256": "6cbd55619f5e7b7758bf30d47d860964d20234e2b401269018c5b0b39eac9c0e",
+   "bytes": 271911
+  },
+  "aud/voc/063.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/063.mp3",
+   "sha256": "7679949ce3f9c9eb128de44df5699f3b2a0fcad529d7cc2c03baec1c7d345edc",
+   "bytes": 92816
+  },
+  "aud/voc/064.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/064.mp3",
+   "sha256": "4312ba4813a3dfbb85e48ecf2d57aa7b86fee57c48f3165db339f5f896f054b0",
+   "bytes": 171392
+  },
+  "aud/voc/065.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/065.mp3",
+   "sha256": "efdadbdd84205182e7c8af014b618b5785faaafecaaecb7ca4a748d7c5c09961",
+   "bytes": 69828
+  },
+  "aud/voc/066.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/066.mp3",
+   "sha256": "5124847d50a40da08ddddd1607e5420309a60e6dbff74619c6118196d2d4e7cc",
+   "bytes": 208799
+  },
+  "aud/voc/067.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/067.mp3",
+   "sha256": "0f5cb4693ce5d207ece5f14affe270e45ff080cc73e0048c6f607c9479ba06e7",
+   "bytes": 54990
+  },
+  "aud/voc/068.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/068.mp3",
+   "sha256": "392b2a5c875dd181b574b13cc6c9a1472584b666def7844ea3bfb1d57d71e7f9",
+   "bytes": 256238
+  },
+  "aud/voc/069.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/069.mp3",
+   "sha256": "9833dd2b3ba0e72ffe46e6cd5490af75d5e62d346ca89a272ae426589971ea85",
+   "bytes": 200858
+  },
+  "aud/voc/070.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/070.mp3",
+   "sha256": "ae29c766a09676db0d0e5606a7d408e46c116327a1df5ae863916bd200ca14de",
+   "bytes": 31167
+  },
+  "aud/voc/071.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/071.mp3",
+   "sha256": "db2b9d7d8fab989eac8dde5041b4ac5397736f1f097003971c2832fd2da82bdc",
+   "bytes": 109534
+  },
+  "aud/voc/072.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/072.mp3",
+   "sha256": "4e21e256ae091701a1657aeafb6f52cc18a2d0cb38f27dfb9e6551835961bdb3",
+   "bytes": 74843
+  },
+  "aud/voc/073.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/073.mp3",
+   "sha256": "72acce56d9367585e8d81e844cbbc13946f12a3cd64dc84978313773bb875fea",
+   "bytes": 894692
+  },
+  "aud/voc/074.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/074.mp3",
+   "sha256": "6087e784f21ef0e5f7c8218446d81c219fd5b8d3d94a832fbbe92e02bd09b6f6",
+   "bytes": 153211
+  },
+  "aud/voc/075.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/075.mp3",
+   "sha256": "0b3b4a4afcd5e2e166beaedb5baa1e0d27c5e9dfab28cf574022358adb0b84de",
+   "bytes": 77351
+  },
+  "aud/voc/076.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/076.mp3",
+   "sha256": "c5293763073aedf8fbe75be282b1fe7d68457a123a20b03c9779f9232c580a6e",
+   "bytes": 182468
+  },
+  "aud/voc/077.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/077.mp3",
+   "sha256": "686b010bb973f8a671c6dd2ea3513343eb85f4414e2a81e5405d15e267f4623a",
+   "bytes": 99712
+  },
+  "aud/voc/078.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/078.mp3",
+   "sha256": "3d13fe1c492a270e1fe4ac71e7de80e6c54931f2de366c44c9103dbc974e335e",
+   "bytes": 237430
+  },
+  "aud/voc/079.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/079.mp3",
+   "sha256": "1646f59cfc5db6cff1dab67b446043b16bf603872a24852d32d8dc8b18c23efc",
+   "bytes": 261671
+  },
+  "aud/voc/080.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/080.mp3",
+   "sha256": "1776e6018eb59af646ec66d72dee6af4bbf93d2bc7c7a597579f0fb310c09c41",
+   "bytes": 163869
+  },
+  "aud/voc/081.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/081.mp3",
+   "sha256": "be8d357f96020f80cc46530aac1333fe32acf991d904c94b9072542e77dcb7f7",
+   "bytes": 1002223
+  },
+  "aud/voc/082.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/082.mp3",
+   "sha256": "b80726f5953a9d30b28023874f22b6b1f016ec2d3da33bb4ab50d6dc9bf3f4f1",
+   "bytes": 562995
+  },
+  "aud/voc/083.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/083.mp3",
+   "sha256": "bc1b5f15189c454c60d12e3299c63ca36dc6720d0e7a34c859ef91ab8417c358",
+   "bytes": 173900
+  },
+  "aud/voc/084.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/084.mp3",
+   "sha256": "e42c674dba08a5137b9d71e4a249e3f01125cf97e130509357d8525a6cc60160",
+   "bytes": 315170
+  },
+  "aud/voc/085.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/085.mp3",
+   "sha256": "7d9a462134112e6e976951ef9c9afafe688bfa995e96dec240ab588b63dd98dd",
+   "bytes": 199813
+  },
+  "aud/voc/086.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/086.mp3",
+   "sha256": "c7cc241c8216f63a5d56b9d62f52924e327faa6fbaa8402cfba93b4610d2d3e7",
+   "bytes": 464381
+  },
+  "aud/voc/086b.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/086b.mp3",
+   "sha256": "6211d30fde44ae716e7f277cf1c2d56ba44e9d8773b4492224f161710f2f66c8",
+   "bytes": 175154
+  },
+  "aud/voc/087.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/087.mp3",
+   "sha256": "5fe58287c2b81b55e061fb67a7206756208bf0ee7df8d0fc9560089bbd982468",
+   "bytes": 272965
+  },
+  "aud/voc/088.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/088.mp3",
+   "sha256": "23d4b7bffea5909942562aab308ce4026fadf9c04894883d22d3e8719ef7819c",
+   "bytes": 832776
+  },
+  "aud/voc/089.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/089.mp3",
+   "sha256": "9807bc02cfa0490a36feaf7d0207d07167fff0176f7979a09625402bf47969b8",
+   "bytes": 463754
+  },
+  "aud/voc/090.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/090.mp3",
+   "sha256": "c6de5bc2a84d88bbd055f3a89701113307f52e6b3489945912cf426cf34d4d12",
+   "bytes": 83621
+  },
+  "aud/voc/091.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/091.mp3",
+   "sha256": "4ddf815cc890b503fdf2b5cf1f0d0047ea578a082bdec2eb23681a06083b3e2c",
+   "bytes": 507640
+  },
+  "aud/voc/092.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/092.mp3",
+   "sha256": "3ff2b87e36bbe30f93a53d47be430a366360b079fd6edee9edf0ced56d8a013b",
+   "bytes": 693005
+  },
+  "aud/voc/093.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/093.mp3",
+   "sha256": "2f65407dc2b9df41da68f391ff28b17e73b3d8d2c1e00be7f96367c0a6b5e952",
+   "bytes": 1870452
+  },
+  "aud/voc/094.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/094.mp3",
+   "sha256": "fe27784560a5c4a3b98e8108c2b350a5d60a3b5edb1e91477b57207f2f735af5",
+   "bytes": 191872
+  },
+  "aud/voc/095.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/095.mp3",
+   "sha256": "0ebeb64c4ab9f27a9ae05a4c82e4794c93474d94eb9f044e2494e8528a6649fe",
+   "bytes": 338576
+  },
+  "aud/voc/096.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/096.mp3",
+   "sha256": "303881c563329d8e300e1a5e393616d5750ef3f9579b3a41f562ad1e053e8494",
+   "bytes": 430527
+  },
+  "aud/voc/097.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/097.mp3",
+   "sha256": "2e334cb7af94fdc1c4598158b945799060cd5f59ab85bb918e403a45f70e83d7",
+   "bytes": 42034
+  },
+  "aud/voc/098.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/098.mp3",
+   "sha256": "2d7e5e1ac12bbb23d7ba1ed9b082b8390532e76bd67bb11bc8bfb0594c202a6f",
+   "bytes": 234922
+  },
+  "aud/voc/099.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/099.mp3",
+   "sha256": "fcf6e46ce4b68b110fd9482d262b4c3d02927c2c5a26109174d9b26035a809aa",
+   "bytes": 200440
+  },
+  "aud/voc/100.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/100.mp3",
+   "sha256": "4b541b4f98bdbcf83932625c6f36f8993b50a7843450dfa4061a9e6918ff874a",
+   "bytes": 282569
+  },
+  "aud/voc/101.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/101.mp3",
+   "sha256": "c3d6c2fb72206a7e857c5cf3fdf7b72462c4d69c56a65d0c80f8cebeeefbf1db",
+   "bytes": 160107
+  },
+  "aud/voc/102.mp3": {
+   "url": "https://media.la.utexas.edu:443/fi/aud/voc/102.mp3",
+   "sha256": "7427ba9d018c76bc5392bfb600a4ac2688cef2398b74c3cb91d898ba7ba5481b",
+   "bytes": 746621
+  },
+  "files/Interlude-Review-exercises-Ch0-7.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/Interlude-Review-exercises-Ch0-7.pdf",
+   "sha256": "7b8bd19abc16dd1ca9d8b1cee75faf2a931ec0072fc845e9124e452ba9d2f17c",
+   "bytes": 3093651
+  },
+  "files/vid_int_fr_01.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_fr_01.pdf",
+   "sha256": "1e8d4393ffa45e39c025f3f73bf58774eb6b5434a4b5c9341ad1b433edf6c523",
+   "bytes": 2200056
+  },
+  "files/vid_int_fr_02.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_fr_02.pdf",
+   "sha256": "c7e7f66ec10b167e5e4bf450d83489665d5288ee40b13ae9fbd4a0edf9a784a8",
+   "bytes": 2205272
+  },
+  "files/vid_int_fr_03.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_fr_03.pdf",
+   "sha256": "fea2b4eb51fe68b7fc1b68612d83de51abf6782971d347547109aecfd62ee90c",
+   "bytes": 1561208
+  },
+  "files/vid_int_fr_04.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_fr_04.pdf",
+   "sha256": "0d01804ecc301a55f9f4f7358711f737168ad89dda2effcb6c75b6914832ebd2",
+   "bytes": 2192199
+  },
+  "files/vid_int_fr_05.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_fr_05.pdf",
+   "sha256": "aa132a8d6d5ad8018fa7b44d0fccd8108e2cd97b92906d8efe9e1e5ce85dfd22",
+   "bytes": 2195117
+  },
+  "files/vid_int_fr_06.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_fr_06.pdf",
+   "sha256": "548e101955f43683be3bc9298c3059bd12ec4937e28d21ec1ba2d9288f5ecda5",
+   "bytes": 1556350
+  },
+  "files/vid_int_fr_07.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_fr_07.pdf",
+   "sha256": "420be5ab0894309d4f91cc908fd298312847907885c44498f42f7deeb3b89d65",
+   "bytes": 1571108
+  },
+  "files/vid_int_fr_08.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_fr_08.pdf",
+   "sha256": "14c301b11650e14e0eb89e8fee5ceffb5c91ff2c0a750a36b77bb23319afa06e",
+   "bytes": 2201371
+  },
+  "files/vid_int_fr_09.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_fr_09.pdf",
+   "sha256": "3736d04d6afb51122be753aac395a79ccdc8b8c490077a241c3cc27284b4873d",
+   "bytes": 1556175
+  },
+  "files/vid_int_fr_10.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_fr_10.pdf",
+   "sha256": "b99c245a596aac85b153eb1ff9dbd9a9228bf485a9e8a1952ceeb04a8f28ed70",
+   "bytes": 2205917
+  },
+  "files/vid_int_fr_11.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_fr_11.pdf",
+   "sha256": "4d9e23a0a3542cc3f57092a7f11f0edc0a515e195c4ae39e905caa6c0020756a",
+   "bytes": 2214185
+  },
+  "files/vid_int_fr_12.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_fr_12.pdf",
+   "sha256": "991a014c3fc2d1f6eaa08acec3dcec295194bff8df0294cbf3a9236b04f09d2c",
+   "bytes": 2204068
+  },
+  "files/vid_int_fr_13.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_fr_13.pdf",
+   "sha256": "87a876b518fcfaf72c26c3ea55752c3ca5202d7920270d48cbc23d3eb7e22bf1",
+   "bytes": 2195138
+  },
+  "files/vid_int_usa_01.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_usa_01.pdf",
+   "sha256": "181308a8e21870155d5f4248ba2fb57c2ac92fa35d51781ecd4b6cbd0cb77a20",
+   "bytes": 1492501
+  },
+  "files/vid_int_usa_02.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_usa_02.pdf",
+   "sha256": "16ff083533c866060e25f3f6b8618594fba79b1221656325e8b5f4c5dedfb353",
+   "bytes": 2156605
+  },
+  "files/vid_int_usa_03.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_usa_03.pdf",
+   "sha256": "a442576c76afb06008cb893824f795ddf9b9a5f8af8d1377a98feda37f861e68",
+   "bytes": 2795480
+  },
+  "files/vid_int_usa_04.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_usa_04.pdf",
+   "sha256": "c60849a532f323864f9c49474f778a8c77f82a5a0cae73ea35a8b3379129457c",
+   "bytes": 2156699
+  },
+  "files/vid_int_usa_05.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_usa_05.pdf",
+   "sha256": "f7830c923ddcd73d3e8b7830ea8978faa1eb2bb37d8f1bab3a53b5d904ea37a2",
+   "bytes": 2146300
+  },
+  "files/vid_int_usa_06.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_usa_06.pdf",
+   "sha256": "9e7fe33a3f78d4d184c1a0d2c607d3349efb8567e51949181f97413ff8f16161",
+   "bytes": 2779127
+  },
+  "files/vid_int_usa_07.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_usa_07.pdf",
+   "sha256": "fb764a8de6b3a962b48b2b7746817e568fe7d77a10c9bafe0b05e627100d4864",
+   "bytes": 2790856
+  },
+  "files/vid_int_usa_08.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_usa_08.pdf",
+   "sha256": "f010454b4a289b8afff69b60388c623d24b9492c87179dc454010cc98a64099e",
+   "bytes": 2145481
+  },
+  "files/vid_int_usa_09.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_usa_09.pdf",
+   "sha256": "bad901a00f4a9464d05aef7849f5111fa9f5f1a44ca63f7cbafd71a501037adf",
+   "bytes": 2142888
+  },
+  "files/vid_int_usa_10.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_usa_10.pdf",
+   "sha256": "f3ff5d39c0de0b3722065d8a89de9388f66c8613c0e5dfdc73172ca3d6ee1acc",
+   "bytes": 2781242
+  },
+  "files/vid_int_usa_11.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_usa_11.pdf",
+   "sha256": "4d054f1921dceb0ae32bb8eb90224d3bfa152e37f1ab4fdbe6f420e1da1decf8",
+   "bytes": 2782273
+  },
+  "files/vid_int_usa_12.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_usa_12.pdf",
+   "sha256": "68550b65ab07f0b83d5fcec89a15bd17f630477f5b0d303762967455ce236635",
+   "bytes": 2156942
+  },
+  "files/vid_int_usa_13.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_int_usa_13.pdf",
+   "sha256": "42d5e8001fe305ff9bbf2577e99151cc3b7f64e769124ee44c3eecda07c2e38a",
+   "bytes": 2149730
+  },
+  "files/vid_voc_00.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_voc_00.pdf",
+   "sha256": "5d013bc5470aab9601dd3a5f6665e37ca3eadd068c0cb19cc0f3fa2a097da160",
+   "bytes": 3075998
+  },
+  "files/vid_voc_01.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_voc_01.pdf",
+   "sha256": "96d8a0c2e4db4e5fbf3456eae7ead03a9c2f75109cc3999c8695813a70ca6e2b",
+   "bytes": 1102451
+  },
+  "files/vid_voc_02.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_voc_02.pdf",
+   "sha256": "79225b3db22c7219f916c59605d2c3a90fa73513e976f87cdd6d99a2162b3c94",
+   "bytes": 5155201
+  },
+  "files/vid_voc_03.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_voc_03.pdf",
+   "sha256": "1aad0a781b2e94a488852abe111e4f0675c3a2b7c0f80e9c391bbeb0981c9887",
+   "bytes": 1154999
+  },
+  "files/vid_voc_04.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_voc_04.pdf",
+   "sha256": "a1c358f223ec63e623d878ba79936a8d61e7dd93432caee1925f349bde96f833",
+   "bytes": 6261002
+  },
+  "files/vid_voc_05.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_voc_05.pdf",
+   "sha256": "de130c707da39acdd147b3badd3a6c6d68745309bd169231cad05e9b390c6ede",
+   "bytes": 1736705
+  },
+  "files/vid_voc_06.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_voc_06.pdf",
+   "sha256": "ce2c5132980c202a37d4bd78625fa3de8a218af537f620079a78b13bc186ab15",
+   "bytes": 1704627
+  },
+  "files/vid_voc_07.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_voc_07.pdf",
+   "sha256": "72f5d9e7f72d5266d44c5070413211c853f856fd2aad063a07d3358a9ebd795e",
+   "bytes": 1875050
+  },
+  "files/vid_voc_08.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_voc_08.pdf",
+   "sha256": "aeb3b65580e5964d9781f8b24852398a6a934abacfa755ba6632f9ce6963addf",
+   "bytes": 1099451
+  },
+  "files/vid_voc_09.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_voc_09.pdf",
+   "sha256": "2bfbf2ff9886e40a9eabb12997d1518229a9fc8dca7f3b1acf69e34ec3a3db3b",
+   "bytes": 1094429
+  },
+  "files/vid_voc_10.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_voc_10.pdf",
+   "sha256": "e19dbb88ffe7fa9c1881bd4b82ef7871159b689365dda9330c2a1eafa5d5b9b1",
+   "bytes": 1069330
+  },
+  "files/vid_voc_11.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_voc_11.pdf",
+   "sha256": "8edb57c830c9e24e19dd6d46fe9e2f301119245299bdf805880f6c75ab5d1114",
+   "bytes": 1107890
+  },
+  "files/vid_voc_12.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_voc_12.pdf",
+   "sha256": "9394f27e7cf8ac521d684d26b31aef482d7ad65eaf39d2751239eea57a9b50bb",
+   "bytes": 1083859
+  },
+  "files/vid_voc_13.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vid_voc_13.pdf",
+   "sha256": "02de464e4ae7f913ae9ee1f22e90fde253bfcfa001090f583cfcb15a4400e182",
+   "bytes": 1601130
+  },
+  "files/vocprep_01.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vocprep_01.pdf",
+   "sha256": "fe26a7cdf92dc6a48f7a5211b42c193dc6b2377746a6188a3d25609a92a2141c",
+   "bytes": 77205
+  },
+  "files/vocprep_02.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vocprep_02.pdf",
+   "sha256": "57a0dff73f861d458d8e56a44198c284017b81c3a25c7ed4b57366105c36468c",
+   "bytes": 72062
+  },
+  "files/vocprep_03.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vocprep_03.pdf",
+   "sha256": "7bd533d06fee8a46caf20b0a5955a5e1255e95b67d6942acb7cac8c0d6301472",
+   "bytes": 73056
+  },
+  "files/vocprep_04.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vocprep_04.pdf",
+   "sha256": "fe3049245dfec287df603c6958f760dec003bae86e07cf9db3688acf5fc49928",
+   "bytes": 74014
+  },
+  "files/vocprep_05.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vocprep_05.pdf",
+   "sha256": "ce5d6d8313950f2ae3761b068bb995c38021613bb0ea58203fdf81761a6e8ab5",
+   "bytes": 74234
+  },
+  "files/vocprep_06.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vocprep_06.pdf",
+   "sha256": "ce353d28d8f527955a8a712ee285452cd8a64a155a80f894d2fb4699aa6f2290",
+   "bytes": 67856
+  },
+  "files/vocprep_07.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vocprep_07.pdf",
+   "sha256": "4b1bd3139b89ad5cc210f72b4ba1ffa9907bdf18a76845338b45cf8fea8fe4c2",
+   "bytes": 75747
+  },
+  "files/vocprep_08.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vocprep_08.pdf",
+   "sha256": "67a7106d24aa744f28987b0adc7295975a3f16528fca25ae468361c7abdee003",
+   "bytes": 68791
+  },
+  "files/vocprep_09.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vocprep_09.pdf",
+   "sha256": "490b750caba4d8a6b2ac821bb70d56eea81045c1069a77e3183fa0a72ece5d3c",
+   "bytes": 69045
+  },
+  "files/vocprep_10.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vocprep_10.pdf",
+   "sha256": "75b528f26a80dec80e5f22279efd246a38bedf2d32bff5f97b0aa53812b79e12",
+   "bytes": 67561
+  },
+  "files/vocprep_11.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vocprep_11.pdf",
+   "sha256": "c229acc85c4555e7bbda44d09d1e7c85de21b3ccef3797160a22af8777847aa3",
+   "bytes": 68418
+  },
+  "files/vocprep_12.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vocprep_12.pdf",
+   "sha256": "2fdbfec06f25318e61a14d9b7f3f4deb2d1dea0cf66011f5bb7bc66554234da6",
+   "bytes": 68977
+  },
+  "files/vocprep_13.pdf": {
+   "url": "https://www.laits.utexas.edu/fi/sites/default/files/vocprep_13.pdf",
+   "sha256": "4acaae8316540e42634aae4c58120f043daa480db17c9a0ad99f3264bf8e3ee3",
+   "bytes": 67612
+  },
+  "fivideo/chapitre-01-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-je-me-pr%c3%a9sente.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-01-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-je-me-pr%c3%a9sente/",
+   "sha256": "a1586e7e42fea45cd2aeba77072e179b07f5bc0491127eb1c5a46c10845dd88f",
+   "bytes": 25324
+  },
+  "fivideo/chapitre-01-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-qui-est-ce.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-01-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-qui-est-ce/",
+   "sha256": "693e86f68018bc88ab7b3a532ae9118c66d4c921626adfddc9af2465e426b296",
+   "bytes": 24553
+  },
+  "fivideo/chapitre-01-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-je-me-pr%c3%a9sente.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-01-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-je-me-pr%c3%a9sente/",
+   "sha256": "0c4541376a6c838fe5bd21867034eb27df36b33734f2399ee7e96b9f1af9c98c",
+   "bytes": 24959
+  },
+  "fivideo/chapitre-01-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-qui-est-ce.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-01-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-qui-est-ce/",
+   "sha256": "7951e4b28099a8221def3a4e72eadecc256f9465e10ffa1ff011f5691c3e69af",
+   "bytes": 23616
+  },
+  "fivideo/chapitre-01-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-je-me-pr%c3%a9sente.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-01-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-je-me-pr%c3%a9sente/",
+   "sha256": "7262613aa4190b63efaa42d6298541c4c6ec86e67f2600dd1467614497f44b51",
+   "bytes": 25659
+  },
+  "fivideo/chapitre-01-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-qui-est-ce.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-01-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-qui-est-ce/",
+   "sha256": "46dfa42639a405a9f49f2aab0c81680610e930d1ffac7d0fd9c3f609e3a2ab75",
+   "bytes": 24148
+  },
+  "fivideo/chapitre-01-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-je-me-pr%c3%a9sente.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-01-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-je-me-pr%c3%a9sente/",
+   "sha256": "c3ab2f2c712c2d0b66cbe0371e73cf8316ac6b1721d641270164715c76d816b9",
+   "bytes": 24441
+  },
+  "fivideo/chapitre-01-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-qui-est-ce.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-01-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-qui-est-ce/",
+   "sha256": "4185a020c244ecbfc4b75bb38a587949fe895f89cf5fc3bde0d88a4fb7907f31",
+   "bytes": 24063
+  },
+  "fivideo/chapitre-01-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-je-me-pr%c3%a9sente.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-01-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-je-me-pr%c3%a9sente/",
+   "sha256": "b4178b2873f5c67ad1e9bf606d9aba710164abefdee283815a80ed84773e4f60",
+   "bytes": 24344
+  },
+  "fivideo/chapitre-01-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-qui-est-ce.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-01-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-qui-est-ce/",
+   "sha256": "3b71372d48d18c6e7978361d68dab1640002d541631336dde21cb7bfdce8b4da",
+   "bytes": 24193
+  },
+  "fivideo/chapitre-01-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-je-me-pr%c3%a9sente.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-01-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-je-me-pr%c3%a9sente/",
+   "sha256": "f73c4eeb316009173f3ee9c7bc2b67a4208ad64caa2f35e18fc520a6bfcb564c",
+   "bytes": 25132
+  },
+  "fivideo/chapitre-01-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-qui-est-ce.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-01-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-qui-est-ce/",
+   "sha256": "1e05e633bb7480785c8172dac09fe00e156c2bc74eb1d31f87a741a6c66cef0a",
+   "bytes": 24017
+  },
+  "fivideo/chapitre-01-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-je-me-pr%c3%a9sente.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-01-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-je-me-pr%c3%a9sente/",
+   "sha256": "9439dccaa4f07ed40a770e4f01412d908eb85545e9001f18f919899d16e8137d",
+   "bytes": 24159
+  },
+  "fivideo/chapitre-01-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-qui-est-ce.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-01-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-qui-est-ce/",
+   "sha256": "2628a8023be51a6242d00596029aad047bbe8ca2cbbe506393414fc8db4dcd06",
+   "bytes": 25654
+  },
+  "fivideo/chapitre-02-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-ma-famille.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-02-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-ma-famille/",
+   "sha256": "89bedb638b67e0d057d9e56936289239fbb51a014221cf87f061b441ae148efc",
+   "bytes": 26744
+  },
+  "fivideo/chapitre-02-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-questions-personnelles.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-02-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-questions-personnelles/",
+   "sha256": "681e401d2686bc4410526d1ea2ecb423e21543f0ebdf60be51a16464aac97dcc",
+   "bytes": 27553
+  },
+  "fivideo/chapitre-02-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-ma-famille.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-02-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-ma-famille/",
+   "sha256": "beaa4a1f791a77f5529c9bd241b18f8fc6ae587df4b1ce03fea7382d21f8a68d",
+   "bytes": 27052
+  },
+  "fivideo/chapitre-02-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-questions-personnelles.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-02-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-questions-personnelles/",
+   "sha256": "810a72b453fb1fcc71b44ed700fccd4f6cbcaf681c5cd89eb5cb22c6c7f38c43",
+   "bytes": 26643
+  },
+  "fivideo/chapitre-02-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-ma-famille.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-02-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-ma-famille/",
+   "sha256": "1b9c989a3d95a7c79dbc4acab57f1a13090a8c3bc55e28fb7aefd74f6fdeb049",
+   "bytes": 25908
+  },
+  "fivideo/chapitre-02-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-questions-personnelles.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-02-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-questions-personnelles/",
+   "sha256": "ce9ed1dbb3803c7472a9c2dcdd1c98813ae52dc1e2a9cf6f01f29bda4426f078",
+   "bytes": 27267
+  },
+  "fivideo/chapitre-02-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-ma-famille.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-02-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-ma-famille/",
+   "sha256": "6320aed1e39e3c9591816aaa35fc420d23760c7ce47ae0d43d232be83068dc1e",
+   "bytes": 28883
+  },
+  "fivideo/chapitre-02-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-questions-personnelles.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-02-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-questions-personnelles/",
+   "sha256": "2a76620a24c90f0f01eb66abb27a8f32a6c4eaf7ba7854a54c1d84cd0958b339",
+   "bytes": 24600
+  },
+  "fivideo/chapitre-02-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-ma-famille.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-02-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-ma-famille/",
+   "sha256": "d9417550637d715123845f0d8593c4b4768c397f0771516d222eea36befe8189",
+   "bytes": 29179
+  },
+  "fivideo/chapitre-02-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-questions-personnelles.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-02-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-questions-personnelles/",
+   "sha256": "3d663a59937d4f91baa2b0cb9069a66cab37fe98204f7a1802eda73eec7ff2f2",
+   "bytes": 24827
+  },
+  "fivideo/chapitre-02-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-ma-famille.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-02-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-ma-famille/",
+   "sha256": "19ac29c84214d575153df553355e72c01665566b085e08a60907f6914e3d7ff9",
+   "bytes": 26956
+  },
+  "fivideo/chapitre-02-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-questions-personnelles.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-02-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-questions-personnelles/",
+   "sha256": "546150150ad75f01d396bc949c75cb17121694e172492a0350ec9cb10a17b27c",
+   "bytes": 24790
+  },
+  "fivideo/chapitre-02-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-ma-famille.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-02-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-ma-famille/",
+   "sha256": "fb113f5b947af44a805057bb1077a43921bfa741dc44a7c817dd40b75da2b207",
+   "bytes": 28664
+  },
+  "fivideo/chapitre-02-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-questions-personnelles.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-02-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-questions-personnelles/",
+   "sha256": "68b0ad5aeeeea80878277be39dd2f67a73c349da7c960db25c0daefd82ff9c42",
+   "bytes": 24876
+  },
+  "fivideo/chapitre-03-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-le-temps.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-le-temps/",
+   "sha256": "b4a0242317a171be80977c8390e18274043249b551470c020755a342fb8c1447",
+   "bytes": 24716
+  },
+  "fivideo/chapitre-03-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-le-week-end-prochain.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-le-week-end-prochain/",
+   "sha256": "c43c4fb5fb667fa0e4b95d948280360552e6da2bd000daed18e4922a1e418156",
+   "bytes": 24384
+  },
+  "fivideo/chapitre-03-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-le-week-end.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-le-week-end/",
+   "sha256": "e7761b130de693f141d2dc006038164f5b7f8bb1d169cb2bee5a10ffe5d073e4",
+   "bytes": 25020
+  },
+  "fivideo/chapitre-03-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-les-vacances.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-les-vacances/",
+   "sha256": "4eec0a53f4256b3c94072846f1512c3643a58fe1773539022c4d1a9379760199",
+   "bytes": 24411
+  },
+  "fivideo/chapitre-03-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-le-temps.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-le-temps/",
+   "sha256": "5d764ac7940ee232f74af0c616e423e3beb13d4937d6ae512dd508c9c61f16d0",
+   "bytes": 23862
+  },
+  "fivideo/chapitre-03-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-le-week-end-prochain.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-le-week-end-prochain/",
+   "sha256": "383f5183510235e68d5eed39d2e8d2eea2e50cff90cf3a2cd3141f66f1c2747b",
+   "bytes": 23815
+  },
+  "fivideo/chapitre-03-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-le-week-end.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-le-week-end/",
+   "sha256": "afacfcc8ac48802cb69547275f9b99eb976712ffb1a32cb719b63c02fafa1854",
+   "bytes": 24663
+  },
+  "fivideo/chapitre-03-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-les-vacances.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-les-vacances/",
+   "sha256": "7b4367d9af0c46efd3454bdaf2066d9f877486ca85d53291a28e4d41de6c9c03",
+   "bytes": 24057
+  },
+  "fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-le-temps.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-le-temps/",
+   "sha256": "6781a5a99cc7ab873619aa0d5cf51764fe4f09409adae6e0cdfe47d29c34438d",
+   "bytes": 24065
+  },
+  "fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-le-week-end-prochain.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-le-week-end-prochain/",
+   "sha256": "fd62d9a12ec97a4edcd2d56e939028ec2cb5bc25737ccdb68bb2665164bd55ca",
+   "bytes": 23558
+  },
+  "fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-le-week-end.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-le-week-end/",
+   "sha256": "9ebb0169cee343add2117123b81e675bfb4294f6350dcebd27a465af02ea0846",
+   "bytes": 24311
+  },
+  "fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-les-vacances.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-les-vacances/",
+   "sha256": "00db22e19c898130ae7a4a1e7c78d33f98eb6ba2281a70afd266a04786d4c0a9",
+   "bytes": 24409
+  },
+  "fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-le-temps.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-le-temps/",
+   "sha256": "cb330b8987ebfaa461cc4ed571930346135e34871e902923166c26247f0bf59d",
+   "bytes": 23976
+  },
+  "fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-le-week-end.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-le-week-end/",
+   "sha256": "e9f098bc96b43e0bd9b095b147e096084bc63aaa2f47b07ee79f0e9852198a4d",
+   "bytes": 24190
+  },
+  "fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-les-vacances.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-les-vacances/",
+   "sha256": "00ec66e8d6171891f942be1476c8a41e464b240eb5e22ccacc5fc06937b4c653",
+   "bytes": 24633
+  },
+  "fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-le-temps.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-le-temps/",
+   "sha256": "5da35d4815a14cc47f2d5595887ad7eec4f4379fca3ace3780ee192567e8ad07",
+   "bytes": 24726
+  },
+  "fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-le-week-end-prochain.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-le-week-end-prochain/",
+   "sha256": "2f005fe3d0116815ee5b50f64d1301ab8e3719aad347252d4690175cbf19550a",
+   "bytes": 23610
+  },
+  "fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-le-week-end.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-le-week-end/",
+   "sha256": "fd86d003d2584cbccff3926c965101c3553bd7ae596a7943d072931f6775d278",
+   "bytes": 24014
+  },
+  "fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-les-vacances.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-les-vacances/",
+   "sha256": "77c491b9dd4639f6625a5e90c591724fc3f4e2e7b7aa9cb5827ddf5a3a9908a0",
+   "bytes": 25562
+  },
+  "fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-le-temps.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-le-temps/",
+   "sha256": "40d00c2759aa84805fb811255784a4862830a49ab7989febc6bd5e2fa0e07a54",
+   "bytes": 24168
+  },
+  "fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-le-week-end-prochain.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-le-week-end-prochain/",
+   "sha256": "aa7c8353e2a5f51f40f9790b27b19aafd5de4ba8ae39fed2ce10f6a6d5e99bb4",
+   "bytes": 23700
+  },
+  "fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-le-week-end.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-le-week-end/",
+   "sha256": "8c63088198bc85d954b05fa6daf265bfe77c13aa0de7289d15859f9ee5d90344",
+   "bytes": 24127
+  },
+  "fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-les-vacances.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-03-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-les-vacances/",
+   "sha256": "bfbfeb8e29744113fdf65c4c4386c40847f131f78cbc765e60a22f7b7b742ba4",
+   "bytes": 24432
+  },
+  "fivideo/chapitre-04-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-les-st%c3%a9r%c3%a9otypes.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-04-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-les-st%c3%a9r%c3%a9otypes/",
+   "sha256": "0f48f4b19e8b46ea04cf2f459cfeaa6b93da0a74309a245cf03ad93a20e190d0",
+   "bytes": 24276
+  },
+  "fivideo/chapitre-04-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-votre-c%c3%a9l%c3%a9brit%c3%a9-favorite.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-04-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-votre-c%c3%a9l%c3%a9brit%c3%a9-favorite/",
+   "sha256": "d78adec2a926f4fb9f465130c3c2f6fd3d08a1e5a66c8b0442d9b3784fae2e67",
+   "bytes": 26991
+  },
+  "fivideo/chapitre-04-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-votre-portrait.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-04-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-votre-portrait/",
+   "sha256": "bb5e7ba8b47ec951ced1d9dd42c184cb32660725f7f7b47078fdddf6652e7785",
+   "bytes": 24874
+  },
+  "fivideo/chapitre-04-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-les-st%c3%a9r%c3%a9otypes.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-04-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-les-st%c3%a9r%c3%a9otypes/",
+   "sha256": "370bc790113cf28c5efc2acb67e1f80b19268c4529424dd01734e03ca9684689",
+   "bytes": 25671
+  },
+  "fivideo/chapitre-04-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-votre-portrait.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-04-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-votre-portrait/",
+   "sha256": "2a72cd0cc2ed3f46e47305ef57b3450aa0ec6833be09cf6a731181dc1bf66429",
+   "bytes": 25375
+  },
+  "fivideo/chapitre-04-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-les-st%c3%a9r%c3%a9otypes.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-04-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-les-st%c3%a9r%c3%a9otypes/",
+   "sha256": "fc02dfb678fa4735669295d7051a486ba2c533485d99fe076df46edb41caa5bd",
+   "bytes": 25750
+  },
+  "fivideo/chapitre-04-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-votre-c%c3%a9l%c3%a9brit%c3%a9-favorite.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-04-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-votre-c%c3%a9l%c3%a9brit%c3%a9-favorite/",
+   "sha256": "7d2e6195db4616269d36e4dfb410645d1124e49075c9e0dc8b92543e64989e0a",
+   "bytes": 25473
+  },
+  "fivideo/chapitre-04-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-votre-portrait.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-04-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-votre-portrait/",
+   "sha256": "d249ec9422cce013212591513e94a08e809b11bcf89b02ab95a3c9e3c8f71a95",
+   "bytes": 24538
+  },
+  "fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-les-st%c3%a9r%c3%a9otypes.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-les-st%c3%a9r%c3%a9otypes/",
+   "sha256": "48a41f99aeebd912e7a3a9ce40684aa6a9b41ebac0135862dbac2b1a12075601",
+   "bytes": 27189
+  },
+  "fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-votre-c%c3%a9l%c3%a9brit%c3%a9-favorite.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-votre-c%c3%a9l%c3%a9brit%c3%a9-favorite/",
+   "sha256": "e97af8e782d02ccd1d46bc689242c7b94d7dd19ee539d9b9221bd4a8bb434240",
+   "bytes": 27254
+  },
+  "fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-votre-portrait.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-votre-portrait/",
+   "sha256": "c89ea94d8fdb2a945e0089cd7955d925d5d36e1afb1d7aaa6cb13ad93ff54d08",
+   "bytes": 24264
+  },
+  "fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-les-st%c3%a9r%c3%a9otypes.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-les-st%c3%a9r%c3%a9otypes/",
+   "sha256": "132298e0642f21d560ced65d68c1e5a27a2946a0d9f03df7eba1558a9e782eb8",
+   "bytes": 26918
+  },
+  "fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-votre-c%c3%a9l%c3%a9brit%c3%a9-favorite.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-votre-c%c3%a9l%c3%a9brit%c3%a9-favorite/",
+   "sha256": "65b27cc534c31b69c8d0cfaca3c1d13e03fac416daf817c3ae1d0f6ecff1754e",
+   "bytes": 24542
+  },
+  "fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-votre-portrait.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-votre-portrait/",
+   "sha256": "d0fb562145120410e35376cb5a45cb7c37fe57863476972386d1e00aecfdc4ae",
+   "bytes": 25514
+  },
+  "fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-les-st%c3%a9r%c3%a9otypes.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-les-st%c3%a9r%c3%a9otypes/",
+   "sha256": "9bbeccef5aa5a29f38e04084b1889d8277240738b5943ace6f79e56ffd6e7ef5",
+   "bytes": 26909
+  },
+  "fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-votre-portrait.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-votre-portrait/",
+   "sha256": "ed680cbfc1e59e51d417a3cd09a080a381eefa70737167989ec813f0142436de",
+   "bytes": 24546
+  },
+  "fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-les-st%c3%a9r%c3%a9otypes.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-les-st%c3%a9r%c3%a9otypes/",
+   "sha256": "711f963133407c4a20ab6ebedc12bab31a9a1b9f00c32149ffe56e990622d775",
+   "bytes": 25049
+  },
+  "fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-votre-c%c3%a9l%c3%a9brit%c3%a9-favorite.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-votre-c%c3%a9l%c3%a9brit%c3%a9-favorite/",
+   "sha256": "ad4bdd234eb910dbae3b11d2773c132ffbe0f12c4b320cd42853ebec2c0b84e2",
+   "bytes": 24154
+  },
+  "fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-votre-portrait.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-04-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-votre-portrait/",
+   "sha256": "caf634ee67306c043a6f3199da4454d3c2ec80cc8d1f8229cac833ca9bf7b03a",
+   "bytes": 24366
+  },
+  "fivideo/chapitre-05-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-la-cuisine-fran%c3%a7aise.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-05-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-la-cuisine-fran%c3%a7aise/",
+   "sha256": "b125ee5e3da5dafeb4e91823d86d388471b2c7c0fe3bba251760e9399c306ed8",
+   "bytes": 24874
+  },
+  "fivideo/chapitre-05-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-la-cuisine.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-05-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-la-cuisine/",
+   "sha256": "ff9e713f5b87c88e43b64921177b2ec23365465de0200422f33d2c5f793a4485",
+   "bytes": 24802
+  },
+  "fivideo/chapitre-05-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-les-repas.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-05-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-les-repas/",
+   "sha256": "2fffb9d8178dc3107cf0d414d13fa75c3a44db1c36f19e75ef262ae97c82cae7",
+   "bytes": 27427
+  },
+  "fivideo/chapitre-05-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-la-cuisine-fran%c3%a7aise.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-05-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-la-cuisine-fran%c3%a7aise/",
+   "sha256": "0a511b342297d09abe7a84ee5843b11136a7ebe8c42a68aa399d606341b6459e",
+   "bytes": 24387
+  },
+  "fivideo/chapitre-05-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-la-cuisine.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-05-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-la-cuisine/",
+   "sha256": "4b5d1e20d1bccb1cddada6c314df68f7f6e3acd8356730f3a43832926f5f7454",
+   "bytes": 24623
+  },
+  "fivideo/chapitre-05-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-les-repas.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-05-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-les-repas/",
+   "sha256": "76c80ff658d2c633455d10a42dbe1874dc63e610c4abb5aff28d79b2ca537a02",
+   "bytes": 26326
+  },
+  "fivideo/chapitre-05-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-la-cuisine.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-05-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-la-cuisine/",
+   "sha256": "861570835a965e850fd0ab46cc466d89c49e6413782b680d15cf7c7f276746bc",
+   "bytes": 25218
+  },
+  "fivideo/chapitre-05-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-les-repas.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-05-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-les-repas/",
+   "sha256": "2aaece03fad7fdd7dad51f74bef0d53cf2a205012fc6a825d2f26850db6aefb6",
+   "bytes": 27237
+  },
+  "fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-la-cuisine-fran%c3%a7aise.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-la-cuisine-fran%c3%a7aise/",
+   "sha256": "2f0f76a2beba36fa13a23649113d8cc18085dd9da2a23f8552b34727b6d34048",
+   "bytes": 25373
+  },
+  "fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-la-cuisine.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-la-cuisine/",
+   "sha256": "6b5a88d1c13df5770f59c55b94b2671afc45d821bba0d07d0be3c5401252f82c",
+   "bytes": 24892
+  },
+  "fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-les-repas.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-les-repas/",
+   "sha256": "558029c462ddeee4896340fd54880252dab3aaa15f50a3a414e4734f722c402b",
+   "bytes": 25958
+  },
+  "fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-la-cuisine-fran%c3%a7aise.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-la-cuisine-fran%c3%a7aise/",
+   "sha256": "0dfb7ed4b89d89f3bef0ea67d7ba73061a45375f33e2e53e81f5db216a85d6e3",
+   "bytes": 24133
+  },
+  "fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-la-cuisine.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-la-cuisine/",
+   "sha256": "69f8e98b911a7ad40ef6983dc41982e2436ffd56b57f92c3f412b3c13482abae",
+   "bytes": 24257
+  },
+  "fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-les-repas.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-les-repas/",
+   "sha256": "48be5aa23a5ae73145fe52d986b22387d73566476a51a12e3ab5b41aefd601b4",
+   "bytes": 24798
+  },
+  "fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-la-cuisine-fran%c3%a7aise.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-la-cuisine-fran%c3%a7aise/",
+   "sha256": "253aa6ab783672ab7ecef9edb0134d123bc3735d4c1cd1793a2b450247f828f2",
+   "bytes": 24338
+  },
+  "fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-la-cuisine.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-la-cuisine/",
+   "sha256": "2584d1312d3fd723376f323878c8175cf25e5adc629bc730fce089ab3b6afb37",
+   "bytes": 24067
+  },
+  "fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-les-repas.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-les-repas/",
+   "sha256": "5ea92fa01b43b78a7dccf47dcfc7e068da001a52e88577df8d74c4f30f4be039",
+   "bytes": 24464
+  },
+  "fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-la-cuisine-fran%c3%a7aise.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-la-cuisine-fran%c3%a7aise/",
+   "sha256": "62e65750ede21a49e5bfe41e2be3090c122beb080fc3b1341a152314d3b0c862",
+   "bytes": 24929
+  },
+  "fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-la-cuisine.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-la-cuisine/",
+   "sha256": "b4ce753b0e3c303e9599b064091b84b00f154877cae3c638c9b592a10d5b9410",
+   "bytes": 23688
+  },
+  "fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-les-repas.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-05-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-les-repas/",
+   "sha256": "fcbf8c9cd2d491a8dc9e002b66939e7103439babe48faa78a4b836e1f040acb5",
+   "bytes": 25607
+  },
+  "fivideo/chapitre-06-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-le-week-end-dernier.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-06-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-le-week-end-dernier/",
+   "sha256": "c8d70f1dc5ed7575cf2485add6f746ec0a250de4c35011932bc1caec29593d43",
+   "bytes": 24139
+  },
+  "fivideo/chapitre-06-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-votre-vie.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-06-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-votre-vie/",
+   "sha256": "30dd655b876e24f61f4dc50a8f7589188be7aef5da2b039c14aa482e0e9e9341",
+   "bytes": 24071
+  },
+  "fivideo/chapitre-06-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-le-week-end-dernier.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-06-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-le-week-end-dernier/",
+   "sha256": "f190886eb32e1fb592ed3b3ed651f30a120cd19bcafe17de5e5e8037f6edbc6f",
+   "bytes": 25378
+  },
+  "fivideo/chapitre-06-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-votre-vie.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-06-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-votre-vie/",
+   "sha256": "5dd233db724485e99db1c2aea3eee370b1fc3e9eb3189f343aa45d1e10c735ff",
+   "bytes": 23884
+  },
+  "fivideo/chapitre-06-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-le-week-end-dernier.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-06-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-le-week-end-dernier/",
+   "sha256": "8faf5c26d5dd437d51c5826287ec316addf3cd9073186c7c7e9df2bdc6e31a4b",
+   "bytes": 24003
+  },
+  "fivideo/chapitre-06-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-votre-vie.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-06-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-votre-vie/",
+   "sha256": "b1b34069630207c62f4b6a55969a38754dc563fecfafe9c7a359b55569333426",
+   "bytes": 24196
+  },
+  "fivideo/chapitre-06-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-le-week-end-dernier.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-06-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-le-week-end-dernier/",
+   "sha256": "8933cdef335c9765a9aff753d35d67af8b08f378b776f032abb94d258a8706ef",
+   "bytes": 24395
+  },
+  "fivideo/chapitre-06-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-votre-vie.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-06-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-votre-vie/",
+   "sha256": "f8d34a2702d88e0cea3c9a84149337308f86f689b6ab2ab5c42bcb909c6eec6f",
+   "bytes": 24568
+  },
+  "fivideo/chapitre-06-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-le-week-end-dernier.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-06-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-le-week-end-dernier/",
+   "sha256": "a8bdb3d7270ee85bf71ea0a3e59ef70bc1f86a682e1bf8da2f31180a6545a189",
+   "bytes": 24117
+  },
+  "fivideo/chapitre-06-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-votre-vie.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-06-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-votre-vie/",
+   "sha256": "8d9e4a026408f5ebf973ee9e87cc4c5bd0d929ecbafbbf170abc46c7322c7584",
+   "bytes": 23702
+  },
+  "fivideo/chapitre-06-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-le-week-end-dernier.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-06-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-le-week-end-dernier/",
+   "sha256": "7fbbb7b92519c3084c3679e0d353b4ae17c1936f8317a27a35c4deaf27f7a620",
+   "bytes": 23974
+  },
+  "fivideo/chapitre-06-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-votre-vie.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-06-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-votre-vie/",
+   "sha256": "6649746a758473b5d924710cba9b81eda454e708ccad5906b2a5aa7b4502094c",
+   "bytes": 23877
+  },
+  "fivideo/chapitre-06-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-le-week-end-dernier.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-06-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-le-week-end-dernier/",
+   "sha256": "db9094e6fbf681c97ee86ef2c802f4204f7ec1dbf0f1a56542b2848734204d70",
+   "bytes": 24697
+  },
+  "fivideo/chapitre-06-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-votre-vie.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-06-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-votre-vie/",
+   "sha256": "c49ea578c9e23b1f5fdc6e23675f18a72df9ca129ef7ae3c648c9666b8f0ca94",
+   "bytes": 24542
+  },
+  "fivideo/chapitre-07-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-%c3%a0-15-ans.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-07-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-%c3%a0-15-ans/",
+   "sha256": "bbdfc00745843de1be0a49ce9e656dc521e31c3e506dd64437a18196cc961cac",
+   "bytes": 23976
+  },
+  "fivideo/chapitre-07-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-les-f%c3%aates.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-07-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-les-f%c3%aates/",
+   "sha256": "258806673e031eb28a4d2d54e788739df32b7e4e6778adfa5f8b3e4a0e181f05",
+   "bytes": 25128
+  },
+  "fivideo/chapitre-07-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-quand-vous-%c3%a9tiez-petit.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-07-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-quand-vous-%c3%a9tiez-petit/",
+   "sha256": "4f4b8ee93e9e2987ca8f5d84397ab5d6fd81af8ab68c5756ab2bb66119063036",
+   "bytes": 24980
+  },
+  "fivideo/chapitre-07-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-%c3%a0-15-ans.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-07-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-%c3%a0-15-ans/",
+   "sha256": "7b965cba13f2521baf16917ccc7ce5263dd80d53d82c57acbc1a9cf793706023",
+   "bytes": 23586
+  },
+  "fivideo/chapitre-07-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-les-f%c3%aates.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-07-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-les-f%c3%aates/",
+   "sha256": "344209cf5b5e1dd6b45b77a1c2ab37592b823c7cd7eeb0eccc024375e9b67e13",
+   "bytes": 25668
+  },
+  "fivideo/chapitre-07-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-quand-vous-%c3%a9tiez-petit.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-07-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-quand-vous-%c3%a9tiez-petit/",
+   "sha256": "36a58483f48d7f769d399cb976b0baf8a2b79a22eb6cf2d8d768633f0af85d6b",
+   "bytes": 24615
+  },
+  "fivideo/chapitre-07-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-%c3%a0-15-ans.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-07-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-%c3%a0-15-ans/",
+   "sha256": "b87e4c30179989a0492e7b3fef2ecb8a47dd81c299121098d8da4f349bd26efb",
+   "bytes": 24624
+  },
+  "fivideo/chapitre-07-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-les-f%c3%aates.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-07-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-les-f%c3%aates/",
+   "sha256": "1b29021d0cfb64f7224adcc9d18929c3a79b1c60a3c8cd4fc95538597a07bdc9",
+   "bytes": 24088
+  },
+  "fivideo/chapitre-07-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-quand-vous-%c3%a9tiez-petit.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-07-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-quand-vous-%c3%a9tiez-petit/",
+   "sha256": "6e1483fc122d3f0f4fe49af2e7551f163d0fcae5d9e65e99db34741e5e48dfc0",
+   "bytes": 24587
+  },
+  "fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-%c3%a0-15-ans.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-%c3%a0-15-ans/",
+   "sha256": "78a14f2ef08f835c0cc94ec7ce6e3971205683ff017db2351fe33b2c1d9a1b56",
+   "bytes": 23980
+  },
+  "fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-les-f%c3%aates.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-les-f%c3%aates/",
+   "sha256": "d02c10410155447acb5747d26f97ed1e8226c7f534d356301710e6d78e60584b",
+   "bytes": 27422
+  },
+  "fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-quand-vous-%c3%a9tiez-petit.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-quand-vous-%c3%a9tiez-petit/",
+   "sha256": "f0edbe5e3c1cbedda51224d619b06dfd8b6655472f8c3dc5b867e23f7635a866",
+   "bytes": 25883
+  },
+  "fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-%c3%a0-15-ans.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-%c3%a0-15-ans/",
+   "sha256": "d5ac42acb7e0bec5eec88788554e78a136c94307e839356ea71b6918a97f10b3",
+   "bytes": 23583
+  },
+  "fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-les-f%c3%aates.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-les-f%c3%aates/",
+   "sha256": "f0bb1556e016ec3527b473deaa7f60bee082c14231c010790cdae27f94fa8acb",
+   "bytes": 27540
+  },
+  "fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-quand-vous-%c3%a9tiez-petit.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-quand-vous-%c3%a9tiez-petit/",
+   "sha256": "17b46de040dd5504c4e5ab55b7bfd5482b4db09bca41c7889b33b92d0bb3897f",
+   "bytes": 25661
+  },
+  "fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-%c3%a0-15-ans.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-%c3%a0-15-ans/",
+   "sha256": "2b67e9e71c3603b528f812b1e6ddb2d243912bee562c1d029cb6c5feeb0548e1",
+   "bytes": 23759
+  },
+  "fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-les-f%c3%aates.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-les-f%c3%aates/",
+   "sha256": "83a3b05992a5643cf510503b1cc6cc1e1963e4a9b973688d619348312eefec42",
+   "bytes": 24924
+  },
+  "fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-quand-vous-%c3%a9tiez-petit.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-quand-vous-%c3%a9tiez-petit/",
+   "sha256": "20cc57ec090d52e48a8afcc80d4c4f4ab5926b94406db7e8f01c1601b7e9650e",
+   "bytes": 25684
+  },
+  "fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-%c3%a0-15-ans.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-%c3%a0-15-ans/",
+   "sha256": "64fca2b541d56ad8e75ebae1bcbe74b3163d6a422db47cbf3a55c135f7789f55",
+   "bytes": 23569
+  },
+  "fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-les-f%c3%aates.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-les-f%c3%aates/",
+   "sha256": "52eaa54203402f0948a7620e370c992fc2c671707d52de1ec1774e9c63be65cc",
+   "bytes": 24979
+  },
+  "fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-quand-vous-%c3%a9tiez-petit.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-07-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-quand-vous-%c3%a9tiez-petit/",
+   "sha256": "824f705e62d3f1813ae13a0265568427fb0c894eb5db1a959162911a6b98f8a4",
+   "bytes": 24456
+  },
+  "fivideo/chapitre-08-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-chez-vous.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-08-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-chez-vous/",
+   "sha256": "f67e27dc47fb8cff2a72799981d7b9828f8f0445c27c42a726fdbd755e65d086",
+   "bytes": 27354
+  },
+  "fivideo/chapitre-08-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-les-t%c3%a2ches-domestiques.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-08-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-les-t%c3%a2ches-domestiques/",
+   "sha256": "9192b495fd2cdc233dcf9bd941d4a8ca84c58d13341b08917a4d700dad9d425e",
+   "bytes": 25712
+  },
+  "fivideo/chapitre-08-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-chez-vous.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-08-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-chez-vous/",
+   "sha256": "76fcbccaf3387e1612acc084ccae85c2f1f13caf1263181aa8a54e8e74f61228",
+   "bytes": 26131
+  },
+  "fivideo/chapitre-08-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-les-t%c3%a2ches-domestiques.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-08-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-les-t%c3%a2ches-domestiques/",
+   "sha256": "0d6fbaebd827190b066cd39581c19fe1def1c2b6de17dd34db1d22d1ad2a122b",
+   "bytes": 24912
+  },
+  "fivideo/chapitre-08-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-chez-vous.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-08-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-chez-vous/",
+   "sha256": "d8a87079758b77f3801839f5a7947d51767156f8350ed8c081d4a0b2f8c54b93",
+   "bytes": 26338
+  },
+  "fivideo/chapitre-08-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-les-t%c3%a2ches-domestiques.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-08-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-les-t%c3%a2ches-domestiques/",
+   "sha256": "03f73ee6ec432aad528897ba544f84afaa3e90b3c925796d02876d38346fdded",
+   "bytes": 25521
+  },
+  "fivideo/chapitre-08-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-chez-vous.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-08-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-chez-vous/",
+   "sha256": "e1e20817398f47582fcc85b28d26dec6dcf097df0f50a0100dd1285478e49a43",
+   "bytes": 25470
+  },
+  "fivideo/chapitre-08-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-les-t%c3%a2ches-domestiques.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-08-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-les-t%c3%a2ches-domestiques/",
+   "sha256": "fb211367a8dcd032b4cdedbf0de030edf0429f955deaca50a91531e24b27d335",
+   "bytes": 24419
+  },
+  "fivideo/chapitre-08-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-chez-vous.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-08-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-chez-vous/",
+   "sha256": "83a1b0a2dd631e5706bfb93a75a5e987fbe16be40b5529d0eb55f2fb924c55b4",
+   "bytes": 25774
+  },
+  "fivideo/chapitre-08-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-les-t%c3%a2ches-domestiques.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-08-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-les-t%c3%a2ches-domestiques/",
+   "sha256": "3bd90109bfb6565434f31e027600f61999abb5d6bda8591a5ff3d38c827dcd50",
+   "bytes": 25653
+  },
+  "fivideo/chapitre-08-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-chez-vous.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-08-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-chez-vous/",
+   "sha256": "19c1eb88a44aa7eb648c5665b67a10fe6b379861a397a7c42946ce2de8685e38",
+   "bytes": 25484
+  },
+  "fivideo/chapitre-08-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-les-t%c3%a2ches-domestiques.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-08-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-les-t%c3%a2ches-domestiques/",
+   "sha256": "0435c38a21e207c6ecd0cec5757a97ee706e5568294d132cea50ec775999f9f1",
+   "bytes": 24770
+  },
+  "fivideo/chapitre-08-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-chez-vous.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-08-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-chez-vous/",
+   "sha256": "4c6dce8809e7d8658b851003ab13e507a3f11a24831023c34a8418c0ff590de1",
+   "bytes": 25560
+  },
+  "fivideo/chapitre-08-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-les-t%c3%a2ches-domestiques.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-08-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-les-t%c3%a2ches-domestiques/",
+   "sha256": "2168044fcb8aba9a72ba816b9093a578607b7ee2823d63b88888f69b5bd243d5",
+   "bytes": 24926
+  },
+  "fivideo/chapitre-09-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-les-m%c3%a9dias.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-09-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-les-m%c3%a9dias/",
+   "sha256": "724ebe408111cb7f4fab18856837c2516bfba8b34f291e9f266f51fbf8dabf1a",
+   "bytes": 27036
+  },
+  "fivideo/chapitre-09-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-les-m%c3%a9dias.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-09-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-les-m%c3%a9dias/",
+   "sha256": "2c3813cce5645533ccb3461e22a2eb81d70aee40aa163fff08473ff2fb2208ea",
+   "bytes": 26111
+  },
+  "fivideo/chapitre-09-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-les-m%c3%a9dias.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-09-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-les-m%c3%a9dias/",
+   "sha256": "3095f46768c6295b0b4ada88d23f993864ee10d2a75359199ac9b5d87a16c191",
+   "bytes": 26914
+  },
+  "fivideo/chapitre-09-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-les-m%c3%a9dias.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-09-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-les-m%c3%a9dias/",
+   "sha256": "2a9efce74f514d6910f453eca8b62c4c515b2bb1c3986c155b48b372ba4743f6",
+   "bytes": 26247
+  },
+  "fivideo/chapitre-09-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-les-m%c3%a9dias.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-09-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-les-m%c3%a9dias/",
+   "sha256": "0d70a7dacd49469145cb68118b803b31ec4c5ad0e470cd468dccd191dc19f897",
+   "bytes": 28184
+  },
+  "fivideo/chapitre-09-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-les-m%c3%a9dias.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-09-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-les-m%c3%a9dias/",
+   "sha256": "22b27f0607a63025f931c8511326b55338e9e6f31fb68624d64cc05dbe91d758",
+   "bytes": 27844
+  },
+  "fivideo/chapitre-09-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-les-m%c3%a9dias.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-09-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-les-m%c3%a9dias/",
+   "sha256": "0a9f6f4cb048e28194fcb7db4151d1a3817a8e1d12a812ba785382bb73c3f16f",
+   "bytes": 26365
+  },
+  "fivideo/chapitre-10-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-la-forme-et-la-sant%c3%a9.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-10-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-la-forme-et-la-sant%c3%a9/",
+   "sha256": "26f2ed59e41b78c7757f2a9cb30e6d29f9ba229554159deb13c30d88a875b10c",
+   "bytes": 26154
+  },
+  "fivideo/chapitre-10-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-les-passe-temps.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-10-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-les-passe-temps/",
+   "sha256": "df055b0cebe1a5d4cc37f8f767c2c2c7b905491ee63cb38c7b3c6164a8e55214",
+   "bytes": 25022
+  },
+  "fivideo/chapitre-10-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-votre-look.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-10-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-votre-look/",
+   "sha256": "38d35cc125be9bf215fc8977be4f9870888ec47a15f2e846f38aaf06ab544f1f",
+   "bytes": 24706
+  },
+  "fivideo/chapitre-10-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-la-forme-et-la-sant%c3%a9.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-10-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-la-forme-et-la-sant%c3%a9/",
+   "sha256": "0339e6cdeed8c4af6d12baa657d9eff0189d30fe7335836c5b97bb85235d4bb9",
+   "bytes": 24925
+  },
+  "fivideo/chapitre-10-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-les-passe-temps.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-10-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-les-passe-temps/",
+   "sha256": "a5f29033d078e98b4e7ac2e6e6ebf07af088fb6b3f94fc368fade0e6ce8b90e4",
+   "bytes": 25143
+  },
+  "fivideo/chapitre-10-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-votre-look.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-10-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-votre-look/",
+   "sha256": "e488514498f62d6d43e4b11ea04cbbb1c6fcc071d05ae7ad486a7be8696052a2",
+   "bytes": 24930
+  },
+  "fivideo/chapitre-10-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-la-forme-et-la-sant%c3%a9.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-10-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-la-forme-et-la-sant%c3%a9/",
+   "sha256": "99b3d6f6f1928b560f3650a3bf835d8ca209b1c21bf42d0d2d4770f6e7ca1ae4",
+   "bytes": 25863
+  },
+  "fivideo/chapitre-10-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-les-passe-temps.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-10-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-les-passe-temps/",
+   "sha256": "43871e31c2150e670f5ac3998ea119262031698e85ae8fa6d3d53c21f1694507",
+   "bytes": 25548
+  },
+  "fivideo/chapitre-10-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-votre-look.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-10-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-votre-look/",
+   "sha256": "20b6668147e5cc225da4d6f90a5e65d2caef3971cb8835b30898d373d602a17b",
+   "bytes": 25683
+  },
+  "fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-la-forme-et-la-sant%c3%a9.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-la-forme-et-la-sant%c3%a9/",
+   "sha256": "865c952cf114135813e88fb6851a4064a8e8a29f646225d6e32fdbbe7d93ad4f",
+   "bytes": 25516
+  },
+  "fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-les-passe-temps.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-les-passe-temps/",
+   "sha256": "741173cb64738172ce1bba694492cbe85ad0b1cb7aa889e2d75e0761d8eb1033",
+   "bytes": 24868
+  },
+  "fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-votre-look.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-votre-look/",
+   "sha256": "ac708c9282d6490abd05aba50d31bb4fb26291eda6ad03636abc5521be24a79d",
+   "bytes": 23607
+  },
+  "fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-la-forme-et-la-sant%c3%a9.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-la-forme-et-la-sant%c3%a9/",
+   "sha256": "f0f0553650e0f870dcf713fc5deb537e70ac3e66cdf19179027bb7d28ceae8cc",
+   "bytes": 25405
+  },
+  "fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-les-passe-temps.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-les-passe-temps/",
+   "sha256": "b8d6cb4e362f11f5ce929435b4d933259c39261175ebf7e1e52f0949857e4013",
+   "bytes": 24788
+  },
+  "fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-votre-look.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-votre-look/",
+   "sha256": "b5c5bcd7c9c04cff315300572c1af70ece123e8218ae52df88b5c84a892ddef0",
+   "bytes": 25119
+  },
+  "fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-la-forme-et-la-sant%c3%a9.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-la-forme-et-la-sant%c3%a9/",
+   "sha256": "0a79b55e7472633db31c84cc0c70bd3eb168fd57917bdb50bd7a6def40eb0319",
+   "bytes": 25401
+  },
+  "fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-les-passe-temps.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-les-passe-temps/",
+   "sha256": "9cad0640f08505231638bc59b68696cfba57625ece125b0102a9cf80376200a9",
+   "bytes": 23486
+  },
+  "fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-votre-look.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-votre-look/",
+   "sha256": "9dc86621e25eaa7242cfc0b8f94bee7dd159bfbb276eeb5838c955e58d1324fa",
+   "bytes": 26484
+  },
+  "fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-la-forme-et-la-sant%c3%a9.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-la-forme-et-la-sant%c3%a9/",
+   "sha256": "2f65d99c7b36dd7b7ab0b7fcc841f149730e7ee9e0063bd0ece907540357cfcf",
+   "bytes": 25018
+  },
+  "fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-les-passe-temps.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-les-passe-temps/",
+   "sha256": "2df416890b689d4d152848f7d7b1ef833c2f550e8fc49e40fab9bb8d2ed38642",
+   "bytes": 24361
+  },
+  "fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-votre-look.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-10-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-votre-look/",
+   "sha256": "786d0aafdfcae0568f4414b398ce36725d15d3f7505f29fbaa8fa4f9463af0ed",
+   "bytes": 23661
+  },
+  "fivideo/chapitre-11-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-%c3%a0-luniversit%c3%a9.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-%c3%a0-luniversit%c3%a9/",
+   "sha256": "0ee327024390d42652442bb41707c66a13033fd702edb6e8c8068be84356f499",
+   "bytes": 25045
+  },
+  "fivideo/chapitre-11-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-au-lyc%c3%a9e.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-au-lyc%c3%a9e/",
+   "sha256": "2a87f03f6fbbb0d2dad39e9f0276adbada2b834319b344d68a9ed8dab467dd6f",
+   "bytes": 24474
+  },
+  "fivideo/chapitre-11-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-villes-et-langues.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-villes-et-langues/",
+   "sha256": "ae5165f3aa8c53f0e9959fe16aa48bff235a8a52957c81279311646be5d2c734",
+   "bytes": 25209
+  },
+  "fivideo/chapitre-11-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-%c3%a0-luniversit%c3%a9.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-%c3%a0-luniversit%c3%a9/",
+   "sha256": "334166adacf7068556378402f943299640e99ab344e559600c482985eee8842d",
+   "bytes": 28106
+  },
+  "fivideo/chapitre-11-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-au-lyc%c3%a9e.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-au-lyc%c3%a9e/",
+   "sha256": "02db77175c34146568fae2cc99088ce76264cc6ccb5cb96f86d0ab60ed8f02b1",
+   "bytes": 25779
+  },
+  "fivideo/chapitre-11-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-villes-et-langues.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-villes-et-langues/",
+   "sha256": "20781366d91fecd5261de6ade6b3b8bcce93c2b5cb879f34791079585d4625c4",
+   "bytes": 25709
+  },
+  "fivideo/chapitre-11-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-%c3%a0-luniversit%c3%a9.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-%c3%a0-luniversit%c3%a9/",
+   "sha256": "ef292e886833e0d47e44b59cefac8e6b9458a8f380984d273c2e7fc4dca22f04",
+   "bytes": 26509
+  },
+  "fivideo/chapitre-11-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-au-lyc%c3%a9e.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-au-lyc%c3%a9e/",
+   "sha256": "b20c74ca6bd77af69a7e5cd186b40453aa0421fecb926708bf0c7f4693f2f303",
+   "bytes": 26262
+  },
+  "fivideo/chapitre-11-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-villes-et-langues.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-villes-et-langues/",
+   "sha256": "e3a8c95a108fdd62e2da3efcd7d437730baa2555745573b6a19820fd487b7c0e",
+   "bytes": 25315
+  },
+  "fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-%c3%a0-luniversit%c3%a9.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-%c3%a0-luniversit%c3%a9/",
+   "sha256": "8a5f47257bb098102ba6d0373035188823debaa5873137e9ed5eb4349968b785",
+   "bytes": 24986
+  },
+  "fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-au-lyc%c3%a9e.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-au-lyc%c3%a9e/",
+   "sha256": "fe025c77a2b719536045d9bf1385f86f756fdf671fc080f1c718a0d87679d802",
+   "bytes": 25593
+  },
+  "fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-villes-et-langues.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-villes-et-langues/",
+   "sha256": "6775488f44a951e5f1cee02d6b46bcac3d2c0e790d1312f49174be544977b750",
+   "bytes": 24228
+  },
+  "fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-%c3%a0-luniversit%c3%a9.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-%c3%a0-luniversit%c3%a9/",
+   "sha256": "d8df17a4fe5b4ad41d2c223011c632a65253602dfff4e4950fe10a6379bf05bd",
+   "bytes": 23730
+  },
+  "fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-au-lyc%c3%a9e.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-au-lyc%c3%a9e/",
+   "sha256": "388c631172540b86e4b08a8ff279ab47e1538962e00c6cab11866cacefc9d639",
+   "bytes": 25959
+  },
+  "fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-villes-et-langues.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-villes-et-langues/",
+   "sha256": "23815eb1e7cccccfa7647aa345b8d555ed698869a7d0aadde976a50107a0979e",
+   "bytes": 24222
+  },
+  "fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-%c3%a0-luniversit%c3%a9.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-%c3%a0-luniversit%c3%a9/",
+   "sha256": "814ba23545f2c4e3aea5b96940db98e489af4e3f7b557b22201dca7ab23f5b04",
+   "bytes": 25127
+  },
+  "fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-au-lyc%c3%a9e.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-au-lyc%c3%a9e/",
+   "sha256": "2815c849641ec80a74ffc68c53874e5d7a76192917cb2951575df722573524a6",
+   "bytes": 28481
+  },
+  "fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-les-universit%c3%a9s.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-les-universit%c3%a9s/",
+   "sha256": "c26d6aedb9819a29b30252c14ee73b3ee32ee1b3fbc318038d8311b8e6dbd463",
+   "bytes": 25238
+  },
+  "fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-villes-et-langues.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-villes-et-langues/",
+   "sha256": "1fdb0b918ba150144ffd38ef74646268792f61c068478f6b2681264e887f11d8",
+   "bytes": 23898
+  },
+  "fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-%c3%a0-luniversit%c3%a9.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-%c3%a0-luniversit%c3%a9/",
+   "sha256": "d904fb2e9d136bd3081581e456a88162f729c3ca4dc48edc4a8fc636e6470e1c",
+   "bytes": 24586
+  },
+  "fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-au-lyc%c3%a9e.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-au-lyc%c3%a9e/",
+   "sha256": "9f9329340733a24f6642f01a7d52cb55cb74f1b1c082ba95711885fd5ad5d86a",
+   "bytes": 24123
+  },
+  "fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-villes-et-langues.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-11-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-villes-et-langues/",
+   "sha256": "4abb5b76a8c72afe216cfa87c6bb5a089b5d89a4abb353e10b15d97a825ca03e",
+   "bytes": 23931
+  },
+  "fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-depuis-quand.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-depuis-quand/",
+   "sha256": "547caec4eabdae8a3ef9c65b44ce76c0aeafe463ba0550efd90bf4acc4123a37",
+   "bytes": 24004
+  },
+  "fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-le-m%c3%a9tier-pour-vous.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-le-m%c3%a9tier-pour-vous/",
+   "sha256": "609d796a01daba87a3dba40230c337597cdea2dc30bacea9b0cb626976660e2b",
+   "bytes": 28510
+  },
+  "fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-les-m%c3%a9tiers.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-les-m%c3%a9tiers/",
+   "sha256": "6fc79de72851198b3dae7e18e720c3b99fd4f16f6acfd5735549dd675e272a65",
+   "bytes": 27250
+  },
+  "fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-les-vacances.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-les-vacances/",
+   "sha256": "2088a861af6df5ee47e10f575f673ddad294c7a43a1a572ef309074deabc9fb8",
+   "bytes": 25251
+  },
+  "fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-depuis-quand.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-depuis-quand/",
+   "sha256": "6377389fc9dafa7988d2e87ed9770959ec0e07a21f82a6f826324e3045929eb4",
+   "bytes": 25232
+  },
+  "fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-le-m%c3%a9tier-pour-vous.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-le-m%c3%a9tier-pour-vous/",
+   "sha256": "5a6be846590eb5eab06e5919cfab80fce7e910e6c9410257c7d828e4fd8972ea",
+   "bytes": 28076
+  },
+  "fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-les-m%c3%a9tiers.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-les-m%c3%a9tiers/",
+   "sha256": "b8280b51e91af643b483b9a33c125fd864a2dfb4b4b4bfb1fd11575c134de956",
+   "bytes": 26879
+  },
+  "fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-les-vacances.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-les-vacances/",
+   "sha256": "0533bc80e61798f74cf4c5ebf5d5e890dd3064c4028a91ec6ec159f5d7d67bd2",
+   "bytes": 25423
+  },
+  "fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-depuis-quand.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-depuis-quand/",
+   "sha256": "3c2d5fcedec1fa2d940a103d4ae71efdf0409805695b23504d49dc9fae2acebe",
+   "bytes": 24532
+  },
+  "fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-le-m%c3%a9tier-pour-vous.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-le-m%c3%a9tier-pour-vous/",
+   "sha256": "9c1391cf93a270b8e12c85d86ed894c696f612f804391b706630c2c1aa573c6a",
+   "bytes": 26339
+  },
+  "fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-les-m%c3%a9tiers.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-les-m%c3%a9tiers/",
+   "sha256": "684b8c917cc515a92cf51400f69ea54e9fa2d4168f00226ca499d3b2f7ff7aae",
+   "bytes": 27929
+  },
+  "fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-les-vacances.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-les-vacances/",
+   "sha256": "40e36eff31c4f76ac7361abaa5ea85a1e4de761d6add34a64352bce1a50e456b",
+   "bytes": 24284
+  },
+  "fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-depuis-quand.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-depuis-quand/",
+   "sha256": "9a00f3bb605d6c06b61f98541ffa149c0732e57133466b93567ab7a25e0d9494",
+   "bytes": 24867
+  },
+  "fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-le-m%c3%a9tier-pour-vous.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-le-m%c3%a9tier-pour-vous/",
+   "sha256": "f09f6960d2247c2bc3f206c405eb9420d073eee33bf930d9ddc6fd91ee075e22",
+   "bytes": 23807
+  },
+  "fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-les-m%c3%a9tiers.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-les-m%c3%a9tiers/",
+   "sha256": "77a902dacdc6bcea8842caef981d7b451975c4924a0b0f1756fa03c3e4df1c23",
+   "bytes": 26240
+  },
+  "fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-les-vacances.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-les-vacances/",
+   "sha256": "a403ec06bd15b0c6d7bb763c3f447d04982c2edf01ab65cb1e273329c99577a2",
+   "bytes": 23623
+  },
+  "fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-depuis-quand.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-depuis-quand/",
+   "sha256": "aed615fc33bc06f6f6febb77f3eb9a3000573895b96994def804a78c41f3a10c",
+   "bytes": 27641
+  },
+  "fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-le-m%c3%a9tier-pour-vous.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-le-m%c3%a9tier-pour-vous/",
+   "sha256": "d036a50de07d9c605cf899b056507827237633a14bb13fa11afe93ce778b3773",
+   "bytes": 25150
+  },
+  "fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-les-m%c3%a9tiers.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-les-m%c3%a9tiers/",
+   "sha256": "09c395dd225d048b8793f661972dda754da50946ad12db9477bea6ce061b9eef",
+   "bytes": 26032
+  },
+  "fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-les-vacances.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-les-vacances/",
+   "sha256": "ed64e71b42b72c3f22d7f36f3acd9dae4397160fe70a9d1bc7e57bd6fbfb6120",
+   "bytes": 23997
+  },
+  "fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-depuis-quand.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-depuis-quand/",
+   "sha256": "141dd7353583ba31ced8c8bcb6e543b29a30a2dd96d431219194b77fb09d553a",
+   "bytes": 24025
+  },
+  "fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-le-m%c3%a9tier-pour-vous.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-le-m%c3%a9tier-pour-vous/",
+   "sha256": "e2f4ca0e5cf5bacedd134c7b2a4f02e691a269368a1c76384eaf0dd4361f605b",
+   "bytes": 27304
+  },
+  "fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-les-m%c3%a9tiers.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-les-m%c3%a9tiers/",
+   "sha256": "aca0c27635029c5d4816e5c6730569c696aff1efb16daf010267fbaeaaa5b08b",
+   "bytes": 26105
+  },
+  "fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-les-vacances.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-les-vacances/",
+   "sha256": "c36dd18d0eb46067fc52536439f00cf187f6f71548afb2a084348e74e9912eaa",
+   "bytes": 24062
+  },
+  "fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-depuis-quand.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-depuis-quand/",
+   "sha256": "b3d89adb35b5d4fb83b8ac20d09c09870b6d0582244a2c49d5b51590d0c14c77",
+   "bytes": 23911
+  },
+  "fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-le-m%c3%a9tier-pour-vous.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-le-m%c3%a9tier-pour-vous/",
+   "sha256": "660edf66ea59509033c2dbe21664daba08520efafdce88c264021d74eab8fec7",
+   "bytes": 25253
+  },
+  "fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-les-m%c3%a9tiers.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-les-m%c3%a9tiers/",
+   "sha256": "718453b98a45407a9116cbef00da5d1360f0f0d43bb5b2e57af66203af238f66",
+   "bytes": 25707
+  },
+  "fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-les-vacances.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-12-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-les-vacances/",
+   "sha256": "5d8992ddecffdfb2cf39da8065a624bfb35a42614871a62344c2e7e17b7d78d2",
+   "bytes": 24517
+  },
+  "fivideo/chapitre-13-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-dans-5-ans.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-13-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-blake-dans-5-ans/",
+   "sha256": "52d8b1a715521f31ee86374e1f6bb0901247e634426bae4d60afee2125def853",
+   "bytes": 25027
+  },
+  "fivideo/chapitre-13-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-dans-5-ans.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-13-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-karen-dans-5-ans/",
+   "sha256": "834cd23e52bd158f1f8c36777bfb359767db3cc2639a977ff3e91652afb56ab2",
+   "bytes": 27242
+  },
+  "fivideo/chapitre-13-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-dans-5-ans.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-13-interviews-les-%c3%a9tudiants-de-luniversit%c3%a9-du-texas-laila-dans-5-ans/",
+   "sha256": "1f40652d673a5a3d2d4aff54cb79a1dc8a55d2f15b839cc926778577861779ee",
+   "bytes": 27184
+  },
+  "fivideo/chapitre-13-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-dans-5-ans.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-13-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-dans-5-ans/",
+   "sha256": "fc02436b2efedda5af2acfa4288e4c1f9674edb6d54eff5626db1b13b0cccb34",
+   "bytes": 25384
+  },
+  "fivideo/chapitre-13-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-si.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-13-interviews-les-fran%c3%a7ais-%c3%a0-austin-franck-si/",
+   "sha256": "4fe798057a7ee772ed80e12f64ca6fe177e07318626a771bf112059de6b708b5",
+   "bytes": 28379
+  },
+  "fivideo/chapitre-13-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-dans-5-ans.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-13-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-dans-5-ans/",
+   "sha256": "31c9d3075522212c36c408ca4161965d867e8f68827baa3dce3c3bdda58bf09c",
+   "bytes": 25775
+  },
+  "fivideo/chapitre-13-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-si.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-13-interviews-les-fran%c3%a7ais-%c3%a0-austin-jean-charles-si/",
+   "sha256": "7cb2f30a60ea94ca89662d129d977cb5921dc9d6424ca1f5016d99abc43f3790",
+   "bytes": 29358
+  },
+  "fivideo/chapitre-13-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-dans-5-ans.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-13-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-dans-5-ans/",
+   "sha256": "2453ac682a068b4be16b634bce840570c2f92f64dc4ce7668dfcfa63d66239ea",
+   "bytes": 24153
+  },
+  "fivideo/chapitre-13-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-si.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-13-interviews-les-fran%c3%a7ais-%c3%a0-austin-st%c3%a9phanie-si/",
+   "sha256": "209bb1eae092e70d497e84d147ef0c95e44463c40d4bbb733f900e91e5d67f93",
+   "bytes": 27242
+  },
+  "fivideo/chapitre-13-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-dans-5-ans.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-13-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-dans-5-ans/",
+   "sha256": "3810ca0c29011f430f35e281c0fd123c456a158e443b05f1124901f83a8f442c",
+   "bytes": 24230
+  },
+  "fivideo/chapitre-13-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-si.html": {
+   "url": "https://www.laits.utexas.edu/fi/fivideo/chapitre-13-interviews-les-fran%c3%a7ais-%c3%a0-austin-virginie-si/",
+   "sha256": "51e0abdc3714576f30928fdf5a861817493738665f6203ec0dc684dd1a64bf1b",
+   "bytes": 28494
+  },
   "listening/01.html": {
    "url": "https://www.laits.utexas.edu/fi/listening/01/index.html",
    "sha256": "918b69ad2765574883fc2ee211a83d2ca1f9c160f6ae430513e336d392d08728",

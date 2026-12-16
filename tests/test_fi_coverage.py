@@ -17,6 +17,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "docs/content/fi_coverage.csv"
+OBJECTIVES = ROOT / "docs/content/fi_excluded_review.csv"
 PACK = Path(os.environ.get("FR_PACK", ROOT / "mobile/assets/packs/fr.pack.sqlite"))
 STATUSES = {"implemented", "adapted", "covered", "excluded", "missing"}
 
@@ -66,7 +67,7 @@ def test_every_claimed_pack_id_exists(pack):
 
 def test_every_pack_activity_is_accounted_for(pack):
     named = set()
-    for r in ledger():
+    for r in [*ledger(), *csv.DictReader(OBJECTIVES.open(encoding="utf-8"))]:  # rows, and substitutes for excluded rows
         named |= {p.strip() for p in r["pack_id"].split(";") if p.strip()}
     loose = []
     for (aid,) in pack.execute("SELECT id FROM activity"):
@@ -166,6 +167,12 @@ def test_corrected_publisher_wording_and_credits(pack):
     assert not any("pair and class" in c for c in rows.values())  # no such adaptation in the pack (yet)
     assert "cid-2328" in rows["fi-tv-by3"] and "cid-70" in rows["fi-tv-by3"]
     assert "indefinite" in rows["fi-tv"] and "075" in rows["fi-site"]
+    # the credits count what the pack holds: listening exercises apart from the adapted textbook activities, and the
+    # substitutes for the video and worksheet tasks
+    adapted = sum(1 for r in ledger() if r["status"] == "adapted" and r["source"] == "textbook")
+    assert rows["fi-book"].startswith("60 textbook listening exercises"), rows["fi-book"][:80]
+    assert f"{adapted} textbook exercises and culture notes adapted" in rows["fi-book"]
+    assert "35 interview topics" in rows["fi-site"] and "13 Interlude review exercises" in rows["fi-site"]
     by_source = dict(pack.execute("SELECT source, count(*) FROM activity GROUP BY source"))
     assert by_source["fi-tv-by3"] == 2 and by_source["fi-book"] == by_source.get("fi-book", 0) > 0
 
@@ -210,20 +217,30 @@ def test_covered_exercises_cite_an_item_the_learner_practises(pack):
     assert not evidence_found(pack, "tex-det2", "Quelle est ____ date?")  # a note is not practice
 
 
-OBJECTIVES = ROOT / "docs/content/fi_excluded_review.csv"
-REVIEW_PINS = ROOT / "ibeto/packs/data/fi_review_inputs.json"
+BUILD_PINS = ROOT / "ibeto/packs/data/fi_inputs.json"
 DECISIONS = {"duplicate", "substitute", "gap", "not-an-objective"}
 
 
 def unpinned_sources(objective: dict, rows: dict[str, dict]) -> list[str]:
-    """Sources a substitute cites that are not pinned review inputs ('rows': the objective's own row pages)."""
+    """Sources a substitute cites that are not pinned build inputs ('rows': the objective's own row pages)."""
     from ibeto.packs.francais_interactif import review_path
-    pinned = set(json.loads(REVIEW_PINS.read_text(encoding="utf-8"))["files"])
+    pinned = set(json.loads(BUILD_PINS.read_text(encoding="utf-8"))["files"])
     cited = []
     for s in filter(None, objective["source"].split(";")):
         cited += [review_path(rows[r]["url"]) or rows[r]["url"] for r in objective["rows"].split(";")
                   if rows[r]["source"] == "video"] if s == "rows" else [s]
     return [s for s in cited if s not in pinned] if cited else ["(no source)"]
+
+
+def unplayed_recordings(con, objective: dict) -> list[str]:
+    """List recordings a substitute cites (aud/voc/...) that none of its activities plays."""
+    acts = [p.strip() for p in objective["pack_id"].split(";") if p.strip()]
+    marks = ",".join("?" * len(acts))
+    played = {u for (u,) in con.execute(
+        f"SELECT url FROM audio WHERE id IN (SELECT audio_id FROM activity WHERE id IN ({marks}) UNION "
+        f"SELECT audio_id FROM activity_item WHERE activity_id IN ({marks}))", acts + acts)}
+    cited = [s for s in objective["source"].split(";") if s.startswith("aud/voc/")]
+    return [s for s in cited if not any(u.endswith("/" + s.removeprefix("aud/")) for u in played)]
 
 
 def test_excluded_rows_are_reviewed_as_objectives(pack):
@@ -241,8 +258,10 @@ def test_excluded_rows_are_reviewed_as_objectives(pack):
             assert evidence_found(pack, o["pack_id"], o["evidence"]), o["objective"]
         if o["pack_id"]:
             assert evidence_found(pack, o["pack_id"], o["evidence"]), o["objective"]
-        if o["decision"] == "substitute":
+        if o["decision"] == "substitute":  # built: its activities, an item as evidence, the recordings it cites
             assert not unpinned_sources(o, rows), (o["objective"], unpinned_sources(o, rows))
+            assert o["pack_id"] and all(p.startswith(f"fi-{o['chapter']}-") for p in o["pack_id"].split(";")), o
+            assert not unplayed_recordings(pack, o), (o["objective"], unplayed_recordings(pack, o))
         if o["decision"] == "not-an-objective":
             assert kinds <= {"chapter PDF", "textbook images", "worksheet PDF"}, o["objective"]
             assert kinds != {"worksheet PDF"} or "404" in o["review"], o["objective"]
@@ -258,6 +277,9 @@ def test_excluded_rows_are_reviewed_as_objectives(pack):
     assert unpinned_sources(song, rows)
     assert unpinned_sources({"rows": "c05-104", "source": ""}, rows)
     assert not evidence_found(pack, "fi-04-tv-adj6", "J'obéis A MES PARENTS.")
+    # a substitute citing a list recording its activity does not play does not pass
+    assert unplayed_recordings(pack, {"pack_id": "fi-01-prep", "source": "aud/voc/011.mp3;files/vocprep_01.pdf"})
+    assert not unplayed_recordings(pack, {"pack_id": "fi-01-prep", "source": "aud/voc/009.mp3"})
 
 
 def test_build4_step_positions_map_to_steps(pack):

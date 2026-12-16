@@ -1334,5 +1334,234 @@
     }
    ]
   }
+ ],
+ "substitutes": [
+  {
+   "objective": "x05-int-la-cuisine",
+   "form": "interviews",
+   "id": "int-la-cuisine",
+   "interviews": "la-cuisine",
+   "title": "Interviews: La cuisine",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_05.pdf",
+     "page": 2,
+     "quote": "“Quelle sorte de cuisine est-ce que tu préfères?”"
+    },
+    {
+     "file": "files/vid_int_usa_05.pdf",
+     "page": 1,
+     "quote": "La cuisine"
+    }
+   ],
+   "instructions": "In class, students watch the « La cuisine » interviews, fill in the worksheet's table, then ask a partner the same questions. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French which kind of cooking he or she prefers and whether he or she likes to cook. Compare with what the speaker says. Then answer the partner's questions yourself.",
+   "table": {
+    "fr": "Quelle sorte de cuisine préférez-vous? · Aimez-vous faire la cuisine?",
+    "usa": "Quelle sorte de cuisine préférez-vous? · Aimez-vous faire la cuisine?"
+   },
+   "rows": {
+    "Franck": [
+     "généralement la cuisine française",
+     "Une fois de temps en temps, mais maintenant, ah je n'ai plus le temps"
+    ],
+    "J-C": [
+     "j'adore la cuisine française.",
+     "oui, j'aime bien, surtout les week-ends, mais en semaine pas tellement."
+    ],
+    "Stéphanie": [
+     "J'aime la cuisine mexicaine, la cuisine italienne. J'aime la cuisine indienne aussi.",
+     "Oui, j'aime bien faire la cuisine."
+    ],
+    "Virginie": [
+     "Je préfère la cuisine française.",
+     "Je déteste faire la cuisine."
+    ],
+    "Blake": [
+     "J'aime la cuisine mexicaine.",
+     "Non, jamais."
+    ],
+    "Karen": [
+     "J'aime la cuisine française, la cuisine mexicaine, mais vraie mexicaine, pas tex-mex, la cuisine chinoise et vietnamienne et aussi italienne.",
+     "j'adore faire la cuisine.",
+     "J'aime cuisiner les gâteaux."
+    ],
+    "Laila": [
+     "J'aime toutes sortes de cuisine.",
+     "J'aime aussi la cuisine italienne et la cuisine française.",
+     "Oui, j'aime faire les pâtes"
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "“Quelle sorte de cuisine est-ce que tu préfères?”",
+     "prompt": "Et vous? Quelle sorte de cuisine est-ce que vous préférez?",
+     "cues": "Je préfère la cuisine…, j'aime aussi… (the adjective agrees with cuisine: française, mexicaine, italienne)."
+    }
+   ],
+   "ask": [
+    [
+     "Aimez-vous faire la cuisine?",
+     "Stéphanie",
+     "Et vous? Aimez-vous faire la cuisine? Qu'est-ce que vous aimez préparer?"
+    ]
+   ]
+  },
+  {
+   "objective": "x05-int-la-cuisine-francaise",
+   "form": "interviews",
+   "id": "int-la-cuisine-francaise",
+   "interviews": "la-cuisine-francaise",
+   "title": "Interviews: La cuisine française",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_05.pdf",
+     "page": 2,
+     "quote": "La cuisine française"
+    },
+    {
+     "file": "files/vid_int_usa_05.pdf",
+     "page": 2,
+     "quote": "Comment trouvez-vous la cuisine française? Quels plats français est-ce que vous préférez? Pourquoi?"
+    }
+   ],
+   "instructions": "In class, students watch the « La cuisine française » interviews and fill in the worksheet's table. The videos are not in the app: read the transcripts instead (the note before this activity; Stéphanie talks about American eating habits instead). For each speaker, write in French what he or she thinks of French cooking and which French dishes he or she prefers, and why. Compare with what the speaker says. Then write your own opinion.",
+   "table": {
+    "fr": "Comment trouvez-vous la cuisine française? · Quels plats français préférez-vous? Pourquoi?",
+    "usa": "Comment trouvez-vous la cuisine française? · Quels plats français préférez-vous? Pourquoi?"
+   },
+   "rows": {
+    "Franck": [
+     "la cuisine française est ... est ... est très bonne",
+     "J'aime bien le gratin dauphinois.",
+     "Le gratin dauphinois est un plat avec des pommes de terre, de la crème et du fromage."
+    ],
+    "J-C": [
+     "j'adore la cuisine française. Je trouve ça très raffiné.",
+     "J'adore le canard, le canard à l'orange, le canard au sang.",
+     "j'aime bien la texture du canard."
+    ],
+    "Stéphanie": [
+     "En général, on mange trop de matières grasses (fats).",
+     "on ne mange pas assez de légumes"
+    ],
+    "Virginie": [
+     "J'adore la cuisine française, oui.",
+     "Je dirais le gigot d'agneau. Et bien sûr, j'adore le foie gras.",
+     "C'est délicieux!"
+    ],
+    "Blake": [
+     "Oui, oui.",
+     "J'aime le cordon bleu",
+     "Et la salade lyonnaise."
+    ],
+    "Karen": [
+     "Je préfère la crème brûlée, les quenelles."
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "Comment trouvez-vous la cuisine française? Quels plats français est-ce que vous préférez? Pourquoi? Écrivez un paragraphe d’au moins 8 phrases.",
+     "prompt": "Comment trouvez-vous la cuisine française? Quels plats français est-ce que vous préférez? Pourquoi? Écrivez un paragraphe d'au moins 8 phrases.",
+     "cues": "Eight sentences: your opinion (Je trouve la cuisine française…), two or three dishes you like or would like to try and what is in them (avec du / de la / des…), and why (parce que…)."
+    }
+   ],
+   "ask": [
+    [
+     "Comment trouvez-vous la cuisine française?",
+     "J-C"
+    ]
+   ]
+  },
+  {
+   "objective": "x05-int-les-repas",
+   "form": "interviews",
+   "id": "int-les-repas",
+   "interviews": "les-repas",
+   "title": "Interviews: Les repas",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_05.pdf",
+     "page": 1,
+     "quote": "“Qu'est-ce que tu prends au petit déjeuner? (et au déjeuner?)”"
+    },
+    {
+     "file": "files/vid_int_usa_05.pdf",
+     "page": 1,
+     "quote": "Les repas"
+    }
+   ],
+   "instructions": "In class, students watch the « Les repas » interviews, fill in the worksheet's table, then ask a partner the same questions. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French what he or she has for breakfast (and lunch), whether he or she eats between meals and eats well. Compare with what the speaker says. Then answer the partner's questions yourself.",
+   "table": {
+    "fr": "Qu'est-ce que vous prenez au petit déjeuner? (et au déjeuner?) · Est-ce que vous mangez entre les repas? · Mangez-vous bien?",
+    "usa": "Qu'est-ce que vous prenez au petit déjeuner? (et au déjeuner?) · Est-ce que vous mangez entre les repas? · Mangez-vous bien?"
+   },
+   "rows": {
+    "Franck": [
+     "généralement un ... un toast au raisin",
+     "Je bois du thé.",
+     "je mange généralement des sandwichs devant mon ordinateur.",
+     "Rarement.",
+     "Oui, je mange très bien"
+    ],
+    "J-C": [
+     "au petit déjeuner, je prends des céréales ou bien je me fais des tartines avec de la confiture et du beurre.",
+     "dans l'après-midi surtout je mange à 4 heures.",
+     "oui, assez sain. Je fais très attention."
+    ],
+    "Stéphanie": [
+     "Je bois du thé et en général, je ne mange rien.",
+     "Oui, je pense que je mange assez bien."
+    ],
+    "Virginie": [
+     "Je prends souvent un croissant avec un café au lait",
+     "Je mange souvent de la salade",
+     "Non, rarement.",
+     "Je pense que je mange très bien, oui."
+    ],
+    "Blake": [
+     "Du pain grillé",
+     "Et du lait.",
+     "peut-être les sandwichs ou les hamburgers avec des frites",
+     "Oui, toujours.",
+     "je mange comme un étudiant, beaucoup de \"fast-food\" et très tard."
+    ],
+    "Karen": [
+     "En général, je prends du café.",
+     "De temps en temps, mais pas vraiment.",
+     "Je crois que oui."
+    ],
+    "Laila": [
+     "je mange, par exemple, un \"bagel\"",
+     "Je mange, alors, soit un hamburger, soit un sandwich, soit une salade ou des pâtes",
+     "Oui, oui, je mange bien.",
+     "Oui, je mange entre les repas, je mange tout le temps"
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "“Qu'est-ce que tu prends au petit déjeuner? (et au déjeuner?)”",
+     "prompt": "Et vous? Qu'est-ce que vous prenez au petit déjeuner? Et au déjeuner?",
+     "cues": "Je prends du / de la / des… (the partitive), je bois…"
+    },
+    {
+     "quote": "“Est-ce que tu manges entre les repas?”",
+     "prompt": "Et vous? Est-ce que vous mangez entre les repas? Mangez-vous bien?",
+     "cues": "Oui, je mange… / Non, je ne mange pas de… (de after the negation)."
+    }
+   ]
+  },
+  {
+   "objective": "x05-prep",
+   "form": "prep",
+   "title": "Préparation du vocabulaire",
+   "worksheet": [
+    {
+     "file": "files/vocprep_05.pdf",
+     "page": 1,
+     "quote": "écrivez les mots pendant qu’on les prononce."
+    }
+   ],
+   "instructions": "Steps A-C of the publisher's vocabulary preparation, with the chapter's list recordings. For each list: listen to each word, repeat it aloud until you can say it accurately, then play the list again and write the words as they are spoken. Check what you wrote against the list. Step D (French for the English) is practised in the chapter's vocabulary sets; steps E-F (associations and « chassez l'intrus » made for class) are not part of the app."
+  }
  ]
 }

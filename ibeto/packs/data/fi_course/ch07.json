@@ -1538,5 +1538,215 @@
     }
    ]
   }
+ ],
+ "substitutes": [
+  {
+   "objective": "x07-int-a-15-ans",
+   "form": "interviews",
+   "id": "int-a-15-ans",
+   "interviews": "a-15-ans",
+   "title": "Interviews: À 15 ans",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_07.pdf",
+     "page": 2,
+     "quote": "Qu’est-ce que vous faisiez pour vous amuser à quinze ans?"
+    },
+    {
+     "file": "files/vid_int_usa_07.pdf",
+     "page": 2,
+     "quote": "“Qu’est-ce que tu faisais pour t’amuser à quinze ans?”"
+    }
+   ],
+   "instructions": "In class, students watch the « À 15 ans » interviews, fill in the worksheet's table, then ask a partner. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French, in the imparfait, what he or she did for fun at fifteen. Compare with what the speaker says. Then answer the question yourself.",
+   "table": {
+    "fr": "Qu’est-ce que vous faisiez pour vous amuser à quinze ans?",
+    "usa": "Qu’est-ce que vous faisiez pour vous amuser à quinze ans?"
+   },
+   "rows": {
+    "Franck": [
+     "je sortais avec mes amis et je fabriquais des avions radio-commandés."
+    ],
+    "J-C": [
+     "A quinze ans je jouais beaucoup avec l'ordinateur. Je jouais beaucoup de jeux vidéos."
+    ],
+    "Stéphanie": [
+     "je lisais beaucoup, (euh) j'allais au cinéma de temps en temps, je voyais des amis."
+    ],
+    "Virginie": [
+     "Je jouais au volleyball, je dansais, j'allais en boum, j'allais voir mes amis."
+    ],
+    "Blake": [
+     "Je jouais avec mes amis",
+     "toujours avec mes amis."
+    ],
+    "Karen": [
+     "I don't know."
+    ],
+    "Laila": [
+     "j'allais au cinéma toujours avec mes amis et je parlais au téléphone tout le temps",
+     "et j'écoutais de la musique tout le temps."
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "Et vous? Qu'est-ce que vous faisiez à 15 ans pour vous amuser?",
+     "prompt": "Et vous? Qu'est-ce que vous faisiez à 15 ans pour vous amuser?",
+     "cues": "In the imparfait: Je jouais…, j'allais…, je sortais avec… Who among the speakers did the same things?"
+    }
+   ]
+  },
+  {
+   "objective": "x07-int-les-fetes",
+   "form": "interviews",
+   "id": "int-les-fetes",
+   "interviews": "les-fetes",
+   "title": "Interviews: Les fêtes",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_07.pdf",
+     "page": 1,
+     "quote": "les fêtes françaises que chaque personne mentionne."
+    },
+    {
+     "file": "files/vid_int_usa_07.pdf",
+     "page": 1,
+     "quote": "Regardez les vidéos une deuxième fois et complétez le tableau suivant."
+    }
+   ],
+   "instructions": "In class, students watch the « Les fêtes » interviews, tick on the worksheet's list the French holidays each person mentions (le Jour de l'An, la Saint-Valentin, le Carnaval, la fête du Travail, la fête nationale, Pâques, l'Ascension, l'Assomption, la Toussaint, l'Armistice, Noël, la Saint-Sylvestre), then note how they celebrate. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, list the holidays he or she mentions and how he or she celebrates one. Compare with what the speaker says.",
+   "table": {
+    "fr": "Quelles sont les fêtes françaises? · Comment est-ce que vous fêtez........?",
+    "usa": "Quelles sont les fêtes françaises? · Comment est-ce que vous fêtez........?"
+   },
+   "rows": {
+    "Franck": [
+     "il y a le ... le jour de l'an",
+     "Ensuite, on a Pâques, on a la fête du travail le premier mai, on a le quatorze juillet, la fête nationale",
+     "On a le onze novembre",
+     "il y a la Toussaint",
+     "Et puis, bon forcément il y a Noël.",
+     "on va voir le défilé sur les Champs-Elysées et ensuite on va voir les feux d'artifice.",
+     "on fait un réveillon suivi de la messe de Noël et ensuite quand on rentre à la maison, on ouvre les cadeaux."
+    ],
+    "J-C": [
+     "ça commence d'abord avec le premier de l'An",
+     "le premier mai c'est le, la fête du Travail.",
+     "C'est la fête nationale qui est équivalent au 4 juillet ici aux Etats-Unis.",
+     "nous avons aussi une fête pour le onze novembre",
+     "ensuite on a Noël.",
+     "on va sortir dehors pour faire un pique-nique avec ma famille et ensuite on regarde tous les feux d'artifice"
+    ],
+    "Stéphanie": [
+     "Il y a Noël, il y a Pâques, (euh) il y a la Toussaint, (euh) il y a la fête du travail le 1er mai.",
+     "avoir un sapin dans dans dans la maison. Euh aller à la messe de minuit"
+    ],
+    "Virginie": [
+     "Il y a le jour de l'an, la fête nationale du quatorze juillet, la Toussaint le premier novembre et l'armistice le onze novembre et bien sûr Noël le vingt-cinq décembre.",
+     "Nous sortons pour voir le défilé et les feux d'artifice.",
+     "Nous avons un repas le vingt-quatre décembre, donc la veille, et nous attendons jusqu'à minuit pour ouvrir les cadeaux."
+    ],
+    "Blake": [
+     "Le 14 juillet. Ça c'est la fête nationale.",
+     "On fait un pique-nique et on mange beaucoup."
+    ],
+    "Karen": [
+     "la fête de la musique et aussi la fête de Gay-Pride.",
+     "il y avait des groupes qui jouaient de la musique différente."
+    ],
+    "Laila": [
+     "Le 14 juillet",
+     "Noël, le jour de Noël",
+     "Pâques"
+    ]
+   },
+   "ask": [
+    [
+     "Et comment fêtez-vous Noël?",
+     "Franck",
+     "Et vous? Comment fêtez-vous une grande fête de votre pays (Noël, le jour de l'An, la fête nationale…)?"
+    ]
+   ]
+  },
+  {
+   "objective": "x07-int-quand-vous-etiez-petit",
+   "form": "interviews",
+   "id": "int-quand-vous-etiez-petit",
+   "interviews": "quand-vous-etiez-petit",
+   "title": "Interviews: Quand vous étiez petit(e)",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_07.pdf",
+     "page": 2,
+     "quote": "Quand vous étiez petit(e), quelle était votre fête préférée? Pourquoi?"
+    },
+    {
+     "file": "files/vid_int_usa_07.pdf",
+     "page": 2,
+     "quote": "Et vous, quelle était votre fête préférée quand vous étiez petit(e)? Pourquoi? Écrivez un paragraphe de 8 phrases."
+    }
+   ],
+   "instructions": "In class, students watch the « Quand vous étiez petit(e) » interviews and fill in the worksheet's table. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French which holiday he or she preferred as a child, and why. Compare with what the speaker says. Then write about yours.",
+   "table": {
+    "fr": "Quand vous étiez petit(e), quelle était votre fête préférée? Pourquoi?",
+    "usa": "Quand vous étiez petit(e), quelle était votre fête préférée? Pourquoi?"
+   },
+   "rows": {
+    "Franck": [
+     "Ma fête préférée c'était Noël parce que je recevais beaucoup de cadeaux."
+    ],
+    "J-C": [
+     "Ma fête favorite était la fête des Rois.",
+     "c'était à la personne qui trouvait la fève qui devenait le roi."
+    ],
+    "Stéphanie": [
+     "C'était (euh) Noël.",
+     "parce qu'il y avait beaucoup d'excitation."
+    ],
+    "Virginie": [
+     "Je pense que c'était mon anniversaire.",
+     "Parce que j'avais plein de cadeaux et je mangeais du gâteau."
+    ],
+    "Blake": [
+     "Ah, Noël, bien sûr.",
+     "Parce que je recevais beaucoup de cadeaux."
+    ],
+    "Karen": [
+     "Ma fête préférée était 'Dia de Los Muertos'qui est comme Halloween.",
+     "parce que j'aime me déguiser."
+    ],
+    "Laila": [
+     "Ma fête préférée, quand j'étais jeune, était Halloween.",
+     "j'aimais bien porter des costumes"
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "Et vous, quelle était votre fête préférée quand vous étiez petit(e)? Pourquoi? Écrivez un paragraphe de 8 phrases.",
+     "prompt": "Et vous, quelle était votre fête préférée quand vous étiez petit(e)? Pourquoi? Écrivez un paragraphe de 8 phrases.",
+     "cues": "Eight sentences in the imparfait: the holiday, what your family did (on mangeait…, on ouvrait…), what you liked and why (parce que…)."
+    }
+   ],
+   "ask": [
+    [
+     "comment est-ce que votre famille fêtait votre anniversaire?",
+     "Virginie",
+     "Et vous? Quand vous étiez petit(e), comment est-ce que votre famille fêtait votre anniversaire?"
+    ]
+   ]
+  },
+  {
+   "objective": "x07-prep",
+   "form": "prep",
+   "title": "Préparation du vocabulaire",
+   "worksheet": [
+    {
+     "file": "files/vocprep_07.pdf",
+     "page": 1,
+     "quote": "écrivez les mots pendant qu’on les prononce."
+    }
+   ],
+   "instructions": "Steps A-C of the publisher's vocabulary preparation, with the chapter's list recordings. For each list: listen to each word, repeat it aloud until you can say it accurately, then play the list again and write the words as they are spoken. Check what you wrote against the list. Step D (French for the English) is practised in the chapter's vocabulary sets; steps E-F (associations and « chassez l'intrus » made for class) are not part of the app."
+  }
  ]
 }

@@ -1238,5 +1238,161 @@
     }
    ]
   }
+ ],
+ "substitutes": [
+  {
+   "objective": "x06-int-le-week-end-dernier",
+   "form": "interviews",
+   "id": "int-le-week-end-dernier",
+   "interviews": "le-week-end-dernier",
+   "title": "Interviews: Le week-end dernier",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_06.pdf",
+     "page": 1,
+     "quote": "Le week-end dernier"
+    },
+    {
+     "file": "files/vid_int_usa_06.pdf",
+     "page": 1,
+     "quote": "Comparez ce que Laila, Blake et Karen ont fait ce week-end."
+    }
+   ],
+   "instructions": "In class, students watch the « Le week-end dernier » interviews and fill in the worksheet's table. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French, in the passé composé, what he or she did last weekend (or yesterday) and whether he or she went out. Compare with what the speaker says. Then compare their weekends with yours.",
+   "table": {
+    "fr": "Qu'est-ce que vous avez fait le week-end dernier? · Vous êtes sorti(e)?",
+    "usa": "Qu'est-ce que vous avez fait le week-end dernier? · Vous êtes sorti(e)?"
+   },
+   "rows": {
+    "Franck": [
+     "j'ai travaillé mais j'ai également reçu ma nouvelle voiture.",
+     "Oui, je suis sorti dimanche soir. J'étais au restaurant."
+    ],
+    "J-C": [
+     "Hier j'ai travaillé et dans l'après-midi, en fin d'après-midi, je suis sorti avec ma femme.",
+     "On est allé au restaurant.",
+     "Et après nous sommes sortis au cinéma."
+    ],
+    "Stéphanie": [
+     "Le week-end dernier je me suis beaucoup reposée",
+     "J'ai fait une mousse au chocolat, euh, et j'ai rangé la maison et j'ai dormi."
+    ],
+    "Virginie": [
+     "Hier, c'était mon anniversaire, donc je suis sortie avec mon mari. Nous sommes allés au restaurant",
+     "Nous avons fait une promenade ensemble."
+    ],
+    "Blake": [
+     "Je suis sorti avec mes amis à Crown and Anchor, bien sûr, et aussi j'ai travaillé dans un restaurant."
+    ],
+    "Karen": [
+     "Oui, j'ai fait la fête.",
+     "j'ai dansé, j'ai écouté de la musique",
+     "mon copain et moi, nous sommes allés au café pour lire et jouer aux cartes."
+    ],
+    "Laila": [
+     "ma famille et moi, nous avons mangé dans un restaurant à Dallas et j'ai passé le temps avec mes amis aussi et j'ai fait des courses."
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "Comparez ce que Laila, Blake et Karen ont fait ce week-end. Qui a fait les mêmes choses que vous? Qui a passé un week-end similaire au vôtre? Qui a passé un week-end très différent? Pourquoi? Écrivez un paragraphe de 8 phrases.",
+     "prompt": "Comparez ce que Laila, Blake et Karen ont fait ce week-end. Qui a fait les mêmes choses que vous? Qui a passé un week-end similaire au vôtre? Qui a passé un week-end très différent? Pourquoi? Écrivez un paragraphe de 8 phrases.",
+     "cues": "Eight sentences in the passé composé: what each of them did (Laila a mangé…, Blake est sorti…), what you did (J'ai…, Je suis allé(e)…), and who had the most similar weekend and why. Check être or avoir and the agreement after être."
+    }
+   ],
+   "ask": [
+    [
+     "Qu'est-ce que vous avez fait le week-end dernier?",
+     "Stéphanie"
+    ]
+   ]
+  },
+  {
+   "objective": "x06-int-votre-vie",
+   "form": "interviews",
+   "id": "int-votre-vie",
+   "interviews": "votre-vie",
+   "title": "Interviews: Votre vie",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_06.pdf",
+     "page": 1,
+     "quote": "Votre vie"
+    },
+    {
+     "file": "files/vid_int_usa_06.pdf",
+     "page": 2,
+     "quote": "Interviewez votre partenaire en utilisant les questions suivantes:"
+    }
+   ],
+   "instructions": "In class, students watch the « Votre vie » interviews, fill in the worksheet's table, then interview a partner. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French where he or she was born and grew up. Compare with what the speaker says. Then answer the partner's questions yourself.",
+   "table": {
+    "fr": "Où est-ce que vous êtes né(e)? · Où avez-vous grandi?",
+    "usa": "Où est-ce que vous êtes né(e)? · Où avez-vous grandi?"
+   },
+   "rows": {
+    "Franck": [
+     "Je suis né à Tours.",
+     "j'ai grandi à Paris",
+     "Ainsi qu'en Angleterre",
+     "Et au Brésil."
+    ],
+    "J-C": [
+     "Je suis né à Paris.",
+     "J'ai grandi dans le Midi de la France, donc en Provence."
+    ],
+    "Stéphanie": [
+     "Je suis née à Lyon.",
+     "J'ai fait la plus grande partie de mes études à Lyon, oui."
+    ],
+    "Virginie": [
+     "Je suis née à Paris, en France.",
+     "j'ai grandi dans beaucoup de pays différents",
+     "J'ai vécu au Brésil",
+     "Au Botswana et en Afrique du sud."
+    ],
+    "Blake": [
+     "Je suis né à San Antonio.",
+     "Oui, oui, San Antonio."
+    ],
+    "Karen": [
+     "Je suis née à Mexico.",
+     "Quand j'avais 6 ans et demie ou 7 ans, on a deménagé pour Houston."
+    ],
+    "Laila": [
+     "Oui, je suis née à Dallas."
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "“Où est-ce que tu es né(e)?”",
+     "prompt": "Et vous? Où est-ce que vous êtes né(e)?",
+     "cues": "Je suis né(e) à… (the past participle agrees with a woman speaking: née)."
+    },
+    {
+     "quote": "“Où est-ce que tu as grandi?”",
+     "prompt": "Et vous? Où est-ce que vous avez grandi?",
+     "cues": "J'ai grandi à / en / au…"
+    },
+    {
+     "quote": "“Est-ce que vous avez grandi dans la même région?”",
+     "prompt": "Who among the speakers grew up in the same region as you, or in a very different one?",
+     "cues": "Comme Blake, j'ai grandi… / Virginie a grandi…, mais moi…"
+    }
+   ]
+  },
+  {
+   "objective": "x06-prep",
+   "form": "prep",
+   "title": "Préparation du vocabulaire",
+   "worksheet": [
+    {
+     "file": "files/vocprep_06.pdf",
+     "page": 1,
+     "quote": "écrivez les mots pendant qu’on les prononce."
+    }
+   ],
+   "instructions": "Steps A-C of the publisher's vocabulary preparation, with the chapter's list recordings. For each list: listen to each word, repeat it aloud until you can say it accurately, then play the list again and write the words as they are spoken. Check what you wrote against the list. Step D (French for the English) is practised in the chapter's vocabulary sets; steps E-F (associations and « chassez l'intrus » made for class) are not part of the app."
+  }
  ]
 }

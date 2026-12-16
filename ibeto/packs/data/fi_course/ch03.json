@@ -1529,5 +1529,271 @@
     }
    ]
   }
+ ],
+ "substitutes": [
+  {
+   "objective": "x03-int-le-temps",
+   "form": "interviews",
+   "id": "int-le-temps",
+   "interviews": "le-temps",
+   "title": "Interviews: Le temps",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_03.pdf",
+     "page": 1,
+     "quote": "Regardez les vidéos et complétez les tableaux."
+    },
+    {
+     "file": "files/vid_int_usa_03.pdf",
+     "page": 1,
+     "quote": "Est-ce que vous êtes d'accord avec Laila et Blake?"
+    }
+   ],
+   "instructions": "In class, students watch the « Le temps » interviews and fill in the worksheet's table. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French what the weather is usually like where he or she lives and which season he or she prefers, and why. Compare with what the speaker says. Then answer the questions yourself.",
+   "table": {
+    "fr": "Quel temps fait-il généralement chez vous? · Quelle saison préférez-vous? Pourquoi?",
+    "usa": "Quel temps fait-il généralement chez vous? · Quelle saison préférez-vous?"
+   },
+   "rows": {
+    "Franck": [
+     "il fait généralement très chaud, surtout en été.",
+     "J'aime le printemps et l'automne parce qu'il ne fait pas trop chaud."
+    ],
+    "J-C": [
+     "à Austin il fait très chaud.",
+     "Je préfère l'automne parce que le temps s'adoucit et on peut sortir et profiter du temps dehors."
+    ],
+    "Stéphanie": [
+     "Chez nous, en général, il fait assez bon.",
+     "Je préfère le printemps.",
+     "Il y a plus de soleil"
+    ],
+    "Virginie": [
+     "A Austin en général il fait très beau.",
+     "J'adore le printemps, il fait moins chaud que l'été"
+    ],
+    "Blake": [
+     "A Austin il fait chaud",
+     "je préfère le printemps."
+    ],
+    "Laila": [
+     "En général, il fait chaud mais il fait beau ici à Austin.",
+     "Moi, je préfère l'été"
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "Est-ce que vous êtes d'accord avec Laila et Blake? Quel temps fait-il généralement à Austin? Est-ce que vous préférez les mêmes saisons que Laila et Blake? Expliquez. Écrivez un bon paragraphe de 6 phrases.",
+     "prompt": "Quel temps fait-il généralement chez vous? Est-ce que vous préférez les mêmes saisons que Laila et Blake? Expliquez. Écrivez un paragraphe de 6 phrases.",
+     "cues": "Six sentences: the weather where you live in each season (En été, il fait…), the season you prefer and why (parce que…), and whether you agree with Laila (l'été) or Blake (le printemps)."
+    }
+   ],
+   "ask": [
+    [
+     "Quel temps fait-il généralement chez vous?",
+     "J-C"
+    ],
+    [
+     "Quelle saison préférez-vous et pourquoi?",
+     "J-C"
+    ]
+   ]
+  },
+  {
+   "objective": "x03-int-le-week-end",
+   "form": "interviews",
+   "id": "int-le-week-end",
+   "interviews": "le-week-end",
+   "title": "Interviews: Le week-end",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_03.pdf",
+     "page": 1,
+     "quote": "Le week-end"
+    },
+    {
+     "file": "files/vid_int_usa_03.pdf",
+     "page": 1,
+     "quote": "Est-ce que vous faites les mêmes activités que Laila, Blake et Karen?"
+    }
+   ],
+   "instructions": "In class, students watch the « Le week-end » interviews and fill in the worksheet's table. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French what he or she does at the weekend and whether he or she goes out a lot. Compare with what the speaker says. Then answer the questions yourself.",
+   "table": {
+    "fr": "Qu'est-ce que vous faites le week-end? · Est-ce que vous sortez beaucoup?",
+    "usa": "Qu'est-ce que vous faites le week-end? · Est-ce que vous sortez beaucoup?"
+   },
+   "rows": {
+    "Franck": [
+     "J'aime faire du vélo, j'aime faire de la natation et j'aime jouer avec mes enfants.",
+     "Avec des enfants, pas souvent."
+    ],
+    "J-C": [
+     "j'aime bien sortir aller au cinéma ou bien simplement me reposer.",
+     "Je sors, en principe, une fois chaque week-end.",
+     "En principe, avec ma femme."
+    ],
+    "Stéphanie": [
+     "Le week-end, j'aime aller au cinéma. Je sors au restaurant.",
+     "assez souvent."
+    ],
+    "Virginie": [
+     "je vais souvent au cinéma, je fais des promenades avec Sébastien",
+     "De temps en temps, mais avec un bébé, c'est difficile!"
+    ],
+    "Blake": [
+     "Je sors avec des amis et je travaille.",
+     "J'aime bien danser et j'aime bien écouter de la musique."
+    ],
+    "Laila": [
+     "je sors avec mes amis et mes camarades de chambre aux fêtes ou pour faire du camping",
+     "Oui."
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "Est-ce que vous faites les mêmes activités que Laila, Blake et Karen? Est-ce que vous sortez beaucoup le week-end? Où est-ce que vous allez? Écrivez un paragraphe de 6 phrases.",
+     "prompt": "Est-ce que vous faites les mêmes activités que Laila et Blake? Est-ce que vous sortez beaucoup le week-end? Où est-ce que vous allez? Écrivez un paragraphe de 6 phrases.",
+     "cues": "Six sentences: what you do at the weekend, how often you go out (souvent, de temps en temps, rarement), where you go and with whom, and a comparison with Laila or Blake."
+    }
+   ],
+   "ask": [
+    [
+     "Qu'est-ce que vous faites le week-end?",
+     "Virginie"
+    ],
+    [
+     "Est-ce que vous sortez souvent?",
+     "Stéphanie"
+    ]
+   ]
+  },
+  {
+   "objective": "x03-int-le-week-end-prochain",
+   "form": "interviews",
+   "id": "int-le-week-end-prochain",
+   "interviews": "le-week-end-prochain",
+   "title": "Interviews: Le week-end prochain",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_03.pdf",
+     "page": 2,
+     "quote": "Le week-end prochain qu'est-ce que vous allez faire?"
+    },
+    {
+     "file": "files/vid_int_usa_03.pdf",
+     "page": 2,
+     "quote": "Le week-end prochain, qu'est-ce que vous allez faire?"
+    }
+   ],
+   "instructions": "In class, students watch the « Le week-end prochain » interviews and fill in the worksheet's table. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French what he or she is going to do next weekend (aller + infinitive). Compare with what the speaker says. Then say what you are going to do.",
+   "table": {
+    "fr": "Le week-end prochain qu'est-ce que vous allez faire?",
+    "usa": "Le week-end prochain, qu'est-ce que vous allez faire?"
+   },
+   "rows": {
+    "Franck": [
+     "Je vais travailler sur ma voiture de course et faire de la marche à pied avec mes enfants."
+    ],
+    "Stéphanie": [
+     "Ce week-end je vais aller voir (to see) un film"
+    ],
+    "Virginie": [
+     "Je vais sortir avec mon mari David au restaurant, je vais faire des promenades avec Sébastien et je vais certainement nager."
+    ],
+    "Blake": [
+     "Je vais sortir avec mes amis et je vais travailler."
+    ],
+    "Laila": [
+     "ce week-end, je voyage (correct verb: je vais) à Boise, Idaho, pour rendre visite à mes amis."
+    ]
+   },
+   "ask": [
+    [
+     "Et le week-end prochain, qu'est-ce que vous allez faire?",
+     "Virginie"
+    ]
+   ]
+  },
+  {
+   "objective": "x03-int-les-vacances",
+   "form": "interviews",
+   "id": "int-les-vacances",
+   "interviews": "les-vacances",
+   "title": "Interviews: Les vacances",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_03.pdf",
+     "page": 2,
+     "quote": "Les Vacances"
+    },
+    {
+     "file": "files/vid_int_usa_03.pdf",
+     "page": 2,
+     "quote": "Posez les mêmes questions à un partenaire et notez ses réponses dans le tableau suivant."
+    }
+   ],
+   "instructions": "In class, students watch the « Les vacances » interviews, fill in the worksheet's table, then ask a partner the same questions. The videos are not in the app: read the transcripts instead (the note before this activity). For each speaker, write in French where he or she spends the summer holidays and which French region he or she prefers, and why. Compare with what the speaker says. Then answer the partner's questions yourself.",
+   "table": {
+    "fr": "Où passez-vous les grandes vacances? · Quelle région française préférez-vous? · Pourquoi?",
+    "usa": "Où passez-vous les grandes vacances? · Quelle région française préférez-vous? Pourquoi?"
+   },
+   "rows": {
+    "Franck": [
+     "Je passe mes grandes vacances en France.",
+     "J'aime beaucoup la région parisienne parce qu'il y a beaucoup de choses à voir."
+    ],
+    "J-C": [
+     "Je passe les grandes vacances en France.",
+     "Je préfère le Sud. J'aime bien le Midi.",
+     "Parce que c'est là que j'ai grandi"
+    ],
+    "Stéphanie": [
+     "En France, je passe les grandes vacances en Corse, près d'Ajaccio.",
+     "ma région préférée, c'est la Touraine.",
+     "C'est une région très, très calme, très verte, très fleurie."
+    ],
+    "Virginie": [
+     "Je passe les grandes vacances en Provence à Caromb.",
+     "j'aime beaucoup la Provence, j'adore la campagne, le temps est superbe."
+    ],
+    "Blake": [
+     "En France.",
+     "Je préfère les Alpes."
+    ],
+    "Laila": [
+     "je passe les grandes vacances avec ma famille à Dallas"
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "“Où est-ce que tu aimes passer les grandes vacances?”",
+     "prompt": "Où est-ce que tu aimes passer les grandes vacances?",
+     "cues": "Answer in a full sentence: J'aime passer les grandes vacances à / en / au…"
+    },
+    {
+     "quote": "“Quelle région américaine (quel état) est-ce que tu préfères? Pourquoi?”",
+     "prompt": "Quelle région américaine (quel état), or which region of your own country, est-ce que tu préfères? Pourquoi?",
+     "cues": "Je préfère… parce que… (the weather, the landscape, the things to see or do)."
+    },
+    {
+     "quote": "Écrivez un paragraphe de 6 phrases (au moins 2 au négatif) pour décrire (to describe) vos vacances",
+     "prompt": "Écrivez un paragraphe de 6 phrases (au moins 2 au négatif) pour décrire vos vacances.",
+     "cues": "Six sentences, at least two negative (Je ne vais pas…, Je n'aime pas…): where you go, with whom, what you do, the region you prefer and why."
+    }
+   ]
+  },
+  {
+   "objective": "x03-prep",
+   "form": "prep",
+   "title": "Préparation du vocabulaire",
+   "worksheet": [
+    {
+     "file": "files/vocprep_03.pdf",
+     "page": 1,
+     "quote": "Listen to the vocabulary list again and write the words as they are spoken."
+    }
+   ],
+   "instructions": "Steps A-C of the publisher's vocabulary preparation, with the chapter's list recordings. For each list: listen to each word, repeat it aloud until you can say it accurately, then play the list again and write the words as they are spoken. Check what you wrote against the list. Step D (French for the English) is practised in the chapter's vocabulary sets; steps E-F (associations and « chassez l'intrus » made for class) are not part of the app."
+  }
  ]
 }

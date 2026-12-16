@@ -1207,5 +1207,327 @@
     }
    ]
   }
+ ],
+ "substitutes": [
+  {
+   "objective": "x01-int-je-me-presente",
+   "form": "interviews",
+   "id": "int-je-me-presente",
+   "interviews": "je-me-presente",
+   "title": "Interviews: Je me présente",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_01.pdf",
+     "page": 1,
+     "quote": "Watch the four Je me présente videos as ‘les Français à Austin’ introduce themselves. Fill in the chart below."
+    },
+    {
+     "file": "files/vid_int_usa_01.pdf",
+     "page": 1,
+     "quote": "Do you remember where these students are from and what they’re studying?"
+    }
+   ],
+   "instructions": "In class, students watch the « Je me présente » videos and fill in a table. Here you read the transcripts instead (the note before this activity): the videos themselves are not in the app. For each speaker, write who it is, where he or she is from and what he or she does. Then answer the interviewer's questions about yourself.",
+   "table": {
+    "fr": "Qui est-ce? · Il/elle est d’où? · Qu’est-ce qu’il/elle fait?",
+    "usa": "Qui est-ce? · Il/elle est d’où? · Qu’est-ce qu’il/elle fait?"
+   },
+   "rows": {
+    "Franck": [
+     "Je m'appelle Franck GUILLOTEAU.",
+     "Je suis de Paris.",
+     "Je suis chef d'entreprise.",
+     "Et ingénieur aussi et mécanicien pendant le week-end."
+    ],
+    "J-C": [
+     "Je m'appelle Jean-Charles.",
+     "Je suis de Paris.",
+     "Je travaille à Applied Materials.",
+     "Je suis ingénieur en chef."
+    ],
+    "Stéphanie": [
+     "Je m'appelle Stéphanie Pellet.",
+     "Je suis de Lyon.",
+     "Je suis étudiante à l'Université du Texas.",
+     "J'étudie la linguistique appliquée."
+    ],
+    "Virginie": [
+     "Je m'appelle Virginie ROYER.",
+     "Je suis de Paris.",
+     "Je suis professeur, professeur d'informatique."
+    ],
+    "Blake": [
+     "Je m'appelle Blake.",
+     "Je suis de San Antonio.",
+     "Je suis étudiant.",
+     "En histoire et en français."
+    ],
+    "Karen": [
+     "Je m'appelle Karen.",
+     "Je suis de Mexico.",
+     "Je suis étudiante à l'Université du Texas."
+    ],
+    "Laila": [
+     "Je m'appelle Laila.",
+     "Je suis de Dallas.",
+     "je suis étudiante en français et en publicité."
+    ]
+   },
+   "ask": [
+    [
+     "Comment vous appelez-vous?",
+     "Franck"
+    ],
+    [
+     "Et vous êtes d'où?",
+     "Virginie"
+    ],
+    [
+     "Et qu'est-ce que vous faites dans la vie?",
+     "Virginie"
+    ]
+   ]
+  },
+  {
+   "objective": "x01-int-qui-est-ce",
+   "form": "interviews",
+   "id": "int-qui-est-ce",
+   "interviews": "qui-est-ce",
+   "title": "Interviews: Qui est-ce?",
+   "worksheet": [
+    {
+     "file": "files/vid_int_fr_01.pdf",
+     "page": 2,
+     "quote": "The Qui est-ce? videos will help you get acquainted with the Guilloteau family and their friends in Austin. Who does each person introduce?"
+    },
+    {
+     "file": "files/vid_int_usa_01.pdf",
+     "page": 1,
+     "quote": "Who does each student introduce? Complete the table below."
+    }
+   ],
+   "instructions": "In class, students watch the « Qui est-ce? » videos, where each speaker introduces someone from a photo, and fill in a table. Here you read the transcripts instead (the note before this activity). For each speaker, write who he or she introduces. Then answer the worksheet's questions and introduce someone you know.",
+   "table": {
+    "fr": "Qui est-ce? (Comment s’appelle-t-il/elle?)",
+    "usa": "Qui est-ce? Comment s’appelle-t-il/elle?"
+   },
+   "rows": {
+    "Franck": [
+     "C'est mon meilleur ami.",
+     "Il s'appelle Jean-Charles",
+     "Il est de Paris.",
+     "Il est ingénieur."
+    ],
+    "J-C": [
+     "C'est mon meilleur ami.",
+     "Il s'appelle Franck.",
+     "Il est aussi de France.",
+     "Il est ingénieur."
+    ],
+    "Stéphanie": [
+     "c'est Lance Armstrong",
+     "Il est d'Austin.",
+     "C'est un coureur cycliste."
+    ],
+    "Virginie": [
+     "C'est mon frère.",
+     "Il s'appelle Franck.",
+     "C'est ma belle-soeur.",
+     "Elle s'appelle Nancy.",
+     "Elle est de Baton Rouge."
+    ],
+    "Blake": [
+     "Ce sont mes amis, Toño, Braxton, Ben et moi",
+     "nous sommes en Suisse.",
+     "Nous faisons des randonnées."
+    ],
+    "Karen": [
+     "Ce sont les étudiants du programme de Lyon"
+    ],
+    "Laila": [
+     "C'est Karen et Carl et Nora",
+     "devant une fontaine"
+    ]
+   },
+   "discuss": [
+    {
+     "quote": "What are the relationships of these four French people? (Who are brother and sister? Who are best friends?)",
+     "prompt": "Among Franck, Virginie, Jean-Charles and Stéphanie: who are brother and sister? Who are best friends?",
+     "reference": "Franck and Virginie are brother and sister (Virginie: « C'est mon frère. … Il s'appelle Franck. »). Franck and Jean-Charles are best friends (each says « C'est mon meilleur ami. »).",
+     "cues": "Find the sentences that say it in the transcripts."
+    },
+    {
+     "quote": "Who do you find the most interesting? Why?",
+     "prompt": "Who do you find the most interesting of the speakers? Why?",
+     "cues": "Your own opinion: name the person and give one reason, in French if you can."
+    }
+   ],
+   "ask": [
+    [
+     "Qui est-ce ?",
+     "Franck",
+     "Et vous? Think of your best friend or someone in your family. Qui est-ce? Comment s'appelle-t-il/elle? Il/elle est d'où? Qu'est-ce qu'il/elle fait?"
+    ]
+   ]
+  },
+  {
+   "objective": "x01-prep",
+   "form": "prep",
+   "title": "Préparation du vocabulaire",
+   "worksheet": [
+    {
+     "file": "files/vocprep_01.pdf",
+     "page": 1,
+     "quote": "Listen to the vocabulary list again and write the words as they are spoken."
+    }
+   ],
+   "instructions": "Steps A-C of the publisher's vocabulary preparation, with the chapter's list recordings. For each list: listen to each word, repeat it aloud until you can say it accurately, then play the list again and write the words as they are spoken. Check what you wrote against the list. Step D (French for the English) is practised in the chapter's vocabulary sets; steps E-F (associations and « chassez l'intrus » made for class) are not part of the app."
+  },
+  {
+   "objective": "x01-voc-1-a-10",
+   "form": "list",
+   "id": "vc-1-a-10",
+   "list": "009",
+   "title": "Vocabulaire en contexte: 1 à 10",
+   "worksheet": [
+    {
+     "file": "files/vid_voc_01.pdf",
+     "page": 2,
+     "quote": "Listen and repeat as Audrey counts to 10. Listen again and write the numbers as Audrey says them. Next count to 10 by yourself and then count backwards from 10 to 1."
+    }
+   ],
+   "instructions": "In class, students watch Audrey count to 10. The video is not in the app; the chapter's recording of the numbers list (it continues past 10) has the same words. Listen, repeat, write, then count by yourself.",
+   "grading": "self",
+   "items": [
+    {
+     "prompt": "Play the recording and repeat the numbers from 1 to 10 after the speaker.",
+     "reference": "un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix",
+     "cues": "Did you say each number as the recording does?"
+    },
+    {
+     "prompt": "Play the numbers 1 to 10 again and write them as you hear them.",
+     "reference": "un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix",
+     "cues": "Check the spelling, e.g. quatre, cinq, sept, huit."
+    },
+    {
+     "prompt": "Count from 1 to 10 by yourself, without the recording.",
+     "reference": "un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix",
+     "cues": "Say them aloud, then compare."
+    },
+    {
+     "prompt": "Now count backwards from 10 to 1.",
+     "reference": "dix, neuf, huit, sept, six, cinq, quatre, trois, deux, un",
+     "cues": "Say them aloud, then compare."
+    }
+   ]
+  },
+  {
+   "objective": "x01-voc-les-jours-de-la-semaine",
+   "form": "list",
+   "id": "vc-les-jours-de-la-semaine",
+   "list": "010",
+   "title": "Vocabulaire en contexte: les jours de la semaine",
+   "worksheet": [
+    {
+     "file": "files/vid_voc_01.pdf",
+     "page": 2,
+     "quote": "Listen to Audrey and complete the following list of the days of the week. Listen again and repeat the days of the week by yourself."
+    }
+   ],
+   "instructions": "In class, students watch Audrey say the days of the week. The video is not in the app; the chapter's recording of the list « la date » has the same words. Play it, complete the days, then say them by yourself.",
+   "grading": "exact",
+   "items": [
+    {
+     "prompt": "lundi, ____, mercredi",
+     "answers": [
+      "mardi"
+     ]
+    },
+    {
+     "prompt": "mercredi, ____, vendredi",
+     "answers": [
+      "jeudi"
+     ]
+    },
+    {
+     "prompt": "jeudi, ____, samedi",
+     "answers": [
+      "vendredi"
+     ]
+    },
+    {
+     "prompt": "samedi, ____",
+     "answers": [
+      "dimanche"
+     ]
+    },
+    {
+     "prompt": "Say the days of the week by yourself, from Monday, then compare with the recording.",
+     "grading": "self",
+     "reference": "lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche",
+     "cues": "Did you say all seven, in order?"
+    }
+   ]
+  },
+  {
+   "objective": "x01-voc-le-calendrier",
+   "form": "list",
+   "id": "vc-le-calendrier",
+   "list": "010",
+   "title": "Vocabulaire en contexte: le calendrier",
+   "worksheet": [
+    {
+     "file": "files/vid_voc_01.pdf",
+     "page": 2,
+     "quote": "Listen to Audrey and complete the following list of the months of the year. Listen again and repeat the months of the year by yourself."
+    }
+   ],
+   "instructions": "In class, students watch Audrey say the months of the year. The video is not in the app; the chapter's recording of the list « la date » has the same words. Play it, complete the months, then say them by yourself.",
+   "grading": "exact",
+   "items": [
+    {
+     "prompt": "janvier, février, ____",
+     "answers": [
+      "mars"
+     ]
+    },
+    {
+     "prompt": "mars, ____, mai",
+     "answers": [
+      "avril"
+     ]
+    },
+    {
+     "prompt": "mai, ____, juillet",
+     "answers": [
+      "juin"
+     ]
+    },
+    {
+     "prompt": "juin, ____, août",
+     "answers": [
+      "juillet"
+     ]
+    },
+    {
+     "prompt": "juillet, ____, septembre",
+     "answers": [
+      "août"
+     ]
+    },
+    {
+     "prompt": "septembre, octobre, novembre, ____",
+     "answers": [
+      "décembre"
+     ]
+    },
+    {
+     "prompt": "Say the months of the year by yourself, from January, then compare with the recording.",
+     "grading": "self",
+     "reference": "janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre",
+     "cues": "Did you say all twelve, in order?"
+    }
+   ]
+  }
  ]
 }
