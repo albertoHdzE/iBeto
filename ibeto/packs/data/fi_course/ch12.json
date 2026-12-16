@@ -357,5 +357,903 @@
     "note": "publisher exception: the player for 'Liaison interdite, 1. noun + adjective' links 074 (the example for être) a second time; the publisher's 075.mp3 says 'Un client honnête.' (checked with Whisper large-v3)"
    }
   ]
- }
+ },
+ "activities": [
+  {
+   "id": "tb02",
+   "exercise": "Exercice 2",
+   "page": 283,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 2. Quelle matières? A tour de role, posez les questions suivantes à un/une partenaire dans la classe.",
+   "title": "Quelles matières?",
+   "instructions": "Exercice 2 (textbook p. 283), adapted for one learner: in class partners take turns asking. Here answer each question: what must one study to become …? Modèle: Qu’est-ce qu’il faut étudier pour devenir biologiste? Il faut étudier la biologie et les maths.",
+   "items": [
+    {
+     "prompt": "… avocat?",
+     "reference": "Il faut étudier le droit.",
+     "cues": "Il faut étudier + le/la/les + subject."
+    },
+    {
+     "prompt": "… médecin?",
+     "reference": "Il faut étudier la médecine, la biologie et la chimie."
+    },
+    {
+     "prompt": "… peintre?",
+     "reference": "Il faut étudier les beaux-arts (l’art, le dessin)."
+    },
+    {
+     "prompt": "… architecte?",
+     "reference": "Il faut étudier l’architecture et les maths."
+    },
+    {
+     "prompt": "… géographe?",
+     "reference": "Il faut étudier la géographie."
+    },
+    {
+     "prompt": "… publicitaire?",
+     "reference": "Il faut étudier la publicité et le marketing (la communication)."
+    },
+    {
+     "prompt": "… infirmier/infirmière?",
+     "reference": "Il faut étudier les sciences infirmières et la biologie."
+    },
+    {
+     "prompt": "… assistant social/assistante sociale?",
+     "reference": "Il faut étudier la sociologie et la psychologie."
+    },
+    {
+     "prompt": "… banquier/banquière?",
+     "reference": "Il faut étudier l’économie, la finance et les maths."
+    },
+    {
+     "prompt": "… journaliste?",
+     "reference": "Il faut étudier le journalisme et les langues."
+    },
+    {
+     "prompt": "… prof de français?",
+     "reference": "Il faut étudier le français et la littérature française."
+    },
+    {
+     "prompt": "… informaticien/informaticienne?",
+     "reference": "Il faut étudier l’informatique et les maths."
+    }
+   ]
+  },
+  {
+   "id": "tb04",
+   "exercise": "Exercice 4",
+   "page": 284,
+   "kind": "grammar",
+   "skill": "practice",
+   "grading": "self",
+   "quote": "Exercice 4. Grammaire interactive. Votre avis sur les métiers. A. D’accord ou pas d’accord.",
+   "title": "Grammaire interactive: Votre avis sur les métiers",
+   "instructions": "Exercice 4 (textbook p. 284), adapted for one learner: A. in class you decide with a partner; here say whether you agree with each sentence. B. Find the verbs in the subjunctive and explain why.",
+   "items": [
+    {
+     "prompt": "Je pense que le métier de médecin est intéressant.",
+     "reference": "D’accord, je pense que le métier de médecin est intéressant.",
+     "cues": "Penser que + indicative."
+    },
+    {
+     "prompt": "Je crois que le métier d’enseignant convient à (suits) ma personnalité.",
+     "reference": "Pas d’accord: je ne crois pas que le métier d’enseignant convienne à ma personnalité.",
+     "cues": "Ne pas croire que + subjunctive."
+    },
+    {
+     "prompt": "Je doute que le métier de comptable soit passionnant.",
+     "reference": "D’accord, je doute que le métier de comptable soit passionnant.",
+     "cues": "Douter que + subjunctive."
+    },
+    {
+     "prompt": "Je ne crois pas que le métier de fonctionnaire convienne à ma personnalité.",
+     "reference": "D’accord, je ne crois pas qu’il convienne à ma personnalité.",
+     "cues": "convienne = subjunctive of convenir."
+    },
+    {
+     "prompt": "B. Which verbs are in the subjunctive? Why are some verbs in the indicative and others in the subjunctive?",
+     "reference": "Soit (3) and convienne (4) are in the subjunctive. After expressions of certainty or belief (je pense que, je crois que) we use the indicative; after doubt (je doute que) or negated belief (je ne crois pas que) we use the subjunctive.",
+     "cues": "Certainty → indicative; doubt → subjunctive."
+    }
+   ]
+  },
+  {
+   "id": "tb08",
+   "exercise": "Exercice 8",
+   "page": 286,
+   "kind": "reading",
+   "grading": "choice",
+   "quote": "Exercice 8. Quelques conseils pour Léonard. Les amies de Léonard lui donnent des conseils pour mieux comprendre les problèmes de sa copine.",
+   "title": "Quelques conseils pour Léonard",
+   "instructions": "Exercice 8 (textbook p. 286): identify the mood of each verb (indicatif, impératif or subjonctif); for the indicative, also the tense (passé composé, imparfait or présent). Modèle: Ne lui téléphone plus! → impératif.",
+   "items": [
+    {
+     "prompt": "Il est possible qu’elle n’ait plus envie d’être avec toi. (ait)",
+     "choices": [
+      "indicatif: présent",
+      "indicatif: passé composé",
+      "indicatif: imparfait",
+      "impératif",
+      "subjonctif"
+     ],
+     "answers": [
+      "subjonctif"
+     ]
+    },
+    {
+     "prompt": "Tu penses qu’elle t’aime toujours? (aime)",
+     "choices": [
+      "indicatif: présent",
+      "indicatif: passé composé",
+      "indicatif: imparfait",
+      "impératif",
+      "subjonctif"
+     ],
+     "answers": [
+      "indicatif: présent"
+     ]
+    },
+    {
+     "prompt": "Est-ce que tu es sorti avec elle récemment?",
+     "choices": [
+      "indicatif: présent",
+      "indicatif: passé composé",
+      "indicatif: imparfait",
+      "impératif",
+      "subjonctif"
+     ],
+     "answers": [
+      "indicatif: passé composé"
+     ]
+    },
+    {
+     "prompt": "Il est incroyable qu’elle ne réponde pas au téléphone. (réponde)",
+     "choices": [
+      "indicatif: présent",
+      "indicatif: passé composé",
+      "indicatif: imparfait",
+      "impératif",
+      "subjonctif"
+     ],
+     "answers": [
+      "subjonctif"
+     ]
+    },
+    {
+     "prompt": "Ne sois pas triste!",
+     "choices": [
+      "indicatif: présent",
+      "indicatif: passé composé",
+      "indicatif: imparfait",
+      "impératif",
+      "subjonctif"
+     ],
+     "answers": [
+      "impératif"
+     ]
+    },
+    {
+     "prompt": "Il est essentiel que tu lui parles bientôt. (parles)",
+     "choices": [
+      "indicatif: présent",
+      "indicatif: passé composé",
+      "indicatif: imparfait",
+      "impératif",
+      "subjonctif"
+     ],
+     "answers": [
+      "subjonctif"
+     ]
+    },
+    {
+     "prompt": "Nous pensons qu’elle est snob. (est)",
+     "choices": [
+      "indicatif: présent",
+      "indicatif: passé composé",
+      "indicatif: imparfait",
+      "impératif",
+      "subjonctif"
+     ],
+     "answers": [
+      "indicatif: présent"
+     ]
+    },
+    {
+     "prompt": "Elle n’était jamais très gentille avec toi.",
+     "choices": [
+      "indicatif: présent",
+      "indicatif: passé composé",
+      "indicatif: imparfait",
+      "impératif",
+      "subjonctif"
+     ],
+     "answers": [
+      "indicatif: imparfait"
+     ]
+    },
+    {
+     "prompt": "Nous doutons qu’elle change. (change)",
+     "choices": [
+      "indicatif: présent",
+      "indicatif: passé composé",
+      "indicatif: imparfait",
+      "impératif",
+      "subjonctif"
+     ],
+     "answers": [
+      "subjonctif"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nc-vacances",
+   "culture": "NOTE CULTURELLE Les Vacances",
+   "page": 287,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE Les Vacances Les Français ont le droit à 5 semaines de congés payés par an.",
+   "title": "Note culturelle: Les Vacances",
+   "reading": "Les Français ont le droit à 5 semaines de congés payés par an. Normalement, on prend les vacances vers la fin de l’été et surtout en août. Ils ont aussi plusieurs congés payés pendant l’année, surtout en mai. En plus, il faut comprendre que les Français ne travaillent que 35 heures par semaine.",
+   "instructions": "Read the culture note (textbook p. 287), then answer.",
+   "items": [
+    {
+     "prompt": "Combien de semaines de congés payés ont les Français?",
+     "choices": [
+      "5 semaines",
+      "2 semaines",
+      "35 semaines"
+     ],
+     "answers": [
+      "5 semaines"
+     ]
+    },
+    {
+     "prompt": "Quand est-ce qu’on prend les vacances, normalement?",
+     "choices": [
+      "surtout en août",
+      "surtout en janvier",
+      "surtout en mars"
+     ],
+     "answers": [
+      "surtout en août"
+     ]
+    },
+    {
+     "prompt": "Combien d’heures par semaine travaillent les Français?",
+     "choices": [
+      "35 heures",
+      "40 heures",
+      "50 heures"
+     ],
+     "answers": [
+      "35 heures"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb11",
+   "exercise": "Exercice 11",
+   "page": 287,
+   "kind": "reading",
+   "grading": "self",
+   "quote": "Exercice 11. Cherchons une situation. D’habitude, on ne trouve pas de poste sans effort; il y a une certaine progression.",
+   "title": "Cherchons une situation",
+   "instructions": "Exercice 11 (textbook p. 287): put the steps of finding a job in a logical order (1 to 8), then compare with the model answer.",
+   "items": [
+    {
+     "prompt": "a. préparer un CV\nb. avoir un entretien\nc. choisir une profession\nd. travailler beaucoup\ne. être embauché(e)\nf. profiter des congés\ng. obtenir son diplôme\nh. faire une demande d’emploi",
+     "reference": "c, g, a, h, b, e, d, f: choisir une profession, obtenir son diplôme, préparer un CV, faire une demande d’emploi, avoir un entretien, être embauché(e), travailler beaucoup, profiter des congés. (Choosing a profession and the diploma can swap.)",
+     "cues": "You apply before the interview, and you are hired after it."
+    }
+   ]
+  },
+  {
+   "id": "tb12",
+   "exercise": "Exercice 12",
+   "page": 288,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 12. Joe-Bob cherche un travail en France. Joe-Bob a envie de travailler en France, mais ce n’est pas facile pour un Américain.",
+   "title": "Joe-Bob cherche un travail en France",
+   "reading": [
+    "Joe-Bob: Bonjour Madame. Je veux parler avec le PDG de la compagnie, s’il vous plaît.",
+    "La secrétaire: Monsieur, le PDG est très occupé!",
+    "Joe-Bob: Mais vous ne comprenez pas, Madame. Je suis américain et je veux travailler en France.",
+    "La secrétaire: Avez-vous un visa pour travailler en France?",
+    "Joe-Bob: Non, mais je suis très intelligent. Je suis étudiant à l’Université Texas A & M aux Etats-Unis.",
+    "La secrétaire: Oui, mais si vous n’avez pas de visa...",
+    "Joe-Bob: Ne vous inquiétez pas, Madame. On peut me payer en espèces (cash). Et je veux gagner beaucoup d’argent!",
+    "La secrétaire: Monsieur, vous ne comprenez rien! Vous êtes un Américain sans visa! Vous ne pouvez pas travailler en France, et vous ne pouvez pas non plus voir le PDG! Laissez-moi tranquille, s’il vous plaît! J’ai du travail à faire!"
+   ],
+   "instructions": "Exercice 12 (textbook p. 288), adapted for one learner: A. read the dialogue between Joe-Bob and the secretary of a company’s CEO (PDG). B. In class you complete the sentences with a partner; here complete them yourself with an infinitive, the indicative or the subjunctive, with various subjects (Joe-Bob, la secrétaire, le PDG …). Be creative!",
+   "items": [
+    {
+     "prompt": "Je doute que…",
+     "reference": "Je doute que Joe-Bob puisse travailler en France.",
+     "cues": "Douter que + subjunctive."
+    },
+    {
+     "prompt": "Je sais que…",
+     "reference": "Je sais que la secrétaire est très occupée.",
+     "cues": "Savoir que + indicative."
+    },
+    {
+     "prompt": "Je ne crois pas que…",
+     "reference": "Je ne crois pas que le PDG veuille voir Joe-Bob.",
+     "cues": "Ne pas croire que + subjunctive."
+    },
+    {
+     "prompt": "Il faut…",
+     "reference": "Il faut avoir un visa pour travailler en France. (Il faut que Joe-Bob obtienne un visa.)",
+     "cues": "Il faut + infinitive, or il faut que + subjunctive."
+    },
+    {
+     "prompt": "Je suis certain(e) que…",
+     "reference": "Je suis certain que Joe-Bob ne comprend rien!",
+     "cues": "Être certain que + indicative."
+    },
+    {
+     "prompt": "Il est impossible que…",
+     "reference": "Il est impossible que Joe-Bob soit payé en espèces.",
+     "cues": "Il est impossible que + subjunctive."
+    }
+   ]
+  },
+  {
+   "id": "tb13",
+   "exercise": "Exercice 13",
+   "page": 288,
+   "kind": "vocabulary",
+   "skill": "practice",
+   "grading": "exact",
+   "quote": "Exercice 13. On parle de quel métier? Lisez les descriptions et indiquez le métier qui correspond à la description.",
+   "title": "On parle de quel métier?",
+   "instructions": "Exercice 13 (textbook p. 288): read each description and give the job (without an article after est). Modèle: Quelqu’un qui travaille dans un journal est journaliste.",
+   "items": [
+    {
+     "prompt": "Quelqu’un qui est âgé et ne travaille plus est …",
+     "answers": [
+      "retraité",
+      "retraitée",
+      "retraité(e)",
+      "un retraité"
+     ]
+    },
+    {
+     "prompt": "Quelqu’un qui a perdu son travail et qui cherche un emploi est …",
+     "answers": [
+      "chômeur",
+      "chômeuse",
+      "chômeur/chômeuse",
+      "au chômage"
+     ]
+    },
+    {
+     "prompt": "Quelqu’un qui travaille pour l’état est …",
+     "answers": [
+      "fonctionnaire"
+     ]
+    },
+    {
+     "prompt": "Quelqu’un qui travaille dans l’Armée ou l’Armée de l’Air est …",
+     "answers": [
+      "militaire",
+      "soldat"
+     ]
+    },
+    {
+     "prompt": "Quelqu’un qui soigne des gens avec des maladies mentales est …",
+     "answers": [
+      "psychiatre",
+      "psychologue"
+     ]
+    },
+    {
+     "prompt": "Quelqu’un qui reste à la maison, fait le ménage, et s’occupe des enfants est …",
+     "answers": [
+      "femme au foyer",
+      "homme au foyer",
+      "femme (homme) au foyer"
+     ]
+    },
+    {
+     "prompt": "Un artiste qui peint est …",
+     "answers": [
+      "peintre",
+      "un peintre"
+     ]
+    },
+    {
+     "prompt": "Quelqu’un qui travaille dans une usine est …",
+     "answers": [
+      "ouvrier",
+      "ouvrière",
+      "ouvrier/ouvrière"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb15",
+   "exercise": "Exercice 15",
+   "page": 289,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 15. Votre emploi du temps. Pour chaque phrase, remplissez le premier blanc avec une activité que vous faites",
+   "title": "Votre emploi du temps",
+   "instructions": "Exercice 15 (textbook p. 289), adapted for one learner: complete each sentence with an activity and how long (A: depuis + a length of time) or since when (B: depuis + a date, a month, an age). C. In class you compare with a partner.",
+   "items": [
+    {
+     "prompt": "A. Je fais du/de la (sport) … depuis …",
+     "reference": "Je fais de la natation depuis dix ans.",
+     "cues": "Depuis + length: depuis dix ans, depuis trois mois."
+    },
+    {
+     "prompt": "A. Je fais partie du club de … depuis …",
+     "reference": "Je fais partie du club de français depuis un an."
+    },
+    {
+     "prompt": "A. Je joue du/de la (instrument musical) … depuis …",
+     "reference": "Je joue de la guitare depuis cinq ans.",
+     "cues": "Jouer de + instrument."
+    },
+    {
+     "prompt": "B. Je suis des cours de … depuis …",
+     "reference": "Je suis des cours de français depuis janvier.",
+     "cues": "Depuis + a date or a month."
+    },
+    {
+     "prompt": "B. Je conduis une/un (moyen de transport) … depuis …",
+     "reference": "Je conduis une voiture depuis l’âge de seize ans.",
+     "cues": "Depuis l’âge de …"
+    },
+    {
+     "prompt": "B. J’habite dans un/une (sorte de résidence) … depuis …",
+     "reference": "J’habite dans un appartement depuis 2024."
+    }
+   ]
+  },
+  {
+   "id": "tb16",
+   "exercise": "Exercice 16",
+   "page": 289,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 16. Les habitudes de vos camarades de classe. En groupes de trois ou quatre, posez les questions suivantes et comparez vos réponses.",
+   "title": "Les habitudes de vos camarades de classe",
+   "instructions": "Exercice 16 (textbook p. 289), adapted for one learner: in class you ask a group. Here answer each question yourself; mind the difference between « Depuis quand » (a date) and « Depuis combien de temps » (a length of time).",
+   "items": [
+    {
+     "prompt": "Depuis quand est-ce que tu travailles? (date)",
+     "reference": "Je travaille depuis septembre.",
+     "cues": "Depuis quand → a date."
+    },
+    {
+     "prompt": "Depuis quand est-ce que tu bois du café?",
+     "reference": "Je bois du café depuis l’âge de quinze ans."
+    },
+    {
+     "prompt": "Depuis quand est-ce que tu as ton permis de conduire?",
+     "reference": "J’ai mon permis de conduire depuis 2022."
+    },
+    {
+     "prompt": "Depuis combien de temps est-ce que tu es à l’université? (période de temps)",
+     "reference": "Je suis à l’université depuis deux ans.",
+     "cues": "Depuis combien de temps → a length."
+    },
+    {
+     "prompt": "Depuis combien de temps est-ce que tu utilises un ordinateur?",
+     "reference": "J’utilise un ordinateur depuis douze ans.",
+     "cues": "Present tense with depuis."
+    }
+   ]
+  },
+  {
+   "id": "tb19",
+   "exercise": "Exercice 19",
+   "page": 290,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 19. Pendant combien de temps? Pour chaque phrase, remplissez les blancs avec la durée du temps qui correspond avec l’activité.",
+   "title": "Pendant combien de temps?",
+   "instructions": "Exercice 19 (textbook p. 290): complete each sentence with how long, after pendant.",
+   "items": [
+    {
+     "prompt": "Hier, j’ai étudié le français pendant …",
+     "reference": "Hier, j’ai étudié le français pendant deux heures.",
+     "cues": "Pendant + length, with any tense."
+    },
+    {
+     "prompt": "Ce matin, j’ai attendu le bus pendant …",
+     "reference": "Ce matin, j’ai attendu le bus pendant vingt minutes."
+    },
+    {
+     "prompt": "Tous les jours, je regarde la télé pendant …",
+     "reference": "Tous les jours, je regarde la télé pendant une heure."
+    },
+    {
+     "prompt": "Je surfe sur internet pendant … tous les jours.",
+     "reference": "Je surfe sur internet pendant trois heures tous les jours."
+    },
+    {
+     "prompt": "Demain, je vais étudier pendant …",
+     "reference": "Demain, je vais étudier pendant quatre heures."
+    },
+    {
+     "prompt": "Ce soir, je vais dormir pendant …",
+     "reference": "Ce soir, je vais dormir pendant huit heures."
+    }
+   ]
+  },
+  {
+   "id": "tb20",
+   "exercise": "Exercice 20",
+   "page": 291,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 20. Vos habitudes. A. Remplissez les blancs suivants pour former des questions au présent, au passé composé, ou au futur proche, si nécessaire.",
+   "title": "Vos habitudes",
+   "instructions": "Exercice 20 (textbook p. 291), adapted for one learner: A. complete each question (present, passé composé or futur proche). B. In class you ask a partner; here answer your own questions. Mind where the time expression goes in the answer.",
+   "items": [
+    {
+     "prompt": "Pendant combien de temps est-ce que tu …?",
+     "reference": "Pendant combien de temps est-ce que tu as habité au Texas? J’ai habité au Texas pendant dix ans.",
+     "cues": "Pendant + any tense."
+    },
+    {
+     "prompt": "Depuis quand est-ce que tu …?",
+     "reference": "Depuis quand est-ce que tu joues au tennis? Je joue au tennis depuis 2019.",
+     "cues": "Depuis + present tense."
+    },
+    {
+     "prompt": "Pendant combien de temps est-ce que tu … chaque jour?",
+     "reference": "Pendant combien de temps est-ce que tu étudies chaque jour? J’étudie pendant trois heures chaque jour."
+    },
+    {
+     "prompt": "Depuis combien de temps est-ce que tu …?",
+     "reference": "Depuis combien de temps est-ce que tu apprends le français? J’apprends le français depuis un an."
+    },
+    {
+     "prompt": "Pendant combien de temps est-ce que tu … hier?",
+     "reference": "Pendant combien de temps est-ce que tu as dormi hier? J’ai dormi pendant sept heures.",
+     "cues": "Passé composé."
+    },
+    {
+     "prompt": "Pendant combien de temps est-ce que tu … demain?",
+     "reference": "Pendant combien de temps est-ce que tu vas travailler demain? Je vais travailler pendant cinq heures.",
+     "cues": "Futur proche."
+    }
+   ]
+  },
+  {
+   "id": "tb24",
+   "exercise": "Exercice 24",
+   "page": 294,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 24. Tes habitudes. Posez des questions à vos camarades.",
+   "title": "Tes habitudes",
+   "instructions": "Exercice 24 (textbook p. 294), adapted for one learner: in class you ask classmates and collect a signature for each « oui ». Here each question is asked to you: answer with a full sentence, keeping or changing the adverb.",
+   "items": [
+    {
+     "prompt": "Est-ce que tu étudies facilement?",
+     "reference": "Oui, j’étudie facilement.",
+     "cues": "The adverb follows the verb."
+    },
+    {
+     "prompt": "Est-ce que tu préfères travailler indépendamment?",
+     "reference": "Oui, je préfère travailler indépendamment."
+    },
+    {
+     "prompt": "Est-ce que tu parles français rapidement?",
+     "reference": "Non, je parle français lentement.",
+     "cues": "rapidement ↔ lentement"
+    },
+    {
+     "prompt": "Est-ce que tu attends la fin du semestre impatiemment?",
+     "reference": "Oui, j’attends la fin du semestre impatiemment.",
+     "cues": "impatient → impatiemment"
+    },
+    {
+     "prompt": "Est-ce que tu fais tes devoirs régulièrement?",
+     "reference": "Oui, je fais mes devoirs régulièrement."
+    },
+    {
+     "prompt": "Est-ce que tu parles franchement?",
+     "reference": "Oui, je parle franchement.",
+     "cues": "franc → franche → franchement"
+    },
+    {
+     "prompt": "Est-ce que tu danses bien?",
+     "reference": "Non, je danse mal.",
+     "cues": "bien ↔ mal"
+    },
+    {
+     "prompt": "Est-ce que tu manges mal?",
+     "reference": "Non, je mange bien."
+    }
+   ]
+  },
+  {
+   "id": "tb28",
+   "exercise": "Exercice 28",
+   "page": 295,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 28. Le meilleur et le pire d’Austin selon vous! A. Complétez les phrases suivantes.",
+   "title": "Le meilleur et le pire d’Austin selon vous!",
+   "instructions": "Exercice 28 (textbook p. 295), adapted for one learner: complete the sentences about Austin, or about your own town if you don’t know Austin. B. In class you compare answers.",
+   "items": [
+    {
+     "prompt": "A Austin, le meilleur restaurant pour les étudiants est …",
+     "reference": "A Austin, le meilleur restaurant pour les étudiants est Kerbey Lane Café.",
+     "cues": "Le meilleur (the best) + noun."
+    },
+    {
+     "prompt": "A Austin, le pire restaurant pour les étudiants est …",
+     "reference": "Le pire restaurant pour les étudiants est un fast food près du campus.",
+     "cues": "Le pire = le plus mauvais."
+    },
+    {
+     "prompt": "A Austin, les meilleures margaritas se trouvent (are found) à …",
+     "reference": "Les meilleures margaritas se trouvent à Matt’s El Rancho.",
+     "cues": "Les meilleures: feminine plural."
+    },
+    {
+     "prompt": "A Austin, la plus mauvaise station de radio est …",
+     "reference": "La plus mauvaise station de radio est une station de publicité!"
+    },
+    {
+     "prompt": "A Austin, le plus mauvais café est …",
+     "reference": "Le plus mauvais café est le café de la cafétéria."
+    },
+    {
+     "prompt": "A Austin, le meilleur endroit (place) pour écouter de la musique est …",
+     "reference": "Le meilleur endroit pour écouter de la musique, c’est la sixième rue."
+    }
+   ]
+  },
+  {
+   "id": "tb29",
+   "exercise": "Exercice 29",
+   "page": 295,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 29. Vos opinions. Complétez les phrases suivantes avec une un membre de votre famille selon votre opinion.",
+   "title": "Vos opinions",
+   "instructions": "Exercice 29 (textbook p. 295): complete each sentence with a member of your family. Modèle: Ma tante cuisine le mieux.",
+   "items": [
+    {
+     "prompt": "… joue au foot le mieux.",
+     "reference": "Mon frère joue au foot le mieux.",
+     "cues": "Le mieux: superlative of bien (adverb)."
+    },
+    {
+     "prompt": "… s’habille le mieux.",
+     "reference": "Ma sœur s’habille le mieux."
+    },
+    {
+     "prompt": "… cuisine le moins bien.",
+     "reference": "Mon père cuisine le moins bien.",
+     "cues": "Le moins bien = the worst (adverb)."
+    }
+   ]
+  },
+  {
+   "id": "tb31",
+   "exercise": "Exercice 31",
+   "page": 296,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 31. Pour impressionner mon professeur de français! A. Choisissez l’adverbe approprié qui décrit le mieux vos efforts",
+   "title": "Pour impressionner mon professeur de français!",
+   "instructions": "Exercice 31 (textbook p. 296), adapted for one learner: A. say how often you do each thing to impress your French teacher (jamais, rarement, quelquefois, souvent, toujours). B-C. In class you compare in groups of three; here compare yourself with two of Tex’s friends whose answers are given, with the superlative of adverbs. Modèle: Pour impressionner mon prof, je dors rarement en classe.",
+   "items": [
+    {
+     "prompt": "faire les devoirs",
+     "reference": "Pour impressionner mon prof, je fais toujours les devoirs.",
+     "cues": "Short adverbs follow the verb."
+    },
+    {
+     "prompt": "parler français en classe",
+     "reference": "Je parle souvent français en classe."
+    },
+    {
+     "prompt": "participer aux activités en classe",
+     "reference": "Je participe souvent aux activités en classe."
+    },
+    {
+     "prompt": "regarder des films français",
+     "reference": "Je regarde quelquefois des films français."
+    },
+    {
+     "prompt": "sécher le cours",
+     "reference": "Je ne sèche jamais le cours.",
+     "cues": "Ne … jamais."
+    },
+    {
+     "prompt": "passer mes examens",
+     "reference": "Je passe toujours mes examens."
+    },
+    {
+     "prompt": "rater mes examens",
+     "reference": "Je rate rarement mes examens."
+    },
+    {
+     "prompt": "C. Tammy fait toujours les devoirs; Joe-Bob fait rarement les devoirs; you do them souvent. Who does them the most often, the least often?",
+     "reference": "De nous trois, Tammy fait les devoirs le plus souvent et Joe-Bob fait les devoirs le moins souvent.",
+     "cues": "Modèle: De nous trois, Etudiant C dort le plus souvent en classe."
+    },
+    {
+     "prompt": "C. Write 8 sentences: of the three of you, who impresses the teacher the most regularly and why?",
+     "reference": "Tammy impressionne le professeur le plus régulièrement parce que de nous trois, c’est elle qui fait les devoirs le plus souvent et qui sèche le cours le moins souvent. …",
+     "cues": "Le plus / le moins + adverb."
+    }
+   ]
+  },
+  {
+   "id": "tb33",
+   "exercise": "Exercice 33",
+   "page": 299,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 33. Cet été. Posez ces questions à vos camarades de classe.",
+   "title": "Cet été",
+   "instructions": "Exercice 33 (textbook p. 299), adapted for one learner: in class you ask classmates and collect a signature for each « oui ». Here each question is asked to you: answer in the future tense.",
+   "items": [
+    {
+     "prompt": "Est-ce que tu partiras en vacances?",
+     "reference": "Oui, je partirai en vacances.",
+     "cues": "Futur: je partirai."
+    },
+    {
+     "prompt": "Est-ce que tes amis resteront à Austin?",
+     "reference": "Non, ils ne resteront pas à Austin.",
+     "cues": "Ils resteront."
+    },
+    {
+     "prompt": "Est-ce que toi et tes amis, vous sortirez tous les soirs?",
+     "reference": "Oui, nous sortirons tous les soirs.",
+     "cues": "Vous → nous sortirons."
+    },
+    {
+     "prompt": "Est-ce que tu te réveilleras à midi tous les jours?",
+     "reference": "Non, je ne me réveillerai pas à midi.",
+     "cues": "Je me réveillerai."
+    },
+    {
+     "prompt": "Est-ce que tu suivras un cours?",
+     "reference": "Oui, je suivrai un cours de français.",
+     "cues": "Je suivrai."
+    },
+    {
+     "prompt": "Est-ce que tu voyageras en France?",
+     "reference": "Oui, je voyagerai en France.",
+     "cues": "Je voyagerai."
+    },
+    {
+     "prompt": "Est-ce que tes parents te donneront de l’argent?",
+     "reference": "Non, ils ne me donneront pas d’argent.",
+     "cues": "te → me; pas de (d’)."
+    },
+    {
+     "prompt": "Est-ce que ton copain/ta copine te rendra visite tous les jours?",
+     "reference": "Oui, il me rendra visite tous les jours.",
+     "cues": "Il/elle rendra."
+    }
+   ]
+  },
+  {
+   "id": "nc-retraite",
+   "culture": "NOTE CULTURELLE La Retraite",
+   "page": 301,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE La Retraite Normalement, les Français ont le droit de prendre leur retraite à l’âge de 60 ans.",
+   "title": "Note culturelle: La Retraite",
+   "reading": "Normalement, les Français ont le droit de prendre leur retraite à l’âge de 60 ans. Par contre, s’ils travaillent pour l’un des régimes spéciaux de retraite, comme la Société Nationale de Chemins de Fer (SNCF), ils peuvent prendre leur retraite plus tôt, même à l’âge de 57.5 ans. Les femmes avec 3 enfants ou plus, ont le droit de prendre la retraite plus tôt aussi. Les générations du baby boom arrivent à l’âge de la retraite, et la France doit reformuler le système de retraite pour pouvoir les financer.",
+   "errata": [
+    [
+     "Société Nationale de Chemins de Fer",
+     "Société Nationale des Chemins de Fer"
+    ]
+   ],
+   "instructions": "Read the culture note (textbook p. 301), then answer. The note gives the ages when the textbook was written; the reforms it mentions have since raised the legal age above 60.",
+   "items": [
+    {
+     "prompt": "D’après la note, à quel âge les Français peuvent-ils normalement prendre leur retraite?",
+     "choices": [
+      "60 ans",
+      "57 ans et demi",
+      "65 ans"
+     ],
+     "answers": [
+      "60 ans"
+     ]
+    },
+    {
+     "prompt": "Qui peut prendre sa retraite plus tôt?",
+     "choices": [
+      "les employés des régimes spéciaux, comme la SNCF",
+      "les fonctionnaires de l’armée de l’air",
+      "les étudiants"
+     ],
+     "answers": [
+      "les employés des régimes spéciaux, comme la SNCF"
+     ]
+    },
+    {
+     "prompt": "Pourquoi la France doit-elle reformuler le système de retraite?",
+     "choices": [
+      "les générations du baby boom arrivent à la retraite",
+      "les Français travaillent trop",
+      "il n’y a plus de SNCF"
+     ],
+     "answers": [
+      "les générations du baby boom arrivent à la retraite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb36",
+   "exercise": "Exercice 36",
+   "page": 301,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 36. Votre profession préférée. A. Choisissez une profession pour votre partenaire:",
+   "title": "Votre profession préférée",
+   "instructions": "Exercice 36 (textbook p. 301), adapted for one learner: in class you choose a profession for your partner (avocat(e), cadre, enseignant(e), femme (homme) au foyer, ingénieur, médecin, militaire, musicien(ne)) and describe what he or she will do; the partner guesses the profession. Here choose a profession for yourself and say what you will or will not do, in the future tense. Modèle: (avoir des congés) J’aurai beaucoup de congés. / Je n’aurai pas beaucoup de congés.",
+   "items": [
+    {
+     "prompt": "(avoir beaucoup de congés)",
+     "reference": "Médecin: je n’aurai pas beaucoup de congés.",
+     "cues": "Avoir → j’aurai."
+    },
+    {
+     "prompt": "(voyager souvent)",
+     "reference": "Je ne voyagerai pas souvent.",
+     "cues": "Je voyagerai."
+    },
+    {
+     "prompt": "(gérer des employés)",
+     "reference": "Je gérerai des employés à l’hôpital.",
+     "cues": "Je gérerai."
+    },
+    {
+     "prompt": "(aller souvent au tribunal)",
+     "reference": "Je n’irai pas souvent au tribunal.",
+     "cues": "Aller → j’irai."
+    },
+    {
+     "prompt": "(faire des concerts)",
+     "reference": "Je ne ferai pas de concerts.",
+     "cues": "Faire → je ferai."
+    },
+    {
+     "prompt": "(savoir aider des malades)",
+     "reference": "Je saurai aider des malades.",
+     "cues": "Savoir → je saurai."
+    },
+    {
+     "prompt": "(être excellent en sciences)",
+     "reference": "Je serai excellent(e) en sciences.",
+     "cues": "Être → je serai."
+    },
+    {
+     "prompt": "(voir souvent tes enfants)",
+     "reference": "Je ne verrai pas souvent mes enfants.",
+     "cues": "Voir → je verrai; tes → mes."
+    },
+    {
+     "prompt": "C. Which profession did you choose? A partner would guess it from your sentences.",
+     "reference": "Je serai médecin!",
+     "cues": "Je serai + profession (no article)."
+    }
+   ]
+  }
+ ]
 }

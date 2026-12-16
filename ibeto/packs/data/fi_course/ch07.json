@@ -241,5 +241,1302 @@
     ]
    ]
   }
- }
+ },
+ "activities": [
+  {
+   "id": "nc-fete-nationale",
+   "culture": "NOTE CULTURELLE La fête nationale",
+   "page": 166,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE La fête nationale Le 14 juillet est la fête en souvenir de la Révolution de 1789",
+   "title": "Note culturelle: La fête nationale; les jours fériés de mai",
+   "reading": [
+    "Le 14 juillet est la fête en souvenir de la Révolution de 1789 et la prise de la Bastille. Côté officiel, il y a de nombreux défilés militaires sur les Champs Elysées à Paris et dans toutes les villes. Côté populaire, c’est la fête avec des feux d’artifice, des concerts et des bals sur les places publiques qui commencent le 13 juillet.",
+    "Les jours fériés de mai (un jour férié = un jour où on ne travaille pas) Pendant le mois de mai en France, les Français ne travaillent pas beaucoup.",
+    "D’abord, il y a la fête du Travail, le 1er mai. Après, on a la fête de la Victoire, le 8 mai. L’Ascension et la Pentecôte tombent aussi au mois de mai. On ne travaillent jamais le lundi après la Pentecôte.",
+    "On fait le pont souvent au mois de mai, ce qui permet à beaucoup de gens de ne pas travailler que (only) pendant deux semaines.",
+    "De plus, les Français ont cinq semaines de congés payés chaque année, et d’autres fêtes comme Noël, Paques, etc. Les Français sont les champions de vacances dans le monde avec 37 jours par an."
+   ],
+   "errata": [
+    [
+     "On ne travaillent jamais",
+     "On ne travaille jamais"
+    ],
+    [
+     "Paques",
+     "Pâques"
+    ]
+   ],
+   "instructions": "Read the culture note (textbook p. 166), then answer.",
+   "items": [
+    {
+     "prompt": "Le 14 juillet est la fête en souvenir de…",
+     "choices": [
+      "la Révolution de 1789",
+      "la fin de la première guerre mondiale",
+      "la fête du Travail"
+     ],
+     "answers": [
+      "la Révolution de 1789"
+     ]
+    },
+    {
+     "prompt": "Où sont les défilés militaires à Paris?",
+     "choices": [
+      "sur les Champs Elysées",
+      "sur les places publiques",
+      "à la Bastille"
+     ],
+     "answers": [
+      "sur les Champs Elysées"
+     ]
+    },
+    {
+     "prompt": "Un jour férié, c’est…",
+     "choices": [
+      "un jour où on ne travaille pas",
+      "un jour de fête militaire",
+      "un jour de congé payé"
+     ],
+     "answers": [
+      "un jour où on ne travaille pas"
+     ]
+    },
+    {
+     "prompt": "Quelle fête est le 1er mai?",
+     "choices": [
+      "la fête du Travail",
+      "la fête de la Victoire",
+      "la Pentecôte"
+     ],
+     "answers": [
+      "la fête du Travail"
+     ]
+    },
+    {
+     "prompt": "Combien de semaines de congés payés ont les Français chaque année?",
+     "choices": [
+      "cinq",
+      "deux",
+      "trente-sept"
+     ],
+     "answers": [
+      "cinq"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb03",
+   "exercise": "Exercice 3",
+   "page": 167,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 3. Qu’est-ce que tu fais? 1. Est-ce que tu sors en costume pour fêter Halloween?",
+   "title": "Qu’est-ce que tu fais?",
+   "instructions": "Exercice 3 (textbook p. 167): answer each question about how you celebrate with a full sentence (yours may be the other answer).",
+   "items": [
+    {
+     "prompt": "Est-ce que tu sors en costume pour fêter Halloween?",
+     "reference": "Oui, je sors en costume pour fêter Halloween.",
+     "cues": "Sortir: je sors."
+    },
+    {
+     "prompt": "Est-ce que tu manges de la dinde à Thanksgiving?",
+     "reference": "Oui, je mange de la dinde à Thanksgiving.",
+     "cues": "In the negative: je ne mange pas de dinde."
+    },
+    {
+     "prompt": "Est-ce que tu célèbres Noël avec un sapin et une crèche?",
+     "reference": "Je célèbre Noël avec un sapin, mais pas avec une crèche.",
+     "cues": "Célébrer: je célèbre (è)."
+    },
+    {
+     "prompt": "Est-ce que tu bois du champagne pour la Saint-Sylvestre?",
+     "reference": "Oui, je bois du champagne pour la Saint-Sylvestre.",
+     "cues": "Boire: je bois; negative: je ne bois pas de champagne."
+    },
+    {
+     "prompt": "Est-ce que tu fais la fête souvent le week-end?",
+     "reference": "Non, je ne fais pas souvent la fête le week-end.",
+     "cues": "Faire la fête: je fais la fête."
+    },
+    {
+     "prompt": "Est-ce que tu regardes des feux d’artifices le 4 juillet?",
+     "reference": "Oui, je regarde des feux d’artifice le 4 juillet.",
+     "cues": "Negative: je ne regarde pas de feux d’artifice."
+    },
+    {
+     "prompt": "Est-ce que tu rends visite à ta mère pour la fête des mères?",
+     "reference": "Oui, je rends visite à ma mère pour la fête des mères.",
+     "cues": "Rendre visite à; ta → ma."
+    },
+    {
+     "prompt": "Est-ce que tu fêtes ton anniversaire avec un défilé?",
+     "reference": "Non, je ne fête pas mon anniversaire avec un défilé.",
+     "cues": "Ton → mon."
+    }
+   ]
+  },
+  {
+   "id": "tb05",
+   "exercise": "Exercice 5",
+   "page": 168,
+   "kind": "reading",
+   "grading": "choice",
+   "quote": "Exercice 5. Le faire part du mariage des Guilloteau. Répondez aux questions suivantes.",
+   "title": "Le faire part du mariage des Guilloteau",
+   "instructions": "Exercice 5 (textbook p. 168): read the Guilloteaus' wedding announcement and answer. The announcement is a photo in the textbook; iBeto transcribes what it prints: « Madame Clarke a l’honneur de vous faire part du mariage de sa fille Nancy avec Monsieur Franck Guilloteau, fils de Monsieur et Madame Guilloteau, le samedi quinze juillet mil neuf cent quatre-vingt-quinze à dix heures et demie à l’église Our Lady of Mercy, Bâton Rouge, Louisiane. Réception immédiatement après. »",
+   "items": [
+    {
+     "prompt": "Quelle est la date de leur anniversaire de mariage?",
+     "choices": [
+      "le quinze juillet",
+      "le quatorze juillet",
+      "le cinq juillet"
+     ],
+     "answers": [
+      "le quinze juillet"
+     ]
+    },
+    {
+     "prompt": "En quelle année était la cérémonie? (en chiffres)",
+     "choices": [
+      "1995",
+      "1975",
+      "1915"
+     ],
+     "answers": [
+      "1995"
+     ]
+    },
+    {
+     "prompt": "A quelle heure était la cérémonie?",
+     "choices": [
+      "à dix heures et demie",
+      "à deux heures et demie",
+      "à dix heures moins le quart"
+     ],
+     "answers": [
+      "à dix heures et demie"
+     ]
+    },
+    {
+     "prompt": "Où était la cérémonie?",
+     "choices": [
+      "à l’église Our Lady of Mercy, à Bâton Rouge",
+      "à la mairie de Bâton Rouge",
+      "chez Madame Clarke"
+     ],
+     "answers": [
+      "à l’église Our Lady of Mercy, à Bâton Rouge"
+     ]
+    },
+    {
+     "prompt": "Quel est le nom de jeune fille de Nancy?",
+     "choices": [
+      "Clarke",
+      "Guilloteau",
+      "Mercy"
+     ],
+     "answers": [
+      "Clarke"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb07",
+   "exercise": "Exercice 7",
+   "page": 169,
+   "kind": "reading",
+   "grading": "choice",
+   "quote": "Exercice 7. Les cartes de vœux. Associez chaque (each) carte avec sa fête. Ensuite, associez chaque (each) carte au message qui convient (A -I).",
+   "title": "Les cartes de vœux",
+   "instructions": "Exercice 7 (textbook p. 169, continued on p. 170): the nine cards are pictures in the textbook; here you read each message (A-I) and say which fête it is for. Modèle: E « Bonne fête à la plus jolie des mamans » → la fête des mères.",
+   "items": [
+    {
+     "prompt": "A. « Je t’offre cette carte et un brin de muguet pour te porter bonheur! Profite bien de cette journée! Amitiés, Jean-Charles. PS - Est-ce que tu fais le pont? »",
+     "choices": [
+      "la fête du travail",
+      "un anniversaire",
+      "le nouvel an",
+      "la fête nationale"
+     ],
+     "answers": [
+      "la fête du travail"
+     ]
+    },
+    {
+     "prompt": "B. « Mais non, tu ne vieillis pas! Tu es toujours jeune, beau et dynamique! Je te souhaite un très bon anniversaire! Amuse-toi bien en cette journée, Bisous, Virginie »",
+     "choices": [
+      "un anniversaire",
+      "la fête des pères",
+      "la Saint-Valentin",
+      "le nouvel an"
+     ],
+     "answers": [
+      "un anniversaire"
+     ]
+    },
+    {
+     "prompt": "C. « Je vous souhaite mes meilleurs voeux pour cette nouvelle année, Cordialement, Franck Guilloteau »",
+     "choices": [
+      "le nouvel an",
+      "Noël",
+      "un anniversaire",
+      "la fête du travail"
+     ],
+     "answers": [
+      "le nouvel an"
+     ]
+    },
+    {
+     "prompt": "D. « Je t’aime à la folie! Tu es l’amour de ma vie! Franck »",
+     "choices": [
+      "la Saint-Valentin",
+      "la fête des mères",
+      "la fête des grands-mères",
+      "un anniversaire"
+     ],
+     "answers": [
+      "la Saint-Valentin"
+     ]
+    },
+    {
+     "prompt": "F. « Bonne fête Mamy! Gros bisous, Camille »",
+     "choices": [
+      "la fête des grands-mères",
+      "la fête des mères",
+      "Noël",
+      "la Saint-Valentin"
+     ],
+     "answers": [
+      "la fête des grands-mères"
+     ]
+    },
+    {
+     "prompt": "G. « Je te souhaite un Joyeux Noël et un excellent réveillon en famille! Affectueusement, Stéphanie »",
+     "choices": [
+      "Noël",
+      "le nouvel an",
+      "la fête nationale",
+      "la fête des pères"
+     ],
+     "answers": [
+      "Noël"
+     ]
+    },
+    {
+     "prompt": "H. « As-tu envie d’aller voir les feux d’artifice avec nous ce soir? Appelle-nous! Jean-Charles »",
+     "choices": [
+      "la fête nationale",
+      "la fête du travail",
+      "Noël",
+      "un anniversaire"
+     ],
+     "answers": [
+      "la fête nationale"
+     ]
+    },
+    {
+     "prompt": "I. « Bonne fête au meilleur papa du monde! Bisous, Camille et Audrey »",
+     "choices": [
+      "la fête des pères",
+      "la fête des mères",
+      "la fête des grands-mères",
+      "la Saint-Valentin"
+     ],
+     "answers": [
+      "la fête des pères"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nc-noel",
+   "culture": "NOTE CULTURELLE Noel et la Saint-",
+   "page": 171,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE Noel et la Saint-Sylvestre Noël est une fête religieuse pour certains",
+   "title": "Note culturelle: Noël et la Saint-Sylvestre",
+   "reading": [
+    "Noël est une fête religieuse pour certains, pour d’autres un événement du calendrier avec des cadeaux. Le menu familial se compose traditionnellement de foie gras, d’huîtres (oysters), de dinde ou d’oie farcie (stuffed goose), et d’une bûche de Noël (gâteau roulé et décoré qui ressemble au morceau de bois (wood) que l’on brûlait dans la cheminée).",
+    "La Saint-Sylvestre est le 31 décembre et les Français préparent le réveillon. Ce repas de fête dure une partie de la nuit pour saluer l’année nouvelle entre amis, à la maison ou au restaurant. On dit que souhaiter (to wish) « bonne année » sous une boule de gui (mistletoe) porte chance (brings luck)."
+   ],
+   "instructions": "Read the culture note (textbook p. 171), then answer.",
+   "items": [
+    {
+     "prompt": "Qu’est-ce qu’on mange traditionnellement à Noël?",
+     "choices": [
+      "du foie gras, des huîtres, de la dinde et une bûche de Noël",
+      "une galette des rois",
+      "des oeufs au chocolat"
+     ],
+     "answers": [
+      "du foie gras, des huîtres, de la dinde et une bûche de Noël"
+     ]
+    },
+    {
+     "prompt": "La bûche de Noël, c’est…",
+     "choices": [
+      "un gâteau roulé et décoré",
+      "un morceau de bois",
+      "une oie farcie"
+     ],
+     "answers": [
+      "un gâteau roulé et décoré"
+     ]
+    },
+    {
+     "prompt": "La Saint-Sylvestre, c’est quand?",
+     "choices": [
+      "le 31 décembre",
+      "le 25 décembre",
+      "le 1er janvier"
+     ],
+     "answers": [
+      "le 31 décembre"
+     ]
+    },
+    {
+     "prompt": "Le réveillon de la Saint-Sylvestre, c’est…",
+     "choices": [
+      "un repas de fête qui dure une partie de la nuit",
+      "un défilé militaire",
+      "un cadeau de Noël"
+     ],
+     "answers": [
+      "un repas de fête qui dure une partie de la nuit"
+     ]
+    },
+    {
+     "prompt": "Qu’est-ce qui porte chance?",
+     "choices": [
+      "souhaiter « bonne année » sous une boule de gui",
+      "manger des huîtres",
+      "brûler du bois dans la cheminée"
+     ],
+     "answers": [
+      "souhaiter « bonne année » sous une boule de gui"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb08",
+   "exercise": "Exercice 8",
+   "page": 172,
+   "kind": "reading",
+   "grading": "exact",
+   "quote": "Exercice 8. Meilleurs vœux! A. Regardez la carte de vœux à la page précédente (previous page) et trouvez les équivalents.",
+   "title": "Meilleurs vœux!",
+   "instructions": "Exercice 8 (textbook p. 172): the greeting card on p. 171 is a picture; iBeto transcribes what it says: « Cette carte est pleine de bons voeux pour la Nouvelle Année » / « Réussite, bonheur, Amour, argent, succès, santé, travail et aussi de gros bisous ». A. Find the French for each word in the card. B. Write a card of your own.",
+   "items": [
+    {
+     "prompt": "good wishes",
+     "answers": [
+      "bons voeux",
+      "bons vœux",
+      "voeux",
+      "vœux"
+     ]
+    },
+    {
+     "prompt": "love",
+     "answers": [
+      "amour",
+      "l’amour"
+     ]
+    },
+    {
+     "prompt": "success (two words in the card)",
+     "answers": [
+      "réussite",
+      "succès",
+      "réussite, succès",
+      "succès, réussite",
+      "la réussite",
+      "le succès"
+     ]
+    },
+    {
+     "prompt": "happiness",
+     "answers": [
+      "bonheur",
+      "le bonheur"
+     ]
+    },
+    {
+     "prompt": "work",
+     "answers": [
+      "travail",
+      "le travail"
+     ]
+    },
+    {
+     "prompt": "health",
+     "answers": [
+      "santé",
+      "la santé"
+     ]
+    },
+    {
+     "prompt": "money",
+     "answers": [
+      "argent",
+      "l’argent"
+     ]
+    },
+    {
+     "prompt": "Est-ce qu’on envoie des cartes de vœux pour la Nouvelle Année aux Etats-Unis?",
+     "reference": "Oui, mais on envoie plutôt des cartes pour Noël (Season’s Greetings).",
+     "cues": "On envoie (envoyer: y → i).",
+     "grading": "self"
+    },
+    {
+     "prompt": "B. Using the messages and expressions of Exercises 6 and 7, write a New Year card to a friend.",
+     "reference": "Cher Paul, je te souhaite une très bonne année! Meilleurs vœux de bonheur, de santé et de succès. Gros bisous, Anne",
+     "cues": "Je te souhaite …; Meilleurs vœux; Bonne Année!; sign with Bisous or Amitiés.",
+     "grading": "self"
+    }
+   ]
+  },
+  {
+   "id": "tb10",
+   "exercise": "Exercice 10",
+   "page": 173,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 10. En ce qui concerne... Avec un partenaire, complétez les phrases suivantes avec la réponse qui est vraie pour vous.",
+   "title": "En ce qui concerne...",
+   "instructions": "Exercice 10 (textbook p. 173), adapted for one learner: in class you answer with a partner. Here answer each question with the true answer for you, replacing the noun with a direct object pronoun (le, la, l’, les) before the verb.",
+   "items": [
+    {
+     "prompt": "Le petit déjeuner, tu le prends toujours?",
+     "reference": "Oui, je le prends toujours. (Non, je ne le prends pas souvent.)",
+     "cues": "le petit déjeuner → le"
+    },
+    {
+     "prompt": "Les devoirs, tu les fais toujours?",
+     "reference": "Oui, je les fais toujours. (Non, je ne les fais pas toujours.)",
+     "cues": "les devoirs → les"
+    },
+    {
+     "prompt": "La télé, tu la regardes tout le temps?",
+     "reference": "Non, je ne la regarde pas trop. (Oui, je la regarde tout le temps.)",
+     "cues": "la télé → la"
+    },
+    {
+     "prompt": "La radio, tu l’écoutes?",
+     "reference": "Oui, je l’écoute de temps en temps. (Non, je ne l’écoute jamais.)",
+     "cues": "la radio → l’ before a vowel"
+    },
+    {
+     "prompt": "L’espagnol, tu le parles?",
+     "reference": "Oui, je le parle de temps en temps. (Non, je ne le parle jamais.)",
+     "cues": "l’espagnol → le"
+    },
+    {
+     "prompt": "Le président des Etats-Unis, tu l’admires?",
+     "reference": "Non, je ne l’admire pas vraiment. (Oui, je l’admire beaucoup.)",
+     "cues": "le président → l’ before a vowel"
+    },
+    {
+     "prompt": "La leçon de français, tu la comprends?",
+     "reference": "Oui, je la comprends. (Non, je ne la comprends pas.)",
+     "cues": "In the negative: ne + pronoun + verb + pas."
+    },
+    {
+     "prompt": "Les sciences, tu les étudies?",
+     "reference": "Oui, je les étudie. (Non, je ne les étudie pas.)",
+     "cues": "les sciences → les"
+    },
+    {
+     "prompt": "Les musées, tu les visites souvent?",
+     "reference": "Oui, je les visite souvent. (Non, je ne les visite pas souvent.)",
+     "cues": "les musées → les"
+    }
+   ]
+  },
+  {
+   "id": "tb11",
+   "exercise": "Exercice 11",
+   "page": 173,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 11. Qui ? Complétez les phrases suivantes.",
+   "title": "Qui ?",
+   "instructions": "Exercice 11 (textbook p. 173), adapted for one learner: in class you compare your answers with a classmate's. Here a classmate asks you each question: answer with a person and the pronoun me (m’). Modèle: Qui t’adore? Ma mère m’adore.",
+   "items": [
+    {
+     "prompt": "Qui t’adore?",
+     "reference": "Mes grands-parents m’adorent.",
+     "cues": "… m’adorent (plural subject) / m’adore."
+    },
+    {
+     "prompt": "Qui te déteste?",
+     "reference": "Mon petit frère me déteste.",
+     "cues": "… me déteste."
+    },
+    {
+     "prompt": "Qui t’écoute?",
+     "reference": "Mes amis m’écoutent.",
+     "cues": "me → m’ before a vowel."
+    },
+    {
+     "prompt": "Qui te comprend?",
+     "reference": "Ma meilleure amie me comprend.",
+     "cues": "… me comprend."
+    },
+    {
+     "prompt": "Qui t’invite chez lui?",
+     "reference": "Mon copain m’invite chez lui.",
+     "cues": "… m’invite chez lui."
+    }
+   ]
+  },
+  {
+   "id": "nc-rois",
+   "culture": "NOTE CULTURELLE Le jour des",
+   "page": 174,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE Le jour des Rois Mages ou l’Epiphanie",
+   "title": "Note culturelle: Le jour des Rois Mages ou l’Epiphanie",
+   "reading": "Le 6 janvier c’est une fête pour les chrétiens, le jour des Rois Mages, ou l’Epiphanie. La «galette des rois» est le gâteau préféré de tous au mois de janvier. Si la recette change selon la région, partout on y cache (hide) une petite figurine: «une fève» (charm). Si tu la découvres dans ta part (portion), tu vas être le roi ou la reine du jour et tu vas recevoir une couronne (crown) en papier doré (golden).",
+   "instructions": "Read the culture note (textbook p. 174), then answer.",
+   "items": [
+    {
+     "prompt": "L’Epiphanie, c’est quand?",
+     "choices": [
+      "le 6 janvier",
+      "le 1er janvier",
+      "le 6 décembre"
+     ],
+     "answers": [
+      "le 6 janvier"
+     ]
+    },
+    {
+     "prompt": "Quel gâteau mange-t-on en janvier?",
+     "choices": [
+      "la galette des rois",
+      "la bûche de Noël",
+      "la tarte aux pommes"
+     ],
+     "answers": [
+      "la galette des rois"
+     ]
+    },
+    {
+     "prompt": "Qu’est-ce qu’on cache dans le gâteau?",
+     "choices": [
+      "une fève",
+      "une couronne",
+      "un cadeau"
+     ],
+     "answers": [
+      "une fève"
+     ]
+    },
+    {
+     "prompt": "Si tu trouves la fève dans ta part…",
+     "choices": [
+      "tu es le roi ou la reine du jour",
+      "tu prépares le gâteau l’année suivante",
+      "tu fais un voeu"
+     ],
+     "answers": [
+      "tu es le roi ou la reine du jour"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb12",
+   "exercise": "Exercice 12",
+   "page": 174,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 12. Sondage: Réciprocité? A. Cochez la colonne",
+   "title": "Sondage: Réciprocité?",
+   "instructions": "Exercice 12 (textbook p. 174), adapted for one learner: in class you tick oui or non and the class counts the results. Here say whether each statement is true for you, then whether it is reciprocal, with a direct object pronoun.",
+   "items": [
+    {
+     "prompt": "Mes amis m’admirent… et je les admire?",
+     "reference": "Oui, mes amis m’admirent et je les admire.",
+     "cues": "mes amis → les"
+    },
+    {
+     "prompt": "Mes parents me comprennent… et je les comprends?",
+     "reference": "Mes parents me comprennent, mais je ne les comprends pas toujours.",
+     "cues": "Comprendre: ils comprennent, je comprends."
+    },
+    {
+     "prompt": "Les profs me respectent… et je les respecte?",
+     "reference": "Oui, les profs me respectent et je les respecte.",
+     "cues": "les profs → les"
+    },
+    {
+     "prompt": "Mon médecin m’écoute… et je l’écoute?",
+     "reference": "Oui, mon médecin m’écoute et je l’écoute.",
+     "cues": "mon médecin → l’ before a vowel"
+    },
+    {
+     "prompt": "Mon patron (boss) m’apprécie… et je l’apprécie?",
+     "reference": "Non, mon patron ne m’apprécie pas, mais je l’apprécie.",
+     "cues": "Negative: il ne m’apprécie pas."
+    },
+    {
+     "prompt": "Mon copain / ma copine m’adore… et je l’adore?",
+     "reference": "Oui, ma copine m’adore et je l’adore.",
+     "cues": "l’ for him or her before a vowel."
+    },
+    {
+     "prompt": "B. For the whole class, what are the results? Here: is your life reciprocal? Say it in one sentence.",
+     "reference": "En général, c’est réciproque: mes amis m’admirent et je les admire.",
+     "cues": "C’est réciproque / ce n’est pas réciproque."
+    }
+   ]
+  },
+  {
+   "id": "tb13",
+   "exercise": "Exercice 13",
+   "page": 174,
+   "kind": "grammar",
+   "skill": "practice",
+   "grading": "self",
+   "quote": "Exercice 13. Devinettes Trouvez les réponses possibles aux devinettes suivantes. Faites attention à la forme du pronom.",
+   "title": "Devinettes",
+   "instructions": "Exercice 13 (textbook p. 174): find a possible answer to each riddle; the pronoun tells you whether it is masculine (le), feminine (la) or plural (les). Modèle: On l’attend le matin pour aller en classe. le = bus",
+   "items": [
+    {
+     "prompt": "On le parle avec le professeur. le = ?",
+     "reference": "le français",
+     "cues": "A masculine language."
+    },
+    {
+     "prompt": "On la fête le 1er novembre. la = ?",
+     "reference": "la Toussaint",
+     "cues": "A feminine fête."
+    },
+    {
+     "prompt": "On la fait souvent pendant le week-end. la = ?",
+     "reference": "la fête (la grasse matinée, la cuisine)",
+     "cues": "Faire la …"
+    },
+    {
+     "prompt": "On l’étudie tous les soirs. l’ = ?",
+     "reference": "le français (la leçon, la grammaire)",
+     "cues": "l’ can be le or la."
+    },
+    {
+     "prompt": "On l’écoute dans la voiture. l’ = ?",
+     "reference": "la radio (la musique)",
+     "cues": "l’ can be le or la."
+    },
+    {
+     "prompt": "On les regarde le 4 juillet. les = ?",
+     "reference": "les feux d’artifice",
+     "cues": "Plural."
+    },
+    {
+     "prompt": "On les souffle pour fêter son anniversaire. les = ?",
+     "reference": "les bougies",
+     "cues": "Plural; souffler = to blow out."
+    }
+   ]
+  },
+  {
+   "id": "tb14",
+   "exercise": "Exercice 14",
+   "page": 175,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 14. Vous et votre partenaire: semblables (similar) ou non? Posez les questions suivantes à un partenaire.",
+   "title": "Vous et votre partenaire: semblables ou non?",
+   "instructions": "Exercice 14 (textbook p. 175), adapted for one learner: in class you ask a partner. Here your partner asks you: answer with a direct object pronoun (yours may be the other answer). Modèle: Est-ce que tu détestes les haricots verts? Oui, je les déteste. ou Non, je ne les déteste pas. Et toi?",
+   "items": [
+    {
+     "prompt": "Est-ce que tu regardes la télé?",
+     "reference": "Oui, je la regarde. Et toi?",
+     "cues": "la télé → la"
+    },
+    {
+     "prompt": "Est-ce que tu invites tes amis pour ton anniversaire?",
+     "reference": "Oui, je les invite. Et toi?",
+     "cues": "tes amis → les"
+    },
+    {
+     "prompt": "Est-ce que tu finis toujours tes devoirs?",
+     "reference": "Non, je ne les finis pas toujours. Et toi?",
+     "cues": "Ne + les + finis + pas."
+    },
+    {
+     "prompt": "Est-ce que tu respectes ton professeur de français?",
+     "reference": "Oui, je le respecte. Et toi?",
+     "cues": "ton professeur → le"
+    },
+    {
+     "prompt": "Est-ce que tu aimes le champagne?",
+     "reference": "Oui, je l’aime. Et toi?",
+     "cues": "le → l’ before a vowel."
+    },
+    {
+     "prompt": "Est-ce que tu fêtes la Saint-Valentin?",
+     "reference": "Non, je ne la fête pas. Et toi?",
+     "cues": "la Saint-Valentin → la"
+    }
+   ]
+  },
+  {
+   "id": "tb15",
+   "exercise": "Exercice 15",
+   "page": 175,
+   "kind": "grammar",
+   "skill": "practice",
+   "grading": "self",
+   "quote": "Exercice 15. Grammaire interactive. Tu es sociable? Look at the following sentences",
+   "title": "Grammaire interactive: Tu es sociable?",
+   "instructions": "Exercice 15 (textbook p. 175): look at the sentences and answer the questions about indirect object pronouns. « Ma grand-mère, je lui rends visite de temps en temps. Mes amis, je ne leur téléphone pas, je leur envoie des textos. Mes camarades de classe, ils me parlent. Le professeur, il ne nous donne pas de cadeaux. »",
+   "items": [
+    {
+     "prompt": "1. How would you translate the sentences?",
+     "reference": "My grandmother, I visit her from time to time. My friends, I don’t phone them, I send them texts. My classmates, they talk to me. The professor, he doesn’t give us presents.",
+     "cues": "lui = (to) her, leur = (to) them, me = (to) me, nous = (to) us."
+    },
+    {
+     "prompt": "2. What part of speech are lui, leur, me, nous?",
+     "reference": "Indirect object pronouns.",
+     "cues": "They replace à + a person."
+    },
+    {
+     "prompt": "3. What does lui mean, and for which gender and number is it used?",
+     "reference": "(to) him / (to) her: masculine and feminine, singular.",
+     "cues": "Ma grand-mère → lui."
+    },
+    {
+     "prompt": "4. What does leur mean, and for which gender and number?",
+     "reference": "(to) them: masculine and feminine, plural.",
+     "cues": "Mes amis → leur."
+    },
+    {
+     "prompt": "5. What does me mean, and for which gender and number?",
+     "reference": "(to) me: masculine and feminine, singular.",
+     "cues": "Ils me parlent."
+    },
+    {
+     "prompt": "6. What does nous mean, and for which gender and number?",
+     "reference": "(to) us: masculine and feminine, plural.",
+     "cues": "Il ne nous donne pas de cadeaux."
+    },
+    {
+     "prompt": "7. Where is the indirect object pronoun placed, in the affirmative and in the negative?",
+     "reference": "Before the verb; in the negative, still before the verb, after ne (je ne leur téléphone pas).",
+     "cues": "Je lui rends visite; il ne nous donne pas …"
+    }
+   ]
+  },
+  {
+   "id": "tb17",
+   "exercise": "Exercice 17",
+   "page": 176,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 17. Généreux ou pas, créatif ou pas? A. Complétez les phrases suivantes.",
+   "title": "Généreux ou pas, créatif ou pas?",
+   "instructions": "Exercice 17 (textbook p. 176), adapted for one learner: A. complete the sentences about the presents you give and receive. B. In class you compare with a partner; here compare yourself with a friend in one sentence. Modèle: Mon partenaire est moins généreux que moi parce qu’il offre des cartes de voeux à tout le monde, mais il est plus créatif que moi parce qu’il fait les cartes lui-même!",
+   "items": [
+    {
+     "prompt": "Pour la fête des mères j’offre … à ma mère.",
+     "reference": "Pour la fête des mères j’offre des fleurs à ma mère.",
+     "cues": "Offrir: j’offre."
+    },
+    {
+     "prompt": "Pour la fête des mères j’offre … à ma grand-mère.",
+     "reference": "Pour la fête des mères j’offre une carte à ma grand-mère.",
+     "cues": "Offrir quelque chose à quelqu’un."
+    },
+    {
+     "prompt": "Pour la fête des pères j’offre … à mon père.",
+     "reference": "Pour la fête des pères j’offre une cravate à mon père.",
+     "cues": "Un / une / des + present."
+    },
+    {
+     "prompt": "Pour la fête des pères j’offre … à mon grand-père.",
+     "reference": "Pour la fête des pères j’offre un livre à mon grand-père.",
+     "cues": "Offrir: j’offre."
+    },
+    {
+     "prompt": "A l’occasion de mon anniversaire, mon copain/ma copine m’offre …",
+     "reference": "Ma copine m’offre un dîner au restaurant.",
+     "cues": "Il/elle m’offre."
+    },
+    {
+     "prompt": "… mes parents m’offrent …",
+     "reference": "Mes parents m’offrent de l’argent.",
+     "cues": "Ils m’offrent."
+    },
+    {
+     "prompt": "… mes amis m’offrent …",
+     "reference": "Mes amis m’offrent des chocolats.",
+     "cues": "Ils m’offrent."
+    },
+    {
+     "prompt": "B. Who is more generous, more creative: you or a friend? Explain.",
+     "reference": "Mon ami est plus généreux que moi parce qu’il offre des cadeaux à tout le monde, mais je suis plus créatif que lui parce que je fais les cartes moi-même.",
+     "cues": "Plus / moins + adjective + que."
+    }
+   ]
+  },
+  {
+   "id": "tb18",
+   "exercise": "Exercice 18",
+   "page": 178,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 18. Tu es sociable ou non? Cochez les réponses appropriées aux situations suivantes.",
+   "title": "Tu es sociable ou non?",
+   "instructions": "Exercice 18 (textbook p. 178): answer for yourself with an indirect object pronoun (lui for one person, leur for several), then decide whether you are sociable.",
+   "items": [
+    {
+     "prompt": "Vos camarades de classe: vous leur parlez souvent?",
+     "reference": "Oui, je leur parle souvent. (Non, je ne leur parle pas souvent.)",
+     "cues": "parler à vos camarades → leur"
+    },
+    {
+     "prompt": "Votre copain/votre copine: vous lui offrez des fleurs?",
+     "reference": "Oui, je lui offre des fleurs. (Non, je ne lui offre pas de fleurs.)",
+     "cues": "Negative: pas de fleurs."
+    },
+    {
+     "prompt": "Vos amis de lycée (high school): vous leur envoyez des emails?",
+     "reference": "Oui, je leur envoie des emails quelquefois. (Non, je ne leur envoie pas beaucoup d’e-mails.)",
+     "cues": "Envoyer: j’envoie."
+    },
+    {
+     "prompt": "Votre grand-mère: vous lui demandez de l’argent?",
+     "reference": "Non, je ne lui demande pas d’argent. (Oui, je lui demande de l’argent.)",
+     "cues": "demander à votre grand-mère → lui"
+    },
+    {
+     "prompt": "Vos amis à Austin: vous leur téléphonez?",
+     "reference": "Oui, je leur téléphone de temps en temps. (Non, je ne leur téléphone pas souvent.)",
+     "cues": "téléphoner à → leur"
+    },
+    {
+     "prompt": "Votre professeur de français: vous lui rendez visite dans son bureau?",
+     "reference": "Non, je ne lui rends pas visite dans son bureau. (Oui, je lui rends visite dans son bureau.)",
+     "cues": "rendre visite à → lui"
+    },
+    {
+     "prompt": "Vos parents: vous leur obéissez?",
+     "reference": "Non, je ne leur obéis pas tout le temps. (Oui, je leur obéis sans question.)",
+     "cues": "obéir à → leur"
+    },
+    {
+     "prompt": "Alors, vous êtes sociable ou non?",
+     "reference": "Je suis assez sociable: je leur parle souvent et je leur téléphone.",
+     "cues": "Je suis (assez, très, peu) sociable."
+    }
+   ]
+  },
+  {
+   "id": "tb19",
+   "exercise": "Exercice 19",
+   "page": 178,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 19. Tu es quel genre d’ami? A. Répondez aux questions selon les adverbes suivants:",
+   "title": "Tu es quel genre d’ami?",
+   "instructions": "Exercice 19 (textbook p. 178, continued on p. 179), adapted for one learner: A. answer about your best friend with jamais, de temps en temps or souvent. B. In class you compare scores with a partner; here count your answers: a majority of « souvent »: Génial! Tu es l’ami(e) idéal(e)! a majority of « de temps en temps »: Pas mal, mais tu peux faire mieux… a majority of « jamais »: Ça craint! Tu es vraiment minable comme ami!",
+   "items": [
+    {
+     "prompt": "Tu lui téléphones.",
+     "reference": "Je lui téléphone souvent.",
+     "cues": "lui = to your friend; adverb after the verb."
+    },
+    {
+     "prompt": "Tu lui offres des cadeaux pour son anniversaire.",
+     "reference": "Je lui offre souvent des cadeaux pour son anniversaire.",
+     "cues": "Offrir: j’offre."
+    },
+    {
+     "prompt": "Tu lui envoies de longues lettres et des cartes de vœux.",
+     "reference": "Je ne lui envoie jamais de longues lettres.",
+     "cues": "Ne … jamais de."
+    },
+    {
+     "prompt": "Tu lui prêtes (lend) de l’argent (si elle/il a besoin d’argent).",
+     "reference": "Je lui prête de l’argent de temps en temps.",
+     "cues": "Prêter à quelqu’un."
+    },
+    {
+     "prompt": "Tu lui rends son argent (quand il/elle te prête de l’argent).",
+     "reference": "Je lui rends toujours son argent.",
+     "cues": "Rendre: je rends."
+    },
+    {
+     "prompt": "Tu lui parles tous les jours.",
+     "reference": "Je lui parle tous les jours.",
+     "cues": "Parler à → lui."
+    },
+    {
+     "prompt": "Tu lui rends visite quand il/elle est malade.",
+     "reference": "Je lui rends souvent visite quand il est malade.",
+     "cues": "Rendre visite à → lui."
+    },
+    {
+     "prompt": "Tu lui pardonnes s’il n’est pas sympa.",
+     "reference": "Je lui pardonne de temps en temps.",
+     "cues": "Pardonner à → lui."
+    },
+    {
+     "prompt": "B. Count your answers: what kind of friend are you?",
+     "reference": "J’ai une majorité de « souvent »: je suis l’ami idéal!",
+     "cues": "Une majorité de …"
+    }
+   ]
+  },
+  {
+   "id": "nc-1er-novembre",
+   "culture": "NOTE CULTURELLE La fête du 1er",
+   "page": 179,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE La fête du 1er novembre",
+   "title": "Note culturelle: La fête du 1er novembre",
+   "reading": "La fête du 1er novembre est en l’honneur de tous les saints. On place des fleurs sur les tombeaux dans les cimetières. Le 11 novembre est la date de l’anniversaire de la fin de la première guerre mondiale. Il y a des cérémonies pour rendre hommage aux soldats.",
+   "instructions": "Read the culture note (textbook p. 179), then answer.",
+   "items": [
+    {
+     "prompt": "La fête du 1er novembre est en l’honneur de…",
+     "choices": [
+      "tous les saints",
+      "les soldats",
+      "la Révolution"
+     ],
+     "answers": [
+      "tous les saints"
+     ]
+    },
+    {
+     "prompt": "Le 1er novembre, on place des fleurs…",
+     "choices": [
+      "sur les tombeaux dans les cimetières",
+      "sur les places publiques",
+      "devant les églises"
+     ],
+     "answers": [
+      "sur les tombeaux dans les cimetières"
+     ]
+    },
+    {
+     "prompt": "Le 11 novembre est l’anniversaire de…",
+     "choices": [
+      "la fin de la première guerre mondiale",
+      "la prise de la Bastille",
+      "la fin de la deuxième guerre mondiale"
+     ],
+     "answers": [
+      "la fin de la première guerre mondiale"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb22",
+   "exercise": "Exercice 22",
+   "page": 180,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 22. Votre camarade de classe est sociable ou non? A. Choisissez un étudiant(e) parmi vos camarades de classe.",
+   "title": "Votre camarade de classe est sociable ou non?",
+   "instructions": "Exercice 22 (textbook p. 180), adapted for one learner: in class, groups guess whether Student X is sociable and X gives the right answers. Here X is a friend you know well: say whether X does each thing, with lui or leur. Modèle: X parle souvent à ses camarades de classes? Oui, il/elle leur parle souvent. ou Non, il/elle ne leur parle pas souvent.",
+   "items": [
+    {
+     "prompt": "Il/Elle parle souvent à ses camarades de classe.",
+     "reference": "Oui, il leur parle souvent.",
+     "cues": "à ses camarades → leur"
+    },
+    {
+     "prompt": "Il/Elle offre des fleurs à son copain/à sa copine.",
+     "reference": "Non, il ne lui offre pas de fleurs.",
+     "cues": "à sa copine → lui; pas de fleurs."
+    },
+    {
+     "prompt": "Il/Elle envoie quelquefois des emails à ses amis de lycée.",
+     "reference": "Oui, il leur envoie quelquefois des emails.",
+     "cues": "à ses amis → leur"
+    },
+    {
+     "prompt": "Il/Elle rend souvent visite à sa grand-mère.",
+     "reference": "Oui, il lui rend souvent visite.",
+     "cues": "à sa grand-mère → lui"
+    },
+    {
+     "prompt": "Il/Elle téléphone à ses amis à Austin.",
+     "reference": "Non, il ne leur téléphone pas.",
+     "cues": "à ses amis → leur"
+    },
+    {
+     "prompt": "Il/Elle répond toujours au professeur de français.",
+     "reference": "Oui, il lui répond toujours.",
+     "cues": "au professeur → lui"
+    },
+    {
+     "prompt": "Il/Elle obéit à ses parents.",
+     "reference": "Oui, il leur obéit.",
+     "cues": "à ses parents → leur"
+    },
+    {
+     "prompt": "B. Alors, X est sociable ou non?",
+     "reference": "X est sociable: il leur parle souvent et il leur envoie des emails.",
+     "cues": "Il/elle est (très, assez, peu) sociable."
+    }
+   ]
+  },
+  {
+   "id": "tb23",
+   "exercise": "Exercice 23",
+   "page": 181,
+   "kind": "grammar",
+   "skill": "practice",
+   "grading": "self",
+   "quote": "Exercice 23. Grammaire interactive. Look at the following sentences",
+   "title": "Grammaire interactive: direct or indirect object?",
+   "instructions": "Exercice 23 (textbook p. 181): look at the sentences and answer the questions. « Est-ce que tu appelles tes camarades de classe? Oui, je les appelle. » « Est-ce que tu téléphones à tes amis? Oui, je leur téléphone. » « Je donne les fleurs à ma mère. » « Il offre les chocolats aux invités. » (You will not be responsible for using two object pronouns in the same sentence in this course.)",
+   "items": [
+    {
+     "prompt": "1. What difference do you notice between the objects in « je les appelle » and « je leur téléphone »?",
+     "reference": "Appeler takes a direct object (tes camarades → les); téléphoner takes à + a person, an indirect object (à tes amis → leur).",
+     "cues": "Is there an à before the person?"
+    },
+    {
+     "prompt": "2. Complete: an object introduced by the preposition … is an indirect object.",
+     "reference": "à",
+     "cues": "à + person → lui / leur."
+    },
+    {
+     "prompt": "3. Name verbs which take à and are followed by an indirect object.",
+     "reference": "parler à, téléphoner à, répondre à, rendre visite à, obéir à, donner à, offrir à, envoyer à, demander à, prêter à",
+     "cues": "Think of Exercises 18 and 19."
+    },
+    {
+     "prompt": "4. What do you notice about « Je donne les fleurs à ma mère » and « Il offre les chocolats aux invités »?",
+     "reference": "These verbs have two objects: a direct object (the thing: les fleurs, les chocolats) and an indirect object (the person, after à: à ma mère, aux invités).",
+     "cues": "Thing = direct, person after à = indirect."
+    }
+   ]
+  },
+  {
+   "id": "tb28",
+   "exercise": "Exercice 28",
+   "page": 184,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 28. Quand tu étais jeune… Posez ces questions à vos camarades de classe.",
+   "title": "Quand tu étais jeune…",
+   "instructions": "Exercice 28 (textbook p. 184), adapted for one learner: in class you ask classmates. Here each question is asked to you: answer in the imparfait (yours may be the other answer).",
+   "items": [
+    {
+     "prompt": "Est-ce que tu invitais beaucoup d’amis à tes fêtes d’anniversaire?",
+     "reference": "Oui, j’invitais beaucoup d’amis à mes fêtes d’anniversaire.",
+     "cues": "Imparfait: nous invitons → j’invitais."
+    },
+    {
+     "prompt": "Est-ce que tu fumais?",
+     "reference": "Non, je ne fumais pas.",
+     "cues": "Je fumais."
+    },
+    {
+     "prompt": "Est-ce que tu allais à l’école à pied?",
+     "reference": "Oui, j’allais à l’école à pied.",
+     "cues": "Nous allons → j’allais."
+    },
+    {
+     "prompt": "Est-ce que tu écoutais du hip-hop?",
+     "reference": "Non, je n’écoutais pas de hip-hop.",
+     "cues": "Negative: pas de."
+    },
+    {
+     "prompt": "Est-ce que tu rêvais d’aller à l’Université du Texas un jour?",
+     "reference": "Oui, je rêvais d’aller à l’Université du Texas un jour.",
+     "cues": "Je rêvais de + infinitive."
+    },
+    {
+     "prompt": "Est-ce que tu faisais du sport?",
+     "reference": "Oui, je faisais du sport.",
+     "cues": "Nous faisons → je faisais."
+    },
+    {
+     "prompt": "Est-ce que tu buvais du café?",
+     "reference": "Non, je ne buvais pas de café.",
+     "cues": "Nous buvons → je buvais."
+    },
+    {
+     "prompt": "Est-ce que tu croyais au lapin de Pâques?",
+     "reference": "Oui, je croyais au lapin de Pâques.",
+     "cues": "Nous croyons → je croyais."
+    }
+   ]
+  },
+  {
+   "id": "nc-paques",
+   "culture": "NOTE CULTURELLE Pâques",
+   "page": 185,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE Pâques Pâques est une fête chrétienne",
+   "title": "Note culturelle: Pâques",
+   "reading": "Pâques est une fête chrétienne, où les cloches des églises sonnent à toute volée (church bells peal). Les enfants adorent chercher les oeufs au chocolat qui sont cachés (hidden) dans le jardin. On dit que c’est les cloches de l’église qui déposent les chocolats, comme il n’y a pas de lapin de Pâques (Easter Bunny) en France!",
+   "instructions": "Read the culture note (textbook p. 185), then answer.",
+   "items": [
+    {
+     "prompt": "À Pâques, les enfants cherchent…",
+     "choices": [
+      "des oeufs au chocolat dans le jardin",
+      "une fève dans le gâteau",
+      "des cadeaux sous le sapin"
+     ],
+     "answers": [
+      "des oeufs au chocolat dans le jardin"
+     ]
+    },
+    {
+     "prompt": "En France, qui dépose les chocolats?",
+     "choices": [
+      "les cloches de l’église",
+      "le lapin de Pâques",
+      "les parents"
+     ],
+     "answers": [
+      "les cloches de l’église"
+     ]
+    },
+    {
+     "prompt": "Est-ce qu’il y a un lapin de Pâques en France?",
+     "choices": [
+      "non",
+      "oui"
+     ],
+     "answers": [
+      "non"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb30",
+   "exercise": "Exercice 30",
+   "page": 185,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 30. A l’âge de 15 ans. A. Tammy rêve de son enfance.",
+   "title": "A l’âge de 15 ans",
+   "instructions": "Exercice 30 (textbook p. 185), adapted for one learner: A. Tammy describes her life at 15; say whether each sentence describes you at 15 (Moi aussi / Pas moi) and give your own sentence in the imparfait. B. Add four activities you used to do. C-D. In class you compare with a partner and write about both; here write about yourself.",
+   "items": [
+    {
+     "prompt": "Tammy: Je me réveillais tard le samedi.",
+     "reference": "Moi aussi, je me réveillais tard le samedi.",
+     "cues": "Pas moi: je ne me réveillais pas tard."
+    },
+    {
+     "prompt": "Tammy: Je mangeais beaucoup de fast food.",
+     "reference": "Pas moi, je ne mangeais pas beaucoup de fast food.",
+     "cues": "Je mangeais (ge before a)."
+    },
+    {
+     "prompt": "Tammy: Je faisais du sport.",
+     "reference": "Moi aussi, je faisais du sport.",
+     "cues": "Negative: pas de sport."
+    },
+    {
+     "prompt": "Tammy: Je regardais la télé tous les jours.",
+     "reference": "Moi aussi, je regardais la télé tous les jours.",
+     "cues": "Je regardais."
+    },
+    {
+     "prompt": "Tammy: Je finissais toujours mes devoirs.",
+     "reference": "Pas moi, je ne finissais pas toujours mes devoirs.",
+     "cues": "Nous finissons → je finissais."
+    },
+    {
+     "prompt": "Tammy: Je dormais peu.",
+     "reference": "Pas moi, je dormais beaucoup.",
+     "cues": "Nous dormons → je dormais."
+    },
+    {
+     "prompt": "Tammy: En été, je voyageais en Europe.",
+     "reference": "Pas moi, je ne voyageais pas en Europe.",
+     "cues": "Je voyageais (ge before a)."
+    },
+    {
+     "prompt": "Tammy: J’étudiais beaucoup.",
+     "reference": "Moi aussi, j’étudiais beaucoup.",
+     "cues": "J’étudiais."
+    },
+    {
+     "prompt": "Tammy: J’avais un copain (une copine [fem.]).",
+     "reference": "Pas moi, je n’avais pas de copain.",
+     "cues": "Avoir: j’avais; pas de."
+    },
+    {
+     "prompt": "Tammy: Je m’amusais beaucoup.",
+     "reference": "Moi aussi, je m’amusais beaucoup.",
+     "cues": "Je m’amusais."
+    },
+    {
+     "prompt": "B. Add four activities you used to do at 15.",
+     "reference": "Je jouais au foot. Je sortais avec mes amis le vendredi soir. Je jouais du piano. J’allais à la plage en été.",
+     "cues": "Imparfait: the nous stem + -ais."
+    },
+    {
+     "prompt": "D. Write a paragraph of 8 sentences about your personality and your habits at 15.",
+     "reference": "À l’âge de 15 ans, j’étais sociable et sportif. Je faisais du sport tous les jours et je jouais au foot le samedi. Je me réveillais tard le dimanche. Je ne finissais pas toujours mes devoirs, mais j’étudiais avant les examens. Je regardais la télé le soir. Je sortais avec mes amis. Je m’amusais beaucoup.",
+     "cues": "J’étais + adjective; habits in the imparfait."
+    }
+   ]
+  },
+  {
+   "id": "tb31",
+   "exercise": "Exercice 31",
+   "page": 186,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 31. Les meilleures vacances. A. En classe posez les questions suivantes à un partenaire.",
+   "title": "Les meilleures vacances",
+   "instructions": "Exercice 31 (textbook p. 186), adapted for one learner: in class you interview a partner about his or her best holidays and describe them. Here answer the questions yourself, then describe a typical day of those holidays (imparfait) and the holidays in a paragraph.",
+   "items": [
+    {
+     "prompt": "Où est-ce que tu as passé tes meilleures vacances?",
+     "reference": "J’ai passé mes meilleures vacances en Californie.",
+     "cues": "Passé composé: j’ai passé."
+    },
+    {
+     "prompt": "Tu avais quel âge?",
+     "reference": "J’avais douze ans.",
+     "cues": "Age in the past: j’avais … ans."
+    },
+    {
+     "prompt": "Avec qui est-ce que tu es parti(e)?",
+     "reference": "Je suis parti(e) avec ma famille.",
+     "cues": "Partir takes être: je suis parti(e)."
+    },
+    {
+     "prompt": "B-C. Describe a typical day of those holidays (what you did every day), in five sentences.",
+     "reference": "Je me levais tard. Je nageais dans l’océan. Je mangeais des glaces. Je jouais au volley sur la plage. Le soir, on dînait au restaurant.",
+     "cues": "Habits: imparfait."
+    },
+    {
+     "prompt": "D. In a paragraph of 8 sentences, describe your best holidays.",
+     "reference": "Mes meilleures vacances, c’était en Californie. J’avais douze ans et je suis parti avec ma famille. Il faisait beau tous les jours. Je me levais tard et je nageais dans l’océan. L’après-midi, je jouais au volley sur la plage. Le soir, on dînait au restaurant. Un jour, nous avons visité Los Angeles. C’était génial!",
+     "cues": "Imparfait for the description and habits, passé composé for what happened once."
+    }
+   ]
+  }
+ ]
 }

@@ -460,3 +460,39 @@ moved from review inputs into the build inputs, 13 Interlude exercises). Gaps st
   recordings), ja unchanged 1c755d37…. Python 156 passed / 2 skipped; Jest 3962 passed; tsc clean.
 
 **Next:** chapters 05-13 the same way (165 missing rows), then the 67 substitutes.
+
+## 2026-12-15 — checkpoint 12: B4 textbook rows done — chapters 05-13 adapted for one learner
+
+- **Scope.** Chapters 05-06 (commit a0d728c) and 07-13 (this checkpoint), same format and owner as checkpoint 11
+  (`Course.book_activity`, `data/fi_course/chNN.json` `activities`). Ch05-06: 35 activities (7 culture notes),
+  3 gaps (ch05 Ex. 9 quiz marked « Adapté du livre ENCORE! », Ex. 36-37 Bocuse menu and bill photos), reviewed as
+  gap objectives. Ch07-13: 127 activities, one per missing row (07: 23, 08: 13, 09: 21, 10: 19, 11: 24, 12: 18,
+  13: 9), 21 of them culture notes; no new gap.
+- **Pictures the task needs were transcribed** (the textbook's own CC BY content, not third-party documents): the
+  ch07 Ex. 5 Guilloteau wedding announcement, the ch07 Ex. 8 New Year card, the ch11 Ex. 7 school-system chart,
+  the ch11 Ex. 15 report card of Alexandre (two typos on the card corrected and said so), the ch11 Ex. 34 email of
+  Gilles. Ch07 Ex. 7's nine card pictures are not needed: the learner matches the printed messages (A-I) to the
+  fêtes. Ch08 Ex. 4 (pictures of two houses handed out by the teacher, not in the textbook): iBeto describes two
+  houses with seven differences. Time-dependent answers are cued, not keyed (ch10 Ex. 19 sports winners) or dated
+  (ch11 Ex. 9 the French president; ch11 Ex. 18 Madonna, Depp/Paradis; the ch12 retirement note says the legal age
+  has since risen above 60).
+- **Labels checked against each instruction.** Of the 127: communication 60, culture 21, practice 17 (grammaire
+  interactive, riddles, transformations, matching: `kind` grammar or vocabulary, `skill` practice), writing 16,
+  reading 13. Changed from the inventory heuristic, e.g. ch09 Ex. 3 listening → practice (the riddles are printed),
+  ch09 Ex. 5 / ch11 Ex. 34 / ch09 Ex. 32 / ch07 Ex. 30 → writing, ch09 Ex. 24 → reading. The 27 rows reviewed
+  missing in B3 keep their reviewed skill (checked by the inventory and the exercise-review test).
+- **Errata** credited as before (9 activities in 07-13, 11 corrections): « On ne travaillent jamais » → « travaille », « Paques » →
+  « Pâques », « de Austin » → « d’Austin », « chaine » → « chaîne », « Galeries Lafayettes » → « Lafayette », « Polytechniques (X) » →
+  « Polytechnique », « font parties » → « font partie », « leurs futurs études » → « futures », « que le ACT » → « que l’ACT », « Société Nationale
+  de Chemins de Fer » → « des Chemins de Fer », « de même sexes » → « sexe ».
+- **Two build rules met on the way:** an open item inside an exact/choice activity carries `"grading": "self"`
+  (the pack builder requires an accepted answer otherwise); instructions cite « textbook p. N » with the
+  activity's own page (a « pp. N-M » range failed the adapted-rows test and was rewritten « p. N, continued on
+  p. M »).
+- **Counts.** Ledger 1162 rows {implemented 327, covered 189, adapted 228, missing 0, excluded 418}. Objectives
+  170 (gap 100, substitute 67, duplicate 3) + 30 not-an-objective, unchanged by 07-13. Pack fr ce76f70a… (500
+  activities, 4405 items, 141 recordings), ja unchanged 1c755d37…. Python 156 passed / 2 skipped; Jest 3962
+  passed; tsc clean.
+
+**Next:** build the 67 substitute objectives of `docs/content/fi_excluded_review.csv` (decision `substitute`, each
+with a pinned source), then B5 coverage tests.

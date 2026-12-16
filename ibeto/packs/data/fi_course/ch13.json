@@ -454,5 +454,443 @@
     "cues": "The publisher's answer marks each break with a slash (/). Did you hear the same groups?"
    }
   ]
- }
+ },
+ "activities": [
+  {
+   "id": "tb01",
+   "exercise": "Exercice 1",
+   "page": 307,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 1. Les amours. A. Est-ce que vous êtes d’accord ou pas avec les idées suivantes. Pourquoi?",
+   "title": "Les amours",
+   "instructions": "Exercice 1 (textbook p. 307), adapted for one learner: A. say whether you agree with each idea and why. B-C. In class you discuss together; here answer the questions yourself.",
+   "items": [
+    {
+     "prompt": "Le coup de foudre n’existe pas.",
+     "reference": "Je ne suis pas d’accord: le coup de foudre existe, mes parents se sont rencontrés comme ça!",
+     "cues": "Je suis d’accord / je ne suis pas d’accord parce que …"
+    },
+    {
+     "prompt": "Le grand amour? On peut en avoir 2 ou 3!",
+     "reference": "Je suis d’accord: on peut avoir deux ou trois grands amours dans sa vie.",
+     "cues": "En = of them."
+    },
+    {
+     "prompt": "L’amour passion est dangereux.",
+     "reference": "Je suis d’accord, parce qu’on ne réfléchit plus."
+    },
+    {
+     "prompt": "On doit se fiancer au moins un an avant le mariage.",
+     "reference": "Je ne suis pas d’accord: ce n’est pas nécessaire.",
+     "cues": "Se fiancer."
+    },
+    {
+     "prompt": "Les couples ne doivent pas vivre ensemble avant le mariage.",
+     "reference": "Je ne suis pas d’accord: il vaut mieux vivre ensemble avant de se marier.",
+     "cues": "Vivre ensemble."
+    },
+    {
+     "prompt": "On ne doit pas se marier avant l’âge de 30 ans.",
+     "reference": "Je ne suis pas d’accord: on peut se marier quand on est prêt.",
+     "cues": "Se marier."
+    },
+    {
+     "prompt": "Divorcer n’est jamais la meilleure solution.",
+     "reference": "Je ne suis pas d’accord: quelquefois, divorcer est la meilleure solution.",
+     "cues": "La meilleure solution."
+    },
+    {
+     "prompt": "B. Quelles sont les choses les plus importantes dans une relation?",
+     "reference": "Les choses les plus importantes dans une relation sont la confiance, le respect et l’humour.",
+     "cues": "Les plus importantes: superlative."
+    },
+    {
+     "prompt": "C. Décrivez le premier rendez-vous de rêve.",
+     "reference": "Le premier rendez-vous de rêve: un dîner dans un petit restaurant à Paris, puis une promenade au bord de la Seine.",
+     "cues": "Un dîner, une promenade, un concert …"
+    }
+   ]
+  },
+  {
+   "id": "nc-argent",
+   "culture": "NOTE CULTURELLE L’Argent",
+   "page": 308,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE L’Argent En général, c’est considéré comme impoli de parler en France à propos d’argent en public.",
+   "title": "Note culturelle: L’Argent",
+   "reading": "En général, c’est considéré comme impoli de parler en France à propos d’argent en public. En fait, les gens sont plus enclins à parler de leur vie sexuelle que d’argent. Par exemple, on peut connaître quelqu’un pendant des années sans savoir ce qu’il/elle fait dans la vie ou ce qu’il/elle gagne comme salaire.",
+   "instructions": "Read the culture note (textbook p. 308), then answer.",
+   "items": [
+    {
+     "prompt": "En France, parler d’argent en public, c’est…",
+     "choices": [
+      "impoli",
+      "normal",
+      "obligatoire"
+     ],
+     "answers": [
+      "impoli"
+     ]
+    },
+    {
+     "prompt": "On peut connaître quelqu’un pendant des années sans savoir…",
+     "choices": [
+      "ce qu’il gagne comme salaire",
+      "son nom",
+      "où il habite"
+     ],
+     "answers": [
+      "ce qu’il gagne comme salaire"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nc-pacs",
+   "culture": "NOTE CULTURELLE Le PACS",
+   "page": 310,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE Le PACS Le pacte civil de solidarité (PACS) est un contrat entre deux personnes majeures",
+   "title": "Note culturelle: Le PACS",
+   "reading": "Le pacte civil de solidarité (PACS) est un contrat entre deux personnes majeures, de même sexes ou de sexes différents, pour organiser leur vie commune. Depuis sa création en France en novembre 1999, plus de 300 000 couples ont conclu un PACS, hétérosexuels comme homosexuels. Le concubinage est devenu officiel par le PACS. Comme les couples mariés, les couples qui se sont pacsés profitent des avantages fiscaux et légaux à cause de leur statut.",
+   "errata": [
+    [
+     "de même sexes",
+     "de même sexe"
+    ]
+   ],
+   "instructions": "Read the culture note (textbook p. 310), then answer.",
+   "items": [
+    {
+     "prompt": "Le PACS, c’est…",
+     "choices": [
+      "un contrat entre deux personnes majeures pour organiser leur vie commune",
+      "un mariage religieux",
+      "un contrat de travail"
+     ],
+     "answers": [
+      "un contrat entre deux personnes majeures pour organiser leur vie commune"
+     ]
+    },
+    {
+     "prompt": "Le PACS existe depuis…",
+     "choices": [
+      "1999",
+      "1989",
+      "2009"
+     ],
+     "answers": [
+      "1999"
+     ]
+    },
+    {
+     "prompt": "Le PACS est pour…",
+     "choices": [
+      "les couples hétérosexuels et homosexuels",
+      "les couples homosexuels seulement",
+      "les couples mariés"
+     ],
+     "answers": [
+      "les couples hétérosexuels et homosexuels"
+     ]
+    },
+    {
+     "prompt": "Les couples pacsés profitent…",
+     "choices": [
+      "d’avantages fiscaux et légaux",
+      "de congés payés en plus",
+      "d’une retraite plus tôt"
+     ],
+     "answers": [
+      "d’avantages fiscaux et légaux"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb11",
+   "exercise": "Exercice 11",
+   "page": 311,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 11. Qui le connaît le mieux? A. Choisissez un(e) étudiant(e) dans la classe que tout le monde connaît assez bien.",
+   "title": "Qui le connaît le mieux?",
+   "instructions": "Exercice 11 (textbook p. 311), adapted for one learner: in class, groups complete sentences about a classmate who waits outside, and he or she says whether they are true. Here choose a friend you know well and complete each sentence with the verb given (subjunctive after will, emotion and desire).",
+   "items": [
+    {
+     "prompt": "Ses amis ont peur que … sorte …",
+     "reference": "Ses amis ont peur que Paul sorte trop tard le soir.",
+     "cues": "Avoir peur que + subjunctive (sortir → sorte)."
+    },
+    {
+     "prompt": "Il faut que … soit …",
+     "reference": "Il faut que Paul soit plus patient.",
+     "cues": "Être → soit."
+    },
+    {
+     "prompt": "Il est impossible que … ait …",
+     "reference": "Il est impossible que Paul ait peur des chiens.",
+     "cues": "Avoir → ait."
+    },
+    {
+     "prompt": "Il ne faut pas que … boive …",
+     "reference": "Il ne faut pas que Paul boive trop de café.",
+     "cues": "Boire → boive."
+    },
+    {
+     "prompt": "Nous sommes contents que … puisse …",
+     "reference": "Nous sommes contents que Paul puisse venir à la fête.",
+     "cues": "Pouvoir → puisse."
+    }
+   ]
+  },
+  {
+   "id": "tb20",
+   "exercise": "Exercice 20",
+   "page": 315,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 20. Si il était millionnaire.... Qu’est-ce qu’il ferait si il était millionnaire?",
+   "title": "S’il était millionnaire…",
+   "instructions": "Exercice 20 (textbook p. 315), adapted for one learner: in class, groups guess what a classmate would do with a million. Here complete the sentences about a friend, then (D) write about yourself. Si + imparfait → conditionnel. (The textbook writes « si il »; in French si + il contracts to s’il.)",
+   "items": [
+    {
+     "prompt": "S’il/si elle était millionnaire, il/elle n’irait jamais …",
+     "reference": "S’il était millionnaire, il n’irait jamais au travail.",
+     "cues": "Aller → il irait."
+    },
+    {
+     "prompt": "… il/elle n’achèterait jamais …",
+     "reference": "Il n’achèterait jamais de voiture d’occasion.",
+     "cues": "Il achèterait; pas/jamais de."
+    },
+    {
+     "prompt": "… il/elle ne ferait jamais …",
+     "reference": "Il ne ferait jamais le ménage.",
+     "cues": "Faire → il ferait."
+    },
+    {
+     "prompt": "… il/elle mangerait …",
+     "reference": "Il mangerait au restaurant tous les jours."
+    },
+    {
+     "prompt": "… il/elle pourrait …",
+     "reference": "Il pourrait voyager partout dans le monde.",
+     "cues": "Pouvoir → il pourrait."
+    },
+    {
+     "prompt": "D. Si vous étiez millionnaire? Write at least 10 sentences: savings, presents for your family, a trip to France …",
+     "reference": "Si j’étais millionnaire, je ferais des économies, mais j’offrirais aussi des cadeaux à ma famille. J’achèterais une maison pour mes parents. Je partirais pour la France et j’habiterais à Paris pendant un an. …",
+     "cues": "Si j’étais millionnaire, je + conditionnel (je ferais, j’offrirais, je partirais)."
+    }
+   ]
+  },
+  {
+   "id": "tb21",
+   "exercise": "Exercice 21",
+   "page": 316,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 21. Portrait chinois… En groupes de 3, posez les questions suivantes à vos camarades de classe",
+   "title": "Portrait chinois…",
+   "instructions": "Exercice 21 (textbook p. 316), adapted for one learner: in class you ask two classmates and decide who is most like you. Here answer each question yourself with the conditional, and say why.",
+   "items": [
+    {
+     "prompt": "Si tu étais un animal, quel animal serais-tu?",
+     "reference": "Si j’étais un animal, je serais un chat, parce que j’aime dormir.",
+     "cues": "Si j’étais …, je serais …"
+    },
+    {
+     "prompt": "Si tu étais un fruit, quel fruit serais-tu?",
+     "reference": "Si j’étais un fruit, je serais une orange."
+    },
+    {
+     "prompt": "Si tu étais un sport, quel sport serais-tu?",
+     "reference": "Si j’étais un sport, je serais le tennis."
+    },
+    {
+     "prompt": "Si tu étais une fête française, quelle fête serais-tu?",
+     "reference": "Si j’étais une fête française, je serais le 14 juillet."
+    },
+    {
+     "prompt": "Si tu étais un meuble, quel meuble serais-tu?",
+     "reference": "Si j’étais un meuble, je serais un canapé."
+    },
+    {
+     "prompt": "Si tu étais un genre de film, quel genre de film serais-tu?",
+     "reference": "Si j’étais un genre de film, je serais une comédie."
+    },
+    {
+     "prompt": "Si tu étais une matière scolaire, quelle matière serais-tu?",
+     "reference": "Si j’étais une matière scolaire, je serais l’histoire."
+    },
+    {
+     "prompt": "Si tu étais une profession, quelle profession serais-tu?",
+     "reference": "Si j’étais une profession, je serais musicien(ne)."
+    }
+   ]
+  },
+  {
+   "id": "tb22",
+   "exercise": "Exercice 22",
+   "page": 316,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 22. Connaissez-vous bien votre partenaire ? A. Complétez les phrases sur votre partenaire. Attention aux temps.",
+   "title": "Connaissez-vous bien votre partenaire?",
+   "instructions": "Exercice 22 (textbook p. 316), adapted for one learner: in class you complete sentences about your partner, who says whether they are true. Here complete them about yourself; choose correctly between the present, the future, the imparfait and the conditional. Si + présent → futur; si + imparfait → conditionnel; quand/lorsque + futur. Modèle: Si tu gagnais à la loterie, tu irais en France. — C’est vrai! Si je gagnais à la loterie, j’irais en France!",
+   "items": [
+    {
+     "prompt": "Si je recevais un héritage, je …",
+     "reference": "Si je recevais un héritage, j’achèterais une maison.",
+     "cues": "Si + imparfait → conditionnel."
+    },
+    {
+     "prompt": "Si je …, je serais satisfait(e) de ma vie.",
+     "reference": "Si j’avais un bon travail, je serais satisfait(e) de ma vie.",
+     "cues": "Conditionnel in the result → imparfait after si."
+    },
+    {
+     "prompt": "Si je …, je me marierai.",
+     "reference": "Si je trouve le grand amour, je me marierai.",
+     "cues": "Futur in the result → présent after si."
+    },
+    {
+     "prompt": "Je rendrai visite à mes parents lorsque je …",
+     "reference": "Je rendrai visite à mes parents lorsque j’aurai des vacances.",
+     "cues": "Lorsque/quand + futur."
+    },
+    {
+     "prompt": "Si je dépasse mon budget, …",
+     "reference": "Si je dépasse mon budget, je ferai des économies le mois suivant.",
+     "cues": "Si + présent → futur."
+    },
+    {
+     "prompt": "Si j’étais radin(e), …",
+     "reference": "Si j’étais radin(e), je n’offrirais jamais de cadeaux.",
+     "cues": "Si + imparfait → conditionnel."
+    },
+    {
+     "prompt": "Quand j’aurai 60 ans, je …",
+     "reference": "Quand j’aurai 60 ans, je prendrai ma retraite.",
+     "cues": "Quand + futur → futur."
+    },
+    {
+     "prompt": "Si mon copain/ma copine …, je romprais.",
+     "reference": "Si ma copine me mentait, je romprais.",
+     "cues": "Conditionnel in the result → imparfait after si."
+    }
+   ]
+  },
+  {
+   "id": "tb23",
+   "exercise": "Exercice 23",
+   "page": 317,
+   "kind": "grammar",
+   "skill": "practice",
+   "grading": "self",
+   "quote": "Exercice 23. Vos parents. A. Est-ce que vos parents sont contents que vous soyez à l’université?",
+   "title": "Vos parents",
+   "instructions": "Exercice 23 (textbook p. 317): complete the sentences; each beginning needs a different mood or tense. B. In class you discuss with the class.",
+   "items": [
+    {
+     "prompt": "Mes parents sont contents que je …",
+     "reference": "Mes parents sont contents que je sois à l’université.",
+     "cues": "Être content que + subjonctif."
+    },
+    {
+     "prompt": "Mes parents seraient contents, si je …",
+     "reference": "Mes parents seraient contents si j’étudiais plus.",
+     "cues": "Conditionnel → si + imparfait."
+    },
+    {
+     "prompt": "Mes parents seront contents, si je …",
+     "reference": "Mes parents seront contents si je réussis mes examens.",
+     "cues": "Futur → si + présent."
+    },
+    {
+     "prompt": "Mes parents seront contents quand je …",
+     "reference": "Mes parents seront contents quand je trouverai un travail.",
+     "cues": "Quand + futur."
+    },
+    {
+     "prompt": "Mes parents seront contents dès que je …",
+     "reference": "Mes parents seront contents dès que je recevrai mon diplôme.",
+     "cues": "Dès que + futur."
+    }
+   ]
+  },
+  {
+   "id": "tb24",
+   "exercise": "Exercice 24",
+   "page": 317,
+   "kind": "grammar",
+   "skill": "practice",
+   "grading": "exact",
+   "quote": "Exercice 24. Traduction. Traduisez les phrases suivantes.",
+   "title": "Traduction",
+   "instructions": "Exercice 24 (textbook p. 317): translate each sentence into French.",
+   "items": [
+    {
+     "prompt": "If I finish my homework, we will go to the movies.",
+     "answers": [
+      "Si je finis mes devoirs, nous irons au cinéma.",
+      "Si je finis mes devoirs, on ira au cinéma."
+     ]
+    },
+    {
+     "prompt": "As soon as I finish my homework, we will go to the movies.",
+     "answers": [
+      "Dès que je finirai mes devoirs, nous irons au cinéma.",
+      "Dès que je finirai mes devoirs, on ira au cinéma.",
+      "Aussitôt que je finirai mes devoirs, nous irons au cinéma.",
+      "Aussitôt que je finirai mes devoirs, on ira au cinéma."
+     ]
+    },
+    {
+     "prompt": "If she has enough money, she will travel to Europe.",
+     "answers": [
+      "Si elle a assez d’argent, elle voyagera en Europe."
+     ]
+    },
+    {
+     "prompt": "If she had enough money, she would travel to Europe.",
+     "answers": [
+      "Si elle avait assez d’argent, elle voyagerait en Europe."
+     ]
+    },
+    {
+     "prompt": "When she has enough money, she will travel to Europe.",
+     "answers": [
+      "Quand elle aura assez d’argent, elle voyagera en Europe.",
+      "Lorsqu’elle aura assez d’argent, elle voyagera en Europe."
+     ]
+    },
+    {
+     "prompt": "What do you want your friends to do?",
+     "answers": [
+      "Qu’est-ce que tu veux que tes amis fassent?",
+      "Que veux-tu que tes amis fassent?",
+      "Qu’est-ce que vous voulez que vos amis fassent?",
+      "Que voulez-vous que vos amis fassent?"
+     ]
+    },
+    {
+     "prompt": "It is important for students to study.",
+     "answers": [
+      "Il est important que les étudiants étudient."
+     ]
+    },
+    {
+     "prompt": "It is important to study.",
+     "answers": [
+      "Il est important d’étudier."
+     ]
+    }
+   ]
+  }
+ ]
 }

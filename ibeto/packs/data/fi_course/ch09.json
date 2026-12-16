@@ -343,5 +343,1124 @@
    "point": "neg5",
    "note": "the publisher's sets cid-48 and cid-52 carry each other's titles (cid-48, titled “one-word negative sentences”, asks for full negative sentences: Non, je n'ai parlé à personne; cid-52, titled “alternate forms (1)”, asks for one-word answers: Personne!, Si!, Rien!); iBeto places each set after the explanation it drills"
   }
- }
+ },
+ "activities": [
+  {
+   "id": "nc-journaux",
+   "culture": "NOTE CULTURELLE Les journaux",
+   "page": 213,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE Les journaux En France les journaux ont une orientation politique.",
+   "title": "Note culturelle: Les journaux",
+   "reading": "En France les journaux ont une orientation politique. A gauche, il y a l’Humanité et Libération. Au centre il y a le Monde et à droite il y a le Figaro. Pour le sport il y a l’Equipe. Il y a aussi beaucoup de journaux régionaux, comme Le Progrès à Lyon. Tous les journaux sont sur internet.",
+   "instructions": "Read the culture note (textbook p. 213), then answer.",
+   "items": [
+    {
+     "prompt": "Quel journal est à droite?",
+     "choices": [
+      "le Figaro",
+      "Libération",
+      "l’Humanité"
+     ],
+     "answers": [
+      "le Figaro"
+     ]
+    },
+    {
+     "prompt": "Quel journal est au centre?",
+     "choices": [
+      "le Monde",
+      "le Figaro",
+      "l’Equipe"
+     ],
+     "answers": [
+      "le Monde"
+     ]
+    },
+    {
+     "prompt": "L’Equipe est un journal…",
+     "choices": [
+      "de sport",
+      "régional",
+      "de gauche"
+     ],
+     "answers": [
+      "de sport"
+     ]
+    },
+    {
+     "prompt": "Le Progrès est un journal régional de…",
+     "choices": [
+      "Lyon",
+      "Paris",
+      "Marseille"
+     ],
+     "answers": [
+      "Lyon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb01",
+   "exercise": "Exercice 1",
+   "page": 213,
+   "kind": "communication",
+   "grading": "exact",
+   "quote": "Exercice 1. Les films. A. Avec un partenaire, donnez 2 films pour chaque genre suivant:",
+   "title": "Les films",
+   "instructions": "Exercice 1 (textbook p. 213), adapted for one learner: A. give two films of each genre (your own choice). B. Say what genre each film is. C. Guess the English titles of the films. D. In class you discuss with a partner; here answer the questions yourself.",
+   "items": [
+    {
+     "prompt": "A. Deux films d’horreur, deux comédies et deux dessins animés.",
+     "reference": "Des films d’horreur: Halloween, Scream. Des comédies: La Grande Vadrouille, Bienvenue chez les Ch’tis. Des dessins animés: Le Roi Lion, Ratatouille.",
+     "cues": "Your own examples.",
+     "grading": "self"
+    },
+    {
+     "prompt": "B. West Side Story",
+     "choices": [
+      "une comédie musicale",
+      "un film d’horreur",
+      "un dessin animé",
+      "un drame"
+     ],
+     "answers": [
+      "une comédie musicale"
+     ]
+    },
+    {
+     "prompt": "B. L’arme fatale",
+     "choices": [
+      "un film policier/d’action",
+      "un film d’amour",
+      "un film de science-fiction",
+      "une comédie musicale"
+     ],
+     "answers": [
+      "un film policier/d’action"
+     ]
+    },
+    {
+     "prompt": "B. Vendredi 13",
+     "choices": [
+      "un film d’horreur",
+      "un film d’aventures",
+      "un drame",
+      "un dessin animé"
+     ],
+     "answers": [
+      "un film d’horreur"
+     ]
+    },
+    {
+     "prompt": "B. Indiana Jones",
+     "choices": [
+      "un film d’aventures",
+      "un film d’horreur",
+      "un film d’amour",
+      "un film de science-fiction"
+     ],
+     "answers": [
+      "un film d’aventures"
+     ]
+    },
+    {
+     "prompt": "B. 2001, L’odyssée de l’espace",
+     "choices": [
+      "un film de science-fiction",
+      "une comédie musicale",
+      "un film policier/d’action",
+      "un drame"
+     ],
+     "answers": [
+      "un film de science-fiction"
+     ]
+    },
+    {
+     "prompt": "B. La vie est belle",
+     "choices": [
+      "un drame",
+      "un dessin animé",
+      "un film d’horreur",
+      "un film d’aventures"
+     ],
+     "answers": [
+      "un drame"
+     ]
+    },
+    {
+     "prompt": "B. Aladin",
+     "choices": [
+      "un dessin animé",
+      "un film policier/d’action",
+      "un drame",
+      "un film d’horreur"
+     ],
+     "answers": [
+      "un dessin animé"
+     ]
+    },
+    {
+     "prompt": "B. Casablanca",
+     "choices": [
+      "un film d’amour",
+      "un film de science-fiction",
+      "une comédie musicale",
+      "un dessin animé"
+     ],
+     "answers": [
+      "un film d’amour"
+     ]
+    },
+    {
+     "prompt": "C. Le Roi Lion",
+     "answers": [
+      "The Lion King"
+     ]
+    },
+    {
+     "prompt": "C. Quatre mariages et un enterrement",
+     "answers": [
+      "Four Weddings and a Funeral"
+     ]
+    },
+    {
+     "prompt": "C. Le silence des agneaux",
+     "answers": [
+      "The Silence of the Lambs"
+     ]
+    },
+    {
+     "prompt": "C. Sept ans au Tibet",
+     "answers": [
+      "Seven Years in Tibet"
+     ]
+    },
+    {
+     "prompt": "C. Le magicien d’Oz",
+     "answers": [
+      "The Wizard of Oz"
+     ]
+    },
+    {
+     "prompt": "C. La guerre des étoiles",
+     "answers": [
+      "Star Wars"
+     ]
+    },
+    {
+     "prompt": "C. Trois hommes et un couffin (a French film; its American remake)",
+     "answers": [
+      "Three Men and a Baby",
+      "Three Men and a Cradle"
+     ]
+    },
+    {
+     "prompt": "C. Minuit dans le jardin du bien et du mal",
+     "answers": [
+      "Midnight in the Garden of Good and Evil"
+     ]
+    },
+    {
+     "prompt": "C. Retour vers le futur",
+     "answers": [
+      "Back to the Future"
+     ]
+    },
+    {
+     "prompt": "C. Chantons sous la pluie",
+     "answers": [
+      "Singin’ in the Rain",
+      "Singin' in the Rain",
+      "Singing in the Rain"
+     ]
+    },
+    {
+     "prompt": "D. Quel est le dernier film que tu as vu? Est-ce que tu l’as aimé? Pourquoi ou pourquoi pas?",
+     "reference": "Le dernier film que j’ai vu, c’est Casablanca. Je l’ai beaucoup aimé parce que l’histoire est belle et triste.",
+     "cues": "Que + passé composé; l’ = le film.",
+     "grading": "self"
+    },
+    {
+     "prompt": "D. Est-ce que tu as vu des films français? Si oui, quels films?",
+     "reference": "Oui, j’ai vu Amélie et Les Intouchables.",
+     "cues": "J’ai vu …",
+     "grading": "self"
+    }
+   ]
+  },
+  {
+   "id": "tb02",
+   "exercise": "Exercice 2",
+   "page": 214,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 2. La communication. Posez ces questions à vos camarades.",
+   "title": "La communication",
+   "instructions": "Exercice 2 (textbook p. 214), adapted for one learner: in class you ask classmates and collect a signature for each « oui ». Here each question is asked to you: answer with a full sentence (yours may be the other answer).",
+   "items": [
+    {
+     "prompt": "Est-ce que tu achètes des billets d’avion en ligne?",
+     "reference": "Oui, j’achète des billets d’avion en ligne.",
+     "cues": "Acheter: j’achète (è)."
+    },
+    {
+     "prompt": "Est-ce que tu vas souvent sur internet?",
+     "reference": "Oui, je vais souvent sur internet."
+    },
+    {
+     "prompt": "Est-ce que tu reçois beaucoup de spam?",
+     "reference": "Oui, je reçois beaucoup de spam.",
+     "cues": "Recevoir: je reçois."
+    },
+    {
+     "prompt": "Est-ce que tu as un téléphone portable?",
+     "reference": "Oui, j’ai un téléphone portable.",
+     "cues": "Negative: je n’ai pas de portable."
+    },
+    {
+     "prompt": "Est-ce que tu écoutes la radio en ligne?",
+     "reference": "Non, je n’écoute pas la radio en ligne."
+    },
+    {
+     "prompt": "Est-ce que tu regardes les informations en ligne?",
+     "reference": "Oui, je regarde les informations en ligne."
+    },
+    {
+     "prompt": "Est-ce que tu télécharges des chansons illégalement?",
+     "reference": "Non, je ne télécharge pas de chansons illégalement.",
+     "cues": "Negative: pas de chansons."
+    },
+    {
+     "prompt": "Est-ce que tu envoies des textos pendant la classe?",
+     "reference": "Non, je n’envoie pas de textos pendant la classe.",
+     "cues": "Envoyer: j’envoie."
+    }
+   ]
+  },
+  {
+   "id": "tb03",
+   "exercise": "Exercice 3",
+   "page": 214,
+   "kind": "grammar",
+   "skill": "practice",
+   "grading": "self",
+   "quote": "Exercice 3. Devinettes. A. A quoi correspondent les descriptions suivantes?",
+   "title": "Devinettes",
+   "instructions": "Exercice 3 (textbook p. 214): A. say what each description is. Modèle: C’est quelque chose qui a la forme d’un rectangle et que vous utilisez pour changer de chaînes. C’est une télécommande. B. Answer the questions about qui and que.",
+   "items": [
+    {
+     "prompt": "C’est quelque chose qui a la forme d’un rectangle et que vous aimez lire pour vous détendre.",
+     "reference": "C’est un livre (un magazine).",
+     "cues": "C’est un/une …"
+    },
+    {
+     "prompt": "C’est quelque chose qui est généralement petit et que vous utilisez pour envoyer des textos.",
+     "reference": "C’est un (téléphone) portable."
+    },
+    {
+     "prompt": "C’est quelqu’un qui chante et que vous écoutez à la radio.",
+     "reference": "C’est un chanteur (une chanteuse)."
+    },
+    {
+     "prompt": "C’est quelqu’un qui est très célèbre et que vous voyez souvent à la télé et dans les magazines.",
+     "reference": "C’est une star (une vedette, une célébrité)."
+    },
+    {
+     "prompt": "B1. Translate: C’est quelque chose qui est généralement petit et que vous utilisez pour envoyer des textos.",
+     "reference": "It’s something that is usually small and that you use to send text messages.",
+     "cues": "qui / que → that, which, who."
+    },
+    {
+     "prompt": "B2-3. How did you translate qui and que? Is qui the subject or the object of the verb? And que?",
+     "reference": "Both as « that » (or which, who, whom). Qui is the subject of the verb (qui a la forme d’un rectangle); que is the object of the verb (que vous aimez lire).",
+     "cues": "Qui is followed by a verb; que by a subject."
+    }
+   ]
+  },
+  {
+   "id": "nc-television",
+   "culture": "NOTE CULTURELLE La télévision.",
+   "page": 215,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE La télévision. En France, il y a des chaines publiques et des chaines privées.",
+   "title": "Note culturelle: La télévision",
+   "reading": [
+    "En France, il y a des chaines publiques et des chaines privées. TF1, une chaine privée et France 2, France 3, France 4 (des chaînes publiques) ont des programmes généraux pour tous les publics (films, jeux télévisés, informations). La 5 et surtout Arte, deux autres chaînes publiques, ont des programmes plus culturels et plus spécialisés (documentaires sur l’art, la musique, le cinéma européen).",
+    "En plus des chaînes nationales, il y a aussi le câble, comme aux USA, avec une grande variété de chaînes de France et du monde entier.",
+    "Il y a de la publicité pendant les émissions sur les chaines privées."
+   ],
+   "errata": [
+    [
+     "chaine",
+     "chaîne"
+    ]
+   ],
+   "instructions": "Read the culture note (textbook p. 215), then answer.",
+   "items": [
+    {
+     "prompt": "TF1 est une chaîne…",
+     "choices": [
+      "privée",
+      "publique",
+      "du câble"
+     ],
+     "answers": [
+      "privée"
+     ]
+    },
+    {
+     "prompt": "Quelles chaînes ont des programmes plus culturels?",
+     "choices": [
+      "La 5 et Arte",
+      "TF1 et France 2",
+      "France 3 et France 4"
+     ],
+     "answers": [
+      "La 5 et Arte"
+     ]
+    },
+    {
+     "prompt": "Il y a de la publicité pendant les émissions…",
+     "choices": [
+      "sur les chaînes privées",
+      "sur Arte",
+      "sur toutes les chaînes publiques"
+     ],
+     "answers": [
+      "sur les chaînes privées"
+     ]
+    },
+    {
+     "prompt": "Le câble, en France, existe-t-il?",
+     "choices": [
+      "oui, comme aux USA",
+      "non"
+     ],
+     "answers": [
+      "oui, comme aux USA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb05",
+   "exercise": "Exercice 5",
+   "page": 215,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 5. Le langage SMS. Avec un partenaire, écrivez les textos suivants en français correct.",
+   "title": "Le langage SMS",
+   "instructions": "Exercice 5 (textbook p. 215): write each text message in correct French. Note: mdr = lol (mort de rire).",
+   "items": [
+    {
+     "prompt": "Keske tu fÉ?",
+     "reference": "Qu’est-ce que tu fais?",
+     "cues": "Read it aloud: keske = qu’est-ce que."
+    },
+    {
+     "prompt": "Tu vi1 2m1 pr l’anniv’ de Pierre?",
+     "reference": "Tu viens demain pour l’anniversaire de Pierre?",
+     "cues": "vi1 = viens, 2m1 = demain, pr = pour."
+    },
+    {
+     "prompt": "Je V bi1, et twa?",
+     "reference": "Je vais bien, et toi?",
+     "cues": "V = vais, bi1 = bien, twa = toi."
+    },
+    {
+     "prompt": "G vu Amélie, CT super, GT mdr :))!",
+     "reference": "J’ai vu Amélie, c’était super, j’étais mort(e) de rire!",
+     "cues": "G = j’ai, CT = c’était, GT = j’étais."
+    }
+   ]
+  },
+  {
+   "id": "tb06",
+   "exercise": "Exercice 6",
+   "page": 216,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 6. Quiz culturel. A. Avec un partenaire complétez les phrases suivantes.",
+   "title": "Quiz culturel",
+   "instructions": "Exercice 6 (textbook p. 216), adapted for one learner: A. answer each item with a name (yours may differ from the model). B. In class you write your own clues for another student; here complete the clues with qui or que and answer them yourself.",
+   "items": [
+    {
+     "prompt": "Donnez le nom d’une émission télé qui parle de l’actualité.",
+     "reference": "60 Minutes (le journal de 20 heures)."
+    },
+    {
+     "prompt": "Donnez le nom d’un film qui est effrayant et drôle.",
+     "reference": "Ghostbusters (SOS Fantômes)."
+    },
+    {
+     "prompt": "Donnez le nom d’un acteur/actrice célèbre qui joue souvent le rôle du méchant.",
+     "reference": "Christopher Walken."
+    },
+    {
+     "prompt": "Donnez le nom d’une série qui se passe en Californie et qui est ennuyeuse.",
+     "reference": "Baywatch (Alerte à Malibu)."
+    },
+    {
+     "prompt": "Donnez le nom d’un film que vous regardez souvent à Noël.",
+     "reference": "La vie est belle (It’s a Wonderful Life)."
+    },
+    {
+     "prompt": "Donnez le nom d’une émission de télé-réalité que les étudiants aiment.",
+     "reference": "Survivor."
+    },
+    {
+     "prompt": "Donnez le nom d’un livre que les enfants adorent lire.",
+     "reference": "Harry Potter (Le Petit Prince)."
+    },
+    {
+     "prompt": "Donnez le nom d’un chanteur/chanteuse que les adolescents adorent et que les paparazzi prennent souvent en photo.",
+     "reference": "Taylor Swift."
+    },
+    {
+     "prompt": "B. Complete two clues of your own, one with qui and one with que: Donnez le nom d’un film qui …; Donnez le nom d’un film que …",
+     "reference": "Donnez le nom d’un film qui se passe à Paris: Amélie. Donnez le nom d’un film que tout le monde a vu: Titanic.",
+     "cues": "Qui + verb; que + subject + verb."
+    }
+   ]
+  },
+  {
+   "id": "tb09",
+   "exercise": "Exercice 9",
+   "page": 217,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 9. Vos goûts culturels. A. Préparez une liste de questions à poser à votre partenaire:",
+   "title": "Vos goûts culturels",
+   "instructions": "Exercice 9 (textbook p. 217), adapted for one learner: in class you prepare questions with qui and que, ask a partner and compare your tastes. Here complete each question and answer it yourself. Modèle: Quel est le genre de livre qui t’intéresse le plus? Quel est le livre que tu as lu (read) le plus récemment? Remember: with que before a compound tense, the past participle agrees with que's antecedent.",
+   "items": [
+    {
+     "prompt": "Quel est le genre de films qui …?",
+     "reference": "Quel est le genre de films qui te plaît le plus? Les comédies.",
+     "cues": "Qui + verb."
+    },
+    {
+     "prompt": "Quel est le film que …?",
+     "reference": "Quel est le film que tu as vu le plus récemment? C’est Casablanca.",
+     "cues": "Que + subject + verb."
+    },
+    {
+     "prompt": "Est-ce que tu aimes les films qui …?",
+     "reference": "Est-ce que tu aimes les films qui finissent mal? Non, je préfère les films qui finissent bien."
+    },
+    {
+     "prompt": "Quel est le livre que …?",
+     "reference": "Quel est le livre que tu préfères? Le Petit Prince."
+    },
+    {
+     "prompt": "Est-ce que tu aimes les livres qui …?",
+     "reference": "Est-ce que tu aimes les livres qui font peur? Oui, je les adore."
+    },
+    {
+     "prompt": "Quelle est l’émission télé que …?",
+     "reference": "Quelle est l’émission télé que tu regardes le plus souvent? Les informations."
+    },
+    {
+     "prompt": "Est-ce que tu aimes les acteurs qui …?",
+     "reference": "Est-ce que tu aimes les acteurs qui jouent des rôles de méchant? Oui, je les aime."
+    },
+    {
+     "prompt": "Quel est l’acteur/l’actrice que …?",
+     "reference": "Quelle est l’actrice que tu admires le plus? Marion Cotillard."
+    },
+    {
+     "prompt": "C. Write 8 sentences describing your cultural tastes.",
+     "reference": "J’aime les films qui finissent bien et les livres qui font rêver. Le dernier film que j’ai vu, c’est Casablanca: je l’ai adoré. …",
+     "cues": "Modèle: … aime les films qui finissent bien et je préfère les films qui sont plutôt tristes."
+    }
+   ]
+  },
+  {
+   "id": "tb13",
+   "exercise": "Exercice 13",
+   "page": 219,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 13. Vos expériences audiovisuelles. Posez les questions suivantes à un partenaire et notez ses réponses.",
+   "title": "Vos expériences audiovisuelles",
+   "instructions": "Exercice 13 (textbook p. 219), adapted for one learner: in class you interview a partner. Here answer each question with a full sentence; use ne … jamais, ne … plus, ne … pas encore, ne … rien where they fit.",
+   "items": [
+    {
+     "prompt": "Est-ce que tu as déjà vu un film de Godard?",
+     "reference": "Non, je n’ai jamais vu de film de Godard. (Non, pas encore.)",
+     "cues": "Déjà ↔ ne … jamais / ne … pas encore."
+    },
+    {
+     "prompt": "Est-ce que tu regardes toujours Sesame Street?",
+     "reference": "Non, je ne regarde plus Sesame Street.",
+     "cues": "Toujours (still) ↔ ne … plus."
+    },
+    {
+     "prompt": "Est-ce que tu regardes souvent la télévision française sur internet?",
+     "reference": "Non, je ne la regarde pas souvent.",
+     "cues": "la télévision → la"
+    },
+    {
+     "prompt": "Est-ce que tu aimes regarder des films étrangers en VO sans sous-titres?",
+     "reference": "Non, je n’aime pas regarder de films en VO sans sous-titres.",
+     "cues": "VO = version originale."
+    },
+    {
+     "prompt": "Est-ce que tu as déjà regardé toutes les vidéos du chapitre 13?",
+     "reference": "Non, je ne les ai pas encore regardées.",
+     "cues": "Ne … pas encore; les vidéos → les, the participle agrees."
+    }
+   ]
+  },
+  {
+   "id": "tb15",
+   "exercise": "Exercice 15",
+   "page": 220,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 15. Si! Posez les questions suivantes à vos camarades.",
+   "title": "Si!",
+   "instructions": "Exercice 15 (textbook p. 220), adapted for one learner: each negative question is asked to you. Answer Si! if the answer is yes, or Non with the negative, and finish the sentence.",
+   "items": [
+    {
+     "prompt": "Tu n’as jamais écouté la radio sur internet?",
+     "reference": "Si, j’ai déjà écouté la radio sur internet. (Non, je ne l’ai jamais écoutée.)",
+     "cues": "Si = yes to a negative question."
+    },
+    {
+     "prompt": "Tu n’as rien regardé à la télé ce matin?",
+     "reference": "Non, je n’ai rien regardé. (Si, j’ai regardé les informations.)",
+     "cues": "Ne … rien."
+    },
+    {
+     "prompt": "Tu n’as pas bien dormi hier soir?",
+     "reference": "Si, j’ai bien dormi."
+    },
+    {
+     "prompt": "Tu ne parles à personne quand tu te réveilles?",
+     "reference": "Non, je ne parle à personne. (Si, je parle à ma colocataire.)",
+     "cues": "Ne … personne."
+    },
+    {
+     "prompt": "Tu n’aimes pas lire le journal?",
+     "reference": "Si, j’aime lire le journal."
+    }
+   ]
+  },
+  {
+   "id": "tb16",
+   "exercise": "Exercice 16",
+   "page": 220,
+   "kind": "communication",
+   "grading": "exact",
+   "quote": "Exercice 16. Tu cherches un colocataire: est-ce que vous avez les mêmes habitudes?",
+   "title": "Tu cherches un colocataire",
+   "instructions": "Exercice 16 (textbook p. 220), adapted for one learner: a future roommate asks you; you are a good match, so answer with one word: si, rien, personne or jamais.",
+   "items": [
+    {
+     "prompt": "Moi, je me couche tôt. Est-ce que tu regardes souvent les informations à 3 heures du matin?",
+     "answers": [
+      "jamais",
+      "jamais!"
+     ]
+    },
+    {
+     "prompt": "Je suis plutôt un(e) étudiant(e) sérieux/se et je lis beaucoup le week-end. Et toi, avec qui est-ce que tu étudies le samedi soir?",
+     "answers": [
+      "personne",
+      "personne!"
+     ]
+    },
+    {
+     "prompt": "Tu n’as pas d’ordinateur?",
+     "answers": [
+      "si",
+      "si!"
+     ]
+    },
+    {
+     "prompt": "J’aime dormir. Qu’est-ce que tu écoutes comme musique à 4 heures du matin?",
+     "answers": [
+      "rien",
+      "rien!"
+     ]
+    },
+    {
+     "prompt": "Tu ne regardes jamais tes emails?!?",
+     "answers": [
+      "si",
+      "si!"
+     ]
+    },
+    {
+     "prompt": "Avec qui est-ce que tu partages ton mot de passe?",
+     "answers": [
+      "personne",
+      "personne!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb19",
+   "exercise": "Exercice 19",
+   "page": 221,
+   "kind": "vocabulary",
+   "skill": "practice",
+   "grading": "exact",
+   "quote": "Exercice 19. Qu’est-ce qu’on dit? Avec un partenaire, trouvez la bonne expression en français pour les exemples suivants.",
+   "title": "Qu’est-ce qu’on dit?",
+   "instructions": "Exercice 19 (textbook p. 221): what do you say in French …?",
+   "items": [
+    {
+     "prompt": "avant de se coucher?",
+     "answers": [
+      "Bonne nuit!",
+      "Bonne nuit"
+     ]
+    },
+    {
+     "prompt": "quand quelqu’un part en voyage?",
+     "answers": [
+      "Bon voyage!",
+      "Bon voyage"
+     ]
+    },
+    {
+     "prompt": "quand quelqu’un a un anniversaire?",
+     "answers": [
+      "Bon anniversaire!",
+      "Joyeux anniversaire!",
+      "Bon anniversaire",
+      "Joyeux anniversaire"
+     ]
+    },
+    {
+     "prompt": "avant le week-end?",
+     "answers": [
+      "Bon week-end!",
+      "Bon week-end"
+     ]
+    },
+    {
+     "prompt": "avant un examen?",
+     "answers": [
+      "Bonne chance!",
+      "Bonne chance",
+      "Bon courage!",
+      "Bon courage"
+     ]
+    },
+    {
+     "prompt": "le matin?",
+     "answers": [
+      "Bonjour!",
+      "Bonjour",
+      "Bonne journée!",
+      "Bonne journée"
+     ]
+    },
+    {
+     "prompt": "le soir?",
+     "answers": [
+      "Bonsoir!",
+      "Bonsoir",
+      "Bonne soirée!",
+      "Bonne soirée"
+     ]
+    },
+    {
+     "prompt": "avant de manger?",
+     "answers": [
+      "Bon appétit!",
+      "Bon appétit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb20",
+   "exercise": "Exercice 20",
+   "page": 221,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 20. Etes-vous romantique? A. Posez les questions suivantes à votre partenaire. Utilisez des pronoms dans vos réponses:",
+   "title": "Etes-vous romantique?",
+   "instructions": "Exercice 20 (textbook p. 221), adapted for one learner: A. the questions are asked to you: answer with pronouns. B. Count one point for each « oui » and decide whether you are romantic.",
+   "items": [
+    {
+     "prompt": "Est-ce que tu dis “je t’aime” tous les jours à ton copain/ta copine?",
+     "reference": "Oui, je le lui dis tous les jours. (Oui, je lui dis « je t’aime » tous les jours.)",
+     "cues": "Dire à → lui."
+    },
+    {
+     "prompt": "Quand tu lis une histoire d’amour triste, est-ce que tu pleures (cry)?",
+     "reference": "Oui, quand je lis une histoire d’amour triste, je pleure.",
+     "cues": "Lire: je lis."
+    },
+    {
+     "prompt": "Est-ce que tu écris souvent des messages d’amour pour ton copain/ta copine?",
+     "reference": "Non, je ne lui en écris pas souvent.",
+     "cues": "Écrire: j’écris; des messages → en."
+    },
+    {
+     "prompt": "Quand tu étais enfant, est-ce que tu disais souvent “je t’aime” pour la Saint-Valentin?",
+     "reference": "Oui, je le disais souvent.",
+     "cues": "Imparfait: je disais."
+    },
+    {
+     "prompt": "Quand tu étais adolescent, est-ce que tu lisais souvent des romans d’amour?",
+     "reference": "Non, je n’en lisais pas souvent.",
+     "cues": "Imparfait: je lisais; des romans → en."
+    },
+    {
+     "prompt": "Quand tu étais adolescent, est-ce que tu écrivais des poèmes d’amour?",
+     "reference": "Oui, j’en écrivais.",
+     "cues": "Imparfait: j’écrivais."
+    },
+    {
+     "prompt": "Est-ce que tu as déjà dit “tu as de beaux yeux” à ton copain / ta copine?",
+     "reference": "Oui, je le lui ai déjà dit.",
+     "cues": "Passé composé: j’ai dit."
+    },
+    {
+     "prompt": "Est-ce que tu as déjà lu Roméo et Juliette plusieurs fois (several times)?",
+     "reference": "Non, je ne l’ai lu qu’une fois.",
+     "cues": "Passé composé: j’ai lu."
+    },
+    {
+     "prompt": "Est-ce que tu as déjà écrit une lettre d’amour?",
+     "reference": "Oui, j’en ai déjà écrit une.",
+     "cues": "Passé composé: j’ai écrit."
+    },
+    {
+     "prompt": "B. Count your « oui »: are you romantic?",
+     "reference": "J’ai six « oui »: je suis assez romantique!",
+     "cues": "Je suis (très, assez, peu) romantique."
+    }
+   ]
+  },
+  {
+   "id": "nc-radio",
+   "culture": "NOTE CULTURELLE La radio.",
+   "page": 223,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE La radio. Comme pour la télévision, il y a des radios publiques et des radios privées.",
+   "title": "Note culturelle: La radio",
+   "reading": [
+    "Comme pour la télévision, il y a des radios publiques et des radios privées. Les radios publiques sont France Inter, France Musique, France Culture, France Info (Groupe Radio France, sur internet : radiofrance.fr). Les programmes de Radio France sont de bonne qualité.",
+    "Il y a beaucoup de radios privées. Des radios d’informations (RTL, Europe 1, RFM, RMC, BFM, LCI), des radios de musique (NRJ, Chérie FM, Nostalgie, Skyrock), des radios pour la jeunesse (Voltage, Fun Radio, Radio FG), des radios spécialisées (Radios Chrétiennes Francophones, Radio Courtoisie, Beur FM)",
+    "On peut écouter les radios sur internet."
+   ],
+   "instructions": "Read the culture note (textbook p. 223), then answer.",
+   "items": [
+    {
+     "prompt": "France Inter et France Culture sont des radios…",
+     "choices": [
+      "publiques",
+      "privées",
+      "pour la jeunesse"
+     ],
+     "answers": [
+      "publiques"
+     ]
+    },
+    {
+     "prompt": "RTL et Europe 1 sont des radios…",
+     "choices": [
+      "d’informations",
+      "de musique",
+      "publiques"
+     ],
+     "answers": [
+      "d’informations"
+     ]
+    },
+    {
+     "prompt": "NRJ et Nostalgie sont des radios…",
+     "choices": [
+      "de musique",
+      "d’informations",
+      "publiques"
+     ],
+     "answers": [
+      "de musique"
+     ]
+    },
+    {
+     "prompt": "Peut-on écouter les radios sur internet?",
+     "choices": [
+      "oui",
+      "non"
+     ],
+     "answers": [
+      "oui"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb23",
+   "exercise": "Exercice 23",
+   "page": 223,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 23. Vrai ou faux? Avec un partenaire, décidez si les phrases suivantes sont vraies ou fausses.",
+   "title": "Vrai ou faux?",
+   "instructions": "Exercice 23 (textbook p. 223), adapted for one learner: decide whether each sentence is true or false (vrai: repeat it; faux: correct it), with vouloir, pouvoir and devoir in the present and in the past.",
+   "items": [
+    {
+     "prompt": "Les étudiants veulent avoir un A à tous les examens de français.",
+     "reference": "Vrai, ils veulent avoir un A à tous les examens.",
+     "cues": "Vouloir: ils veulent."
+    },
+    {
+     "prompt": "Les Français ne peuvent pas regarder de séries américaines à la télé en France.",
+     "reference": "Faux, ils peuvent regarder des séries américaines à la télé.",
+     "cues": "Pouvoir: ils peuvent; affirmative: des séries."
+    },
+    {
+     "prompt": "Les étudiants doivent étudier tout le temps.",
+     "reference": "Faux, ils ne doivent pas étudier tout le temps.",
+     "cues": "Devoir: ils doivent."
+    },
+    {
+     "prompt": "Les Américains doivent beaucoup d’argent à la Chine.",
+     "reference": "Vrai, ils doivent beaucoup d’argent à la Chine.",
+     "cues": "Devoir = to owe here."
+    },
+    {
+     "prompt": "A l’âge de 12 ans, les étudiants ne pouvaient pas conduire.",
+     "reference": "Vrai, ils ne pouvaient pas conduire.",
+     "cues": "Imparfait: ils pouvaient."
+    },
+    {
+     "prompt": "Le professeur ne voulait pas venir en classe aujourd’hui.",
+     "reference": "Faux, le professeur voulait venir en classe.",
+     "cues": "Imparfait: il voulait."
+    },
+    {
+     "prompt": "Dans les années quatre-vingt, on pouvait fumer dans les restaurants à Austin.",
+     "reference": "Vrai, on pouvait fumer dans les restaurants.",
+     "cues": "Imparfait: on pouvait."
+    },
+    {
+     "prompt": "Les étudiants ont dû parler italien en classe hier.",
+     "reference": "Faux, ils n’ont pas dû parler italien; ils ont dû parler français.",
+     "cues": "Passé composé: ils ont dû."
+    }
+   ]
+  },
+  {
+   "id": "tb24",
+   "exercise": "Exercice 24",
+   "page": 223,
+   "kind": "reading",
+   "grading": "choice",
+   "quote": "Exercice 24. Pourquoi? Avec votre partenaire, faites correspondre les phrases à gauche aux phrases à droite.",
+   "title": "Pourquoi?",
+   "instructions": "Exercice 24 (textbook p. 223): match each sentence about Helen with its reason.",
+   "items": [
+    {
+     "prompt": "Helen ne peut pas aller en classe.",
+     "choices": [
+      "Elle est très malade.",
+      "Elle n’a pas d’argent.",
+      "Elle a acheté un nouvel ordinateur.",
+      "Elle passe des heures à surfer le web.",
+      "Elle aime s’amuser sur la sixième rue."
+     ],
+     "answers": [
+      "Elle est très malade."
+     ]
+    },
+    {
+     "prompt": "Helen veut acheter un nouvel ordinateur.",
+     "choices": [
+      "Elle est très malade.",
+      "Elle n’a pas d’argent.",
+      "Elle a acheté un nouvel ordinateur.",
+      "Elle passe des heures à surfer le web.",
+      "Elle aime s’amuser sur la sixième rue."
+     ],
+     "answers": [
+      "Elle passe des heures à surfer le web."
+     ]
+    },
+    {
+     "prompt": "Helen veut sortir samedi soir.",
+     "choices": [
+      "Elle est très malade.",
+      "Elle n’a pas d’argent.",
+      "Elle a acheté un nouvel ordinateur.",
+      "Elle passe des heures à surfer le web.",
+      "Elle aime s’amuser sur la sixième rue."
+     ],
+     "answers": [
+      "Elle aime s’amuser sur la sixième rue."
+     ]
+    },
+    {
+     "prompt": "Helen ne peut pas aller en vacances.",
+     "choices": [
+      "Elle est très malade.",
+      "Elle n’a pas d’argent.",
+      "Elle a acheté un nouvel ordinateur.",
+      "Elle passe des heures à surfer le web.",
+      "Elle aime s’amuser sur la sixième rue."
+     ],
+     "answers": [
+      "Elle n’a pas d’argent."
+     ]
+    },
+    {
+     "prompt": "Helen doit beaucoup d’argent à VISA.",
+     "choices": [
+      "Elle est très malade.",
+      "Elle n’a pas d’argent.",
+      "Elle a acheté un nouvel ordinateur.",
+      "Elle passe des heures à surfer le web.",
+      "Elle aime s’amuser sur la sixième rue."
+     ],
+     "answers": [
+      "Elle a acheté un nouvel ordinateur."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb25",
+   "exercise": "Exercice 25",
+   "page": 224,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 25. Ce week-end. Complétez les phrases.",
+   "title": "Ce week-end",
+   "instructions": "Exercice 25 (textbook p. 224): complete the sentences about this weekend with an infinitive.",
+   "items": [
+    {
+     "prompt": "Ce week-end, je veux … , mais je ne peux pas.",
+     "reference": "Ce week-end, je veux aller à la plage, mais je ne peux pas.",
+     "cues": "Vouloir + infinitive."
+    },
+    {
+     "prompt": "Ce week-end, je dois … , mais je ne veux pas.",
+     "reference": "Ce week-end, je dois faire le ménage, mais je ne veux pas.",
+     "cues": "Devoir + infinitive."
+    },
+    {
+     "prompt": "Ce week-end, je peux … , mais je ne dois pas.",
+     "reference": "Ce week-end, je peux sortir tous les soirs, mais je ne dois pas.",
+     "cues": "Pouvoir + infinitive."
+    }
+   ]
+  },
+  {
+   "id": "tb26",
+   "exercise": "Exercice 26",
+   "page": 224,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 26. Vive internet ! En groupe, faites une liste des activités que vous pouvez faire et que vous ne pouvez pas faire sur internet.",
+   "title": "Vive internet !",
+   "instructions": "Exercice 26 (textbook p. 224), adapted for one learner: in class a group lists what one can and cannot do online. Here use the textbook's list (télécharger la musique illégalement, écouter de la musique, acheter des livres, payer les factures, faire les devoirs, acheter une voiture, regarder du sport, trouver l’amour, organiser un voyage, avoir un virus, partager son mot de passe …) to complete each sentence, then say what you like doing online. Modèle: On peut commander (order) une pizza…",
+   "items": [
+    {
+     "prompt": "On peut …",
+     "reference": "On peut acheter des livres et organiser un voyage sur internet.",
+     "cues": "Pouvoir + infinitive."
+    },
+    {
+     "prompt": "On ne peut pas …",
+     "reference": "On ne peut pas trouver l’amour sur internet!",
+     "cues": "Ne … pas around peut."
+    },
+    {
+     "prompt": "On doit …",
+     "reference": "On doit avoir un mot de passe difficile.",
+     "cues": "Devoir + infinitive."
+    },
+    {
+     "prompt": "On ne doit pas …",
+     "reference": "On ne doit pas partager son mot de passe ni télécharger la musique illégalement.",
+     "cues": "Ne … pas around doit."
+    },
+    {
+     "prompt": "Qu’est-ce que vous aimez faire sur internet?",
+     "reference": "J’aime écouter de la musique et regarder des films sur internet.",
+     "cues": "J’aime + infinitive."
+    }
+   ]
+  },
+  {
+   "id": "tb29",
+   "exercise": "Exercice 29",
+   "page": 225,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 29. Une conversation téléphonique. Avec un partenaire, imaginez et écrivez une conversation téléphonique",
+   "title": "Une conversation téléphonique",
+   "instructions": "Exercice 29 (textbook p. 225), adapted for one learner: in class you write a phone conversation with a partner. Here write both parts yourself, with the vocabulary and expressions of the chapter (allô, c’est de la part de qui?, je peux parler à …?, vouloir/pouvoir/devoir, a film or a TV programme).",
+   "items": [
+    {
+     "prompt": "Write a phone conversation of about ten lines: you call a friend to invite him or her to the cinema.",
+     "reference": "— Allô? — Allô, bonjour, je peux parler à Julie, s’il vous plaît? — C’est de la part de qui? — C’est Marc. — Ne quittez pas… — Salut Marc! — Salut Julie! Tu veux aller au cinéma ce soir? Il y a un film d’horreur que je veux voir. — Je ne peux pas ce soir, je dois étudier. Demain? — D’accord, demain à huit heures. — Super! A demain! — Au revoir!",
+     "cues": "Allô; c’est de la part de qui?; ne quittez pas; tu veux …?; je ne peux pas, je dois …"
+    }
+   ]
+  },
+  {
+   "id": "tb30",
+   "exercise": "Exercice 30",
+   "page": 226,
+   "kind": "reading",
+   "grading": "self",
+   "quote": "Exercice 30. Tex au cinéma. A. Remettez les phrases suivantes dans l’ordre chronologique.",
+   "title": "Tex au cinéma",
+   "instructions": "Exercice 30 (textbook p. 226), adapted for one learner: A. put the sentences in chronological order. B. In class you compare with a partner; here compare with the model answer. C. Then take out the sentences in the imparfait: is the order the same?",
+   "items": [
+    {
+     "prompt": "a. Ils ont vu le film.\nb. Ils sont entrés dans la salle.\nc. Ils sont allés au cinéma.\nd. Pour son anniversaire, sa mère lui a offert une place de cinéma.\ne. Ils ont regardé les bandes-annonces.\nf. Ils ont acheté du pop-corn et du coca.\ng. Tex a adoré!\nh. Il y avait beaucoup de gens.\ni. C’était super!\nj. Tex était heureux!\nk. Quand il avait 7 ans, Tex rêvait d’aller au cinéma.",
+     "reference": "k, d, c, h, f, b, e, a, g, i, j: Quand il avait 7 ans, Tex rêvait d’aller au cinéma. Pour son anniversaire, sa mère lui a offert une place de cinéma. Ils sont allés au cinéma. Il y avait beaucoup de gens. Ils ont acheté du pop-corn et du coca. Ils sont entrés dans la salle. Ils ont regardé les bandes-annonces. Ils ont vu le film. Tex a adoré! C’était super! Tex était heureux! (The sentences in the imparfait can move.)",
+     "cues": "Start with his dream at 7; the trailers come before the film."
+    },
+    {
+     "prompt": "C. Without the sentences in the imparfait, what is the order of the events?",
+     "reference": "d, c, f, b, e, a, g: the events in the passé composé keep their order; the imparfait sentences (k, h, i, j) give the background and feelings and can move.",
+     "cues": "Passé composé = the events, in order; imparfait = the scene."
+    }
+   ]
+  },
+  {
+   "id": "tb32",
+   "exercise": "Exercice 32",
+   "page": 228,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 32. Cadavre exquis. A. Avec un partenaire, décidez si vous voulez être partenaire A ou B.",
+   "title": "Cadavre exquis",
+   "instructions": "Exercice 32 (textbook p. 228), adapted for one learner: in class partner A writes the events of the professor's last weekend in the passé composé and partner B the background in the imparfait, then you combine them into a story. Here write both parts and the story yourself.",
+   "items": [
+    {
+     "prompt": "A. Write 5 sentences in the passé composé: the main events of the professor's last weekend (foreground).",
+     "reference": "Il est allé au marché. Il a acheté des fleurs. Il a dîné avec des amis. Il a vu un film. Il est rentré tard.",
+     "cues": "Passé composé: what happened."
+    },
+    {
+     "prompt": "B. Write 5 sentences in the imparfait: the weather, the place, the feelings (background).",
+     "reference": "Il faisait beau. C’était samedi. Le marché était plein de gens. Il était content. Les amis avaient faim.",
+     "cues": "Imparfait: the scene."
+    },
+    {
+     "prompt": "C. Combine them into a coherent story.",
+     "reference": "C’était samedi et il faisait beau. Le professeur est allé au marché, qui était plein de gens. Il était content et il a acheté des fleurs. Le soir, il a dîné avec des amis qui avaient faim. Ensuite, ils ont vu un film et il est rentré tard.",
+     "cues": "Alternate background (imparfait) and events (passé composé)."
+    }
+   ]
+  }
+ ]
 }

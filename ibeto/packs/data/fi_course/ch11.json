@@ -562,5 +562,1290 @@
     "cues": "In the answer, the letters in [brackets] are deleted (not pronounced). Did you delete the same ones?"
    }
   ]
- }
+ },
+ "activities": [
+  {
+   "id": "tb01",
+   "exercise": "Exercice 1",
+   "page": 257,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 1. Vrai ou faux? Discutez les phrases suivantes avec un(e) partenaire.",
+   "title": "Vrai ou faux?",
+   "instructions": "Exercice 1 (textbook p. 257), adapted for one learner: in class you discuss with a partner. Here say whether each sentence is true for you (vrai: repeat it; faux: say it in the negative or correct it).",
+   "items": [
+    {
+     "prompt": "J’ai raté mon premier examen de français.",
+     "reference": "Faux, je n’ai pas raté mon premier examen de français.",
+     "cues": "Rater = to fail."
+    },
+    {
+     "prompt": "Je suis nul / nulle en maths.",
+     "reference": "Faux, je suis assez bon (bonne) en maths.",
+     "cues": "Être nul / bon en …"
+    },
+    {
+     "prompt": "J’ai un cours d’histoire ce semestre.",
+     "reference": "Vrai, j’ai un cours d’histoire ce semestre.",
+     "cues": "Negative: je n’ai pas de cours d’histoire."
+    },
+    {
+     "prompt": "Mon emploi du temps est très chargé.",
+     "reference": "Vrai, mon emploi du temps est très chargé."
+    },
+    {
+     "prompt": "Je réussis toujours bien quand je fais un effort.",
+     "reference": "Vrai, je réussis toujours bien quand je fais un effort.",
+     "cues": "Réussir: je réussis."
+    },
+    {
+     "prompt": "Quand j’ai un bon bulletin de notes, mes parents sont heureux.",
+     "reference": "Vrai, quand j’ai un bon bulletin de notes, mes parents sont heureux."
+    },
+    {
+     "prompt": "Je suis bon / bonne en dessin.",
+     "reference": "Faux, je suis nul (nulle) en dessin."
+    },
+    {
+     "prompt": "Je vais recevoir mon diplôme cette année.",
+     "reference": "Faux, je ne vais pas recevoir mon diplôme cette année.",
+     "cues": "Ne … pas around vais."
+    }
+   ]
+  },
+  {
+   "id": "tb02",
+   "exercise": "Exercice 2",
+   "page": 257,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 2. Tes études 1. Est-que tu as toujours la moyenne à tes examens?",
+   "title": "Tes études",
+   "instructions": "Exercice 2 (textbook p. 257): answer each question about your studies with a full sentence (yours may be the other answer).",
+   "items": [
+    {
+     "prompt": "Est-ce que tu as toujours la moyenne à tes examens?",
+     "reference": "Oui, j’ai toujours la moyenne à mes examens.",
+     "cues": "Avoir la moyenne = to get a passing grade."
+    },
+    {
+     "prompt": "Est-ce que tu veux étudier à l’étranger?",
+     "reference": "Oui, je veux étudier à l’étranger, en France.",
+     "cues": "Vouloir: je veux."
+    },
+    {
+     "prompt": "Est-ce que tu sèches souvent tes cours?",
+     "reference": "Non, je ne sèche jamais mes cours.",
+     "cues": "Sécher un cours = to skip a class."
+    },
+    {
+     "prompt": "Est-ce que tu as souvent des exposés oraux à faire?",
+     "reference": "Oui, j’ai souvent des exposés oraux à faire."
+    },
+    {
+     "prompt": "Est-ce que tu te décourages facilement?",
+     "reference": "Non, je ne me décourage pas facilement.",
+     "cues": "Ne before the pronoun: je ne me décourage pas."
+    },
+    {
+     "prompt": "Est-ce que tu fais tes devoirs à la bibliothèque?",
+     "reference": "Non, je fais mes devoirs chez moi."
+    },
+    {
+     "prompt": "Est-ce que tu passes beaucoup d’examens?",
+     "reference": "Oui, je passe beaucoup d’examens.",
+     "cues": "Passer un examen = to take an exam."
+    },
+    {
+     "prompt": "Est-ce que tu aimes les cours magistraux?",
+     "reference": "Non, je préfère les petites classes.",
+     "cues": "Un cours magistral = a lecture course."
+    }
+   ]
+  },
+  {
+   "id": "tb04",
+   "exercise": "Exercice 4",
+   "page": 259,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 4. Qu’est-ce que tu étudies? A. Discutez avec votre partenaire et complétez la phrase.",
+   "title": "Qu’est-ce que tu étudies?",
+   "instructions": "Exercice 4 (textbook p. 259), adapted for one learner: A. say what you study, with the article (J’étudie le/la/les …): philosophie, français, espagnol, littérature, biologie, sociologie, maths, linguistique, psychologie, droit, comptabilité, informatique, sciences politiques, physique. B. In class you compare with a partner; here answer the questions yourself.",
+   "items": [
+    {
+     "prompt": "A. J’étudie …",
+     "reference": "J’étudie le français, les maths et l’informatique.",
+     "cues": "le droit, la psychologie, l’informatique, les sciences politiques"
+    },
+    {
+     "prompt": "B. Quelle(s) matière(s) est-ce que tu aimes? Pourquoi?",
+     "reference": "J’aime la psychologie parce que c’est intéressant.",
+     "cues": "J’aime + article + matière."
+    },
+    {
+     "prompt": "B. Quelle(s) matière(s) est-ce que tu détestes? Pourquoi?",
+     "reference": "Je déteste la comptabilité parce que c’est ennuyeux.",
+     "cues": "Je déteste …"
+    }
+   ]
+  },
+  {
+   "id": "tb05",
+   "exercise": "Exercice 5",
+   "page": 260,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 5. Votre emploi du temps. A. Remplissez votre emploi du temps pour cette semaine.",
+   "title": "Votre emploi du temps",
+   "instructions": "Exercice 5 (textbook p. 260), adapted for one learner: A. think of your timetable this week (classes, study and work hours, sport, clubs …). B. In class you answer with a partner; here answer the questions yourself. C. Write a paragraph.",
+   "items": [
+    {
+     "prompt": "Quelle est ta journée la plus chargée / la moins chargée?",
+     "reference": "Ma journée la plus chargée, c’est le mardi; la moins chargée, c’est le vendredi.",
+     "cues": "Le/la plus chargé(e)."
+    },
+    {
+     "prompt": "Est-ce qu’il y a un jour que tu préfères? Pourquoi?",
+     "reference": "Je préfère le vendredi parce que je n’ai qu’un cours.",
+     "cues": "Ne … que = only."
+    },
+    {
+     "prompt": "C. Write 8 sentences: what do you do on your busiest and least busy days?",
+     "reference": "Le mardi, j’ai trois cours le matin. Ensuite, je travaille à la bibliothèque de deux heures à six heures. Le soir, j’étudie. Le vendredi, je n’ai qu’un cours à dix heures. L’après-midi, je fais du sport. Le soir, je sors avec mes amis. …",
+     "cues": "Le mardi (every Tuesday), à … heures, ensuite, le soir."
+    }
+   ]
+  },
+  {
+   "id": "nc-education",
+   "culture": "NOTE CULTURELLE L’éducation en",
+   "page": 261,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE L’éducation en France En France, l’éducation est obligatoire jusqu’à 16 ans.",
+   "title": "Note culturelle: L’éducation en France",
+   "reading": [
+    "En France, l’éducation est obligatoire jusqu’à 16 ans. Il y a d’abord l’école primaire (6-10 ans), puis le collège (11-14 ans) et enfin le lycée (15-17 ans). A la fin du lycée, on passe l’examen final du Baccalauréat (le bac). On choisit sa préférence pour le bac pendant le lycée : les sciences (S), la littérature et les langues (L) ou l’économie et les sciences sociales (ES). Avec le bac, on peut aller à l’université.",
+    "A l’université, on obtient une Licence (3 ans après le bac), un Master (5 ans) et un Doctorat (8 ans ou plus).",
+    "Si on est bon élève au lycée, on peut passer des concours pour entrer dans une Grande Ecole. Les Grandes Ecoles sont des institutions spécialisées et élitistes. Les plus importantes sont Polytechniques (X), Sciences-Politiques (Sciences-Po) et Ecole Normale Supérieure (l’ENS)."
+   ],
+   "errata": [
+    [
+     "Polytechniques (X)",
+     "Polytechnique (X)"
+    ]
+   ],
+   "instructions": "Read the culture note (textbook p. 261), then answer.",
+   "items": [
+    {
+     "prompt": "En France, l’éducation est obligatoire jusqu’à…",
+     "choices": [
+      "16 ans",
+      "18 ans",
+      "14 ans"
+     ],
+     "answers": [
+      "16 ans"
+     ]
+    },
+    {
+     "prompt": "Après l’école primaire, on va…",
+     "choices": [
+      "au collège",
+      "au lycée",
+      "à l’université"
+     ],
+     "answers": [
+      "au collège"
+     ]
+    },
+    {
+     "prompt": "Une Licence, c’est combien d’années après le bac?",
+     "choices": [
+      "3 ans",
+      "5 ans",
+      "8 ans"
+     ],
+     "answers": [
+      "3 ans"
+     ]
+    },
+    {
+     "prompt": "Pour entrer dans une Grande Ecole, on passe…",
+     "choices": [
+      "des concours",
+      "le brevet",
+      "une Licence"
+     ],
+     "answers": [
+      "des concours"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb06",
+   "exercise": "Exercice 6",
+   "page": 261,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 6. Lycéen modèle, moyen, ou nul? Décidez si les phrases ci-dessous sont vraies ou fausses pour vous et votre partenaire.",
+   "title": "Lycéen modèle, moyen, ou nul?",
+   "instructions": "Exercice 6 (textbook p. 261), adapted for one learner: in class you answer for yourself and your partner. Here say whether each sentence about your habits in high school is true for you (vrai: repeat it; faux: correct it), then decide what kind of student you were.",
+   "items": [
+    {
+     "prompt": "Je rêvais toujours pendant mes cours.",
+     "reference": "Faux, je ne rêvais pas toujours pendant mes cours.",
+     "cues": "Imparfait: habits."
+    },
+    {
+     "prompt": "Je n’ai jamais séché de cours.",
+     "reference": "Faux, j’ai quelquefois séché des cours.",
+     "cues": "Affirmative: des cours."
+    },
+    {
+     "prompt": "Je faisais mes devoirs tous les jours.",
+     "reference": "Vrai, je faisais mes devoirs tous les jours."
+    },
+    {
+     "prompt": "Je réussissais toujours mes examens.",
+     "reference": "Vrai, je réussissais toujours mes examens.",
+     "cues": "Réussir: je réussissais."
+    },
+    {
+     "prompt": "J’allais en cours de temps en temps.",
+     "reference": "Faux, j’allais en cours tous les jours."
+    },
+    {
+     "prompt": "Est-ce que vous étiez un(e) élève modèle, moyen(ne), ou nul(le)? Expliquez.",
+     "reference": "J’étais un élève modèle parce que je faisais mes devoirs tous les jours et je réussissais mes examens.",
+     "cues": "J’étais …, parce que …"
+    }
+   ]
+  },
+  {
+   "id": "tb07",
+   "exercise": "Exercice 7",
+   "page": 261,
+   "kind": "reading",
+   "grading": "exact",
+   "quote": "Exercice 7. Le système éducatif français A. D’après ces informations, avec un partenaire, trouvez les écoles ou diplômes",
+   "title": "Le système éducatif français",
+   "instructions": "Exercice 7 (textbook p. 261, continued on p. 262): find the school or diploma that matches each description. The textbook's chart is a picture; iBeto transcribes it: « l’école (CP, CE1, CE2, CM1, CM2; de 6 à 10 ans) → le collège (6ème, 5ème, 4ème, 3ème; examen: le brevet) → le lycée (2nde, 1ère, Terminale; le bac) → l’université: la Licence (bac + 3), le Master (bac + 5), le Doctorat (bac + 8); ou les classes préparatoires (bac + 1, + 2) → le concours → les Grandes Ecoles ». B. In class you discuss with a partner; here write one difference yourself.",
+   "items": [
+    {
+     "prompt": "On va dans cette école pour préparer le bac:",
+     "answers": [
+      "le lycée",
+      "lycée",
+      "au lycée"
+     ]
+    },
+    {
+     "prompt": "On quitte cette école avec le brevet:",
+     "answers": [
+      "le collège",
+      "collège"
+     ]
+    },
+    {
+     "prompt": "On entre dans cette école au CP:",
+     "answers": [
+      "l’école primaire",
+      "l’école",
+      "école primaire",
+      "école"
+     ]
+    },
+    {
+     "prompt": "C’est un diplôme de formation générale qu’on obtient à l’université après le bac en 3 ans:",
+     "answers": [
+      "la licence",
+      "licence",
+      "une licence"
+     ]
+    },
+    {
+     "prompt": "C’est une formation de 2 ans qu’on prépare au lycée pour le concours d’entrée aux grandes écoles:",
+     "answers": [
+      "les classes préparatoires",
+      "classes préparatoires",
+      "les classes prépas",
+      "la prépa"
+     ]
+    },
+    {
+     "prompt": "C’est une formation de 8 ans pour devenir docteur des universités:",
+     "answers": [
+      "le doctorat",
+      "doctorat",
+      "un doctorat"
+     ]
+    },
+    {
+     "prompt": "C’est un diplôme de 2 ans qu’on prépare après la licence:",
+     "answers": [
+      "le master",
+      "master",
+      "un master"
+     ]
+    },
+    {
+     "prompt": "Ce sont des écoles d’élites où on étudie les sciences de l’ingénieur et le commerce:",
+     "answers": [
+      "les grandes écoles",
+      "grandes écoles",
+      "les Grandes Ecoles"
+     ]
+    },
+    {
+     "prompt": "B. Write a difference between the French and the American education systems.",
+     "reference": "En France, il y a un examen à la fin du lycée, le bac. Aux Etats-Unis, il n’y a pas d’examen national à la fin de « High School ».",
+     "cues": "Modèle: En France, le doctorat dure 3 ans. Aux Etats-Unis, le “PhD” dure 5 ans.",
+     "grading": "self"
+    }
+   ]
+  },
+  {
+   "id": "nc-bac",
+   "culture": "NOTE CULTURELLE Le bac",
+   "page": 263,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE Le bac Le bac est un examen national, inventé par Napoléon I en 1808",
+   "title": "Note culturelle: Le bac",
+   "reading": "Le bac est un examen national, inventé par Napoléon I en 1808, que tous les lycéens français doivent réussir pour pouvoir aller à l’université. Contrairement au SAT ou ACT, il y a plusieurs types de bac. Les lycéens français se spécialisent au lycée, et ils passent le bac qui détermine leurs futurs études. Les questions sur le bac ne sont pas non plus des questions à choix multiples. Par contre, les étudiants écrivent plusieurs dissertations et passent aussi des examens oraux. Plus difficile et plus spécialisé que le ACT et le SAT, réussir son bac est une étape importante dans la vie française.",
+   "errata": [
+    [
+     "leurs futurs études",
+     "leurs futures études"
+    ],
+    [
+     "que le ACT",
+     "que l’ACT"
+    ]
+   ],
+   "instructions": "Read the culture note (textbook p. 263), then answer.",
+   "items": [
+    {
+     "prompt": "Qui a inventé le bac?",
+     "choices": [
+      "Napoléon I, en 1808",
+      "Louis XIV, en 1680",
+      "Charles de Gaulle, en 1958"
+     ],
+     "answers": [
+      "Napoléon I, en 1808"
+     ]
+    },
+    {
+     "prompt": "Pourquoi faut-il réussir le bac?",
+     "choices": [
+      "pour pouvoir aller à l’université",
+      "pour entrer au lycée",
+      "pour avoir le brevet"
+     ],
+     "answers": [
+      "pour pouvoir aller à l’université"
+     ]
+    },
+    {
+     "prompt": "Les questions du bac sont…",
+     "choices": [
+      "des dissertations et des examens oraux",
+      "des questions à choix multiples",
+      "seulement des examens oraux"
+     ],
+     "answers": [
+      "des dissertations et des examens oraux"
+     ]
+    },
+    {
+     "prompt": "Comparé au SAT, le bac est…",
+     "choices": [
+      "plus difficile et plus spécialisé",
+      "plus facile",
+      "identique"
+     ],
+     "answers": [
+      "plus difficile et plus spécialisé"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb09",
+   "exercise": "Exercice 9",
+   "page": 263,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 9. Qu’est-ce que vous savez? Posez les questions suivantes à un/une partenaire.",
+   "title": "Qu’est-ce que vous savez?",
+   "instructions": "Exercice 9 (textbook p. 263), adapted for one learner: each question is asked to you: answer « Oui, je le sais » or « Non, je ne le sais pas », and if you know, give the answer.",
+   "items": [
+    {
+     "prompt": "Est-ce que tu sais si le Texas est plus grand que la France?",
+     "reference": "Oui, je le sais: le Texas est plus grand que la France métropolitaine.",
+     "cues": "Texas: about 696,000 km²; metropolitan France: about 552,000 km²."
+    },
+    {
+     "prompt": "Est-ce que tu sais comment s’appelle le président français?",
+     "reference": "Oui, je le sais: il s’appelle Emmanuel Macron (président depuis 2017).",
+     "cues": "Je le sais / je ne le sais pas."
+    },
+    {
+     "prompt": "Est-ce que tu sais combien d’habitants il y a à Austin?",
+     "reference": "Oui, je le sais: il y a presque un million d’habitants à Austin.",
+     "cues": "Un million de …"
+    },
+    {
+     "prompt": "Est-ce que tu sais d’où vient le professeur de français?",
+     "reference": "Non, je ne le sais pas.",
+     "cues": "Your own teacher."
+    },
+    {
+     "prompt": "Est-ce que tu sais (connais) la date de l’examen final?",
+     "reference": "Oui, je la connais: c’est le 12 mai.",
+     "cues": "Connaître + noun: je la connais."
+    },
+    {
+     "prompt": "Est-ce que tu sais former l’imparfait du verbe “être”?",
+     "reference": "Oui, je le sais: j’étais, tu étais, il était, nous étions, vous étiez, ils étaient.",
+     "cues": "Savoir + infinitive = to know how to."
+    }
+   ]
+  },
+  {
+   "id": "tb10",
+   "exercise": "Exercice 10",
+   "page": 263,
+   "kind": "reading",
+   "grading": "self",
+   "quote": "Exercice 10. Vous le saviez? Répondez aux questions avec “Oui, je le savais” ou “Non, je ne le savais pas.”",
+   "title": "Vous le saviez?",
+   "instructions": "Exercice 10 (textbook p. 263): answer each question with « Oui, je le savais » or « Non, je ne le savais pas ». All five facts are true; then ask a question of your own.",
+   "items": [
+    {
+     "prompt": "Est-ce que tu savais que ce sont des Français, les frères Lumière, qui ont inventé le cinéma?",
+     "reference": "Oui, je le savais. (C’est vrai: Auguste et Louis Lumière, à Lyon, en 1895.)",
+     "cues": "Savoir in the imparfait: je le savais."
+    },
+    {
+     "prompt": "Est-ce que tu savais que c’est un Français, Cavelier de la Salle, qui a découvert la Louisiane?",
+     "reference": "Non, je ne le savais pas. (C’est vrai: il a appelé la région Louisiane en l’honneur de Louis XIV, en 1682.)"
+    },
+    {
+     "prompt": "Est-ce que tu savais que c’est un Français, Frédéric-Auguste Bartholdi, qui a sculpté la Statue de la Liberté?",
+     "reference": "Oui, je le savais. (C’est vrai: c’est un cadeau de la France aux Etats-Unis, en 1886.)"
+    },
+    {
+     "prompt": "Est-ce que tu savais que certains lycéens français ont 35 heures de cours par semaine?",
+     "reference": "Non, je ne le savais pas."
+    },
+    {
+     "prompt": "Est-ce que tu savais que certains étudiants français ont 6 mois de vacances par an?",
+     "reference": "Non, je ne le savais pas."
+    },
+    {
+     "prompt": "A votre tour! Est-ce que tu savais que …?",
+     "reference": "Est-ce que tu savais que c’est un Français, Louis Braille, qui a inventé l’alphabet pour les aveugles?",
+     "cues": "Est-ce que tu savais que + a fact."
+    }
+   ]
+  },
+  {
+   "id": "tb13",
+   "exercise": "Exercice 13",
+   "page": 264,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 13. Qu’est-ce que vous connaissez? A. Complétez les phrases suivantes.",
+   "title": "Qu’est-ce que vous connaissez?",
+   "instructions": "Exercice 13 (textbook p. 264), adapted for one learner: A. complete what you know and don’t know with connaître. B. In class you compare with a partner; here answer a partner’s sentences. Modèle: Je connais Victor Hugo. → Moi aussi, je connais Victor Hugo / Pas moi, mais je connais Emile Zola.",
+   "items": [
+    {
+     "prompt": "Je connais … (les peintres impressionnistes)",
+     "reference": "Je connais Monet et Renoir.",
+     "cues": "Connaître: je connais."
+    },
+    {
+     "prompt": "Je connais … (la littérature française)",
+     "reference": "Je connais Victor Hugo et Albert Camus."
+    },
+    {
+     "prompt": "Je connais personnellement … (un Français célèbre)",
+     "reference": "Je ne connais personnellement aucun Français célèbre!"
+    },
+    {
+     "prompt": "Je connais … (un site français)",
+     "reference": "Je connais le site de Français interactif."
+    },
+    {
+     "prompt": "Je ne connais pas … (une ville française)",
+     "reference": "Je ne connais pas Marseille."
+    },
+    {
+     "prompt": "Je ne connais pas … (un fleuve français)",
+     "reference": "Je ne connais pas la Loire."
+    },
+    {
+     "prompt": "Je ne connais pas … (un site touristique)",
+     "reference": "Je ne connais pas le Mont-Saint-Michel."
+    },
+    {
+     "prompt": "B. Your partner says: « Je ne connais pas Victor Hugo. » You know him.",
+     "reference": "Moi si, je connais Victor Hugo.",
+     "cues": "Negative sentence → moi non plus / moi si."
+    }
+   ]
+  },
+  {
+   "id": "tb15",
+   "exercise": "Exercice 15",
+   "page": 266,
+   "kind": "grammar",
+   "skill": "practice",
+   "grading": "exact",
+   "quote": "Exercice 15. Grammaire interactive. Le bulletin de notes d’Alexandre. A. Alexandre, le neveu de Franck, est un lycéen en seconde.",
+   "title": "Grammaire interactive: Le bulletin de notes d’Alexandre",
+   "instructions": "Exercice 15 (textbook p. 266, continued on p. 267): A. read Alexandre’s report card and answer. The report card is a picture; iBeto transcribes it (marks out of 20, then the class average; two typos on the card are corrected): Français 12 (8,9): Assez bons résultats. Elève curieux et motivé qui s’intéresse beaucoup à la littérature. Mathématiques 5,13 (10,27): Les résultats sont très mauvais. Il ne faut pas se décourager! Anglais LV1 18 (10,5): Excellent élève. Très bonne participation en cours. Continuez ainsi! Allemand LV2 14,33 (9,3): Bon trimestre dans l’ensemble. Mais Alexandre a raté le dernier contrôle. Espagnol LV3 16,5 (11,5): Très bon élève. Alexandre a fait un excellent exposé oral. Histoire-géographie 10,5 (9,7): Ensemble moyen. Alexandre n’apprend pas toujours ses leçons et ne fait pas souvent ses devoirs! Sciences de la vie et de la terre 6,5 (10,3): Les résultats sont très insuffisants! Il est essentiel qu’Alexandre fasse des efforts s’il ne veut pas redoubler! Sciences physiques 1,25 (9,8): Les notes sont CATASTROPHIQUES! Alexandre doit faire ses T.P. au labo et il faut qu’il sache ses formules de chimie! Sciences économiques et sociales 11 (8,4): Assez bon élève. Alexandre a fait des progrès. Il rend souvent de très bonnes copies, mais il ne réussit pas toujours ses examens. Education physique et sportive ABS (12,5): Alexandre est toujours absent! Il est nécessaire qu’Alexandre comprenne que le sport est obligatoire! B. Link the sentences and answer the questions about the subjunctive.",
+   "items": [
+    {
+     "prompt": "A1. Quel type d’élève est Alexandre? Expliquez.",
+     "reference": "C’est un élève littéraire: il est excellent en langues (anglais 18, espagnol 16,5) et bon en français, mais il est très faible en sciences (sciences physiques 1,25, maths 5,13).",
+     "cues": "Il est bon / nul en …",
+     "grading": "self"
+    },
+    {
+     "prompt": "A2. Quels conseils est-ce que vous pouvez donner à Alexandre?",
+     "reference": "Il vaut mieux savoir ses formules de chimie. Il faut aller en cours d’éducation physique. Il est important d’apprendre ses leçons d’histoire.",
+     "cues": "Modèle: Il vaut mieux savoir ses formules de chimie.",
+     "grading": "self"
+    },
+    {
+     "prompt": "A3. Quel type de bac est fait pour Alexandre? Expliquez.",
+     "reference": "Le bac L (littérature et langues), parce qu’il est très bon en langues et en français.",
+     "cues": "S, L ou ES (see the culture note).",
+     "grading": "self"
+    },
+    {
+     "prompt": "B. Il est essentiel qu’il fasse = ?",
+     "choices": [
+      "Il est essentiel de faire",
+      "Il faut savoir",
+      "Il est nécessaire de comprendre"
+     ],
+     "answers": [
+      "Il est essentiel de faire"
+     ]
+    },
+    {
+     "prompt": "B. Il faut qu’il sache = ?",
+     "choices": [
+      "Il faut savoir",
+      "Il est essentiel de faire",
+      "Il est nécessaire de comprendre"
+     ],
+     "answers": [
+      "Il faut savoir"
+     ]
+    },
+    {
+     "prompt": "B. Il est nécessaire qu’il comprenne = ?",
+     "choices": [
+      "Il est nécessaire de comprendre",
+      "Il faut savoir",
+      "Il est essentiel de faire"
+     ],
+     "answers": [
+      "Il est nécessaire de comprendre"
+     ]
+    },
+    {
+     "prompt": "1. What are the present indicative il forms of savoir, comprendre and faire? How do the forms in the sentences (sache, comprenne, fasse) differ?",
+     "reference": "Il sait, il comprend, il fait. Sache, comprenne and fasse are different forms: the subjunctive.",
+     "cues": "Indicative vs subjunctive.",
+     "grading": "self"
+    },
+    {
+     "prompt": "2-3. How do the two columns differ, and what do il est essentiel, il faut, il est nécessaire express: desire, obligation, certainty or emotion?",
+     "reference": "Column A has que + a subject + a verb in the subjunctive; column B has de + an infinitive (or il faut + infinitive), with no subject. They express obligation.",
+     "cues": "Look for a subject after the expression.",
+     "grading": "self"
+    },
+    {
+     "prompt": "4. After an impersonal expression of obligation, do we use an infinitive when there is a subject or no subject? And the subjunctive?",
+     "reference": "An infinitive when there is no subject; the subjunctive when there is a subject (que + subject).",
+     "cues": "Il faut étudier / il faut qu’il étudie.",
+     "grading": "self"
+    }
+   ]
+  },
+  {
+   "id": "tb17",
+   "exercise": "Exercice 17",
+   "page": 267,
+   "kind": "grammar",
+   "skill": "practice",
+   "grading": "choice",
+   "quote": "Exercice 17. Logique ou illogique. A. Déterminez si les phrases suivantes sont logiques ou illogiques.",
+   "title": "Logique ou illogique",
+   "instructions": "Exercice 17 (textbook p. 267): A. is each sentence logical? B. In class you ask a partner; here answer the questions yourself, with suivre.",
+   "items": [
+    {
+     "prompt": "Pour devenir ingénieur, on suit beaucoup de cours d’art.",
+     "choices": [
+      "logique",
+      "illogique"
+     ],
+     "answers": [
+      "illogique"
+     ]
+    },
+    {
+     "prompt": "Si on est étudiant dans la Faculté de Médecine, on suit des cours de sciences.",
+     "choices": [
+      "logique",
+      "illogique"
+     ],
+     "answers": [
+      "logique"
+     ]
+    },
+    {
+     "prompt": "Si on rêve en classe, on ne suit pas la leçon.",
+     "choices": [
+      "logique",
+      "illogique"
+     ],
+     "answers": [
+      "logique"
+     ]
+    },
+    {
+     "prompt": "Pour bien suivre les actualités, on écoute les infos tous les jours.",
+     "choices": [
+      "logique",
+      "illogique"
+     ],
+     "answers": [
+      "logique"
+     ]
+    },
+    {
+     "prompt": "Si on suit trois cours, on a un emploi du temps très chargé!",
+     "choices": [
+      "logique",
+      "illogique"
+     ],
+     "answers": [
+      "illogique"
+     ]
+    },
+    {
+     "prompt": "Au lycée, on suit des cours d’histoire, d’anglais et d’architecture.",
+     "choices": [
+      "logique",
+      "illogique"
+     ],
+     "answers": [
+      "illogique"
+     ]
+    },
+    {
+     "prompt": "B. Quels cours est-ce que tu suis ce semestre?",
+     "reference": "Je suis un cours de français, un cours de maths et un cours d’histoire.",
+     "cues": "Suivre: je suis (not être!).",
+     "grading": "self"
+    },
+    {
+     "prompt": "B. Quels cours est-ce que tu as suivis au lycée?",
+     "reference": "Au lycée, j’ai suivi des cours d’anglais, de biologie et d’espagnol.",
+     "cues": "Past participle: suivi.",
+     "grading": "self"
+    }
+   ]
+  },
+  {
+   "id": "tb18",
+   "exercise": "Exercice 18",
+   "page": 268,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 18. Les différents sens du verbe vivre. A. Vrai ou faux? Indiquez si les phrases suivantes sont vraies ou fausses.",
+   "title": "Les différents sens du verbe vivre",
+   "instructions": "Exercice 18 (textbook p. 268), adapted for one learner: A. say whether each sentence is true or false. B. In class you ask a partner; here answer the questions yourself, with vivre.",
+   "items": [
+    {
+     "prompt": "Einstein a vécu au 19ème siècle.",
+     "reference": "Vrai (et aussi au 20ème siècle): il a vécu de 1879 à 1955.",
+     "cues": "Vivre: passé composé j’ai vécu."
+    },
+    {
+     "prompt": "Thomas Jefferson a vécu aux Etats-Unis et en France.",
+     "reference": "Vrai, il a vécu à Paris de 1784 à 1789."
+    },
+    {
+     "prompt": "Madonna vit à Los Angeles.",
+     "reference": "It changes: she has lived in New York, Los Angeles, London and Lisbon. Elle a vécu à Los Angeles.",
+     "cues": "Present: elle vit."
+    },
+    {
+     "prompt": "Johnny Depp et Vanessa Paradis vivent en France.",
+     "reference": "Faux aujourd’hui: ils ont vécu ensemble en France, mais ils se sont séparés en 2012.",
+     "cues": "Ils vivent / ils ont vécu."
+    },
+    {
+     "prompt": "B. Où est-ce que tu vis ce semestre?",
+     "reference": "Ce semestre, je vis dans une résidence universitaire.",
+     "cues": "Je vis."
+    },
+    {
+     "prompt": "B. Où est-ce que tu vivais à l’âge de 5 ans?",
+     "reference": "À l’âge de 5 ans, je vivais à Dallas.",
+     "cues": "Imparfait: je vivais."
+    },
+    {
+     "prompt": "B. Est-ce que tu as déjà vécu à l’étranger (abroad)?",
+     "reference": "Non, je n’ai jamais vécu à l’étranger.",
+     "cues": "Passé composé: j’ai vécu."
+    }
+   ]
+  },
+  {
+   "id": "tb20",
+   "exercise": "Exercice 20",
+   "page": 268,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 20. Votre parcours scolaire Posez les questions suivantes à votre partenaire.",
+   "title": "Votre parcours scolaire",
+   "instructions": "Exercice 20 (textbook p. 268), adapted for one learner: each question is asked to you: answer with a full sentence using il y a (ago).",
+   "items": [
+    {
+     "prompt": "Quand est-ce que tu es entré(e) à l’école primaire?",
+     "reference": "Je suis entré(e) à l’école primaire il y a quinze ans.",
+     "cues": "Il y a + time = ago."
+    },
+    {
+     "prompt": "Quand est-ce que tu t’es inscrit(e) à l’université?",
+     "reference": "Je me suis inscrit(e) à l’université il y a deux ans."
+    },
+    {
+     "prompt": "Quand est-ce que tu as commencé à apprendre le français?",
+     "reference": "J’ai commencé à apprendre le français il y a six mois."
+    },
+    {
+     "prompt": "Think of an original question with il y a, and answer it.",
+     "reference": "Quand est-ce que tu as visité la France? Je l’ai visitée il y a trois ans.",
+     "cues": "Quand est-ce que tu as …?"
+    }
+   ]
+  },
+  {
+   "id": "tb21",
+   "exercise": "Exercice 21",
+   "page": 269,
+   "kind": "reading",
+   "grading": "choice",
+   "quote": "Exercice 21. Bon ou mauvais conseil? Lisez les conseils de votre professeur.",
+   "title": "Bon ou mauvais conseil?",
+   "instructions": "Exercice 21 (textbook p. 269): read your professor’s advice. Is it good or bad advice?",
+   "items": [
+    {
+     "prompt": "Il faut que vous séchiez souvent vos cours.",
+     "choices": [
+      "bon conseil",
+      "mauvais conseil"
+     ],
+     "answers": [
+      "mauvais conseil"
+     ]
+    },
+    {
+     "prompt": "Il est nécessaire que vous dépensiez tout votre argent.",
+     "choices": [
+      "bon conseil",
+      "mauvais conseil"
+     ],
+     "answers": [
+      "mauvais conseil"
+     ]
+    },
+    {
+     "prompt": "Il vaut mieux que vous sortiez sur la sixième rue tous les soirs.",
+     "choices": [
+      "bon conseil",
+      "mauvais conseil"
+     ],
+     "answers": [
+      "mauvais conseil"
+     ]
+    },
+    {
+     "prompt": "Il faut que vous étudiiez pendant le week-end.",
+     "choices": [
+      "bon conseil",
+      "mauvais conseil"
+     ],
+     "answers": [
+      "bon conseil"
+     ]
+    },
+    {
+     "prompt": "Il est important que vous attendiez la fin des cours pour partir en vacances.",
+     "choices": [
+      "bon conseil",
+      "mauvais conseil"
+     ],
+     "answers": [
+      "bon conseil"
+     ]
+    },
+    {
+     "prompt": "Il est préférable que vous vous détendiez de temps en temps.",
+     "choices": [
+      "bon conseil",
+      "mauvais conseil"
+     ],
+     "answers": [
+      "bon conseil"
+     ]
+    },
+    {
+     "prompt": "Il est essentiel que vous finissiez vos devoirs avant de faire la fête.",
+     "choices": [
+      "bon conseil",
+      "mauvais conseil"
+     ],
+     "answers": [
+      "bon conseil"
+     ]
+    },
+    {
+     "prompt": "Il est indispensable que vous choisissiez bien vos cours le semestre prochain.",
+     "choices": [
+      "bon conseil",
+      "mauvais conseil"
+     ],
+     "answers": [
+      "bon conseil"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb22",
+   "exercise": "Exercice 22",
+   "page": 269,
+   "kind": "reading",
+   "grading": "choice",
+   "quote": "Exercice 22. Encore des conseils. Jean-Charles donne des conseils à son cousin qui vient étudier à l’Université du Texas.",
+   "title": "Encore des conseils",
+   "instructions": "Exercice 22 (textbook p. 269): identify the mood of each verb (indicatif, impératif or subjonctif); for the indicative, also the tense (passé composé, imparfait or présent). Modèle: Ne sèche pas tes cours. → impératif.",
+   "items": [
+    {
+     "prompt": "Il est nécessaire que tu suives le professeur.",
+     "choices": [
+      "indicatif: présent",
+      "indicatif: passé composé",
+      "indicatif: imparfait",
+      "impératif",
+      "subjonctif"
+     ],
+     "answers": [
+      "subjonctif"
+     ]
+    },
+    {
+     "prompt": "Il ne faut pas que tu fumes en classe.",
+     "choices": [
+      "indicatif: présent",
+      "indicatif: passé composé",
+      "indicatif: imparfait",
+      "impératif",
+      "subjonctif"
+     ],
+     "answers": [
+      "subjonctif"
+     ]
+    },
+    {
+     "prompt": "Tu as réglé les frais d’inscription?",
+     "choices": [
+      "indicatif: présent",
+      "indicatif: passé composé",
+      "indicatif: imparfait",
+      "impératif",
+      "subjonctif"
+     ],
+     "answers": [
+      "indicatif: passé composé"
+     ]
+    },
+    {
+     "prompt": "Tu avais toujours la moyenne au lycée, n’est-ce pas?",
+     "choices": [
+      "indicatif: présent",
+      "indicatif: passé composé",
+      "indicatif: imparfait",
+      "impératif",
+      "subjonctif"
+     ],
+     "answers": [
+      "indicatif: imparfait"
+     ]
+    },
+    {
+     "prompt": "Ne te décourage pas!",
+     "choices": [
+      "indicatif: présent",
+      "indicatif: passé composé",
+      "indicatif: imparfait",
+      "impératif",
+      "subjonctif"
+     ],
+     "answers": [
+      "impératif"
+     ]
+    },
+    {
+     "prompt": "Il est indispensable que tu étudies tous les jours.",
+     "choices": [
+      "indicatif: présent",
+      "indicatif: passé composé",
+      "indicatif: imparfait",
+      "impératif",
+      "subjonctif"
+     ],
+     "answers": [
+      "subjonctif"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb24",
+   "exercise": "Exercice 24",
+   "page": 270,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 24. Est-ce que vous connaissez votre partenaire? Qu’est-ce qu’il est nécessaire que votre partenaire fasse pour être heureux?",
+   "title": "Est-ce que vous connaissez votre partenaire?",
+   "instructions": "Exercice 24 (textbook p. 270), adapted for one learner: in class you guess what your partner needs to be happy and count the right guesses. Here think of a friend you know well: complete each sentence with an impersonal expression of obligation, affirmative or negative (il faut, il est nécessaire, il est essentiel, il n’est pas nécessaire …). Pour être heureux, …",
+   "items": [
+    {
+     "prompt": "… qu’il/elle dorme beaucoup.",
+     "reference": "Il est nécessaire qu’elle dorme beaucoup.",
+     "cues": "Dormir → qu’il dorme."
+    },
+    {
+     "prompt": "… qu’il/elle parte souvent en vacances.",
+     "reference": "Il n’est pas nécessaire qu’elle parte souvent en vacances.",
+     "cues": "Il n’est pas nécessaire que …"
+    },
+    {
+     "prompt": "… qu’il/elle sorte tous les jours.",
+     "reference": "Il faut qu’elle sorte tous les jours."
+    },
+    {
+     "prompt": "… qu’il/elle écrive des paragraphes de français.",
+     "reference": "Il n’est pas essentiel qu’elle écrive des paragraphes de français!"
+    },
+    {
+     "prompt": "… qu’il/elle lise des romans d’amour.",
+     "reference": "Il est important qu’elle lise des romans d’amour."
+    },
+    {
+     "prompt": "… qu’il/elle mette des vêtements branchés.",
+     "reference": "Il n’est pas nécessaire qu’elle mette des vêtements branchés."
+    },
+    {
+     "prompt": "… qu’il/elle connaisse beaucoup d’amis.",
+     "reference": "Il est essentiel qu’elle connaisse beaucoup d’amis."
+    },
+    {
+     "prompt": "… qu’il/elle suive un cours de sciences politiques.",
+     "reference": "Il n’est pas nécessaire qu’elle suive un cours de sciences politiques."
+    }
+   ]
+  },
+  {
+   "id": "nc-greves",
+   "culture": "NOTE CULTURELLE Les grèves",
+   "page": 272,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE Les grèves (Strikes) Les grèves font parties de la vie universitaire française.",
+   "title": "Note culturelle: Les grèves",
+   "reading": "Les grèves font parties de la vie universitaire française. Les étudiants et les profs manifestent souvent, par exemple pour les salaires compétitifs des profs ou contre les frais de scolarité qui montent. Quand il y a la grève, il n’y a plus de cours pour les étudiants, la fac est bloquée, fermée. Quelquefois, le blocage peut durer longtemps, même quelques semaines.",
+   "errata": [
+    [
+     "font parties",
+     "font partie"
+    ]
+   ],
+   "instructions": "Read the culture note (textbook p. 272), then answer.",
+   "items": [
+    {
+     "prompt": "Pourquoi les étudiants et les profs manifestent-ils?",
+     "choices": [
+      "pour les salaires des profs ou contre les frais de scolarité qui montent",
+      "pour avoir plus d’examens",
+      "contre les vacances"
+     ],
+     "answers": [
+      "pour les salaires des profs ou contre les frais de scolarité qui montent"
+     ]
+    },
+    {
+     "prompt": "Quand il y a la grève…",
+     "choices": [
+      "il n’y a plus de cours, la fac est fermée",
+      "les cours continuent",
+      "les examens sont plus faciles"
+     ],
+     "answers": [
+      "il n’y a plus de cours, la fac est fermée"
+     ]
+    },
+    {
+     "prompt": "Le blocage peut durer…",
+     "choices": [
+      "même quelques semaines",
+      "une heure",
+      "toujours un jour"
+     ],
+     "answers": [
+      "même quelques semaines"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb27",
+   "exercise": "Exercice 27",
+   "page": 272,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 27. Qu’est-ce que vous en pensez? Avec un partenaire réagissez aux affirmations suivantes.",
+   "title": "Qu’est-ce que vous en pensez?",
+   "instructions": "Exercice 27 (textbook p. 272), adapted for one learner: react to each statement with C’est vrai! or C’est faux! and say it about yourself in the subjunctive. Modèle: Il faut que vous fassiez du sport pour vous détendre. C’est vrai! Il faut que je fasse du sport pour me détendre! C’est faux! Il n’est pas nécessaire que je fasse de sport pour me détendre.",
+   "items": [
+    {
+     "prompt": "Il est indispensable que vous voyiez vos amis pour vous amuser.",
+     "reference": "C’est vrai! Il est indispensable que je voie mes amis pour m’amuser.",
+     "cues": "Voir → que je voie."
+    },
+    {
+     "prompt": "Il est nécessaire que vous preniez le bus pour venir à l’université.",
+     "reference": "C’est faux! Il n’est pas nécessaire que je prenne le bus pour venir à l’université.",
+     "cues": "Prendre → que je prenne."
+    },
+    {
+     "prompt": "Il vaut mieux que vous buviez de l’alcool pour faire la fête.",
+     "reference": "C’est faux! Il n’est pas nécessaire que je boive de l’alcool pour faire la fête.",
+     "cues": "Boire → que je boive."
+    },
+    {
+     "prompt": "Il faut que vous veniez à l’université tous les jours.",
+     "reference": "C’est vrai! Il faut que je vienne à l’université tous les jours.",
+     "cues": "Venir → que je vienne."
+    },
+    {
+     "prompt": "Il est essentiel que vous croyiez en vous pour réussir.",
+     "reference": "C’est vrai! Il est essentiel que je croie en moi pour réussir.",
+     "cues": "Croire → que je croie."
+    },
+    {
+     "prompt": "Il est important que vous alliez à la bibliothèque pour étudier.",
+     "reference": "C’est faux! Il n’est pas nécessaire que j’aille à la bibliothèque pour étudier.",
+     "cues": "Aller → que j’aille."
+    },
+    {
+     "prompt": "Il est bizarre que vous deviez étudier plus à l’université qu’au lycée.",
+     "reference": "C’est faux! Il n’est pas bizarre que je doive étudier plus à l’université.",
+     "cues": "Devoir → que je doive."
+    },
+    {
+     "prompt": "Il est bizarre que vous vouliez sortir en boîte le week-end.",
+     "reference": "C’est faux! Il n’est pas bizarre que je veuille sortir en boîte le week-end.",
+     "cues": "Vouloir → que je veuille."
+    }
+   ]
+  },
+  {
+   "id": "tb28",
+   "exercise": "Exercice 28",
+   "page": 272,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 28. Vos mauvaises habitudes. A. Quels sont vos mauvaises habitudes? Ecrivez 5 phrases.",
+   "title": "Vos mauvaises habitudes",
+   "instructions": "Exercice 28 (textbook p. 272), adapted for one learner: A. write five sentences about your bad habits. B. In class you give advice to a partner; here give advice to a friend who tells you his or her bad habits. Modèle: Je ne fais jamais la vaisselle. → Il faut que tu fasses la vaisselle. Je dors dans le cours de français. → Il ne faut pas que tu dormes dans le cours de français.",
+   "items": [
+    {
+     "prompt": "A. Write five sentences about your bad habits.",
+     "reference": "Je ne range jamais ma chambre. Je me couche trop tard. Je mange trop de chocolat. Je sèche quelquefois mes cours. Je ne fais pas de sport.",
+     "cues": "Modèle: Je ne fais jamais la vaisselle. Je dors dans le cours de français."
+    },
+    {
+     "prompt": "B. « Je ne range jamais ma chambre. »",
+     "reference": "Il faut que tu ranges ta chambre.",
+     "cues": "Il faut que tu + subjunctive."
+    },
+    {
+     "prompt": "B. « Je me couche à trois heures du matin. »",
+     "reference": "Il vaut mieux que tu te couches plus tôt.",
+     "cues": "Il vaut mieux que …"
+    },
+    {
+     "prompt": "B. « Je sèche mes cours le vendredi. »",
+     "reference": "Il ne faut pas que tu sèches tes cours.",
+     "cues": "Il ne faut pas que …"
+    },
+    {
+     "prompt": "B. « Je ne fais jamais mes devoirs. »",
+     "reference": "Il est essentiel que tu fasses tes devoirs.",
+     "cues": "Faire → que tu fasses."
+    }
+   ]
+  },
+  {
+   "id": "tb32",
+   "exercise": "Exercice 32",
+   "page": 275,
+   "kind": "grammar",
+   "skill": "practice",
+   "grading": "exact",
+   "quote": "Exercice 32. Les responsabilités. Il faut que les personnes suivantes fassent certaines choses.",
+   "title": "Les responsabilités",
+   "instructions": "Exercice 32 (textbook p. 275): turn each sentence with an impersonal expression into the subjunctive. Modèle: Décrivez la vie d’un scientifique. Il faut lire des revues scientifiques. → Il faut qu’il lise des revues scientifiques.",
+   "items": [
+    {
+     "prompt": "Un(e) étudiant(e) modèle: Il faut aller en cours tous les jours.",
+     "answers": [
+      "Il faut qu’il aille en cours tous les jours.",
+      "Il faut qu’elle aille en cours tous les jours."
+     ]
+    },
+    {
+     "prompt": "Un(e) étudiant(e) modèle: Il faut finir toujours les devoirs.",
+     "answers": [
+      "Il faut qu’il finisse toujours les devoirs.",
+      "Il faut qu’elle finisse toujours les devoirs.",
+      "Il faut qu’il finisse toujours ses devoirs.",
+      "Il faut qu’elle finisse toujours ses devoirs."
+     ]
+    },
+    {
+     "prompt": "Un(e) étudiant(e) modèle: Il ne faut pas sécher de cours.",
+     "answers": [
+      "Il ne faut pas qu’il sèche de cours.",
+      "Il ne faut pas qu’elle sèche de cours."
+     ]
+    },
+    {
+     "prompt": "Un professeur: Il ne faut pas être en retard en classe.",
+     "answers": [
+      "Il ne faut pas qu’il soit en retard en classe.",
+      "Il ne faut pas qu’elle soit en retard en classe."
+     ]
+    },
+    {
+     "prompt": "Un professeur: Il faut suivre les progrès de ses étudiants.",
+     "answers": [
+      "Il faut qu’il suive les progrès de ses étudiants.",
+      "Il faut qu’elle suive les progrès de ses étudiants."
+     ]
+    },
+    {
+     "prompt": "Un professeur: Il faut connaître les leçons.",
+     "answers": [
+      "Il faut qu’il connaisse les leçons.",
+      "Il faut qu’elle connaisse les leçons."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb34",
+   "exercise": "Exercice 34",
+   "page": 276,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 34. Donnez des conseils à Gilles. A. Lisez l’email ci-dessous que Gilles a envoyé à son grand cousin Franck.",
+   "title": "Donnez des conseils à Gilles",
+   "instructions": "Exercice 34 (textbook p. 276): A. read the email Gilles sent to his cousin Franck. The email is a picture in the textbook; iBeto transcribes it: « Salut Franck! Comment vas-tu? Moi, bof! Ça ne va pas très bien. J’ai beaucoup de problèmes à la fac et je ne réussis pas très bien ma première année. D’abord, il y a beaucoup de bruit dans la résidence universitaire, et je ne peux pas me concentrer… impossible d’étudier!!! De plus, mon camarade de chambre se réveille à 6 heures du matin et il commence à jouer de la guitare!!! Il est fou! Je crois que je vais vendre sa guitare pendant qu’il est en cours demain. Bonne idée, n’est-ce pas? Deuxièmement, mon professeur de maths ne parle pas bien français, donc je ne comprends rien! Je pense que je dois lui dire qu’il a besoin de pratiquer son français. De plus, il y a une fille dans mon cours de maths qui est très belle, sympa et intelligente. Je crois qu’elle veut me parler, mais je suis trop timide. Et pour finir, je mange très mal. La cuisine dans le restau-U est mauvaise, donc je mange chez Mac Do tous les jours. Je commence à grossir et je dépense tout mon argent! Je ne sais pas quoi faire. Je crois que je vais rater tous mes cours si ça continue comme ça. Qu’est-ce que tu en penses? A plus, Gilles » B. Write three pieces of advice. C. In class you compare with a partner. D. Write a paragraph of 8 pieces of advice, varying the expressions.",
+   "items": [
+    {
+     "prompt": "B. Advice 1: the noise and the guitar.",
+     "reference": "Il ne faut pas que tu vendes sa guitare! Il vaut mieux que tu étudies à la bibliothèque.",
+     "cues": "Il faut que / il ne faut pas que + subjunctive."
+    },
+    {
+     "prompt": "B. Advice 2: the maths professor.",
+     "reference": "Il est préférable que tu ailles le voir dans son bureau et que tu lui poses des questions.",
+     "cues": "Aller → que tu ailles."
+    },
+    {
+     "prompt": "B. Advice 3: eating well.",
+     "reference": "Il est important que tu manges plus de fruits et de légumes et que tu fasses la cuisine.",
+     "cues": "Faire → que tu fasses."
+    },
+    {
+     "prompt": "D. Write a paragraph of 8 pieces of advice for Gilles.",
+     "reference": "Cher Gilles, il ne faut pas que tu te décourages! D’abord, il vaut mieux que tu étudies à la bibliothèque. Il ne faut pas que tu vendes la guitare de ton camarade, mais il est nécessaire que tu lui parles. Ensuite, il est important que tu ailles voir ton professeur de maths. Il ne faut pas que tu sois timide: invite la fille à prendre un café! Enfin, il faut que tu manges mieux et que tu fasses du sport. Bon courage! Franck",
+     "cues": "Vary: il faut, il est important, il vaut mieux, il est essentiel, il ne faut pas …"
+    }
+   ]
+  },
+  {
+   "id": "nc-vie-universitaire",
+   "culture": "NOTE CULTURELLE La vie",
+   "page": 277,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE La vie universitaire La vie universitaire en France est centrée autour des cours et des études.",
+   "title": "Note culturelle: La vie universitaire",
+   "reading": "La vie universitaire en France est centrée autour des cours et des études. Il n’y a pas d’équipes de sport ou beaucoup de clubs à l’université. L’université est presque gratuite en France. En général, les étudiants vont dans l’université de leur ville et ils habitent souvent chez leurs parents pendant leurs études.",
+   "instructions": "Read the culture note (textbook p. 277), then answer.",
+   "items": [
+    {
+     "prompt": "La vie universitaire en France est centrée autour…",
+     "choices": [
+      "des cours et des études",
+      "des équipes de sport",
+      "des clubs"
+     ],
+     "answers": [
+      "des cours et des études"
+     ]
+    },
+    {
+     "prompt": "L’université en France est…",
+     "choices": [
+      "presque gratuite",
+      "très chère",
+      "réservée aux Grandes Ecoles"
+     ],
+     "answers": [
+      "presque gratuite"
+     ]
+    },
+    {
+     "prompt": "Pendant leurs études, les étudiants habitent souvent…",
+     "choices": [
+      "chez leurs parents",
+      "dans une résidence sur le campus",
+      "à l’étranger"
+     ],
+     "answers": [
+      "chez leurs parents"
+     ]
+    }
+   ]
+  }
+ ]
 }

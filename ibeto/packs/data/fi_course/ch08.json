@@ -299,5 +299,685 @@
     "instructions": "You will hear 3 series of words contrasting these vowel sounds (words 1-6, 7-12, 13-18). Play the series and decide for each word whether you hear the first or the second vowel. Key: the publisher's answer page."
    }
   ]
- }
+ },
+ "activities": [
+  {
+   "id": "tb03",
+   "exercise": "Exercice 3",
+   "page": 194,
+   "kind": "vocabulary",
+   "skill": "practice",
+   "grading": "self",
+   "quote": "Exercice 3. Quelle pièce? A. Quelles pièces associez-vous aux activités suivantes? Discutez les activités suivantes avec votre partenaire.",
+   "title": "Quelle pièce?",
+   "instructions": "Exercice 3 (textbook p. 194), adapted for one learner: in class you discuss with a partner. A. Say which room you associate with each activity (Modèle: bricoler: le garage). B. Say in which room each piece of furniture is found, with le, la, l’ or les (Modèle: le buffet: On le trouve dans la cuisine). Other answers can be right.",
+   "items": [
+    {
+     "prompt": "A. manger",
+     "reference": "la cuisine (la salle à manger)",
+     "cues": "Une pièce: la cuisine, le salon, la chambre …"
+    },
+    {
+     "prompt": "A. parler avec des amis",
+     "reference": "le salon (la salle de séjour)"
+    },
+    {
+     "prompt": "A. s’ennuyer",
+     "reference": "la chambre (le salon)"
+    },
+    {
+     "prompt": "A. se coucher",
+     "reference": "la chambre"
+    },
+    {
+     "prompt": "A. regarder la télé",
+     "reference": "le salon (la salle de séjour)"
+    },
+    {
+     "prompt": "A. lire",
+     "reference": "la chambre (le bureau)"
+    },
+    {
+     "prompt": "A. chanter",
+     "reference": "la salle de bains (sous la douche!)"
+    },
+    {
+     "prompt": "A. faire les devoirs",
+     "reference": "le bureau (la chambre)"
+    },
+    {
+     "prompt": "B. l’évier",
+     "reference": "On le trouve dans la cuisine.",
+     "cues": "l’évier (m.) → le"
+    },
+    {
+     "prompt": "B. le canapé",
+     "reference": "On le trouve dans le salon.",
+     "cues": "le canapé → le"
+    },
+    {
+     "prompt": "B. le four à micro-ondes",
+     "reference": "On le trouve dans la cuisine."
+    },
+    {
+     "prompt": "B. les fauteuils",
+     "reference": "On les trouve dans le salon.",
+     "cues": "les fauteuils → les"
+    },
+    {
+     "prompt": "B. la télévision",
+     "reference": "On la trouve dans le salon.",
+     "cues": "la télévision → la"
+    },
+    {
+     "prompt": "B. le lave-linge",
+     "reference": "On le trouve dans la cuisine (la salle de bains, la buanderie)."
+    },
+    {
+     "prompt": "B. la baignoire",
+     "reference": "On la trouve dans la salle de bains.",
+     "cues": "la baignoire → la"
+    }
+   ]
+  },
+  {
+   "id": "tb04",
+   "exercise": "Exercice 4",
+   "page": 194,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 4. Vive la différence! Votre professeur va vous donner une image d’une maison.",
+   "title": "Vive la différence!",
+   "instructions": "Exercice 4 (textbook p. 194), adapted for one learner: in class each partner describes a picture of a house (A or B) handed out by the teacher, to find the seven differences; the pictures are not in the textbook. Here iBeto describes two houses. Maison A: « Il y a une cuisine, un salon, une salle de bains et trois chambres. Dans le salon, il y a un canapé, deux fauteuils et une télévision. Dans la cuisine, il y a un four à micro-ondes et un frigo. Dans les chambres, il y a deux lits. Il y a un garage et un jardin. » Maison B: « Il y a une cuisine, un salon, deux salles de bains et deux chambres. Dans le salon, il y a un canapé et un fauteuil, mais il n’y a pas de télévision. Dans la cuisine, il y a un lave-linge et un frigo. Dans les chambres, il y a sept lits. Il y a un jardin, mais il n’y a pas de garage. » Modèle: Dans la maison A il y a deux lits, mais dans la maison B il y a sept lits!",
+   "items": [
+    {
+     "prompt": "Write the seven differences between the two houses.",
+     "reference": "1. Dans la maison A il y a une salle de bains, mais dans la maison B il y a deux salles de bains. 2. Dans la maison A il y a trois chambres, mais dans la maison B il y a deux chambres. 3. Dans la maison A il y a deux fauteuils, mais dans la maison B il y a un fauteuil. 4. Dans la maison A il y a une télévision, mais dans la maison B il n’y a pas de télévision. 5. Dans la maison A il y a un four à micro-ondes, mais dans la maison B il y a un lave-linge. 6. Dans la maison A il y a deux lits, mais dans la maison B il y a sept lits. 7. Dans la maison A il y a un garage, mais dans la maison B il n’y a pas de garage.",
+     "cues": "Il y a … , mais … il n’y a pas de …"
+    },
+    {
+     "prompt": "Now describe your own home to a partner in five sentences.",
+     "reference": "Chez moi, il y a une cuisine, un salon et deux chambres. Dans le salon, il y a un canapé et une télévision. Dans ma chambre, il y a un lit, un bureau et une étagère. Il n’y a pas de garage. Il y a un petit jardin.",
+     "cues": "Chez moi, il y a …; dans le salon, …"
+    }
+   ]
+  },
+  {
+   "id": "nc-maison",
+   "culture": "NOTE CULTURELLE La maison française",
+   "page": 195,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE La maison française et la vie privée",
+   "title": "Note culturelle: La maison française et la vie privée",
+   "reading": [
+    "La propriété privée et la vie privée (privacy) sont un droit (a right) en France depuis la Révolution de 1789. La maison protège (protect) la vie privée. Une clôture (enclosure) ferme la propriété : une haie (hedge), un mur (wall), du grillage (wire fencing), du bois (wood fencing), du fer forgé (wrought iron)… On entre dans la propriété par un portail (gate).",
+    "On ne voit pas dans la maison : le jour il y a des rideaux (curtains) ou des voilages (sheer curtains). La nuit, il y a des volets (shutters). Les volets protègent aussi la maison l’été, quand il fait chaud."
+   ],
+   "instructions": "Read the culture note (textbook p. 195), then answer.",
+   "items": [
+    {
+     "prompt": "Depuis quand la vie privée est-elle un droit en France?",
+     "choices": [
+      "depuis la Révolution de 1789",
+      "depuis la première guerre mondiale",
+      "depuis l’an 2000"
+     ],
+     "answers": [
+      "depuis la Révolution de 1789"
+     ]
+    },
+    {
+     "prompt": "Qu’est-ce qui ferme la propriété?",
+     "choices": [
+      "une clôture: une haie, un mur, du grillage…",
+      "des rideaux",
+      "des volets"
+     ],
+     "answers": [
+      "une clôture: une haie, un mur, du grillage…"
+     ]
+    },
+    {
+     "prompt": "On entre dans la propriété par…",
+     "choices": [
+      "un portail",
+      "un volet",
+      "une haie"
+     ],
+     "answers": [
+      "un portail"
+     ]
+    },
+    {
+     "prompt": "La nuit, qu’est-ce qui protège la maison?",
+     "choices": [
+      "les volets",
+      "les voilages",
+      "le portail"
+     ],
+     "answers": [
+      "les volets"
+     ]
+    },
+    {
+     "prompt": "Les volets protègent aussi la maison…",
+     "choices": [
+      "l’été, quand il fait chaud",
+      "l’hiver, quand il neige",
+      "le week-end"
+     ],
+     "answers": [
+      "l’été, quand il fait chaud"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb05",
+   "exercise": "Exercice 5",
+   "page": 195,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 5. Votre colocataire (ou camarade de chambre) A. Avez-vous un(e) bon(ne) colocataire (ou camarade de chambre)?",
+   "title": "Votre colocataire (ou camarade de chambre)",
+   "instructions": "Exercice 5 (textbook p. 195), adapted for one learner: in class you interview a partner about his or her roommate. A. Here a partner asks you about your roommate (or a family member you live with): answer with a full sentence and a pronoun. B. Decide whether you have a good roommate. C. Answer the questions about y and en.",
+   "items": [
+    {
+     "prompt": "Est-ce que ton/ta colocataire fait souvent le ménage?",
+     "reference": "Oui, il le fait souvent. (Non, il ne le fait pas souvent.)",
+     "cues": "le ménage → le"
+    },
+    {
+     "prompt": "Est-ce que ton/ta colocataire a déjà fait la cuisine pour toi?",
+     "reference": "Oui, elle l’a déjà faite. (Non, elle ne l’a jamais faite.)",
+     "cues": "la cuisine → l’; the participle agrees: faite."
+    },
+    {
+     "prompt": "Est-ce que ton colocataire te parle souvent?",
+     "reference": "Oui, il me parle souvent. (Non, il ne me parle pas souvent.)",
+     "cues": "te → me"
+    },
+    {
+     "prompt": "Est-ce que ton/ta colocataire va souvent à l’université avec toi?",
+     "reference": "Oui, il y va souvent avec moi. (Non, il n’y va pas souvent avec moi.)",
+     "cues": "à l’université → y"
+    },
+    {
+     "prompt": "Est-ce que ton/ta colocataire reste toujours dans sa chambre?",
+     "reference": "Non, elle n’y reste pas toujours. (Oui, elle y reste toujours.)",
+     "cues": "dans sa chambre → y"
+    },
+    {
+     "prompt": "Est-ce que ton/ta colocataire achète souvent de la bière?",
+     "reference": "Non, il n’en achète jamais. (Oui, il en achète souvent.)",
+     "cues": "de la bière → en"
+    },
+    {
+     "prompt": "Est-ce que ton/ta colocataire t’offre des cadeaux?",
+     "reference": "Oui, elle m’en offre. (Non, elle ne m’en offre pas.)",
+     "cues": "des cadeaux → en; te → me"
+    },
+    {
+     "prompt": "Est-ce que ton/ta colocataire fait beaucoup de bruit (noise)?",
+     "reference": "Non, il n’en fait pas beaucoup. (Oui, il en fait beaucoup.)",
+     "cues": "de bruit → en"
+    },
+    {
+     "prompt": "B. Do you have a good roommate? Say why.",
+     "reference": "J’ai une bonne colocataire parce qu’elle fait souvent le ménage et qu’elle ne fait pas beaucoup de bruit.",
+     "cues": "Modèle: … a un(e) bon(ne) colocataire parce qu’il/elle lui offre beaucoup de cadeaux et ne reste pas toujours dans sa chambre."
+    },
+    {
+     "prompt": "C. What does y refer to in items 4 and 5, and in general?",
+     "reference": "4: à l’université; 5: dans sa chambre. In general y replaces a place introduced by a preposition (à, dans, en, chez …).",
+     "cues": "Y = there."
+    },
+    {
+     "prompt": "C. What does en refer to in items 6, 7 and 8, and what do those phrases have in common?",
+     "reference": "6: de la bière; 7: des cadeaux; 8: de bruit. They are all introduced by de (du, de la, des, de): a partitive, an indefinite plural or a quantity.",
+     "cues": "En = some, of it, of them."
+    }
+   ]
+  },
+  {
+   "id": "tb06",
+   "exercise": "Exercice 6",
+   "page": 196,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 6. Est-ce que tu as passé une bonne journée hier?",
+   "title": "Est-ce que tu as passé une bonne journée hier?",
+   "instructions": "Exercice 6 (textbook p. 196): answer each question about yesterday with a full sentence in the passé composé (yours may be the other answer). Pronominal verbs take être: je me suis levé(e).",
+   "items": [
+    {
+     "prompt": "Est-ce que tu es allé(e) au cinéma?",
+     "reference": "Non, je ne suis pas allé(e) au cinéma.",
+     "cues": "Aller takes être: je suis allé(e)."
+    },
+    {
+     "prompt": "Est-ce que tu t’es levé(e) avant midi?",
+     "reference": "Oui, je me suis levé(e) avant midi.",
+     "cues": "te → me: je me suis levé(e)."
+    },
+    {
+     "prompt": "Est-ce que tu t’es brossé les dents?",
+     "reference": "Oui, je me suis brossé les dents.",
+     "cues": "No agreement: les dents follows the verb."
+    },
+    {
+     "prompt": "Est-ce que tu es sorti(e)?",
+     "reference": "Oui, je suis sorti(e) avec des amis.",
+     "cues": "Sortir takes être."
+    },
+    {
+     "prompt": "Est-ce que tu t’es disputé(e) avec quelqu’un?",
+     "reference": "Non, je ne me suis disputé(e) avec personne.",
+     "cues": "Ne … personne; ne before the pronoun."
+    },
+    {
+     "prompt": "Est-ce que tu as fait le ménage?",
+     "reference": "Non, je n’ai pas fait le ménage.",
+     "cues": "Faire: j’ai fait."
+    },
+    {
+     "prompt": "Est-ce que tu t’es amusé(e)?",
+     "reference": "Oui, je me suis bien amusé(e).",
+     "cues": "Bien before the participle."
+    },
+    {
+     "prompt": "Est-ce que tu as rangé tes affaires?",
+     "reference": "Oui, j’ai rangé mes affaires.",
+     "cues": "Tes → mes."
+    }
+   ]
+  },
+  {
+   "id": "tb07",
+   "exercise": "Exercice 7",
+   "page": 196,
+   "kind": "reading",
+   "grading": "self",
+   "quote": "Exercice 7. La journée de Karen. A. Mettez les phrases dans un ordre logique.",
+   "title": "La journée de Karen",
+   "instructions": "Exercice 7 (textbook p. 196), adapted for one learner: A. put the sentences in a logical order. B. In class you compare with a partner; here compare with the model answer.",
+   "items": [
+    {
+     "prompt": "a. Karen a pris le petit déjeuner.\nb. Karen s’est brossé les dents.\nc. Karen est allée en cours.\nd. Karen s’est réveillée.\ne. Karen s’est lavé les cheveux.\nf. Karen est rentrée chez elle.\ng. Karen s’est lavée.\nh. Karen et sa colocataire se sont disputées.\ni. Karen a vu la maison en désordre.\nj. Karen s’est couchée.",
+     "reference": "d, g, e, b, a, c, f, i, h, j: Karen s’est réveillée. Elle s’est lavée. Elle s’est lavé les cheveux. Elle s’est brossé les dents. Elle a pris le petit déjeuner. Elle est allée en cours. Elle est rentrée chez elle. Elle a vu la maison en désordre. Karen et sa colocataire se sont disputées. Karen s’est couchée. (The morning steps can come in another order.)",
+     "cues": "She wakes up first and goes to bed last; the quarrel comes after she sees the mess."
+    },
+    {
+     "prompt": "Why is it « elle s’est lavée » but « elle s’est lavé les cheveux »?",
+     "reference": "In « elle s’est lavée », se is the direct object (she washed herself), so the participle agrees. In « elle s’est lavé les cheveux », the direct object is les cheveux, after the verb, so there is no agreement.",
+     "cues": "Is there a direct object after the verb?"
+    }
+   ]
+  },
+  {
+   "id": "tb09",
+   "exercise": "Exercice 9",
+   "page": 197,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 9. Le week-end dernier... A. Décidez si les phrases suivantes décrivent votre week-end dernier.",
+   "title": "Le week-end dernier...",
+   "instructions": "Exercice 9 (textbook p. 197), adapted for one learner: A. say whether each sentence describes your last weekend (oui: repeat it; non: say it in the negative). B. Add three other things you did. C. In class you compare with a partner; here say whether it was a good weekend and why. Negative of a pronominal verb: Elle ne s’est pas amusée.",
+   "items": [
+    {
+     "prompt": "Il a fait beau.",
+     "reference": "Oui, il a fait beau. (Non, il n’a pas fait beau.)"
+    },
+    {
+     "prompt": "J’ai fait de l’exercice.",
+     "reference": "Non, je n’ai pas fait d’exercice.",
+     "cues": "Negative: pas de (d’)."
+    },
+    {
+     "prompt": "Je suis resté(e) chez moi.",
+     "reference": "Non, je ne suis pas resté(e) chez moi.",
+     "cues": "Ne … pas around être."
+    },
+    {
+     "prompt": "Je me suis ennuyé(e).",
+     "reference": "Non, je ne me suis pas ennuyé(e).",
+     "cues": "Ne before the pronoun, pas after être."
+    },
+    {
+     "prompt": "Je me suis fâché(e) avec mes parents.",
+     "reference": "Non, je ne me suis pas fâché(e) avec mes parents."
+    },
+    {
+     "prompt": "Je suis sorti(e) avec des amis.",
+     "reference": "Oui, je suis sorti(e) avec des amis."
+    },
+    {
+     "prompt": "J’ai étudié tout le week-end.",
+     "reference": "Non, je n’ai pas étudié tout le week-end."
+    },
+    {
+     "prompt": "Je me suis amusé(e).",
+     "reference": "Oui, je me suis amusé(e)."
+    },
+    {
+     "prompt": "B. Three other things you did last weekend.",
+     "reference": "J’ai joué au tennis. Je suis allé(e) au cinéma. Je me suis couché(e) tard.",
+     "cues": "Avoir or être + participle."
+    },
+    {
+     "prompt": "C. Was it a good weekend? Explain.",
+     "reference": "J’ai passé un bon week-end parce que je suis sorti(e) avec des amis et je me suis amusé(e).",
+     "cues": "J’ai passé un bon (mauvais) week-end parce que …"
+    }
+   ]
+  },
+  {
+   "id": "tb19",
+   "exercise": "Exercice 19",
+   "page": 202,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 19. Votre semestre. 1. Tu as combien de cours ce semestre? J’en ai",
+   "title": "Votre semestre",
+   "instructions": "Exercice 19 (textbook p. 202): a classmate asks you about your semester: answer with en and a number.",
+   "items": [
+    {
+     "prompt": "Tu as combien de cours ce semestre?",
+     "reference": "J’en ai quatre.",
+     "cues": "J’en ai + number."
+    },
+    {
+     "prompt": "Tu as acheté combien de livres?",
+     "reference": "J’en ai acheté cinq.",
+     "cues": "En before the auxiliary: j’en ai acheté."
+    },
+    {
+     "prompt": "Il y a combien d’étudiants dans la classe de français?",
+     "reference": "Il y en a vingt-deux.",
+     "cues": "Il y en a + number."
+    },
+    {
+     "prompt": "Tu as combien d’examens cette semaine?",
+     "reference": "J’en ai deux. (Je n’en ai pas.)",
+     "cues": "Negative: je n’en ai pas."
+    }
+   ]
+  },
+  {
+   "id": "tb20",
+   "exercise": "Exercice 20",
+   "page": 202,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 20. Qu’est-ce qu’il y a dans votre chambre? Posez les questions suivantes à un partenaire.",
+   "title": "Qu’est-ce qu’il y a dans votre chambre?",
+   "instructions": "Exercice 20 (textbook p. 202), adapted for one learner: in class you ask a partner. Here a partner asks you about your room: answer with en. Modèle: Est-ce qu’il y a un canapé? Oui, il y en a un. Non, il n’y en a pas.",
+   "items": [
+    {
+     "prompt": "Est-ce qu’il y a des étagères?",
+     "reference": "Oui, il y en a. (Non, il n’y en a pas.)",
+     "cues": "des étagères → en"
+    },
+    {
+     "prompt": "Est-ce qu’il y a un grand lit pour deux personnes?",
+     "reference": "Non, il n’y en a pas. (Oui, il y en a un.)",
+     "cues": "Affirmative keeps the number: il y en a un."
+    },
+    {
+     "prompt": "Est-ce qu’il y a une vieille armoire?",
+     "reference": "Oui, il y en a une.",
+     "cues": "Feminine: il y en a une."
+    },
+    {
+     "prompt": "Est-ce qu’il y a un miroir?",
+     "reference": "Oui, il y en a un."
+    },
+    {
+     "prompt": "Est-ce qu’il y a des affiches?",
+     "reference": "Oui, il y en a.",
+     "cues": "Il y en a (beaucoup, trois …)."
+    },
+    {
+     "prompt": "Est-ce qu’il y a un frigo?",
+     "reference": "Non, il n’y en a pas."
+    },
+    {
+     "prompt": "Est-ce qu’il y a une télévision?",
+     "reference": "Non, il n’y en a pas."
+    },
+    {
+     "prompt": "Est-ce qu’il y a une commode?",
+     "reference": "Oui, il y en a une."
+    }
+   ]
+  },
+  {
+   "id": "nc-conversion",
+   "culture": "NOTE CULTURELLE La Conversion",
+   "page": 204,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE La Conversion En France, après la Révolution de 1789",
+   "title": "Note culturelle: La Conversion",
+   "reading": [
+    "En France, après la Révolution de 1789, on utilise le système métrique (base 10 metrical system) 1 centimètre (cm) 1 mètre (1m = 100cm) 1 kilomètre (1km = 1000m) etc…",
+    "Aux Etats-Unis, au Liberia et en Birmanie il n’y a pas le système métrique.",
+    "Aux USA, on a différentes unités. Par exemple, pour la superficie (area) d’une maison, ce sont les pieds (feet): 1 Ft2 = 0.093 m2 une maison de 1500 pieds carrés (square feet) est une maison de 140 mètres carrés.",
+    "Un pouce (inch) = 2.54 cm Un pied (foot) = 0.305 m Un yard = 0.914 m Un mile = 1.609 km",
+    "La distance de Austin à Houston est de 165 miles ou 265 kms"
+   ],
+   "errata": [
+    [
+     "de Austin",
+     "d’Austin"
+    ]
+   ],
+   "instructions": "Read the culture note (textbook p. 204), then answer.",
+   "items": [
+    {
+     "prompt": "Quels pays n’utilisent pas le système métrique?",
+     "choices": [
+      "les Etats-Unis, le Liberia et la Birmanie",
+      "la France et le Canada",
+      "les Etats-Unis et le Mexique"
+     ],
+     "answers": [
+      "les Etats-Unis, le Liberia et la Birmanie"
+     ]
+    },
+    {
+     "prompt": "Une maison de 1500 pieds carrés, c’est une maison de…",
+     "choices": [
+      "140 mètres carrés",
+      "1500 mètres carrés",
+      "14 mètres carrés"
+     ],
+     "answers": [
+      "140 mètres carrés"
+     ]
+    },
+    {
+     "prompt": "Un pouce (inch), c’est…",
+     "choices": [
+      "2,54 cm",
+      "0,305 m",
+      "1,609 km"
+     ],
+     "answers": [
+      "2,54 cm"
+     ]
+    },
+    {
+     "prompt": "La distance d’Austin à Houston est de…",
+     "choices": [
+      "265 kilomètres",
+      "165 kilomètres",
+      "1609 kilomètres"
+     ],
+     "answers": [
+      "265 kilomètres"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb26",
+   "exercise": "Exercice 26",
+   "page": 205,
+   "kind": "grammar",
+   "skill": "practice",
+   "grading": "exact",
+   "quote": "Exercice 26. Vous êtes la baby-sitter de Camille et d’Audrey. Lisez les situations suivantes et donnez des ordres à Camille et Audrey.",
+   "title": "Vous êtes la baby-sitter de Camille et d’Audrey",
+   "instructions": "Exercice 26 (textbook p. 205): read each situation and give Camille and Audrey an order (vous form of the imperative). Modèle: Les filles, votre chambre est en désordre! Rangez votre chambre!",
+   "items": [
+    {
+     "prompt": "Les filles, vous n’avez pas encore fait vos devoirs! … vos devoirs!",
+     "answers": [
+      "Faites",
+      "Faites vos devoirs!",
+      "Faites vos devoirs"
+     ]
+    },
+    {
+     "prompt": "Les filles, si vous avez faim, … un goûter.",
+     "answers": [
+      "prenez",
+      "mangez",
+      "prenez un goûter",
+      "mangez un goûter"
+     ]
+    },
+    {
+     "prompt": "Les filles, si vous avez soif, … de l’eau.",
+     "answers": [
+      "buvez",
+      "buvez de l’eau"
+     ]
+    },
+    {
+     "prompt": "Les filles, si vous avez sommeil, … au lit!",
+     "answers": [
+      "allez",
+      "allez au lit",
+      "allez au lit!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb29",
+   "exercise": "Exercice 29",
+   "page": 206,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 29. Vrai ou faux? Vrai Faux 1. Le professeur ne vient pas toujours en classe.",
+   "title": "Vrai ou faux?",
+   "instructions": "Exercice 29 (textbook p. 206), adapted for one learner: say whether each sentence is true for you (vrai: repeat it; faux: correct it), with venir and the verbs like it (devenir, revenir, tenir, retenir).",
+   "items": [
+    {
+     "prompt": "Le professeur ne vient pas toujours en classe.",
+     "reference": "Faux, le professeur vient toujours en classe.",
+     "cues": "Il vient."
+    },
+    {
+     "prompt": "Mes parents viennent souvent à Austin.",
+     "reference": "Faux, mes parents ne viennent pas souvent à Austin.",
+     "cues": "Ils viennent."
+    },
+    {
+     "prompt": "Les étudiants viennent rarement en classe.",
+     "reference": "Faux, les étudiants viennent souvent en classe."
+    },
+    {
+     "prompt": "Les étudiants viennent toujours à l’heure en classe.",
+     "reference": "Faux, les étudiants ne viennent pas toujours à l’heure.",
+     "cues": "Ne … pas toujours."
+    },
+    {
+     "prompt": "Le français devient de plus en plus facile.",
+     "reference": "Vrai, le français devient de plus en plus facile.",
+     "cues": "Devenir: il devient."
+    },
+    {
+     "prompt": "Mon coloc revient de France.",
+     "reference": "Faux, mon coloc ne revient pas de France.",
+     "cues": "Revenir: il revient."
+    },
+    {
+     "prompt": "Les hommes tiennent toujours la porte pour les femmes.",
+     "reference": "Faux, les hommes ne tiennent pas toujours la porte pour les femmes.",
+     "cues": "Tenir: ils tiennent."
+    },
+    {
+     "prompt": "Je retiens le vocabulaire facilement.",
+     "reference": "Vrai, je retiens le vocabulaire facilement.",
+     "cues": "Retenir: je retiens."
+    }
+   ]
+  },
+  {
+   "id": "tb30",
+   "exercise": "Exercice 30",
+   "page": 206,
+   "kind": "communication",
+   "grading": "choice",
+   "quote": "Exercice 30. D’où est-ce qu’on vient? A. Complétez les phrases avec la bonne réponse.",
+   "title": "D’où est-ce qu’on vient?",
+   "instructions": "Exercice 30 (textbook p. 206), adapted for one learner: A. complete each sentence. B. In class you discuss with a partner; here answer the questions yourself. Venir de (du, de la, des) + place.",
+   "items": [
+    {
+     "prompt": "Céline Dion vient du …",
+     "choices": [
+      "Canada",
+      "Mexique",
+      "Japon"
+     ],
+     "answers": [
+      "Canada"
+     ]
+    },
+    {
+     "prompt": "Johnny Depp vient des …",
+     "choices": [
+      "Etats-Unis",
+      "Pays-Bas",
+      "Philippines"
+     ],
+     "answers": [
+      "Etats-Unis"
+     ]
+    },
+    {
+     "prompt": "Pierre et Marie Curie viennent de …",
+     "choices": [
+      "France",
+      "Belgique",
+      "Suisse"
+     ],
+     "answers": [
+      "France"
+     ]
+    },
+    {
+     "prompt": "B. D’où est-ce que tu viens?",
+     "reference": "Je viens de Houston, au Texas.",
+     "cues": "Je viens de + city.",
+     "grading": "self"
+    },
+    {
+     "prompt": "B. D’où vient ton/ta meilleur(e) ami(e)?",
+     "reference": "Mon meilleur ami vient de Dallas.",
+     "cues": "Il/elle vient de …",
+     "grading": "self"
+    },
+    {
+     "prompt": "B. D’où est-ce que tes ancêtres viennent?",
+     "reference": "Mes ancêtres viennent d’Irlande et du Mexique.",
+     "cues": "Ils viennent de (d’) + feminine country, du + masculine country.",
+     "grading": "self"
+    }
+   ]
+  }
+ ]
 }

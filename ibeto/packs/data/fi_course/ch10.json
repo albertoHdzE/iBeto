@@ -479,5 +479,974 @@
     ]
    }
   ]
- }
+ },
+ "activities": [
+  {
+   "id": "nc-forme",
+   "culture": "NOTE CULTURELLE La forme",
+   "page": 234,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE La forme Pour rester en forme, les Français font toutes sortes d’activités et de sports.",
+   "title": "Note culturelle: La forme",
+   "reading": "Pour rester en forme, les Français font toutes sortes d’activités et de sports. Cependant, ils ne sont pas accros (addicted) aux salles de sport comme les Américains. Les Français aiment beaucoup marcher en ville et se déplacer à pied. Leurs habitudes alimentaires aussi sont différentes des Américains.",
+   "instructions": "Read the culture note (textbook p. 234), then answer.",
+   "items": [
+    {
+     "prompt": "Les Français sont-ils accros aux salles de sport?",
+     "choices": [
+      "non, pas comme les Américains",
+      "oui, plus que les Américains"
+     ],
+     "answers": [
+      "non, pas comme les Américains"
+     ]
+    },
+    {
+     "prompt": "Qu’est-ce que les Français aiment beaucoup faire?",
+     "choices": [
+      "marcher en ville et se déplacer à pied",
+      "aller à la salle de sport",
+      "prendre la voiture"
+     ],
+     "answers": [
+      "marcher en ville et se déplacer à pied"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb01",
+   "exercise": "Exercice 1",
+   "page": 234,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 1. Est-ce que vous êtes sportif/sportive? A. Voici quelques questions que vous allez poser à un partenaire demain en classe.",
+   "title": "Est-ce que vous êtes sportif/sportive?",
+   "instructions": "Exercice 1 (textbook p. 234), adapted for one learner: in class you ask a partner and decide whether he or she is fit. Here answer the questions yourself with full sentences, write three more questions, and decide whether you are fit.",
+   "items": [
+    {
+     "prompt": "Combien de fois par semaine est-ce que tu fais du sport?",
+     "reference": "Je fais du sport trois fois par semaine.",
+     "cues": "… fois par semaine."
+    },
+    {
+     "prompt": "Est-ce que tu as déjà fait de l’escalade?",
+     "reference": "Non, je n’ai jamais fait d’escalade.",
+     "cues": "Ne … jamais de."
+    },
+    {
+     "prompt": "Est-ce que tu préfères lire ou faire du jogging?",
+     "reference": "Je préfère faire du jogging."
+    },
+    {
+     "prompt": "Est-ce que tu aimes faire du yoga?",
+     "reference": "Oui, j’aime faire du yoga."
+    },
+    {
+     "prompt": "Est-ce que tu fais souvent de la natation?",
+     "reference": "Non, je ne fais pas souvent de natation.",
+     "cues": "Negative: pas de natation."
+    },
+    {
+     "prompt": "Write three more questions to find out whether someone is fit.",
+     "reference": "Est-ce que tu fais du vélo? Est-ce que tu manges bien? Combien d’heures est-ce que tu dors?",
+     "cues": "Est-ce que tu …?"
+    },
+    {
+     "prompt": "B-C. Are you fit? Explain in a few sentences.",
+     "reference": "Je suis en forme parce que je fais du sport trois fois par semaine et parce que j’adore le yoga.",
+     "cues": "Modèle: … est en forme parce qu’il/elle fait du sport 3 fois par semaine et parce qu’il/elle adore le yoga."
+    }
+   ]
+  },
+  {
+   "id": "tb05",
+   "exercise": "Exercice 5",
+   "page": 235,
+   "kind": "grammar",
+   "skill": "practice",
+   "grading": "self",
+   "quote": "Exercice 5. Aïe! Qu’est-ce que j’ai mal! Expliquez où on a mal selon la situation indiquée.",
+   "title": "Aïe! Qu’est-ce que j’ai mal!",
+   "instructions": "Exercice 5 (textbook p. 235): say where it hurts in each situation, with avoir mal à: au dos, à la tête, à l’oreille, aux jambes. Modèle: Quand on fait trop de planche à voile… On a mal aux bras, au dos…",
+   "items": [
+    {
+     "prompt": "Quand on mange trop de chocolat…",
+     "reference": "On a mal au ventre (aux dents).",
+     "cues": "à + le = au"
+    },
+    {
+     "prompt": "Quand on fait trop de musculation…",
+     "reference": "On a mal aux bras (au dos).",
+     "cues": "à + les = aux"
+    },
+    {
+     "prompt": "Quand on fait de la course à pied en portant des sandales…",
+     "reference": "On a mal aux pieds.",
+     "cues": "les pieds → aux pieds"
+    },
+    {
+     "prompt": "Quand on étudie trop…",
+     "reference": "On a mal à la tête (aux yeux).",
+     "cues": "à + la = à la"
+    },
+    {
+     "prompt": "Quand on boit trop…",
+     "reference": "On a mal à la tête (au ventre)."
+    },
+    {
+     "prompt": "Quand on fait du cheval (horseback riding)...",
+     "reference": "On a mal au dos (aux jambes)."
+    },
+    {
+     "prompt": "Quand on chante beaucoup...",
+     "reference": "On a mal à la gorge.",
+     "cues": "la gorge = the throat"
+    },
+    {
+     "prompt": "Quand on fait du roller…",
+     "reference": "On a mal aux genoux (aux jambes).",
+     "cues": "le genou → aux genoux"
+    }
+   ]
+  },
+  {
+   "id": "nc-sante",
+   "culture": "NOTE CULTURELLE La santé.",
+   "page": 236,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE La santé. Les Français vont régulièrement chez le docteur",
+   "title": "Note culturelle: La santé",
+   "reading": "Les Français vont régulièrement chez le docteur, le dentiste ou l’ophtalmologue. Une visite médicale coûte environ 23 euros. Les gens qui travaillent donnent chaque mois une partie de leur salaire pour la santé de tout le monde et pour les retraités. La santé et la retraite sont donc offertes à tous. C’est la Sécurité Sociale, la Sécu comme disent les Français. Bien sûr, le système n’est pas économiquement parfait mais il respecte les valeurs démocratiques et républicaines de la France.",
+   "instructions": "Read the culture note (textbook p. 236), then answer.",
+   "items": [
+    {
+     "prompt": "Une visite médicale coûte environ…",
+     "choices": [
+      "23 euros",
+      "230 euros",
+      "3 euros"
+     ],
+     "answers": [
+      "23 euros"
+     ]
+    },
+    {
+     "prompt": "Qui donne une partie de son salaire pour la santé de tout le monde?",
+     "choices": [
+      "les gens qui travaillent",
+      "les retraités",
+      "les médecins"
+     ],
+     "answers": [
+      "les gens qui travaillent"
+     ]
+    },
+    {
+     "prompt": "Comment les Français appellent-ils la Sécurité Sociale?",
+     "choices": [
+      "la Sécu",
+      "la Sécurité",
+      "la Santé"
+     ],
+     "answers": [
+      "la Sécu"
+     ]
+    },
+    {
+     "prompt": "La santé et la retraite sont offertes…",
+     "choices": [
+      "à tous",
+      "aux gens qui travaillent seulement",
+      "aux retraités seulement"
+     ],
+     "answers": [
+      "à tous"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb06",
+   "exercise": "Exercice 6",
+   "page": 236,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 6. Joe-Bob consulte un médecin. A. Un médecin pose des questions suivantes à Joe-Bob.",
+   "title": "Joe-Bob consulte un médecin",
+   "instructions": "Exercice 6 (textbook p. 236, continued on p. 237), adapted for one learner: in class partners take turns asking the doctor's questions and imagining Joe-Bob's answers. Here you are the patient: answer each question with souvent, quelquefois or jamais, then choose the doctor's message for yourself: Félicitations! (Ne changez pas vos habitudes.) Pas mal. (De petits changements à faire.) Il faut changer. (C’est le bon moment!) Quelle horreur! (Vous allez tomber malade.)",
+   "items": [
+    {
+     "prompt": "Est-ce que vous prenez des vitamines?",
+     "reference": "Oui, je prends quelquefois des vitamines.",
+     "cues": "Prendre: je prends."
+    },
+    {
+     "prompt": "Est-ce que vous faites du sport?",
+     "reference": "Oui, je fais souvent du sport.",
+     "cues": "Negative: je ne fais jamais de sport."
+    },
+    {
+     "prompt": "Est-ce que vous dormez assez?",
+     "reference": "Non, je ne dors pas assez.",
+     "cues": "Dormir: je dors."
+    },
+    {
+     "prompt": "Prenez-vous le temps de vous détendre?",
+     "reference": "Oui, je prends quelquefois le temps de me détendre.",
+     "cues": "vous détendre → me détendre"
+    },
+    {
+     "prompt": "Allez-vous chez le médecin ou le dentiste?",
+     "reference": "Je vais chez le dentiste deux fois par an."
+    },
+    {
+     "prompt": "Est-ce que vous buvez de l’eau minérale?",
+     "reference": "Oui, je bois souvent de l’eau minérale.",
+     "cues": "Boire: je bois."
+    },
+    {
+     "prompt": "Est-ce que vous faites attention à votre alimentation?",
+     "reference": "Oui, je fais attention à mon alimentation.",
+     "cues": "votre → mon/ma"
+    },
+    {
+     "prompt": "Est-ce que vous consommez beaucoup d’alcool?",
+     "reference": "Non, je ne consomme pas beaucoup d’alcool."
+    },
+    {
+     "prompt": "Est-ce que vous fumez des cigarettes, des cigares, la pipe?",
+     "reference": "Non, je ne fume jamais.",
+     "cues": "Ne … jamais."
+    },
+    {
+     "prompt": "Prenez-vous des somnifères?",
+     "reference": "Non, je ne prends jamais de somnifères.",
+     "cues": "Ne … jamais de."
+    },
+    {
+     "prompt": "Est-ce que vous mangez beaucoup de fast food?",
+     "reference": "Je mange quelquefois du fast food."
+    },
+    {
+     "prompt": "Avez-vous des allergies?",
+     "reference": "Non, je n’ai pas d’allergies.",
+     "cues": "Pas de (d’)."
+    },
+    {
+     "prompt": "Est-ce que vous avez souvent des migraines et des maux de tête?",
+     "reference": "Non, j’ai rarement mal à la tête."
+    },
+    {
+     "prompt": "Est-ce que vous bronzez (tan) sans protection?",
+     "reference": "Non, je ne bronze jamais sans protection."
+    },
+    {
+     "prompt": "Etes-vous stressé(e)?",
+     "reference": "Oui, je suis quelquefois stressé(e)."
+    },
+    {
+     "prompt": "C-E. Which message fits you? Are you in good health, and what must you do to be healthier?",
+     "reference": "Pas mal: je suis en assez bonne santé. Je fais du sport et je ne fume pas, mais je ne dors pas assez. Je dois dormir plus et me détendre.",
+     "cues": "Modèle: Joe-Bob est en assez bonne santé. Il ne prend pas de vitamines et il ne fait jamais de sport, mais il dort beaucoup."
+    }
+   ]
+  },
+  {
+   "id": "tb08",
+   "exercise": "Exercice 8",
+   "page": 238,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 8. Est-ce que votre partenaire est sportif? A. Posez les questions suivantes à votre partenaire et indiquez ses réponses.",
+   "title": "Est-ce que votre partenaire est sportif?",
+   "instructions": "Exercice 8 (textbook p. 238), adapted for one learner: the questions are asked to you. Answer each with a full sentence (a or b), then count: a majority of a = sportif/sportive, a majority of b = pas sportif/sportive.",
+   "items": [
+    {
+     "prompt": "Au lycée, qui t’énervait le plus? (a. le prof de sport, b. le prof de maths)",
+     "reference": "Le prof de maths m’énervait le plus.",
+     "cues": "Qui = subject: … m’énervait."
+    },
+    {
+     "prompt": "En voiture, qui te dérange le plus? (a. les cyclistes, b. les autres voitures)",
+     "reference": "Les autres voitures me dérangent le plus."
+    },
+    {
+     "prompt": "Qui est-ce que tu admires le plus? (a. tes parents, b. tes profs)",
+     "reference": "J’admire le plus mes parents.",
+     "cues": "Qui est-ce que = object: j’admire …"
+    },
+    {
+     "prompt": "Qu’est-ce qui t’amuse? (a. Jouer au basket, b. Jouer aux jeux vidéos)",
+     "reference": "Jouer au basket m’amuse.",
+     "cues": "Qu’est-ce qui = subject (a thing)."
+    },
+    {
+     "prompt": "Qu’est-ce que tu fais le dimanche matin? (a. tu fais du jogging, b. tu dors)",
+     "reference": "Le dimanche matin, je dors!",
+     "cues": "Qu’est-ce que = object (a thing)."
+    },
+    {
+     "prompt": "Qu’est-ce qui te détend le plus? (a. la natation, b. la télé)",
+     "reference": "La natation me détend le plus."
+    },
+    {
+     "prompt": "Qu’est-ce que tu préfères? (a. faire de l’escalade, b. faire de la peinture)",
+     "reference": "Je préfère faire de l’escalade."
+    },
+    {
+     "prompt": "Qui est-ce que tu respectes le plus? (a. les sportifs, b. les intellos)",
+     "reference": "Je respecte le plus les intellos."
+    },
+    {
+     "prompt": "Avec qui est-ce que tu as envie de dîner? (a. un acteur / une actrice, b. un chanteur / une chanteuse)",
+     "reference": "J’ai envie de dîner avec une actrice.",
+     "cues": "Preposition + qui: avec qui → avec …"
+    },
+    {
+     "prompt": "De quoi est-ce que tu parles le plus souvent? (a. de football américain, b. des études)",
+     "reference": "Je parle le plus souvent des études.",
+     "cues": "Preposition + quoi: de quoi → de …"
+    },
+    {
+     "prompt": "B. Count your answers: are you sporty?",
+     "reference": "J’ai une majorité de a: je suis sportif (sportive) parce que je fais de l’escalade et la natation me détend.",
+     "cues": "Modèle: … est sportif/sportive parce qu’il/elle fait du jogging le dimanche matin."
+    }
+   ]
+  },
+  {
+   "id": "tb11",
+   "exercise": "Exercice 11",
+   "page": 240,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 11. La vérité sur le professeur et les étudiants! D’accord ou pas d’accord?",
+   "title": "La vérité sur le professeur et les étudiants!",
+   "instructions": "Exercice 11 (textbook p. 240): say whether you agree with each sentence (d’accord: repeat it; pas d’accord: correct it), with mettre and the verbs like it (permettre, promettre, admettre).",
+   "items": [
+    {
+     "prompt": "Le professeur met souvent des vêtements branchés pour aller en classe.",
+     "reference": "D’accord, il met souvent des vêtements branchés.",
+     "cues": "Mettre: il met."
+    },
+    {
+     "prompt": "Les étudiants ne mettent jamais de vêtements décontractés.",
+     "reference": "Pas d’accord, les étudiants mettent souvent des vêtements décontractés.",
+     "cues": "Ils mettent."
+    },
+    {
+     "prompt": "Le professeur permet souvent aux étudiants de parler anglais en classe.",
+     "reference": "Pas d’accord, il ne permet pas aux étudiants de parler anglais.",
+     "cues": "Permettre à quelqu’un de + infinitive."
+    },
+    {
+     "prompt": "Les étudiants n’admettent pas les mauvaises notes (grades) aux examens.",
+     "reference": "D’accord, ils n’admettent pas les mauvaises notes.",
+     "cues": "Admettre: ils admettent."
+    },
+    {
+     "prompt": "Le professeur ne permet pas aux étudiants d’envoyer des textos en classe.",
+     "reference": "D’accord, il ne leur permet pas d’envoyer des textos.",
+     "cues": "aux étudiants → leur"
+    },
+    {
+     "prompt": "Les étudiants promettent souvent à leurs parents d’être plus sérieux.",
+     "reference": "D’accord, ils leur promettent souvent d’être plus sérieux.",
+     "cues": "Promettre: ils promettent."
+    }
+   ]
+  },
+  {
+   "id": "nc-mode",
+   "culture": "NOTE CULTURELLE La mode",
+   "page": 241,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE La mode Spécialement pour les jeunes, suivre la mode est important.",
+   "title": "Note culturelle: La mode",
+   "reading": [
+    "Spécialement pour les jeunes, suivre la mode est important. En général, les Français font attention aux vêtements qu’ils portent, surtout dans les grandes villes. Dans les villes françaises, il y a beaucoup de boutiques au centre-ville. Dans les grandes villes il y a aussi des grands magasins comme Le Printemps ou les Galeries Lafayettes qui proposent un grand choix de marques et de couturiers populaires.",
+    "Deux fois par an, en été (juin) et en hiver (janvier), il y a les soldes (sales). Les dates des soldes sont fixées par l’Etat. Les gens attendent les soldes pour acheter des vêtements bon marché."
+   ],
+   "errata": [
+    [
+     "Galeries Lafayettes",
+     "Galeries Lafayette"
+    ]
+   ],
+   "instructions": "Read the culture note (textbook p. 241), then answer.",
+   "items": [
+    {
+     "prompt": "Le Printemps et les Galeries Lafayette sont…",
+     "choices": [
+      "des grands magasins",
+      "des boutiques",
+      "des couturiers"
+     ],
+     "answers": [
+      "des grands magasins"
+     ]
+    },
+    {
+     "prompt": "Les soldes ont lieu…",
+     "choices": [
+      "deux fois par an, en juin et en janvier",
+      "une fois par an, en décembre",
+      "tous les mois"
+     ],
+     "answers": [
+      "deux fois par an, en juin et en janvier"
+     ]
+    },
+    {
+     "prompt": "Qui fixe les dates des soldes?",
+     "choices": [
+      "l’Etat",
+      "les grands magasins",
+      "les couturiers"
+     ],
+     "answers": [
+      "l’Etat"
+     ]
+    },
+    {
+     "prompt": "Pourquoi les gens attendent-ils les soldes?",
+     "choices": [
+      "pour acheter des vêtements bon marché",
+      "pour suivre la mode",
+      "pour voir les couturiers"
+     ],
+     "answers": [
+      "pour acheter des vêtements bon marché"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb13",
+   "exercise": "Exercice 13",
+   "page": 241,
+   "kind": "reading",
+   "grading": "self",
+   "quote": "Exercice 13. Découvrez votre style vestimentaire. A. Lisez les phrases suivantes et choisissez la réponse qui vous convient le mieux.",
+   "title": "Découvrez votre style vestimentaire",
+   "reading": [
+    "Vous adoptez plutôt le style BCBG (Bon chic, bon genre --> classic style) qui est classique, parfois habillé mais jamais de mauvais goût.",
+    "Il est clair que vous aimez le noir et les couleurs sombres. Votre style est gothique et le cuir est un élément important dans votre look.",
+    "Très actif et toujours prêt à faire de l’exercice, vous êtes sportif et aimez les vêtements qui vous permettent de faire des activités physiques.",
+    "Vous préférez être à l’aise (comfortable) et choisissez des vêtements décontractés. Le style baba cool (hippy, flower child) vous va très bien."
+   ],
+   "reading_pages": [
+    242
+   ],
+   "instructions": "Exercice 13 (textbook p. 241, continued on p. 242), adapted for one learner: A. read each sentence and choose the answer that suits you best (a, b, c or d) in a full sentence. B. Count your a, b, c and d: the note gives the style of each majority, in order (a, b, c, d). C. In class you compare with a partner; here say what your style is and why.",
+   "items": [
+    {
+     "prompt": "Pour aller en cours, je mets plutôt… a. une chemise blanche et un pantalon / un chemisier blanc et une jupe; b. un tee-shirt noir et un jean noir; c. un tee-shirt et un short; d. une chemise à fleurs / une robe longue",
+     "reference": "Pour aller en cours, je mets plutôt un tee-shirt et un short. (c)",
+     "cues": "Mettre: je mets."
+    },
+    {
+     "prompt": "Quand je sors en boîte, je mets plutôt… a. un costume et une cravate / une robe élégante; b. une chemise noire et un pantalon en cuir / une jupe en cuir; c. un survêtement; d. un tee-shirt et un jean / une robe à fleurs",
+     "reference": "Quand je sors en boîte, je mets plutôt un tee-shirt et un jean. (d)"
+    },
+    {
+     "prompt": "Quand il fait froid, je mets plutôt… a. un manteau; b. un imperméable sombre; c. un anorak; d. une écharpe en laine",
+     "reference": "Quand il fait froid, je mets plutôt un anorak. (c)"
+    },
+    {
+     "prompt": "En été, je mets plutôt… a. un bermuda et un polo; b. un jean noir; c. un short et un tee-shirt; d. un tee-shirt et short décontracté / un maillot de bain et une jupe",
+     "reference": "En été, je mets plutôt un short et un tee-shirt. (c)"
+    },
+    {
+     "prompt": "Dans un magasin de chaussures, j’achète… a. des chaussures en cuir / des talons hauts; b. des bottes noires; c. des baskets / des tennis; d. des sandales / des tongs",
+     "reference": "Dans un magasin de chaussures, j’achète des baskets. (c)"
+    },
+    {
+     "prompt": "Qu’est-ce que vous portez en hiver? a. un pull; b. une veste en cuir; c. un sweat / un corsaire; d. un cardigan",
+     "reference": "En hiver, je porte un pull. (a)"
+    },
+    {
+     "prompt": "Mon accessoire préféré: a. des lunettes de soleil; b. une ceinture large; c. une casquette; d. un chapeau",
+     "reference": "Mon accessoire préféré, c’est une casquette. (c)"
+    },
+    {
+     "prompt": "Mes sous-vêtements préférés sont… a. un caleçon à carreaux; b. un slip / un soutien-gorge noir; c. un boxer uni; d. un caleçon / une culotte à pois",
+     "reference": "Mes sous-vêtements préférés sont un boxer uni. (c)"
+    },
+    {
+     "prompt": "B-C. Count your answers: what is your style? Explain.",
+     "reference": "J’ai une majorité de c: je suis sportif. J’aime les vêtements qui me permettent de faire du sport, comme les baskets et les survêtements.",
+     "cues": "a = BCBG, b = gothique, c = sportif, d = baba cool."
+    }
+   ]
+  },
+  {
+   "id": "tb15",
+   "exercise": "Exercice 15",
+   "page": 243,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 15. Défilé de mode. Avec vos camarades de classe, organisez un petit défilé de mode.",
+   "title": "Défilé de mode",
+   "instructions": "Exercice 15 (textbook p. 243), adapted for one learner: in class you organise a fashion show with classmates who have different looks and describe their clothes and colours. Here describe three looks: what you wear today, a dressy look (un look habillé) and a casual look (un look décontracté), with the colours.",
+   "items": [
+    {
+     "prompt": "Describe what you are wearing today.",
+     "reference": "Aujourd’hui, je porte un jean bleu, un tee-shirt blanc et des baskets noires.",
+     "cues": "Colour adjectives follow the noun and agree: des baskets noires."
+    },
+    {
+     "prompt": "Describe a dressy look (un look habillé).",
+     "reference": "Il porte un costume gris, une chemise blanche et une cravate rouge.",
+     "cues": "un costume, une cravate, une robe élégante, des talons hauts"
+    },
+    {
+     "prompt": "Describe a casual look (un look décontracté).",
+     "reference": "Elle porte un short beige, un polo vert et des sandales.",
+     "cues": "un short, un sweat, des tongs"
+    }
+   ]
+  },
+  {
+   "id": "tb16",
+   "exercise": "Exercice 16",
+   "page": 243,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 16. Qu’est-ce que tu fais en général? Posez les questions suivantes à un nouveau partenaire.",
+   "title": "Qu’est-ce que tu fais en général?",
+   "instructions": "Exercice 16 (textbook p. 243), adapted for one learner: each question is asked to you: answer with a full sentence.",
+   "items": [
+    {
+     "prompt": "En général, qu’est-ce que tu fais le week-end?",
+     "reference": "En général, le week-end, je dors tard et je sors avec mes amis."
+    },
+    {
+     "prompt": "En général, qu’est-ce que tu prends au petit-déjeuner?",
+     "reference": "En général, je prends du café et des céréales.",
+     "cues": "Prendre + partitive."
+    },
+    {
+     "prompt": "En général, qu’est-ce que tu regardes à la télé?",
+     "reference": "En général, je regarde les informations et des séries."
+    },
+    {
+     "prompt": "En général, qu’est-ce que tu portes pour aller en classe?",
+     "reference": "En général, je porte un jean et un sweat."
+    },
+    {
+     "prompt": "En général, qu’est-ce que tu achètes souvent en vacances?",
+     "reference": "En vacances, j’achète souvent des cartes postales et des souvenirs.",
+     "cues": "Acheter: j’achète."
+    }
+   ]
+  },
+  {
+   "id": "tb17",
+   "exercise": "Exercice 17",
+   "page": 243,
+   "kind": "communication",
+   "grading": "exact",
+   "quote": "Exercice 17. Devinettes. Posez les questions suivantes à un nouveau partenaire.",
+   "title": "Devinettes",
+   "instructions": "Exercice 17 (textbook p. 243), adapted for one learner: answer each riddle, then write one of your own with qu’est-ce qui.",
+   "items": [
+    {
+     "prompt": "Qu’est-ce qui est rouge et liquide et que les Français adorent?",
+     "answers": [
+      "le vin",
+      "le vin rouge",
+      "du vin",
+      "du vin rouge"
+     ]
+    },
+    {
+     "prompt": "Qu’est-ce qui est rond et orange et qui produit du jus?",
+     "answers": [
+      "l’orange",
+      "une orange",
+      "les oranges",
+      "des oranges"
+     ]
+    },
+    {
+     "prompt": "Qu’est-ce qui est de plusieurs couleurs et qui parfume?",
+     "answers": [
+      "les fleurs",
+      "des fleurs",
+      "une fleur",
+      "la fleur",
+      "un bouquet de fleurs"
+     ]
+    },
+    {
+     "prompt": "Qu’est-ce qui est doré et liquide et que les étudiants adorent?",
+     "answers": [
+      "la bière",
+      "de la bière",
+      "une bière"
+     ]
+    },
+    {
+     "prompt": "Qu’est-ce qui est haut, en métal, très célèbre et qui se trouve en Europe?",
+     "answers": [
+      "la tour Eiffel",
+      "la Tour Eiffel"
+     ]
+    },
+    {
+     "prompt": "A votre tour! Write a riddle of your own.",
+     "reference": "Qu’est-ce qui est jaune, chaud et qui brille dans le ciel? Le soleil.",
+     "cues": "Qu’est-ce qui est … et qui …?",
+     "grading": "self"
+    }
+   ]
+  },
+  {
+   "id": "tb18",
+   "exercise": "Exercice 18",
+   "page": 243,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 18. Les Français et les étudiants du Français interactif. Posez les questions suivantes à un partenaire:",
+   "title": "Les Français et les étudiants du Français interactif",
+   "instructions": "Exercice 18 (textbook p. 243), adapted for one learner: answer about the people of Français interactif (the French speakers in the videos, Tex and his friends, the UT students).",
+   "items": [
+    {
+     "prompt": "Qui est-ce que tu aimes bien?",
+     "reference": "J’aime bien Tex.",
+     "cues": "Qui est-ce que = object: j’aime bien …"
+    },
+    {
+     "prompt": "Qui est-ce que tu comprends toujours?",
+     "reference": "Je comprends toujours Franck."
+    },
+    {
+     "prompt": "Qui est-ce que tu trouves drôle?",
+     "reference": "Je trouve Joe-Bob drôle."
+    },
+    {
+     "prompt": "Qui est-ce que tu trouves sérieux?",
+     "reference": "Je trouve Edouard sérieux."
+    },
+    {
+     "prompt": "Qui est-ce que tu veux rencontrer?",
+     "reference": "Je veux rencontrer Virginie."
+    }
+   ]
+  },
+  {
+   "id": "tb19",
+   "exercise": "Exercice 19",
+   "page": 243,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 19. Quiz sportif. 1. Qui a gagné le championnat de football américain universitaire l’année dernière?",
+   "title": "Quiz sportif",
+   "instructions": "Exercice 19 (textbook p. 243), adapted for one learner: answer the questions (the answers change every year: look them up if you don’t know), then write a question of your own with qui or qu’est-ce que.",
+   "items": [
+    {
+     "prompt": "Qui a gagné le championnat de football américain universitaire l’année dernière?",
+     "cues": "[Team] a gagné le championnat."
+    },
+    {
+     "prompt": "Qui a gagné le Tour de France l’été dernier?",
+     "cues": "[Name] a gagné le Tour de France."
+    },
+    {
+     "prompt": "A votre tour! Write a sports question.",
+     "reference": "Qui a gagné la Coupe du monde de football en 2018? La France.",
+     "cues": "Qui a gagné …? / Qu’est-ce que …?"
+    }
+   ]
+  },
+  {
+   "id": "tb23",
+   "exercise": "Exercice 23",
+   "page": 245,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 23. Interviewez votre célébrité préférée! A. Choisissez une célébrité et imaginez que vous pouvez l’interviewer.",
+   "title": "Interviewez votre célébrité préférée!",
+   "instructions": "Exercice 23 (textbook p. 245), adapted for one learner: choose a celebrity and write six questions for him or her, using qui est-ce que, qui est-ce qui, qu’est-ce que, qu’est-ce qui, preposition + qui and preposition + quoi. B. In class you compare questions; here compare with the model.",
+   "items": [
+    {
+     "prompt": "qui est-ce que …?",
+     "reference": "Qui est-ce que vous admirez le plus?",
+     "cues": "Object, a person."
+    },
+    {
+     "prompt": "qui est-ce qui …?",
+     "reference": "Qui est-ce qui vous a aidé au début de votre carrière?",
+     "cues": "Subject, a person."
+    },
+    {
+     "prompt": "qu’est-ce que …?",
+     "reference": "Qu’est-ce que vous faites le dimanche?",
+     "cues": "Object, a thing."
+    },
+    {
+     "prompt": "qu’est-ce qui …?",
+     "reference": "Qu’est-ce qui vous rend heureux?",
+     "cues": "Subject, a thing."
+    },
+    {
+     "prompt": "preposition + qui …?",
+     "reference": "Avec qui est-ce que vous aimez travailler?",
+     "cues": "avec qui, à qui, pour qui …"
+    },
+    {
+     "prompt": "preposition + quoi …?",
+     "reference": "De quoi est-ce que vous avez peur?",
+     "cues": "de quoi, à quoi, avec quoi …"
+    }
+   ]
+  },
+  {
+   "id": "tb25",
+   "exercise": "Exercice 25",
+   "page": 246,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 25. Vrai ou faux? Vrai Faux 1. Il faut étudier le français tous les jours.",
+   "title": "Vrai ou faux?",
+   "instructions": "Exercice 25 (textbook p. 246): say whether each sentence is true or false for you (vrai: repeat it; faux: correct it), with impersonal expressions (il faut, il est + adjective + de + infinitive).",
+   "items": [
+    {
+     "prompt": "Il faut étudier le français tous les jours.",
+     "reference": "Vrai, il faut étudier le français tous les jours."
+    },
+    {
+     "prompt": "Pour être en bonne forme, il est essentiel de boire un verre de vin rouge tous les jours.",
+     "reference": "Faux, il n’est pas essentiel de boire du vin rouge tous les jours.",
+     "cues": "Il n’est pas + adjective + de."
+    },
+    {
+     "prompt": "Il est difficile de ne pas parler anglais en classe.",
+     "reference": "Vrai, il est difficile de ne pas parler anglais en classe.",
+     "cues": "Ne pas together before an infinitive."
+    },
+    {
+     "prompt": "Il est amusant de faire du sport.",
+     "reference": "Vrai, il est amusant de faire du sport."
+    },
+    {
+     "prompt": "Il est important de mettre un anorak quand il fait chaud.",
+     "reference": "Faux, il est important de mettre un anorak quand il fait froid."
+    },
+    {
+     "prompt": "Il n’est pas fatigant de faire du sport tous les jours.",
+     "reference": "Faux, il est fatigant de faire du sport tous les jours."
+    },
+    {
+     "prompt": "Pour mincir, il vaut mieux ne jamais manger de chocolat.",
+     "reference": "Faux, il vaut mieux manger un peu de chocolat de temps en temps.",
+     "cues": "Il vaut mieux + infinitive."
+    },
+    {
+     "prompt": "Il ne faut pas fumer dans les avions.",
+     "reference": "Vrai, il ne faut pas fumer dans les avions.",
+     "cues": "Il ne faut pas = one must not."
+    }
+   ]
+  },
+  {
+   "id": "tb27",
+   "exercise": "Exercice 27",
+   "page": 247,
+   "kind": "grammar",
+   "skill": "practice",
+   "grading": "choice",
+   "quote": "Exercice 27. Corey, alors! Corey n’est pas très sage! Avec un partenaire donnez-lui des conseils.",
+   "title": "Corey, alors!",
+   "instructions": "Exercice 27 (textbook p. 247): Corey is not very wise. Complete each piece of advice with the right infinitive.",
+   "items": [
+    {
+     "prompt": "Corey est très stressé. Il est indispensable de …",
+     "choices": [
+      "se détendre",
+      "consulter un médecin",
+      "ne pas sortir pendant la semaine",
+      "respecter les règles de l’université"
+     ],
+     "answers": [
+      "se détendre"
+     ]
+    },
+    {
+     "prompt": "Corey est malade. Il est important de …",
+     "choices": [
+      "consulter un médecin",
+      "mettre des vêtements plus branchés",
+      "se détendre",
+      "faire une activité sportive raisonnable"
+     ],
+     "answers": [
+      "consulter un médecin"
+     ]
+    },
+    {
+     "prompt": "Corey fait la fête tous les soirs. Il vaut mieux …",
+     "choices": [
+      "ne pas sortir pendant la semaine",
+      "manger plus de fruits et de légumes",
+      "consulter un médecin",
+      "mettre des vêtements plus branchés"
+     ],
+     "answers": [
+      "ne pas sortir pendant la semaine"
+     ]
+    },
+    {
+     "prompt": "Corey ne mange pas bien. Il est essentiel de …",
+     "choices": [
+      "manger plus de fruits et de légumes",
+      "respecter les règles de l’université",
+      "se détendre",
+      "faire des promenades et de manger moins"
+     ],
+     "answers": [
+      "manger plus de fruits et de légumes"
+     ]
+    },
+    {
+     "prompt": "Corey grossit. Il est nécessaire de …",
+     "choices": [
+      "faire des promenades et de manger moins",
+      "ne pas sortir pendant la semaine",
+      "mettre des vêtements plus branchés",
+      "consulter un médecin"
+     ],
+     "answers": [
+      "faire des promenades et de manger moins"
+     ]
+    },
+    {
+     "prompt": "Corey fume en classe. Il faut …",
+     "choices": [
+      "respecter les règles de l’université",
+      "faire une activité sportive raisonnable",
+      "se détendre",
+      "manger plus de fruits et de légumes"
+     ],
+     "answers": [
+      "respecter les règles de l’université"
+     ]
+    },
+    {
+     "prompt": "Corey ne fait jamais d’exercice mais il commence à faire de l’escalade. Il est important de …",
+     "choices": [
+      "faire une activité sportive raisonnable",
+      "ne pas sortir pendant la semaine",
+      "consulter un médecin",
+      "mettre des vêtements plus branchés"
+     ],
+     "answers": [
+      "faire une activité sportive raisonnable"
+     ]
+    },
+    {
+     "prompt": "Corey porte des vêtements démodés. Il faut …",
+     "choices": [
+      "mettre des vêtements plus branchés",
+      "respecter les règles de l’université",
+      "se détendre",
+      "manger plus de fruits et de légumes"
+     ],
+     "answers": [
+      "mettre des vêtements plus branchés"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb34",
+   "exercise": "Exercice 34",
+   "page": 251,
+   "kind": "grammar",
+   "skill": "practice",
+   "grading": "self",
+   "quote": "Exercice 34. Etes-vous d’accord ou pas d’accord? A. Lisez les phrases suivantes et décidez si la phrase vous décrit ou non.",
+   "title": "Etes-vous d’accord ou pas d’accord?",
+   "instructions": "Exercice 34 (textbook p. 251): A. say whether each sentence describes you too: moi aussi or pas moi. B. For negative sentences: moi non plus or moi si. C. Answer the question.",
+   "items": [
+    {
+     "prompt": "A. Tammy veut habiter en France.",
+     "reference": "Moi aussi. (Pas moi.)",
+     "cues": "Affirmative sentence → moi aussi / pas moi."
+    },
+    {
+     "prompt": "A. Bette est née en mai.",
+     "reference": "Pas moi. (Moi aussi.)"
+    },
+    {
+     "prompt": "A. Corey dîne avec ses parents mercredi soir.",
+     "reference": "Pas moi. (Moi aussi.)"
+    },
+    {
+     "prompt": "A. Joe-Bob offre des fleurs à son chien pour la Saint-Valentin.",
+     "reference": "Pas moi!"
+    },
+    {
+     "prompt": "B. Edouard ne reçoit pas beaucoup d’emails.",
+     "reference": "Moi si. (Moi non plus.)",
+     "cues": "Negative sentence → moi non plus / moi si."
+    },
+    {
+     "prompt": "B. Paw-Paw ne sort jamais le vendredi soir.",
+     "reference": "Moi si. (Moi non plus.)"
+    },
+    {
+     "prompt": "B. Corey n’a pas d’amis.",
+     "reference": "Moi si!"
+    },
+    {
+     "prompt": "B. Bette ne met jamais de tee-shirts.",
+     "reference": "Moi si. (Moi non plus.)"
+    },
+    {
+     "prompt": "C. How do the answers differ in A and in B?",
+     "reference": "To agree with an affirmative sentence you say moi aussi (disagree: pas moi); to agree with a negative sentence you say moi non plus (disagree: moi si).",
+     "cues": "Aussi ↔ non plus; si contradicts a negative."
+    }
+   ]
+  },
+  {
+   "id": "tb35",
+   "exercise": "Exercice 35",
+   "page": 251,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 35. Et toi? Posez les questions suivantes à un partenaire et comparez vos réponses.",
+   "title": "Et toi?",
+   "instructions": "Exercice 35 (textbook p. 251), adapted for one learner: a partner tells you each thing: answer with moi aussi / pas moi or moi non plus / moi si and a full sentence. Modèle: Je fume. Et toi? Moi aussi, je fume. OU Pas moi, je ne fume pas. Je ne fume pas. Et toi? Moi non plus, je ne fume pas. OU Moi si, je fume.",
+   "items": [
+    {
+     "prompt": "J’aime voyager. Et toi?",
+     "reference": "Moi aussi, j’aime voyager."
+    },
+    {
+     "prompt": "Je ne danse jamais chez moi. Et toi?",
+     "reference": "Moi si, je danse chez moi! (Moi non plus, je ne danse jamais chez moi.)"
+    },
+    {
+     "prompt": "Je suis sorti(e) hier soir. Et toi?",
+     "reference": "Pas moi, je ne suis pas sorti(e) hier soir."
+    },
+    {
+     "prompt": "Je ne fais pas de sport extrême. Et toi?",
+     "reference": "Moi non plus, je ne fais pas de sport extrême."
+    },
+    {
+     "prompt": "Imagine another situation and answer it.",
+     "reference": "Je n’aime pas le café. Et toi? Moi si, j’aime le café.",
+     "cues": "An affirmative and a negative sentence."
+    }
+   ]
+  }
+ ]
 }
