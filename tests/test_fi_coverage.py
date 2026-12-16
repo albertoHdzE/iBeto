@@ -250,8 +250,8 @@ def test_excluded_rows_are_reviewed_as_objectives(pack):
             assert all("interviews" in rows[r]["url"] or "vid_int" in rows[r]["url"] for r in o["rows"].split(";"))
         assert o["review"], o["objective"]
     counted = [o for o in objs if o["decision"] != "not-an-objective"]
-    assert (len(objs), len(counted)) == (197, 167)
-    assert Counter(o["decision"] for o in counted) == {"gap": 97, "substitute": 67, "duplicate": 3}
+    assert (len(objs), len(counted)) == (200, 170)
+    assert Counter(o["decision"] for o in counted) == {"gap": 100, "substitute": 67, "duplicate": 3}
     # negative controls: a substitute citing a third-party song worksheet or nothing, and a duplicate with an item
     # of another set, do not pass
     song = {"rows": "c05-104", "source": "https://www.laits.utexas.edu/fi/chansons/05/ch_05.pdf"}

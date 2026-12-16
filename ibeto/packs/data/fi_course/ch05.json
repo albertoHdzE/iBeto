@@ -429,5 +429,910 @@
     ]
    }
   ]
- }
+ },
+ "activities": [
+  {
+   "id": "tb01",
+   "exercise": "Exercice 1",
+   "page": 113,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 1. Quels sont vos goûts (tastes)? A. Complétez les phrases suivantes.",
+   "title": "Quels sont vos goûts?",
+   "instructions": "Exercice 1 (textbook p. 113), adapted for one learner: complete the sentences about your tastes, report a partner's, and compare. Rappel: use a definite article (le, la, les) with verbs of preference. Modèle: J’adore les escargots mais mon partenaire préfère la truite.",
+   "items": [
+    {
+     "prompt": "A. Comme légume, j’aime … et je déteste … .",
+     "reference": "Comme légume, j’aime les haricots verts et je déteste les épinards.",
+     "cues": "Le, la, les after aimer and détester (not du, de la)."
+    },
+    {
+     "prompt": "Comme fruit, j’aime … et je déteste … .",
+     "reference": "Comme fruit, j’aime les fraises et je déteste les bananes.",
+     "cues": "Les fraises: plural for things you eat several of."
+    },
+    {
+     "prompt": "Comme viande, j’aime … et je déteste … .",
+     "reference": "Comme viande, j’aime le poulet et je déteste le veau.",
+     "cues": "Le poulet, le bœuf, le porc…"
+    },
+    {
+     "prompt": "Comme poisson, j’aime … et je déteste … .",
+     "reference": "Comme poisson, j’aime le saumon et je déteste la truite.",
+     "cues": "Le saumon, la truite, le thon…"
+    },
+    {
+     "prompt": "Comme charcuterie, j’aime … et je déteste … ; comme boisson, j’aime … et je déteste … .",
+     "reference": "Comme charcuterie, j’aime le jambon et je déteste le pâté. Comme boisson, j’aime le jus d’orange et je déteste le lait.",
+     "cues": "Still the definite article."
+    },
+    {
+     "prompt": "B. Your partner says: « Comme légume, j’aime les carottes et je déteste les petits pois. » Report it.",
+     "reference": "Comme légume, il aime les carottes et il déteste les petits pois.",
+     "cues": "J’aime → il/elle aime."
+    },
+    {
+     "prompt": "C. Compare: you love the strawberries, your partner prefers the bananas.",
+     "reference": "J’adore les fraises mais mon partenaire préfère les bananes.",
+     "cues": "Mais to contrast; préfère (è)."
+    }
+   ]
+  },
+  {
+   "id": "nc-petit-dejeuner",
+   "culture": "NOTE CULTURELLE Le petit-déjeuner",
+   "page": 116,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE Le petit-déjeuner D’habitude au petit-déjeuner on prend un croissant",
+   "title": "Note culturelle: Le petit-déjeuner",
+   "reading": [
+    "D’habitude au petit-déjeuner on prend un croissant (ou du pain avec du beurre et de la confiture) avec du café au lait ou du chocolat chaud. Les Français ne mangent jamais d’oeufs ou de jambon le matin. On boit aussi du jus de fruit. Certains gens préfèrent les céréales.",
+    "En général, les Français aiment les repas structurés, en famille ou avec des amis, qui durent assez longtemps. Il n’est pas rare de passer trois ou quatre heures à table le dimanche après-midi. Pour manger correctement, il est nécessaire de prendre son temps et de diversifier sa nourriture.",
+    "Le repas de midi",
+    "Le repas de midi est traditionnellement le repas le plus important de la journée. Souvent, les magasins, les banques, et les bureaux de poste sont fermés entre midi et deux heures. A quatorze heures, les restaurants ferment et le service recommence vers vingt heures. D’habitude, les Français ne prennent pas le dîner avant vingt heures."
+   ],
+   "instructions": "Read the culture note (textbook p. 116), then answer.",
+   "items": [
+    {
+     "prompt": "Au petit-déjeuner, d’habitude, on prend…",
+     "choices": [
+      "un croissant avec du café au lait",
+      "des oeufs et du jambon",
+      "une salade et du fromage"
+     ],
+     "answers": [
+      "un croissant avec du café au lait"
+     ]
+    },
+    {
+     "prompt": "Qu’est-ce que les Français ne mangent jamais le matin?",
+     "choices": [
+      "des oeufs ou du jambon",
+      "du pain avec du beurre",
+      "des céréales"
+     ],
+     "answers": [
+      "des oeufs ou du jambon"
+     ]
+    },
+    {
+     "prompt": "Le dimanche après-midi, on peut passer à table…",
+     "choices": [
+      "trois ou quatre heures",
+      "dix minutes",
+      "toute la nuit"
+     ],
+     "answers": [
+      "trois ou quatre heures"
+     ]
+    },
+    {
+     "prompt": "Traditionnellement, le repas le plus important de la journée est…",
+     "choices": [
+      "le repas de midi",
+      "le petit-déjeuner",
+      "le dîner"
+     ],
+     "answers": [
+      "le repas de midi"
+     ]
+    },
+    {
+     "prompt": "Souvent, les magasins et les banques sont fermés…",
+     "choices": [
+      "entre midi et deux heures",
+      "le matin",
+      "après vingt heures seulement"
+     ],
+     "answers": [
+      "entre midi et deux heures"
+     ]
+    },
+    {
+     "prompt": "D’habitude, les Français ne prennent pas le dîner avant…",
+     "choices": [
+      "vingt heures",
+      "dix-sept heures",
+      "minuit"
+     ],
+     "answers": [
+      "vingt heures"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb04",
+   "exercise": "Exercice 4",
+   "page": 117,
+   "kind": "vocabulary",
+   "skill": "practice",
+   "grading": "choice",
+   "quote": "Exercice 4. Les repas. Décidez avec un partenaire quand les Français prennent les aliments suivants.",
+   "title": "Les repas",
+   "instructions": "Exercice 4 (textbook p. 117): decide when the French usually eat each food, at breakfast or at lunch (the culture note « Le petit-déjeuner » says). Foods eaten at both (tea, bread, mineral water) are left out.",
+   "items": [
+    {
+     "prompt": "On prend de la salade…",
+     "choices": [
+      "au petit déjeuner",
+      "au déjeuner"
+     ],
+     "answers": [
+      "au déjeuner"
+     ]
+    },
+    {
+     "prompt": "On prend des céréales…",
+     "choices": [
+      "au petit déjeuner",
+      "au déjeuner"
+     ],
+     "answers": [
+      "au petit déjeuner"
+     ]
+    },
+    {
+     "prompt": "On boit du café au lait…",
+     "choices": [
+      "au petit déjeuner",
+      "au déjeuner"
+     ],
+     "answers": [
+      "au petit déjeuner"
+     ]
+    },
+    {
+     "prompt": "On mange du boeuf ou du veau…",
+     "choices": [
+      "au petit déjeuner",
+      "au déjeuner"
+     ],
+     "answers": [
+      "au déjeuner"
+     ]
+    },
+    {
+     "prompt": "On prend du beurre et de la confiture…",
+     "choices": [
+      "au petit déjeuner",
+      "au déjeuner"
+     ],
+     "answers": [
+      "au petit déjeuner"
+     ]
+    },
+    {
+     "prompt": "On mange des oeufs…",
+     "choices": [
+      "au petit déjeuner",
+      "au déjeuner"
+     ],
+     "answers": [
+      "au déjeuner"
+     ]
+    },
+    {
+     "prompt": "On boit du jus d’orange…",
+     "choices": [
+      "au petit déjeuner",
+      "au déjeuner"
+     ],
+     "answers": [
+      "au petit déjeuner"
+     ]
+    },
+    {
+     "prompt": "On prend une tarte aux pommes…",
+     "choices": [
+      "au petit déjeuner",
+      "au déjeuner"
+     ],
+     "answers": [
+      "au déjeuner"
+     ]
+    },
+    {
+     "prompt": "On mange des croissants…",
+     "choices": [
+      "au petit déjeuner",
+      "au déjeuner"
+     ],
+     "answers": [
+      "au petit déjeuner"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb06",
+   "exercise": "Exercice 6",
+   "page": 118,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 6. Qu’est-ce que tu manges? Posez ces questions à vos camarades.",
+   "title": "Qu’est-ce que tu manges?",
+   "instructions": "Exercice 6 (textbook p. 118), adapted for one learner: in class you ask classmates these questions. Here each is asked to you: answer oui or non with a full sentence (yours may be the other answer). After a negation, du, de la and des become de.",
+   "items": [
+    {
+     "prompt": "Est-ce que tu manges du pâté?",
+     "reference": "Non, je ne mange pas de pâté.",
+     "cues": "Pas de pâté."
+    },
+    {
+     "prompt": "Est-ce que tu prends de la salade tous les jours?",
+     "reference": "Oui, je prends de la salade tous les jours.",
+     "cues": "Je prends (prendre)."
+    },
+    {
+     "prompt": "Est-ce que tu bois de l’eau minérale?",
+     "reference": "Oui, je bois de l’eau minérale.",
+     "cues": "Boire: je bois."
+    },
+    {
+     "prompt": "Est-ce que tu manges des escargots?",
+     "reference": "Non, je ne mange pas d’escargots.",
+     "cues": "Des → d’ before a vowel after pas."
+    },
+    {
+     "prompt": "Est-ce que tu prends souvent du poisson?",
+     "reference": "Oui, je prends souvent du poisson.",
+     "cues": "Souvent after the verb."
+    },
+    {
+     "prompt": "Est-ce que tu manges du yaourt?",
+     "reference": "Oui, je mange du yaourt.",
+     "cues": "Du yaourt / pas de yaourt."
+    },
+    {
+     "prompt": "Est-ce que tu bois du jus d’orange au petit déjeuner?",
+     "reference": "Non, je ne bois pas de jus d’orange au petit déjeuner.",
+     "cues": "Pas de jus."
+    },
+    {
+     "prompt": "Est-ce que tu prends le dessert avant le dîner?",
+     "reference": "Non, je ne prends pas le dessert avant le dîner!",
+     "cues": "Le dessert (a definite article) stays after pas."
+    },
+    {
+     "prompt": "Est-ce que tu manges souvent de la viande?",
+     "reference": "Oui, je mange souvent de la viande.",
+     "cues": "De la viande / pas de viande."
+    },
+    {
+     "prompt": "Est-ce que tu aimes manger des plats épicés?",
+     "reference": "Oui, j’aime manger des plats épicés.",
+     "cues": "J’aime + infinitive."
+    }
+   ]
+  },
+  {
+   "id": "tb10",
+   "exercise": "Exercice 10",
+   "page": 119,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 10. Qu’est-ce qu’ils mangent? Qu’est-ce qu’ils mangent? Qu’est-ce qu’ils ne mangent pas?",
+   "title": "Qu’est-ce qu’ils mangent?",
+   "instructions": "Exercice 10 (textbook p. 119): say what each group eats and never eats. Modèle: les végétariens: Les végétariens mangent des oranges, des carottes et de la salade. Ils mangent peut-être du poisson, mais ils ne mangent jamais de boeuf.",
+   "items": [
+    {
+     "prompt": "les athlètes",
+     "reference": "Les athlètes mangent des pâtes, du poulet et des légumes. Ils boivent beaucoup d’eau, mais ils ne mangent jamais de frites.",
+     "cues": "Du, de la, des for some; ne … jamais de for never."
+    },
+    {
+     "prompt": "les personnes qui font un régime",
+     "reference": "Les personnes qui font un régime mangent de la salade, du poisson et des fruits. Elles ne mangent jamais de gâteau.",
+     "cues": "Les personnes → elles."
+    },
+    {
+     "prompt": "les enfants",
+     "reference": "Les enfants mangent des pâtes, du fromage et des bonbons. Ils ne mangent jamais d’escargots.",
+     "cues": "Jamais d’ before a vowel."
+    }
+   ]
+  },
+  {
+   "id": "tb12",
+   "exercise": "Exercice 12",
+   "page": 121,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 12. Vos goûts -- Qu’est-ce que vous prenez? A. Posez les questions suivantes à un partenaire.",
+   "title": "Vos goûts: qu’est-ce que vous prenez?",
+   "instructions": "Exercice 12 (textbook p. 121), adapted for one learner: answer each question as you would to a partner, with three things.",
+   "items": [
+    {
+     "prompt": "Qu’est-ce que tu prends au petit-déjeuner d’habitude?",
+     "reference": "Au petit-déjeuner, je prends du pain, du beurre et du café.",
+     "cues": "Je prends + du / de la / des."
+    },
+    {
+     "prompt": "Qu’est-ce que tu prends au déjeuner d’habitude?",
+     "reference": "Au déjeuner, je prends une salade, du poulet et de l’eau.",
+     "cues": "De l’ before a vowel."
+    },
+    {
+     "prompt": "Qu’est-ce que tu prends au goûter d’habitude?",
+     "reference": "Au goûter, je prends un fruit, du chocolat et du jus d’orange.",
+     "cues": "Un fruit: a whole item takes un/une."
+    },
+    {
+     "prompt": "Qu’est-ce que tu prends au dîner d’habitude?",
+     "reference": "Au dîner, je prends de la soupe, du poisson et des légumes.",
+     "cues": "Three things, each with its article."
+    }
+   ]
+  },
+  {
+   "id": "tb14",
+   "exercise": "Exercice 14",
+   "page": 122,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 14. Trop, beaucoup, un peu, ou pas du tout? Posez les questions suivantes à un camarade et notez ses réponses.",
+   "title": "Trop, beaucoup, un peu, ou pas du tout?",
+   "instructions": "Exercice 14 (textbook p. 122), adapted for one learner: answer each question with trop de, beaucoup de, un peu de or ne … pas de. Modèle: Tu manges du pain? Oui, je mange beaucoup de pain. ou Non, je ne mange pas de pain.",
+   "items": [
+    {
+     "prompt": "Tu manges de la viande rouge?",
+     "reference": "Oui, je mange un peu de viande rouge.",
+     "cues": "After an expression of quantity: de, with no article."
+    },
+    {
+     "prompt": "Tu manges de la salade?",
+     "reference": "Oui, je mange beaucoup de salade.",
+     "cues": "Beaucoup de salade."
+    },
+    {
+     "prompt": "Tu manges du beurre?",
+     "reference": "Oui, je mange trop de beurre.",
+     "cues": "Trop de beurre."
+    },
+    {
+     "prompt": "Tu manges des pâtisseries?",
+     "reference": "Non, je ne mange pas de pâtisseries.",
+     "cues": "Pas de pâtisseries."
+    },
+    {
+     "prompt": "Tu manges des fruits?",
+     "reference": "Oui, je mange beaucoup de fruits.",
+     "cues": "Beaucoup de fruits."
+    },
+    {
+     "prompt": "Tu manges des légumes?",
+     "reference": "Oui, je mange un peu de légumes.",
+     "cues": "Un peu de légumes."
+    },
+    {
+     "prompt": "Tu manges du chocolat?",
+     "reference": "Oui, je mange trop de chocolat!",
+     "cues": "Trop de chocolat."
+    },
+    {
+     "prompt": "Tu manges du poisson?",
+     "reference": "Non, je ne mange pas de poisson.",
+     "cues": "Pas de poisson."
+    },
+    {
+     "prompt": "Your partner eats a lot of salad and fruit and doesn't eat pastries. Est-ce que votre partenaire mange bien? Pourquoi?",
+     "reference": "Oui, mon partenaire mange bien parce qu’il mange beaucoup de salade et de fruits et il ne mange pas de pâtisseries.",
+     "cues": "Parce que + reason, with beaucoup de / pas de."
+    }
+   ]
+  },
+  {
+   "id": "tb21",
+   "exercise": "Exercice 21",
+   "page": 127,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 21. Et toi? Posez les questions suivantes à un camarade et comparez vos réponses.",
+   "title": "Et toi?",
+   "instructions": "Exercice 21 (textbook p. 127), adapted for one learner: answer each question with an -ir verb, then compare with a partner (moi aussi / moi non plus). Modèle: Tu finis toujours tes devoirs? Oui, je finis toujours mes devoirs. / Non, je ne finis pas mes devoirs.",
+   "items": [
+    {
+     "prompt": "Tu finis toujours tes devoirs?",
+     "reference": "Oui, je finis toujours mes devoirs.",
+     "cues": "Finir: je finis, nous finissons."
+    },
+    {
+     "prompt": "Tu réussis souvent tes examens?",
+     "reference": "Oui, je réussis souvent mes examens.",
+     "cues": "Je réussis."
+    },
+    {
+     "prompt": "Tu choisis des cours difficiles?",
+     "reference": "Non, je ne choisis pas de cours difficiles.",
+     "cues": "Pas de after the negation."
+    },
+    {
+     "prompt": "Tu accomplis beaucoup?",
+     "reference": "Oui, j’accomplis beaucoup.",
+     "cues": "J’accomplis."
+    },
+    {
+     "prompt": "Tu obéis aux règles?",
+     "reference": "Oui, j’obéis aux règles.",
+     "cues": "Obéir à: aux règles."
+    },
+    {
+     "prompt": "Tu réfléchis avant de répondre?",
+     "reference": "Oui, je réfléchis avant de répondre.",
+     "cues": "Je réfléchis."
+    },
+    {
+     "prompt": "Your partner says: « Non, je ne finis pas mes devoirs. » You don't either. Answer.",
+     "reference": "Moi non plus, je ne finis pas mes devoirs.",
+     "cues": "Moi non plus agrees with a negative."
+    },
+    {
+     "prompt": "Conclude, about you and your partner: you always finish your homework.",
+     "reference": "Nous sommes de bons étudiants parce que nous finissons toujours nos devoirs.",
+     "cues": "Nous finissons (-issons)."
+    }
+   ]
+  },
+  {
+   "id": "tb22",
+   "exercise": "Exercice 22",
+   "page": 127,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 22. Les choix Quand vous allez au restaurant, qu’est-ce que vous choisissez en général?",
+   "title": "Les choix",
+   "instructions": "Exercice 22 (textbook p. 127), adapted for one learner: say what you choose at a restaurant, then compare with a partner. Quand tu vas au restaurant, est-ce que tu choisis…",
+   "items": [
+    {
+     "prompt": "…en entrée: une salade ou de la soupe ou … ?",
+     "reference": "En entrée, je choisis une salade.",
+     "cues": "Choisir: je choisis."
+    },
+    {
+     "prompt": "…comme plat principal: du poulet, du boeuf, un plat végétarien ou … ?",
+     "reference": "Comme plat principal, je choisis du poulet.",
+     "cues": "Du / un + noun."
+    },
+    {
+     "prompt": "…comme boisson: un coca, de l’eau, du thé ou … ?",
+     "reference": "Comme boisson, je choisis de l’eau.",
+     "cues": "De l’eau."
+    },
+    {
+     "prompt": "…en dessert: de la glace à la vanille, au chocolat, à la fraise ou … ?",
+     "reference": "En dessert, je choisis de la glace au chocolat.",
+     "cues": "Glace au chocolat, à la vanille."
+    },
+    {
+     "prompt": "Your partner chooses a salad too. Say that you both choose a salad.",
+     "reference": "Nous choisissons une salade.",
+     "cues": "Nous choisissons."
+    }
+   ]
+  },
+  {
+   "id": "tb24",
+   "exercise": "Exercice 24",
+   "page": 128,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 24. Un camarade de classe A. Choisissez un étudiant que tout le monde connaît bien.",
+   "title": "Un camarade de classe",
+   "instructions": "Exercice 24 (textbook p. 128), adapted for one learner: in class, groups guess facts about a classmate who has left the room. Here you write them about a friend you know well, with prendre, apprendre and comprendre. The model is about Marc.",
+   "items": [
+    {
+     "prompt": "… prend … (le bus, son vélo, sa voiture, un taxi…) pour aller à l’université.",
+     "reference": "Marc prend le bus pour aller à l’université.",
+     "cues": "Il prend."
+    },
+    {
+     "prompt": "… apprend … (l’espagnol, l’italien, l’allemand)",
+     "reference": "Il apprend l’espagnol.",
+     "cues": "Il apprend."
+    },
+    {
+     "prompt": "… comprend … (les maths, les sciences, la philosophie)",
+     "reference": "Il comprend les maths.",
+     "cues": "Il comprend."
+    },
+    {
+     "prompt": "Par contre, … ne prend pas … / n’apprend pas … / ne comprend pas … .",
+     "reference": "Par contre, Marc ne prend pas sa voiture. Il n’apprend pas l’allemand. Il ne comprend pas la philosophie.",
+     "cues": "N’ before a vowel: il n’apprend pas."
+    }
+   ]
+  },
+  {
+   "id": "tb25",
+   "exercise": "Exercice 25",
+   "page": 128,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 25. A quelle heure? Posez les questions suivantes à un partenaire.",
+   "title": "A quelle heure?",
+   "instructions": "Exercice 25 (textbook p. 128), adapted for one learner: answer as you would to a partner, then compare your habits.",
+   "items": [
+    {
+     "prompt": "A quelle heure est-ce que tu prends le petit déjeuner?",
+     "reference": "Je prends le petit déjeuner à sept heures et demie.",
+     "cues": "Je prends + le repas + à + heure."
+    },
+    {
+     "prompt": "A quelle heure est-ce que tu prends le déjeuner? et le dîner?",
+     "reference": "Je prends le déjeuner à midi et le dîner à dix-neuf heures.",
+     "cues": "À midi; à dix-neuf heures."
+    },
+    {
+     "prompt": "Your partner has dinner at 9 pm. Compare.",
+     "reference": "Mon partenaire prend le dîner à vingt et une heures, mais moi, je prends le dîner à dix-neuf heures. Nous n’avons pas les mêmes habitudes.",
+     "cues": "Il prend / je prends."
+    }
+   ]
+  },
+  {
+   "id": "nc-repas-francais",
+   "culture": "NOTE CULTURELLE Les repas",
+   "page": 130,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE Les repas français Les repas français sont bien variés et équilibrés.",
+   "title": "Note culturelle: Les repas français",
+   "reading": "Les repas français sont bien variés et équilibrés. On mange un peu de tout...des légumes, de la viande, de la salade, du pain, et du fromage. Après le fromage, on prend un fruit, un yaourt, ou bien un dessert. Et n’oubliez pas...on ne boit pas le café avec le dessert, mais après!",
+   "instructions": "Read the culture note (textbook p. 130), then answer.",
+   "items": [
+    {
+     "prompt": "Les repas français sont…",
+     "choices": [
+      "variés et équilibrés",
+      "rapides et simples",
+      "toujours végétariens"
+     ],
+     "answers": [
+      "variés et équilibrés"
+     ]
+    },
+    {
+     "prompt": "Après le fromage, on prend…",
+     "choices": [
+      "un fruit, un yaourt ou un dessert",
+      "la soupe",
+      "l’apéritif"
+     ],
+     "answers": [
+      "un fruit, un yaourt ou un dessert"
+     ]
+    },
+    {
+     "prompt": "On boit le café…",
+     "choices": [
+      "après le dessert",
+      "avec le dessert",
+      "avant le repas"
+     ],
+     "answers": [
+      "après le dessert"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb29",
+   "exercise": "Exercice 29",
+   "page": 130,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 29. Est-ce que vous aimez les mêmes boissons? Comparez vos boissons habituelles avec un partenaire.",
+   "title": "Est-ce que vous aimez les mêmes boissons?",
+   "instructions": "Exercice 29 (textbook p. 130), adapted for one learner: answer each question with boire, as you would to a partner. Modèle: Au petit déjeuner, qu’est-ce que tu bois? Je bois du café.",
+   "items": [
+    {
+     "prompt": "Qu’est-ce que tu bois au dîner?",
+     "reference": "Au dîner, je bois de l’eau.",
+     "cues": "Boire: je bois, tu bois, il boit."
+    },
+    {
+     "prompt": "Qu’est-ce que tu bois quand il fait chaud?",
+     "reference": "Quand il fait chaud, je bois de la limonade.",
+     "cues": "Du, de la, de l’."
+    },
+    {
+     "prompt": "Qu’est-ce que tu bois quand tu regardes la télé?",
+     "reference": "Quand je regarde la télé, je bois un coca.",
+     "cues": "Un coca (one can)."
+    },
+    {
+     "prompt": "Qu’est-ce que tu bois avec des plats salés?",
+     "reference": "Avec des plats salés, je bois de l’eau minérale.",
+     "cues": "Salé = salty."
+    },
+    {
+     "prompt": "Qu’est-ce que tu bois avec des plats sucrés?",
+     "reference": "Avec des plats sucrés, je bois du thé.",
+     "cues": "Sucré = sweet."
+    },
+    {
+     "prompt": "Your partner drinks coffee at breakfast, like you. Say it.",
+     "reference": "Nous buvons du café au petit déjeuner.",
+     "cues": "Nous buvons."
+    }
+   ]
+  },
+  {
+   "id": "tb30",
+   "exercise": "Exercice 30",
+   "page": 130,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 30. Vous êtes sceptique? A. En groupes de 3 ou 4, répondez aux questions suivantes.",
+   "title": "Vous êtes sceptique?",
+   "instructions": "Exercice 30 (textbook p. 130), adapted for one learner: in class groups answer and compare who is most sceptical. Here you answer each question with croire à, then report for a group.",
+   "items": [
+    {
+     "prompt": "Est-ce que vous croyez aux fantômes?",
+     "reference": "Non, je ne crois pas aux fantômes.",
+     "cues": "Croire: je crois; croire à + aux."
+    },
+    {
+     "prompt": "Est-ce que vous croyez aux extra-terrestres?",
+     "reference": "Oui, je crois aux extra-terrestres.",
+     "cues": "Je crois aux…"
+    },
+    {
+     "prompt": "Est-ce que vous croyez aux OVNIs?",
+     "reference": "Non, je ne crois pas aux OVNIs.",
+     "cues": "Ne … pas around crois."
+    },
+    {
+     "prompt": "Est-ce que vous croyez au Père Noël?",
+     "reference": "Non, je ne crois pas au Père Noël.",
+     "cues": "À + le = au."
+    },
+    {
+     "prompt": "B. Your group does not believe in ghosts or in UFOs. Report.",
+     "reference": "Nous ne croyons pas aux fantômes et nous ne croyons pas aux OVNIs. Nous sommes sceptiques!",
+     "cues": "Nous croyons (y)."
+    }
+   ]
+  },
+  {
+   "id": "nc-deroulement",
+   "culture": "NOTE CULTURELLE Déroulement",
+   "page": 131,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE Déroulement d’un repas français On prend l’apéritif avant le dîner",
+   "title": "Note culturelle: Déroulement d’un repas français",
+   "reading": "On prend l’apéritif avant le dîner pour ouvrir l’appétit. On mange souvent des olives, du saucisson, des chips, et des cacahuettes (peanuts). On prend ou bien des boissons non-alcoolisées comme des jus de fruits ou du coca, ou bien des boissons alcoolisées comme du muscat (a sweet wine from Provence), du pastis (licorice flavored liqueur mixed with water), un kir (white wine with cassis syrup) ou du porto (port). Avec le dîner on boit du vin ou de l’eau. Après le dessert, on prend un café et peut-être un digestif (an alcoholic after-dinner drink, such as a brandy or other liqueur).",
+   "instructions": "Read the culture note (textbook p. 131), then answer.",
+   "items": [
+    {
+     "prompt": "On prend l’apéritif…",
+     "choices": [
+      "avant le dîner, pour ouvrir l’appétit",
+      "après le dessert",
+      "au petit-déjeuner"
+     ],
+     "answers": [
+      "avant le dîner, pour ouvrir l’appétit"
+     ]
+    },
+    {
+     "prompt": "À l’apéritif, on mange souvent…",
+     "choices": [
+      "des olives, du saucisson, des chips et des cacahuettes",
+      "de la soupe",
+      "du gâteau"
+     ],
+     "answers": [
+      "des olives, du saucisson, des chips et des cacahuettes"
+     ]
+    },
+    {
+     "prompt": "Un kir, c’est…",
+     "choices": [
+      "du vin blanc avec du sirop de cassis",
+      "un jus de fruits",
+      "un café"
+     ],
+     "answers": [
+      "du vin blanc avec du sirop de cassis"
+     ]
+    },
+    {
+     "prompt": "Avec le dîner, on boit…",
+     "choices": [
+      "du vin ou de l’eau",
+      "du café",
+      "du lait"
+     ],
+     "answers": [
+      "du vin ou de l’eau"
+     ]
+    },
+    {
+     "prompt": "Après le dessert, on prend…",
+     "choices": [
+      "un café et peut-être un digestif",
+      "un apéritif",
+      "un kir"
+     ],
+     "answers": [
+      "un café et peut-être un digestif"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb32",
+   "exercise": "Exercice 32",
+   "page": 131,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 32. Vos habitudes. A. Avec un partenaire, décidez si les aliments suivants sont bons ou mauvais pour la santé.",
+   "title": "Vos habitudes",
+   "instructions": "Exercice 32 (textbook p. 131), adapted for one learner: decide which foods are good for your health, say what the typical student eats and drinks, give your opinion of a partner's habits, and describe your own.",
+   "items": [
+    {
+     "prompt": "A. Bon ou mauvais pour la santé? le pain, le poulet, le coca-cola, la salade, le fromage, la pizza, les légumes, le poisson, le lait, la bière, la viande rouge, la glace",
+     "reference": "Bons: le pain, le poulet, la salade, les légumes, le poisson, le lait. Mauvais (en excès): le coca-cola, la pizza, la bière, la viande rouge, la glace. Le fromage: bon, avec modération.",
+     "cues": "Is the class likely to agree with you? (Le coca-cola est mauvais pour la santé.)"
+    },
+    {
+     "prompt": "B. Qu’est-ce que l’étudiant(e) typique mange régulièrement? Qu’est-ce qu’il/elle boit régulièrement?",
+     "reference": "Il/Elle mange des pâtes. Il/Elle boit de l’eau. Il/Elle boit aussi beaucoup de café.",
+     "cues": "Modèle: Il/elle mange des pâtes. Il/elle boit de l’eau."
+    },
+    {
+     "prompt": "C. Your partner Sophie eats a lot of pizza, often drinks soda and doesn't eat enough vegetables. Give your opinion (modèle: Les habitudes de mon/ma partenaire, …, sont … parce qu’il/qu’elle mange beaucoup de … et boit souvent de … . A mon avis il/elle ne mange pas assez de … .)",
+     "reference": "Les habitudes de ma partenaire, Sophie, sont mauvaises parce qu’elle mange beaucoup de pizza et boit souvent du coca. A mon avis elle ne mange pas assez de légumes.",
+     "cues": "Beaucoup de, assez de: de with no article; boit souvent du coca (no quantity word)."
+    },
+    {
+     "prompt": "Devoirs: describe your own eating habits in a paragraph of 8 sentences.",
+     "cues": "Use du/de la/des for what you eat, de after quantities and negations, and boire, prendre, manger."
+    }
+   ]
+  },
+  {
+   "id": "tb33",
+   "exercise": "Exercice 33",
+   "page": 132,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 33. Vendredi soir! A. Choisissez un étudiant que tout le monde connaît bien.",
+   "title": "Vendredi soir!",
+   "instructions": "Exercice 33 (textbook p. 132), adapted for one learner: in class, groups guess a classmate's Friday evening, then check with him. Here you write the questions you would ask him (with est-ce que and où, avec qui, comment, quand, pourquoi), then answer them about a friend.",
+   "items": [
+    {
+     "prompt": "Ask where he goes on Friday evening.",
+     "reference": "Où est-ce que tu vas vendredi soir?",
+     "cues": "The question word goes before est-ce que."
+    },
+    {
+     "prompt": "Ask whom he goes with.",
+     "reference": "Avec qui est-ce que tu vas?",
+     "cues": "Avec qui est-ce que…"
+    },
+    {
+     "prompt": "Ask how they get there.",
+     "reference": "Comment est-ce que vous allez à cet endroit?",
+     "cues": "Comment est-ce que…"
+    },
+    {
+     "prompt": "Ask when (at what time) they go.",
+     "reference": "Quand est-ce que vous allez à cet endroit? (A quelle heure est-ce que vous y allez?)",
+     "cues": "Quand est-ce que…"
+    },
+    {
+     "prompt": "Ask why they go there.",
+     "reference": "Pourquoi est-ce que vous allez à cet endroit?",
+     "cues": "Pourquoi est-ce que…"
+    },
+    {
+     "prompt": "Now answer the five questions about a friend (Marc).",
+     "reference": "Il va au cinéma. Il va avec ses amis. Ils vont à cet endroit en bus. Ils vont à cet endroit à vingt heures. Ils vont à cet endroit pour voir un film.",
+     "cues": "Parce que + subject + verb, or pour + infinitive."
+    }
+   ]
+  },
+  {
+   "id": "tb35",
+   "exercise": "Exercice 35",
+   "page": 134,
+   "kind": "communication",
+   "grading": "exact",
+   "quote": "Exercice 35. Encore des questions! A. Quelles sont les questions à poser à un camarade de classe",
+   "title": "Encore des questions!",
+   "instructions": "Exercice 35 (textbook p. 134), adapted for one learner: write the questions you would ask a classmate. Section B is with est-ce que (graded); then write the dialogue the textbook asks for as homework.",
+   "items": [
+    {
+     "prompt": "A. Pour connaître son nom",
+     "grading": "self",
+     "reference": "Comment tu t’appelles? (Quel est ton nom?)",
+     "cues": "Tu: informal, to a classmate."
+    },
+    {
+     "prompt": "A. … sa nationalité",
+     "grading": "self",
+     "reference": "Quelle est ta nationalité?",
+     "cues": "Quelle agrees with nationalité."
+    },
+    {
+     "prompt": "A. … son âge",
+     "grading": "self",
+     "reference": "Quel âge as-tu? (Tu as quel âge?)",
+     "cues": "Age is avoir."
+    },
+    {
+     "prompt": "A. … ses passe-temps préférés",
+     "grading": "self",
+     "reference": "Quels sont tes passe-temps préférés?",
+     "cues": "Quels: masculine plural."
+    },
+    {
+     "prompt": "B. Avec est-ce que: pourquoi il étudie le français",
+     "answers": [
+      "Pourquoi est-ce que tu étudies le français?"
+     ]
+    },
+    {
+     "prompt": "B. … ce qu’il boit le matin",
+     "answers": [
+      "Qu’est-ce que tu bois le matin?"
+     ]
+    },
+    {
+     "prompt": "B. … s’il sort souvent",
+     "answers": [
+      "Est-ce que tu sors souvent?"
+     ]
+    },
+    {
+     "prompt": "B. … s’il a une page sur Facebook",
+     "answers": [
+      "Est-ce que tu as une page sur Facebook?"
+     ]
+    },
+    {
+     "prompt": "B. … quand il prend le petit déjeuner",
+     "answers": [
+      "Quand est-ce que tu prends le petit déjeuner?"
+     ]
+    },
+    {
+     "prompt": "B. … où il habite",
+     "answers": [
+      "Où est-ce que tu habites?"
+     ]
+    },
+    {
+     "prompt": "D. Devoirs: write a dialogue with at least 4 questions and 4 complete answers.",
+     "grading": "self",
+     "cues": "Each answer a full sentence that takes up the question's verb (Où est-ce que tu habites? J’habite à Austin.)."
+    }
+   ]
+  }
+ ]
 }

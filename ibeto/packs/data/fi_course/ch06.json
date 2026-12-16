@@ -390,5 +390,853 @@
     ]
    }
   ]
- }
+ },
+ "activities": [
+  {
+   "id": "nc-paris",
+   "culture": "NOTE CULTURELLE Paris",
+   "page": 141,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE Paris Paris est la plus grande ville de France et la capitale.",
+   "title": "Note culturelle: Paris",
+   "reading": "Paris est la plus grande ville de France et la capitale. La ville de Paris est divisée en 20 arrondissements. La Seine court au coeur de Paris et divise la ville en 2 parties, la rive gauche et la rive droite. Les deux rives sont reliées par 37 ponts qui traversent la Seine. Le pont le plus célèbre et le plus ancien s’appelle le Pont Neuf. Il y a aussi beaucoup de monuments à Paris. La Tour Eiffel est le site touristique le plus visité du monde.",
+   "instructions": "Read the culture note (textbook p. 141), then answer.",
+   "items": [
+    {
+     "prompt": "Paris est divisé en combien d’arrondissements?",
+     "choices": [
+      "20",
+      "37",
+      "2"
+     ],
+     "answers": [
+      "20"
+     ]
+    },
+    {
+     "prompt": "La Seine divise Paris en…",
+     "choices": [
+      "la rive gauche et la rive droite",
+      "le nord et le sud",
+      "vingt parties"
+     ],
+     "answers": [
+      "la rive gauche et la rive droite"
+     ]
+    },
+    {
+     "prompt": "Combien de ponts traversent la Seine à Paris?",
+     "choices": [
+      "37",
+      "20",
+      "56"
+     ],
+     "answers": [
+      "37"
+     ]
+    },
+    {
+     "prompt": "Le pont le plus ancien de Paris s’appelle…",
+     "choices": [
+      "le Pont Neuf",
+      "le Pont du Gard",
+      "le pont Alexandre III"
+     ],
+     "answers": [
+      "le Pont Neuf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nc-roissy",
+   "culture": "NOTE CULTURELLE l’aéroport Roissy",
+   "page": 144,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE l’aéroport Roissy Charles de Gaulle à Paris",
+   "title": "Note culturelle: l’aéroport Roissy Charles de Gaulle à Paris",
+   "reading": [
+    "Quand on arrive à l’aéroport CDG, pour aller au centre ville, on prend un taxi, un bus, ou le RER jusqu’au métro. Du Terminale 2, on va à la gare et on prend la ligne du RER. Le RER (Réseaux Express Régional) sert les alentours (surrounding areas) de Paris. Les lignes du RER sont indiquées par des lettres. Par contre, le métro est pour se déplacer en ville. Les lignes du métro sont indiquées par des numéros.",
+    "N’oubliez pas de composter (punch) votre ticket!"
+   ],
+   "errata": [
+    [
+     "Du Terminale 2",
+     "Du Terminal 2"
+    ],
+    [
+     "Réseaux Express Régional",
+     "Réseau Express Régional"
+    ]
+   ],
+   "instructions": "Read the culture note (textbook p. 144), then answer.",
+   "items": [
+    {
+     "prompt": "Pour aller de l’aéroport CDG au centre ville, on prend…",
+     "choices": [
+      "un taxi, un bus ou le RER",
+      "seulement le métro",
+      "un bateau"
+     ],
+     "answers": [
+      "un taxi, un bus ou le RER"
+     ]
+    },
+    {
+     "prompt": "Les lignes du RER sont indiquées par…",
+     "choices": [
+      "des lettres",
+      "des numéros",
+      "des couleurs"
+     ],
+     "answers": [
+      "des lettres"
+     ]
+    },
+    {
+     "prompt": "Les lignes du métro sont indiquées par…",
+     "choices": [
+      "des numéros",
+      "des lettres",
+      "des noms de villes"
+     ],
+     "answers": [
+      "des numéros"
+     ]
+    },
+    {
+     "prompt": "Le métro est pour…",
+     "choices": [
+      "se déplacer en ville",
+      "aller dans les alentours de Paris",
+      "aller à Lyon"
+     ],
+     "answers": [
+      "se déplacer en ville"
+     ]
+    },
+    {
+     "prompt": "Qu’est-ce qu’il ne faut pas oublier?",
+     "choices": [
+      "composter son ticket",
+      "acheter un plan",
+      "réserver une place"
+     ],
+     "answers": [
+      "composter son ticket"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb08",
+   "exercise": "Exercice 8",
+   "page": 144,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 8. Qu’est-ce que tu fais? Posez ces questions à vos camarades.",
+   "title": "Qu’est-ce que tu fais?",
+   "instructions": "Exercice 8 (textbook p. 144), adapted for one learner: in class you ask classmates and collect a signature for each « oui ». Here each question is asked to you: answer with a full sentence (yours may be the other answer).",
+   "items": [
+    {
+     "prompt": "Est-ce que tu attends les vacances impatiemment?",
+     "reference": "Oui, j’attends les vacances impatiemment.",
+     "cues": "Attendre: j’attends, tu attends, il attend."
+    },
+    {
+     "prompt": "Est-ce que tu apprends l’espagnol?",
+     "reference": "Non, je n’apprends pas l’espagnol.",
+     "cues": "Apprendre: j’apprends."
+    },
+    {
+     "prompt": "Est-ce que tu réponds souvent en classe?",
+     "reference": "Oui, je réponds souvent en classe.",
+     "cues": "Répondre: je réponds."
+    },
+    {
+     "prompt": "Est-ce que tu perds souvent ton temps?",
+     "reference": "Non, je ne perds pas souvent mon temps.",
+     "cues": "Perdre: je perds; ton → mon."
+    },
+    {
+     "prompt": "Est-ce que tu vas vendre tes livres? (à la fin du semestre)",
+     "reference": "Oui, je vais vendre mes livres à la fin du semestre.",
+     "cues": "Aller + infinitive: je vais vendre."
+    },
+    {
+     "prompt": "Est-ce que tu vas rendre visite à tes parents ce week-end?",
+     "reference": "Non, je ne vais pas rendre visite à mes parents ce week-end.",
+     "cues": "Rendre visite à + person."
+    },
+    {
+     "prompt": "Est-ce que tu comprends la politique?",
+     "reference": "Oui, je comprends la politique.",
+     "cues": "Comprendre: je comprends."
+    },
+    {
+     "prompt": "Est-ce que tu prends le bus régulièrement?",
+     "reference": "Non, je ne prends pas le bus régulièrement.",
+     "cues": "Prendre: je prends."
+    }
+   ]
+  },
+  {
+   "id": "tb09",
+   "exercise": "Exercice 9",
+   "page": 145,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 9. Sérieux (sérieuse) ou paresseux (paresseuse) A. Quel type d’étudiant êtes-vous?",
+   "title": "Sérieux (sérieuse) ou paresseux (paresseuse)",
+   "instructions": "Exercice 9 (textbook p. 145), adapted for one learner: say how often you do each thing (toujours, souvent, rarement, ne … jamais), compare with a partner, and decide what kind of student he is. Short adverbs are placed directly after the verb. Modèle: Je perds toujours les devoirs. Et toi? Moi aussi, je perds toujours les devoirs ou Pas moi, je ne perds jamais les devoirs.",
+   "items": [
+    {
+     "prompt": "A. Je perds les devoirs. (How often?)",
+     "reference": "Je perds rarement les devoirs.",
+     "cues": "Adverb after the verb: je perds rarement."
+    },
+    {
+     "prompt": "Je réponds aux questions du prof.",
+     "reference": "Je réponds souvent aux questions du prof.",
+     "cues": "Répondre à: aux questions."
+    },
+    {
+     "prompt": "J’attends la veille de l’examen pour réviser.",
+     "reference": "Je n’attends jamais la veille de l’examen pour réviser.",
+     "cues": "Ne … jamais around the verb."
+    },
+    {
+     "prompt": "Je rends les devoirs au prof.",
+     "reference": "Je rends toujours les devoirs au prof.",
+     "cues": "Rendre: je rends."
+    },
+    {
+     "prompt": "B. Your partner says: « Je perds toujours les devoirs. Et toi? » You never do.",
+     "reference": "Pas moi, je ne perds jamais les devoirs.",
+     "cues": "Pas moi + the negative sentence."
+    },
+    {
+     "prompt": "C. Your partner rarely answers the professor's questions and always waits for the night before the exam. Decide, in two sentences.",
+     "reference": "X est plutôt paresseux parce qu’il répond rarement aux questions du prof et il attend toujours la veille de l’examen pour réviser.",
+     "cues": "Il répond, il attend (no -t added to -re verbs: il répond)."
+    },
+    {
+     "prompt": "D. Devoirs: do you agree with your partner's decision about you? Write 8 sentences to justify your opinion.",
+     "cues": "Modèle: Je suis d’accord avec X. (Je ne suis pas d’accord.) Je suis sérieux parce que j’apprends beaucoup…"
+    }
+   ]
+  },
+  {
+   "id": "tb12",
+   "exercise": "Exercice 12",
+   "page": 147,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 12. On fait des courses Choisissez 3 activités de la liste en bas.",
+   "title": "On fait des courses",
+   "instructions": "Exercice 12 (textbook p. 147), adapted for one learner: in class your partner announces three errands and you confirm where he is going (vocabulary « La ville » and « Les petits commerces »). Here you take the partner's role. Modèle: Je vais acheter des timbres, voir un film et rendre visite à mon prêtre. → Alors, tu vas aller au bureau de tabac, au cinéma et à l’église, n’est-ce pas? (à + le = au, à + les = aux)",
+   "items": [
+    {
+     "prompt": "« Je vais acheter des oranges, faire du jogging et voir un nouveau film. »",
+     "reference": "Alors, tu vas aller au marché, au parc et au cinéma, n’est-ce pas?",
+     "cues": "Au marché, au parc, au cinéma: à + le = au."
+    },
+    {
+     "prompt": "« Je vais prendre un verre de vin, envoyer une lettre et acheter des médicaments. »",
+     "reference": "Alors, tu vas aller au café, à la poste et à la pharmacie, n’est-ce pas?",
+     "cues": "À la before a feminine noun."
+    },
+    {
+     "prompt": "« Je vais voir une exposition de Manet, chercher un livre de philosophie et acheter du pâté. »",
+     "reference": "Alors, tu vas aller au musée, à la librairie et à la charcuterie, n’est-ce pas?",
+     "cues": "La librairie sells books; the bibliothèque lends them."
+    },
+    {
+     "prompt": "« Je vais demander des brochures touristiques. »",
+     "reference": "Alors, tu vas aller à l’office de tourisme, n’est-ce pas?",
+     "cues": "À l’ before a vowel."
+    }
+   ]
+  },
+  {
+   "id": "nc-halles-lyon",
+   "culture": "NOTE CULTURELLE Les Halles de Lyon",
+   "page": 148,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE Les Halles de Lyon La ville de Lyon est la capitale de la gastronomie.",
+   "title": "Note culturelle: Les Halles de Lyon",
+   "reading": "La ville de Lyon est la capitale de la gastronomie. Les Halles de Lyon sont bien connues (well known) chez les Lyonnais et les gourmands partout. C’est un marché couvert qui existe depuis 1859. On y trouve des traiteurs, des charcutiers, des fromagers, des boulangers-patissiers, des cavistes, des poissonniers, des bouchers, et même des restaurateurs célèbres. En tout, il y a 56 commerçants et artisans qui vendent leurs produits de la meilleure qualité.",
+   "errata": [
+    [
+     "boulangers-patissiers",
+     "boulangers-pâtissiers"
+    ]
+   ],
+   "instructions": "Read the culture note (textbook p. 148), then answer.",
+   "items": [
+    {
+     "prompt": "Les Halles de Lyon, c’est…",
+     "choices": [
+      "un marché couvert",
+      "un musée",
+      "une gare"
+     ],
+     "answers": [
+      "un marché couvert"
+     ]
+    },
+    {
+     "prompt": "Les Halles existent depuis…",
+     "choices": [
+      "1859",
+      "1965",
+      "1989"
+     ],
+     "answers": [
+      "1859"
+     ]
+    },
+    {
+     "prompt": "Il y a combien de commerçants et artisans?",
+     "choices": [
+      "56",
+      "20",
+      "160"
+     ],
+     "answers": [
+      "56"
+     ]
+    },
+    {
+     "prompt": "On y trouve…",
+     "choices": [
+      "des fromagers, des bouchers et des poissonniers",
+      "des banques et des bureaux de poste",
+      "des cinémas"
+     ],
+     "answers": [
+      "des fromagers, des bouchers et des poissonniers"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nc-louvre-orsay",
+   "culture": "NOTE CULTURELLE Le Louvre et le",
+   "page": 149,
+   "kind": "culture",
+   "grading": "choice",
+   "quote": "NOTE CULTURELLE Le Louvre et le Musée d’Orsay",
+   "title": "Note culturelle: Le Louvre et le Musée d’Orsay",
+   "reading": "Bien sûr il y a beaucoup de musées à Paris. Mais les deux musées les plus connus sont le Louvre et le Musée d’Orsay. Le Louvre, l’ancienne forteresse des rois de France, et un des plus grands musées du monde. On y trouve des sculptures, des objets d’art, des peintures, et des antiquités. Le musée d’Orsay est dans l’ancienne (former) gare d’Orsay. On y trouve beaucoup de sculptures et des oeuvres (works) de Monet, Degas, Manet, Gaugin, Van Gogh, et autres.",
+   "errata": [
+    [
+     "de France, et un des",
+     "de France, est un des"
+    ],
+    [
+     "Gaugin",
+     "Gauguin"
+    ]
+   ],
+   "instructions": "Read the culture note (textbook p. 149), then answer.",
+   "items": [
+    {
+     "prompt": "Le Louvre est l’ancienne…",
+     "choices": [
+      "forteresse des rois de France",
+      "gare d’Orsay",
+      "université de Paris"
+     ],
+     "answers": [
+      "forteresse des rois de France"
+     ]
+    },
+    {
+     "prompt": "Le musée d’Orsay est dans…",
+     "choices": [
+      "une ancienne gare",
+      "un ancien château",
+      "un marché couvert"
+     ],
+     "answers": [
+      "une ancienne gare"
+     ]
+    },
+    {
+     "prompt": "Où trouve-t-on des œuvres de Monet, Degas et Van Gogh?",
+     "choices": [
+      "au musée d’Orsay",
+      "aux Halles de Lyon",
+      "au Pont Neuf"
+     ],
+     "answers": [
+      "au musée d’Orsay"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb22",
+   "exercise": "Exercice 22",
+   "page": 153,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 22. Est-ce que vous connaissez (know) bien votre professeur?",
+   "title": "Est-ce que vous connaissez bien votre professeur?",
+   "instructions": "Exercice 22 (textbook p. 153), adapted for one learner: in class, groups guess what the professor did yesterday. Here you say what you did yesterday, choosing among the same options, in the passé composé with avoir.",
+   "items": [
+    {
+     "prompt": "Hier, j’ai dîné… (au restaurant indien, au restaurant tex-mex, au restaurant français, à la maison)",
+     "reference": "Hier, j’ai dîné à la maison.",
+     "cues": "J’ai + past participle (-er → -é)."
+    },
+    {
+     "prompt": "J’ai écouté… (de la musique classique, du jazz, du hip-hop, les informations à la radio)",
+     "reference": "J’ai écouté du jazz.",
+     "cues": "J’ai écouté."
+    },
+    {
+     "prompt": "J’ai fait… (une promenade, du vélo, la cuisine, des corrections)",
+     "reference": "J’ai fait la cuisine.",
+     "cues": "Faire → fait."
+    },
+    {
+     "prompt": "Au supermarché, j’ai choisi une bouteille… (de coca-cola, de vin rouge, de vin rosé, de lait)",
+     "reference": "Au supermarché, j’ai choisi une bouteille de lait.",
+     "cues": "Choisir → choisi."
+    },
+    {
+     "prompt": "J’ai rendu visite… (à des amis, à ma mère, à mon copain / ma copine, à un collègue)",
+     "reference": "J’ai rendu visite à des amis.",
+     "cues": "Rendre → rendu."
+    },
+    {
+     "prompt": "J’ai regardé… (un film français, la télé, un match de foot, un concert)",
+     "reference": "J’ai regardé un film français.",
+     "cues": "J’ai regardé."
+    }
+   ]
+  },
+  {
+   "id": "tb23",
+   "exercise": "Exercice 23",
+   "page": 154,
+   "kind": "reading",
+   "grading": "choice",
+   "quote": "Exercice 23. Les fêtes! Lisez les activités de Tammy et décidez pour quelle fête elle a fait chaque activité.",
+   "title": "Les fêtes!",
+   "instructions": "Exercice 23 (textbook p. 154): read what Tammy did and decide for which holiday she did it.",
+   "items": [
+    {
+     "prompt": "Tammy a mangé de la dinde avec sa famille.",
+     "choices": [
+      "la St-Sylvestre (le 31 décembre)",
+      "Noël",
+      "la St-Patrick",
+      "Thanksgiving",
+      "la St-Valentin"
+     ],
+     "answers": [
+      "Thanksgiving"
+     ]
+    },
+    {
+     "prompt": "Tammy a porté un t-shirt vert.",
+     "choices": [
+      "la St-Sylvestre (le 31 décembre)",
+      "Noël",
+      "la St-Patrick",
+      "Thanksgiving",
+      "la St-Valentin"
+     ],
+     "answers": [
+      "la St-Patrick"
+     ]
+    },
+    {
+     "prompt": "Tammy a bu du champagne.",
+     "choices": [
+      "la St-Sylvestre (le 31 décembre)",
+      "Noël",
+      "la St-Patrick",
+      "Thanksgiving",
+      "la St-Valentin"
+     ],
+     "answers": [
+      "la St-Sylvestre (le 31 décembre)"
+     ]
+    },
+    {
+     "prompt": "Tammy a acheté des cadeaux (gifts) pour toute sa famille.",
+     "choices": [
+      "la St-Sylvestre (le 31 décembre)",
+      "Noël",
+      "la St-Patrick",
+      "Thanksgiving",
+      "la St-Valentin"
+     ],
+     "answers": [
+      "Noël"
+     ]
+    },
+    {
+     "prompt": "Tammy a donné des chocolats à Tex.",
+     "choices": [
+      "la St-Sylvestre (le 31 décembre)",
+      "Noël",
+      "la St-Patrick",
+      "Thanksgiving",
+      "la St-Valentin"
+     ],
+     "answers": [
+      "la St-Valentin"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb24",
+   "exercise": "Exercice 24",
+   "page": 154,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 24. Qu’est-ce que tu as fait la semaine dernière? Posez ces questions à vos camarades.",
+   "title": "Qu’est-ce que tu as fait la semaine dernière?",
+   "instructions": "Exercice 24 (textbook p. 154), adapted for one learner: in class you ask classmates and collect a signature for each « oui ». Here each question is asked to you: answer in the passé composé (yours may be the other answer). In the negative, ne … pas goes around the auxiliary.",
+   "items": [
+    {
+     "prompt": "Est-ce que tu as rencontré tes amis au cinéma?",
+     "reference": "Oui, j’ai rencontré mes amis au cinéma.",
+     "cues": "J’ai rencontré."
+    },
+    {
+     "prompt": "Est-ce que tu as dîné au restaurant?",
+     "reference": "Non, je n’ai pas dîné au restaurant.",
+     "cues": "Je n’ai pas dîné."
+    },
+    {
+     "prompt": "Est-ce que tu as étudié le français?",
+     "reference": "Oui, j’ai étudié le français.",
+     "cues": "Étudier → étudié."
+    },
+    {
+     "prompt": "Est-ce que tu as réussi un examen?",
+     "reference": "Oui, j’ai réussi un examen.",
+     "cues": "Réussir → réussi."
+    },
+    {
+     "prompt": "Est-ce que tu as fini tes devoirs?",
+     "reference": "Non, je n’ai pas fini mes devoirs.",
+     "cues": "Finir → fini."
+    },
+    {
+     "prompt": "Est-ce que tu as rendu visite à tes parents?",
+     "reference": "Oui, j’ai rendu visite à mes parents.",
+     "cues": "Rendre → rendu."
+    },
+    {
+     "prompt": "Est-ce que tu as pris l’autobus?",
+     "reference": "Non, je n’ai pas pris l’autobus.",
+     "cues": "Prendre → pris."
+    },
+    {
+     "prompt": "Est-ce que tu as répondu en classe?",
+     "reference": "Oui, j’ai répondu en classe.",
+     "cues": "Répondre → répondu."
+    }
+   ]
+  },
+  {
+   "id": "tb25",
+   "exercise": "Exercice 25",
+   "page": 154,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 25. Et pendant les vacances? A. Regardez les activités suivantes et complétez les phrases",
+   "title": "Et pendant les vacances?",
+   "instructions": "Exercice 25 (textbook p. 154): complete the sentences about your holidays, then compare with a partner. Modèle: Qu’est-ce que tu as écouté pendant les vacances? Moi, j’ai écouté du rock. Et toi? J’ai écouté de la musique classique.",
+   "items": [
+    {
+     "prompt": "J’ai écouté … (du rap, du rock, autre)",
+     "reference": "J’ai écouté du rock.",
+     "cues": "Du / de la + music."
+    },
+    {
+     "prompt": "J’ai été … (actif/active, paresseux/paresseuse, autre)",
+     "reference": "J’ai été paresseux (paresseuse).",
+     "cues": "Être → été; the adjective agrees with you."
+    },
+    {
+     "prompt": "J’ai rendu visite à … (mes parents, mes amis, autre)",
+     "reference": "J’ai rendu visite à mes parents.",
+     "cues": "Rendre visite à."
+    },
+    {
+     "prompt": "J’ai voyagé … (à Houston, en France, autre)",
+     "reference": "J’ai voyagé en France.",
+     "cues": "À + city, en + feminine country."
+    },
+    {
+     "prompt": "J’ai regardé … ; J’ai joué … (au basket, aux cartes, autre)",
+     "reference": "J’ai regardé un film. J’ai joué aux cartes.",
+     "cues": "Jouer à + game: aux cartes."
+    },
+    {
+     "prompt": "C. You both travelled to Dallas, but you also travelled to New York. Say it.",
+     "reference": "Tous les deux, nous avons voyagé à Dallas. Mais j’ai aussi voyagé à New York.",
+     "cues": "Nous avons voyagé."
+    }
+   ]
+  },
+  {
+   "id": "tb26",
+   "exercise": "Exercice 26",
+   "page": 155,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 26. Vous connaissez (do you know) les Etats-Unis? A. Regardez les activités suivantes",
+   "title": "Vous connaissez les Etats-Unis?",
+   "instructions": "Exercice 26 (textbook p. 155), adapted for one learner: say whether you have already done each thing (déjà) or never (ne … jamais), compare with a partner, and write the paragraph the textbook asks for. Modèle: J’ai déjà mangé de la pizza à Chicago. Et toi? Moi aussi… / Pas moi, je n’ai pas encore mangé de pizza à Chicago.",
+   "items": [
+    {
+     "prompt": "J’ai mangé de la pizza à Chicago.",
+     "reference": "Oui, j’ai déjà mangé de la pizza à Chicago.",
+     "cues": "Déjà between the auxiliary and the participle."
+    },
+    {
+     "prompt": "J’ai pris un taxi à Los Angeles.",
+     "reference": "Non, je n’ai jamais pris de taxi à Los Angeles.",
+     "cues": "Ne … jamais around the auxiliary; un → de."
+    },
+    {
+     "prompt": "J’ai fait du ski dans le Colorado.",
+     "reference": "Oui, j’ai déjà fait du ski dans le Colorado.",
+     "cues": "Faire → fait."
+    },
+    {
+     "prompt": "J’ai vu une pièce de théâtre à Broadway.",
+     "reference": "Non, je n’ai pas encore vu de pièce de théâtre à Broadway.",
+     "cues": "Voir → vu; pas encore = not yet."
+    },
+    {
+     "prompt": "J’ai bu du café à Seattle.",
+     "reference": "Oui, j’ai déjà bu du café à Seattle.",
+     "cues": "Boire → bu."
+    },
+    {
+     "prompt": "B. Your partner says: « Pas moi, je n’ai pas encore mangé de pizza à Chicago. » Report it.",
+     "reference": "Il n’a pas encore mangé de pizza à Chicago.",
+     "cues": "Il/Elle n’a pas…"
+    },
+    {
+     "prompt": "C. Ask your partner which cities he has visited.",
+     "reference": "Tu as visité quelles villes?",
+     "cues": "Quelles + feminine plural."
+    },
+    {
+     "prompt": "D. Devoirs: does your partner know the United States better or less well than you? Justify in 8 sentences.",
+     "cues": "Modèle: Mon/Ma partenaire, X, connaît mieux les Etats-Unis que moi, parce qu’il/elle a déjà vu une pièce de théâtre à Broadway et il/elle a fait du ski dans le Colorado."
+    }
+   ]
+  },
+  {
+   "id": "tb28",
+   "exercise": "Exercice 28",
+   "page": 157,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 28. Et vous? Posez les questions suivantes à un partenaire.",
+   "title": "Et vous?",
+   "instructions": "Exercice 28 (textbook p. 157), adapted for one learner: answer each question in the passé composé as you would to a partner.",
+   "items": [
+    {
+     "prompt": "Qu’est-ce que tu as mangé hier soir?",
+     "reference": "Hier soir, j’ai mangé du poulet et de la salade.",
+     "cues": "J’ai mangé + du / de la."
+    },
+    {
+     "prompt": "Quand est-ce que tu as fait tes devoirs?",
+     "reference": "J’ai fait mes devoirs hier après-midi.",
+     "cues": "Faire → fait; tes → mes."
+    },
+    {
+     "prompt": "Quel(s) film(s) est-ce que tu as vu récemment?",
+     "reference": "Récemment, j’ai vu Amélie.",
+     "cues": "Voir → vu."
+    },
+    {
+     "prompt": "Avec qui est-ce que tu as parlé en classe aujourd’hui?",
+     "reference": "Aujourd’hui, j’ai parlé avec Laila.",
+     "cues": "Parler → parlé."
+    },
+    {
+     "prompt": "A qui est-ce que tu as rendu visite le week-end dernier?",
+     "reference": "Le week-end dernier, j’ai rendu visite à mes grands-parents.",
+     "cues": "Rendre → rendu."
+    },
+    {
+     "prompt": "Qu’est-ce que tu as bu avec ton dîner hier soir?",
+     "reference": "Hier soir, j’ai bu de l’eau avec mon dîner.",
+     "cues": "Boire → bu."
+    }
+   ]
+  },
+  {
+   "id": "tb29",
+   "exercise": "Exercice 29",
+   "page": 158,
+   "kind": "reading",
+   "grading": "exact",
+   "quote": "Exercice 29. Qu’est-ce que Laila a fait hier soir? Laila s’est bien amusée (had a lot of fun) hier soir.",
+   "title": "Qu’est-ce que Laila a fait hier soir?",
+   "instructions": "Exercice 29 (textbook p. 158): Laila tells a friend what she did last night. Put her sentences in chronological order: type the nine letters in order (for example: a, b, c…).",
+   "items": [
+    {
+     "prompt": "a. J’ai regardé la télé jusqu’à une heure du matin.\nb. J’ai écouté de la musique et j’ai dansé avec mes amis.\nc. J’ai mangé un sandwich avant de partir.\nd. J’ai rencontré mes amis au bar.\ne. J’ai fini mes devoirs à 20h30.\nf. J’ai téléphoné à mes amis à 20h10. On a décidé d’aller à un concert à 21h.\ng. Après le concert, nous sommes allés au café.\nh. J’ai pris un taxi pour rentrer.\ni. Je suis arrivée chez moi à minuit.",
+     "answers": [
+      "f e c d b g h i a",
+      "fecdbghia"
+     ],
+     "reference": "f, e, c, d, b, g, h, i, a"
+    },
+    {
+     "prompt": "Which sentence tells what she did at the concert?",
+     "grading": "choice",
+     "choices": [
+      "b",
+      "d",
+      "g"
+     ],
+     "answers": [
+      "b"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tb31",
+   "exercise": "Exercice 31",
+   "page": 158,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 31. Qu’est-ce que tu as fait hier? Posez ces questions à vos camarades.",
+   "title": "Qu’est-ce que tu as fait hier?",
+   "instructions": "Exercice 31 (textbook p. 158), adapted for one learner: in class you ask classmates and collect signatures. Here each question is asked to you: answer in the passé composé with être (the participle agrees with you: sorti / sortie).",
+   "items": [
+    {
+     "prompt": "Est-ce que tu es sorti(e)?",
+     "reference": "Oui, je suis sorti(e).",
+     "cues": "Je suis + participle."
+    },
+    {
+     "prompt": "Est-ce que tu es allé(e) à la bibliothèque?",
+     "reference": "Non, je ne suis pas allé(e) à la bibliothèque.",
+     "cues": "Ne … pas around suis."
+    },
+    {
+     "prompt": "Est-ce que tu es arrivé(e) en retard pour la classe?",
+     "reference": "Non, je ne suis pas arrivé(e) en retard.",
+     "cues": "Arriver → arrivé(e)."
+    },
+    {
+     "prompt": "Est-ce que tu es resté(e) à la maison hier soir?",
+     "reference": "Oui, je suis resté(e) à la maison hier soir.",
+     "cues": "Rester → resté(e)."
+    },
+    {
+     "prompt": "Est-ce que tu es rentré(e) avant minuit?",
+     "reference": "Oui, je suis rentré(e) avant minuit.",
+     "cues": "Rentrer → rentré(e)."
+    },
+    {
+     "prompt": "Est-ce que tu es déjà tombé(e) amoureux/amoureuse?",
+     "reference": "Oui, je suis déjà tombé(e) amoureux (amoureuse).",
+     "cues": "Déjà after suis."
+    },
+    {
+     "prompt": "(Pas hier!) Est-ce que tu es né(e) à Austin?",
+     "reference": "Non, je ne suis pas né(e) à Austin. Je suis né(e) à Dallas.",
+     "cues": "Naître → né(e)."
+    }
+   ]
+  },
+  {
+   "id": "tb32",
+   "exercise": "Exercice 32",
+   "page": 159,
+   "kind": "writing",
+   "grading": "self",
+   "quote": "Exercice 32. Au restaurant A. Parlez de la dernière fois que vous avez mangé au restaurant.",
+   "title": "Au restaurant",
+   "instructions": "Exercice 32 (textbook p. 159): tell the last time you ate at a restaurant, then report a partner's evening and decide who had the better one.",
+   "items": [
+    {
+     "prompt": "A. Je suis sorti(e) avec … (avec qui?) Je suis parti(e) de la maison à … (à quelle heure?)",
+     "reference": "Je suis sortie avec mes amies. Je suis partie de la maison à dix-neuf heures.",
+     "cues": "With être, the participle agrees: sortie, partie for a woman."
+    },
+    {
+     "prompt": "Nous sommes allé(e)s à … (à quel restaurant?) Nous sommes arrivé(e)s au restaurant … (à quelle heure?)",
+     "reference": "Nous sommes allées au restaurant italien. Nous sommes arrivées au restaurant à dix-neuf heures trente.",
+     "cues": "Nous sommes allé(e)s: plural agreement."
+    },
+    {
+     "prompt": "Nous sommes resté(e)s … (combien de temps?) Après, nous sommes allé(e)s à … (où?)",
+     "reference": "Nous sommes restées deux heures. Après, nous sommes allées au cinéma.",
+     "cues": "Rester → resté(e)s."
+    },
+    {
+     "prompt": "Je suis rentré(e) … (à quelle heure?) Le lendemain je suis resté(e) au lit jusqu’à … (quelle heure?)",
+     "reference": "Je suis rentrée à minuit. Le lendemain je suis restée au lit jusqu’à dix heures.",
+     "cues": "Jusqu’à = until."
+    },
+    {
+     "prompt": "B. Your partner says: « Je suis sorti avec mon frère et nous sommes rentrés à onze heures. » Report it.",
+     "reference": "Il est sorti avec son frère et ils sont rentrés à onze heures.",
+     "cues": "Il est sorti; ils sont rentrés."
+    },
+    {
+     "prompt": "C. Qui a eu la meilleure soirée, vous ou votre partenaire? Pourquoi?",
+     "reference": "Moi, parce que je suis allée au cinéma après le restaurant et je suis rentrée à minuit.",
+     "cues": "Parce que + passé composé."
+    }
+   ]
+  },
+  {
+   "id": "tb33",
+   "exercise": "Exercice 33",
+   "page": 160,
+   "kind": "communication",
+   "grading": "self",
+   "quote": "Exercice 33. Les grandes vacances. A. Choisissez un(e) étudiant(e) dans la classe",
+   "title": "Les grandes vacances",
+   "instructions": "Exercice 33 (textbook p. 160), adapted for one learner: in class, groups guess a classmate's summer holidays. Here you tell a friend's holidays (Anne) in the passé composé, with être or avoir.",
+   "items": [
+    {
+     "prompt": "… est allé(e) … (quelle destination?) … est parti(e) … (quelle saison?)",
+     "reference": "Anne est allée en Italie. Elle est partie en été.",
+     "cues": "Aller, partir: être; allée, partie for Anne."
+    },
+    {
+     "prompt": "… a écouté … (quelle musique?) … a rencontré … (quelqu’un de célèbre)",
+     "reference": "Elle a écouté du jazz. Elle a rencontré un acteur célèbre.",
+     "cues": "Écouter, rencontrer: avoir, no agreement."
+    },
+    {
+     "prompt": "… est sorti(e) … (avec quelqu’un? quand? où?) … n’a pas aimé …",
+     "reference": "Elle est sortie avec ses amis le samedi soir. Elle n’a pas aimé la pizza.",
+     "cues": "Ne … pas around a: elle n’a pas aimé."
+    },
+    {
+     "prompt": "… est resté(e) … (avec qui? où?) … est rentré(e) … (quand?)",
+     "reference": "Elle est restée chez sa tante à Rome. Elle est rentrée en août.",
+     "cues": "Rester, rentrer: être."
+    }
+   ]
+  }
+ ]
 }

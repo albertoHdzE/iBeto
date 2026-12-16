@@ -93,7 +93,7 @@ chapter,exercise,skill,status,pack_id,evidence,review
 05,Exercice 5,practice,covered,fi-05-v042; fi-05-v038; fi-05-v041,croissant,"say which shop sells which foods (une baguette et des croissants -> la boulangerie): the vocabulary sets are organised by the same shops and practise the same words in production"
 05,Exercice 7,reading,covered,fi-05-tv-det5; fi-05-v037,Chez le charcutier,"say whether eight lists of ingredients with partitives are odd or normal (Dans une quiche, il y a des oeufs ...): a recognition task over the partitive Testez-vous and the food sets"
 05,Exercice 8,reading,covered,fi-05-tv-det5; fi-05-v037,Chez le charcutier,"match six statements about Tex's eating habits to their consequences (Il est allergique aux noix -> il ne mange pas de marrons): a recognition task over the partitive Testez-vous and the food sets"
-05,Exercice 9,reading,missing,,,"take a personality quiz on eating habits (multiple choice, scored); no reading of it in the app"
+05,Exercice 9,reading,excluded,,,"take a personality quiz on eating habits; the quiz is marked « Adapté du livre ENCORE! » (adapted from a commercial textbook), so its rights are unclear and it is not used"
 05,Exercice 10,writing,missing,,,"write what athletes, dieters and children eat and never eat (partitive and ne ... jamais de) in sentences, after a model"
 05,Exercice 11,practice,covered,fi-05-tv-det5,Chez le charcutier,"complete a paragraph about Madame Guilloteau's cooking with a definite, indefinite or partitive article: the Testez-vous items are the same fill-in with articles"
 05,Exercice 13,practice,covered,fi-05-v046; fi-05-tv-det8,a bottle of,"give a logical product for each quantity (une bouteille de ..., un kilo de ...): the quantities set and Testez-vous practise the same expressions with de"
@@ -106,7 +106,8 @@ chapter,exercise,skill,status,pack_id,evidence,review
 05,Exercice 31,practice,covered,fi-05-tv-virr9,Vous ____ souvent vos amis?,"complete what one sees in the classroom, a French restaurant, McDo, from the window (on voit + nouns): the voir Testez-vous and earlier vocabulary sets practise the same forms"
 05,Exercice 33,communication,missing,,,"class game: guess where a classmate goes on Friday evening, with whom, what they eat and drink, then check with them"
 05,Exercice 34,practice,covered,fi-05-tv-int3,Où est-ce que tu vas?,turn est-ce que questions into questions with inversion: the Testez-vous items are the same transformation
-05,Exercice 36,reading,missing,,,"read Paul Bocuse's set menu with a partner: price, the four courses, which starter and main course you prefer and why"
+05,Exercice 36,reading,excluded,,,"read Paul Bocuse's set menu and answer questions; the menu is a photograph of a third-party document, not in the app"
+05,Exercice 37,reading,excluded,,,"read the bill of a Bocuse brasserie and answer questions; the bill is a photograph of a third-party document, not in the app"
 06,Exercice 1,reading,covered,fi-06-v049,avenue,"say whether sentences about Paris are true or false (Les Champs-Elysées, c'est une avenue; CDG est une gare): a recognition task over the city vocabulary set, which practises the same words in production; the Paris facts are cultural knowledge"
 06,Exercice 2,practice,covered,fi-06-v049,train station,"say where one goes to post a letter, see a match, take a train ...: the city vocabulary set practises the same places in production"
 06,Exercice 3,practice,covered,fi-06-tv-vre1; fi-06-v054,(attendre),"name the -re verb associated with the telephone, the bus, a shop, patience ... and the -re verb opposite to given verbs: the -re Testez-vous and the verbs set practise the same verbs"
