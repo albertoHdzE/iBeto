@@ -15,7 +15,15 @@ import type {CourseTopic} from './courseAnswers';
 /** content: what the model said or the learner wrote. aside: a line written by code under it (the chapter
  * pointer, the check's footer). code: the whole message is the app's (quiz, lesson notices). Neither an aside nor
  * a code message is ever sent to the model (modelHistory). */
-export type ChatMessage = {role: 'user' | 'assistant'; content: string; aside?: string; code?: boolean; courseTopic?: CourseTopic};
+export type ChatMessage = {
+  role: 'user' | 'assistant';
+  content: string;
+  aside?: string;
+  code?: boolean;
+  courseTopic?: CourseTopic;
+  /** a chapter (unit id) the message offers to start: the chat shows a button under it */
+  start?: string;
+};
 
 /** What the model sees of the conversation: no app-written message, no aside. */
 export const modelHistory = (h: ChatMessage[]) =>

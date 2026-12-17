@@ -641,6 +641,19 @@ function Tutor() {
                 <View style={[st.bubble, item.role === 'user' ? st.user : st.bot]}>
                   <Text style={st.msg}>{item.content}</Text>
                   {item.aside ? <Text style={st.aside}>{item.aside}</Text> : null}
+                  {item.start && pack ? (
+                    <ChapterButton
+                      isOpen={item.start === unit?.id}
+                      quizOn={!!quiz}
+                      onStart={() => {
+                        const u = units(pack).find(x => x.id === item.start);
+                        if (u) {
+                          startLesson(target, u);
+                        }
+                      }}
+                      onQuiz={startQuiz}
+                    />
+                  ) : null}
                 </View>
               )}
             />
@@ -895,6 +908,22 @@ function Tutor() {
   );
 }
 
+/** Under the app's answer about a chapter: start it, or (already open) practise its words. */
+function ChapterButton({isOpen, quizOn, onStart, onQuiz}: {isOpen: boolean; quizOn: boolean; onStart: () => void; onQuiz: () => void}) {
+  if (isOpen && quizOn) {
+    return null;
+  }
+  return (
+    <Pressable
+      testID={isOpen ? 'chat-quiz' : 'chat-start'}
+      accessibilityRole="button"
+      style={({pressed}) => [st.bubbleBtn, pressed && ui.pressed]}
+      onPress={isOpen ? onQuiz : onStart}>
+      <Text style={st.bubbleBtnText}>{isOpen ? 'Quiz' : 'Start this chapter'}</Text>
+    </Pressable>
+  );
+}
+
 /** A small pill button in a chat's lesson bar. */
 function Chip({label, onPress, strong, testID}: {label: string; onPress: () => void; strong?: boolean; testID?: string}) {
   return (
@@ -1020,6 +1049,15 @@ const st = StyleSheet.create({
   user: {alignSelf: 'flex-end', backgroundColor: C.userBubble, borderBottomRightRadius: 6},
   bot: {alignSelf: 'flex-start', backgroundColor: C.botBubble, borderBottomLeftRadius: 6},
   msg: {fontSize: 16, lineHeight: 22, color: C.ink},
+  bubbleBtn: {
+    alignSelf: 'flex-start',
+    marginTop: 10,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: R.pill,
+    backgroundColor: C.accent,
+  },
+  bubbleBtnText: {color: C.onAccent, fontWeight: '700', fontSize: 15},
   aside: {fontSize: 13, lineHeight: 18, color: C.muted, marginTop: 8, fontStyle: 'italic'},
   inputRow: {paddingHorizontal: 8, paddingTop: 6},
   inputPill: {

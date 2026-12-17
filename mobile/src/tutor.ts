@@ -2,6 +2,7 @@
 // (selftest.ts), so a scripted run goes through exactly the code a learner's message does.
 import type {LlamaContext} from 'llama.rn';
 import {courseAnswer} from './courseAnswers';
+import {chapterAsked, chapterSays} from './chapterAsk';
 import {
   courseStrings,
   frenchPilotStrings,
@@ -141,6 +142,22 @@ export function answersQuiz(targets: string[], text: string, verdict: string): b
   return !text.endsWith('?') || verdict !== 'wrong' || targets.some(t => t.trim().endsWith('?'));
 }
 
+/** A question about the course's chapters ("the first lesson", "Kapitel 3", "which lessons are there?"): the app
+ * answers from the pack (src/chapterAsk.ts), offering to start the chapter; the model is not called. */
+function chapterTurn(pack: Db, target: Target, language: string, unit: Unit | null, quiz: Quiz | null,
+  messages: ChatMessage[], text: string): Turn | null {
+  const ask = chapterAsked(pack, text, unit);
+  if (!ask) {
+    return null;
+  }
+  const says = chapterSays(pack, ask, targetName(target, language), unit, language);
+  return {
+    messages: [...messages, {role: 'user', content: text, code: true},
+      {...byCode(says), ...(ask.kind === 'card' ? {start: ask.unit.id} : {})}],
+    quiz, stats: null, facts: '', route: `chapter:${ask.kind}`,
+  };
+}
+
 /** turn() for a course other than German: the code's quiz with the course's checker, else (French only: chat
  * 'practice' in the registry) practice with the scoped French prompt if one is synced and the model is loaded,
  * else the app's notice. No German grounding, rule, course answer, verdict, pointer or prompt runs here; a course
@@ -171,6 +188,10 @@ async function courseTurn(
         stats: null, facts: '', route: `quiz:${v}`,
       };
     }
+  }
+  const chapter = chapterTurn(pack, target, language, unit, quiz, messages, text);
+  if (chapter) {
+    return chapter;
   }
   const fp = frenchPilotStrings(language);
   const prompt = course(target).chat === 'practice' && target === 'fr' ? frenchPracticePrompt() : null;
@@ -224,6 +245,10 @@ export async function turn(
       quiz: {queue: rest, asked: next ?? null, right: quiz.right + (ok ? 1 : 0), done: quiz.done + 1},
       stats: null, facts: '', route: `quiz:${v}`,
     };
+  }
+  const chapter = pack ? chapterTurn(pack, 'de', language, unit, quiz, messages, text) : null;
+  if (chapter) {
+    return chapter;
   }
   const history: ChatMessage[] = [...messages, {role: 'user', content: text}];
   const answer = courseAnswer(pack, language, text, messages[messages.length - 1]?.courseTopic);

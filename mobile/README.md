@@ -150,7 +150,7 @@ cd mobile && npm install && (cd ios && pod install)
 npx react-native run-ios --mode Release --device "<device name>" --extra-params -allowProvisioningUpdates
 ```
 
-Android (`com.ibeto`, versionCode 5): `cd android && ./gradlew assembleRelease`,
+Android (`com.ibeto`, versionCode 6): `cd android && ./gradlew assembleRelease`,
 then `adb install -r app/build/outputs/apk/release/app-release.apk`.
 
 In the app, open a course's chat from **Chats**, then **Lessons** → a chapter →

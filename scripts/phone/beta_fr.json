@@ -1,27 +1,58 @@
 {
  "name": "Beta question bank (French)",
  "target": "fr",
- "pack_sha256": "62a5e1c4211ccedb7caf27328206ab7045fba143efad1a78947518dc2057f41a",
+ "pack_sha256": "bd33f9b7847b56af25020a8d2a849e8f76416b1d2622838b2cef25f85ef8a982",
  "steps": [
   {
-   "lesson": "fi-01"
+   "lesson": "fi-c00"
   },
   {
-   "id": "fr-quiz-fi-01-ask",
+   "id": "fr-quiz-fi-c00-ask",
+   "quiz": true,
+   "expect": {
+    "text": "business"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c00-right",
+   "say": "le commerce",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c00-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "la comptabilité"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "lesson": "fi-c01"
+  },
+  {
+   "id": "fr-quiz-fi-c01-ask",
    "quiz": true,
    "expect": {
     "text": "Sir"
    }
   },
   {
-   "id": "fr-quiz-fi-01-right",
+   "id": "fr-quiz-fi-c01-right",
    "say": "Monsieur",
    "expect": {
     "route": "quiz:right"
    }
   },
   {
-   "id": "fr-quiz-fi-01-wrong",
+   "id": "fr-quiz-fi-c01-wrong",
    "say": "xyz",
    "expect": {
     "route": "quiz:wrong",
@@ -35,28 +66,28 @@
    "leave": true
   },
   {
-   "lesson": "fi-02"
+   "lesson": "fi-c02"
   },
   {
-   "id": "fr-quiz-fi-02-ask",
+   "id": "fr-quiz-fi-c02-ask",
    "quiz": true,
    "expect": {
-    "text": "It's a classroom."
+    "text": "last name"
    }
   },
   {
-   "id": "fr-quiz-fi-02-right",
-   "say": "C'est une salle de classe.",
+   "id": "fr-quiz-fi-c02-right",
+   "say": "Nom (de famille)",
    "expect": {
     "route": "quiz:right"
    }
   },
   {
-   "id": "fr-quiz-fi-02-wrong",
+   "id": "fr-quiz-fi-c02-wrong",
    "say": "xyz",
    "expect": {
     "route": "quiz:wrong",
-    "text": "une porte"
+    "text": "Prénom(s)"
    }
   },
   {
@@ -66,28 +97,28 @@
    "leave": true
   },
   {
-   "lesson": "fi-03"
+   "lesson": "fi-c03"
   },
   {
-   "id": "fr-quiz-fi-03-ask",
+   "id": "fr-quiz-fi-c03-ask",
    "quiz": true,
    "expect": {
-    "text": "calendar"
+    "text": "What's the weather?"
    }
   },
   {
-   "id": "fr-quiz-fi-03-right",
-   "say": "le calendrier",
+   "id": "fr-quiz-fi-c03-right",
+   "say": "Quel temps fait-il?",
    "expect": {
     "route": "quiz:right"
    }
   },
   {
-   "id": "fr-quiz-fi-03-wrong",
+   "id": "fr-quiz-fi-c03-wrong",
    "say": "xyz",
    "expect": {
     "route": "quiz:wrong",
-    "text": "le jour"
+    "text": "Il fait beau."
    }
   },
   {
@@ -95,12 +126,407 @@
   },
   {
    "leave": true
+  },
+  {
+   "lesson": "fi-c04"
+  },
+  {
+   "id": "fr-quiz-fi-c04-ask",
+   "quiz": true,
+   "expect": {
+    "text": "head"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c04-right",
+   "say": "la tête",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c04-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "les cheveux (m)"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "lesson": "fi-c05"
+  },
+  {
+   "id": "fr-quiz-fi-c05-ask",
+   "quiz": true,
+   "expect": {
+    "text": "glass"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c05-right",
+   "say": "un verre",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c05-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "une tasse"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "lesson": "fi-c06"
+  },
+  {
+   "id": "fr-quiz-fi-c06-ask",
+   "quiz": true,
+   "expect": {
+    "text": "public square"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c06-right",
+   "say": "une place",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c06-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "une rue"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "lesson": "fi-c07"
+  },
+  {
+   "id": "fr-quiz-fi-c07-ask",
+   "quiz": true,
+   "expect": {
+    "text": "national holidays (see * below)"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c07-right",
+   "say": "les jours fériés",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c07-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "le Jour de l'An, le premier janvier *"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "lesson": "fi-c08"
+  },
+  {
+   "id": "fr-quiz-fi-c08-ask",
+   "quiz": true,
+   "expect": {
+    "text": "house"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c08-right",
+   "say": "une maison",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c08-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "un appartement"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "lesson": "fi-c09"
+  },
+  {
+   "id": "fr-quiz-fi-c09-ask",
+   "quiz": true,
+   "expect": {
+    "text": "TV"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c09-right",
+   "say": "la télé",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c09-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "la télécommande"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "lesson": "fi-c10"
+  },
+  {
+   "id": "fr-quiz-fi-c10-ask",
+   "quiz": true,
+   "expect": {
+    "text": "What is going on?"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c10-right",
+   "say": "Qu'est-ce qui se passe?",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c10-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "Qu'est-ce qui t'intéresse?"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "lesson": "fi-c11"
+  },
+  {
+   "id": "fr-quiz-fi-c11-ask",
+   "quiz": true,
+   "expect": {
+    "text": "beginning of school year"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c11-right",
+   "say": "la rentrée",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c11-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "le collège"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "lesson": "fi-c12"
+  },
+  {
+   "id": "fr-quiz-fi-c12-ask",
+   "quiz": true,
+   "expect": {
+    "text": "business"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c12-right",
+   "say": "les affaires (f pl)",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c12-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "un bureau"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "lesson": "fi-c13"
+  },
+  {
+   "id": "fr-quiz-fi-c13-ask",
+   "quiz": true,
+   "expect": {
+    "text": "bank"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c13-right",
+   "say": "une banque",
+   "expect": {
+    "route": "quiz:right"
+   }
+  },
+  {
+   "id": "fr-quiz-fi-c13-wrong",
+   "say": "xyz",
+   "expect": {
+    "route": "quiz:wrong",
+    "text": "une caisse d'épargne"
+   }
+  },
+  {
+   "stopQuiz": true
+  },
+  {
+   "leave": true
+  },
+  {
+   "reset": true
+  },
+  {
+   "language": "English"
+  },
+  {
+   "id": "fr-chapter-first-en",
+   "say": "Can you teach me something about the first lesson of the French course?",
+   "expect": {
+    "route": "chapter:card",
+    "text": "Chapitre 00 · Bienvenue!",
+    "notText": "Primeras palabras"
+   }
+  },
+  {
+   "id": "fr-chapter-first-word-en",
+   "say": "Tell me about the first lesson",
+   "expect": {
+    "route": "chapter:card",
+    "text": "Je m'appelle ... — My name is ..."
+   }
+  },
+  {
+   "id": "fr-chapter-3-en",
+   "say": "What is in chapter 3?",
+   "expect": {
+    "route": "chapter:card",
+    "text": "Chapitre 03 · Les vacances en France"
+   }
+  },
+  {
+   "id": "fr-chapter-list-en",
+   "say": "Which lessons are there?",
+   "expect": {
+    "route": "chapter:list",
+    "text": "Chapitre 13 · L'amour et l'argent"
+   }
+  },
+  {
+   "id": "fr-chapter-none-en",
+   "say": "Teach me chapter 99",
+   "expect": {
+    "route": "chapter:none",
+    "text": "no chapter 99"
+   }
+  },
+  {
+   "id": "fr-chapter-translate-en",
+   "say": "How do you say \"first lesson\" in the course language?",
+   "expect": {
+    "notText": "First words:"
+   }
+  },
+  {
+   "lesson": "fi-c00"
+  },
+  {
+   "id": "fr-chapter-this-en",
+   "say": "What is in this chapter?",
+   "expect": {
+    "route": "chapter:card",
+    "text": "It is open now"
+   }
+  },
+  {
+   "leave": true
+  },
+  {
+   "reset": true
   },
   {
    "language": "Spanish"
   },
   {
-   "lesson": "fi-01"
+   "id": "fr-chapter-first-es",
+   "say": "¿Qué aprendo en la primera lección?",
+   "expect": {
+    "route": "chapter:card",
+    "text": "Primeras palabras:"
+   }
+  },
+  {
+   "reset": true
+  },
+  {
+   "language": "Spanish"
+  },
+  {
+   "lesson": "fi-c01"
   },
   {
    "id": "fr-model-greeting-es",
@@ -161,7 +587,7 @@
    "language": "English"
   },
   {
-   "lesson": "fi-03"
+   "lesson": "fi-c03"
   },
   {
    "id": "fr-model-calendar-en",

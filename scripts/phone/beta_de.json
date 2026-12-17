@@ -314,6 +314,91 @@
    "leave": true
   },
   {
+   "reset": true
+  },
+  {
+   "language": "English"
+  },
+  {
+   "id": "de-chapter-first-en",
+   "say": "Can you teach me something about the first lesson of the German course?",
+   "expect": {
+    "route": "chapter:card",
+    "text": "Kapitel 1: Willkommen in Würzburg!",
+    "notText": "Primeras palabras"
+   }
+  },
+  {
+   "id": "de-chapter-first-word-en",
+   "say": "Tell me about the first lesson",
+   "expect": {
+    "route": "chapter:card",
+    "text": "Hallo! — Hello!"
+   }
+  },
+  {
+   "id": "de-chapter-3-en",
+   "say": "What is in chapter 3?",
+   "expect": {
+    "route": "chapter:card",
+    "text": "Kapitel 3: Der Alltag und das Studentenleben"
+   }
+  },
+  {
+   "id": "de-chapter-list-en",
+   "say": "Which lessons are there?",
+   "expect": {
+    "route": "chapter:list",
+    "text": "Kapitel 10: Auf nach Berlin!"
+   }
+  },
+  {
+   "id": "de-chapter-none-en",
+   "say": "Teach me chapter 99",
+   "expect": {
+    "route": "chapter:none",
+    "text": "no chapter 99"
+   }
+  },
+  {
+   "id": "de-chapter-translate-en",
+   "say": "How do you say \"first lesson\" in the course language?",
+   "expect": {
+    "notText": "First words:"
+   }
+  },
+  {
+   "lesson": "dib-01"
+  },
+  {
+   "id": "de-chapter-this-en",
+   "say": "What is in this chapter?",
+   "expect": {
+    "route": "chapter:card",
+    "text": "It is open now"
+   }
+  },
+  {
+   "leave": true
+  },
+  {
+   "reset": true
+  },
+  {
+   "language": "Spanish"
+  },
+  {
+   "id": "de-chapter-first-es",
+   "say": "¿Qué aprendo en la primera lección?",
+   "expect": {
+    "route": "chapter:card",
+    "text": "Primeras palabras:"
+   }
+  },
+  {
+   "reset": true
+  },
+  {
    "language": "English"
   },
   {

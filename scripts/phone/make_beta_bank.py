@@ -12,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-from ibeto.packs.lookup import open_pack, quiz_items, units
+from ibeto.packs.lookup import open_pack, quiz_items, unit_vocab, units
 
 OUT = Path(__file__).resolve().parent
 NO_MARKDOWN = ["**", "##", "```"]
@@ -37,6 +37,35 @@ def quiz_steps(pack, lang):
     return steps
 
 
+def chapter_steps(pack, lang, name):
+    """Questions about the course's chapters, answered by the app from the pack (mobile/src/chapterAsk.ts): the first
+    lesson, chapter 3 by number, the chapter list, the open chapter, Spanish, and a translation request that is not
+    one. Starts and ends with no chapter open and the history cleared."""
+    us = units(pack)
+    first, third, last = us[0], next(u for u in us if u["ord"] == 3), us[-1]
+    word = unit_vocab(pack, first["id"])[0]
+    card = [first["title"], f"{word['target']} — {word['gloss']}"]
+    return [
+        {"reset": True}, {"language": "English"},
+        {"id": f"{lang}-chapter-first-en", "say": f"Can you teach me something about the first lesson of the {name} course?",
+         "expect": {"route": "chapter:card", "text": card[0], "notText": "Primeras palabras"}},
+        {"id": f"{lang}-chapter-first-word-en", "say": "Tell me about the first lesson",
+         "expect": {"route": "chapter:card", "text": card[1]}},
+        {"id": f"{lang}-chapter-3-en", "say": "What is in chapter 3?", "expect": {"route": "chapter:card", "text": third["title"]}},
+        {"id": f"{lang}-chapter-list-en", "say": "Which lessons are there?", "expect": {"route": "chapter:list", "text": last["title"]}},
+        {"id": f"{lang}-chapter-none-en", "say": "Teach me chapter 99", "expect": {"route": "chapter:none", "text": "no chapter 99"}},
+        {"id": f"{lang}-chapter-translate-en", "say": 'How do you say "first lesson" in the course language?',
+         "expect": {"notText": "First words:"}},
+        {"lesson": first["id"]},
+        {"id": f"{lang}-chapter-this-en", "say": "What is in this chapter?",
+         "expect": {"route": "chapter:card", "text": "It is open now"}},
+        {"leave": True}, {"reset": True}, {"language": "Spanish"},
+        {"id": f"{lang}-chapter-first-es", "say": "¿Qué aprendo en la primera lección?",
+         "expect": {"route": "chapter:card", "text": "Primeras palabras:"}},
+        {"reset": True},
+    ]
+
+
 def model(id_, say, criterion, text=None, route=None):
     expect = {"generation": True, "notText": NO_MARKDOWN}
     if text:
@@ -50,7 +79,7 @@ def german(pack_path):
     pack = open_pack(pack_path)
     return {
         "name": "Beta question bank (German)", "target": "de", "pack_sha256": sha256(pack_path),
-        "steps": quiz_steps(pack, "de") + [
+        "steps": quiz_steps(pack, "de") + chapter_steps(pack, "de", "German") + [
             {"language": "English"},
             {"id": "de-card-dative-en", "say": "When do I use the dative?", "expect": {
                 "route": "course:dative", "text": "One use of the dative is to mark the person who receives something."}},
@@ -89,10 +118,12 @@ def german(pack_path):
 
 def french(pack_path):
     pack = open_pack(pack_path)
+    # the course's chapters 1 and 3 (the pilot pack's fi-01 / fi-03, the full course's fi-c01 / fi-c03)
+    ch1, ch3 = (next(u["id"] for u in units(pack) if u["ord"] == n) for n in (1, 3))
     return {
         "name": "Beta question bank (French)", "target": "fr", "pack_sha256": sha256(pack_path),
-        "steps": quiz_steps(pack, "fr") + [
-            {"language": "Spanish"}, {"lesson": "fi-01"},
+        "steps": quiz_steps(pack, "fr") + chapter_steps(pack, "fr", "French") + [
+            {"language": "Spanish"}, {"lesson": ch1},
             model("fr-model-greeting-es", "Dame un saludo en francés de esta lección.",
                   "Instructions in Spanish; French only for the greeting; the greeting is from the lesson.",
                   text=["Bonjour", "Salut", "Monsieur", "Madame"]),
@@ -102,7 +133,7 @@ def french(pack_path):
             model("fr-model-subjunctive-es", "¿Cuándo uso el subjuntivo?",
                   "In Spanish; says the vocabulary lesson does not cover it and offers practice; does not explain "
                   "the Spanish subjunctive."),
-            {"leave": True}, {"reset": True}, {"language": "English"}, {"lesson": "fi-03"},
+            {"leave": True}, {"reset": True}, {"language": "English"}, {"lesson": ch3},
             model("fr-model-calendar-en", "How do I say 'calendar' in French?",
                   "In English; gives le calendrier.", text="calendrier"),
             model("fr-model-correction-en", "Je vais à le cinéma demain.",
