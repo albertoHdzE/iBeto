@@ -1,0 +1,49 @@
+{
+  "_note": "The pixel robot: the app icon (scripts/make_app_icon.py, base) and each course's avatar (ui/icons.tsx RobotIcon, base with the variant's rows: a flag on the antenna). One character per pixel, colours in palette; '.' is empty.",
+  "palette": {
+    "L": "#9AD0FF",
+    "M": "#2F6FE0",
+    "D": "#0A1433",
+    "E": "#6FE7FF",
+    "K": "#1A1A1A",
+    "R": "#DD0000",
+    "Y": "#FFCE00",
+    "B": "#0055A4",
+    "W": "#FFFFFF",
+    "r": "#EF4135",
+    "j": "#BC002D"
+  },
+  "background": "#12309A",
+  "base": [
+    "........EE........",
+    "........EE........",
+    ".........L........",
+    "...LLLLLLLLLLLL...",
+    "..LLLLLLLLLLLLLL..",
+    ".MLDDDDDDDDDDDDLM.",
+    ".MLDDDDDDDDDDDDLM.",
+    ".MLDDEEDDDDEEDDLM.",
+    ".MLDEDDEDDEDDEDLM.",
+    ".MLDDDDDDDDDDDDLM.",
+    ".MLDDDDDDDDDDDDLM.",
+    "..LLLLLLLLLLLLLL..",
+    "...LLLLLLLLLLLL..."
+  ],
+  "variants": {
+    "de": [
+      ".........LKKKKKK..",
+      ".........LRRRRRR..",
+      ".........LYYYYYY.."
+    ],
+    "fr": [
+      ".........LBBWWrr..",
+      ".........LBBWWrr..",
+      ".........L........"
+    ],
+    "ja": [
+      ".........LWWWWWW..",
+      ".........LWWjjWW..",
+      ".........LWWWWWW.."
+    ]
+  }
+}

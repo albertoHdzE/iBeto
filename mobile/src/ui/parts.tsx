@@ -8,16 +8,21 @@ import {DEFAULT_MODEL} from '../models';
 import {credits, noteSections, units, unitNotes, unitVocab, type Db, type Unit} from '../pack';
 import {hasLessonPath, unitStatus, type Progress} from '../course';
 import type {ModelPhase} from '../tutor';
-import {avatarColor, C, R} from './theme';
+import {C, R} from './theme';
+import {RobotIcon, ROBOT_BG} from './icons';
 
 const MODEL = DEFAULT_MODEL;
 export const GB = (b: number) => (b / 1e9).toFixed(2);
 
 /** A course's round avatar: its id in capitals on the course's colour. */
 export function Avatar({id, size = 52}: {id: string; size?: number}) {
+  // the course's robot (its flag on the antenna) on the robot's blue
   return (
-    <View style={[s.avatar, {width: size, height: size, backgroundColor: avatarColor(id)}]}>
-      <Text style={[s.avatarText, {fontSize: size * 0.36}]}>{id.toUpperCase()}</Text>
+    <View
+      style={[s.avatar, {width: size, height: size, backgroundColor: ROBOT_BG}]}
+      accessible
+      accessibilityLabel={`${id.toUpperCase()} robot`}>
+      <RobotIcon variant={id} size={size * 0.74} />
     </View>
   );
 }
@@ -279,7 +284,6 @@ export const s = StyleSheet.create({
   flex: {flex: 1},
   row: {flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap'},
   avatar: {borderRadius: R.pill, alignItems: 'center', justifyContent: 'center'},
-  avatarText: {color: '#fff', fontWeight: '700', letterSpacing: 0.5},
   screenHead: {flexDirection: 'row', alignItems: 'flex-end', paddingHorizontal: 20, paddingTop: 12, paddingBottom: 10},
   screenTitle: {fontSize: 32, fontWeight: '800', color: C.ink},
   sub: {fontSize: 13, color: C.muted, lineHeight: 18},

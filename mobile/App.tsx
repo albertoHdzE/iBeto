@@ -682,7 +682,13 @@ function Tutor() {
                 </View>
               }
               renderItem={({item}) => (
-                <View style={[st.bubble, item.role === 'user' ? st.user : st.bot]}>
+                <View style={item.role === 'assistant' && !item.code ? st.aiRow : null}>
+                {item.role === 'assistant' && !item.code ? (
+                  <View testID="ai-mark" style={st.aiMark}>
+                    <Avatar id={target} size={28} />
+                  </View>
+                ) : null}
+                <View style={[st.bubble, item.role === 'user' ? st.user : st.bot, item.role === 'assistant' && !item.code && st.aiBubble]}>
                   <Text style={st.msg}>{item.content}</Text>
                   {item.aside ? <Text style={st.aside}>{item.aside}</Text> : null}
                   {item.start && pack ? (
@@ -698,6 +704,7 @@ function Tutor() {
                       onQuiz={startQuiz}
                     />
                   ) : null}
+                </View>
                 </View>
               )}
             />
@@ -1119,6 +1126,10 @@ const st = StyleSheet.create({
   },
   user: {alignSelf: 'flex-end', backgroundColor: C.userBubble, borderBottomRightRadius: 6},
   bot: {alignSelf: 'flex-start', backgroundColor: C.botBubble, borderBottomLeftRadius: 6},
+  // an AI-written reply: the pixel robot beside it (the app's own messages have none)
+  aiRow: {flexDirection: 'row', alignItems: 'flex-end', gap: 6},
+  aiMark: {marginBottom: 8},
+  aiBubble: {flexShrink: 1},
   msg: {fontSize: 16, lineHeight: 22, color: C.ink},
   bubbleBtn: {
     alignSelf: 'flex-start',
