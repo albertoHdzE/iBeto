@@ -20,6 +20,7 @@ import {
   type StepResult,
 } from './course';
 import {noteSections, type Db, type Unit} from './pack';
+import {C} from './ui/theme';
 
 const KIND: Record<string, string> = {
   reading: 'Read',
@@ -313,30 +314,30 @@ function Runner({db, id, onDone}: {db: Db; id: string; onDone: (r: StepResult) =
 }
 
 const s = StyleSheet.create({
-  root: {flex: 1, backgroundColor: '#fafafa'},
+  root: {flex: 1, backgroundColor: C.bg},
   page: {padding: 20, paddingBottom: 60},
   flex: {flex: 1},
-  title: {fontSize: 22, fontWeight: '700'},
-  heading: {fontSize: 16, fontWeight: '600'},
-  kind: {fontSize: 12, fontWeight: '600', color: '#8a5a00', textTransform: 'uppercase'},
-  body: {fontSize: 16, lineHeight: 22},
-  prompt: {fontSize: 18, lineHeight: 26, marginTop: 8},
-  answer: {fontSize: 16, lineHeight: 22, color: '#1b5e20'},
-  sub: {fontSize: 13, color: '#666'},
-  link: {color: '#1f6feb', fontSize: 15},
+  title: {fontSize: 24, fontWeight: '800', color: C.ink},
+  heading: {fontSize: 16, fontWeight: '600', color: C.ink},
+  kind: {fontSize: 12, fontWeight: '600', color: C.noticeInk, textTransform: 'uppercase'},
+  body: {fontSize: 16, lineHeight: 22, color: C.ink},
+  prompt: {fontSize: 18, lineHeight: 26, marginTop: 8, color: C.ink},
+  answer: {fontSize: 16, lineHeight: 22, color: C.ok},
+  sub: {fontSize: 13, color: C.muted},
+  link: {color: C.accent, fontSize: 15},
   gap: {marginTop: 14},
-  row: {flexDirection: 'row', gap: 12, paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: '#ddd'},
-  mark: {fontSize: 18, width: 22, color: '#1b5e20'},
-  card: {marginTop: 18, padding: 14, borderRadius: 12, backgroundColor: '#fff', borderWidth: StyleSheet.hairlineWidth, borderColor: '#ccc'},
-  input: {borderWidth: 1, borderColor: '#ccc', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8, fontSize: 17, backgroundColor: '#fff'},
-  btn: {backgroundColor: '#1f6feb', borderRadius: 18, paddingHorizontal: 16, paddingVertical: 10, alignSelf: 'flex-start'},
+  row: {flexDirection: 'row', gap: 12, paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: C.line},
+  mark: {fontSize: 18, width: 22, color: C.ok},
+  card: {marginTop: 18, padding: 16, borderRadius: 16, backgroundColor: C.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: C.line},
+  input: {borderWidth: 1, borderColor: C.line, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8, fontSize: 17, backgroundColor: C.surface},
+  btn: {backgroundColor: C.accent, borderRadius: 999, paddingHorizontal: 16, paddingVertical: 10, alignSelf: 'flex-start'},
   btnLight: {alignSelf: 'flex-start', paddingVertical: 6},
-  btnText: {color: '#fff', fontWeight: '600'},
+  btnText: {color: C.onAccent, fontWeight: '700'},
   rowButtons: {flexDirection: 'row', gap: 12, marginTop: 14},
   choices: {flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14},
-  choice: {borderWidth: 1, borderColor: '#bbb', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: '#fff'},
-  ok: {borderColor: '#1b5e20', backgroundColor: '#e8f5e9'},
-  bad: {borderColor: '#b00020', backgroundColor: '#fdecea'},
-  okText: {color: '#1b5e20'},
-  badText: {color: '#b00020'},
+  choice: {borderWidth: 1, borderColor: C.line, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: C.surface},
+  ok: {borderColor: C.ok, backgroundColor: C.okSoft},
+  bad: {borderColor: C.bad, backgroundColor: C.badSoft},
+  okText: {color: C.ok},
+  badText: {color: C.bad},
 });

@@ -10,12 +10,19 @@ separate one-time download for open-ended conversation.
 | German | Chapter vocabulary, local grammar reader, quizzes, dictionary-grounded chat and selected grammar answers taken from the course. General questions about the dative, accusative and Perfekt formation have fixed explanations and an example-specific “why?” follow-up. |
 | French pilot (built in) | Three beginner vocabulary lessons, 66 course entries, local quizzes and model-based conversation practice. The French pack has no grammar notes or dictionary. |
 
-Tap the course language in the header (German or French) to switch courses.
-The French pilot ships inside the app and is installed on first launch; the
-German pack is a one-time download from the same screen. The adjacent reply-language control chooses English,
-Spanish, French, Italian or Portuguese independently. Changing course starts a
-fresh conversation. Relaunching restores the chosen course, lesson and reply
-language. The readings and vocabulary glosses retain the source languages.
+The app is laid out like a messaging app, with three tabs at the bottom:
+**Chats** (one chat per course language: German, French, the Japanese
+preview), **Courses** (every course, its chapters and progress) and
+**Profile** (reply language, AI model, language packs, credits). Each chat has
+its own conversation, chapter and quiz; its **Lessons** button opens that
+course's material. The French course ships inside the app and is installed on
+first launch; the German pack is a one-time download offered in the German
+chat, its course card and Profile. The reply language (English, Spanish,
+French, Italian or Portuguese) is chosen in Profile, independently of the
+course. Opening another course's chat keeps each chat's chapter (back when it
+is reopened); a reply still being written in the chat left is stopped.
+Relaunching restores the chapters, progress and reply language (conversations
+are not yet kept across launches). The readings and vocabulary glosses retain the source languages.
 
 - Model catalog: `src/models.ts` — the exact GGUF files benchmarked in
   `../docs/research/on-device-models.md` (default: Granite 4.0 H Micro Q4_K_M, 1.9 GB).
@@ -47,8 +54,8 @@ The German tutor retrieves dictionary and course material from the installed
 SQLite pack. See `docs/content/PACKS.md` for its build and `docs/content/SOURCES.md`
 for source credits. Open-ended model replies can introduce errors or drift
 from the selected reply language.
-Without it the app still works, ungrounded (header: "no language pack" and a
-"Get the German pack" link that downloads the release asset `pack-de-v2`).
+Without it the app still works, ungrounded ("German pack not installed" in
+Profile and a "Get the German pack" link that downloads the release asset `pack-de-v2`).
 The download goes to `de.pack.sqlite.part` and replaces the installed pack only
 after its size and SHA-256 match `src/models.ts`. An installed older pack (e.g.
 `pack-de-v1`, same size, other checksum) is detected on launch and an update is
@@ -143,11 +150,11 @@ cd mobile && npm install && (cd ios && pod install)
 npx react-native run-ios --mode Release --device "<device name>" --extra-params -allowProvisioningUpdates
 ```
 
-Android (`com.ibeto`, versionCode 3): `cd android && ./gradlew assembleRelease`,
+Android (`com.ibeto`, versionCode 5): `cd android && ./gradlew assembleRelease`,
 then `adb install -r app/build/outputs/apk/release/app-release.apk`.
 
-In the app, tap the course name in the header (German or French) to choose a
-course, then **Course** → a chapter → **Start this lesson** → **Quiz**. French
+In the app, open a course's chat from **Chats**, then **Lessons** → a chapter →
+**Start this chapter** → **Quiz**. French
 is built in; German offers its pack download (0.16 GB) on first use. Lessons and
 quizzes work offline and without the AI model; free conversation needs the
 model and is marked experimental.

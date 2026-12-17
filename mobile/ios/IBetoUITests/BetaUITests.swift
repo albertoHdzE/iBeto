@@ -87,19 +87,30 @@ final class BetaUITests: XCTestCase {
     app.launch()
   }
 
-  /// Course language: tap the header's course name, pick another by its picker row ("French, Français interactif …",
-  /// "Japanese (preview), …").
-  func switchCourse(_ old: String, _ row: String) {
-    tap(old)
-    find("Course language")
-    tap(row, .prefix)
-    find("Credits", hittable: true)
-    find(header(row), hittable: true)
+  /// Course ids by the English name the app shows (a plan row reads "French, Français interactif …").
+  static let ids = ["German": "de", "French": "fr", "Japanese": "ja"]
+
+  /// Open a course's chat: back to the chat list (from a chat), the Chats tab, the course's row.
+  func openChat(_ name: String) {
+    let back = app.descendants(matching: .any).matching(identifier: "chat-back").firstMatch
+    if back.exists && back.isHittable { back.tap() }
+    tapId("tab-chats")
+    tapId("chat-\(BetaUITests.ids[name]!)")
+    byId("chat-back")
+    find(name, .prefix, 10)  // the chat's header ("Japanese (preview)")
   }
 
+  /// Back from a chat to the tabs, then the given tab (chats, courses, profile).
+  func toTab(_ tab: String) {
+    let back = app.descendants(matching: .any).matching(identifier: "chat-back").firstMatch
+    if back.exists && back.isHittable { back.tap() }
+    tapId("tab-\(tab)")
+  }
+
+  /// Start a chapter from the open chat's Lessons and start its quiz (German: no lesson path).
   func lesson(_ title: String) {
-    tap("Course")
-    tap(title, .prefix)  // a chapter row reads "Salutations, Level Beginner · …"
+    tapId("open-lessons")
+    tapScrolling(title)  // a chapter row reads "Kapitel 1: …, Level …"
     tapId("start-chapter")
     find(title, .prefix)  // the lesson bar
     tap("Quiz")
@@ -145,8 +156,16 @@ final class BetaUITests: XCTestCase {
       let before = count(verdict)
       let input = app.textViews.firstMatch.exists ? app.textViews.firstMatch : app.textFields.firstMatch
       input.tap()
+      let keyboard = app.keyboards.firstMatch
+      XCTAssertTrue(keyboard.waitForExistence(timeout: 5), "The on-screen keyboard did not open")
+      // the message box and its Send button stay above the keyboard while typing (build 5 hid them under it)
+      XCTAssertEqual(query("Send", .exact).count, 0, "Send shown with nothing to send")
+      aboveKeyboard(input, "the message box")
       input.typeText(giveRight ? first : "xyz")
-      tap("Send")
+      let send = byId("send")
+      aboveKeyboard(send, "Send")
+      if quizShots < 1 { shot("\(unit)_typing"); quizShots += 1 }
+      send.tap()
       let deadline2 = Date().addingTimeInterval(20)
       while count(verdict) <= before && Date() < deadline2 { usleep(300_000) }
       XCTAssertGreaterThan(count(verdict), before, "No \(verdict) for the answer to \(c)")
@@ -181,6 +200,20 @@ final class BetaUITests: XCTestCase {
       n += 1
     }
     e.tap()
+  }
+
+  var quizShots = 0
+
+  /// The element is on screen and entirely above the on-screen keyboard.
+  func aboveKeyboard(_ e: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
+    let kb = app.keyboards.firstMatch
+    usleep(600_000)  // the keyboard animation
+    XCTAssertTrue(e.isHittable, "\(what) is not tappable with the keyboard open", file: file, line: line)
+    if kb.exists {
+      XCTAssertLessThanOrEqual(e.frame.maxY, kb.frame.minY + 1,
+                               "\(what) (bottom \(e.frame.maxY)) is under the keyboard (top \(kb.frame.minY))",
+                               file: file, line: line)
+    }
   }
 
   /// The item's one input (its test id is not always exposed on a recycled TextInput, so by role).
@@ -263,54 +296,57 @@ final class BetaUITests: XCTestCase {
   }
 
   func openChapter(_ title: String) {
-    tap("Course")
+    tapId("open-lessons")
     tapScrolling(title)
     tapId("start-chapter")
     byId("lesson-status")
   }
 
-  /// The header's course link reads the course language's English name.
+  /// The course's English name, from a plan row ("French, Français interactif …" -> "French").
   func header(_ row: String) -> String { String(row.prefix { $0 != "," && $0 != "(" }).trimmingCharacters(in: .whitespaces) }
 
   // MARK: tests
 
-  /// Clean install: German chosen and its pack offered; the bundled French course and Japanese preview are there
-  /// without any download (their lesson paths: test3CoursePaths); the German pack downloads in the app; its quiz;
-  /// course switching; relaunch.
+  /// Clean install: the chat list shows every course; the bundled French course and Japanese preview are there
+  /// without any download (their lesson paths: test3CoursePaths); the German pack downloads in the German chat; its
+  /// quiz; chats per course keep their chapter; relaunch.
   func test1FreshInstall() {
     app.launch()
-    find("Get the German pack", .prefix, 60)
+    byId("chat-de", 60)
+    byId("chat-fr")
+    byId("chat-ja")
     shot("a1_first_launch")
 
-    tap("German")
-    find("Course language")
-    find("· 14 chapters · 1571 words · grammar notes · offline", .contains)
+    tapId("tab-courses")
+    find("· 14 chapters · 1578 words · grammar notes · offline", .contains)
     find("· 1 chapter · 41 words · grammar notes · offline", .contains)
     find("not installed yet", .contains)
-    shot("a2_picker")
-    tap("French, ", .prefix)
-    find("French", hittable: true)
+    shot("a2_courses")
+    openChat("French")
     openChapter("Chapitre 01 · Bonjour!")
     shot("a3_french_path")
     tap("‹ Close")
 
-    switchCourse("French", "German, ")
+    openChat("German")
+    find("Get the German pack", .prefix, 30)
     tap("Get the German pack", .prefix)
     find("Downloading the German pack", .prefix, 30)
     gone(["Downloading the German pack", "Get the German pack"], .prefix, 900)
-    find("German pack v2 · retrieval v2", .contains, 10)
     lesson("Kapitel 1: Willkommen in Würzburg!")
     quiz("dib-01")
     shot("a4_german_quiz")
     tap("Stop quiz")
+    toTab("profile")
+    find("German pack v2 · retrieval v2", .contains, 10)
 
     relaunch()
-    find("German", hittable: true)
+    openChat("German")
     find("Kapitel 1: Willkommen in Würzburg!", .prefix)
-    switchCourse("German", "French, ")
+    openChat("French")
     relaunch()
-    find("French", hittable: true)
-    switchCourse("French", "German, ")
+    openChat("French")
+    openChat("German")
+    find("Kapitel 1: Willkommen in Würzburg!", .prefix)  // the German chat kept its chapter
     find("Free conversation is experimental", .prefix)
     shot("a5_relaunch")
   }
@@ -319,18 +355,19 @@ final class BetaUITests: XCTestCase {
   /// before it survives the update, v2 is installed in the app and the update is not offered again.
   func test2UpdateFromV1() {
     app.launch()
+    tapId("tab-profile")
     find("Update to the German pack v2", .prefix, 120)
     find("older German pack", .contains)
     shot("b1_v1_offered")
-    tap("English")
-    tap("Español")
-    find("Español", hittable: true)
-    tap("Update to the German pack v2", .prefix)
+    tapId("reply-Spanish")
+    XCTAssertTrue(byId("reply-Spanish").isSelected, "Spanish not selected")
+    tapScrolling("Update to the German pack v2")  // below the reply languages and the model
     find("Downloading the German pack", .prefix, 30)
     gone(["Downloading the German pack", "Update to the German pack"], .prefix, 900)
     find("German pack v2 · retrieval v2", .contains, 10)
     relaunch()
-    find("Español", hittable: true)
+    tapId("tab-profile")
+    XCTAssertTrue(byId("reply-Spanish").isSelected, "Spanish not kept after relaunch")
     find("German pack v2 · retrieval v2", .contains, 30)
     sleep(5)
     XCTAssertEqual(query("Update to the German pack", .prefix).count, 0, "Update still offered after relaunch")
@@ -343,13 +380,13 @@ final class BetaUITests: XCTestCase {
   /// and after a relaunch the course and the finished steps are still there.
   func test3CoursePaths() {
     app.launch()
-    find("German", hittable: true)
-    var current = "German"
+    byId("chat-de", 60)
+    var current = ""
     let scenarios = plan["scenarios"] as! [[String: Any]]
     for scn in scenarios {
       let name = scn["name"] as! String, title = scn["title"] as! String, row = scn["row"] as! String
       if header(row) != current {
-        switchCourse(current, row)
+        openChat(header(row))
         current = header(row)
       }
       openChapter(title)
@@ -364,17 +401,18 @@ final class BetaUITests: XCTestCase {
 
     let de = plan["german"] as! [String: Any]
     answers = ["dib-01": de["answers"] as! [String: [String]]]
-    switchCourse(current, "German, ")
+    toTab("profile")
     find("German pack v2 · retrieval v2", .contains, 30)
+    openChat("German")
     lesson(de["title"] as! String)
     quiz("dib-01")
     shot("de_quiz")
     tap("Stop quiz")
 
     let last = scenarios.last!
-    switchCourse("German", last["row"] as! String)
+    openChat(header(last["row"] as! String))
     relaunch()
-    find(header(last["row"] as! String), hittable: true)
+    openChat(header(last["row"] as! String))
     openChapter(last["title"] as! String)
     for st in last["steps"] as! [[String: Any]] where st["finish"] as? Bool == true {
       XCTAssertTrue(byId("step-\(st["ord"] as! Int)").label.hasPrefix("✓"), "after relaunch: step \(st["ord"]!) not ticked")
@@ -388,14 +426,17 @@ final class BetaUITests: XCTestCase {
   func test4PilotUpgrade() {
     app.launch()
     let p = plan["pilot"] as! [String: Any]
+    byId("chat-fr", 60)
+    tapId("chat-fr")  // the saved course's chat opens at the topic
     find(p["topic"] as! String, .exact, 60)
     shot("pilot_upgrade_topic")
     tap("‹ \(p["title"] as! String)")
     byId("lesson-status")
     shot("pilot_upgrade_path")
     tap("‹ Close")
-    find("Español", hittable: true)
     find("French", hittable: true)
     find(p["title"] as! String, .prefix)  // the lesson bar
+    toTab("profile")
+    XCTAssertTrue(byId("reply-Spanish").isSelected, "Spanish replies not kept")
   }
 }

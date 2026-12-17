@@ -16,9 +16,10 @@ export const REPLY_LANGUAGES: [string, string][] = [
 
 /** target: the course language the learner picked (a registry id, src/courses.ts; German by default);
  * independent of `language`, the reply language. progress: the lesson-path steps finished, by chapter id (chapter
- * ids are unique across courses). */
-export type Settings = {language: string; unit: string | null; target: Target; progress: Progress};
-export const DEFAULT_SETTINGS: Settings = {language: 'English', unit: null, target: DEFAULT_COURSE, progress: {}};
+ * ids are unique across courses). chapters: the chapter each course's chat was on when the learner left it (by
+ * course id), so coming back to that chat reopens it; `unit` is the open chat's chapter. */
+export type Settings = {language: string; unit: string | null; target: Target; progress: Progress; chapters: Record<string, string>};
+export const DEFAULT_SETTINGS: Settings = {language: 'English', unit: null, target: DEFAULT_COURSE, progress: {}, chapters: {}};
 
 const FILE = `${FS.DocumentDirectoryPath}/settings.json`;
 const PART = `${FILE}.part`;
@@ -31,6 +32,11 @@ export function normalizeSettings(raw: unknown): Settings {
     unit: typeof s.unit === 'string' ? s.unit : null,
     target: typeof s.target === 'string' && TARGETS.includes(s.target) ? s.target : DEFAULT_COURSE,
     progress: normalizeProgress(s.progress),
+    chapters: Object.fromEntries(
+      Object.entries(s.chapters && typeof s.chapters === 'object' ? s.chapters : {}).filter(
+        ([k, v]) => TARGETS.includes(k) && typeof v === 'string',
+      ),
+    ),
   };
 }
 

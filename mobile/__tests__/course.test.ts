@@ -194,13 +194,13 @@ test('progress: malformed entries are dropped, the rest kept; a later attempt re
 
 test("an old pilot settings file keeps its reply language, course and lesson; progress starts empty", async () => {
   const old = {language: 'Spanish', unit: 'fi-02', target: 'fr'};
-  expect(normalizeSettings(old)).toEqual({...old, progress: {}});
+  expect(normalizeSettings(old)).toEqual({...old, progress: {}, chapters: {}});
   mockFiles['/doc/settings.json'] = Buffer.from(JSON.stringify(old));
-  expect(await loadSettings()).toEqual({...old, progress: {}});
+  expect(await loadSettings()).toEqual({...old, progress: {}, chapters: {}});
 });
 
 test('settings are saved whole: an interrupted save leaves either the old or the new file', async () => {
-  const a = {language: 'French', unit: 'fi-c02', target: 'fr' as const, progress: {'fi-c02': {'0': {right: 1, total: 2}}}};
+  const a = {language: 'French', unit: 'fi-c02', target: 'fr' as const, progress: {'fi-c02': {'0': {right: 1, total: 2}}}, chapters: {de: 'dib-03'}};
   await saveSettings(a);
   expect(Object.keys(mockFiles).filter(f => f.startsWith('/doc/settings'))).toEqual(['/doc/settings.json']);
   expect(await loadSettings()).toEqual(a);

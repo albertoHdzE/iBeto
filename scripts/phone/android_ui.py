@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 PACKAGE = "com.ibeto"
+COURSE_IDS = {"German": "de", "French": "fr", "Japanese": "ja"}  # chat-<id> test ids, by the name shown
 DEFAULT_ADB = shutil.which("adb") or str(
     Path(os.environ.get("ANDROID_HOME", Path.home() / "Library/Android/sdk")) / "platform-tools/adb")
 
@@ -137,8 +138,23 @@ class Device:
         ims = self.shell("dumpsys", "input_method")
         if "mInputShown=true" not in ims:
             return 2300
-        m = re.search(r"touchableRegion=SkRegion\(\(0,(\d+),", self.shell("dumpsys", "window", "InputMethod"))
+        m = re.search(r"touchable ?[rR]egion=SkRegion\(\(0,(\d+),", self.shell("dumpsys", "window", "InputMethod"))
         return int(m.group(1)) if m else 1250
+
+    def above_keyboard(self, test_id, timeout=10):
+        """The node is on screen and entirely above the open keyboard (build 5 left the message box under it)."""
+        deadline = time.monotonic() + timeout
+        while True:
+            shown = "mInputShown=true" in self.shell("dumpsys", "input_method")
+            bounds = self.ids().get(test_id, ("", None))[1]
+            if shown and bounds:
+                y2 = int(re.findall(r"\d+", bounds)[3])
+                if y2 <= self.bottom():
+                    return
+            if time.monotonic() > deadline:
+                raise RuntimeError(f"{test_id} not above the keyboard (keyboard shown: {shown}, bounds: {bounds}, "
+                                   f"keyboard top: {self.bottom()})")
+            time.sleep(0.3)
 
     def type_ja(self, text):
         """Type Japanese through Gboard's Japanese (QWERTY romaji) keyboard, as a learner would: romaji keystrokes the
@@ -158,21 +174,38 @@ class Device:
         path.write_bytes(subprocess.run([self.adb, "-s", self.serial, "exec-out", "screencap", "-p"],
                                         capture_output=True, check=True).stdout)
 
+    def tap_fixed(self, test_id, timeout=20):
+        """Tap a node that never scrolls (tab bar, chat header) by test id."""
+        _, bounds = self.by_id(test_id, timeout)
+        x1, y1, x2, y2 = map(int, re.findall(r"\d+", bounds))
+        self.shell("input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+
+    def to_tab(self, tab):
+        """Back from a chat to the tabs, then the tab (chats, courses, profile)."""
+        if "chat-back" in self.ids():
+            self.tap_fixed("chat-back")
+        self.tap_fixed(f"tab-{tab}")
+
+    def open_chat(self, name):
+        """A course's chat, from the chat list; its header then reads `name`."""
+        self.to_tab("chats")
+        self.tap_fixed(f"chat-{COURSE_IDS[name]}")
+        self.by_id("chat-back")
+        self.find([name], prefix=True)  # "Japanese (preview)"
+
     def switch(self, old, new):
-        """Course language: tap the header's course name, pick another."""
-        self.tap(old)
-        self.find(["Course language"])
-        self.tap(new)
-        self.find(["Credits"])
-        self.find([new])
+        """Course language: open the other course's chat (each course has its own)."""
+        self.open_chat(new)
 
     def switch_row(self, old, row_prefix, new):
-        """Course language by its picker row ("Japanese (preview), …"); the header then reads `new`."""
-        self.tap(old)
-        self.find(["Course language"])
-        self.tap(row_prefix, prefix=True)
-        self.find(["Credits"])
-        self.find([new])
+        """As switch; `row_prefix` (an old picker row, "Japanese (preview), …") is no longer needed."""
+        self.open_chat(new)
+
+    def selected(self, test_id):
+        """Whether a node (a reply-language option) is selected."""
+        self.shell("uiautomator", "dump", "/data/local/tmp/ibeto-ui.xml")
+        tree = ET.fromstring(self.shell("cat", "/data/local/tmp/ibeto-ui.xml"))
+        return any(n.get("resource-id") == test_id and n.get("selected") == "true" for n in tree.iter("node"))
 
     def tap_scrolling(self, label, prefix=False):
         """Tap a row by its label, scrolling the page down until it is on screen (long lists: 14 chapters)."""

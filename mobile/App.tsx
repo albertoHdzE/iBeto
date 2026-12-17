@@ -1,14 +1,18 @@
 /**
- * iBeto mobile — offline language tutor (prototype v0).
- * download model once -> load -> chat, all on-device (llama.cpp via llama.rn).
+ * iBeto mobile — offline language tutor.
+ * Laid out like a messaging app: Chats (one chat per course language, each with its own lessons and quiz),
+ * Courses (every course and its material) and Profile (reply language, AI model, packs, credits). The model and the
+ * packs run on the device (llama.cpp via llama.rn, SQLite packs).
  */
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {
-  ActivityIndicator,
+  BackHandler,
+  Dimensions,
   FlatList,
-  KeyboardAvoidingView,
-  Linking,
-  Modal,
+  Keyboard,
+  type KeyboardEvent,
+  LayoutAnimation,
+  Platform,
   Pressable,
   ScrollView,
   StatusBar,
@@ -17,24 +21,11 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
+import {SafeAreaProvider, SafeAreaView, useSafeAreaInsets} from 'react-native-safe-area-context';
 import type {LlamaContext} from 'llama.rn';
 
 import {DEFAULT_MODEL, DEFAULT_PACK} from './src/models';
-import {
-  credits,
-  enabledChecks,
-  factsStyle,
-  noteSections,
-  retrieval,
-  packCoverage,
-  units,
-  unitNotes,
-  unitVocab,
-  type Db,
-  type Target,
-  type Unit,
-} from './src/pack';
+import {enabledChecks, factsStyle, retrieval, packCoverage, units, type Db, type Target, type Unit} from './src/pack';
 import {
   activeTarget,
   DEFAULT_SETTINGS,
@@ -68,47 +59,62 @@ import {
   type Quiz,
 } from './src/tutor';
 import {pendingSelftest, runSelftest} from './src/selftest';
-import {hasLessonPath, markDone, migrateProgress, resolveAlias, unitStatus, type Progress} from './src/course';
+import {hasLessonPath, markDone, migrateProgress, resolveAlias, unitStatus} from './src/course';
 import {LessonView} from './src/LessonView';
 import {course} from './src/courses';
 import {type ChatMessage, type ReplyStats} from './src/llm';
+import {TabBar, type Tab} from './src/ui/TabBar';
+import {SendIcon} from './src/ui/icons';
+import {Avatar, Button, CourseBrowser, Credits, GB, ScreenTitle, Setup, s as ui} from './src/ui/parts';
+import {C, R} from './src/ui/theme';
 
 type Phase = ModelPhase;
+/** One course's chat: its messages and when the last one was added (shown in the chat list). */
+type Thread = {messages: ChatMessage[]; at: number};
 
 const MODEL = DEFAULT_MODEL;
-
-const GB = (b: number) => (b / 1e9).toFixed(2);
 
 export default function App() {
   return (
     <SafeAreaProvider>
       <StatusBar barStyle="dark-content" />
-      <SafeAreaView style={s.root}>
-        <Tutor />
-      </SafeAreaView>
+      <Tutor />
     </SafeAreaProvider>
   );
 }
 
+/** The course's name as the app's screens show it (English UI). */
+const nameOf = (t: Target) => targetName(t, 'English');
+const clock = (at: number) => {
+  const d = new Date(at);
+  return `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`;
+};
+
 function Tutor() {
+  const insets = useSafeAreaInsets();
   const [phase, setPhase] = useState<Phase>({kind: 'checking'});
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [threads, setThreads] = useState<Partial<Record<Target, Thread>>>({});
   const [draft, setDraft] = useState('');
   const [streaming, setStreaming] = useState<string | null>(null);
   const [stats, setStats] = useState<ReplyStats | null>(null);
   const ctx = useRef<LlamaContext | null>(null);
-  // installed packs by course language: German is downloaded in the app, the French pilot ships with it
+  // installed packs by course language: German is downloaded in the app, the others ship with it
   const [packs, setPacks] = useState<Partial<Record<Target, Db>>>({});
   const packsRef = useRef<Partial<Record<Target, Db>>>({});
   packsRef.current = packs;
+  const [packProblems, setPackProblems] = useState<string[]>([]);
   // the installed German pack is not the verified one the app offers (e.g. pack-de-v1): an update is offered
   const [germanOutdated, setGermanOutdated] = useState(false);
-  const [showTarget, setShowTarget] = useState(false);
   const [showCredits, setShowCredits] = useState(false);
   const [packProgress, setPackProgress] = useState<number | null>(null);
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
-  const [showCourse, setShowCourse] = useState(false);
-  const [showLanguage, setShowLanguage] = useState(false);
+  // the course whose material (chapters, words, notes) is open, or null
+  const [browse, setBrowse] = useState<Target | null>(null);
+  const [tab, setTab] = useState<Tab>('chats');
+  const [chatOpen, setChatOpen] = useState(false);
+  // height of the on-screen keyboard (0 when hidden): the chat is lifted by it so the message box stays visible
+  const [kb, setKb] = useState(0);
+  const keyboard = kb > 0;
   const [quiz, setQuizState] = useState<Quiz | null>(null);
   // the chapter's lesson path (packs with one): open or not, and a step to open first
   const [lesson, setLesson] = useState<{focus: number | null} | null>(null);
@@ -132,10 +138,56 @@ function Tutor() {
     };
   }, []);
 
+  useEffect(() => {
+    // Own handling, not KeyboardAvoidingView: on the iPhone (iOS 26) it left the message box under the keyboard.
+    // iOS: the frame is known before the keyboard moves (Will…), animated with it; Android (edge-to-edge, the window
+    // is not resized): Did….
+    const ios = Platform.OS === 'ios';
+    const move = (e: KeyboardEvent, h: number) => {
+      if (ios && e.duration) {
+        LayoutAnimation.configureNext({duration: e.duration, update: {type: LayoutAnimation.Types.keyboard}});
+      }
+      setKb(h);
+    };
+    // the keyboard covers the screen from its top (screenY) down; on Android `height` leaves out the navigation bar
+    // the keyboard also covers (edge-to-edge), so the top is used on both
+    const subs = [
+      Keyboard.addListener(ios ? 'keyboardWillChangeFrame' : 'keyboardDidShow', e =>
+        move(e, Math.max(0, Dimensions.get('screen').height - e.endCoordinates.screenY)),
+      ),
+      Keyboard.addListener(ios ? 'keyboardWillHide' : 'keyboardDidHide', e => move(e, 0)),
+    ];
+    return () => subs.forEach(x => x.remove());
+  }, []);
+
+  // Android back: out of a chat to the list, then to the Chats tab, then the system's
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (chatOpen) {
+        setChatOpen(false);
+        return true;
+      }
+      if (tab !== 'chats') {
+        setTab('chats');
+        return true;
+      }
+      return false;
+    });
+    return () => sub.remove();
+  }, [chatOpen, tab]);
+
   const setQuiz = (q: Quiz | null) => {
     quizRef.current = q;
     setQuizState(q);
   };
+
+  /** Change one course's chat; every message goes to the chat of the course it belongs to. */
+  const setMessagesFor = (t: Target, next: ChatMessage[] | ((m: ChatMessage[]) => ChatMessage[])) =>
+    setThreads(all => {
+      const cur = all[t]?.messages ?? [];
+      const messages = typeof next === 'function' ? next(cur) : next;
+      return messages === cur ? all : {...all, [t]: {messages, at: Date.now()}};
+    });
 
   useEffect(() => {
     loadSettings().then(loaded => {
@@ -166,6 +218,9 @@ function Tutor() {
   const pack: Db | null = packs[target] ?? null;
   const unit: Unit | null = (pack && settings.unit && units(pack).find(u => u.id === settings.unit)) || null;
   const withPath = !!pack && hasLessonPath(pack);
+  const messages = threads[target]?.messages ?? [];
+  // the courses the learner can open: installed, or German with its download
+  const available = TARGETS.filter(t => packs[t] || TARGET_PACKS[t].download);
 
   // A chapter saved by an older pack (the French pilot's fi-01/02/03) moves to the chapter that now teaches it,
   // opened at that topic; unknown ids are left as they are (the lesson bar simply does not show).
@@ -192,33 +247,48 @@ function Tutor() {
     }
   }, [pack, settings.progress]);
 
-  /** Switch course language: lesson, quiz and chat start afresh (nothing of one course reaches the other). */
-  const switchTarget = (t: Target) => {
-    setShowTarget(false);
-    if (t === target || (!packs[t] && !TARGET_PACKS[t].download)) {
-      return; // German without its pack is still chosen: its download link shows
+  /** Open a course's chat. Another course's chat keeps its messages and its chapter (back when it is reopened);
+   * its quiz ends and a reply it was still writing is stopped and dropped (nothing of one course reaches another). */
+  const openChat = (t: Target) => {
+    if (!packs[t] && !TARGET_PACKS[t].download) {
+      return; // not installed and nothing to download
     }
-    lessonEpoch.current++;
-    chatEpoch.current++;
-    if (sending.current) {
-      stopGeneration(ctx.current);
+    if (t !== target) {
+      lessonEpoch.current++;
+      chatEpoch.current++;
+      if (sending.current) {
+        stopGeneration(ctx.current);
+      }
+      const chapters = {...settingsRef.current.chapters};
+      const left = settingsRef.current.unit;
+      if (left) {
+        chapters[target] = left;
+      } else {
+        delete chapters[target];
+      }
+      const back = chapters[t] ?? null;
+      delete chapters[t];
+      updateSettings({target: t, unit: back, chapters});
+      setQuiz(null);
+      setLesson(null);
+      setDraft('');
+      setStats(null);
+      setStreaming(null);
     }
-    updateSettings({target: t, unit: null});
-    setQuiz(null);
-    setLesson(null);
-    setDraft('');
-    setStats(null);
-    setStreaming(null);
-    setMessages([targetSwitchedSays(packs[t] ?? null, t, settingsRef.current.language)]);
+    setMessagesFor(t, m => (m.length ? m : [targetSwitchedSays(packs[t] ?? null, t, settingsRef.current.language)]));
+    setChatOpen(true);
   };
 
-  const startLesson = (u: Unit) => {
+  /** Start a chapter in its course's chat (the chat is opened first if it is another course's). */
+  const startLesson = (t: Target, u: Unit) => {
+    openChat(t);
     lessonEpoch.current++;
     updateSettings({unit: u.id});
     setQuiz(null);
-    setShowCourse(false);
-    setMessages(m => [...m, lessonStarted(u, settingsRef.current.language, target)]);
-    if (pack && hasLessonPath(pack)) {
+    setBrowse(null);
+    setMessagesFor(t, m => [...m, lessonStarted(u, settingsRef.current.language, t)]);
+    const db = packs[t];
+    if (db && hasLessonPath(db)) {
       setLesson({focus: null});
     }
   };
@@ -239,7 +309,7 @@ function Tutor() {
     setQuiz(null);
     setLesson(null);
     if (left) {
-      setMessages(m => [...m, lessonLeft(left, settingsRef.current.language)]);
+      setMessagesFor(target, m => [...m, lessonLeft(left, settingsRef.current.language)]);
     }
   };
   const startQuiz = () => {
@@ -250,7 +320,7 @@ function Tutor() {
     const q = quizStart(pack, unit, 'random', settingsRef.current.language);
     setQuiz(q.quiz);
     // an empty chapter's notice once, however often Quiz is tapped
-    setMessages(m => (m[m.length - 1]?.content === q.message.content ? m : [...m, q.message]));
+    setMessagesFor(target, m => (m[m.length - 1]?.content === q.message.content ? m : [...m, q.message]));
   };
   const stopQuiz = () => {
     const q = quizRef.current;
@@ -259,20 +329,18 @@ function Tutor() {
     }
     lessonEpoch.current++;
     setQuiz(null);
-    setMessages(m => [...m, quizStop(q, settingsRef.current.language)]);
+    setMessagesFor(target, m => [...m, quizStop(q, settingsRef.current.language)]);
   };
 
   useEffect(() => {
-    // finish or undo an interrupted pack update, install the bundled French pack, then open what is there
+    // finish or undo an interrupted pack update, install the bundled packs, then open what is there
     packBusy.current = true;
     preparePacks()
       .then(async problems => {
         const found = await openInstalledPacks();
         if (mounted.current) {
           setPacks(found);
-          for (const p of problems) {
-            setMessages(m => [...m, {role: 'assistant', content: `⚠️ language pack: ${p}`, code: true}]);
-          }
+          setPackProblems(problems);
         }
         if (found.de && (await germanPackOutdated().catch(() => false)) && mounted.current) {
           setGermanOutdated(true);
@@ -308,7 +376,8 @@ function Tutor() {
       }
     } catch (e) {
       if (mounted.current) {
-        setMessages(m => [...m, {role: 'assistant', content: `⚠️ pack download: ${String(e)}`, code: true}]);
+        setMessagesFor('de', m => [...m, {role: 'assistant', content: `⚠️ pack download: ${String(e)}`, code: true}]);
+        setPackProblems(p => [...p, `German pack download: ${String(e)}`]);
       }
     } finally {
       packBusy.current = false;
@@ -352,26 +421,27 @@ function Tutor() {
       return;
     }
     sending.current = true;
+    const t = target;
     const base = messages;
     const epoch = lessonEpoch.current;
     const chat = chatEpoch.current;
     const live = () => mounted.current && chat === chatEpoch.current;
     // no model (absent, downloading, loading, failed): quiz and pack verdicts still answer, by code (tutor.turn)
     const model = phase.kind === 'ready' ? ctx.current : null;
-    setMessages([...base, {role: 'user', content: text}]);
+    setMessagesFor(t, [...base, {role: 'user', content: text}]);
     setDraft('');
     setStreaming('');
     try {
-      const r = await turn(model, pack, settings.language, unit, quizRef.current, base, text, t => {
+      const r = await turn(model, pack, settings.language, unit, quizRef.current, base, text, out => {
         if (live()) {
-          setStreaming(t);
+          setStreaming(out);
         }
       });
       if (!live()) {
-        return; // unmounted, or the course was switched meanwhile: this reply belongs to the old chat
+        return; // unmounted, or another course's chat was opened meanwhile: this reply is dropped
       }
       // a lesson/quiz action taken during the reply keeps its message (after the reply) and its quiz state
-      setMessages(cur => [...r.messages, ...cur.slice(base.length + 1)]);
+      setMessagesFor(t, cur => [...r.messages, ...cur.slice(base.length + 1)]);
       if (epoch === lessonEpoch.current) {
         setQuiz(r.quiz);
       }
@@ -380,7 +450,7 @@ function Tutor() {
       }
     } catch (e) {
       if (live()) {
-        setMessages(m => [...m, {role: 'assistant', content: `⚠️ ${String(e)}`, code: true}]);
+        setMessagesFor(t, m => [...m, {role: 'assistant', content: `⚠️ ${String(e)}`, code: true}]);
       }
     } finally {
       sending.current = false;
@@ -408,12 +478,13 @@ function Tutor() {
       }
       setSelftest(`Self-test "${script.name}" starting…`);
       try {
-        const testPack = packs[script.target ?? 'de'];
+        const t = script.target ?? 'de';
+        const testPack = packs[t];
         if (!testPack) {
           throw new Error('The course requested by the test is missing.');
         }
         await runSelftest(model, testPack, script, (done, total, m) => {
-          setMessages(m);
+          setMessagesFor(t, m);
           setSelftest(`Self-test "${script.name}": ${done}/${total}`);
         });
         setSelftest(`Self-test "${script.name}" done`);
@@ -425,493 +496,562 @@ function Tutor() {
 
   const stop = () => stopGeneration(ctx.current);
   const ready = phase.kind === 'ready';
+  const replyLabel = REPLY_LANGUAGES.find(([, n]) => n === settings.language)?.[0] ?? settings.language;
 
-  const shown =
-    streaming !== null ? [...messages, {role: 'assistant' as const, content: streaming || '…'}] : messages;
+  /** German's pack: get it, update it, or the download's progress (null when there is nothing to do). */
+  const germanPackLink =
+    !packs.de || germanOutdated || packProgress !== null ? (
+      <Pressable
+        accessibilityRole="button"
+        style={({pressed}) => [st.packLink, pressed && ui.pressed]}
+        onPress={packProgress === null ? getPack : undefined}>
+        <Text style={st.packLinkText}>
+          {packProgress !== null
+            ? `Downloading the German pack… ${(packProgress * 100).toFixed(0)}%`
+            : packs.de
+              ? `Update to the ${DEFAULT_PACK.name} (${GB(DEFAULT_PACK.bytes)} GB). Your lessons and settings stay.`
+              : `Get the ${DEFAULT_PACK.name} (${GB(DEFAULT_PACK.bytes)} GB, verified facts)`}
+        </Text>
+      </Pressable>
+    ) : null;
 
-  return (
-    <KeyboardAvoidingView
-      style={s.root}
-      behavior="padding">
-      <View style={s.header}>
-        <View style={s.headerRow}>
-          <Text style={s.title}>iBeto</Text>
-          <View style={s.headerLinks}>
+  const germanPackLine = packs.de
+    ? `${germanOutdated ? 'older German pack' : DEFAULT_PACK.name} · retrieval v${retrieval(packs.de)}${factsStyle(packs.de) > 1 ? ` · facts v${factsStyle(packs.de)}` : ''}${enabledChecks(packs.de).map(c => ` · check ${c}`).join('')}`
+    : 'German pack not installed';
+
+  const coverageLine = (t: Target) => {
+    const db = packs[t];
+    const c = db ? packCoverage(db) : null;
+    return `${TARGET_PACKS[t].name}${
+      c
+        ? ` · ${c.units} chapter${c.units === 1 ? '' : 's'} · ${c.words} words${c.notes ? ' · grammar notes' : ''} · offline`
+        : ` · not installed yet (${GB(DEFAULT_PACK.bytes)} GB download)`
+    }`;
+  };
+  const chatKind = (t: Target) =>
+    course(t).chat === 'none' ? 'Lessons and quizzes' : `Lessons, quizzes and AI chat (experimental)`;
+
+  const hasBanners = !!selftest || packProblems.length > 0;
+  const banners = (
+    <>
+      {selftest ? <Text style={st.selftest}>{selftest}</Text> : null}
+      {packProblems.map((p, i) => (
+        <Text key={i} style={st.problem}>⚠️ language pack: {p}</Text>
+      ))}
+    </>
+  );
+
+  // ---- a course's chat ----
+  if (chatOpen) {
+    const shown =
+      streaming !== null ? [...messages, {role: 'assistant' as const, content: streaming || '…'}] : messages;
+    const noChat = course(target).chat === 'none';
+    const subtitle = streaming !== null
+      ? 'writing…'
+      : unit
+        ? unit.title
+        : target === 'de' && !packs.de
+          ? 'German pack needed'
+          : noChat
+            ? 'Lessons and quizzes'
+            : 'Lessons · AI chat (experimental)';
+    return (
+      <SafeAreaView edges={['top', 'left', 'right']} style={[st.root, {backgroundColor: C.surface}]}>
+        <View style={[st.flex, {paddingBottom: kb}]}>
+          <View style={st.chatHead}>
+            <Pressable
+              testID="chat-back"
+              accessibilityRole="button"
+              accessibilityLabel="Back to chats"
+              hitSlop={12}
+              onPress={() => setChatOpen(false)}>
+              <Text style={st.back}>‹</Text>
+            </Pressable>
+            <Avatar id={target} size={38} />
+            <View style={st.flex}>
+              <Text style={st.chatName} numberOfLines={1}>
+                {nameOf(target)}
+                {course(target).preview ? ' (preview)' : ''}
+              </Text>
+              <Text style={ui.sub} numberOfLines={1}>{subtitle}</Text>
+            </View>
             {pack && (
-              <Pressable onPress={() => setShowCourse(true)}>
-                <Text style={s.link}>Course</Text>
+              <Pressable
+                testID="open-lessons"
+                accessibilityRole="button"
+                accessibilityLabel="Lessons"
+                style={({pressed}) => [st.headBtn, pressed && ui.pressed]}
+                onPress={() => setBrowse(target)}>
+                <Text style={st.headBtnText}>Lessons</Text>
               </Pressable>
             )}
-            <Pressable onPress={() => setShowTarget(true)}>
-              <Text style={s.link}>{targetName(target, 'English')}</Text>
-            </Pressable>
-            <Pressable onPress={() => setShowLanguage(true)}>
-              <Text style={s.link}>{REPLY_LANGUAGES.find(([, n]) => n === settings.language)?.[0] ?? settings.language}</Text>
-            </Pressable>
-            <Pressable onPress={() => setShowCredits(true)}>
-              <Text style={s.link}>Credits</Text>
-            </Pressable>
+          </View>
+          <View style={st.wall}>
+            {(hasBanners || (target === 'de' && germanPackLink) || (!noChat && !ready)) && (
+              <View style={st.chatBanners}>
+                {banners}
+                {target === 'de' ? germanPackLink : null}
+                {!noChat && (
+                  <Setup
+                    phase={phase}
+                    onDownload={() => prepare('download')}
+                    onRetry={() => prepare('check')}
+                    onRedownload={() => prepare('redownload')}
+                  />
+                )}
+              </View>
+            )}
+            {unit && (
+              <View style={st.lessonBar}>
+                <Text style={st.lessonTitle} numberOfLines={1}>
+                  {unit.title}
+                </Text>
+                {quiz ? (
+                  <Text style={st.score} accessibilityLabel={`quiz ${quiz.right}/${quiz.done}`}>
+                    {quiz.right}/{quiz.done}
+                  </Text>
+                ) : null}
+                {withPath && <Chip testID="open-path" label="Path" onPress={() => setLesson({focus: null})} />}
+                <Chip label={quiz ? 'Stop quiz' : 'Quiz'} strong onPress={quiz ? stopQuiz : startQuiz} />
+                <Chip label="Leave" onPress={leaveLesson} />
+              </View>
+            )}
+            <FlatList
+              style={st.flex}
+              contentContainerStyle={st.listPad}
+              data={[...shown].reverse()}
+              inverted
+              keyboardShouldPersistTaps="handled"
+              keyExtractor={(_, i) => String(shown.length - i)}
+              ListFooterComponent={
+                <View style={st.noticeWrap}>
+                  <Text style={st.notice}>
+                    {noChat
+                      ? `Chat in ${nameOf(target)} is not available yet. Tap Lessons to study; quizzes are checked by the app.`
+                      : 'Free conversation is experimental: AI replies can be wrong. Lessons and quizzes are checked by the app.'}
+                  </Text>
+                  {!unit && pack ? (
+                    <Pressable accessibilityRole="button" onPress={() => setBrowse(target)}>
+                      <Text style={st.noticeLink}>Open the lessons and pick a chapter</Text>
+                    </Pressable>
+                  ) : null}
+                </View>
+              }
+              renderItem={({item}) => (
+                <View style={[st.bubble, item.role === 'user' ? st.user : st.bot]}>
+                  <Text style={st.msg}>{item.content}</Text>
+                  {item.aside ? <Text style={st.aside}>{item.aside}</Text> : null}
+                </View>
+              )}
+            />
+            <View style={[st.inputRow, {paddingBottom: 8 + (keyboard ? 0 : insets.bottom)}]}>
+              {/* one pill, as in messaging apps: the round Send appears inside it once there is something to send,
+                  and Stop takes its place while a reply is written */}
+              <View style={st.inputPill}>
+                <TextInput
+                  testID="message"
+                  style={st.input}
+                  value={draft}
+                  onChangeText={setDraft}
+                  placeholderTextColor={C.muted}
+                  placeholder={
+                    quiz
+                      ? `Your answer in ${nameOf(target)} (or ask with ?)…`
+                      : noChat
+                        ? `Chat in ${nameOf(target)} is not available: use Lessons`
+                        : ready ? 'Message iBeto…' : 'Chat needs the AI model (see above)…'
+                  }
+                  multiline
+                />
+                {streaming !== null ? (
+                  <Pressable testID="stop" accessibilityRole="button" accessibilityLabel="Stop" hitSlop={6} style={st.send} onPress={stop}>
+                    <View style={st.stopSquare} />
+                  </Pressable>
+                ) : draft.trim() ? (
+                  <Pressable testID="send" accessibilityRole="button" accessibilityLabel="Send" hitSlop={6} style={st.send} onPress={send}>
+                    <SendIcon color={C.onAccent} under={C.accent} />
+                  </Pressable>
+                ) : null}
+              </View>
+            </View>
           </View>
         </View>
-        <Text style={s.sub}>
-          {MODEL.name} · {ready ? 'offline' : 'not loaded'} · {pack ? (target !== 'de' ? `${TARGET_PACKS[target].name} · lessons offline${course(target).chat === 'none' ? ' · no chat' : ''}` : `${germanOutdated ? 'older German pack' : DEFAULT_PACK.name} · retrieval v${retrieval(pack)}${factsStyle(pack) > 1 ? ` · facts v${factsStyle(pack)}` : ''}${enabledChecks(pack).map(c => ` · check ${c}`).join('')}`) : 'no language pack'}
-          {stats ? ` · ${stats.tokensPerSecond.toFixed(1)} tok/s` : ''}
-        </Text>
-        {target === 'de' && (!packs.de || germanOutdated || packProgress !== null) && (
-          <Pressable onPress={packProgress === null ? getPack : undefined}>
-            <Text style={s.link}>
-              {packProgress !== null
-                ? `Downloading the German pack… ${(packProgress * 100).toFixed(0)}%`
-                : packs.de
-                  ? `Update to the ${DEFAULT_PACK.name} (${GB(DEFAULT_PACK.bytes)} GB). Your lessons and settings stay.`
-                  : `Get the ${DEFAULT_PACK.name} (${GB(DEFAULT_PACK.bytes)} GB, verified facts)`}
-            </Text>
-          </Pressable>
+        {browse && packs[browse] && (
+          <CourseBrowser
+            key={browse}
+            db={packs[browse]!}
+            name={nameOf(browse)}
+            visible
+            progress={settings.progress}
+            onStart={u => startLesson(browse, u)}
+            onClose={() => setBrowse(null)}
+          />
+        )}
+        {pack && unit && lesson && withPath && (
+          <LessonView
+            key={unit.id}
+            db={pack}
+            unit={unit}
+            progress={settings.progress}
+            focus={lesson.focus}
+            onDone={stepDone}
+            onClose={() => setLesson(null)}
+          />
+        )}
+      </SafeAreaView>
+    );
+  }
+
+  // ---- the tabs: Chats, Courses, Profile ----
+  return (
+    <SafeAreaView edges={['top', 'left', 'right']} style={st.root}>
+      <View style={st.flex}>
+        {tab === 'chats' && (
+          <>
+            <ScreenTitle
+              title="Chats"
+              sub="One chat per language. Lessons work offline."
+              right={
+                <Pressable
+                  testID="new-chat"
+                  accessibilityRole="button"
+                  accessibilityLabel="All courses"
+                  style={({pressed}) => [st.plus, pressed && ui.pressed]}
+                  onPress={() => setTab('courses')}>
+                  <Text style={st.plusText}>+</Text>
+                </Pressable>
+              }
+            />
+            <ScrollView contentContainerStyle={st.tabPage}>
+              {banners}
+              {available.map(t => {
+                const th = threads[t];
+                const last = th?.messages[th.messages.length - 1];
+                const chapterId = t === target ? settings.unit : settings.chapters[t];
+                const chapter = chapterId && packs[t] ? units(packs[t]!).find(u => u.id === chapterId) : undefined;
+                const preview =
+                  t === target && streaming !== null
+                    ? 'writing…'
+                    : last
+                      ? `${last.role === 'user' ? 'You: ' : ''}${last.content.replace(/\s+/gu, ' ')}`
+                      : chapter
+                        ? `Chapter: ${chapter.title}`
+                        : packs[t]
+                          ? chatKind(t)
+                          : `Get the ${DEFAULT_PACK.name} to start`;
+                return (
+                  <Pressable
+                    key={t}
+                    testID={`chat-${t}`}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${nameOf(t)} chat`}
+                    style={({pressed}) => [st.chatRow, pressed && st.rowPressed]}
+                    onPress={() => openChat(t)}>
+                    <Avatar id={t} />
+                    <View style={st.chatRowBody}>
+                      <View style={st.chatRowTop}>
+                        <Text style={st.chatRowName} numberOfLines={1}>
+                          {nameOf(t)}
+                          {course(t).preview ? <Text style={st.previewTag}>  preview</Text> : null}
+                        </Text>
+                        {th ? <Text style={st.time}>{clock(th.at)}</Text> : null}
+                      </View>
+                      <Text style={st.chatRowLast} numberOfLines={2}>{preview}</Text>
+                    </View>
+                  </Pressable>
+                );
+              })}
+              <Text style={st.footnote}>
+                Each language has its own chat, lessons and quiz. Reply language: {replyLabel} (change it in Profile).
+              </Text>
+            </ScrollView>
+          </>
+        )}
+
+        {tab === 'courses' && (
+          <>
+            <ScreenTitle title="Courses" sub="Every course works offline. Pick one to study." />
+            <ScrollView contentContainerStyle={st.tabPage}>
+              {available.map(t => {
+                const db = packs[t];
+                const done = db && hasLessonPath(db)
+                  ? units(db).filter(u => unitStatus(db, u.id, settings.progress).complete).length
+                  : null;
+                return (
+                  <View key={t} style={[ui.card, st.courseCard]}>
+                    <View style={st.courseHead}>
+                      <Avatar id={t} size={46} />
+                      <View style={st.flex}>
+                        <Text style={ui.cardTitle}>
+                          {nameOf(t)}
+                          {course(t).preview ? ' (preview)' : ''}
+                        </Text>
+                        <Text style={ui.sub}>{chatKind(t)}</Text>
+                      </View>
+                    </View>
+                    <Text style={[ui.sub, ui.gapSmall]}>{coverageLine(t)}</Text>
+                    {db && done !== null ? (
+                      <Text style={[ui.sub, st.progressText]}>
+                        {done} of {units(db).length} chapter{units(db).length === 1 ? '' : 's'} completed
+                      </Text>
+                    ) : null}
+                    {t === 'de' ? germanPackLink : null}
+                    <View style={[ui.row, ui.gap]}>
+                      {db ? <Button testID={`lessons-${t}`} label="Lessons" onPress={() => setBrowse(t)} /> : null}
+                      <Button testID={`open-chat-${t}`} label="Open chat" light onPress={() => openChat(t)} />
+                    </View>
+                  </View>
+                );
+              })}
+            </ScrollView>
+          </>
+        )}
+
+        {tab === 'profile' && (
+          <>
+            <ScreenTitle title="Profile" sub="Lessons, quizzes and AI replies all run on this phone." />
+            <ScrollView contentContainerStyle={st.tabPage}>
+              {banners}
+              <Text style={[ui.section, st.sectionGap]}>Reply language</Text>
+              <View style={st.group}>
+                <Text style={[ui.sub, st.groupNote]}>
+                  The language for explanations and feedback, in every course.
+                </Text>
+                {REPLY_LANGUAGES.map(([label, name], i) => {
+                  const on = name === settings.language;
+                  return (
+                    <Pressable
+                      key={name}
+                      testID={`reply-${name}`}
+                      accessibilityRole="radio"
+                      accessibilityState={{selected: on}}
+                      style={({pressed}) => [st.option, i > 0 && st.optionLine, pressed && st.rowPressed]}
+                      onPress={() => updateSettings({language: name})}>
+                      <Text style={[st.optionText, on && st.optionOn]}>{label}</Text>
+                      {on ? <Text style={st.check}>✓</Text> : null}
+                    </Pressable>
+                  );
+                })}
+              </View>
+
+              <Text style={[ui.section, st.sectionGap]}>AI model</Text>
+              <View style={[st.group, st.groupPad]}>
+                <Text style={ui.cardTitle}>{MODEL.name}</Text>
+                <Text style={ui.sub}>
+                  {ready ? 'Ready · runs offline on this phone' : 'Not loaded'}
+                  {stats ? ` · ${stats.tokensPerSecond.toFixed(1)} tok/s` : ''}
+                </Text>
+                <Setup
+                  phase={phase}
+                  onDownload={() => prepare('download')}
+                  onRetry={() => prepare('check')}
+                  onRedownload={() => prepare('redownload')}
+                />
+              </View>
+
+              <Text style={[ui.section, st.sectionGap]}>Language packs</Text>
+              <View style={[st.group, st.groupPad]}>
+                {TARGETS.map(t => (
+                  <View key={t} style={st.packRow}>
+                    <Text style={ui.cardTitle}>{nameOf(t)}</Text>
+                    <Text style={ui.sub}>{t === 'de' ? germanPackLine : coverageLine(t)}</Text>
+                    {t === 'de' ? germanPackLink : null}
+                  </View>
+                ))}
+              </View>
+
+              <Text style={[ui.section, st.sectionGap]}>About</Text>
+              <View style={st.group}>
+                <Pressable
+                  accessibilityRole="button"
+                  style={({pressed}) => [st.option, pressed && st.rowPressed]}
+                  onPress={() => setShowCredits(true)}>
+                  <Text style={st.optionText}>Credits</Text>
+                  <Text style={st.chev}>›</Text>
+                </Pressable>
+              </View>
+            </ScrollView>
+          </>
         )}
       </View>
-      <Setup
-        phase={phase}
-        onDownload={() => prepare('download')}
-        onRetry={() => prepare('check')}
-        onRedownload={() => prepare('redownload')}
-      />
-      {selftest && <Text style={s.hint}>{selftest}</Text>}
-      {unit && (
-        <View style={s.lessonBar}>
-          <Text style={s.lessonTitle} numberOfLines={1}>
-            {unit.title}
-            {quiz ? ` · quiz ${quiz.right}/${quiz.done}` : ''}
-          </Text>
-          {withPath && (
-            <Pressable testID="open-path" onPress={() => setLesson({focus: null})}>
-              <Text style={s.link}>Path</Text>
-            </Pressable>
-          )}
-          <Pressable onPress={quiz ? stopQuiz : startQuiz}>
-            <Text style={s.link}>{quiz ? 'Stop quiz' : 'Quiz'}</Text>
-          </Pressable>
-          <Pressable onPress={leaveLesson}>
-            <Text style={s.link}>Leave</Text>
-          </Pressable>
+      {!keyboard && (
+        <View style={{paddingBottom: Math.max(insets.bottom - 8, 4)}}>
+          <TabBar tab={tab} onTab={setTab} />
         </View>
       )}
       <Credits dbs={TARGETS.flatMap(t => packs[t] ?? [])} visible={showCredits} onClose={() => setShowCredits(false)} />
-      {pack && (
-        <Course
-          key={target}
-          db={pack}
-          visible={showCourse}
+      {browse && packs[browse] && (
+        <CourseBrowser
+          key={browse}
+          db={packs[browse]!}
+          name={nameOf(browse)}
+          visible
           progress={settings.progress}
-          onStart={startLesson}
-          onClose={() => setShowCourse(false)}
+          onStart={u => startLesson(browse, u)}
+          onClose={() => setBrowse(null)}
         />
       )}
-      {pack && unit && lesson && withPath && (
-        <LessonView
-          key={unit.id}
-          db={pack}
-          unit={unit}
-          progress={settings.progress}
-          focus={lesson.focus}
-          onDone={stepDone}
-          onClose={() => setLesson(null)}
-        />
-      )}
-      <TargetPicker
-        visible={showTarget}
-        value={target}
-        options={TARGETS.filter(t => packs[t] || TARGET_PACKS[t].download)}
-        installed={packs}
-        onPick={switchTarget}
-      />
-      <Language
-        visible={showLanguage}
-        target={target}
-        value={settings.language}
-        onPick={language => {
-          updateSettings({language});
-          setShowLanguage(false);
-        }}
-      />
-      {shown.length === 0 && (
-        <Text style={s.hint}>
-          {target !== 'de'
-            ? `${targetName(target, 'English')}${course(target).preview ? ' (preview)' : ''}: open Course and start a chapter. Its lessons and exercises work offline, without the AI model.`
-            : !pack
-              ? `German needs its language pack: get it above. Or tap ${targetName(target, 'English')} at the top to choose another course, which is already installed.`
-              : ready
-                ? 'Open Course to start a chapter, or try: "How do you say I\'m hungry in German?"'
-                : 'Open Course to study a chapter and practise its words. Chat needs the AI model.'}
-        </Text>
-      )}
-      <FlatList
-        style={s.list}
-        data={[...shown].reverse()}
-        inverted
-        keyExtractor={(_, i) => String(shown.length - i)}
-        renderItem={({item}) => (
-          <View style={[s.bubble, item.role === 'user' ? s.user : s.bot]}>
-            <Text style={s.msg}>{item.content}</Text>
-            {item.aside ? <Text style={s.aside}>{item.aside}</Text> : null}
-          </View>
-        )}
-      />
-      {!quiz && (
-        <Text style={s.experimental}>
-          Free conversation is experimental: AI replies can be wrong. Lessons and quizzes are checked by the app.
-        </Text>
-      )}
-      <View style={s.inputRow}>
-        <TextInput
-          style={s.input}
-          value={draft}
-          onChangeText={setDraft}
-          placeholder={
-            quiz
-              ? `Your answer in ${targetName(target, 'English')} (or ask with ?)…`
-              : course(target).chat === 'none'
-                ? `Chat in ${targetName(target, 'English')} is not available: use Course`
-                : ready ? 'Message iBeto…' : 'Chat needs the AI model (see above)…'
-          }
-          multiline
-        />
-        {streaming !== null ? (
-          <Pressable style={s.btn} onPress={stop}>
-            <Text style={s.btnText}>Stop</Text>
-          </Pressable>
-        ) : (
-          <Pressable style={s.btn} onPress={send}>
-            <Text style={s.btnText}>Send</Text>
-          </Pressable>
-        )}
-      </View>
-    </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
 
-/** Required by docs/content/SOURCES.md: every pack credits the sources it is built from (every installed pack,
- * whichever course is shown; a source two packs share is listed once). */
-function Credits({dbs, visible, onClose}: {dbs: Db[]; visible: boolean; onClose: () => void}) {
-  if (!visible) {
-    return null;
-  }
-  const rows = dbs.flatMap(credits).filter((r, i, all) => all.findIndex(x => x.url === r.url && x.title === r.title) === i);
+/** A small pill button in a chat's lesson bar. */
+function Chip({label, onPress, strong, testID}: {label: string; onPress: () => void; strong?: boolean; testID?: string}) {
   return (
-    <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
-      <SafeAreaView style={s.root}>
-        <ScrollView contentContainerStyle={s.credits}>
-          <Text style={s.title}>Credits</Text>
-          <Text style={[s.body, s.gap]}>
-            This course is based on the open resources listed below, adapted by iBeto.
-            Language packs are published under CC BY-SA 4.0.
-          </Text>
-          {rows.length === 0 && (
-            <Text style={[s.body, s.gap]}>No language pack installed.</Text>
-          )}
-          {rows.map(r => (
-            <View key={`${r.url} ${r.title}`} style={s.creditItem}>
-              <Text style={s.creditTitle}>{r.title}</Text>
-              <Text style={s.sub}>{r.author}</Text>
-              <Text style={s.sub}>Licence: {r.license}</Text>
-              <Text style={s.sub}>Changes: {r.changes}</Text>
-              <Text style={s.link} onPress={() => Linking.openURL(r.url)}>
-                {r.url}
-              </Text>
-            </View>
-          ))}
-          <Text style={[s.sub, s.gap]}>
-            Model: {MODEL.name}, licence {MODEL.license}. Weights: {MODEL.url}
-          </Text>
-          <Pressable style={[s.btn, s.gap]} onPress={onClose}>
-            <Text style={s.btnText}>Close</Text>
-          </Pressable>
-        </ScrollView>
-      </SafeAreaView>
-    </Modal>
+    <Pressable
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      hitSlop={6}
+      style={({pressed}) => [st.chip, strong && st.chipStrong, pressed && ui.pressed]}
+      onPress={onPress}>
+      <Text style={[st.chipText, strong && st.chipTextStrong]}>{label}</Text>
+    </Pressable>
   );
 }
 
-/** The course in the pack: chapters, then one chapter's words and grammar notes. */
-function Course({db, visible, progress, onStart, onClose}: {
-  db: Db;
-  visible: boolean;
-  progress: Progress;
-  onStart: (u: Unit) => void;
-  onClose: () => void;
-}) {
-  const [open, setOpen] = useState<Unit | null>(null);
-  const [note, setNote] = useState<{id: string; title: string} | null>(null);
-  const close = () => {
-    setNote(null);
-    setOpen(null);
-    onClose();
-  };
-  if (!visible) {
-    return null;
-  }
-  const vocab = open && !note ? unitVocab(db, open.id) : [];
-  const sections = note ? noteSections(db, note.id) : [];
-  return (
-    <Modal visible={visible} animationType="slide" onRequestClose={() => note ? setNote(null) : open ? setOpen(null) : close()}>
-      <SafeAreaView style={s.root}>
-        <ScrollView key={note?.id ?? open?.id ?? 'chapters'} contentContainerStyle={s.credits}>
-          {!open && (
-            <>
-              <Text style={s.title}>Course</Text>
-              <Text style={[s.sub, s.gap]}>{units(db)[0]?.course}. Pick a chapter.</Text>
-              {units(db).map(u => (
-                <Pressable key={u.id} style={s.creditItem} onPress={() => setOpen(u)}>
-                  <Text style={s.creditTitle}>{u.title}</Text>
-                  <Text style={s.sub}>
-                    Level {u.level} · {unitVocab(db, u.id).length} words · {unitNotes(db, u.id).length} grammar notes
-                    {hasLessonPath(db) ? ` · ${pathSays(unitStatus(db, u.id, progress))}` : ''}
-                  </Text>
-                </Pressable>
-              ))}
-            </>
-          )}
-          {open && !note && (
-            <>
-              <Pressable onPress={() => setOpen(null)}>
-                <Text style={s.link}>‹ All chapters</Text>
-              </Pressable>
-              <Text style={[s.title, s.gap]}>{open.title}</Text>
-              <Pressable testID="start-chapter" style={[s.btn, s.gap]} onPress={() => { setOpen(null); onStart(open); }}>
-                <Text style={s.btnText}>{hasLessonPath(db) && unitStatus(db, open.id, progress).done ? 'Continue this chapter' : 'Start this chapter'}</Text>
-              </Pressable>
-              {unitNotes(db, open.id).length > 0 && <Text style={[s.creditTitle, s.gap]}>Grammar</Text>}
-              {unitNotes(db, open.id).map(n => (
-                <Text key={n.id} accessibilityRole="button" style={s.link} onPress={() => setNote({id: n.id, title: n.title})}>
-                  {n.title}
-                </Text>
-              ))}
-              <Text style={[s.creditTitle, s.gap]}>Words</Text>
-              {vocab.map((v, i) => (
-                <View key={i}>
-                  {(i === 0 || vocab[i - 1].topic !== v.topic) && <Text style={[s.sub, s.gap]}>{v.topic}</Text>}
-                  <Text style={s.msg}>
-                    {v.target} <Text style={s.sub}>— {v.gloss}</Text>
-                  </Text>
-                </View>
-              ))}
-            </>
-          )}
-          {note && open && (
-            <>
-              <Text accessibilityRole="button" style={s.link} onPress={() => setNote(null)}>‹ {open.title}</Text>
-              <Text style={[s.title, s.gap]}>{note.title}</Text>
-              {!sections.length && <Text style={s.gap}>This reading is missing from the installed pack.</Text>}
-              {sections.map((section, i) => (
-                <View key={i} style={s.gap}>
-                  {section.heading && section.heading !== sections[i - 1]?.heading ? (
-                    <Text style={s.creditTitle}>{section.heading}</Text>
-                  ) : null}
-                  <Text selectable style={s.msg}>{section.body}</Text>
-                </View>
-              ))}
-            </>
-          )}
-          <Pressable style={[s.btn, s.gap]} onPress={close}>
-            <Text style={s.btnText}>Close</Text>
-          </Pressable>
-        </ScrollView>
-      </SafeAreaView>
-    </Modal>
-  );
-}
-
-const pathSays = (st: {done: number; required: number; complete: boolean}) =>
-  st.complete ? 'completed' : st.done ? `${st.done}/${st.required} steps` : `${st.required} steps`;
-
-/** The language every reply is written in (ibeto/prompts/reply_language.md). */
-function Language({visible, target, value, onPick}: {visible: boolean; target: Target; value: string; onPick: (name: string) => void}) {
-  return (
-    <Modal visible={visible} animationType="slide" onRequestClose={() => onPick(value)}>
-      <SafeAreaView style={s.root}>
-        <View style={s.credits}>
-          <Text style={s.title}>Reply language</Text>
-          <Text style={[s.sub, s.gap]}>
-            Choose the language for explanations and feedback while studying {targetName(target, 'English')}.
-          </Text>
-          {REPLY_LANGUAGES.map(([label, name]) => (
-            <Pressable key={name} style={s.creditItem} onPress={() => onPick(name)}>
-              <Text style={[s.creditTitle, name === value && s.link]}>{label}</Text>
-            </Pressable>
-          ))}
-        </View>
-      </SafeAreaView>
-    </Modal>
-  );
-}
-
-/** The course language (German, or French when its pack is installed); independent of the reply language.
- * Switching starts a new chat: lesson, quiz and conversation of one course never carry over to the other. */
-function TargetPicker({visible, value, options, installed, onPick}: {
-  visible: boolean;
-  value: Target;
-  options: Target[];
-  installed: Partial<Record<Target, Db>>;
-  onPick: (t: Target) => void;
-}) {
-  return (
-    <Modal visible={visible} animationType="slide" onRequestClose={() => onPick(value)}>
-      <SafeAreaView style={s.root}>
-        <View style={s.credits}>
-          <Text style={s.title}>Course language</Text>
-          <Text style={[s.sub, s.gap]}>
-            Switching starts a new chat. Your reply language stays as it is.
-          </Text>
-          {options.map(t => {
-            const db = installed[t];
-            const c = db ? packCoverage(db) : null;
-            return (
-              <Pressable key={t} style={s.creditItem} onPress={() => onPick(t)}>
-                <Text style={[s.creditTitle, t === value && s.link]}>
-                  {targetName(t, 'English')}
-                  {course(t).preview ? ' (preview)' : ''}
-                </Text>
-                <Text style={s.sub}>
-                  {TARGET_PACKS[t].name}
-                  {c
-                    ? ` · ${c.units} chapter${c.units === 1 ? '' : 's'} · ${c.words} words${c.notes ? ' · grammar notes' : ''} · offline`
-                    : ` · not installed yet (${GB(DEFAULT_PACK.bytes)} GB download)`}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </View>
-      </SafeAreaView>
-    </Modal>
-  );
-}
-
-/** What to do about each failed step. Retry re-checks the file: if it is missing, Download is offered. */
-const MODEL_ERROR_SAYS: Record<'check' | 'download' | 'load', string> = {
-  check: 'Could not check the AI model file. Tap Retry.',
-  download: `The AI model download stopped. Check the internet connection and that ${GB(MODEL.bytes)} GB are free, then tap Retry.`,
-  load: 'The AI model did not load. Tap Retry; if it keeps failing, close other apps or download the model again.',
-};
-
-/** The model's status, above the chat: the course, quiz, credits and language work whatever it says. */
-function Setup({
-  phase,
-  onDownload,
-  onRetry,
-  onRedownload,
-}: {
-  phase: Phase;
-  onDownload: () => void;
-  onRetry: () => void;
-  onRedownload: () => void;
-}) {
-  if (phase.kind === 'ready') {
-    return null;
-  }
-  return (
-    <View style={s.status} accessibilityLiveRegion="polite">
-      {phase.kind === 'checking' && (
-        <View style={s.statusRow}>
-          <ActivityIndicator />
-          <Text style={s.statusText}>Checking the AI model…</Text>
-        </View>
-      )}
-      {phase.kind === 'need-download' && (
-        <>
-          <Text style={s.statusText}>
-            Download the AI model ({GB(MODEL.bytes)} GB) for free conversation (experimental). Lessons and quizzes work without it.
-          </Text>
-          <View style={s.statusRow}>
-            <Pressable style={s.btn} accessibilityRole="button" onPress={onDownload}>
-              <Text style={s.btnText}>Download model</Text>
-            </Pressable>
-          </View>
-        </>
-      )}
-      {phase.kind === 'downloading' && (
-        <Text style={s.statusText}>
-          Downloading the AI model… {(phase.fraction * 100).toFixed(0)}% of {GB(MODEL.bytes)} GB. You can use the
-          course meanwhile.
-        </Text>
-      )}
-      {phase.kind === 'loading' && (
-        <View style={s.statusRow}>
-          <ActivityIndicator />
-          <Text style={s.statusText}>Loading the AI model… {phase.pct}%</Text>
-        </View>
-      )}
-      {phase.kind === 'error' && (
-        <>
-          <Text style={s.statusError}>{MODEL_ERROR_SAYS[phase.step]}</Text>
-          <Text style={s.sub}>{phase.message}</Text>
-          <View style={s.statusRow}>
-            <Pressable style={s.btn} accessibilityRole="button" onPress={onRetry}>
-              <Text style={s.btnText}>Retry</Text>
-            </Pressable>
-            {phase.step === 'load' && (
-              <Pressable style={s.btn} accessibilityRole="button" onPress={onRedownload}>
-                <Text style={s.btnText}>Download again</Text>
-              </Pressable>
-            )}
-          </View>
-        </>
-      )}
-    </View>
-  );
-}
-
-const s = StyleSheet.create({
-  root: {flex: 1, backgroundColor: '#fafafa'},
-  header: {padding: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: '#ccc'},
-  title: {fontSize: 24, fontWeight: '700'},
-  headerRow: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'},
-  headerLinks: {flexDirection: 'row', gap: 16},
+const st = StyleSheet.create({
+  root: {flex: 1, backgroundColor: C.bg},
+  flex: {flex: 1},
+  tabPage: {paddingHorizontal: 16, paddingBottom: 24},
+  // chats list
+  plus: {
+    width: 44,
+    height: 44,
+    borderRadius: R.pill,
+    backgroundColor: C.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 4,
+  },
+  plusText: {color: C.onAccent, fontSize: 28, lineHeight: 30, fontWeight: '400'},
+  chatRow: {flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, paddingHorizontal: 6, borderRadius: R.card},
+  rowPressed: {backgroundColor: C.accentSoft},
+  chatRowBody: {flex: 1, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: C.line, paddingBottom: 12},
+  chatRowTop: {flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8},
+  chatRowName: {flex: 1, fontSize: 18, fontWeight: '700', color: C.ink},
+  previewTag: {fontSize: 13, fontWeight: '500', color: C.accent},
+  chatRowLast: {fontSize: 15, color: C.muted, marginTop: 3, lineHeight: 20},
+  time: {fontSize: 13, color: C.muted},
+  footnote: {fontSize: 13, color: C.muted, textAlign: 'center', marginTop: 24, paddingHorizontal: 20, lineHeight: 18},
+  // courses
+  courseCard: {padding: 18},
+  courseHead: {flexDirection: 'row', alignItems: 'center', gap: 12},
+  progressText: {color: C.ok, marginTop: 2},
+  packLink: {marginTop: 10, padding: 12, borderRadius: 12, backgroundColor: C.accentSoft},
+  packLinkText: {color: C.accent, fontSize: 14, fontWeight: '600', lineHeight: 19},
+  // profile
+  sectionGap: {marginTop: 22, marginBottom: 8, marginLeft: 6},
+  group: {backgroundColor: C.surface, borderRadius: R.card, borderWidth: StyleSheet.hairlineWidth, borderColor: C.line},
+  groupPad: {padding: 16, gap: 8},
+  groupNote: {paddingHorizontal: 16, paddingTop: 12, paddingBottom: 4},
+  option: {flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14},
+  optionLine: {borderTopWidth: StyleSheet.hairlineWidth, borderColor: C.line},
+  optionText: {fontSize: 16, color: C.ink},
+  optionOn: {color: C.accent, fontWeight: '700'},
+  check: {fontSize: 17, color: C.accent, fontWeight: '700'},
+  chev: {fontSize: 22, color: C.muted},
+  packRow: {gap: 2, paddingVertical: 6},
+  // banners
+  selftest: {color: C.muted, textAlign: 'center', marginVertical: 8},
+  problem: {color: C.bad, marginVertical: 6, paddingHorizontal: 8},
+  // a chat
+  chatHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    backgroundColor: C.surface,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: C.line,
+  },
+  back: {fontSize: 36, lineHeight: 38, color: C.accent, paddingHorizontal: 4, marginTop: -4},
+  chatName: {fontSize: 17, fontWeight: '700', color: C.ink},
+  headBtn: {paddingHorizontal: 14, paddingVertical: 8, borderRadius: R.pill, backgroundColor: C.accentSoft},
+  headBtnText: {color: C.accent, fontWeight: '700', fontSize: 14},
+  wall: {flex: 1, backgroundColor: C.wallpaper},
+  chatBanners: {padding: 10, gap: 8},
   lessonBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 16,
+    gap: 8,
+    marginHorizontal: 10,
+    marginTop: 8,
+    paddingLeft: 14,
+    paddingRight: 8,
+    paddingVertical: 8,
+    borderRadius: R.card,
+    backgroundColor: C.surface,
+  },
+  lessonTitle: {flex: 1, fontSize: 14, fontWeight: '600', color: C.ink},
+  score: {fontSize: 13, fontWeight: '700', color: C.ok, backgroundColor: C.okSoft, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, overflow: 'hidden'},
+  chip: {paddingHorizontal: 12, paddingVertical: 6, borderRadius: R.pill, backgroundColor: C.accentSoft},
+  chipStrong: {backgroundColor: C.accent},
+  chipText: {color: C.accent, fontWeight: '600', fontSize: 13},
+  chipTextStrong: {color: C.onAccent},
+  listPad: {paddingHorizontal: 10, paddingVertical: 8},
+  noticeWrap: {alignItems: 'center', marginVertical: 10, gap: 8},
+  notice: {
+    fontSize: 12.5,
+    lineHeight: 17,
+    color: C.noticeInk,
+    backgroundColor: C.notice,
+    textAlign: 'center',
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 12,
+    overflow: 'hidden',
+    maxWidth: '92%',
+  },
+  noticeLink: {color: C.accent, fontWeight: '600', fontSize: 14},
+  bubble: {
+    maxWidth: '84%',
+    borderRadius: R.bubble,
     paddingHorizontal: 12,
     paddingVertical: 8,
-    backgroundColor: '#eef4ff',
+    marginVertical: 3,
+    shadowColor: '#5a3b2a',
+    shadowOpacity: 0.06,
+    shadowRadius: 2,
+    shadowOffset: {width: 0, height: 1},
+    elevation: 1,
   },
-  lessonTitle: {flex: 1, fontSize: 14, fontWeight: '600'},
-  status: {padding: 12, gap: 8, backgroundColor: '#fff8e1', borderBottomWidth: StyleSheet.hairlineWidth, borderColor: '#ccc'},
-  statusRow: {flexDirection: 'row', alignItems: 'center', gap: 8},
-  statusText: {flexShrink: 1, fontSize: 14, lineHeight: 20},
-  statusError: {fontSize: 14, lineHeight: 20, color: '#b00020'},
-  link: {color: '#1f6feb', fontSize: 14},
-  credits: {padding: 20},
-  creditItem: {marginTop: 16, gap: 2},
-  creditTitle: {fontSize: 16, fontWeight: '600'},
-  sub: {fontSize: 13, color: '#666'},
-  body: {fontSize: 15, textAlign: 'center', lineHeight: 21},
-  error: {fontSize: 14, color: '#b00020', textAlign: 'center'},
-  gap: {marginTop: 16},
-  list: {flex: 1, paddingHorizontal: 12},
-  hint: {color: '#888', textAlign: 'center', marginTop: 24, paddingHorizontal: 24},
-  bubble: {maxWidth: '85%', borderRadius: 14, padding: 10, marginVertical: 4},
-  user: {alignSelf: 'flex-end', backgroundColor: '#d7eaff'},
-  bot: {alignSelf: 'flex-start', backgroundColor: '#ececec'},
-  msg: {fontSize: 16, lineHeight: 22},
-  aside: {fontSize: 13, lineHeight: 18, color: '#555', marginTop: 8, fontStyle: 'italic'},
-  experimental: {fontSize: 12, color: '#8a5a00', paddingHorizontal: 16, paddingTop: 4},
-  inputRow: {flexDirection: 'row', padding: 8, alignItems: 'flex-end'},
+  user: {alignSelf: 'flex-end', backgroundColor: C.userBubble, borderBottomRightRadius: 6},
+  bot: {alignSelf: 'flex-start', backgroundColor: C.botBubble, borderBottomLeftRadius: 6},
+  msg: {fontSize: 16, lineHeight: 22, color: C.ink},
+  aside: {fontSize: 13, lineHeight: 18, color: C.muted, marginTop: 8, fontStyle: 'italic'},
+  inputRow: {paddingHorizontal: 8, paddingTop: 6},
+  inputPill: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    minHeight: 46,
+    borderRadius: 23,
+    paddingLeft: 16,
+    paddingRight: 4,
+    paddingVertical: 4,
+    backgroundColor: C.surface,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: C.line,
+  },
   input: {
     flex: 1,
     maxHeight: 120,
-    borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 18,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
+    minHeight: 38,
+    paddingTop: 9,
+    paddingBottom: 9,
+    paddingHorizontal: 0,
+    marginRight: 6,
     fontSize: 16,
-    backgroundColor: '#fff',
+    color: C.ink,
   },
-  btn: {
-    marginLeft: 8,
-    backgroundColor: '#1f6feb',
-    borderRadius: 18,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
+  send: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: C.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  btnText: {color: '#fff', fontWeight: '600'},
+  stopSquare: {width: 12, height: 12, borderRadius: 2, backgroundColor: C.onAccent},
 });

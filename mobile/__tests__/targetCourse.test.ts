@@ -164,7 +164,7 @@ describe('packStore', () => {
 
 test('the chosen course persists, is independent of the reply language, and falls back to German', () => {
   expect(DEFAULT_SETTINGS.target).toBe('de');
-  expect(normalizeSettings({language: 'Spanish', unit: 'dib-01'})).toEqual({language: 'Spanish', unit: 'dib-01', target: 'de', progress: {}});
+  expect(normalizeSettings({language: 'Spanish', unit: 'dib-01'})).toEqual({language: 'Spanish', unit: 'dib-01', target: 'de', progress: {}, chapters: {}});
   expect(normalizeSettings({target: 'fr', language: 'Italian'})).toMatchObject({target: 'fr', language: 'Italian'});
   for (const odd of [{target: 'xx'}, {target: null}, null, 'junk', 7]) {
     expect(normalizeSettings(odd).target).toBe('de');

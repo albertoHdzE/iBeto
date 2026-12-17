@@ -23,11 +23,11 @@ def main():
     dev = Device(args.serial, args.adb)
 
     dev.launch()
-    original, _ = dev.find(["German", "French"])
-    other = "French" if original == "German" else "German"
+    original, other = "German", "French"
+    dev.open_chat(original)
     dev.switch(original, other)
     dev.launch()
-    dev.find([other])
+    dev.open_chat(other)
     dev.switch(other, original)
     print(f"Passed {original} → {other} → relaunch → {original}")
     if args.during_reply:
@@ -40,7 +40,7 @@ def main():
         dev.find(["Stop"], 300)
         pid = dev.shell("pidof", "com.ibeto").strip()
         dev.switch(original, other)
-        dev.find(["Send"])
+        dev.find(["Message iBeto…"])
         if dev.shell("pidof", "com.ibeto").strip() != pid:
             raise RuntimeError("iBeto restarted while switching during a reply")
         dev.switch(other, original)

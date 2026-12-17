@@ -47,7 +47,11 @@ def quiz(dev: Device, pack, unit_id: str, rounds: int = 6) -> dict:
         before = sum("Right!" in label for label, _ in dev.labels())
         before_wrong = sum("Not quite." in label for label, _ in dev.labels())
         dev.tap("Your answer in", prefix=True)
+        dev.above_keyboard("message")
+        if "send" in dev.ids():
+            raise RuntimeError("Send shown with nothing to send")
         dev.type(answer)
+        dev.above_keyboard("send")
         dev.tap("Send")
         deadline = time.monotonic() + 20
         while time.monotonic() < deadline:
@@ -71,8 +75,8 @@ def quiz(dev: Device, pack, unit_id: str, rounds: int = 6) -> dict:
 
 def lesson(dev: Device, pack, title_prefix: str) -> str:
     unit = next(u for u in units(pack) if u["title"].startswith(title_prefix))
-    dev.tap("Course")
-    dev.tap(unit["title"])
+    dev.tap_fixed("open-lessons")
+    dev.tap_scrolling(unit["title"])
     dev.tap_id("start-chapter")
     dev.find([unit["title"]])  # the lesson bar
     dev.tap("Quiz")
@@ -155,12 +159,10 @@ def course_paths(dev: Device, plan: dict, shots: Path) -> dict:
     report, current = {}, None
     for scn in plan["scenarios"]:
         name = scn["row"].split(",")[0].split(" (")[0]
-        if current is None:
-            current = next(c for c in ("French", "Japanese", "German") if c in [label for label, _ in dev.labels()])
         if name != current:
             dev.switch_row(current, scn["row"], name)
             current = name
-        dev.tap("Course")
+        dev.tap_fixed("open-lessons")
         dev.tap_scrolling(scn["title"], prefix=True)
         dev.tap_id("start-chapter")
         dev.by_id("lesson-status")
@@ -171,9 +173,10 @@ def course_paths(dev: Device, plan: dict, shots: Path) -> dict:
                 raise RuntimeError(f"{scn['name']} step {r['ord']} not ticked")
         dev.screenshot(shots / f"{scn['name']}_done.png")
         dev.tap_top("‹ Close")
-    dev.switch_row(current, "German, ", "German")
     de = plan["german"]
+    dev.to_tab("profile")
     dev.find(["German pack v2 · retrieval v2"], 30, contains=True)
+    dev.open_chat("German")
     pack = open_pack(str(de["pack"])) if "pack" in de else None
     if pack:
         report["german"] = quiz(dev, pack, lesson(dev, pack, "Kapitel 1"))
@@ -182,8 +185,9 @@ def course_paths(dev: Device, plan: dict, shots: Path) -> dict:
     name = last["row"].split(",")[0].split(" (")[0]
     dev.switch_row("German", last["row"], name)
     dev.launch()
-    dev.find([name], 60)
-    dev.tap("Course")
+    dev.by_id("chat-de", 60)
+    dev.open_chat(name)
+    dev.tap_fixed("open-lessons")
     dev.tap_scrolling(last["title"], prefix=True)
     dev.tap_id("start-chapter")
     kept = [r["ord"] for r in report[last["name"]] if r.get("finished") or r.get("read")]
@@ -234,8 +238,10 @@ def main():
     if args.v1:
         return update_from_v1(dev, args)
 
-    # 1 first launch: German chosen, its pack offered; French reachable from the header
+    # 1 first launch: a chat per course; German's pack offered in its chat
     dev.launch()
+    dev.by_id("chat-fr", 60)
+    dev.open_chat("German")
     dev.find(["Get the German pack"], prefix=True)
     dev.screenshot(args.shots / "a1_first_launch.png")
     # 2 French pilot, offline: nothing to download, no developer step
@@ -250,20 +256,19 @@ def main():
     dev.switch("French", "German")
     dev.tap("Get the German pack", prefix=True)
     dev.find(["Downloading the German pack"], 30, prefix=True)
-    dev.find(["Course"], 900)
+    dev.by_id("open-lessons", 900)
     dev.gone(["Downloading the German pack", "Get the German pack"], 60, prefix=True)
-    dev.find(["German pack v2 · retrieval v2"], 10, contains=True)
     airplane(dev, True)
     de_unit = lesson(dev, de, "Kapitel 1")
     print("German quiz offline:", de_unit, quiz(dev, de, de_unit))
     dev.screenshot(args.shots / "a3_german_quiz.png")
-    # 4 relaunch offline: German and its lesson come back; switch to French and back
+    # 4 relaunch offline: German's chat keeps its chapter; switch to French and back
     dev.launch()
-    dev.find(["German"])
+    dev.open_chat("German")
     dev.find([next(u["title"] for u in units(de) if u["id"] == de_unit)])
     dev.switch("German", "French")
     dev.launch()
-    dev.find(["French"])
+    dev.open_chat("French")
     dev.switch("French", "German")
     dev.screenshot(args.shots / "a4_relaunch.png")
     airplane(dev, False)
@@ -274,14 +279,16 @@ def update_from_v1(dev: Device, args):
     """A German v1 pack sideloaded where a release build can read it; the reply language is set first."""
     ext = f"/sdcard/Android/data/{PACKAGE}/files/packs"
     dev.launch()
+    dev.to_tab("profile")
     dev.find(["Get the German pack"], prefix=True)
     dev.shell("mkdir", "-p", ext)
     dev.run("push", args.v1, f"{ext}/de.pack.sqlite")
-    dev.tap("English")
-    dev.tap("Español")
+    dev.tap_fixed("reply-Spanish")
     dev.launch()
+    dev.to_tab("profile")
     dev.find(["Update to the German pack v2"], 120, prefix=True)
-    dev.find(["Español"])
+    if not dev.selected("reply-Spanish"):
+        raise RuntimeError("Spanish replies not kept")
     dev.find(["older German pack"], 5, contains=True)
     dev.screenshot(args.shots / "b1_v1_offered.png")
     dev.tap("Update to the German pack v2", prefix=True)
@@ -289,7 +296,9 @@ def update_from_v1(dev: Device, args):
     dev.gone(["Downloading the German pack", "Update to the German pack"], 900, prefix=True)
     dev.find(["German pack v2 · retrieval v2"], 10, contains=True)
     dev.launch()
-    dev.find(["Español"])
+    dev.to_tab("profile")
+    if not dev.selected("reply-Spanish"):
+        raise RuntimeError("Spanish replies not kept after the update")
     dev.find(["German pack v2 · retrieval v2"], 30, contains=True)
     time.sleep(5)
     if any(label.startswith("Update to the German pack") for label, _ in dev.labels()):
