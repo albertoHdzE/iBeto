@@ -11,6 +11,7 @@ import * as PROMPTS from './generated/systemPrompt';
 import {LESSON_PROMPT, REPLY_LANGUAGE_PROMPT, SYSTEM_PROMPT, TOPIC_PROMPT} from './generated/systemPrompt';
 import type {Download, ModelSpec} from './models';
 import type {CourseTopic} from './courseAnswers';
+import type {LetterDiff} from './practice';
 
 /** content: what the model said or the learner wrote. aside: a line written by code under it (the chapter
  * pointer, the check's footer). code: the whole message is the app's (quiz, lesson notices). Neither an aside nor
@@ -23,6 +24,8 @@ export type ChatMessage = {
   courseTopic?: CourseTopic;
   /** a chapter (unit id) the message offers to start: the chat shows a button under it */
   start?: string;
+  /** a practice answer's letters, the learner's and the course's (src/practice.ts letterDiff), shown above it */
+  letters?: LetterDiff;
 };
 
 /** What the model sees of the conversation: no app-written message, no aside. */
@@ -31,7 +34,7 @@ export const modelHistory = (h: ChatMessage[]) =>
 
 // Lines only code may write (§28.3: the model copied the pointer and invented chapters): dropped from its reply,
 // however it dresses them (§29, Review 7 F3: bold, bullets, quotes, other case, the Spanish or German pointer).
-const CODE_ONLY = /^(from the course|del curso|aus dem kurs|\(?checked by ibeto)\b|\bteaches this\b/iu;
+const CODE_ONLY = /^(from the course|del curso|aus dem kurs|\(?checked by i?beto)\b|\bteaches this\b/iu;
 const bare = (l: string) => l.replace(/^[\s>*_#\-•–]+/u, '').replace(/[*_]/gu, '');
 export const withoutCodeLines = (t: string) =>
   t.split('\n').filter(l => !CODE_ONLY.test(bare(l))).join('\n').trim();

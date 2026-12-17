@@ -116,7 +116,7 @@ export function chapterAsked(db: Db, text: string, open: Unit | null): ChapterAs
 
 // a note title as a learner reads it: "nominative case : Der Nominativ" -> "nominative case", "01.1. subject
 // pronouns" -> "subject pronouns"
-const noteLabel = (title: string) => {
+export const noteLabel = (title: string) => {
   const i = title.indexOf(' : ');
   return (i < 0 ? title : title.slice(0, i)).replace(/^[\d.]+\s+/u, '').trim();
 };

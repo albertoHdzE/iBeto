@@ -9,27 +9,34 @@ import {
   frenchQuizStrings,
   germanQuizStrings,
   otherCourseStrings,
+  practiceStrings,
+  sayStrings,
   targetName,
   targetSwitched,
 } from './courseStrings';
 import {course} from './courses';
+import type {Cards} from './cards';
+import {sayAsked, sayCredit, sayHits} from './howSay';
+import {checkCloze, isRight, noteOpening, practiceIntent, practiceNext, practiceRound, type Cloze, type Practice} from './practice';
 
 import {
   coursePointer,
   grounding,
   lessonContext,
   packCoverage,
+  packLang,
   packTarget,
   quizCheck,
   quizChecker,
   quizItems,
   topicNotes,
+  units,
   unitVocab,
   VERDICT_FOOTER,
   VERDICT_WHY,
   verdictReply,
+  type AnyQuizVerdict,
   type Db,
-  type QuizVerdict,
   type Target,
   type Unit,
 } from './pack';
@@ -46,11 +53,18 @@ import {
 } from './llm';
 import type {ModelSpec} from './models';
 
-export type Quiz = {queue: [string, string[]][]; asked: [string, string[]] | null; right: number; done: number};
+/** The chapter's word quiz (queue/asked) or, while `practice` is set, Beto's fill-in-the-blank round (src/practice.ts;
+ * queue and asked are then empty). right/done count the answers of either (the score shown in the chat). */
+export type Quiz = {queue: [string, string[]][]; asked: [string, string[]] | null; right: number; done: number;
+  practice?: Practice};
 
-/** The quiz's words to the learner, written by code: the verdict is quizCheck's, the answer the course's. The
- * wording is the German pack's (courseStrings.ts GERMAN_QUIZ), in the reply language; the scoring is unchanged. */
-const quizSays = (v: QuizVerdict, t: string, language?: string) => germanQuizStrings(language).says[v](t);
+/** The words for a verdict of the course's checker, written by code, in the course's own wording (German: GERMAN_QUIZ,
+ * French: FRENCH_QUIZ, any other course: OTHER) and the reply language. */
+const verdictSays = (target: Target, v: AnyQuizVerdict, t: string, language?: string): string => {
+  const says = (target === 'de' ? germanQuizStrings(language).says : target === 'fr' ? frenchQuizStrings(language).says
+    : otherCourseStrings(language).says) as Record<string, (x: string) => string>;
+  return (says[v] ?? says.wrong)(t);
+};
 /** The question for a quiz word, in the wording of the pack's course (German, French, or any other course by its
  * registry name). */
 const quizAsk = (q: [string, string[]], language?: string, target: Target = 'de') =>
@@ -106,7 +120,93 @@ export function quizStart(pack: Db, unit: Unit, order: 'random' | 'course' = 'ra
 }
 
 export const quizStop = (quiz: Quiz, language?: string) =>
-  byCode(courseStrings(language).quizStop(quiz.right, quiz.done));
+  byCode(quiz.practice ? practiceStrings(language).stop(quiz.right, quiz.done)
+    : courseStrings(language).quizStop(quiz.right, quiz.done));
+
+// ---- Beto-led practice (src/practice.ts): the round's messages; the checking is practice.ts's ----
+const clozeAsk = (c: Cloze) => `${c.shown}\n“${c.gloss}”`;
+
+/** Beto starts the chapter's fill-in-the-blank round (after its starter words), or null if it has no words. `cards`:
+ * the learner's cards, so the round has the words studied. */
+export function practiceStart(pack: Db, unit: Unit, language?: string, cards: Cards = {}):
+  {quiz: Quiz; message: ChatMessage} | null {
+  const p = practiceRound(pack, unit.id, cards);
+  if (!p) {
+    return null;
+  }
+  return {quiz: {queue: [], asked: null, right: 0, done: 0, practice: p},
+    message: byCode(`${practiceStrings(language).start(unit.title)}\n\n${clozeAsk(p.asked)}`)};
+}
+
+/** The end of a round: the score, the chapter's first grammar note (an excerpt, credited), then its word quiz. */
+function practiceEnd(pack: Db, unit: Unit | null, right: number, done: number, language?: string):
+  {messages: ChatMessage[]; quiz: Quiz | null} {
+  const s = practiceStrings(language);
+  const out: ChatMessage[] = [byCode(s.done(right, done))];
+  if (!unit) {
+    return {messages: out, quiz: null};
+  }
+  const note = noteOpening(pack, unit.id);
+  if (note) {
+    out.push({...byCode(s.note(note.title, note.excerpt)), ...(note.credit ? {aside: note.credit} : {})});
+  }
+  const q = quizStart(pack, unit, 'random', language);
+  if (q.quiz?.asked) {
+    out.push(byCode(`${s.quizNext}\n\n${quizAsk(q.quiz.asked, language, packTarget(pack))}`));
+  }
+  return {messages: out, quiz: q.quiz};
+}
+
+/** A message during the round: an answer (checked by code, letter by letter), a skip, or anything else (the usual
+ * turn, `rest`, answers it; then the open item is asked again). */
+async function practiceTurn(pack: Db, language: string, unit: Unit | null, quiz: Quiz & {practice: Practice},
+  messages: ChatMessage[], text: string, rest: () => Promise<Turn>): Promise<Turn> {
+  const p = quiz.practice;
+  const s = practiceStrings(language);
+  const target = packTarget(pack);
+  const checked = checkCloze(p.asked, text, packLang(pack));
+  const intent = practiceIntent(p.asked, text, checked.verdict, checked.letters !== null);
+  if (intent === 'other') {
+    const r = await rest();
+    return {...r, messages: [...r.messages, byCode(s.resume(clozeAsk(p.asked)))]};
+  }
+  const ok = intent === 'answer' && isRight(checked.verdict);
+  const said = verdictSays(target, intent === 'skip' ? 'wrong' : checked.verdict, p.asked.full, language);
+  const {next, back} = practiceNext(p, ok);
+  const right = quiz.right + (ok ? 1 : 0);
+  const done = quiz.done + 1;
+  const answer: ChatMessage = {
+    ...byCode([said, back ? s.back : '', next ? `${s.next} ${clozeAsk(next.asked)}` : ''].filter(Boolean).join('\n\n')),
+    ...(intent === 'answer' && checked.letters ? {letters: checked.letters} : {}),
+  };
+  const user: ChatMessage = {role: 'user', content: text, code: true};
+  if (next) {
+    return {messages: [...messages, user, answer], quiz: {...quiz, practice: next, right, done},
+      stats: null, facts: '', route: `practice:${intent === 'skip' ? 'skip' : checked.verdict}`};
+  }
+  const open = units(pack).find(u => u.id === p.unit) ?? unit;
+  const end = practiceEnd(pack, open, right, done, language);
+  return {messages: [...messages, user, answer, ...end.messages], quiz: end.quiz,
+    stats: null, facts: '', route: `practice:${checked.verdict}:end`};
+}
+
+/** "How do I say X?" (or "what does X mean?") answered from the open course's words, by code, with the chapter
+ * that teaches them; null when the course has no such row (the usual route answers). */
+function sayTurn(pack: Db, target: Target, language: string, unit: Unit | null, quiz: Quiz | null,
+  messages: ChatMessage[], text: string): Turn | null {
+  const ask = sayAsked(text, target);
+  const hits = ask ? sayHits(pack, ask, unit) : [];
+  if (!hits.length) {
+    return null;
+  }
+  const s = sayStrings(language);
+  const titles = [...new Set(hits.map(h => h.unit.title))];
+  const body = `${s.head(targetName(target, language), hits[0].exact)}\n` +
+    hits.map(h => `• ${h.target} — ${h.gloss}`).join('\n') + `\n\n${s.chapters(titles)}`;
+  const credit = sayCredit(pack, hits);
+  return {messages: [...messages, {role: 'user', content: text, code: true}, {...byCode(body), ...(credit ? {aside: credit} : {})}],
+    quiz, stats: null, facts: '', route: `say:${hits[0].exact ? 'exact' : 'near'}`};
+}
 
 export type Turn = {messages: ChatMessage[]; quiz: Quiz | null; stats: ReplyStats | null; facts: string; route: string;
   raw?: string};
@@ -178,9 +278,7 @@ async function courseTurn(
     if (answersQuiz(quiz.asked[1], text, v)) {
       const ok = v === 'right' || v === 'case';
       const [next, ...rest] = quiz.queue;
-      const says: Record<string, (t: string) => string> =
-        target === 'fr' ? frenchQuizStrings(language).says : otherCourseStrings(language).says;
-      const said = says[v](quiz.asked[1].join(' / '));
+      const said = verdictSays(target, v, quiz.asked[1].join(' / '), language);
       return {
         messages: [...messages, {role: 'user', content: text, code: true},
           byCode(`${said}\n\n${next ? quizAsk(next, language, target) : courseStrings(language).lastWord}`)],
@@ -188,6 +286,10 @@ async function courseTurn(
         stats: null, facts: '', route: `quiz:${v}`,
       };
     }
+  }
+  const said = sayTurn(pack, target, language, unit, quiz, messages, text);
+  if (said) {
+    return said;
   }
   const chapter = chapterTurn(pack, target, language, unit, quiz, messages, text);
   if (chapter) {
@@ -229,6 +331,24 @@ export async function turn(
   text: string,
   onText: (soFar: string) => void,
 ): Promise<Turn> {
+  if (pack && quiz?.practice) {
+    // the round: open while it lasts; any other message is answered with the round paused (quiz kept as it is)
+    return practiceTurn(pack, language, unit, quiz as Quiz & {practice: Practice}, messages, text,
+      () => courseOrGerman(ctx, pack, language, unit, quiz, messages, text, onText));
+  }
+  return courseOrGerman(ctx, pack, language, unit, quiz, messages, text, onText);
+}
+
+async function courseOrGerman(
+  ctx: LlamaContext | null,
+  pack: Db | null,
+  language: string,
+  unit: Unit | null,
+  quiz: Quiz | null,
+  messages: ChatMessage[],
+  text: string,
+  onText: (soFar: string) => void,
+): Promise<Turn> {
   if (pack && packTarget(pack) !== 'de') {
     return courseTurn(packTarget(pack), ctx, pack, language, unit, quiz, messages, text, onText);
   }
@@ -238,13 +358,17 @@ export async function turn(
   if (quiz?.asked && v && answersQuiz(quiz.asked[1], text, v)) {
     const ok = v === 'right' || v === 'case';
     const [next, ...rest] = quiz.queue;
-    const said = quizSays(v, quiz.asked[1].join(' / '), language);
+    const said = verdictSays('de', v, quiz.asked[1].join(' / '), language);
     return {
       messages: [...messages, {role: 'user', content: text, code: true},
         byCode(`${said}\n\n${next ? quizAsk(next, language) : courseStrings(language).lastWord}`)],
       quiz: {queue: rest, asked: next ?? null, right: quiz.right + (ok ? 1 : 0), done: quiz.done + 1},
       stats: null, facts: '', route: `quiz:${v}`,
     };
+  }
+  const said = pack ? sayTurn(pack, 'de', language, unit, quiz, messages, text) : null;
+  if (said) {
+    return said;
   }
   const chapter = pack ? chapterTurn(pack, 'de', language, unit, quiz, messages, text) : null;
   if (chapter) {

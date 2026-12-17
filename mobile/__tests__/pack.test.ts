@@ -118,18 +118,18 @@ test.each(goldenAux.prompts.map(p => [p.text, p.reply]))(
 test('aux5 replies only where v3 gives a verdict, and v3 packs never reply', () => {
   const fired = goldenAux.prompts.filter(p => p.reply);
   expect(fired.length).toBeGreaterThan(80);
-  expect(goldenAux.prompts.every(p => !!p.reply === p.grounding.includes('Checked by iBeto'))).toBe(true);
-  expect(fired.every(p => verdictReply(dbAux, p.text) === '' && !grounding(dbAux4, p.text).includes('Checked by iBeto'))).toBe(true);
+  expect(goldenAux.prompts.every(p => !!p.reply === p.grounding.includes('Checked by Beto'))).toBe(true);
+  expect(fired.every(p => verdictReply(dbAux, p.text) === '' && !grounding(dbAux4, p.text).includes('Checked by Beto'))).toBe(true);
 });
 
 test('aux golden exercises flagged and skipped sentences', () => {
   const by = Object.fromEntries(goldenAux.prompts.map(p => [p.text, p.grounding]));
   expect(by['Sie hatten schon gegangen.']).toContain('Correct sentence: Sie waren schon gegangen.');
-  expect(by['Correct my sentence: Ich habe gestern nach Berlin gefahren.']).not.toContain('Checked by iBeto');
-  expect(by['Ich habe ein Buch gekauft.'] ?? '').not.toContain('Checked by iBeto');
+  expect(by['Correct my sentence: Ich habe gestern nach Berlin gefahren.']).not.toContain('Checked by Beto');
+  expect(by['Ich habe ein Buch gekauft.'] ?? '').not.toContain('Checked by Beto');
   // v1's false verdicts on set S2 (§24.5) stay silent in v2
-  expect(by['Das Schiff hat am Morgen den Hafen angelaufen.']).not.toContain('Checked by iBeto');
-  expect(by['Der hohe Preis hat viele Kunden abgeschreckt.']).not.toContain('Checked by iBeto');
+  expect(by['Das Schiff hat am Morgen den Hafen angelaufen.']).not.toContain('Checked by Beto');
+  expect(by['Der hohe Preis hat viele Kunden abgeschreckt.']).not.toContain('Checked by Beto');
   expect(by['Check my German: Wann hast du gestern heimgekommen?']).toContain('Correct sentence: Wann bist du gestern heimgekommen.');
 });
 

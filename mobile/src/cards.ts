@@ -31,7 +31,8 @@ export type Card = {
   last_review: string | null;
 };
 export type Cards = Record<string, Card>;
-export type Word = {key: string; front: string; back: string};
+/** `targets`: the course's forms for the meaning, as the quiz accepts them (front joins them for the card). */
+export type Word = {key: string; front: string; back: string; targets: string[]};
 
 const casefold = (x: string) => x.normalize('NFC').toLowerCase().replace(/ß/gu, 'ss').trim();
 export const cardKey = (lang: string, front: string) => `${lang}|${casefold(front)}`;
@@ -43,13 +44,14 @@ export function starterWords(db: Db, unit: string, cards: Cards = {}, n = STARTE
   const out: Word[] = [];
   const seen = new Set<string>();
   for (const [gloss, targets] of quizItems(db, unit)) {
-    const front = [...new Set(targets)].join(' · ');
+    const forms = [...new Set(targets)];
+    const front = forms.join(' · ');
     const key = cardKey(lang, front);
     if (targets.some(t => t.split(/\s+/u).length > MAX_TERMS) || seen.has(key) || (cards[key] && cards[key].unit !== unit)) {
       continue;
     }
     seen.add(key);
-    out.push({key, front, back: gloss});
+    out.push({key, front, back: gloss, targets: forms});
     if (out.length === n) {
       break;
     }
@@ -85,7 +87,7 @@ const fromFsrs = (base: Pick<Card, 'key' | 'lang' | 'unit' | 'front' | 'back' | 
 });
 
 /** A new card for a word of `unit`, due now. */
-export function newCard(lang: string, unit: string, w: Word, now: Date): Card {
+export function newCard(lang: string, unit: string, w: Pick<Word, 'key' | 'front' | 'back'>, now: Date): Card {
   return fromFsrs({key: w.key, lang, unit, front: w.front, back: w.back, good: false}, createEmptyCard(now));
 }
 

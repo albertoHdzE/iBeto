@@ -180,6 +180,16 @@ class Device:
         x1, y1, x2, y2 = map(int, re.findall(r"\d+", bounds))
         self.shell("input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
 
+    def chapters(self):
+        """A chat's chapter list: the header opens the class screen (build 8), then Chapters."""
+        self.tap_fixed("open-class")
+        self.tap_id("class-chapters")
+
+    def class_row(self, row):
+        """A row of the open chat's class screen (practice, words, chapters, steps, leave, credits)."""
+        self.tap_fixed("open-class")
+        self.tap_id(f"class-{row}")
+
     def to_tab(self, tab):
         """Back from a chat to the tabs, then the tab (chats, courses, profile)."""
         if "chat-back" in self.ids():

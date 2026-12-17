@@ -1,6 +1,6 @@
 /**
- * iBeto mobile — offline language tutor.
- * Laid out like a messaging app: Chats (one chat per course language, each with its own lessons and quiz),
+ * Beto mobile — offline language tutor.
+ * Laid out like a messaging app: Chats (one chat per course language; tapping its header opens the class screen),
  * Courses (every course and its material) and Profile (reply language, AI model, packs, credits). The model and the
  * packs run on the device (llama.cpp via llama.rn, SQLite packs).
  */
@@ -49,6 +49,7 @@ import {targetName} from './src/courseStrings';
 import {
   lessonLeft,
   lessonStarted,
+  practiceStart,
   prepareModel,
   quizStart,
   quizStop,
@@ -63,12 +64,14 @@ import {pendingSelftest, runSelftest} from './src/selftest';
 import {hasLessonPath, markDone, migrateProgress, resolveAlias, unitStatus} from './src/course';
 import {LessonView} from './src/LessonView';
 import {WordsView} from './src/WordsView';
+import {ClassView} from './src/ClassView';
+import type {LetterDiff} from './src/practice';
 import {dueCount, loadCards, saveCards, wordsLearned, type Card, type Cards} from './src/cards';
 import {course} from './src/courses';
 import {type ChatMessage, type ReplyStats} from './src/llm';
 import {TabBar, type Tab} from './src/ui/TabBar';
 import {SendIcon} from './src/ui/icons';
-import {Avatar, Button, CourseBrowser, Credits, GB, ScreenTitle, Setup, s as ui} from './src/ui/parts';
+import {Avatar, Button, CourseBrowser, Credits, GB, ReplyPicker, ScreenTitle, Setup, s as ui} from './src/ui/parts';
 import {C, R} from './src/ui/theme';
 
 type Phase = ModelPhase;
@@ -126,6 +129,8 @@ function Tutor() {
   const [cards, setCards] = useState<Cards>({});
   const [words, setWords] = useState<{unit: string | null; thenLesson: boolean} | null>(null);
   const [now, setNow] = useState(() => new Date());
+  // the class screen (ClassView), opened from the chat's header
+  const [classOpen, setClassOpen] = useState(false);
   // Refs are read synchronously: a second tap before the re-render sees the first (double taps), and async work
   // that finishes after unmount does nothing.
   const mounted = useRef(true);
@@ -172,6 +177,10 @@ function Tutor() {
   // Android back: out of a chat to the list, then to the Chats tab, then the system's
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (classOpen) {
+        setClassOpen(false);
+        return true;
+      }
       if (chatOpen) {
         setChatOpen(false);
         return true;
@@ -183,7 +192,7 @@ function Tutor() {
       return false;
     });
     return () => sub.remove();
-  }, [chatOpen, tab]);
+  }, [chatOpen, classOpen, tab]);
 
   const setQuiz = (q: Quiz | null) => {
     quizRef.current = q;
@@ -319,12 +328,22 @@ function Tutor() {
     setBrowse(null);
     setMessagesFor(t, m => [...m, lessonStarted(u, settingsRef.current.language, t)]);
     const db = packs[t];
-    const path = !!db && hasLessonPath(db);
     if (db && !wordsLearned(db, u.id, cardsRef.current)) {
-      setWords({unit: u.id, thenLesson: path}); // the chapter's words first; Close skips them (not locked)
-    } else if (path) {
-      setLesson({focus: null});
+      setWords({unit: u.id, thenLesson: true}); // the chapter's words first; Close skips them (not locked)
+    } else {
+      startPractice(t, u); // Beto takes the initiative: the round starts in the chat at once
     }
+  };
+  /** Beto's fill-in-the-blank round on a chapter's starter words (src/practice.ts), in its course's chat. */
+  const startPractice = (t: Target, u: Unit) => {
+    const db = packs[t];
+    const p = db ? practiceStart(db, u, settingsRef.current.language, cardsRef.current) : null;
+    if (!p) {
+      return; // a chapter with no words: its lesson message stays the last word
+    }
+    lessonEpoch.current++;
+    setQuiz(p.quiz);
+    setMessagesFor(t, m => [...m, p.message]);
   };
   const stepDone = (key: string, result: {right: number; total: number}) => {
     const id = settingsRef.current.unit;
@@ -601,34 +620,27 @@ function Tutor() {
               onPress={() => setChatOpen(false)}>
               <Text style={st.back}>‹</Text>
             </Pressable>
-            <Avatar id={target} size={38} />
-            <View style={st.flex}>
-              <Text style={st.chatName} numberOfLines={1}>
-                {nameOf(target)}
-                {course(target).preview ? ' (preview)' : ''}
-              </Text>
-              <Text style={ui.sub} numberOfLines={1}>{subtitle}</Text>
-            </View>
-            {pack && (
-              <Pressable
-                testID="open-words"
-                accessibilityRole="button"
-                accessibilityLabel={dueOf(target) ? `Words, ${dueOf(target)} to review` : 'Words'}
-                style={({pressed}) => [st.headBtn, pressed && ui.pressed]}
-                onPress={() => setWords({unit: unit?.id ?? null, thenLesson: false})}>
-                <Text style={st.headBtnText}>Words{dueOf(target) ? ` · ${dueOf(target)}` : ''}</Text>
-              </Pressable>
-            )}
-            {pack && (
-              <Pressable
-                testID="open-lessons"
-                accessibilityRole="button"
-                accessibilityLabel="Lessons"
-                style={({pressed}) => [st.headBtn, pressed && ui.pressed]}
-                onPress={() => setBrowse(target)}>
-                <Text style={st.headBtnText}>Lessons</Text>
-              </Pressable>
-            )}
+            {/* the whole header opens the class screen, as a messaging app opens a group's info */}
+            <Pressable
+              testID="open-class"
+              accessibilityRole="button"
+              accessibilityLabel={`${nameOf(target)} class`}
+              style={({pressed}) => [st.headTap, pressed && ui.pressed]}
+              onPress={() => setClassOpen(true)}>
+              <Avatar id={target} size={38} />
+              <View style={st.flex}>
+                <Text style={st.chatName} numberOfLines={1}>
+                  {nameOf(target)}
+                  {course(target).preview ? ' (preview)' : ''}
+                </Text>
+                <Text style={ui.sub} numberOfLines={1}>{subtitle}</Text>
+              </View>
+              {dueOf(target) ? (
+                <Text testID="head-due" style={st.headDue} accessibilityLabel={`${dueOf(target)} words to review`}>
+                  {dueOf(target)}
+                </Text>
+              ) : null}
+            </Pressable>
           </View>
           <View style={st.wall}>
             {(hasBanners || (target === 'de' && germanPackLink) || (!noChat && !ready)) && (
@@ -645,19 +657,15 @@ function Tutor() {
                 )}
               </View>
             )}
-            {unit && (
+            {quiz && (
               <View style={st.lessonBar}>
                 <Text style={st.lessonTitle} numberOfLines={1}>
-                  {unit.title}
+                  {quiz.practice ? 'Practice' : 'Quiz'}
                 </Text>
-                {quiz ? (
-                  <Text style={st.score} accessibilityLabel={`quiz ${quiz.right}/${quiz.done}`}>
-                    {quiz.right}/{quiz.done}
-                  </Text>
-                ) : null}
-                {withPath && <Chip testID="open-path" label="Path" onPress={() => setLesson({focus: null})} />}
-                <Chip label={quiz ? 'Stop quiz' : 'Quiz'} strong onPress={quiz ? stopQuiz : startQuiz} />
-                <Chip label="Leave" onPress={leaveLesson} />
+                <Text testID="score" style={st.score} accessibilityLabel={`score ${quiz.right}/${quiz.done}`}>
+                  {quiz.right}/{quiz.done}
+                </Text>
+                <Chip testID="stop-quiz" label="Stop" onPress={stopQuiz} />
               </View>
             )}
             <FlatList
@@ -671,7 +679,7 @@ function Tutor() {
                 <View style={st.noticeWrap}>
                   <Text style={st.notice}>
                     {noChat
-                      ? `Chat in ${nameOf(target)} is not available yet. Tap Lessons to study; quizzes are checked by the app.`
+                      ? `Chat in ${nameOf(target)} is not available yet. Tap ${nameOf(target)} at the top for chapters and practice; answers are checked by the app.`
                       : 'Free conversation is experimental: AI replies can be wrong. Lessons and quizzes are checked by the app.'}
                   </Text>
                   {!unit && pack ? (
@@ -689,6 +697,7 @@ function Tutor() {
                   </View>
                 ) : null}
                 <View style={[st.bubble, item.role === 'user' ? st.user : st.bot, item.role === 'assistant' && !item.code && st.aiBubble]}>
+                  {item.letters ? <Letters d={item.letters} /> : null}
                   <Text style={st.msg}>{item.content}</Text>
                   {item.aside ? <Text style={st.aside}>{item.aside}</Text> : null}
                   {item.start && pack ? (
@@ -719,11 +728,13 @@ function Tutor() {
                   onChangeText={setDraft}
                   placeholderTextColor={C.muted}
                   placeholder={
-                    quiz
-                      ? `Your answer in ${nameOf(target)} (or ask with ?)…`
-                      : noChat
-                        ? `Chat in ${nameOf(target)} is not available: use Lessons`
-                        : ready ? 'Message iBeto…' : 'Chat needs the AI model (see above)…'
+                    quiz?.practice
+                      ? 'The missing word (or ask me anything)…'
+                      : quiz
+                        ? `Your answer in ${nameOf(target)} (or ask with ?)…`
+                        : noChat
+                          ? `Ask how to say something in ${nameOf(target)}…`
+                          : ready ? 'Message Beto…' : 'Chat needs the AI model (see above)…'
                   }
                   multiline
                 />
@@ -761,10 +772,10 @@ function Tutor() {
             onLesson={
               words.unit
                 ? () => {
-                    const then = words.thenLesson;
+                    const u = units(pack).find(x => x.id === words.unit);
                     setWords(null);
-                    if (then || withPath) {
-                      setLesson({focus: null});
+                    if (u && !quizRef.current?.practice) {
+                      startPractice(target, u); // Beto starts the practice in the chat
                     }
                   }
                 : null
@@ -772,6 +783,51 @@ function Tutor() {
             onClose={() => setWords(null)}
           />
         )}
+        {classOpen && (
+          <ClassView
+            db={pack}
+            id={target}
+            name={nameOf(target)}
+            unit={unit}
+            progress={settings.progress}
+            cards={cards}
+            due={dueOf(target)}
+            language={settings.language}
+            practising={!!quiz?.practice}
+            onPractice={() => {
+              setClassOpen(false);
+              if (unit && !quizRef.current?.practice) {
+                if (quizRef.current) {
+                  stopQuiz();
+                }
+                startPractice(target, unit);
+              }
+            }}
+            onWords={() => {
+              setClassOpen(false);
+              setWords({unit: unit?.id ?? null, thenLesson: false});
+            }}
+            onChapters={() => {
+              setClassOpen(false);
+              setBrowse(target);
+            }}
+            onSteps={() => {
+              setClassOpen(false);
+              setLesson({focus: null});
+            }}
+            onLeave={() => {
+              setClassOpen(false);
+              leaveLesson();
+            }}
+            onLanguage={name => updateSettings({language: name})}
+            onCredits={() => {
+              setClassOpen(false);
+              setShowCredits(true);
+            }}
+            onClose={() => setClassOpen(false)}
+          />
+        )}
+        <Credits dbs={pack ? [pack] : []} visible={showCredits} onClose={() => setShowCredits(false)} />
         {pack && unit && lesson && withPath && (
           <LessonView
             key={unit.id}
@@ -903,26 +959,10 @@ function Tutor() {
             <ScrollView contentContainerStyle={st.tabPage}>
               {banners}
               <Text style={[ui.section, st.sectionGap]}>Reply language</Text>
-              <View style={st.group}>
-                <Text style={[ui.sub, st.groupNote]}>
-                  The language for explanations and feedback, in every course.
-                </Text>
-                {REPLY_LANGUAGES.map(([label, name], i) => {
-                  const on = name === settings.language;
-                  return (
-                    <Pressable
-                      key={name}
-                      testID={`reply-${name}`}
-                      accessibilityRole="radio"
-                      accessibilityState={{selected: on}}
-                      style={({pressed}) => [st.option, i > 0 && st.optionLine, pressed && st.rowPressed]}
-                      onPress={() => updateSettings({language: name})}>
-                      <Text style={[st.optionText, on && st.optionOn]}>{label}</Text>
-                      {on ? <Text style={st.check}>✓</Text> : null}
-                    </Pressable>
-                  );
-                })}
-              </View>
+              <Text style={[ui.sub, st.groupNote]}>
+                The language for explanations and feedback, in every course.
+              </Text>
+              <ReplyPicker language={settings.language} onPick={name => updateSettings({language: name})} />
 
               <Text style={[ui.section, st.sectionGap]}>AI model</Text>
               <View style={[st.group, st.groupPad]}>
@@ -1001,7 +1041,22 @@ function ChapterButton({isOpen, quizOn, onStart, onQuiz}: {isOpen: boolean; quiz
   );
 }
 
-/** A small pill button in a chat's lesson bar. */
+/** A practice answer's letters: the learner's with the wrong ones marked, then the course's with the right ones. */
+function Letters({d}: {d: LetterDiff}) {
+  return (
+    <Text testID="letters" style={st.letters}>
+      {d.said.map((x, i) => (
+        <Text key={`s${i}`} style={x.bad ? st.letterBad : null}>{x.t}</Text>
+      ))}
+      <Text style={st.arrow}>{'  →  '}</Text>
+      {d.want.map((x, i) => (
+        <Text key={`w${i}`} style={x.bad ? st.letterGood : null}>{x.t}</Text>
+      ))}
+    </Text>
+  );
+}
+
+/** A small pill button in a chat's practice bar. */
 function Chip({label, onPress, strong, testID}: {label: string; onPress: () => void; strong?: boolean; testID?: string}) {
   return (
     <Pressable
@@ -1075,8 +1130,12 @@ const st = StyleSheet.create({
   },
   back: {fontSize: 36, lineHeight: 38, color: C.accent, paddingHorizontal: 4, marginTop: -4},
   chatName: {fontSize: 17, fontWeight: '700', color: C.ink},
-  headBtn: {paddingHorizontal: 14, paddingVertical: 8, borderRadius: R.pill, backgroundColor: C.accentSoft},
-  headBtnText: {color: C.accent, fontWeight: '700', fontSize: 14},
+  headTap: {flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10},
+  headDue: {fontSize: 13, fontWeight: '700', color: C.onAccent, backgroundColor: C.accent, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, overflow: 'hidden'},
+  letters: {fontSize: 20, lineHeight: 28, color: C.ink, marginBottom: 6, fontWeight: '600'},
+  letterBad: {color: C.bad, textDecorationLine: 'underline', backgroundColor: C.badSoft},
+  letterGood: {color: C.ok, textDecorationLine: 'underline', backgroundColor: C.okSoft},
+  arrow: {color: C.muted, fontWeight: '400'},
   wall: {flex: 1, backgroundColor: C.wallpaper},
   chatBanners: {padding: 10, gap: 8},
   lessonBar: {

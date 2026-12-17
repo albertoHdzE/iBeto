@@ -808,12 +808,12 @@ def check_lines(con: sqlite3.Connection, text: str) -> list[str]:
     checks = active_checks(con)
     if CHECK_LINES not in checks:
         return []
-    lines = [f"Checked by iBeto: the sentence has an error. {verb} takes sein in the Perfekt, not haben. "
+    lines = [f"Checked by Beto: the sentence has an error. {verb} takes sein in the Perfekt, not haben. "
              f"Correct sentence: {fixed.rstrip('.!?')}." for verb, fixed in aux_errors(con, text)]
     return lines + [CHECK_TAIL] if lines else []
 
 
-VERDICT_FOOTER = ("(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; "
+VERDICT_FOOTER = ("(Checked by Beto's language pack, not by the AI model. It checks only haben or sein; "
                   "the rest of the sentence was not checked.)")
 
 

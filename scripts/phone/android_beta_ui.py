@@ -69,13 +69,13 @@ def quiz(dev: Device, pack, unit_id: str, rounds: int = 6) -> dict:
             break
     if not (out["right"] and out["wrong"]):
         raise RuntimeError(f"Quiz not exercised in full: {out}")
-    dev.tap("Stop quiz")
+    dev.tap_fixed("stop-quiz")
     return out
 
 
 def lesson(dev: Device, pack, title_prefix: str) -> str:
     unit = next(u for u in units(pack) if u["title"].startswith(title_prefix))
-    dev.tap_fixed("open-lessons")
+    dev.chapters()
     dev.tap_scrolling(unit["title"])
     dev.tap_id("start-chapter")
     dev.find([unit["title"]])  # the lesson bar
@@ -162,7 +162,7 @@ def course_paths(dev: Device, plan: dict, shots: Path) -> dict:
         if name != current:
             dev.switch_row(current, scn["row"], name)
             current = name
-        dev.tap_fixed("open-lessons")
+        dev.chapters()
         dev.tap_scrolling(scn["title"], prefix=True)
         dev.tap_id("start-chapter")
         dev.by_id("lesson-status")
@@ -187,7 +187,7 @@ def course_paths(dev: Device, plan: dict, shots: Path) -> dict:
     dev.launch()
     dev.by_id("chat-de", 60)
     dev.open_chat(name)
-    dev.tap_fixed("open-lessons")
+    dev.chapters()
     dev.tap_scrolling(last["title"], prefix=True)
     dev.tap_id("start-chapter")
     kept = [r["ord"] for r in report[last["name"]] if r.get("finished") or r.get("read")]
@@ -256,7 +256,7 @@ def main():
     dev.switch("French", "German")
     dev.tap("Get the German pack", prefix=True)
     dev.find(["Downloading the German pack"], 30, prefix=True)
-    dev.by_id("open-lessons", 900)
+    dev.by_id("open-class", 900)
     dev.gone(["Downloading the German pack", "Get the German pack"], 60, prefix=True)
     airplane(dev, True)
     de_unit = lesson(dev, de, "Kapitel 1")

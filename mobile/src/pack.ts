@@ -835,14 +835,14 @@ export function checkLines(db: Db, text: string): string[] {
   }
   const lines = auxErrors(db, text).map(
     ([verb, fixed]) =>
-      `Checked by iBeto: the sentence has an error. ${verb} takes sein in the Perfekt, not haben. ` +
+      `Checked by Beto: the sentence has an error. ${verb} takes sein in the Perfekt, not haben. ` +
       `Correct sentence: ${fixed.replace(/[.!?]+$/u, '')}.`,
   );
   return lines.length ? [...lines, CHECK_TAIL] : [];
 }
 
 export const VERDICT_FOOTER =
-  "(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; " +
+  "(Checked by Beto's language pack, not by the AI model. It checks only haben or sein; " +
   'the rest of the sentence was not checked.)';
 
 /** See lookup.py verdict_reply(): the whole reply when check aux5 flags `text` ('' otherwise); the model is not called. */
@@ -910,7 +910,7 @@ export function units(db: Db): Unit[] {
 }
 
 export function unitVocab(db: Db, unit: string): Row[] {
-  return db.all('SELECT topic, target, gloss FROM unit_vocab WHERE unit_id = ? ORDER BY ord', [unit]);
+  return db.all('SELECT topic, target, gloss, source FROM unit_vocab WHERE unit_id = ? ORDER BY ord', [unit]);
 }
 
 /** The grammar notes the course links to the chapter, in the course's order, each once (see lookup.py). */

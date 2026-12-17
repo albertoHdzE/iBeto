@@ -10,7 +10,7 @@ export const C = {
   accentSoft: '#F7E4D9', // the active tab's pill, soft buttons
   onAccent: '#FFFFFF',
   userBubble: '#FADCC8', // the learner's messages
-  botBubble: '#FFFFFF', // iBeto's messages
+  botBubble: '#FFFFFF', // Beto's messages
   notice: '#FFF1D6', // notices (experimental chat, status)
   noticeInk: '#7A5520',
   ok: '#3F7D4E',

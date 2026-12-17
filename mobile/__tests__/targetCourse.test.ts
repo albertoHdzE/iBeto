@@ -234,7 +234,8 @@ test('French pilot notices: own wording per language, counts as given, course na
     const c = fp.coverage(cov);
     expect(c).toMatch(/\b3\b[^\d]*\b6\b[^\d]*\b0\b[^\d]*\b0\b/u);
     expect(fp.lessonStarted('Salutations')).toContain('Salutations');
-    expect(fp.lessonStarted('Salutations')).toContain('Quiz');
+    expect(fp.lessonStarted('Salutations')).not.toMatch(/\b(Quiz|Lessons|Path)\b/u); // buttons now in the class screen
+    expect(fp.practise).not.toMatch(/\b(Quiz|Lessons|Path)\b/u);
     expect(fp.chatUnavailable('COV', 'THEN')).toMatch(/COV THEN$/u);
     expect(fp.quizEmpty('Vide')).toContain('Vide');
     seen.add(fp.chatUnavailable('', '') + fp.practise + fp.practiceAside);

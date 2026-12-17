@@ -24,7 +24,7 @@ test('modelHistory drops code messages and asides', () => {
 
 test('withoutCodeLines drops pointer and footer lines the model writes', () => {
   const t = 'Das Perfekt uses haben or sein.\n\nFrom the course: Kapitel 2: Die Familie teaches this (Das Perfekt).\n' +
-    "(Checked by iBeto's language pack, not by the AI model.)";
+    "(Checked by Beto's language pack, not by the AI model.)";
   expect(withoutCodeLines(t)).toBe('Das Perfekt uses haben or sein.');
   expect(withoutCodeLines('Plain answer.')).toBe('Plain answer.');
 });
@@ -35,6 +35,7 @@ test.each([
   '*From the course: Kapitel 9*', '> From the course: Kapitel 9', 'From the Course: Kapitel 9',
   'Del curso: Kapitel 9 enseña esto (Der Dativ).', 'See Kapitel 9, which teaches this (Der Dativ).',
   '_(Checked by iBeto\'s language pack, not by the AI model.)_',
+  '_(Checked by Beto\'s language pack, not by the AI model.)_', 'Checked by Beto: the sentence has an error.',
 ])('withoutCodeLines drops %j', line => {
   expect(withoutCodeLines(`Der Dativ marks the indirect object.\n${line}`)).toBe('Der Dativ marks the indirect object.');
 });

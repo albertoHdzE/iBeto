@@ -359,9 +359,9 @@ def test_golden_for_mobile_port(tmp_path):
     con4 = open_pack(str(gp4))
     golden2fa = {"prompts": [{"text": p, "grounding": grounding(con2fa, p), "reply": verdict_reply(con4, p)}
                              for p in _golden_aux_prompts()]}
-    assert all((r["reply"] != "") == ("Checked by iBeto" in r["grounding"]) for r in golden2fa["prompts"])
+    assert all((r["reply"] != "") == ("Checked by Beto" in r["grounding"]) for r in golden2fa["prompts"])
     # v4 sends v3's grounding wherever v3 sends no verdict, and never a verdict line (the reply replaces the model)
-    assert all("Checked by iBeto" not in grounding(con4, r["text"]) and
+    assert all("Checked by Beto" not in grounding(con4, r["text"]) and
                (r["reply"] or grounding(con4, r["text"]) == r["grounding"]) for r in golden2fa["prompts"])
     if os.environ.get("IBETO_REGEN_GOLDEN"):
         gj2fa.write_text(json.dumps(golden2fa, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -654,8 +654,8 @@ def test_aux_check_flags_only_haben_with_sein_only_verbs():
     # v3 (Review 5 F9): geronnen is the participle of rinnen and of gerinnen; v2 named rinnen alone
     assert aux_errors(fa, "Die Milch hat über Nacht geronnen.") == [
         ("rinnen or gerinnen", "Die Milch ist über Nacht geronnen")]
-    assert "Checked by iBeto" not in grounding(f2, "Sie hatten schon gegangen.")
-    flagged = [p for p in _golden_aux_prompts() if "Checked by iBeto" in grounding(fa, p)]
+    assert "Checked by Beto" not in grounding(f2, "Sie hatten schon gegangen.")
+    flagged = [p for p in _golden_aux_prompts() if "Checked by Beto" in grounding(fa, p)]
     assert 12 <= len(flagged) <= 100, flagged      # 87 since §27 added S4's 19 and six end-mark prompts
     # set S3 code rules (§25.5) hold for v3, whose verdicts are v2's: 0/47 right items flagged, 24/30 wrong items
     # flagged and each verdict's sentence is the reference's
@@ -691,7 +691,7 @@ def test_aux_check_flags_only_haben_with_sein_only_verbs():
         a4 = open_pack(str(dst4))
         assert verdict_reply(a4, "Is this correct? Wann hat sie nach Hause gekommen?") == (
             "Not quite: kommen takes sein in the Perfekt, not haben. Write ist instead of hat."
-            "\n\n(Checked by iBeto's language pack, not by the AI model. It checks only haben or sein; "
+            "\n\n(Checked by Beto's language pack, not by the AI model. It checks only haben or sein; "
             "the rest of the sentence was not checked.)")
         assert "Write Ist instead of Hat." in verdict_reply(a4, "Hat er wirklich gestorben?")
         assert verdict_reply(a4, "Die Milch hat über Nacht geronnen").count("rinnen or gerinnen takes sein") == 1

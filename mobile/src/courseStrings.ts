@@ -39,71 +39,71 @@ export type CourseStrings = {
 
 const COURSE: Record<CourseLocale, CourseStrings> = {
   English: {
-    lessonStarted: t => `Lesson: ${dot(t)} Ask me anything about this chapter, or tap Quiz to practise its words.`,
-    lessonLeft: t => `You left ${dot(t)} Open Lessons to pick a chapter.`,
-    quizEmpty: t => `${t} has no words to practise. Open Lessons for its grammar notes.`,
+    lessonStarted: t => `Lesson: ${dot(t)} First its words, then we practise them here. Ask me anything along the way.`,
+    lessonLeft: t => `You left ${dot(t)} Tap the course name at the top to pick a chapter.`,
+    quizEmpty: t => `${t} has no words to practise. Its grammar notes are in Chapters (tap the course name at the top).`,
     quizStart: (t, ask) => `Quiz on ${t}. ${ask}`,
     quizStop: (r, d) => `Quiz over: ${r} of ${d} right.`,
     lastWord: 'That was the last word.',
     modelAbsent: then => `The AI tutor is not ready, so I can't answer that yet (see the status above). ${then}`,
     absentQuizOpen: ask => `Your quiz word is still open: ${ask}`,
-    absentCourse: 'Meanwhile, open Lessons for the chapters, their grammar notes and word quizzes.',
+    absentCourse: 'Meanwhile, tap the course name at the top for the chapters, their grammar notes and practice.',
     absentNoPack: 'Meanwhile, get the language pack above for the course.',
   },
   Spanish: {
     lessonStarted: t =>
-      `Lección: ${dot(t)} Pregúntame lo que quieras sobre este capítulo, o toca "Quiz" para practicar sus palabras.`,
-    lessonLeft: t => `Has salido de ${dot(t)} Abre "Lessons" para elegir un capítulo.`,
-    quizEmpty: t => `${t} no tiene palabras para practicar. Abre "Lessons" para ver sus notas de gramática.`,
+      `Lección: ${dot(t)} Primero sus palabras, luego las practicamos aquí. Pregúntame lo que quieras mientras tanto.`,
+    lessonLeft: t => `Has salido de ${dot(t)} Toca el nombre del curso arriba para elegir un capítulo.`,
+    quizEmpty: t => `${t} no tiene palabras para practicar. Sus notas de gramática están en "Chapters" (toca el nombre del curso arriba).`,
     quizStart: (t, ask) => `Quiz sobre ${t}. ${ask}`,
     quizStop: (r, d) => `Fin del quiz: ${r} de ${d} respuestas correctas.`,
     lastWord: 'Esa era la última palabra.',
     modelAbsent: then =>
       `El tutor de IA aún no está listo, así que todavía no puedo responder a eso (mira el estado arriba). ${then}`,
     absentQuizOpen: ask => `Tu palabra del quiz sigue pendiente: ${ask}`,
-    absentCourse: 'Mientras tanto, abre "Lessons" para ver los capítulos, sus notas de gramática y los quizzes de palabras.',
+    absentCourse: 'Mientras tanto, toca el nombre del curso arriba para ver los capítulos, sus notas de gramática y la práctica.',
     absentNoPack: 'Mientras tanto, descarga arriba el paquete de idioma para tener el curso.',
   },
   French: {
     lessonStarted: t =>
-      `Leçon : ${dot(t)} Pose-moi toutes tes questions sur ce chapitre, ou touche « Quiz » pour pratiquer ses mots.`,
-    lessonLeft: t => `Tu as quitté ${dot(t)} Ouvre « Lessons » pour choisir un chapitre.`,
-    quizEmpty: t => `${t} n'a pas de mots à pratiquer. Ouvre « Lessons » pour ses notes de grammaire.`,
+      `Leçon : ${dot(t)} D'abord ses mots, puis on les pratique ici. Pose-moi tes questions quand tu veux.`,
+    lessonLeft: t => `Tu as quitté ${dot(t)} Touche le nom du cours en haut pour choisir un chapitre.`,
+    quizEmpty: t => `${t} n'a pas de mots à pratiquer. Ses notes de grammaire sont dans « Chapters » (touche le nom du cours en haut).`,
     quizStart: (t, ask) => `Quiz sur ${t}. ${ask}`,
     quizStop: (r, d) => `Quiz terminé : ${r} bonnes réponses sur ${d}.`,
     lastWord: "C'était le dernier mot.",
     modelAbsent: then =>
       `Le tuteur IA n'est pas encore prêt, je ne peux donc pas encore répondre (voir l'état ci-dessus). ${then}`,
     absentQuizOpen: ask => `Ton mot du quiz attend toujours ta réponse : ${ask}`,
-    absentCourse: 'En attendant, ouvre « Lessons » pour les chapitres, leurs notes de grammaire et les quiz de vocabulaire.',
+    absentCourse: 'En attendant, touche le nom du cours en haut pour les chapitres, leurs notes de grammaire et les exercices.',
     absentNoPack: 'En attendant, télécharge le pack de langue ci-dessus pour avoir le cours.',
   },
   Italian: {
     lessonStarted: t =>
-      `Lezione: ${dot(t)} Chiedimi qualsiasi cosa su questo capitolo, oppure tocca "Quiz" per esercitarti con le sue parole.`,
-    lessonLeft: t => `Hai lasciato ${dot(t)} Apri "Lessons" per scegliere un capitolo.`,
-    quizEmpty: t => `${t} non ha parole da esercitare. Apri "Lessons" per le sue note di grammatica.`,
+      `Lezione: ${dot(t)} Prima le sue parole, poi le esercitiamo qui. Chiedimi pure quello che vuoi.`,
+    lessonLeft: t => `Hai lasciato ${dot(t)} Tocca il nome del corso in alto per scegliere un capitolo.`,
+    quizEmpty: t => `${t} non ha parole da esercitare. Le sue note di grammatica sono in "Chapters" (tocca il nome del corso in alto).`,
     quizStart: (t, ask) => `Quiz su ${t}. ${ask}`,
     quizStop: (r, d) => `Quiz finito: ${r} risposte giuste su ${d}.`,
     lastWord: "Era l'ultima parola.",
     modelAbsent: then =>
       `Il tutor IA non è ancora pronto, quindi non posso ancora rispondere (vedi lo stato qui sopra). ${then}`,
     absentQuizOpen: ask => `La parola del quiz aspetta ancora la tua risposta: ${ask}`,
-    absentCourse: 'Intanto apri "Lessons" per i capitoli, le loro note di grammatica e i quiz di parole.',
+    absentCourse: 'Intanto tocca il nome del corso in alto per i capitoli, le loro note di grammatica e gli esercizi.',
     absentNoPack: 'Intanto scarica qui sopra il pacchetto della lingua per avere il corso.',
   },
   Portuguese: {
     lessonStarted: t =>
-      `Lição: ${dot(t)} Pergunte o que quiser sobre este capítulo ou toque em "Quiz" para praticar as palavras dele.`,
-    lessonLeft: t => `Você saiu de ${dot(t)} Abra "Lessons" para escolher um capítulo.`,
-    quizEmpty: t => `${t} não tem palavras para praticar. Abra "Lessons" para ver as notas de gramática.`,
+      `Lição: ${dot(t)} Primeiro as palavras, depois praticamos aqui. Pergunte o que quiser pelo caminho.`,
+    lessonLeft: t => `Você saiu de ${dot(t)} Toque no nome do curso no topo para escolher um capítulo.`,
+    quizEmpty: t => `${t} não tem palavras para praticar. As notas de gramática estão em "Chapters" (toque no nome do curso no topo).`,
     quizStart: (t, ask) => `Quiz sobre ${t}. ${ask}`,
     quizStop: (r, d) => `Fim do quiz: ${r} de ${d} respostas certas.`,
     lastWord: 'Essa foi a última palavra.',
     modelAbsent: then =>
       `O tutor de IA ainda não está pronto, então ainda não posso responder a isso (veja o estado acima). ${then}`,
     absentQuizOpen: ask => `A palavra do quiz ainda espera a sua resposta: ${ask}`,
-    absentCourse: 'Enquanto isso, abra "Lessons" para ver os capítulos, as notas de gramática e os quizzes de palavras.',
+    absentCourse: 'Enquanto isso, toque no nome do curso no topo para ver os capítulos, as notas de gramática e a prática.',
     absentNoPack: 'Enquanto isso, obtenha acima o pacote de idioma para ter o curso.',
   },
 };
@@ -239,57 +239,57 @@ export type FrenchPilotStrings = {
 
 const FRENCH_PILOT: Record<CourseLocale, FrenchPilotStrings> = {
   English: {
-    lessonStarted: t => `Chapter: ${dot(t)} Open Path to work through its lessons and exercises, or tap Quiz to practise its words.`,
+    lessonStarted: t => `Chapter: ${dot(t)} First its words, then we practise them here. Its lesson steps are in the class screen (tap the course name at the top).`,
     quizEmpty: t => `${t} has no words to practise.`,
     coverage: c =>
       `French course: ${c.units} chapters, ${c.words} words, ${c.notes} grammar notes, ${c.entries} dictionary entries.`,
     chatUnavailable: (cov, then) =>
-      `Open chat in French is not available yet, and iBeto does not check free French sentences. ${cov} ${then}`,
-    practise: 'Meanwhile, open Lessons and start a chapter: its lessons and exercises are checked by the app.',
+      `Open chat in French is not available yet, and Beto does not check free French sentences. ${cov} ${then}`,
+    practise: 'Meanwhile, tap the course name at the top, open Chapters and start one: its practice and exercises are checked by the app.',
     practiceAside: "French: this reply is the AI model's own; it was not checked against the French course or a dictionary.",
   },
   Spanish: {
-    lessonStarted: t => `Capítulo: ${dot(t)} Abre "Path" para seguir sus lecciones y ejercicios, o toca "Quiz" para practicar sus palabras.`,
+    lessonStarted: t => `Capítulo: ${dot(t)} Primero sus palabras, luego las practicamos aquí. Sus pasos de lección están en la pantalla de la clase (toca el nombre del curso arriba).`,
     quizEmpty: t => `${t} no tiene palabras para practicar.`,
     coverage: c =>
       `Curso de francés: ${c.units} capítulos, ${c.words} palabras, ${c.notes} notas de gramática, ` +
       `${c.entries} entradas de diccionario.`,
     chatUnavailable: (cov, then) =>
-      `El chat libre en francés aún no está disponible, e iBeto no corrige frases libres en francés. ${cov} ${then}`,
-    practise: 'Mientras tanto, abre "Lessons" y empieza un capítulo: sus lecciones y ejercicios los corrige la app.',
+      `El chat libre en francés aún no está disponible, y Beto no corrige frases libres en francés. ${cov} ${then}`,
+    practise: 'Mientras tanto, toca el nombre del curso arriba, abre "Chapters" y empieza uno: su práctica y ejercicios los corrige la app.',
     practiceAside: 'Francés: esta respuesta es del modelo de IA; no se ha comprobado con el curso de francés ni con un diccionario.',
   },
   French: {
-    lessonStarted: t => `Chapitre : ${dot(t)} Ouvre « Path » pour suivre ses leçons et exercices, ou touche « Quiz » pour pratiquer ses mots.`,
+    lessonStarted: t => `Chapitre : ${dot(t)} D'abord ses mots, puis on les pratique ici. Ses étapes de leçon sont dans l'écran de la classe (touche le nom du cours en haut).`,
     quizEmpty: t => `${t} n'a pas de mots à pratiquer.`,
     coverage: c =>
       `Cours de français : ${c.units} chapitres, ${c.words} mots, ${c.notes} notes de grammaire, ` +
       `${c.entries} entrées de dictionnaire.`,
     chatUnavailable: (cov, then) =>
-      `La conversation libre en français n'est pas encore disponible, et iBeto ne corrige pas les phrases libres en français. ${cov} ${then}`,
-    practise: 'En attendant, ouvre « Lessons » et commence un chapitre : ses leçons et exercices sont corrigés par l\'app.',
+      `La conversation libre en français n'est pas encore disponible, et Beto ne corrige pas les phrases libres en français. ${cov} ${then}`,
+    practise: 'En attendant, touche le nom du cours en haut, ouvre « Chapters » et commence-en un : ses exercices sont corrigés par l\'app.',
     practiceAside: "Français : cette réponse vient du modèle d'IA ; elle n'a pas été vérifiée avec le cours de français ni un dictionnaire.",
   },
   Italian: {
-    lessonStarted: t => `Capitolo: ${dot(t)} Apri "Path" per seguire le sue lezioni ed esercizi, o tocca "Quiz" per esercitarti con le sue parole.`,
+    lessonStarted: t => `Capitolo: ${dot(t)} Prima le sue parole, poi le esercitiamo qui. I passi della lezione sono nella schermata della classe (tocca il nome del corso in alto).`,
     quizEmpty: t => `${t} non ha parole da esercitare.`,
     coverage: c =>
       `Corso di francese: ${c.units} capitoli, ${c.words} parole, ${c.notes} note di grammatica, ` +
       `${c.entries} voci di dizionario.`,
     chatUnavailable: (cov, then) =>
-      `La chat libera in francese non è ancora disponibile, e iBeto non corregge frasi libere in francese. ${cov} ${then}`,
-    practise: 'Intanto apri "Lessons" e inizia un capitolo: le sue lezioni ed esercizi sono corretti dall\'app.',
+      `La chat libera in francese non è ancora disponibile, e Beto non corregge frasi libere in francese. ${cov} ${then}`,
+    practise: 'Intanto tocca il nome del corso in alto, apri "Chapters" e iniziane uno: i suoi esercizi sono corretti dall\'app.',
     practiceAside: 'Francese: questa risposta è del modello di IA; non è stata verificata con il corso di francese né con un dizionario.',
   },
   Portuguese: {
-    lessonStarted: t => `Capítulo: ${dot(t)} Abra "Path" para seguir as suas lições e exercícios, ou toque em "Quiz" para praticar as palavras.`,
+    lessonStarted: t => `Capítulo: ${dot(t)} Primeiro as palavras, depois praticamos aqui. Os passos da lição estão na tela da turma (toque no nome do curso no topo).`,
     quizEmpty: t => `${t} não tem palavras para praticar.`,
     coverage: c =>
       `Curso de francês: ${c.units} capítulos, ${c.words} palavras, ${c.notes} notas de gramática, ` +
       `${c.entries} entradas de dicionário.`,
     chatUnavailable: (cov, then) =>
-      `O chat livre em francês ainda não está disponível, e o iBeto não corrige frases livres em francês. ${cov} ${then}`,
-    practise: 'Enquanto isso, abra "Lessons" e comece um capítulo: as lições e exercícios são corrigidos pelo app.',
+      `O chat livre em francês ainda não está disponível, e o Beto não corrige frases livres em francês. ${cov} ${then}`,
+    practise: 'Enquanto isso, toque no nome do curso no topo, abra "Chapters" e comece um: a prática e os exercícios são corrigidos pelo app.',
     practiceAside: 'Francês: esta resposta é do modelo de IA; não foi verificada com o curso de francês nem com um dicionário.',
   },
 };
@@ -329,11 +329,11 @@ export type OtherCourseStrings = {
 
 const OTHER: Record<CourseLocale, OtherCourseStrings> = {
   English: {
-    lessonStarted: t => `Chapter: ${dot(t)} Open Path to work through its lessons and exercises, or tap Quiz to practise its words.`,
+    lessonStarted: t => `Chapter: ${dot(t)} First its words, then we practise them here. Its lesson steps are in the class screen (tap the course name at the top).`,
     quizEmpty: t => `${t} has no words to practise.`,
     coverage: (c, n, p) => `${n[0].toUpperCase()}${n.slice(1)} course${p ? ' (preview)' : ''}: ${c.units} chapter(s), ${c.words} words, ${c.notes} readings.`,
-    chatUnavailable: (n, cov, then) => `Open chat in ${n} is not available: iBeto has not verified a model for it. ${cov} ${then}`,
-    practise: 'Meanwhile, open Lessons and start a chapter: its lessons and exercises are checked by the app.',
+    chatUnavailable: (n, cov, then) => `Open chat in ${n} is not available: Beto has not verified a model for it. ${cov} ${then}`,
+    practise: 'Meanwhile, tap the course name at the top, open Chapters and start one: its practice and exercises are checked by the app.',
     ask: (cue, n) => `How do you write "${cue}" in ${n}?`,
     says: {
       right: t => `Right! ${t}`,
@@ -347,11 +347,11 @@ const OTHER: Record<CourseLocale, OtherCourseStrings> = {
     },
   },
   Spanish: {
-    lessonStarted: t => `Capítulo: ${dot(t)} Abre "Path" para seguir sus lecciones y ejercicios, o toca "Quiz" para practicar sus palabras.`,
+    lessonStarted: t => `Capítulo: ${dot(t)} Primero sus palabras, luego las practicamos aquí. Sus pasos de lección están en la pantalla de la clase (toca el nombre del curso arriba).`,
     quizEmpty: t => `${t} no tiene palabras para practicar.`,
     coverage: (c, n, p) => `Curso de ${n}${p ? ' (versión preliminar)' : ''}: ${c.units} capítulo(s), ${c.words} palabras, ${c.notes} lecturas.`,
-    chatUnavailable: (n, cov, then) => `El chat libre en ${n} no está disponible: iBeto no ha verificado un modelo para ello. ${cov} ${then}`,
-    practise: 'Mientras tanto, abre "Lessons" y empieza un capítulo: sus lecciones y ejercicios los corrige la app.',
+    chatUnavailable: (n, cov, then) => `El chat libre en ${n} no está disponible: Beto no ha verificado un modelo para ello. ${cov} ${then}`,
+    practise: 'Mientras tanto, toca el nombre del curso arriba, abre "Chapters" y empieza uno: su práctica y ejercicios los corrige la app.',
     ask: (cue, n) => `¿Cómo se escribe "${cue}" en ${n}?`,
     says: {
       right: t => `¡Correcto! ${t}`,
@@ -365,11 +365,11 @@ const OTHER: Record<CourseLocale, OtherCourseStrings> = {
     },
   },
   French: {
-    lessonStarted: t => `Chapitre : ${dot(t)} Ouvre « Path » pour suivre ses leçons et exercices, ou touche « Quiz » pour pratiquer ses mots.`,
+    lessonStarted: t => `Chapitre : ${dot(t)} D'abord ses mots, puis on les pratique ici. Ses étapes de leçon sont dans l'écran de la classe (touche le nom du cours en haut).`,
     quizEmpty: t => `${t} n'a pas de mots à pratiquer.`,
     coverage: (c, n, p) => `Cours de ${n}${p ? ' (aperçu)' : ''} : ${c.units} chapitre(s), ${c.words} mots, ${c.notes} lectures.`,
-    chatUnavailable: (n, cov, then) => `La conversation libre en ${n} n'est pas disponible : iBeto n'a pas vérifié de modèle pour cela. ${cov} ${then}`,
-    practise: "En attendant, ouvre « Lessons » et commence un chapitre : ses leçons et exercices sont corrigés par l'app.",
+    chatUnavailable: (n, cov, then) => `La conversation libre en ${n} n'est pas disponible : Beto n'a pas vérifié de modèle pour cela. ${cov} ${then}`,
+    practise: "En attendant, touche le nom du cours en haut, ouvre « Chapters » et commence-en un : ses exercices sont corrigés par l'app.",
     ask: (cue, n) => `Comment écrit-on « ${cue} » en ${n} ?`,
     says: {
       right: t => `Juste ! ${t}`,
@@ -383,11 +383,11 @@ const OTHER: Record<CourseLocale, OtherCourseStrings> = {
     },
   },
   Italian: {
-    lessonStarted: t => `Capitolo: ${dot(t)} Apri "Path" per seguire le sue lezioni ed esercizi, o tocca "Quiz" per esercitarti con le sue parole.`,
+    lessonStarted: t => `Capitolo: ${dot(t)} Prima le sue parole, poi le esercitiamo qui. I passi della lezione sono nella schermata della classe (tocca il nome del corso in alto).`,
     quizEmpty: t => `${t} non ha parole da esercitare.`,
     coverage: (c, n, p) => `Corso di ${n}${p ? ' (anteprima)' : ''}: ${c.units} capitolo/i, ${c.words} parole, ${c.notes} letture.`,
-    chatUnavailable: (n, cov, then) => `La chat libera in ${n} non è disponibile: iBeto non ha verificato un modello per questo. ${cov} ${then}`,
-    practise: "Intanto apri \"Lessons\" e inizia un capitolo: le sue lezioni ed esercizi sono corretti dall'app.",
+    chatUnavailable: (n, cov, then) => `La chat libera in ${n} non è disponibile: Beto non ha verificato un modello per questo. ${cov} ${then}`,
+    practise: "Intanto tocca il nome del corso in alto, apri \"Chapters\" e iniziane uno: i suoi esercizi sono corretti dall'app.",
     ask: (cue, n) => `Come si scrive "${cue}" in ${n}?`,
     says: {
       right: t => `Giusto! ${t}`,
@@ -401,11 +401,11 @@ const OTHER: Record<CourseLocale, OtherCourseStrings> = {
     },
   },
   Portuguese: {
-    lessonStarted: t => `Capítulo: ${dot(t)} Abra "Path" para seguir as suas lições e exercícios, ou toque em "Quiz" para praticar as palavras.`,
+    lessonStarted: t => `Capítulo: ${dot(t)} Primeiro as palavras, depois praticamos aqui. Os passos da lição estão na tela da turma (toque no nome do curso no topo).`,
     quizEmpty: t => `${t} não tem palavras para praticar.`,
     coverage: (c, n, p) => `Curso de ${n}${p ? ' (prévia)' : ''}: ${c.units} capítulo(s), ${c.words} palavras, ${c.notes} leituras.`,
-    chatUnavailable: (n, cov, then) => `O chat livre em ${n} não está disponível: o iBeto não verificou um modelo para isso. ${cov} ${then}`,
-    practise: 'Enquanto isso, abra "Lessons" e comece um capítulo: as lições e exercícios são corrigidos pelo app.',
+    chatUnavailable: (n, cov, then) => `O chat livre em ${n} não está disponível: o Beto não verificou um modelo para isso. ${cov} ${then}`,
+    practise: 'Enquanto isso, toque no nome do curso no topo, abra "Chapters" e comece um: a prática e os exercícios são corrigidos pelo app.',
     ask: (cue, n) => `Como se escreve "${cue}" em ${n}?`,
     says: {
       right: t => `Certo! ${t}`,
@@ -492,4 +492,125 @@ const CHAPTER: Record<CourseLocale, ChapterStrings> = {
 
 export function chapterStrings(language: string | null | undefined): ChapterStrings {
   return CHAPTER[courseLocale(language)];
+}
+
+/** Beto-led practice (src/practice.ts): the round's own words. Verdict feedback is each course's quiz wording
+ * (germanQuizStrings / frenchQuizStrings / otherCourseStrings .says); the shown phrase and gloss are the pack's. */
+export type PracticeStrings = {
+  start: (title: string) => string;
+  /** a missed item: it is asked again later in the round */
+  back: string;
+  next: string;
+  done: (right: number, done: number) => string;
+  /** the chapter's first grammar note: its title and a short excerpt */
+  note: (title: string, excerpt: string) => string;
+  /** then the chapter's word quiz starts by itself */
+  quizNext: string;
+  /** after a question mid-round: the open item again */
+  resume: (ask: string) => string;
+  stop: (right: number, done: number) => string;
+  /** the learner's letters and the course's, shown above the feedback */
+  yours: string;
+  course: string;
+};
+
+const PRACTICE: Record<CourseLocale, PracticeStrings> = {
+  English: {
+    start: t => `Let's practise the words of ${dot(t)} Fill in the gap; I check every letter. Ask me anything along the way.`,
+    back: 'This one comes back later.',
+    next: 'Next:',
+    done: (r, d) => `Round over: ${r} of ${d} right.`,
+    note: (t, x) => `Now a little grammar from the chapter: ${t}.\n\n${x}\n\nThe whole note is in Chapters (tap the course name at the top).`,
+    quizNext: 'Now without gaps: write each word from its meaning.',
+    resume: ask => `Back to the practice: ${ask}`,
+    stop: (r, d) => `Practice stopped: ${r} of ${d} right.`,
+    yours: 'You',
+    course: 'Course',
+  },
+  Spanish: {
+    start: t => `Practiquemos las palabras de ${dot(t)} Completa el hueco; reviso cada letra. Pregúntame lo que quieras mientras tanto.`,
+    back: 'Esta vuelve más tarde.',
+    next: 'Siguiente:',
+    done: (r, d) => `Ronda terminada: ${r} de ${d} correctas.`,
+    note: (t, x) => `Ahora un poco de gramática del capítulo: ${t}.\n\n${x}\n\nLa nota completa está en "Chapters" (toca el nombre del curso arriba).`,
+    quizNext: 'Ahora sin huecos: escribe cada palabra a partir de su significado.',
+    resume: ask => `Volvamos a la práctica: ${ask}`,
+    stop: (r, d) => `Práctica detenida: ${r} de ${d} correctas.`,
+    yours: 'Tú',
+    course: 'Curso',
+  },
+  French: {
+    start: t => `Pratiquons les mots de ${dot(t)} Complète le trou ; je vérifie chaque lettre. Pose-moi tes questions quand tu veux.`,
+    back: 'Celui-ci reviendra plus tard.',
+    next: 'Suivant :',
+    done: (r, d) => `Série terminée : ${r} sur ${d} justes.`,
+    note: (t, x) => `Maintenant un peu de grammaire du chapitre : ${t}.\n\n${x}\n\nLa note complète est dans « Chapters » (touche le nom du cours en haut).`,
+    quizNext: 'Maintenant sans trous : écris chaque mot à partir de son sens.',
+    resume: ask => `Revenons à l'exercice : ${ask}`,
+    stop: (r, d) => `Exercice arrêté : ${r} sur ${d} justes.`,
+    yours: 'Toi',
+    course: 'Cours',
+  },
+  Italian: {
+    start: t => `Esercitiamoci con le parole di ${dot(t)} Completa lo spazio; controllo ogni lettera. Chiedimi pure quello che vuoi.`,
+    back: 'Questa torna più tardi.',
+    next: 'Prossima:',
+    done: (r, d) => `Giro finito: ${r} su ${d} giuste.`,
+    note: (t, x) => `Ora un po' di grammatica del capitolo: ${t}.\n\n${x}\n\nLa nota completa è in "Chapters" (tocca il nome del corso in alto).`,
+    quizNext: 'Ora senza spazi: scrivi ogni parola a partire dal suo significato.',
+    resume: ask => `Torniamo all'esercizio: ${ask}`,
+    stop: (r, d) => `Esercizio interrotto: ${r} su ${d} giuste.`,
+    yours: 'Tu',
+    course: 'Corso',
+  },
+  Portuguese: {
+    start: t => `Vamos praticar as palavras de ${dot(t)} Preencha a lacuna; eu verifico cada letra. Pergunte o que quiser pelo caminho.`,
+    back: 'Esta volta mais tarde.',
+    next: 'Próxima:',
+    done: (r, d) => `Rodada terminada: ${r} de ${d} certas.`,
+    note: (t, x) => `Agora um pouco de gramática do capítulo: ${t}.\n\n${x}\n\nA nota completa está em "Chapters" (toque no nome do curso no topo).`,
+    quizNext: 'Agora sem lacunas: escreva cada palavra a partir do seu significado.',
+    resume: ask => `De volta à prática: ${ask}`,
+    stop: (r, d) => `Prática interrompida: ${r} de ${d} certas.`,
+    yours: 'Você',
+    course: 'Curso',
+  },
+};
+
+export function practiceStrings(language: string | null | undefined): PracticeStrings {
+  return PRACTICE[courseLocale(language)];
+}
+
+/** "How do I say X?" answered from the course (src/howSay.ts). Forms, glosses and chapter titles are the pack's. */
+export type SayStrings = {
+  /** exact: the course's gloss matches; else the closest the course has */
+  head: (name: string, exact: boolean) => string;
+  chapters: (titles: string[]) => string;
+};
+
+const SAY: Record<CourseLocale, SayStrings> = {
+  English: {
+    head: (n, e) => (e ? `In ${n}, from the course:` : `The closest the ${n} course has:`),
+    chapters: ts => `${ts.length > 1 ? 'Chapters' : 'Chapter'}: ${ts.join('; ')}`,
+  },
+  Spanish: {
+    head: (n, e) => (e ? `En ${n}, según el curso:` : `Lo más parecido que tiene el curso de ${n}:`),
+    chapters: ts => `${ts.length > 1 ? 'Capítulos' : 'Capítulo'}: ${ts.join('; ')}`,
+  },
+  French: {
+    head: (n, e) => (e ? `En ${n}, d'après le cours :` : `Le plus proche dans le cours de ${n} :`),
+    chapters: ts => `${ts.length > 1 ? 'Chapitres' : 'Chapitre'} : ${ts.join('; ')}`,
+  },
+  Italian: {
+    head: (n, e) => (e ? `In ${n}, dal corso:` : `La cosa più vicina nel corso di ${n}:`),
+    chapters: ts => `${ts.length > 1 ? 'Capitoli' : 'Capitolo'}: ${ts.join('; ')}`,
+  },
+  Portuguese: {
+    head: (n, e) => (e ? `Em ${n}, segundo o curso:` : `O mais próximo no curso de ${n}:`),
+    chapters: ts => `${ts.length > 1 ? 'Capítulos' : 'Capítulo'}: ${ts.join('; ')}`,
+  },
+};
+
+export function sayStrings(language: string | null | undefined): SayStrings {
+  return SAY[courseLocale(language)];
 }

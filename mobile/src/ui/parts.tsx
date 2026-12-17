@@ -8,6 +8,7 @@ import {DEFAULT_MODEL} from '../models';
 import {credits, noteSections, units, unitNotes, unitVocab, type Db, type Unit} from '../pack';
 import {hasLessonPath, unitStatus, type Progress} from '../course';
 import type {ModelPhase} from '../tutor';
+import {REPLY_LANGUAGES} from '../settings';
 import {C, R} from './theme';
 import {RobotIcon, ROBOT_BG} from './icons';
 
@@ -57,6 +58,29 @@ export function Button({label, onPress, light, testID, disabled}: {
       onPress={onPress}>
       <Text style={[s.btnText, light && s.btnTextLight]}>{label}</Text>
     </Pressable>
+  );
+}
+
+/** The reply language, as a list of choices (Profile and the class screen show the same one). */
+export function ReplyPicker({language, onPick}: {language: string; onPick: (name: string) => void}) {
+  return (
+    <View style={s.group}>
+      {REPLY_LANGUAGES.map(([label, name], i) => {
+        const on = name === language;
+        return (
+          <Pressable
+            key={name}
+            testID={`reply-${name}`}
+            accessibilityRole="radio"
+            accessibilityState={{selected: on}}
+            style={({pressed}) => [s.option, i > 0 && s.optionLine, pressed && s.rowPressed]}
+            onPress={() => onPick(name)}>
+            <Text style={[s.optionText, on && s.optionOn]}>{label}</Text>
+            {on ? <Text style={s.check}>✓</Text> : null}
+          </Pressable>
+        );
+      })}
+    </View>
   );
 }
 
@@ -134,7 +158,7 @@ export function Credits({dbs, visible, onClose}: {dbs: Db[]; visible: boolean; o
         <ScrollView contentContainerStyle={s.page}>
           <Text style={s.screenTitle}>Credits</Text>
           <Text style={[s.body, s.gap]}>
-            This course is based on the open resources listed below, adapted by iBeto.
+            This course is based on the open resources listed below, adapted by Beto.
             Language packs are published under CC BY-SA 4.0.
           </Text>
           {rows.length === 0 && <Text style={[s.body, s.gap]}>No language pack installed.</Text>}
@@ -327,4 +351,12 @@ export const s = StyleSheet.create({
   btnText: {color: C.onAccent, fontWeight: '700', fontSize: 15},
   btnTextLight: {color: C.accent},
   pressed: {opacity: 0.6},
+  // grouped rows (Profile, the class screen)
+  group: {backgroundColor: C.surface, borderRadius: R.card, borderWidth: StyleSheet.hairlineWidth, borderColor: C.line},
+  option: {flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14},
+  optionLine: {borderTopWidth: StyleSheet.hairlineWidth, borderColor: C.line},
+  optionText: {fontSize: 16, color: C.ink},
+  optionOn: {color: C.accent, fontWeight: '700'},
+  check: {fontSize: 17, color: C.accent, fontWeight: '700'},
+  rowPressed: {backgroundColor: C.accentSoft},
 });

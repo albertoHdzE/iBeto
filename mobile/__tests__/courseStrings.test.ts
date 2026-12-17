@@ -23,11 +23,11 @@ const unit = {id: 'u7', title: TITLE, level: 'A1', course: 'C'} as unknown as Un
 test('English (and no language) is exactly what the app wrote before', () => {
   for (const lang of ['English', undefined]) {
     expect(lessonStarted(unit, lang).content).toBe(
-      `Lesson: ${TITLE}. Ask me anything about this chapter, or tap Quiz to practise its words.`);
-    expect(lessonLeft(unit, lang).content).toBe(`You left ${TITLE}. Open Lessons to pick a chapter.`);
+      `Lesson: ${TITLE}. First its words, then we practise them here. Ask me anything along the way.`);
+    expect(lessonLeft(unit, lang).content).toBe(`You left ${TITLE}. Tap the course name at the top to pick a chapter.`);
     expect(quizStop({queue: [], asked: null, right: 2, done: 5}, lang).content).toBe('Quiz over: 2 of 5 right.');
     expect(quizStart({all: () => []}, unit, 'course', lang).message.content).toBe(
-      `${TITLE} has no words to practise. Open Lessons for its grammar notes.`);
+      `${TITLE} has no words to practise. Its grammar notes are in Chapters (tap the course name at the top).`);
     expect(modelAbsentSays(null, null, lang)).toBe("The AI tutor is not ready, so I can't answer that yet " +
       '(see the status above). Meanwhile, get the language pack above for the course.');
   }
@@ -56,15 +56,17 @@ test('every reply language has its own wording; unknown, empty or missing langua
   }
 });
 
-test('course messages: the title is quoted unchanged, buttons keep their UI names', () => {
+test('course messages: the title is quoted unchanged, screen names keep their UI names, no removed button is named', () => {
   for (const [, name] of REPLY_LANGUAGES) {
     const s = courseStrings(name);
     for (const msg of [s.lessonStarted(TITLE), s.lessonLeft(TITLE), s.quizEmpty(TITLE), s.quizStart(TITLE, 'ASK')]) {
       expect(msg).toContain(TITLE);
     }
-    expect(s.lessonStarted(TITLE)).toContain('Quiz');
-    expect(s.lessonLeft(TITLE)).toContain('Lessons');
-    expect(s.quizEmpty(TITLE)).toContain('Lessons');
+    // the chat has no Quiz, Lessons or Path button any more (2026-12-17: the class screen holds them)
+    for (const msg of [s.lessonStarted(TITLE), s.lessonLeft(TITLE), s.quizEmpty(TITLE), s.absentCourse]) {
+      expect(msg).not.toMatch(/\b(Quiz|Lessons|Path)\b/u);
+    }
+    expect(s.quizEmpty(TITLE)).toContain('Chapters');
     expect(s.quizStart(TITLE, 'ASK')).toContain('ASK');
     expect(s.quizStop(3, 8)).toMatch(/\b3\b[^\d]*\b8\b/u);
     expect(s.modelAbsent('THEN')).toMatch(/THEN$/u);
