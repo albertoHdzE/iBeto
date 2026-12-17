@@ -21,9 +21,6 @@ export const REPLY_LANGUAGES: [string, string][] = [
 export type Settings = {language: string; unit: string | null; target: Target; progress: Progress; chapters: Record<string, string>};
 export const DEFAULT_SETTINGS: Settings = {language: 'English', unit: null, target: DEFAULT_COURSE, progress: {}, chapters: {}};
 
-const FILE = `${FS.DocumentDirectoryPath}/settings.json`;
-const PART = `${FILE}.part`;
-
 /** A stored settings object made safe: missing keys take the defaults, an unknown target is German. */
 export function normalizeSettings(raw: unknown): Settings {
   const s = (raw && typeof raw === 'object' ? raw : {}) as Partial<Settings>;
@@ -46,31 +43,43 @@ export function activeTarget(saved: Target | null | undefined, installed: Partia
   return saved && saved !== DEFAULT_COURSE && installed[saved] ? saved : DEFAULT_COURSE;
 }
 
-/** The saved settings. A save is written to settings.json.part and then moved into place, so the file is never
- * half-written; if the app stopped between removing the old file and the move, the complete .part is used. */
-export async function loadSettings(): Promise<Settings> {
-  for (const f of [FILE, PART]) {
-    try {
-      return normalizeSettings(JSON.parse(await FS.readFile(f, 'utf8')));
-    } catch {
-      // missing or unreadable: try the next, then the defaults (first run)
-    }
-  }
-  return DEFAULT_SETTINGS;
-}
-
-let pendingWrite = Promise.resolve();
-
-export function saveSettings(s: Settings): Promise<void> {
-  const contents = JSON.stringify(s);
-  pendingWrite = pendingWrite
-    .catch(() => {})
-    .then(async () => {
-      await FS.writeFile(PART, contents, 'utf8');
-      if (await FS.exists(FILE)) {
-        await FS.unlink(FILE);
+/** A small JSON file in the app's Documents (settings.json, cards.json). A save is written to <file>.part and then
+ * moved into place, so the file is never half-written; if the app stopped between removing the old file and the
+ * move, the complete .part is used. Saves are queued, so they land in order. The one owner of this write. */
+export function jsonStore<T>(name: string, normalize: (raw: unknown) => T, fallback: T) {
+  const file = `${FS.DocumentDirectoryPath}/${name}`;
+  const part = `${file}.part`;
+  let pending = Promise.resolve();
+  return {
+    async load(): Promise<T> {
+      for (const f of [file, part]) {
+        try {
+          return normalize(JSON.parse(await FS.readFile(f, 'utf8')));
+        } catch {
+          // missing or unreadable: try the next, then the fallback (first run)
+        }
       }
-      await FS.moveFile(PART, FILE);
-    });
-  return pendingWrite;
+      return fallback;
+    },
+    save(value: T): Promise<void> {
+      const contents = JSON.stringify(value);
+      pending = pending
+        .catch(() => {})
+        .then(async () => {
+          await FS.writeFile(part, contents, 'utf8');
+          if (await FS.exists(file)) {
+            await FS.unlink(file);
+          }
+          await FS.moveFile(part, file);
+        });
+      return pending;
+    },
+  };
 }
+
+const store = jsonStore('settings.json', normalizeSettings, DEFAULT_SETTINGS);
+
+/** The saved settings (defaults on first run). */
+export const loadSettings = (): Promise<Settings> => store.load();
+
+export const saveSettings = (s: Settings): Promise<void> => store.save(s);

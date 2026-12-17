@@ -167,4 +167,6 @@ from the packs):
 .venv/bin/python -m scripts.phone.ios_beta_ui --de DE_V2_PACK --fr mobile/assets/packs/fr.pack.sqlite --v1 DE_V1_PACK --shots DIR
 # Android: QA emulator
 .venv/bin/python -m scripts.phone.android_beta_ui --apk APK --de DE_V2_PACK --fr mobile/assets/packs/fr.pack.sqlite --shots DIR
+# Android: starter flashcards (clean install; French chapter words, review count on the chat row)
+.venv/bin/python -m scripts.phone.android_words_test --apk APK --shots DIR
 ```

@@ -1,11 +1,13 @@
 // Plays a recording shipped in the app bundle (folder reference "audio", from mobile/assets/audio), for the
-// course's listening and pronunciation steps. JS side: src/audio.ts.
+// course's listening and pronunciation steps; speak() says a flashcard word with the phone's own voice (the packs
+// have no per-word recordings). JS side: src/audio.ts.
 #import <AVFoundation/AVFoundation.h>
 #import <React/RCTBridgeModule.h>
 
 @interface IBetoAudio : NSObject <RCTBridgeModule, AVAudioPlayerDelegate>
 @property(nonatomic, strong) AVAudioPlayer *player;
 @property(nonatomic, copy) RCTPromiseResolveBlock pending;
+@property(nonatomic, strong) AVSpeechSynthesizer *speech;
 @end
 
 @implementation IBetoAudio
@@ -56,10 +58,35 @@ RCT_EXPORT_METHOD(play : (NSString *)file resolve : (RCTPromiseResolveBlock)reso
   self.pending = resolve;
 }
 
+// Says `text` in `lang` (BCP 47, e.g. "fr-FR") with the system voice; resolves NO when no voice for it is installed.
+RCT_EXPORT_METHOD(speak : (NSString *)text lang : (NSString *)lang resolve : (RCTPromiseResolveBlock)resolve reject : (RCTPromiseRejectBlock)reject)
+{
+  [self.player stop];
+  self.player = nil;
+  [self finish:NO];
+  AVSpeechSynthesisVoice *voice = [AVSpeechSynthesisVoice voiceWithLanguage:lang];
+  if (!voice) {
+    resolve(@NO);
+    return;
+  }
+  [[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryPlayback error:nil];
+  [[AVAudioSession sharedInstance] setActive:YES error:nil];
+  if (!self.speech) {
+    self.speech = [[AVSpeechSynthesizer alloc] init];
+  }
+  [self.speech stopSpeakingAtBoundary:AVSpeechBoundaryImmediate];
+  AVSpeechUtterance *u = [AVSpeechUtterance speechUtteranceWithString:text];
+  u.voice = voice;
+  u.rate = AVSpeechUtteranceDefaultSpeechRate * 0.85; // a little slower for a learner
+  [self.speech speakUtterance:u];
+  resolve(@YES);
+}
+
 RCT_EXPORT_METHOD(stop : (RCTPromiseResolveBlock)resolve reject : (RCTPromiseRejectBlock)reject)
 {
   [self.player stop];
   self.player = nil;
+  [self.speech stopSpeakingAtBoundary:AVSpeechBoundaryImmediate];
   [self finish:NO];
   resolve(nil);
 }

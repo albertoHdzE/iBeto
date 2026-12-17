@@ -147,6 +147,10 @@ export function Credits({dbs, visible, onClose}: {dbs: Db[]; visible: boolean; o
           <Text style={[s.sub, s.gap]}>
             Model: {MODEL.name}, licence {MODEL.license}. Weights: {MODEL.url}
           </Text>
+          <Text style={[s.sub, s.gap]}>
+            Flashcard scheduling: ts-fsrs (FSRS algorithm, open-spaced-repetition, MIT licence), with srs-kit
+            (BSD-3-Clause). Word audio: your phone's own voice.
+          </Text>
           <View style={s.gap}>
             <Button label="Close" onPress={onClose} />
           </View>

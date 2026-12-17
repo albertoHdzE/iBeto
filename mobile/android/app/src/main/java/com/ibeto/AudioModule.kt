@@ -1,9 +1,12 @@
 // Plays a recording shipped in the app's assets (audio/<file>, from mobile/assets/audio) for the course's
-// listening and pronunciation steps. JS side: src/audio.ts. iOS twin: ios/IBeto/IBetoAudio.m.
+// listening and pronunciation steps; speak() says a flashcard word with the phone's own voice (the packs have no
+// per-word recordings). JS side: src/audio.ts. iOS twin: ios/IBeto/IBetoAudio.m.
 package com.ibeto
 
 import android.media.AudioAttributes
 import android.media.MediaPlayer
+import android.speech.tts.TextToSpeech
+import java.util.Locale
 import com.facebook.react.ReactPackage
 import com.facebook.react.bridge.NativeModule
 import com.facebook.react.bridge.Promise
@@ -15,6 +18,9 @@ import com.facebook.react.uimanager.ViewManager
 class AudioModule(context: ReactApplicationContext) : ReactContextBaseJavaModule(context) {
   private var player: MediaPlayer? = null
   private var pending: Promise? = null
+  private var tts: TextToSpeech? = null
+  private var ttsReady = false
+  private var ttsWaiting: (() -> Unit)? = null
 
   override fun getName() = "IBetoAudio"
 
@@ -64,14 +70,53 @@ class AudioModule(context: ReactApplicationContext) : ReactContextBaseJavaModule
     }
   }
 
+  /** Says `text` in `lang` (BCP 47, e.g. "fr-FR") with the system voice; resolves false when there is no voice
+   * for that language (or no speech engine). The engine starts on first use. */
+  @ReactMethod
+  fun speak(text: String, lang: String, promise: Promise) {
+    finish(false)
+    val say = say@{
+      val t = tts
+      val locale = Locale.forLanguageTag(lang)
+      if (!ttsReady || t == null || t.isLanguageAvailable(locale) < TextToSpeech.LANG_AVAILABLE) {
+        promise.resolve(false)
+        return@say
+      }
+      t.language = locale
+      t.setSpeechRate(0.85f)
+      promise.resolve(t.speak(text, TextToSpeech.QUEUE_FLUSH, null, "word") == TextToSpeech.SUCCESS)
+    }
+    synchronized(this) {
+      if (tts == null) {
+        ttsWaiting = say
+        tts = TextToSpeech(reactApplicationContext) { status ->
+          val run = synchronized(this) {
+            ttsReady = status == TextToSpeech.SUCCESS
+            ttsWaiting.also { ttsWaiting = null }
+          }
+          run?.invoke()
+        }
+        return
+      }
+      if (!ttsReady && ttsWaiting != null) {
+        promise.resolve(false) // still starting with the first word
+        return
+      }
+    }
+    say()
+  }
+
   @ReactMethod
   fun stop(promise: Promise) {
     finish(false)
+    tts?.stop()
     promise.resolve(null)
   }
 
   override fun invalidate() {
     finish(false)
+    tts?.shutdown()
+    tts = null
     super.invalidate()
   }
 }

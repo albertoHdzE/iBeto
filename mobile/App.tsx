@@ -6,6 +6,7 @@
  */
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {
+  AppState,
   BackHandler,
   Dimensions,
   FlatList,
@@ -25,7 +26,7 @@ import {SafeAreaProvider, SafeAreaView, useSafeAreaInsets} from 'react-native-sa
 import type {LlamaContext} from 'llama.rn';
 
 import {DEFAULT_MODEL, DEFAULT_PACK} from './src/models';
-import {enabledChecks, factsStyle, retrieval, packCoverage, units, type Db, type Target, type Unit} from './src/pack';
+import {enabledChecks, factsStyle, retrieval, packCoverage, packLang, units, type Db, type Target, type Unit} from './src/pack';
 import {
   activeTarget,
   DEFAULT_SETTINGS,
@@ -61,6 +62,8 @@ import {
 import {pendingSelftest, runSelftest} from './src/selftest';
 import {hasLessonPath, markDone, migrateProgress, resolveAlias, unitStatus} from './src/course';
 import {LessonView} from './src/LessonView';
+import {WordsView} from './src/WordsView';
+import {dueCount, loadCards, saveCards, wordsLearned, type Card, type Cards} from './src/cards';
 import {course} from './src/courses';
 import {type ChatMessage, type ReplyStats} from './src/llm';
 import {TabBar, type Tab} from './src/ui/TabBar';
@@ -118,6 +121,11 @@ function Tutor() {
   const [quiz, setQuizState] = useState<Quiz | null>(null);
   // the chapter's lesson path (packs with one): open or not, and a step to open first
   const [lesson, setLesson] = useState<{focus: number | null} | null>(null);
+  // flashcards (src/cards.ts): the stored cards, the Words screen (for a chapter or reviews only), and the clock
+  // the due counts are read against (ticks each minute and when the app comes back)
+  const [cards, setCards] = useState<Cards>({});
+  const [words, setWords] = useState<{unit: string | null; thenLesson: boolean} | null>(null);
+  const [now, setNow] = useState(() => new Date());
   // Refs are read synchronously: a second tap before the re-render sees the first (double taps), and async work
   // that finishes after unmount does nothing.
   const mounted = useRef(true);
@@ -130,6 +138,7 @@ function Tutor() {
   const settingsRef = useRef<Settings>(DEFAULT_SETTINGS);
   const settingsLoaded = useRef(false);
   const settingsPatch = useRef<Partial<Settings>>({});
+  const cardsRef = useRef<Cards>({});
 
   useEffect(() => {
     mounted.current = true;
@@ -204,6 +213,28 @@ function Tutor() {
       }
     });
   }, []);
+  useEffect(() => {
+    loadCards().then(loaded => {
+      // a card answered before the file was read is kept over the stored one
+      cardsRef.current = {...loaded, ...cardsRef.current};
+      if (mounted.current) {
+        setCards(cardsRef.current);
+      }
+    });
+    const tick = setInterval(() => setNow(new Date()), 60_000);
+    const sub = AppState.addEventListener('change', st => st === 'active' && setNow(new Date()));
+    return () => {
+      clearInterval(tick);
+      sub.remove();
+    };
+  }, []);
+  const cardRated = (c: Card) => {
+    cardsRef.current = {...cardsRef.current, [c.key]: c};
+    setCards(cardsRef.current);
+    setNow(new Date());
+    saveCards(cardsRef.current).catch(() => {}); // the answer still counts this session
+  };
+  const dueOf = (t: Target) => (packs[t] ? dueCount(cards, packLang(packs[t]!) ?? '', now) : 0);
   const updateSettings = (patch: Partial<Settings>) => {
     const next = {...settingsRef.current, ...patch};
     settingsRef.current = next;
@@ -288,7 +319,10 @@ function Tutor() {
     setBrowse(null);
     setMessagesFor(t, m => [...m, lessonStarted(u, settingsRef.current.language, t)]);
     const db = packs[t];
-    if (db && hasLessonPath(db)) {
+    const path = !!db && hasLessonPath(db);
+    if (db && !wordsLearned(db, u.id, cardsRef.current)) {
+      setWords({unit: u.id, thenLesson: path}); // the chapter's words first; Close skips them (not locked)
+    } else if (path) {
       setLesson({focus: null});
     }
   };
@@ -577,6 +611,16 @@ function Tutor() {
             </View>
             {pack && (
               <Pressable
+                testID="open-words"
+                accessibilityRole="button"
+                accessibilityLabel={dueOf(target) ? `Words, ${dueOf(target)} to review` : 'Words'}
+                style={({pressed}) => [st.headBtn, pressed && ui.pressed]}
+                onPress={() => setWords({unit: unit?.id ?? null, thenLesson: false})}>
+                <Text style={st.headBtnText}>Words{dueOf(target) ? ` · ${dueOf(target)}` : ''}</Text>
+              </Pressable>
+            )}
+            {pack && (
+              <Pressable
                 testID="open-lessons"
                 accessibilityRole="button"
                 accessibilityLabel="Lessons"
@@ -700,6 +744,27 @@ function Tutor() {
             onClose={() => setBrowse(null)}
           />
         )}
+        {pack && words && (
+          <WordsView
+            key={`${target}-${words.unit}`}
+            db={pack}
+            unit={(words.unit && units(pack).find(u => u.id === words.unit)) || null}
+            cards={cards}
+            onRate={cardRated}
+            onLesson={
+              words.unit
+                ? () => {
+                    const then = words.thenLesson;
+                    setWords(null);
+                    if (then || withPath) {
+                      setLesson({focus: null});
+                    }
+                  }
+                : null
+            }
+            onClose={() => setWords(null)}
+          />
+        )}
         {pack && unit && lesson && withPath && (
           <LessonView
             key={unit.id}
@@ -770,6 +835,11 @@ function Tutor() {
                         {th ? <Text style={st.time}>{clock(th.at)}</Text> : null}
                       </View>
                       <Text style={st.chatRowLast} numberOfLines={2}>{preview}</Text>
+                      {dueOf(t) ? (
+                        <Text testID={`due-${t}`} style={st.due}>
+                          {dueOf(t)} {dueOf(t) === 1 ? 'word' : 'words'} to review
+                        </Text>
+                      ) : null}
                     </View>
                   </Pressable>
                 );
@@ -959,6 +1029,7 @@ const st = StyleSheet.create({
   chatRowBody: {flex: 1, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: C.line, paddingBottom: 12},
   chatRowTop: {flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8},
   chatRowName: {flex: 1, fontSize: 18, fontWeight: '700', color: C.ink},
+  due: {fontSize: 14, fontWeight: '700', color: C.accent, marginTop: 4},
   previewTag: {fontSize: 13, fontWeight: '500', color: C.accent},
   chatRowLast: {fontSize: 15, color: C.muted, marginTop: 3, lineHeight: 20},
   time: {fontSize: 13, color: C.muted},
