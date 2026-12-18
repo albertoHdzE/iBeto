@@ -1,5 +1,5 @@
 {
- "about": "Let's Learn English, Level 1 (VOA Learning English, public domain): pilot lessons 1-3. 'plan' is the range of PDF pages (index from 1) of the lesson in the Level 1 lesson plans; every quoted line must be found on one of them. 'key_words_page' is the page the key words are parsed from. The conversation is parsed from the lesson page (the recording's transcript) and compared with the plan's copy; 'plan_differs' lists the known differences, quoted from both. Instructions, prompts and the order of the steps are iBeto's.",
+ "about": "Let's Learn English, Level 1 (VOA Learning English, public domain): lessons 1-17. 'plan' is the range of PDF pages (index from 1) of the lesson in the Level 1 lesson plans; every quoted line must be found on one of them. 'key_words_page' is the page the key words are parsed from. The conversation is parsed from the lesson page (the recording's transcript) and compared with the plan's copy; 'plan_differs' lists the known differences, quoted from both. Instructions, prompts and the order of the steps are iBeto's. 'page_typos' lists typos on the lesson page ([as printed, corrected]; the plan prints some of them too), corrected in what the learner reads; 'reply_skip' lists the role's lines that are not replies (self-talk, scene changes, lines to the camera).",
  "lessons": [
   {
    "n": 1,
@@ -869,6 +869,630 @@
    "reply_skip": [
     "Hi, Ashley.",
     "Ashley! Ashley! Ashley! Over here! It’s Anna! It’s Anna! Hi!"
+   ]
+  },
+  {
+   "n": 11,
+   "title": "This Is My Neighborhood",
+   "level": "A1",
+   "plan": [
+    110,
+    119
+   ],
+   "key_words_page": 116,
+   "speakers": [
+    "Anna",
+    "Marsha",
+    "Marsh and Anna"
+   ],
+   "role": "Anna",
+   "conversation_end": "*salon",
+   "plan_differs": [
+    [
+     "Even hair salons, and ice cream!",
+     "salons*, and ice cream!"
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Describing neighborhoods",
+      "Asking for information"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Prepositions (across from, behind); cardinal numbers indicating quantity; Singular/Plural introduction",
+      "Speaking: Expressing gratitude; asking questions to check understanding",
+      "Pronunciation: Emphasis on words expressing feelings"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Ask questions",
+     "lines": [
+      "You can ask questions to help you learn in other school subjects. You can get a lot of practice in speaking if you ask questions whenever you can in English."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "More than one: the plural",
+     "lines": [
+      "Today, we will learn to use numbers to talk about more than one thing. We call this form the plural.",
+      "I have one pencil.",
+      "I have two pencils.",
+      "I need to return three books to the library."
+     ]
+    },
+    {
+     "heading": "Saying thank you",
+     "lines": [
+      "When someone helps us, we often say “Thank you.”",
+      "Anna: Thanks, Marsha. You know our neighborhood so well."
+     ]
+    },
+    {
+     "heading": "Showing feelings",
+     "lines": [
+      "When Anna talks about her neighborhood, she says the word, “love” louder and slower.",
+      "This shows the word is important to tell about how she feels.",
+      "Anna: I love my new neighborhood."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Places in the neighborhood",
+    "blanks": [
+     "near",
+     "far",
+     "across",
+     "behind",
+     "corner",
+     "stamps"
+    ]
+   },
+   "writing": {
+    "prompt": "Where do you do errands in your neighborhood? Write about three places you go in your neighborhood. Tell what you do at each place.",
+    "cues": [
+     "Where do you do errands in your neighborhood? Write about three places you go in your neighborhood. Tell what you do at each place."
+    ]
+   },
+   "reply_skip": [
+    "Thank you, thank you letters, for sending my words… my love … to my family and friends -",
+    "I love my new neighborhood! Everything is near our apartment! Even hair salons, and ice cream!"
+   ],
+   "page_typos": [
+    [
+     "Marsh and Anna",
+     "Marsha and Anna"
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Meet My Family",
+   "level": "A1",
+   "plan": [
+    120,
+    129
+   ],
+   "key_words_page": 126,
+   "speakers": [
+    "Anna",
+    "Marsha"
+   ],
+   "role": "Anna",
+   "conversation_end": "Anna's Family Tree",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Family members",
+      "Family relationships"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Auxiliary ‘do’ and the verb ‘make’",
+      "Pronunciation: Different ways to pronounce ‘aunt’",
+      "Speaking: Asking about a problem"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Find and apply patterns",
+     "lines": [
+      "when we are learning new things, it helps to look for patterns. Our brains like patterns and they help us remember things.",
+      "Three words end with the letters, -ther. Most words have a different male and female form. Cousin has only one form."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Asking about a problem",
+     "lines": [
+      "When we see a friend who is sad, we can ask, “What’s wrong?”",
+      "Marsha: What’s wrong?",
+      "Anna: I’m thinking about my family. I’m feeling homesick.",
+      "Marsha: You want to talk about it?"
+     ]
+    },
+    {
+     "heading": "Two ways to say “aunt”",
+     "lines": [
+      "In the United States, people pronounce the word “aunt” differently.",
+      "In the Northeast United States, and in some groups, people say the word “aunt” like “ahnt.”",
+      "Some people say it “ant” and some people say it, “ahnt.”"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Family and the verb make",
+    "blanks": [
+     "mother",
+     "father",
+     "sister",
+     "brother",
+     "cousins",
+     "make"
+    ]
+   },
+   "writing": {
+    "prompt": "Are you from a big family or a small family? Write about two people in your family. What do they do? What do they make?",
+    "cues": [
+     "Are you from a big family or a small family?",
+     "What do they do? What do they make?"
+    ]
+   },
+   "page_typos": [
+    [
+     "That-That';s",
+     "That-That's"
+    ]
+   ],
+   "reply_skip": [
+    "Washington, DC is my new home. But I like remembering my old home, too."
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Happy Birthday, William Shakespeare!",
+   "level": "A1",
+   "plan": [
+    130,
+    138
+   ],
+   "key_words_page": 136,
+   "speakers": [
+    "Anna",
+    "Rebecca"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [
+    [
+     "When I feel bored I always look for something unusual to do!",
+     "When I feel bored, I always look for something unusual to do!"
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Usual and unusual activities"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Frequency adverbs; cause and effect phrases",
+      "Pronunciation: Blended sounds",
+      "Speaking: Using frequency adverbs to talk about cause and effect"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Make an inference",
+     "lines": [
+      "When you use what you see or know to make a guess, we call it ‘making an inference.’",
+      "You do that when you see Anna is having a good time, and say, ‘She is happy.’"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "How often",
+     "lines": [
+      "never, rarely, sometimes, often, usually, and always",
+      "I always play games with friends.",
+      "I sometimes cook food."
+     ]
+    },
+    {
+     "heading": "Cause and effect",
+     "lines": [
+      "Anna: This is a drum band. I never listen to a drum band. But today, I am listening to a drum band because it’s Shakespeare’s birthday.",
+      "These sentences show a cause and effect.",
+      "The cause is William Shakespeare’s birthday party. The effects are listening to a drum band, sword fighting and not being bored."
+     ]
+    },
+    {
+     "heading": "Blended sounds",
+     "lines": [
+      "When one word ends with the same sound as the next word, English speakers often say the sound only one time.",
+      "But today, I am listening to a drum band."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Never, always, because",
+    "blanks": [
+     "never",
+     "always",
+     "because",
+     "today",
+     "usual",
+     "unusual"
+    ]
+   },
+   "writing": {
+    "prompt": "Write about three to five things you usually do on a weekend afternoon. Then write about two or more things that you sometimes or never do on weekends.",
+    "cues": [
+     "Write about three to five things you usually do on a weekend afternoon. Then write about two or more things that you sometimes or never do on weekends."
+    ]
+   },
+   "reply_skip": [
+    "This is a drum band. I never listen to a drum band. But today I am listening to a drum band because it’s Shakespeare’s birthday!"
+   ]
+  },
+  {
+   "n": 14,
+   "title": "How About This?",
+   "level": "A1",
+   "plan": [
+    139,
+    149
+   ],
+   "key_words_page": 146,
+   "speakers": [
+    "Anna",
+    "Genie"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Describing clothing colors and sizes",
+      "Making suggestions; giving compliments"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Position of adjectives before nouns; use of two phrasal verbs ‘put on’ and ‘take off’",
+      "Speaking: Making a suggestion",
+      "Pronunciation: Using color adjectives with nouns"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Personalize",
+     "lines": [
+      "Personalizing means thinking about your own life and using this as a way to learn.",
+      "What do you like? What do you not like?"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Color before clothing",
+     "lines": [
+      "In English, the color word comes before the clothing word.",
+      "Genie: Take off the green dress. Let’s try a green shirt and a skirt.",
+      "It’s a black hat.",
+      "They are black jeans."
+     ]
+    },
+    {
+     "heading": "Making a suggestion",
+     "lines": [
+      "There are different ways to offer something in English.",
+      "“How about…?” and “Let’s try…”",
+      "Anna: How about jeans and a t-shirt?"
+     ]
+    },
+    {
+     "heading": "Put on, take off",
+     "lines": [
+      "Please put on this jacket.",
+      "This jacket is too small.",
+      "Okay, take off that jacket. Let’s try this jacket."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Clothes, colors and sizes",
+    "blanks": [
+     "dress",
+     "small",
+     "large",
+     "green",
+     "take",
+     "put"
+    ]
+   },
+   "writing": {
+    "prompt": "What do you like to wear when you go to a special event, such as a birthday party, a wedding, a sports game or something else? What do your family members or friends wear?",
+    "cues": [
+     "What do you like to wear when you go to a special event, such as a birthday party, a wedding, a sports game or something else? What do your family members or friends wear?"
+    ]
+   },
+   "reply_skip": [
+    "Nothing.",
+    "There are many places in DC to go for a great evening out! And it’s nice to have a friend to help me look my best. Until next time! Bye!"
+   ]
+  },
+  {
+   "n": 15,
+   "title": "I Love People-Watching!",
+   "level": "A1",
+   "plan": [
+    150,
+    160
+   ],
+   "key_words_page": 158,
+   "speakers": [
+    "Anna",
+    "Ashley",
+    "Keyana",
+    "Caty"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Describing differences and similarities",
+      "Watching people"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Descriptive adjectives; tag questions",
+      "Pronunciation: Rising and falling intonation in tag questions",
+      "Speaking: Non-verbal expressions of happiness"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Find out",
+     "lines": [
+      "It’s good to learn how to find out more about English for yourself. The strategy Find Out means to ask for or find information to help you use and learn English."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Tag questions",
+     "lines": [
+      "English speakers sometimes add a short question to the end of a statement. These are called “tag” questions.",
+      "After positive statements, we use a negative tag:",
+      "Anna: Ashley, today the weather is beautiful, isn’t it?",
+      "After negative statements, we use a positive tag:",
+      "It’s not raining, is it?"
+     ]
+    },
+    {
+     "heading": "Voice up, voice down",
+     "lines": [
+      "One way is to make your voice go up. This happens when the speaker is asking a question and wants the other person to answer.",
+      "The other way to say a tag question is to keep the voice level or go down.",
+      "Ms. Weaver: It’s a beautiful day, isn’t it?"
+     ]
+    },
+    {
+     "heading": "Happy sounds",
+     "lines": [
+      "In English, speakers make sounds that express feelings or ideas.",
+      "Ashley: Yes, it is. Ahh."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Describing people",
+    "blanks": [
+     "tall",
+     "short",
+     "brown",
+     "curly",
+     "straight",
+     "hair"
+    ]
+   },
+   "writing": {
+    "prompt": "What does your classmate (or a friend) look like? Write a few sentences. Use three or four descriptive words.",
+    "cues": [
+     "What does your classmate look like?",
+     "Be sure to use three or four descriptive words.",
+     "blue, brown, curly, dark, light, glasses, hair, long, short, skin, straight, and tall"
+    ]
+   }
+  },
+  {
+   "n": 16,
+   "title": "Where Are You From?",
+   "level": "A1",
+   "plan": [
+    161,
+    173
+   ],
+   "key_words_page": 169,
+   "speakers": [
+    "Anna",
+    "Sabrina",
+    "Louis",
+    "Mehrnoush"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Countries and nationalities",
+      "Tourism activities"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Nationality and language names used as nouns and adjectives",
+      "Pronunciation: Saying ‘a couple of’ quickly",
+      "Speaking: Talking about countries, languages and nationalities"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Monitor",
+     "lines": [
+      "often Anna asks a second question.",
+      "She has to listen to the answer to her first question before she asks the next question."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Where are you from?",
+     "lines": [
+      "There are two ways to answer the question, “Where are you from?”",
+      "Anna: What is your name and where are you from?",
+      "Mehrnoush: My name is Mehrnoush. I’m from Iran. I’m Iranian."
+     ]
+    },
+    {
+     "heading": "A couple of",
+     "lines": [
+      "When English speakers use the words “a couple of” to talk about two things, they often say “of” quickly. It sounds like “a couple-a.”",
+      "Can I have a couple-a coffees?",
+      "There are a couple of books on the table."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Countries and languages",
+    "blanks": [
+     "from",
+     "speak",
+     "Bangladeshi",
+     "Chinese",
+     "Iranian",
+     "tourist"
+    ]
+   },
+   "writing": {
+    "prompt": "Where are you from? What languages do you speak? What do you like to do when you travel? (Or: Where do you want to travel to? What do you want to do there?)",
+    "cues": [
+     "Where are you from?",
+     "What languages do you speak?",
+     "What do you like to do when you travel?",
+     "Where do you want to travel to?"
+    ]
+   },
+   "page_typos": [
+    [
+     "memorial s.",
+     "memorials."
+    ]
+   ],
+   "reply_skip": [
+    "There you have it. Tourists from all over the world come to Washington, D.C. They all like doing and seeing different things in the city. This is Anna Matteo reporting for The News. Until next time!"
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Are You Free on Friday?",
+   "level": "A1",
+   "plan": [
+    174,
+    183
+   ],
+   "key_words_page": 181,
+   "speakers": [
+    "Anna",
+    "Marsha"
+   ],
+   "role": "Anna",
+   "conversation_end": "* Connect Four",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Talking about schedules and leisure time activities"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Simple Future tense with ‘will’ and ‘going to’",
+      "Pronunciation: Shortened forms of future verbs and invitations",
+      "Speaking: Future verb forms"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Evaluate",
+     "lines": [
+      "Taking time to stop and think can help you learn English.",
+      "How well did you do in the activity? What can you do better the next time?"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Will and going to",
+     "lines": [
+      "To form the simple future, use “will” and then the simple form of the verb.",
+      "Anna: This Wednesday night, I will be busy.",
+      "Use “be going to” when you already have a plan to do something.",
+      "Marsha: I’m going to jog in the park with my friend."
+     ]
+    },
+    {
+     "heading": "Gonna, wanna, we’ll",
+     "lines": [
+      "In casual conversation, most Americans will change “going to” to “gonna.”",
+      "When English speakers say, “we will,” they often shorten it to “we’ll.”",
+      "Many Americans also change “want to” to “wanna.”",
+      "Note that standard English only uses “wanna” with these words: I, you, we and they."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Plans for the week",
+    "blanks": [
+     "busy",
+     "going",
+     "will",
+     "night",
+     "never",
+     "always"
+    ]
+   },
+   "writing": {
+    "prompt": "What are three things you plan to do this week? Use “be going to”.",
+    "cues": [
+     "What are three things you plan to do this week?",
+     "I am going to call my parents on Friday."
+    ]
+   },
+   "reply_skip": [
+    "Most days of the week, people are really busy. But it’s important to find time to be with your friends!"
    ]
   }
  ]

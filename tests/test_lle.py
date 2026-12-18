@@ -12,6 +12,7 @@ from ibeto.packs.lets_learn_english import (
     LESSON_PAGES,
     conversation,
     curated,
+    fix_typos,
     gap,
     key_words,
     sentences,
@@ -28,6 +29,17 @@ def test_sentences_keep_an_ellipsis_inside_the_sentence():
         "Well, Anna ... Welcome to ... 1400 Irving Street!", "My new apartment!"]
     assert sentences("Hi. Are you Anna? Yes!") == ["Hi.", "Are you Anna?", "Yes!"]
     assert sentences("Right. Thanks ... Ms. Weaver") == ["Right.", "Thanks ... Ms. Weaver"]  # a title is not an end
+    assert sentences("In Washington, D.C. seeing a politician is usual. Seeing the Queen is not!") == [
+        "In Washington, D.C. seeing a politician is usual.", "Seeing the Queen is not!"]  # nor an abbreviation
+
+
+def test_page_typos_are_corrected_and_must_be_used():
+    turns = [("Marsha", "That-That';s very different."), ("Anna", "Hi!")]
+    assert fix_typos(turns, [["That';s", "That’s"]], 12) == [("Marsha", "That-That’s very different."), ("Anna", "Hi!")]
+    with pytest.raises(ValueError, match="page_typos not on the page"):
+        fix_typos(turns, [["memorial s", "memorials"]], 16)
+    assert fix_typos([("Marsh and Anna", "Ice cream!!")], [["Marsh and", "Marsha and"]], 11) == [
+        ("Marsha and Anna", "Ice cream!!")]
 
 
 def test_gap_blanks_whole_words_only_and_keeps_the_written_case():
@@ -60,6 +72,29 @@ def test_key_words_take_the_plans_irregular_entries():
                                ("yesterday", "n", "the day before today")]
 
 
+
+def test_key_words_take_entries_without_a_part_of_speech_and_odd_words():
+    # lessons 12, 15, 17: no part of speech, no space after the dash, a hyphen or a long form in the word,
+    # "trademark" and "modal verb", a definition running on over a capitalized line
+    page = ("Key Words\nalways - adv. at all times\nboard games - a game (such as chess) that is played by moving\n"
+            "pieces on a special board\nphoto (photograph) - n. a picture made by a camera\nsheep -n. an animal\n"
+            "people-watch - v. to spend time idly observing people\nhave a seat - a polite invitation to sit down.\n"
+            "Scrabble - trademark. a board game\nU.S. Capitol – n. the building\nStar Wars - n. a film series about Anakin\nSkywalker\nweek - n. seven days - in the U.S., a week starts on\nSunday and ends on Saturday, while in the U.K.\n"
+            "it starts on Monday\nwill - modal verb. used to say that something is expected\n"
+            "Days of the Week:\nIn the U.S., the week starts on Sunday")
+    assert key_words(page) == [("always", "adv", "at all times"),
+                               ("board games", "", "a game (such as chess) that is played by moving pieces on a special board"),
+                               ("photo (photograph)", "n", "a picture made by a camera"), ("sheep", "n", "an animal"),
+                               ("people-watch", "v", "to spend time idly observing people"),
+                               ("have a seat", "", "a polite invitation to sit down."),
+                               ("Scrabble", "trademark", "a board game"),
+                               ("U.S. Capitol", "n", "the building"),
+                               ("Star Wars", "n", "a film series about Anakin Skywalker"),
+                               ("week", "n", "seven days - in the U.S., a week starts on Sunday and ends on Saturday, "
+                                         "while in the U.K. it starts on Monday"),
+                               ("will", "modal verb", "used to say that something is expected")]
+
+
 def test_quote_on_a_pdf_page_ignores_line_end_hyphens_only_when_needed():
     page = squashed("In this case, “oh” means that Anna is sur-\nprised by something. Co-Workers: Surprise!")
     assert quote_on("In this case, \"oh\" means that Anna is surprised by something.", page)
@@ -84,7 +119,7 @@ def test_curated_lessons_are_the_pinned_ones_and_name_their_pages():
         first, last = x["plan"]
         assert first <= x["key_words_page"] <= last
         assert x["role"] in x["speakers"]
-        assert all(len(d) == 2 and d[0] != d[1] for d in x["plan_differs"])
+        assert all(len(d) == 2 and d[0] != d[1] for d in x["plan_differs"] + x.get("page_typos", []))
     assert json.loads(CURATED.read_text(encoding="utf-8"))["about"]
 
 

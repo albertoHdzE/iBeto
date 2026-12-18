@@ -1,4 +1,4 @@
-"""Let's Learn English, Level 1 (VOA Learning English, Voice of America): the English course, lessons 1-10 so far.
+"""Let's Learn English, Level 1 (VOA Learning English, Voice of America): the English course, lessons 1-17 so far.
 
 Licence: public domain. The publisher's reuse page (TERMS_URL) says: "Learning English texts, MP3s, photos and videos
 are in the public domain. You are allowed to reprint them for educational and commercial purposes, with credit to
@@ -60,6 +60,13 @@ LESSON_PAGES = {
     8: f"{VOA}/a/lets-learn-english-lesson-8-are-you-busy/3253185.html",
     9: f"{VOA}/a/lets-learn-english-lesson-9-is-it-cold/3261789.html",
     10: f"{VOA}/a/lets-learn-english-lesson-10/3285228.html",
+    11: f"{VOA}/a/lets-learn-english-lesson-11-this-is-my-neighborhood/3293986.html",
+    12: f"{VOA}/a/lets-learn-english-lesson-12-meet-my-family/3301733.html",
+    13: f"{VOA}/a/lets-learn-english-lesson-13-happy-birthday-william-shakespeare/3312239.html",
+    14: f"{VOA}/a/lets-learn-english-lesson-14-how-about-this/3323771.html",
+    15: f"{VOA}/a/lets-learn-english-lesson-15-i-love-people-watching/3343720.html",
+    16: f"{VOA}/a/lets-learn-english-lesson-16-where-are-you-from/3355849.html",
+    17: f"{VOA}/a/are-you-free-on-friday-lets-learn-english/3355785.html",
 }
 _MP3 = re.compile(r'https://voa-audio[^"\'\s]*\.voanews\.eu/[^"\'\s]+\.mp3')
 
@@ -113,7 +120,7 @@ def visible_text(page: str) -> str:
 
 SOURCE = ("lle", "Let's Learn English, Level 1 (VOA Learning English): lesson plans, lesson pages and recordings",
           "VOA Learning English · Voice of America", "Public domain (credit: learningenglish.voanews.com)", HUB_URL,
-          "Lessons 1-10. Quoted from the Level 1 lesson plans: each lesson's topics, goals, learning strategy, "
+          "Lessons 1-17. Quoted from the Level 1 lesson plans: each lesson's topics, goals, learning strategy, "
           "teaching notes, key words with their definitions, the contraction exercise of lesson 3 with its answers, and "
           "the writing tasks; the conversations as the lesson pages transcribe them, with their recordings. Adapted by "
           "iBeto for self-study on the phone: the instructions, the order of the steps, and exercises built from the "
@@ -132,9 +139,21 @@ def unit_id(n: int) -> str:
 
 
 def sentences(text: str) -> list[str]:
-    """Sentences, split after . ! ? but not after an ellipsis ("Welcome to ... 1400 Irving Street!" is one) or a
-    title ("Ms. Weaver")."""
-    return [x for x in re.split(r"(?<=[.!?])(?<!\.\.\.)(?<!\bMs\.)(?<!\bMr\.)(?<!\bMrs\.)(?<!\bDr\.)\s+", text.strip()) if x]
+    """Sentences, split after . ! ? but not after an ellipsis ("Welcome to ... 1400 Irving Street!" is one), a
+    title ("Ms. Weaver") or before a lower-case word ("In Washington, D.C. seeing a politician ...")."""
+    return [x for x in re.split(r"(?<=[.!?])(?<!\.\.\.)(?<!\bMs\.)(?<!\bMr\.)(?<!\bMrs\.)(?<!\bDr\.)\s+(?![a-z])",
+                                text.strip()) if x]
+
+
+def fix_typos(turns: list[tuple[str, str]], typos: list[list[str]], n: int) -> list[tuple[str, str]]:
+    """The turns with the curated typo corrections ([as printed, corrected]) applied to the speakers and the text
+    after the text was checked against the plan (the plan prints some of them too, "That-That’;s"); each correction
+    must be used."""
+    for printed, fixed in typos:
+        if not any(printed in sp or printed in text for sp, text in turns):
+            raise ValueError(f"lesson {n}: page_typos not on the page: {printed!r}")
+        turns = [(sp.replace(printed, fixed), text.replace(printed, fixed)) for sp, text in turns]
+    return turns
 
 
 def conversation(page: str, speakers: list[str], end: str) -> list[tuple[str, str]]:
@@ -152,19 +171,25 @@ def conversation(page: str, speakers: list[str], end: str) -> list[tuple[str, st
             for i in range(1, len(parts), 2)]
 
 
-# "word - pos. definition"; the plans sometimes drop the stop ("mailroom – n a room") or capitalize the word
-# ("Metro - n.", "Fahrenheit - adj.")
-_KEY = re.compile(r"^([A-Za-z][A-Za-z' ]*?) [-–] (n|v|adj|adv|interjection|prep|pron|conj|phrasal verb)(?:\.\s*|\s+)(.*)$")
+# "word - pos. definition"; the plans sometimes drop the stop ("mailroom – n a room") or the space ("sheep -n."),
+# capitalize the word ("Metro - n.", "Scrabble - trademark.") or write it with a hyphen or a long form
+# ("people-watch - v.", "photo (photograph) - n.", "U.S. Capitol – n.")
+_KEY = re.compile(r"^([A-Za-z][A-Za-z'’ ().-]*?) [-–] ?(n|v|adj|adv|interjection|prep|pron|conj|phrasal verb|modal verb|"
+                  r"trademark)(?:\.\s*|\s+)(.*)$")
+# ... or give no part of speech: "board games - a game", "have a seat - a polite invitation" (at most three words)
+_BARE = re.compile(r"^([a-z][a-z'’-]*(?: [a-z][a-z'’-]*){0,2}) [-–] (\S.*)$")
 
 
 def key_words(page_text: str) -> list[tuple[str, str, str]]:
     """(word, part of speech, definition) from a plan page's Key Words section (pdftotext -raw): an entry starts
-    with "word - pos." and runs on over the following lines (a word broken with a hyphen is joined: "mea- surement").
-    A capitalized line that is not an entry is a heading after the list ("Times of Day") and ends it."""
+    with "word - pos." (or "word - " and no part of speech, given as "") and runs on over the following lines (a word
+    broken with a hyphen is joined: "mea- surement"). A capitalized line that is not an entry is a heading after the
+    list ("Times of Day", "Days of the Week:") and ends it; a long one ("... considered to start on\nSunday and end on
+    Saturday, while ...") or one before an entry ("... of Anakin\nSkywalker\nstart - v.") runs on."""
     out: list[list[str]] = []
     on = False
-    for line in page_text.split("\n"):
-        line = line.strip()
+    lines = [x.strip() for x in page_text.split("\n")]
+    for i, line in enumerate(lines):
         if line == "Key Words":
             on = True
             continue
@@ -175,7 +200,10 @@ def key_words(page_text: str) -> list[tuple[str, str, str]]:
             continue
         if m := _KEY.match(line):
             out.append([m.group(1), m.group(2), m.group(3)])
-        elif line[0].isupper():
+        elif m := _BARE.match(line):
+            out.append([m.group(1), "", m.group(2)])
+        elif line[0].isupper() and len(line.split()) <= 4 and not (
+                i + 1 < len(lines) and (_KEY.match(lines[i + 1]) or _BARE.match(lines[i + 1]))):
             on = False
         elif out:
             d = out[-1][2]
@@ -246,7 +274,7 @@ class Course(LessonPath):
                 self.found(lesson, sent)
         if unused:
             raise ValueError(f"lesson {lesson['n']}: plan_differs not on the page: {sorted(unused)}")
-        return turns
+        return fix_typos(turns, lesson.get("page_typos", []), lesson["n"])
 
     def build(self) -> None:
         if PD_STATEMENT not in visible_text(read_page(self.raw / TERMS)):
@@ -294,7 +322,7 @@ class Course(LessonPath):
                   [("Conversation", "\n".join(f"{sp}: {t}" for sp, t in turns))])
 
         # 3. key words: the word for its definition
-        items = [{"prompt": f"({pos}) {d}", "answers": [w], "reference": w} for w, pos, d in words]
+        items = [{"prompt": f"({pos}) {d}" if pos else d, "answers": [w], "reference": w} for w, pos, d in words]
         self.activity(f"lle-l{n:02}-words", unit, "vocabulary", "Key words",
                       "Type the key word for each definition. (Definitions: VOA.)", "exact", items,
                       f"{PLANS_URL}#page={lesson['key_words_page']}")
