@@ -13,6 +13,8 @@ import sqlite3
 import subprocess
 from pathlib import Path
 
+from ibeto.packs.inputs import sha256
+
 
 def squash(s: str) -> str:
     """Text as compared with a PDF page: apostrophe, quote and ellipsis styles unified, whitespace dropped,
@@ -26,6 +28,14 @@ def pdf_page(pdf: Path, page: int) -> str:
     """The text of one PDF page (page index, from 1), as pdftotext -raw reads it."""
     return subprocess.run(["pdftotext", "-f", str(page), "-l", str(page), "-raw", str(pdf), "-"],
                           capture_output=True, text=True, check=True).stdout
+
+
+def encode_audio(src: Path, dest: Path) -> None:
+    """32 kbit/s mono AAC (speech), deterministic for a given ffmpeg build (bitexact, no metadata)."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vn", "-map_metadata", "-1", "-ac", "1", "-ar", "22050",
+                    "-c:a", "aac", "-b:a", "32k", "-fflags", "+bitexact", "-flags:a", "+bitexact",
+                    "-movflags", "+faststart", str(dest)], check=True)
 
 
 class LessonPath:
@@ -60,6 +70,17 @@ class LessonPath:
                 json.dumps(it["choices"], ensure_ascii=False) if it.get("choices") else None,
                 it.get("reference"), it.get("cues"), it.get("audio")))
         self.step(unit, kind, activity=aid)
+        return aid
+
+    def recording(self, aid: str, src: Path, audio_dir: Path, file: str, url: str, source: str | None = None) -> str:
+        """A publisher's recording `src`, encoded to `audio_dir/file` (shipped next to the pack), as an `audio`
+        row; once per id."""
+        if self.con.execute("SELECT 1 FROM audio WHERE id = ?", (aid,)).fetchone():
+            return aid
+        out = audio_dir / file
+        encode_audio(src, out)
+        self.con.execute("INSERT INTO audio VALUES (?,?,?,?,?,?)",
+                         (aid, file, out.stat().st_size, sha256(out), url, source or self.source))
         return aid
 
     def note(self, nid: str, unit: str, title: str, url: str, source: str, sections: list[tuple[str, str]]) -> None:

@@ -13,11 +13,12 @@ romaji chart (kana_romaji below), before the pack is written. Photographs and il
 
 from __future__ import annotations
 
-import hashlib
 import json
 import sqlite3
 from pathlib import Path
 
+from ibeto.packs import inputs
+from ibeto.packs.inputs import sha256
 from ibeto.packs.lesson_path import LessonPath, pdf_page, squash
 
 DATA = Path(__file__).with_name("data")
@@ -88,15 +89,8 @@ def romaji_forms(romaji: str) -> list[str]:
     return [romaji] if macron == romaji else [romaji, macron]
 
 
-def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
 def verify(raw: Path) -> None:
-    pinned = json.loads(INPUTS.read_text(encoding="utf-8"))["files"]
-    bad = [n for n, p in pinned.items() if not (raw / n).exists() or sha256(raw / n) != p["sha256"]]
-    if bad:
-        raise SystemExit(f"JPN101 inputs missing or changed since pinned: {bad}. Review before re-pinning.")
+    inputs.verify(raw, INPUTS, PDFS.values(), "JPN101: ")
 
 
 class Starter(LessonPath):

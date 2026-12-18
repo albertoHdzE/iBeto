@@ -24,7 +24,9 @@ Register the source **before** importing anything from it.
 
 - Put the raw downloads outside the repo, in `~/ibeto-data/raw/<source>/`.
 - Pin every input in `ibeto/packs/data/<source>_inputs.json` with its URL, `sha256` and `bytes`. Example:
-  `jpn101_inputs.json`. A rebuild must refuse inputs that differ from the pins; see `jpn101.verify`.
+  `jpn101_inputs.json`. Use `ibeto/packs/inputs.py` (`fetch`, `write_pins`, `verify`, `sha256`); do not write
+  your own. A rebuild must refuse inputs that differ from the pins, and `verify` with the list of inputs the
+  build reads also refuses unpinned or stale ones.
 - If the publisher refuses scripted downloads, the user downloads the file and you pin what they gave you. Do not
   retry a download that was refused.
 
@@ -47,6 +49,8 @@ Create `ibeto/packs/<source>.py`; the model to copy is `ibeto/packs/jpn101.py`.
   self-assessed items with neither a reference nor cues.
 - **Accepted forms are explicit.** Every form the app accepts is listed in the item's `answers`, for example both
   `tookyoo` and `tōkyō`. Never rely on the checker being lenient.
+- **Recordings:** `LessonPath.recording()` encodes a publisher's recording (`encode_audio`) and writes its
+  `audio` row. See `francais_interactif.Course.audio`.
 - **Labels and meta:**
   - a preview course says `(preview)` in its unit title and sets `meta.preview = 1`;
   - set `meta.source_sha256` to the SHA-256 of the inputs file; see `add_japanese_starter`.
@@ -61,8 +65,8 @@ Then add `tests/test_<source>.py`; the model to copy is `tests/test_jpn101.py`. 
 
 - `ibeto/packs/build.py`:
   - add a `LANGS["xx"]` entry (name, endonym, articles);
-  - add a `build_<language>(raw, out, built)` function. Copy `build_japanese`: it stages the pack and renames it
-    only when complete.
+  - add a `build_<language>(raw, out, built)` function that calls `build_course(lang, out, add, built)`; it
+    stages the pack and renames it only when complete. See `build_japanese`.
   - add a CLI branch with its `--<source>` flag.
 - `ibeto/packs/bundled.py`:
   - add a `BUILDERS["xx"]` entry: the inputs file, the default raw dir, and the builder;

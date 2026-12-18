@@ -23,15 +23,12 @@ from pathlib import Path
 
 from ibeto.packs import francais_interactif, jpn101
 from ibeto.packs.build import build_french, build_japanese
+from ibeto.packs.inputs import sha256
 
 MOBILE = Path(__file__).resolve().parents[2] / "mobile"
 RECIPE = MOBILE / "assets/packs.json"
 SHIPPED = MOBILE / "assets/packs"
 AUDIO = MOBILE / "assets/audio"
-
-
-def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def recipe() -> dict:

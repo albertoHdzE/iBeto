@@ -6,18 +6,15 @@ A run file maps a model id (or a variant name) to {"traps": {qid: {"answers": [.
 
 from __future__ import annotations
 
-import hashlib
 import json
 from pathlib import Path
+
+from ibeto.packs.inputs import sha256  # noqa: F401  (re-exported: scripts import it from here)
 
 REPO = Path(__file__).resolve().parents[2]
 DATA = REPO / "docs" / "research" / "data"
 EVAL_DATA = REPO / "llm-evaluation" / "data"
 FT_DATA = REPO / "llm-finetuning" / "data"
-
-
-def sha256(path: Path) -> str:
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def load(path: Path) -> dict:

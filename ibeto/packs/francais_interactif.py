@@ -29,7 +29,6 @@ internet activities are not pinned: their worksheets carry third-party lyrics or
 from __future__ import annotations
 
 import argparse
-import hashlib
 import html
 import json
 import re
@@ -40,6 +39,8 @@ import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
 
+from ibeto.packs import inputs
+from ibeto.packs.inputs import sha256
 from ibeto.packs.lesson_path import LessonPath
 from ibeto.packs.lesson_path import pdf_page as textbook_page
 from ibeto.packs.lesson_path import squash as _squash
@@ -91,10 +92,6 @@ SOURCES = {
 
 def unit_id(chapter: int) -> str:
     return f"fi-c{chapter:02}"
-
-
-def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def read_html(path: Path) -> str:
@@ -215,17 +212,8 @@ def _urls(raw: Path, review: bool) -> dict[str, str]:
 
 def fetch(raw: Path, review: bool = False) -> int:
     """Download missing inputs (pages first, then what they link to). Returns the number downloaded."""
-    n = 0
-    for _ in range(2):  # second pass: grammar pages and recordings named by the pages
-        for rel, url in _urls(raw, review).items():
-            p = raw / rel
-            if p.exists():
-                continue
-            p.parent.mkdir(parents=True, exist_ok=True)
-            with urllib.request.urlopen(url, timeout=120) as r:
-                p.write_bytes(r.read())
-            n += 1
-    return n
+    # second pass: grammar pages and recordings named by the pages
+    return sum(inputs.fetch(raw, _urls(raw, review)) for _ in range(2))
 
 
 def pins(review: bool = False) -> dict:
@@ -234,24 +222,13 @@ def pins(review: bool = False) -> dict:
 
 def verify(raw: Path, review: bool = False) -> None:
     """Every pinned input present with its SHA-256, and no input the pages link to left unpinned."""
-    pinned = pins(review)["files"]
-    wanted = _urls(raw, review)
-    if set(wanted) != set(pinned):
-        raise SystemExit(f"Inputs differ from the pins: missing pins {sorted(set(wanted) - set(pinned))[:5]}, "
-                         f"stale pins {sorted(set(pinned) - set(wanted))[:5]}")
-    bad = [rel for rel, p in pinned.items() if not (raw / rel).exists() or sha256(raw / rel) != p["sha256"]]
-    if bad:
-        raise SystemExit(f"{len(bad)} inputs missing or changed since pinned, e.g. {bad[:5]}. "
-                         "Review the change before re-pinning.")
+    inputs.verify(raw, REVIEW_INPUTS if review else INPUTS, _urls(raw, review))
 
 
 def write_pins(raw: Path, review: bool = False) -> None:
-    files = {rel: {"url": url, "sha256": sha256(raw / rel), "bytes": (raw / rel).stat().st_size}
-             for rel, url in _urls(raw, review).items()}
     source = "Français interactif (COERLL): review inputs, not read by the build" if review else \
         "Français interactif / Tex's French Grammar (COERLL)"
-    (REVIEW_INPUTS if review else INPUTS).write_text(json.dumps({"source": source, "files": files},
-                                                                ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    inputs.write_pins(raw, _urls(raw, review), REVIEW_INPUTS if review else INPUTS, source)
 
 
 # --- parsers -----------------------------------------------------------------------------------------------
@@ -810,14 +787,6 @@ def placed_tests(n: int, by_point: dict[str, dict]) -> dict[str, dict]:
     return out
 
 
-def encode_audio(src: Path, dest: Path) -> None:
-    """32 kbit/s mono AAC (speech), deterministic for a given ffmpeg build (bitexact, no metadata)."""
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vn", "-map_metadata", "-1", "-ac", "1", "-ar", "22050",
-                    "-c:a", "aac", "-b:a", "32k", "-fflags", "+bitexact", "-flags:a", "+bitexact",
-                    "-movflags", "+faststart", str(dest)], check=True)
-
-
 class Course(LessonPath):
     """Writes the French course into an open pack (schema.sql), chapter by chapter."""
 
@@ -836,15 +805,8 @@ class Course(LessonPath):
     def audio(self, url: str) -> str:
         rel = url.split("/fi/aud/", 1)[1]
         kind, name = rel.split("/", 1)
-        aid = f"fi-{kind[0]}-{name[:-4]}"
-        if self.con.execute("SELECT 1 FROM audio WHERE id = ?", (aid,)).fetchone():
-            return aid
-        file = f"fr/{kind[0]}{name[:-4]}.m4a"
-        out = self.audio_dir / file
-        encode_audio(self.raw / "aud" / rel, out)
-        self.con.execute("INSERT INTO audio VALUES (?,?,?,?,?,?)",
-                         (aid, file, out.stat().st_size, sha256(out), url.replace(":443", ""), "fi-site"))
-        return aid
+        return self.recording(f"fi-{kind[0]}-{name[:-4]}", self.raw / "aud" / rel, self.audio_dir, f"fr/{kind[0]}{name[:-4]}.m4a",
+                              url.replace(":443", ""), "fi-site")
 
     @staticmethod
     def tv_source(test: dict) -> str:

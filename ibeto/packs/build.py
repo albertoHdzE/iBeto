@@ -127,42 +127,35 @@ def add_dictionary(con: sqlite3.Connection, lines, lang: str) -> int:
     return n
 
 
-def build_french(raw: Path, out: Path, audio_dir: Path, built: str | None = None) -> dict:
-    """The French course pack from the pinned Français interactif inputs in `raw`, written to `out` only once
-    complete (no half-built file under the final name); its recordings are encoded into `audio_dir`."""
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=out.parent) as scratch:
-        staged = Path(scratch) / "fr.pack.sqlite"
-        con = create(staged, "fr", built)
-        con.execute("UPDATE meta SET value = '2' WHERE key = 'format'")
-        try:
-            with con:
-                counts = add_french_course(con, raw, audio_dir)
-                add_step_legacy(con, "fr")
-            con.execute("VACUUM")
-        finally:
-            con.close()
-        staged.replace(out)
-    return counts
-
-
-def build_japanese(raw: Path, out: Path, built: str | None = None) -> dict:
-    """The Japanese starter pack (JPN101 preview) from the pinned PDFs in `raw`, written to `out` only once
-    complete."""
+def build_course(lang: str, out: Path, add, built: str | None = None) -> dict:
+    """A course pack (format 2): `add(con)` writes the course into a new pack for `lang` and returns its counts;
+    the pack is staged and renamed to `out` only once complete (no half-built file under the final name). The
+    single owner of the staged build for every bundled course."""
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as scratch:
         staged = Path(scratch) / out.name
-        con = create(staged, "ja", built)
+        con = create(staged, lang, built)
         con.execute("UPDATE meta SET value = '2' WHERE key = 'format'")
         try:
             with con:
-                counts = add_japanese_starter(con, raw)
-                add_step_legacy(con, "ja")
+                counts = add(con)
+                add_step_legacy(con, lang)
             con.execute("VACUUM")
         finally:
             con.close()
         staged.replace(out)
     return counts
+
+
+def build_french(raw: Path, out: Path, audio_dir: Path, built: str | None = None) -> dict:
+    """The French course pack from the pinned Français interactif inputs in `raw`; its recordings are encoded
+    into `audio_dir`."""
+    return build_course("fr", out, lambda con: add_french_course(con, raw, audio_dir), built)
+
+
+def build_japanese(raw: Path, out: Path, built: str | None = None) -> dict:
+    """The Japanese starter pack (JPN101 preview) from the pinned PDFs in `raw`."""
+    return build_course("ja", out, lambda con: add_japanese_starter(con, raw), built)
 
 
 def main() -> None:

@@ -7,19 +7,15 @@ replies. Quiz steps come from the pack in course order (the self-test starts eac
     .venv/bin/python scripts/phone/make_beta_bank.py DE_PACK FR_PACK
 """
 
-import hashlib
 import json
 import sys
 from pathlib import Path
 
+from ibeto.packs.inputs import sha256
 from ibeto.packs.lookup import open_pack, quiz_items, unit_vocab, units
 
 OUT = Path(__file__).resolve().parent
 NO_MARKDOWN = ["**", "##", "```"]
-
-
-def sha256(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def quiz_steps(pack, lang):
