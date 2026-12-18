@@ -1,4 +1,4 @@
-"""Let's Learn English, Level 1 (VOA Learning English, Voice of America): the English course, lessons 1-45 so far.
+"""Let's Learn English, Level 1 (VOA Learning English, Voice of America): the English course, lessons 1-52 (all of Level 1).
 
 Licence: public domain. The publisher's reuse page (TERMS_URL) says: "Learning English texts, MP3s, photos and videos
 are in the public domain. You are allowed to reprint them for educational and commercial purposes, with credit to
@@ -95,6 +95,13 @@ LESSON_PAGES = {
     43: f"{VOA}/a/lets-learn-english-lesson-43-time-for-plan-b/3666458.html",
     44: f"{VOA}/a/lets-learn-english-lesson-44-making-healthy-choices/3688552.html",
     45: f"{VOA}/a/lesson-45-this-land-is-your-land/3710209.html",
+    46: f"{VOA}/a/lets-learn-english-lesson-46-may-i-borrow-that/3723588.html",
+    47: f"{VOA}/a/lets-learn-english-lesson-47-how-can-i-help/3737352.html",
+    48: f"{VOA}/a/lets-learn-english-lesson-48-have-you-ever/3753664.html",
+    49: f"{VOA}/a/lets-learn-english-lesson-49-operation-spy/3763537.html",
+    50: f"{VOA}/a/lets-learn-english-lesson-50-back-to-school/3771173.html",
+    51: f"{VOA}/a/lets-learn-english-lesson-51-a-good-habit/3773577.html",
+    52: f"{VOA}/a/lets-learn-english-lesson-52-taking-chances/3805454.html",
 }
 _MP3 = re.compile(r'https://voa-audio[^"\'\s]*\.voanews\.eu/[^"\'\s]+\.mp3')
 
@@ -148,7 +155,7 @@ def visible_text(page: str) -> str:
 
 SOURCE = ("lle", "Let's Learn English, Level 1 (VOA Learning English): lesson plans, lesson pages and recordings",
           "VOA Learning English · Voice of America", "Public domain (credit: learningenglish.voanews.com)", HUB_URL,
-          "Lessons 1-45. Quoted from the Level 1 lesson plans: each lesson's topics, goals, learning strategy, "
+          "Lessons 1-52. Quoted from the Level 1 lesson plans: each lesson's topics, goals, learning strategy, "
           "teaching notes, key words with their definitions, the contraction exercise of lesson 3 with its answers, and "
           "the writing tasks; the conversations as the lesson pages transcribe them, with their recordings. Adapted by "
           "iBeto for self-study on the phone: the instructions, the order of the steps, and exercises built from the "
@@ -206,11 +213,12 @@ def fix_speakers(turns: list[tuple[str, str]], typos: list[list[str]], n: int) -
 
 def conversation(page: str, speakers: list[str], end: str) -> list[tuple[str, str]]:
     """The lesson page's transcript of the recording as (speaker, text) turns: the text between the player and
-    `end`, split on "<speaker>:" (or "<speaker>*:", a footnote mark) for the lesson's speakers."""
+    `end`, split on "<speaker>:" (or "<speaker>*:", a footnote mark, or "<speaker> (a stage direction):", which is
+    dropped) for the lesson's speakers."""
     text = visible_text(page)
     start = text.index("Pop-out player") + len("Pop-out player")
     text = text[start:text.index(end, start)]
-    parts = re.split(rf"(?:^|\s)({'|'.join(map(re.escape, speakers))})\*?:\s", text)  # "Healthy*: Anna, ..." too
+    parts = re.split(rf"(?:^|\s)({'|'.join(map(re.escape, speakers))})(?:\*| \([^)]*\))?:\s", text)  # "Healthy*:" too
     if parts[0].strip():
         raise ValueError(f"text before the first speaker: {parts[0][:80]!r}")
     # a stage direction ("(Later)", "(In the garage)", "(to camera person)") and a footnote mark ("Phew!*") are
@@ -228,9 +236,10 @@ def conversation(page: str, speakers: list[str], end: str) -> list[tuple[str, st
 # "code - n. - a set"); the word can give two forms or an optional part ("build / built", "bicycle/bike",
 # "cheer(s)", "(air)plane", "um–hum / uh-huh") or end with its stop ("Watch out!", "Guess what?") or a footnote
 # mark ("out* – adv."); the part of speech can be short ("inside - p.", "might - modal.") or a kind of phrase
-# ("right-side up - noun phrase.", "minding my own business - idiom.")
+# ("right-side up - noun phrase.", "minding my own business - idiom.", "pay attention - phrase to listen",
+# "take chances - phrase. to do"), or an abbreviation ("H.Q. - abbrev. headquarters - n. a place")
 _POS = (r"n|v|adj|adv|interjection|prep|pron|conj|phrasal verb|modal verb|proper noun|trademark|expression|modal|"
-        r"noun phrase|idiom|p")
+        r"noun phrase|idiom|phrase|abbrev|p")
 _KEY = re.compile(rf"^([A-Za-z(][A-Za-z'’ ().–/-]*?[!?]?)\*? ?[-–]{{1,2}} ?({_POS})(?:\.+\s*|\s+)(?:[-–—]\s+)?(.*)$")
 # ... or give no part of speech: "board games - a game", "have a seat - a polite invitation", "be careful! - an
 # instruction" (at most three words)
@@ -268,7 +277,8 @@ def key_words(page_text: str, *more_pages: str) -> list[tuple[str, str, str]]:
     to start on\nSunday and end on Saturday, while ...") or one before an entry ("... of Anakin\nSkywalker\nstart -
     v.") runs on. A footnote ("* This word is not in the conversation ...") ends the list. A comparative or superlative
     printed in a definition becomes a second form of the word ("lucky / luckiest"), and so does an inflected form in
-    parentheses ("fall (past tense: fell) - v." and "lie - v. (gerund: lying)" give "fall / fell", "lie / lying")."""
+    parentheses ("fall (past tense: fell) - v." and "lie - v. (gerund: lying)" give "fall / fell", "lie / lying").
+    The PDF's zero-width spaces ("... can see them\u200b") are dropped."""
     out: list[list[str]] = []
     on = False
     lines = [x.strip() for x in page_text.split("\n")]
@@ -308,7 +318,7 @@ def key_words(page_text: str, *more_pages: str) -> list[tuple[str, str, str]]:
     for e in out:
         if m := _DEGREE.search(e[2]) or re.search(rf"\s*{_INFLECTED}\s*", e[2]):
             e[0], e[2] = f"{e[0]} / {m[1]}", e[2][:m.start()] + " " + e[2][m.end():]
-    return [(w, pos, " ".join(d.split())) for w, pos, d in out]
+    return [(w, pos, " ".join(d.replace("\u200b", " ").split())) for w, pos, d in out]
 
 
 def word_forms(word: str) -> list[str]:

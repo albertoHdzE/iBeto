@@ -174,6 +174,16 @@ def test_key_words_take_inflected_forms_in_parentheses_and_phrase_kinds():
         ("right-side up", "noun phrase", "with the top facing up")]
 
 
+def test_key_words_take_phrases_abbreviations_and_drop_zero_width_spaces():
+    page = ("Key Words\nH.Q. - abbrev. headquarters - n. a place from which something is directed\n"
+            "pay attention - phrase to listen to something carefully\ntake chances - phrase. to do things\n"
+            "zoo - n. a place where animals are kept\u200b\naction movie - n. a movie with events \u200b")
+    assert key_words(page) == [
+        ("H.Q.", "abbrev", "headquarters - n. a place from which something is directed"),
+        ("pay attention", "phrase", "to listen to something carefully"), ("take chances", "phrase", "to do things"),
+        ("zoo", "n", "a place where animals are kept"), ("action movie", "n", "a movie with events")]
+
+
 def test_speaker_typos_replace_whole_labels_and_must_be_used():
     turns = [("C", "Anna, I'm calling for help."), ("Guy", "News Channel XYZ.")]
     assert fix_speakers(turns, [["C", "Ms. Weaver"]], 42) == [
@@ -226,6 +236,9 @@ def test_conversation_splits_on_the_lesson_speakers_and_drops_stage_directions()
         conversation(page.replace("Anna: Hello", "Pete: Hello"), ["Anna", "Marsha"], "Listening Quiz")
     assert conversation(page.replace("Marsha:", "Marsha*:"), ["Anna", "Marsha"], "Listening Quiz")[1] == (
         "Marsha", "Goodbye, Anna.")  # a footnote mark on the label (lesson 44's "Healthy*:")
+    assert conversation(page.replace("Okay .", "Okay. Marsha (on the radio): “Lesson 11.”"), ["Anna", "Marsha"],
+                        "Listening Quiz")[2:] == [("Anna", "Bye! Phew! Until next time ... Okay."), ("Marsha", "“Lesson 11.”")]
+    # a stage direction on the label (lesson 47's "Dan (in the online video course):")
 
 
 def test_page_only_sentences_must_be_on_the_page_and_not_in_the_plan(tmp_path):

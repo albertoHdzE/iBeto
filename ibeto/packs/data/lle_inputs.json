@@ -226,6 +226,41 @@
    "sha256": "91f72e651a354b1bd91e1eaf101a2f5fdf79d262fd44d9f06b85f71bf13350df",
    "bytes": 1917948
   },
+  "aud/l46.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/02/22/8e170a7e-dd5c-4c9b-b214-48b68bc68f47.mp3",
+   "sha256": "23eb364386e6b5caeb2ffbb6b74aefb3214d6bb0dc1067f1ac926f9886ebb9a6",
+   "bytes": 1436188
+  },
+  "aud/l47.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/03/03/8511524b-9e6f-4e73-9fa1-cd3f6b32b495.mp3",
+   "sha256": "2d28fd1c868f92fe4cf5cfa21bb2fdff7ac1cd174f13106cfd40cb46a9c79c67",
+   "bytes": 1533364
+  },
+  "aud/l48.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/03/09/d11896f1-be6c-47bf-acbc-968ebda02e96.mp3",
+   "sha256": "2aa90f7ef42d95d218e8e564f69686baf30d4cbd496581a794494af8f4badda2",
+   "bytes": 1738582
+  },
+  "aud/l49.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/03/16/fdd6be45-f44e-4a0d-8231-e9cc9e710f44.mp3",
+   "sha256": "2be662f1c14b5eb12dc56bad64f5f66f4aef69acefee66577ce230fef19291f0",
+   "bytes": 1635759
+  },
+  "aud/l50.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/04/28/c26515f8-0d7c-4fb4-9646-4dfece722172.mp3",
+   "sha256": "169fa072eeaf3e440fe964df38341a855043d55ac6c4efbfadc6c9244d40d3a3",
+   "bytes": 1615060
+  },
+  "aud/l51.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/04/06/1f484880-f858-47b5-8e0d-37a063b34a07.mp3",
+   "sha256": "3b72fef9b992ec4ea1e59b411c1468fa9f6799821932a2a67db7d1e6af78881f",
+   "bytes": 1482336
+  },
+  "aud/l52.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/04/14/8259e341-9066-4896-af3d-f62d738d0948.mp3",
+   "sha256": "4e9e015bec755f944842878f6b488052313d397fc8a60de430f5cb28cb9ceb32",
+   "bytes": 1773284
+  },
   "lesson-plans-level-1.pdf": {
    "url": "https://docs.voanews.eu/en-us-learn/2021/09/09/fccd8340-337b-4d24-a750-f90c6d2d5843.pdf",
    "sha256": "8daba536470d0fac24548e4edb128d906782b8c5395fe7ce146c58d804d7a95c",
@@ -455,6 +490,41 @@
    "url": "https://learningenglish.voanews.com/a/lesson-45-this-land-is-your-land/3710209.html",
    "sha256": "c3eef4bff25d336c490ca84a317bffbafc9ed5193843fa88895992482e4d582e",
    "bytes": 140000
+  },
+  "pages/l46.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-46-may-i-borrow-that/3723588.html",
+   "sha256": "d45e8fb95375da32134af58ad53c6bfa36b6421c0605977849204d34d231c196",
+   "bytes": 138999
+  },
+  "pages/l47.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-47-how-can-i-help/3737352.html",
+   "sha256": "10f768d7de848ab371c46bd8f1a3c888a3f0da2f13cd4f6a337133d310d3a227",
+   "bytes": 139257
+  },
+  "pages/l48.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-48-have-you-ever/3753664.html",
+   "sha256": "5de1365568ea11aea0e973ab97b6620f932404ff6651ecbae66a8468e53867f4",
+   "bytes": 139121
+  },
+  "pages/l49.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-49-operation-spy/3763537.html",
+   "sha256": "33e3c0adb48090af7a8f5ee7a147b2fdd3b5f5693e6aed5d8c1ddcdfb63fe474",
+   "bytes": 139317
+  },
+  "pages/l50.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-50-back-to-school/3771173.html",
+   "sha256": "97b91624728c4f0ebe5f3f1c09767b0f771cb46250926f2137fbf6f2c8001588",
+   "bytes": 140266
+  },
+  "pages/l51.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-51-a-good-habit/3773577.html",
+   "sha256": "82cc04919b1fc7358feef88335d3f67b872e89e03cd19cb5469aef6e63cf5215",
+   "bytes": 138950
+  },
+  "pages/l52.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-52-taking-chances/3805454.html",
+   "sha256": "8b794638eea48dd99ce6c88fc2c67b23bff1c8342c87b30d810b901b2c9ca712",
+   "bytes": 139219
   },
   "request-our-content.html": {
    "url": "https://learningenglish.voanews.com/p/6861.html",

@@ -34,7 +34,7 @@ test('registry: the English preview, a course like any other, named in every rep
   expect(packMatches(ja, 'en')).toBe(false);
 });
 
-test('lessons 1-45 labelled preview, each completed by code alone; every listed answer is accepted', () => {
+test('lessons 1-52 labelled preview, each completed by code alone; every listed answer is accepted', () => {
   const us = units(en);
   expect(us.map(u => u.title)).toEqual([
     'Lesson 1: Welcome! (preview)', "Lesson 2: Hello, I'm Anna! (preview)", "Lesson 3: I'm Here! (preview)",
@@ -57,7 +57,10 @@ test('lessons 1-45 labelled preview, each completed by code alone; every listed 
     'Lesson 39: It’s Unbelievable! (preview)', 'Lesson 40: The Woods Are Alive (preview)',
     'Lesson 41: Teamwork Works Best With a Team (preview)', 'Lesson 42: I Was Minding My Own Business (preview)',
     'Lesson 43: Time for Plan B (preview)', 'Lesson 44: Making Healthy Choices (preview)',
-    'Lesson 45: This Land is Your Land (preview)']);
+    'Lesson 45: This Land is Your Land (preview)', 'Lesson 46: May I Borrow That? (preview)',
+    'Lesson 47: How Can I Help? (preview)', 'Lesson 48: Have You Ever ...? (preview)',
+    'Lesson 49: Operation Spy! (preview)', 'Lesson 50: Back to School (preview)',
+    'Lesson 51: A Good Habit (preview)', 'Lesson 52: Taking Chances (preview)']);
   for (const u of us) {
     const steps = lessonSteps(en, u.id);
     expect(steps[0].kind).toBe('reading');

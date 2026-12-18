@@ -1,5 +1,5 @@
 {
- "about": "Let's Learn English, Level 1 (VOA Learning English, public domain): lessons 1-45. 'plan' is the range of PDF pages (index from 1) of the lesson in the Level 1 lesson plans; every quoted line must be found on one of them. 'key_words_page' is the page the key words are parsed from ('key_words_continue': and the next page, where the list runs on). The conversation is parsed from the lesson page (the recording's transcript) and compared with the plan's copy; 'plan_differs' lists the known differences, quoted from both; 'page_only' lists the page's sentences the plan's copy leaves out. Instructions, prompts and the order of the steps are iBeto's. 'page_typos' lists typos on the lesson page ([as printed, corrected]; the plan prints some of them too), corrected in what the learner reads; 'reply_skip' lists the role's lines that are not replies (self-talk, scene changes, lines to the camera).",
+ "about": "Let's Learn English, Level 1 (VOA Learning English, public domain): lessons 1-52. 'plan' is the range of PDF pages (index from 1) of the lesson in the Level 1 lesson plans; every quoted line must be found on one of them. 'key_words_page' is the page the key words are parsed from ('key_words_continue': and the next page, where the list runs on). The conversation is parsed from the lesson page (the recording's transcript) and compared with the plan's copy; 'plan_differs' lists the known differences, quoted from both; 'page_only' lists the page's sentences the plan's copy leaves out. Instructions, prompts and the order of the steps are iBeto's. 'page_typos' lists typos on the lesson page ([as printed, corrected]; the plan prints some of them too), corrected in what the learner reads; 'reply_skip' lists the role's lines that are not replies (self-talk, scene changes, lines to the camera).",
  "lessons": [
   {
    "n": 1,
@@ -4129,6 +4129,664 @@
      "forest"
     ]
    ]
+  },
+  {
+   "n": 46,
+   "title": "May I Borrow That?",
+   "level": "A1",
+   "plan": [
+    521,
+    531
+   ],
+   "key_words_page": 528,
+   "speakers": [
+    "Anna",
+    "Marsha",
+    "Amelia",
+    "Jonathan"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [
+    [
+     "You get a seat in the restaurant - I will find you!",
+     "You get a seat in the"
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Asking for permission"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Verb structures with lend, borrow, and loan",
+      "Speaking: Asking for permission, borrowing things",
+      "Pronunciation: Words ending with “r”"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Act it out",
+     "lines": [
+      "You’re in a loud place, or you don’t remember a word, and you act it out with your hands or body.",
+      "When we use an action, or act out a new word, it gives our brain a stronger connection, or link to the meaning of the word."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Borrow, lend, loan",
+     "lines": [
+      "When you borrow something, you must bring it back.",
+      "When you lend or loan something, you let someone use it.",
+      "These words can be used in most of the same situations.",
+      "Loan can also be a noun.",
+      "Amelia, may I borrow your stapler?",
+      "I can lend you my stapler, Anna."
+     ]
+    },
+    {
+     "heading": "Asking for permission: may, can",
+     "lines": [
+      "When Americans ask for permission they can choose to use either may or can.",
+      "“May” is the more polite way to ask.",
+      "Now grammar teachers tell us it is fine to use “can” to ask permission."
+     ]
+    },
+    {
+     "heading": "Words ending in “r”",
+     "lines": [
+      "One difference between British and American English is the pronunciation of the sound of /er/ at the end of the word.",
+      "In American English that sound is a strong /er/ as in stapler.",
+      "It has paper, pens, tape, erasers, rubber bands, binder clips, paper clips, and a light!"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Borrow, lend, loan",
+    "blanks": [
+     "loaned",
+     "lend",
+     "borrow"
+    ]
+   },
+   "writing": {
+    "prompt": "Tell about a time that you borrowed something from a friend or lent something to a friend. What was it? When did you return it?",
+    "cues": [
+     "Tell about a time that you borrowed something from a friend or lent something to a friend.",
+     "When did you return it?"
+    ]
+   },
+   "page_typos": [
+    [
+     "a t 7pm",
+     "at 7pm"
+    ]
+   ],
+   "reply_skip": [
+    "I forgot Marsha’s birthday! And I don’t get my paycheck until next week. I know. I'll make her a gift. I’ll just have to borrow a couple of things.",
+    "Jonathan! Can I borrow your scissors?",
+    "Happy Birthday, Marsha!"
+   ],
+   "key_words_typos": [
+    [
+     "[plural] : things",
+     "(plural) things"
+    ]
+   ]
+  },
+  {
+   "n": 47,
+   "title": "How Can I Help?",
+   "level": "A1",
+   "plan": [
+    532,
+    545
+   ],
+   "key_words_page": 540,
+   "speakers": [
+    "Anna",
+    "Pete",
+    "Dan",
+    "Master"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [
+    [
+     "I have this..",
+     "I have this."
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Describing problems",
+      "Offering and accepting help"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Past and present continuous tenses; reflexive pronouns (reviews)",
+      "Speaking: Offering and accepting help",
+      "Pronunciation: Reduced form of “I will” to talk about the future."
+     ]
+    },
+    {
+     "heading": "Learning strategy: Find out",
+     "lines": [
+      "Let’s say you are writing an email to an English-speaking friend.",
+      "You want to tell them about our last/upcoming school holiday, but you don’t know how to describe it in English.",
+      "You have many sources of information available to help you in learning English."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Offering and accepting help",
+     "lines": [
+      "Anna: How can I help? I was planning to visit some friends. But if you need help, I can help. I like helping.",
+      "“Would you like some help with your homework?”",
+      "Pete: Anna, I can fix it myself. But thanks.",
+      "Because Pete and Anna are friends, Pete is using informal language.",
+      "“No, thank you. I can do it myself.”"
+     ]
+    },
+    {
+     "heading": "Past continuous; myself, yourself",
+     "lines": [
+      "When I was a teenager I was fixing cars myself.",
+      "Pete: Well, Anna, last night I was watching the online video course, “You CAN Fix a Car Yourself!”",
+      "Anna: Pete, Pete! Pull yourself together, man."
+     ]
+    },
+    {
+     "heading": "I’ll: /ahl/",
+     "lines": [
+      "Um, I’ll get my tools. I’ll be back in a flash!",
+      "Pete: I’m out of gas. Sorry, Anna. I’ll go get some."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Reflexive pronouns: myself, yourself",
+    "blanks": [
+     "yourself",
+     "myself"
+    ]
+   },
+   "writing": {
+    "prompt": "In this lesson, Anna helps Pete fix his car. When was the last time you helped a friend or family member? What were they doing when you helped? What were you doing to help them?",
+    "cues": [
+     "When was the last time you helped a friend or family member?",
+     "What were you doing to help them?"
+    ]
+   },
+   "page_typos": [
+    [
+     "this..",
+     "this."
+    ],
+    [
+     "“Lesson 11. Always make sure you have a full tank of gas!”",
+     "Lesson 11. Always make sure you have a full tank of gas!"
+    ]
+   ],
+   "reply_skip": [
+    "Pete. Pete."
+   ],
+   "key_words_typos": [
+    [
+     "contains air and wheel of a car, or bicycle",
+     "contains air and fits around the wheel of a car or bicycle"
+    ]
+   ]
+  },
+  {
+   "n": 48,
+   "title": "Have You Ever ...?",
+   "level": "A1",
+   "plan": [
+    546,
+    557
+   ],
+   "key_words_page": 555,
+   "speakers": [
+    "Anna",
+    "Jean"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [
+    [
+     "But the zoo has lions and elephants and zebras!",
+     "But the zoo has lions"
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Review of making recommendations",
+      "Talking about things to do and see"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Present perfect verb tense",
+      "Speaking: Using the present perfect verb tense.",
+      "Pronunciation: Reduced forms of has/have with the present perfect verb tense"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Focus attention",
+     "lines": [
+      "Jean makes a list so she can remember to visit all of the interesting museums.",
+      "When Jean makes her list, then looks at it later, she is focusing attention on what she wants to do."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Present perfect: have/has + past participle",
+     "lines": [
+      "The present perfect tense uses two verbs - a main verb and an auxiliary verb.",
+      "Present perfect - HAVE/HAS plus past participle",
+      "Jean: I’ve just flown in from Boston.",
+      "Questions with “ever” use the present perfect.",
+      "Anna: Have you ever seen sculptures in a garden?",
+      "Anna: I’ve never been to D.C.’s zoo. I’ve never been to any zoos!",
+      "Unlike regular verbs, irregular verbs take many different endings in their past participle form.",
+      "Anna: Wait, have we met before?"
+     ]
+    },
+    {
+     "heading": "Been: /bIn/",
+     "lines": [
+      "In American English we say the past participle of BE as “been” /bIn/.",
+      "This is different from British English.",
+      "Have you ever been to a zoo?"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Present perfect: have + past participle",
+    "blanks": [
+     "flown",
+     "met",
+     "seen",
+     "been"
+    ]
+   },
+   "writing": {
+    "prompt": "Have you ever visited a museum, a zoo, or a public garden? Where was it? What did you see there? If you have not, what would you tell a tourist to see in your home town?",
+    "cues": [
+     "Have you ever visited a museum, a zoo, or a public garden?",
+     "What did you see there?"
+    ]
+   }
+  },
+  {
+   "n": 49,
+   "title": "Operation Spy!",
+   "level": "A1",
+   "plan": [
+    558,
+    568
+   ],
+   "key_words_page": 566,
+   "speakers": [
+    "Anna",
+    "Ms. Weaver"
+   ],
+   "role": "Anna",
+   "conversation_end": "Special thanks",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Verb tenses",
+      "Reacting to information"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Compare the present perfect verb tense with the past and present tenses",
+      "Speaking: Present perfect, present, and past verb tenses",
+      "Pronunciation: Reduced forms of “has” and “have” in the present perfect verb tense"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Find practice opportunities",
+     "lines": [
+      "Learning a musical instrument requires practice.",
+      "We can use the same idea when learning a language.",
+      "We must find times to practice if we want to get better."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Present, past, present perfect",
+     "lines": [
+      "Ms. Weaver: Yes, spies sometimes sneak down air ducts.",
+      "Anna: I have never snuck down an air duct.",
+      "Anna: I did it! I sneaked down an air duct.",
+      "Notice that the past tense form of “sneak” can be either “sneaked” or “snuck.”",
+      "For irregular verbs, the past tense verb form may be different from the past participle."
+     ]
+    },
+    {
+     "heading": "Has, have: ’s, ’ve",
+     "lines": [
+      "Sometimes, we do not pronounce the complete words “has” or “have.”",
+      "Anna: I’ve never cracked a code before.",
+      "The weather’s changed today. It’s gotten really cold."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Present perfect and past",
+    "blanks": [
+     "snuck",
+     "sneaked",
+     "cracked"
+    ]
+   },
+   "writing": {
+    "prompt": "Have you ever thought about doing a job that is different from the one you have now, or the one you think you will have when you finish school? Would it be more fun or more exciting?",
+    "cues": [
+     "Have you ever thought about doing a job that is different from the one you have now, or the one you think you will have when you finish school?",
+     "Would it be more fun or more exciting?"
+    ]
+   },
+   "reply_skip": [
+    "The International Spy Museum is awesome! Agent Peacock, I completed the mission!"
+   ],
+   "key_words_typos": [
+    [
+     "headquarters - n. a place",
+     "headquarters: a place"
+    ]
+   ]
+  },
+  {
+   "n": 50,
+   "title": "Back to School",
+   "level": "A1",
+   "plan": [
+    569,
+    579
+   ],
+   "key_words_page": 576,
+   "speakers": [
+    "Anna",
+    "Sarah",
+    "Taylor",
+    "Andrew",
+    "Randall",
+    "Jada",
+    "Dr. Jones"
+   ],
+   "role": "Anna",
+   "conversation_end": "* topic",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Duration of activity"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Present perfect continuous verb tense",
+      "Speaking: Present perfect continuous verb",
+      "Pronunciation: Pronouncing the word “for” quickly in sentences using the present perfect continuous and a time phrase"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Monitor",
+     "lines": [
+      "At the end of the conversation in this lesson, Anna knew she had made a mistake.",
+      "She saw that her classmates were giving her funny looks.",
+      "If you monitor when you are speaking English, you will get better because you are making sure that others understand what you are saying in English."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Present perfect continuous",
+     "lines": [
+      "They use the present perfect continuous verb tense.",
+      "auxiliary verb + BE + present participle",
+      "Anna: How long has the class been waiting?",
+      "Sarah: I have been studying this topic for a long time.",
+      "We also use the present perfect continuous with “since” and one point in time."
+     ]
+    },
+    {
+     "heading": "For, said quickly",
+     "lines": [
+      "When we use the present perfect continuous and a time phrase with “for” we sometimes say it quickly.",
+      "We’ve only been waiting for about 10 minutes.",
+      "See, I’ve been working for several years now."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Present perfect continuous: have been + -ing",
+    "blanks": [
+     "since",
+     "been"
+    ]
+   },
+   "writing": {
+    "prompt": "Did you ever take a special training course or classes? What did you learn? If you have not gone back to study, do you want to study something?",
+    "cues": [
+     "Did you ever take a special training course or classes?",
+     "What did you learn?"
+    ]
+   },
+   "page_typos": [
+    [
+     "“ Violence",
+     "“Violence"
+    ],
+    [
+     "“ giraffe",
+     "“giraffe"
+    ],
+    [
+     "…Like",
+     "… Like"
+    ]
+   ],
+   "reply_skip": [
+    "Until next time … Like I was saying, many people are saying that violence in the city is a problem. A very big problem."
+   ],
+   "key_words_typos": [
+    [
+     "Roman Catholic Society",
+     "Roman Catholic Society of Jesus"
+    ]
+   ]
+  },
+  {
+   "n": 51,
+   "title": "A Good Habit",
+   "level": "A1",
+   "plan": [
+    580,
+    588
+   ],
+   "key_words_page": 586,
+   "speakers": [
+    "Anna",
+    "Ashley",
+    "Woman"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Habits",
+      "Expressing appreciation",
+      "Expressing dislike"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Review of present perfect and present perfect continuous; gerunds; infinitives (to + verb)",
+      "Speaking: Gerunds and infinitives",
+      "Pronunciation: Reduced form of “to” in sentences with infinitives"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Set a goal",
+     "lines": [
+      "When we set a goal for ourselves, we give ourselves a reason to try harder.",
+      "You can do amazing things when you set yourself a goal and work a little every day."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Gerunds",
+     "lines": [
+      "We use them as nouns.",
+      "We call them “gerunds.”",
+      "Anna, training a little every day is a good habit to get into.",
+      "A gerund can also be the object of a sentence, as in “I love running!”"
+     ]
+    },
+    {
+     "heading": "Infinitives",
+     "lines": [
+      "We make an infinitive from the simple form of the verb.",
+      "Often the word “to” comes before the infinitive.",
+      "Anna: I didn’t know you like to run!"
+     ]
+    },
+    {
+     "heading": "To: /tə/",
+     "lines": [
+      "It is more common to hear the word “to” spoken quickly.",
+      "Then, “to” sounds like /tə/.",
+      "Anna: I’m here to enter the race!",
+      "Anna: What? How am I going to meet my goal?"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Gerunds and infinitives",
+    "blanks": [
+     "training",
+     "running",
+     "to"
+    ]
+   },
+   "writing": {
+    "prompt": "Have you ever helped with a charity? If not, what kind of charity would you like to help with?",
+    "cues": [
+     "Have you ever helped with a charity?",
+     "If not, what kind of charity would you like to help with?"
+    ]
+   },
+   "key_words_typos": [
+    [
+     "a organization",
+     "an organization"
+    ]
+   ]
+  },
+  {
+   "n": 52,
+   "title": "Taking Chances",
+   "level": "A1",
+   "plan": [
+    589,
+    598
+   ],
+   "key_words_page": 596,
+   "speakers": [
+    "Anna",
+    "Kelly"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Taking risks",
+      "Discussing feelings",
+      "Describing accomplishments"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Review verb tenses; Phrasal verbs",
+      "Speaking: Phrasal verbs",
+      "Pronunciation: Pronounce the blended form of “sit down”"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Evaluate",
+     "lines": [
+      "At the end of a school term, or the beginning of a new year at work, we often evaluate -- which means, we think about what we did well and what we can do better.",
+      "What worked for YOU to learn English?"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Phrasal verbs",
+     "lines": [
+      "They are made up of a verb and a preposition, an adverb, or both.",
+      "The problem with phrasal verbs in English is that you may know the words, but still may not understand the meaning of the phrasal verb.",
+      "Kelly: Well, today we will meet a woman and -- her acting career has really taken off.",
+      "I’ll make the movies and then come back."
+     ]
+    },
+    {
+     "heading": "Sit down: /siddown/",
+     "lines": [
+      "When American English speakers say the phrase “sit down” quickly it sounds like “siddown.”",
+      "Kelly: Please, please, sit down."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Phrasal verbs",
+    "blanks": [
+     "off",
+     "out",
+     "back"
+    ]
+   },
+   "writing": {
+    "prompt": "Have you ever taken chances to learn something new or to meet your goal? Write about a chance you took and how it helped you to learn or do something important to you.",
+    "cues": [
+     "Have you ever taken chances to learn something new or to meet your goal?",
+     "Write about a chance you took and how it helped you to learn or do something important to you."
+    ]
+   }
   }
  ]
 }
