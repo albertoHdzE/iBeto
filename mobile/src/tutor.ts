@@ -46,10 +46,10 @@ import {
 } from './pack';
 import {
   download,
-  frenchPracticePrompt,
-  frenchPracticeSetup,
   isDownloaded,
   load,
+  practicePrompt,
+  practiceSetup,
   reply,
   tutorSetup,
   type ChatMessage,
@@ -237,12 +237,14 @@ export function modelAbsentSays(pack: Db | null, quiz: Quiz | null, language?: s
   return say.modelAbsent(then);
 }
 
-const FR_CUE_WORDS = 30;
+const CUE_WORDS = 30;
 
-/** The open chapter's cues for French practice, from the pack only: its title/level line and its first words. */
-export function frenchCues(pack: Db, unit: Unit): string {
-  const ws = unitVocab(pack, unit.id).slice(0, FR_CUE_WORDS).map(v => `${v.target} = ${v.gloss}`);
-  return lessonContext(pack, unit.id) + (ws.length ? `\nChapter words (French = English, from the course): ${ws.join('; ')}` : '');
+/** The open chapter's cues for practice chat, from the pack only: its title/level line and its first words. The
+ * glosses are the course's own: English translations (French) or English definitions (the English course). */
+export function practiceCues(pack: Db, target: Target, unit: Unit): string {
+  const ws = unitVocab(pack, unit.id).slice(0, CUE_WORDS).map(v => `${v.target} = ${v.gloss}`);
+  const pair = `${targetName(target, 'English')} = ${target === 'en' ? 'English definition' : 'English'}`;
+  return lessonContext(pack, unit.id) + (ws.length ? `\nChapter words (${pair}, from the course): ${ws.join('; ')}` : '');
 }
 
 /** Whether a message during a quiz answers it. A message ending in '?' asks the tutor instead, unless it is not
@@ -267,8 +269,8 @@ function chapterTurn(pack: Db, target: Target, language: string, unit: Unit | nu
   };
 }
 
-/** turn() for a course other than German: the code's quiz with the course's checker, else (French only: chat
- * 'practice' in the registry) practice with the scoped French prompt if one is synced and the model is loaded,
+/** turn() for a course other than German: the code's quiz with the course's checker, else (chat 'practice' in the
+ * registry: French, English) practice with the scoped practice prompt if one is synced and the model is loaded,
  * else the app's notice. No German grounding, rule, course answer, verdict, pointer or prompt runs here; a course
  * with chat 'none' (Japanese) never reaches the model. */
 async function courseTurn(
@@ -305,7 +307,7 @@ async function courseTurn(
     return chapter;
   }
   const fp = frenchPilotStrings(language);
-  const prompt = course(target).chat === 'practice' && target === 'fr' ? frenchPracticePrompt() : null;
+  const prompt = course(target).chat === 'practice' ? practicePrompt() : null;
   if (!prompt) {
     const other = otherCourseStrings(language);
     const practise = target === 'fr' ? fp.practise : other.practise;
@@ -320,10 +322,11 @@ async function courseTurn(
       quiz, stats: null, facts: '', route: 'no-model'};
   }
   const history: ChatMessage[] = [...messages, {role: 'user', content: text}];
-  const system = frenchPracticeSetup(prompt, language, unit ? frenchCues(pack, unit) : null);
+  const system = practiceSetup(prompt, targetName(target, 'English'), language, unit ? practiceCues(pack, target, unit) : null);
   const out = await reply(ctx, history, onText, '', '', system);
-  return {messages: [...history, {role: 'assistant', content: out.text, aside: fp.practiceAside}],
-    quiz, stats: out.stats, facts: '', route: 'fr:model', raw: out.raw};
+  const aside = target === 'fr' ? fp.practiceAside : otherCourseStrings(language).practiceAside(targetName(target, language));
+  return {messages: [...history, {role: 'assistant', content: out.text, aside}],
+    quiz, stats: out.stats, facts: '', route: `${target}:model`, raw: out.raw};
 }
 
 /** The learner's message `text` after `messages`: a quiz answer (code), a haben/sein verdict (code) or a model

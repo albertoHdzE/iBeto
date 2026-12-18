@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PROMPT_FILES = {"SYSTEM_PROMPT": "assistant.md", "REPLY_LANGUAGE_PROMPT": "reply_language.md",
                 "LESSON_PROMPT": "lesson.md", "TOPIC_PROMPT": "topic.md",
-                "FRENCH_PRACTICE_PROMPT": "french_practice.md"}
+                "PRACTICE_PROMPT": "practice.md"}
 
 
 def catalog():

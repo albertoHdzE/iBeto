@@ -1,7 +1,8 @@
 // The English preview (assets/packs/en.pack.sqlite, Let's Learn English lessons 1-3, VOA, public domain) through the
 // learner path: every chapter completed by code alone, every listed answer accepted with the checker English uses
 // (the French rules: punctuation, apostrophe style and a first capital do not matter), wrong forms refused, the
-// recordings attached, and English chat never reaching the model.
+// recordings attached, English practice chat through the shared practice prompt (ibeto/prompts/practice.md), and
+// a phone voice for the word cards.
 import path from 'path';
 
 jest.mock('llama.rn', () => ({}));
@@ -12,6 +13,8 @@ import {course} from '../src/courses';
 import {packMatches, packTarget, quizChecker, units, type Db} from '../src/pack';
 import {targetName} from '../src/courseStrings';
 import * as tutor from '../src/tutor';
+import {PRACTICE_PROMPT, SYSTEM_PROMPT} from '../src/generated/systemPrompt';
+import {otherCourseStrings} from '../src/courseStrings';
 
 const {DatabaseSync} = require('node:sqlite');
 const open = (f: string): Db => {
@@ -23,7 +26,7 @@ const ja = open('ja.pack.sqlite');
 const check = quizChecker('en');
 
 test('registry: the English preview, a course like any other, named in every reply language', () => {
-  expect(course('en')).toMatchObject({chat: 'none', preview: true, script: 'latin', file: 'en.pack.sqlite'});
+  expect(course('en')).toMatchObject({chat: 'practice', preview: true, script: 'latin', file: 'en.pack.sqlite'});
   expect(targetName('en', 'Spanish')).toBe('inglés');
   expect(targetName('en', 'French')).toBe('anglais');
   expect(packTarget(en)).toBe('en');
@@ -91,16 +94,40 @@ test('English answers: case, punctuation and accents', () => {
   expect(check(['apartment'], '')).toBe('wrong');
 });
 
-test('English chat never reaches the model; the quiz is checked by code and asked in the reply language', async () => {
+test('English chat: the practice prompt for English with the chapter cues; quiz answers still checked by code', async () => {
   const [u] = units(en);
-  const ctx = {completion: jest.fn(), stopCompletion: jest.fn()} as never;
+  const sent: {role: string; content: string}[][] = [];
+  const ctx = {completion: async (p: {messages: {role: string; content: string}[]}) => {
+    sent.push(p.messages);
+    return {content: 'Hi! Nice to meet you.', timings: {predicted_per_second: 4, predicted_n: 5}};
+  }} as never;
   const r = await tutor.turn(ctx, en, 'Spanish', u, null, [], 'Hello!', () => {});
-  expect(r.route).toBe('en:unavailable');
-  expect((ctx as {completion: jest.Mock}).completion).not.toHaveBeenCalled();
+  expect(r.route).toBe('en:model');
+  const system = sent[0][0].content;
+  expect(system).toContain('You are the English conversation partner');
+  expect(system).toContain('Write every instruction, question, explanation and correction in Spanish');
+  expect(system).not.toMatch(/\{target\}|\{language\}|French|German/u);
+  expect(system).not.toContain(SYSTEM_PROMPT);
+  expect(system).toContain('Chapter words (English = English definition, from the course): ');
+  expect(system).toContain('meet = to see and speak to someone for the first time');
+  expect(r.messages[r.messages.length - 1]).toEqual({role: 'assistant', content: 'Hi! Nice to meet you.',
+    aside: otherCourseStrings('Spanish').practiceAside('inglés')});
+  // no model loaded: the app says so by code
+  expect((await tutor.turn(null, en, 'Spanish', u, null, [], 'Hello!', () => {})).route).toBe('no-model');
   const q = tutor.quizStart(en, u, 'course', 'Spanish');
   expect(q.message.content).toContain('¿Cómo se escribe "a usually rented room');
   expect(q.message.content).toContain('en inglés?');
   const right = await tutor.turn(null, en, 'Spanish', u, q.quiz, [q.message], 'Apartment', () => {});
   expect(right.route).toBe('quiz:right');
   expect(right.quiz).toMatchObject({right: 1, done: 1});
+});
+
+test('the shared practice prompt renders French exactly as the French-only prompt did', () => {
+  const {practiceSetup} = require('../src/llm');
+  expect(PRACTICE_PROMPT).toContain('{target}');
+  const fr = practiceSetup(PRACTICE_PROMPT, 'French', 'Spanish', null);
+  expect(fr.startsWith('You are the French conversation partner in an offline beginner vocabulary course.\n' +
+    'Write every instruction, question, explanation and correction in Spanish, even when the\n' +
+    'learner writes in French. French appears only in the phrases being practiced.')).toBe(true);
+  expect(fr).toContain('Questions about grammar are about French grammar.');
 });

@@ -58,7 +58,7 @@ const words = (text: string) => text.match(WORD) ?? [];
 const isAscii = (w: string) => Array.from(w).every(c => c.charCodeAt(0) < 128);
 const isUpper = (ch: string) => ch !== ch.toLowerCase() && ch === ch.toUpperCase();
 const isLower = (ch: string) => ch !== ch.toUpperCase() && ch === ch.toLowerCase();
-const cap = (w: string) => first(w).toUpperCase() + Array.from(w).slice(1).join('');
+export const cap = (w: string) => first(w).toUpperCase() + Array.from(w).slice(1).join('');
 const tagList = (t: string) => t.split(/\s+/);
 const uniq = <T,>(xs: T[]) => Array.from(new Set(xs));
 const first = (w: string) => Array.from(w)[0] ?? '';

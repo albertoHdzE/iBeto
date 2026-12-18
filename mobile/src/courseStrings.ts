@@ -9,6 +9,7 @@
 //   German rule and its cues are the course's English glosses. A future pack brings its own table with its own
 //   rules; nothing here is meant as universal.
 import type {AnyQuizVerdict, FrenchQuizVerdict, PackCoverage, QuizVerdict, Target} from './pack';
+import {cap} from './pack';
 import {course} from './courses';
 
 /** A title closed as a sentence: no second stop after "Bonjour!" or "Ça va?". */
@@ -307,6 +308,8 @@ export type OtherCourseStrings = {
   coverage: (c: PackCoverage, name: string, preview: boolean) => string;
   chatUnavailable: (name: string, coverage: string, then: string) => string;
   practise: string;
+  /** under a model reply in this course's practice chat (registry chat 'practice') */
+  practiceAside: (name: string) => string;
   ask: (cue: string, name: string) => string;
   says: Record<AnyQuizVerdict, (t: string) => string>;
 };
@@ -314,9 +317,10 @@ export type OtherCourseStrings = {
 const OTHER: Record<CourseLocale, OtherCourseStrings> = {
   English: {
     quizEmpty: t => `${t} has no words to practise.`,
-    coverage: (c, n, p) => `${n[0].toUpperCase()}${n.slice(1)} course${p ? ' (preview)' : ''}: ${c.units} chapter(s), ${c.words} words, ${c.notes} readings.`,
+    coverage: (c, n, p) => `${cap(n)} course${p ? ' (preview)' : ''}: ${c.units} chapter(s), ${c.words} words, ${c.notes} readings.`,
     chatUnavailable: (n, cov, then) => `Open chat in ${n} is not available: Beto has not verified a model for it. ${cov} ${then}`,
     practise: 'Meanwhile, tap the course name at the top, open Chapters and start one: its practice and exercises are checked by the app.',
+    practiceAside: n => `${cap(n)}: this reply is the AI model's own; it was not checked against the course or a dictionary.`,
     ask: (cue, n) => `How do you write "${cue}" in ${n}?`,
     says: {
       right: t => `Right! ${t}`,
@@ -334,6 +338,7 @@ const OTHER: Record<CourseLocale, OtherCourseStrings> = {
     coverage: (c, n, p) => `Curso de ${n}${p ? ' (versión preliminar)' : ''}: ${c.units} capítulo(s), ${c.words} palabras, ${c.notes} lecturas.`,
     chatUnavailable: (n, cov, then) => `El chat libre en ${n} no está disponible: Beto no ha verificado un modelo para ello. ${cov} ${then}`,
     practise: 'Mientras tanto, toca el nombre del curso arriba, abre "Chapters" y empieza uno: su práctica y ejercicios los corrige la app.',
+    practiceAside: n => `${cap(n)}: esta respuesta es del modelo de IA; no se ha comprobado con el curso ni con un diccionario.`,
     ask: (cue, n) => `¿Cómo se escribe "${cue}" en ${n}?`,
     says: {
       right: t => `¡Correcto! ${t}`,
@@ -351,6 +356,7 @@ const OTHER: Record<CourseLocale, OtherCourseStrings> = {
     coverage: (c, n, p) => `Cours de ${n}${p ? ' (aperçu)' : ''} : ${c.units} chapitre(s), ${c.words} mots, ${c.notes} lectures.`,
     chatUnavailable: (n, cov, then) => `La conversation libre en ${n} n'est pas disponible : Beto n'a pas vérifié de modèle pour cela. ${cov} ${then}`,
     practise: "En attendant, touche le nom du cours en haut, ouvre « Chapters » et commence-en un : ses exercices sont corrigés par l'app.",
+    practiceAside: n => `${cap(n)} : cette réponse vient du modèle d'IA ; elle n'a pas été vérifiée avec le cours ni un dictionnaire.`,
     ask: (cue, n) => `Comment écrit-on « ${cue} » en ${n} ?`,
     says: {
       right: t => `Juste ! ${t}`,
@@ -368,6 +374,7 @@ const OTHER: Record<CourseLocale, OtherCourseStrings> = {
     coverage: (c, n, p) => `Corso di ${n}${p ? ' (anteprima)' : ''}: ${c.units} capitolo/i, ${c.words} parole, ${c.notes} letture.`,
     chatUnavailable: (n, cov, then) => `La chat libera in ${n} non è disponibile: Beto non ha verificato un modello per questo. ${cov} ${then}`,
     practise: "Intanto tocca il nome del corso in alto, apri \"Chapters\" e iniziane uno: i suoi esercizi sono corretti dall'app.",
+    practiceAside: n => `${cap(n)}: questa risposta è del modello di IA; non è stata verificata con il corso né con un dizionario.`,
     ask: (cue, n) => `Come si scrive "${cue}" in ${n}?`,
     says: {
       right: t => `Giusto! ${t}`,
@@ -385,6 +392,7 @@ const OTHER: Record<CourseLocale, OtherCourseStrings> = {
     coverage: (c, n, p) => `Curso de ${n}${p ? ' (prévia)' : ''}: ${c.units} capítulo(s), ${c.words} palavras, ${c.notes} leituras.`,
     chatUnavailable: (n, cov, then) => `O chat livre em ${n} não está disponível: o Beto não verificou um modelo para isso. ${cov} ${then}`,
     practise: 'Enquanto isso, toque no nome do curso no topo, abra "Chapters" e comece um: a prática e os exercícios são corrigidos pelo app.',
+    practiceAside: n => `${cap(n)}: esta resposta é do modelo de IA; não foi verificada com o curso nem com um dicionário.`,
     ask: (cue, n) => `Como se escreve "${cue}" em ${n}?`,
     says: {
       right: t => `Certo! ${t}`,
