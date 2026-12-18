@@ -13,6 +13,8 @@ OWNERS = {
     '"sha256": sha256(raw / rel)': "ibeto/packs/inputs.py",
     '"-c:a", "aac"': "ibeto/packs/lesson_path.py",
     "INSERT INTO audio VALUES": "ibeto/packs/lesson_path.py",
+    # a quote matched on a PDF page with line-end hyphens dropped (was francais_interactif.in_textbook only)
+    '.replace("-", "") in page[1]': "ibeto/packs/lesson_path.py",
     "staged.replace(out)": "ibeto/packs/build.py",
 }
 

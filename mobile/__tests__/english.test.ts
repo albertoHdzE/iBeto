@@ -1,4 +1,4 @@
-// The English preview (assets/packs/en.pack.sqlite, Let's Learn English lessons 1-3, VOA, public domain) through the
+// The English preview (assets/packs/en.pack.sqlite, Let's Learn English lessons 1-10, VOA, public domain) through the
 // learner path: every chapter completed by code alone, every listed answer accepted with the checker English uses
 // (the French rules: punctuation, apostrophe style and a first capital do not matter), wrong forms refused, the
 // recordings attached, English practice chat through the shared practice prompt (ibeto/prompts/practice.md), and
@@ -34,10 +34,13 @@ test('registry: the English preview, a course like any other, named in every rep
   expect(packMatches(ja, 'en')).toBe(false);
 });
 
-test('three lessons labelled preview, each completed by code alone; every listed answer is accepted', () => {
+test('lessons 1-10 labelled preview, each completed by code alone; every listed answer is accepted', () => {
   const us = units(en);
   expect(us.map(u => u.title)).toEqual([
-    'Lesson 1: Welcome! (preview)', "Lesson 2: Hello, I'm Anna! (preview)", "Lesson 3: I'm Here! (preview)"]);
+    'Lesson 1: Welcome! (preview)', "Lesson 2: Hello, I'm Anna! (preview)", "Lesson 3: I'm Here! (preview)",
+    'Lesson 4: What Is It? (preview)', 'Lesson 5: Where Are You? (preview)', 'Lesson 6: Where Is the Gym? (preview)',
+    'Lesson 7: What Are You Doing? (preview)', 'Lesson 8: Are You Busy? (preview)', 'Lesson 9: Is It Cold? (preview)',
+    'Lesson 10: Come Over to My Place (preview)']);
   for (const u of us) {
     const steps = lessonSteps(en, u.id);
     expect(steps[0].kind).toBe('reading');

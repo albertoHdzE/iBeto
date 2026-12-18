@@ -41,7 +41,7 @@ from pathlib import Path
 
 from ibeto.packs import inputs
 from ibeto.packs.inputs import sha256
-from ibeto.packs.lesson_path import LessonPath
+from ibeto.packs.lesson_path import LessonPath, quote_on, squashed
 from ibeto.packs.lesson_path import pdf_page as textbook_page
 from ibeto.packs.lesson_path import squash as _squash
 
@@ -730,14 +730,11 @@ def interview(path: Path) -> dict[str, list[tuple[str, str]]]:
 # --- textbook ----------------------------------------------------------------------------------------------
 
 def in_textbook(pdf: Path, page: int, quote: str, cache: dict) -> bool:
-    """Is `quote` on that page of the textbook (whitespace, apostrophe and quote styles ignored)? The narrow
-    sidebar columns break words across lines with a hyphen ("ex-\\nchange") among real ones ("baby-\\nsitter"),
-    so a quote that does not match as printed is compared with the hyphens dropped from both."""
+    """Is `quote` on that page of the textbook (lesson_path.quote_on: whitespace, apostrophe and quote styles
+    ignored, and words the narrow sidebar columns hyphenate across lines)?"""
     if page not in cache:
-        text = _squash(textbook_page(pdf, page))
-        cache[page] = (text, text.replace("-", ""))
-    q = _squash(quote)
-    return q in cache[page][0] or q.replace("-", "") in cache[page][1]
+        cache[page] = squashed(textbook_page(pdf, page))
+    return quote_on(quote, cache[page])
 
 
 # --- the course --------------------------------------------------------------------------------------------

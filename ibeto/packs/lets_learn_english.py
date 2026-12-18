@@ -1,4 +1,4 @@
-"""Let's Learn English, Level 1 (VOA Learning English, Voice of America): the English course, a pilot of lessons 1-3.
+"""Let's Learn English, Level 1 (VOA Learning English, Voice of America): the English course, lessons 1-10 so far.
 
 Licence: public domain. The publisher's reuse page (TERMS_URL) says: "Learning English texts, MP3s, photos and videos
 are in the public domain. You are allowed to reprint them for educational and commercial purposes, with credit to
@@ -32,7 +32,7 @@ from pathlib import Path
 
 from ibeto.packs import inputs
 from ibeto.packs.inputs import sha256
-from ibeto.packs.lesson_path import LessonPath, pdf_page, squash
+from ibeto.packs.lesson_path import LessonPath, pdf_page, quote_on, squashed
 
 VOA = "https://learningenglish.voanews.com"
 TERMS_URL = f"{VOA}/p/6861.html"
@@ -53,6 +53,13 @@ LESSON_PAGES = {
     1: f"{VOA}/a/lets-learn-english-lesson-one/3111026.html",
     2: f"{VOA}/a/lets-learn-english-lesson-2-hello/3113733.html",
     3: f"{VOA}/a/lets-learn-english-lesson-3-i-am-here/3126527.html",
+    4: f"{VOA}/a/lets-learn-english-lesson-4/3168920.html",
+    5: f"{VOA}/a/lets-learn-english-lesson-5-where-are-you/3168971.html",
+    6: f"{VOA}/a/lets-learn-english-lesson-6-where-is-the-gym/3225958.html",
+    7: f"{VOA}/a/lets-learn-english-lesson-7-what-are-you-doing/3240468.html",
+    8: f"{VOA}/a/lets-learn-english-lesson-8-are-you-busy/3253185.html",
+    9: f"{VOA}/a/lets-learn-english-lesson-9-is-it-cold/3261789.html",
+    10: f"{VOA}/a/lets-learn-english-lesson-10/3285228.html",
 }
 _MP3 = re.compile(r'https://voa-audio[^"\'\s]*\.voanews\.eu/[^"\'\s]+\.mp3')
 
@@ -106,7 +113,7 @@ def visible_text(page: str) -> str:
 
 SOURCE = ("lle", "Let's Learn English, Level 1 (VOA Learning English): lesson plans, lesson pages and recordings",
           "VOA Learning English · Voice of America", "Public domain (credit: learningenglish.voanews.com)", HUB_URL,
-          "Pilot, lessons 1-3. Quoted from the Level 1 lesson plans: each lesson's topics, goals, learning strategy, "
+          "Lessons 1-10. Quoted from the Level 1 lesson plans: each lesson's topics, goals, learning strategy, "
           "teaching notes, key words with their definitions, the contraction exercise of lesson 3 with its answers, and "
           "the writing tasks; the conversations as the lesson pages transcribe them, with their recordings. Adapted by "
           "iBeto for self-study on the phone: the instructions, the order of the steps, and exercises built from the "
@@ -125,8 +132,9 @@ def unit_id(n: int) -> str:
 
 
 def sentences(text: str) -> list[str]:
-    """Sentences, split after . ! ? but not after an ellipsis ("Welcome to ... 1400 Irving Street!" is one)."""
-    return [x for x in re.split(r"(?<=[.!?])(?<!\.\.\.)\s+", text.strip()) if x]
+    """Sentences, split after . ! ? but not after an ellipsis ("Welcome to ... 1400 Irving Street!" is one) or a
+    title ("Ms. Weaver")."""
+    return [x for x in re.split(r"(?<=[.!?])(?<!\.\.\.)(?<!\bMs\.)(?<!\bMr\.)(?<!\bMrs\.)(?<!\bDr\.)\s+", text.strip()) if x]
 
 
 def conversation(page: str, speakers: list[str], end: str) -> list[tuple[str, str]]:
@@ -138,16 +146,21 @@ def conversation(page: str, speakers: list[str], end: str) -> list[tuple[str, st
     parts = re.split(rf"(?:^|\s)({'|'.join(map(re.escape, speakers))}):\s", text)
     if parts[0].strip():
         raise ValueError(f"text before the first speaker: {parts[0][:80]!r}")
-    # a stage direction ("(Later)") is not speech
-    return [(parts[i], " ".join(re.sub(r"\([A-Z][a-z]+\)", " ", parts[i + 1]).split())) for i in range(1, len(parts), 2)]
+    # a stage direction ("(Later)", "(In the garage)", "(to camera person)") and a footnote mark ("Phew!*") are
+    # not speech; the page's space before a stop ("windy .", "sunny !") is dropped, an ellipsis (" ...") kept
+    return [(parts[i], re.sub(r"\s+([.!?,])(?!\.)", r"\1", " ".join(re.sub(r"\([^)]*\)|\*", " ", parts[i + 1]).split())))
+            for i in range(1, len(parts), 2)]
 
 
-_KEY = re.compile(r"^([a-z][a-z' ]*?) [-–] (n|v|adj|adv|interjection|prep|pron|conj)\.\s*(.*)$")
+# "word - pos. definition"; the plans sometimes drop the stop ("mailroom – n a room") or capitalize the word
+# ("Metro - n.", "Fahrenheit - adj.")
+_KEY = re.compile(r"^([A-Za-z][A-Za-z' ]*?) [-–] (n|v|adj|adv|interjection|prep|pron|conj|phrasal verb)(?:\.\s*|\s+)(.*)$")
 
 
 def key_words(page_text: str) -> list[tuple[str, str, str]]:
     """(word, part of speech, definition) from a plan page's Key Words section (pdftotext -raw): an entry starts
-    with "word - pos." and runs on over the following lines."""
+    with "word - pos." and runs on over the following lines (a word broken with a hyphen is joined: "mea- surement").
+    A capitalized line that is not an entry is a heading after the list ("Times of Day") and ends it."""
     out: list[list[str]] = []
     on = False
     for line in page_text.split("\n"):
@@ -162,8 +175,11 @@ def key_words(page_text: str) -> list[tuple[str, str, str]]:
             continue
         if m := _KEY.match(line):
             out.append([m.group(1), m.group(2), m.group(3)])
+        elif line[0].isupper():
+            on = False
         elif out:
-            out[-1][2] += " " + line
+            d = out[-1][2]
+            out[-1][2] = d[:-1] + line if re.search(r"[a-z]-$", d) else d + " " + line
     if not out:
         raise ValueError("no key words on the page")
     return [(w, pos, " ".join(d.split())) for w, pos, d in out]
@@ -184,6 +200,7 @@ class Course(LessonPath):
         super().__init__(con, "lle")
         self.raw, self.audio_dir = raw, audio_dir
         self.pages: dict[int, str] = {}
+        self.squashed: dict[int, tuple[str, str]] = {}
 
     def page(self, n: int) -> str:
         if n not in self.pages:
@@ -191,10 +208,12 @@ class Course(LessonPath):
         return self.pages[n]
 
     def found(self, lesson: dict, quote: str) -> int:
-        """The plan page (within the lesson's pages) that holds `quote`; raises if none does."""
+        """The plan page (within the lesson's pages) that holds `quote` (lesson_path.quote_on); raises if none does."""
         first, last = lesson["plan"]
         for n in range(first, last + 1):
-            if squash(quote) in squash(self.page(n)):
+            if n not in self.squashed:
+                self.squashed[n] = squashed(self.page(n))
+            if quote_on(quote, self.squashed[n]):
                 return n
         raise ValueError(f"lesson {lesson['n']}: not on plan pages {first}-{last}: {quote[:80]!r}")
 
@@ -253,13 +272,15 @@ class Course(LessonPath):
         self.reading(lesson, f"lle-l{n:02}-goals", f"Lesson {n}: {lesson['title']}", lesson["goals"])
 
         # 1. listen, then type the key word each line is missing (the text has not been shown yet). A sentence is
-        # used once: a second item on it would show the first item's answer. A key word left without a sentence
-        # is practised in the key words step.
-        items, used = [], set()
+        # used once: a second item on it would show the first item's answer. Two items never look the same
+        # ("I am in the ____!" for kitchen and bathroom). A key word left without a sentence is practised in the
+        # key words step.
+        items, used, shown = [], set(), set()
         for w, _, d in words:
             for sp, s in sents:
-                if s not in used and (g := gap(s, w)):
+                if s not in used and (g := gap(s, w)) and (sp, g[0]) not in shown:
                     used.add(s)
+                    shown.add((sp, g[0]))
                     items.append({"prompt": f"{sp}: {g[0]}", "answers": [g[1]], "reference": f"{sp}: {s}",
                                   "cues": d})
                     break

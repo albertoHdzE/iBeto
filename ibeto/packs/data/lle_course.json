@@ -302,6 +302,574 @@
     "One more time. 555-8986. Please be Marsha.",
     "There is a big supermarket on our street. And Marsha says I am a good cook! Until next time! Bye!"
    ]
+  },
+  {
+   "n": 4,
+   "title": "What Is It?",
+   "level": "A1",
+   "plan": [
+    37,
+    48
+   ],
+   "key_words_page": 44,
+   "speakers": [
+    "Anna",
+    "Pete",
+    "Marsha"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Greetings",
+      "Names of common objects",
+      "Negation"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: BE + Noun; Be + Adjective + Noun; BE + Not + Noun; HAVE + Noun",
+      "Speaking: Talking about objects with BE + HAVE"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Focus",
+     "lines": [
+      "Focusing means to pay close attention.",
+      "when they focus, they can learn better and remember more."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "BE + not",
+     "lines": [
+      "It is not a pen.",
+      "It is a map."
+     ]
+    },
+    {
+     "heading": "HAVE + noun",
+     "lines": [
+      "I have a pen.",
+      "Do you have a bag?",
+      "Yes, I have a bag."
+     ]
+    },
+    {
+     "heading": "“and” in fast speech",
+     "lines": [
+      "Often English speakers do not say the word “and” carefully. The result is the sound “n.”",
+      "Marsha ‘n’ Pete have coffee."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "HAVE, BE and not",
+    "blanks": [
+     "have",
+     "not",
+     "is"
+    ]
+   },
+   "writing": {
+    "prompt": "Look at a drawer or table at home, or empty your school bag. What is on or in it? Use sentences like this: “I have a pen in my bag.”",
+    "cues": [
+     "Look at a drawer or table at home, or empty your school bag. What is on or in it?",
+     "I have a pen in my bag."
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "title": "Where Are You?",
+   "level": "A1",
+   "plan": [
+    49,
+    59
+   ],
+   "key_words_page": 55,
+   "speakers": [
+    "Anna",
+    "Marsha"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Asking about location",
+      "Naming places and activities",
+      "Naming rooms in a house"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: BE + location",
+      "Speaking: BE + location",
+      "Pronunciation: Question intonation"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Plan to learn",
+     "lines": [
+      "when we study, we should think about how we learn best. Because we are all different, we have different needs.",
+      "Some people like to study in a café, with noise around them. Other people like to study in a quiet place."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "BE + location",
+     "lines": [
+      "We usually use a preposition, like “in,” with a location. Some locations, like “upstairs,” have no preposition.",
+      "I am upstairs.",
+      "I am in the kitchen."
+     ]
+    },
+    {
+     "heading": "Two ways to ask a question",
+     "lines": [
+      "The first way is to make your voice go up. For example, “You are in the kitchen?”",
+      "The second way is to change the order of the subject and verb. For example, “Are you in the kitchen?”"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "BE + location",
+    "blanks": [
+     "in",
+     "am",
+     "are",
+     "upstairs"
+    ]
+   },
+   "writing": {
+    "prompt": "Choose one room in your house. Write about three things you can do in the room.",
+    "cues": [
+     "Choose one room in your house. Write about three things you can do in the room."
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "title": "Where Is the Gym?",
+   "level": "A1",
+   "plan": [
+    60,
+    71
+   ],
+   "key_words_page": 67,
+   "speakers": [
+    "Anna",
+    "Pete"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Informal greetings",
+      "Asking questions about a location",
+      "Clarifying information about a location",
+      "Naming places",
+      "Rooms and services in an apartment"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Prepositions: next to, behind, across from",
+      "Pronunciation: Informal greetings",
+      "Speaking: Asking about locations"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Ask questions to clarify",
+     "lines": [
+      "Anna asks Pete to clarify, or make his directions clear, when she asks, “The gym is across from what?”"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Where is it?",
+     "lines": [
+      "Where is the gym?",
+      "The gym is across from the lounge.",
+      "It’s next to the mailroom.",
+      "It is behind the lobby."
+     ]
+    },
+    {
+     "heading": "Asking to make sure",
+     "lines": [
+      "“Where is the pen?”",
+      "“The pen is next to what?”"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "next to, behind, across from",
+    "blanks": [
+     "next",
+     "behind",
+     "across"
+    ]
+   },
+   "writing": {
+    "prompt": "What are some of the rooms in your school? Tell what you do in the rooms.",
+    "cues": [
+     "What are some of the rooms in your school? Tell what you do in the rooms.",
+     "We read in the library. We eat in the lunchroom."
+    ]
+   },
+   "reply_skip": [
+    "This is not the gym. This is a parking garage."
+   ]
+  },
+  {
+   "n": 7,
+   "title": "What Are You Doing?",
+   "level": "A1",
+   "plan": [
+    72,
+    81
+   ],
+   "key_words_page": 79,
+   "speakers": [
+    "Anna",
+    "Caty",
+    "Amelia",
+    "Anne",
+    "Jonathan"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [
+    [
+     "Thanks ... Ms. Weaver",
+     "Right. Thanks…. Ms. Weaver."
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Everyday activities",
+      "Checking understanding"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Present continuous tense; Questions for clarification",
+      "Pronunciation: Shortened form of Present Continuous verbs; shorter form of the question phrase, “What are you doing?”",
+      "Speaking: Asking questions to clarify."
+     ]
+    },
+    {
+     "heading": "Learning strategy: Ask questions to clarify",
+     "lines": [
+      "In Lesson 6 students learned to ask for more information about places. In Lesson 7, students learn to ask questions about the things people are doing."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "BE + verb + ing",
+     "lines": [
+      "What are you doing? I am writing.",
+      "Are you writing? Yes, I am writing.",
+      "Are you reading the news?",
+      "Yes, I am reading the news.",
+      "the word order changes from a statement (You are working) to a question (Are you working?)."
+     ]
+    },
+    {
+     "heading": "“ing” in fast speech",
+     "lines": [
+      "In careful speech Americans pronounce the “g” at the end of the verb.",
+      "However in fast speech, many Americans do not pronounce the “g” at the end of the verb.",
+      "Careful speech: I’m reading a book",
+      "Fast speech: I’m readin’ a book."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Present continuous: BE + verb + ing",
+    "blanks": [
+     "am",
+     "are",
+     "doing",
+     "reading",
+     "recording",
+     "writing"
+    ]
+   },
+   "writing": {
+    "prompt": "What are you doing now? What are your friends doing? Use BE + verb + ing.",
+    "cues": [
+     "What are you doing now? What are your friends doing?",
+     "I am reading and my friends are listening to music."
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "title": "Are You Busy?",
+   "level": "A1",
+   "plan": [
+    82,
+    89
+   ],
+   "key_words_page": 87,
+   "speakers": [
+    "Anna",
+    "Jonathan",
+    "Caty",
+    "Amelia",
+    "Anne",
+    "Co-Workers"
+   ],
+   "role": "Anna",
+   "conversation_end": "* Phew! is a sound",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Times of day: morning, evening, afternoon"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: BE - short answers; simple present tense to describe routine activities",
+      "Speaking: Times of day; regular activities",
+      "Pronunciation: Hesitation noise “um;” apologizing with stress or intonation"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Use what you know",
+     "lines": [
+      "We also talk about morning, afternoon, and evening. We know that a.m. is in the morning and p.m. is in the afternoon and evening."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Times of day",
+     "lines": [
+      "Today is a new day.",
+      "Every day I do my morning show.",
+      "Come by this afternoon.",
+      "I am recording my evening show."
+     ]
+    },
+    {
+     "heading": "Hesitation noises",
+     "lines": [
+      "When Americans want more time to think about what they are saying, they often use a hesitation noise, like “uh” or “um.”",
+      "Anna: May I see the studio?",
+      "Jonathan: Um, maybe another time, right now I am busy."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Times of day",
+    "blanks": [
+     "morning",
+     "afternoon",
+     "evening",
+     "today",
+     "busy"
+    ]
+   },
+   "writing": {
+    "prompt": "What do you do every morning?",
+    "cues": [
+     "What do you do every morning?",
+     "I wake up and wash every morning."
+    ]
+   },
+   "reply_skip": [
+    "Hi, Jonathan. Are you busy?",
+    "Hi, Amelia! Are you busy?"
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Is It Cold?",
+   "level": "A1",
+   "plan": [
+    90,
+    99
+   ],
+   "key_words_page": 97,
+   "speakers": [
+    "Anna",
+    "Phone"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [
+    [
+     "Until next time!",
+     "Goodbye, Phone. Until next time"
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Talk about weather",
+      "Agree and disagree",
+      "Use Fahrenheit or Celsius",
+      "Short answers"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Short answers",
+      "Speaking: Different intonations of ‘oh’"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Look for ways to practice",
+     "lines": [
+      "When I am at the coffee shop, I often see people around me who look like they might speak English.",
+      "If a person is not busy, I ask them, ‘Excuse me, do you speak English?’ If they say, ‘Yes,’ I continue."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Short answers",
+     "lines": [
+      "When we answer a yes/no question politely, we use a short answer.",
+      "A short answer is the adverb “yes” or “no” followed by a pronoun and the BE verb, with “not” if the answer is “no.”",
+      "Usually the word “not” is shortened.",
+      "Are you a student? – Yes, I am.",
+      "Are you a teacher? – No. I’m not."
+     ]
+    },
+    {
+     "heading": "“Oh”",
+     "lines": [
+      "Interjections can convey different feelings depending on the intonation of the speaker’s voice.",
+      "In this case, “oh” means that Anna is surprised by something.",
+      "Notice her voice goes up when she says “oh!”",
+      "In this case, “oh” means that Anna understands a statement, and she does not like it."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Weather and short answers",
+    "blanks": [
+     "cold",
+     "warm",
+     "windy",
+     "sunny",
+     "is",
+     "not"
+    ]
+   },
+   "writing": {
+    "prompt": "What is the weather where you are? What do you want to do tomorrow? Will it be a nice day?",
+    "cues": [
+     "What is the weather where you are? What do you want to do tomorrow? Will it be a nice day?"
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "title": "Come Over to My Place",
+   "level": "A1",
+   "plan": [
+    100,
+    109
+   ],
+   "key_words_page": 106,
+   "speakers": [
+    "Anna",
+    "Ashley"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Giving directions",
+      "Sequence of events with “then”",
+      "Asking questions"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Locating places; Imperatives; There is /There are",
+      "Pronunciation: Using rising intonation to check understanding",
+      "Speaking: Giving simple directions"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Use images",
+     "lines": [
+      "when we give directions or help someone else find a place, it works the same as when we read a map.",
+      "If the person knows the place, they may see a picture in their mind of that place. This is one way to use images."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Giving directions",
+     "lines": [
+      "When we tell someone how to find a place, we say we are giving them directions.",
+      "“Exit the Metro and turn right. Then at the bus station turn left. Then walk straight ahead.”"
+     ]
+    },
+    {
+     "heading": "Checking with your voice",
+     "lines": [
+      "The Pronunciation Practice video reviews one way of asking questions in English - using rising intonation.",
+      "A big department store?"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Directions: turn, walk, then",
+    "blanks": [
+     "turn",
+     "right",
+     "left",
+     "walk",
+     "then",
+     "straight"
+    ]
+   },
+   "writing": {
+    "prompt": "How do you tell someone how to find your school? Or where you work? Try writing directions to a place near you. If you like, you can write a conversation between yourself and a friend.",
+    "cues": [
+     "How do you tell someone how to find your school? Or where you work? Try writing directions to a place near you. If you like, you can write a conversation between yourself and a friend."
+    ]
+   },
+   "reply_skip": [
+    "Hi, Ashley.",
+    "Ashley! Ashley! Ashley! Over here! It’s Anna! It’s Anna! Hi!"
+   ]
   }
  ]
 }

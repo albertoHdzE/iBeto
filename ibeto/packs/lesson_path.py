@@ -24,6 +24,20 @@ def squash(s: str) -> str:
     return re.sub(r"\s+", "", s).lower()
 
 
+def squashed(text: str) -> tuple[str, str]:
+    """A PDF page's text for quote_on: squashed as printed, and with its hyphens dropped."""
+    t = squash(text)
+    return t, t.replace("-", "")
+
+
+def quote_on(quote: str, page: tuple[str, str]) -> bool:
+    """Is `quote` on the page (`squashed(text)`)? PDF text breaks words across lines with a hyphen ("sur-\nprised",
+    "ex-\nchange") among real ones ("baby-\nsitter", "Co-Workers"), so a quote that does not match as printed is
+    compared with the hyphens dropped from both."""
+    q = squash(quote)
+    return q in page[0] or q.replace("-", "") in page[1]
+
+
 def pdf_page(pdf: Path, page: int) -> str:
     """The text of one PDF page (page index, from 1), as pdftotext -raw reads it."""
     return subprocess.run(["pdftotext", "-f", str(page), "-l", str(page), "-raw", str(pdf), "-"],

@@ -16,6 +16,41 @@
    "sha256": "8a1d67ab3d32f3895747dc9bed42081f4f13e16ddf0879ade7bcce3ba0a7dcdb",
    "bytes": 962841
   },
+  "aud/l04.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/02/26/af0324f6-67c5-4c0c-ab42-abb0cd33817c.mp3",
+   "sha256": "a648e8181a2ef6b1fd106f0de0bc05f7bd09f99d66f2f8f380d78afe353c27c4",
+   "bytes": 714643
+  },
+  "aud/l05.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/03/01/ab9c2944-eddc-4806-9296-290bfa8c6ff2.mp3",
+   "sha256": "d0a785ada7babff5d4a8e126dd2ee7aaeab8d1ae58d996c97abd2033d6202f61",
+   "bytes": 485503
+  },
+  "aud/l06.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/03/10/66b63229-1dc5-40ab-886d-1f4b891adf6b.mp3",
+   "sha256": "a2ea933905fe40a710160ac8d8b128631b8736c9b61dbd96cbc348c7d5a09cf5",
+   "bytes": 864592
+  },
+  "aud/l07.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/03/16/5d724fbc-a907-4a48-9221-c1813d248168.mp3",
+   "sha256": "ad1c48b2718a71f35082695dcd6506abcf84c027d510f0a06ce51d0ded7be610",
+   "bytes": 1199471
+  },
+  "aud/l08.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/03/25/ae6c5055-13ae-485b-995d-b347125ecf10.mp3",
+   "sha256": "3f395c7bf4eab262446e33bfea84de551775aa869c22d5cf541167e45ca63aed",
+   "bytes": 948911
+  },
+  "aud/l09.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/04/01/fe67e651-87d0-4b62-9c68-749b2d3c2f21.mp3",
+   "sha256": "6b19c02fbf4e0162c9633c1de7387e0068711b3a134485a0b824a6f9e543ca7c",
+   "bytes": 975242
+  },
+  "aud/l10.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/04/14/442a6a50-693e-411f-8cff-99e40d16614c.mp3",
+   "sha256": "0cfd6224bc3b53319acc1b535cc81908f8f9880f8dcee1e0c2a8ff697d5c9a66",
+   "bytes": 725721
+  },
   "lesson-plans-level-1.pdf": {
    "url": "https://docs.voanews.eu/en-us-learn/2021/09/09/fccd8340-337b-4d24-a750-f90c6d2d5843.pdf",
    "sha256": "8daba536470d0fac24548e4edb128d906782b8c5395fe7ce146c58d804d7a95c",
@@ -35,6 +70,41 @@
    "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-3-i-am-here/3126527.html",
    "sha256": "402adbbfc3197101348c4686f5eb068c16b091bc57c018cd807c04697eebbf60",
    "bytes": 133629
+  },
+  "pages/l04.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-4/3168920.html",
+   "sha256": "1008d0fb697f549c983779efe83b026e06c6af92a42dd79f09b463918841a077",
+   "bytes": 134276
+  },
+  "pages/l05.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-5-where-are-you/3168971.html",
+   "sha256": "acc0afa89dc07cf625134a0583834125f4560bd0c9119909f64329b2f2c8cb84",
+   "bytes": 133687
+  },
+  "pages/l06.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-6-where-is-the-gym/3225958.html",
+   "sha256": "5ec63aff36af28a4e404ff869925e9ec616bb5eaf38b79489785120d36d11e48",
+   "bytes": 135079
+  },
+  "pages/l07.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-7-what-are-you-doing/3240468.html",
+   "sha256": "b2a869fb91f91ec1bc3f24b898ed946bb40632f37db0adc29f649a5545d147d0",
+   "bytes": 136146
+  },
+  "pages/l08.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-8-are-you-busy/3253185.html",
+   "sha256": "de9338bda43673917d12535dbe35a987223466fc60b55e985daa3109eb28b33f",
+   "bytes": 134971
+  },
+  "pages/l09.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-9-is-it-cold/3261789.html",
+   "sha256": "76b09c50453391ec4b7bd7770ecc38b65588613fd5ce65752f1dbff7a431cf4b",
+   "bytes": 135424
+  },
+  "pages/l10.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-10/3285228.html",
+   "sha256": "f20bccad85e2455105d9fe79cb06fe0a521711d14853a4b5be2eea507553f66b",
+   "bytes": 136134
   },
   "request-our-content.html": {
    "url": "https://learningenglish.voanews.com/p/6861.html",

@@ -1,4 +1,4 @@
-"""Let's Learn English pilot (ibeto/packs/lets_learn_english.py): helpers, curated data, the shipped pack, and a
+"""Let's Learn English (ibeto/packs/lets_learn_english.py): helpers, curated data, the shipped pack, and a
 byte-identical rebuild from the pinned inputs (skipped when they are absent)."""
 
 import json
@@ -16,6 +16,7 @@ from ibeto.packs.lets_learn_english import (
     key_words,
     sentences,
 )
+from ibeto.packs.lesson_path import quote_on, squashed
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "mobile/assets/packs/en.pack.sqlite"
@@ -26,6 +27,7 @@ def test_sentences_keep_an_ellipsis_inside_the_sentence():
     assert sentences("Well, Anna ... Welcome to ... 1400 Irving Street! My new apartment!") == [
         "Well, Anna ... Welcome to ... 1400 Irving Street!", "My new apartment!"]
     assert sentences("Hi. Are you Anna? Yes!") == ["Hi.", "Are you Anna?", "Yes!"]
+    assert sentences("Right. Thanks ... Ms. Weaver") == ["Right.", "Thanks ... Ms. Weaver"]  # a title is not an end
 
 
 def test_gap_blanks_whole_words_only_and_keeps_the_written_case():
@@ -44,11 +46,33 @@ def test_key_words_run_on_over_lines_and_stop_at_the_next_section():
         key_words("Conversation\nAnna: Hi!")
 
 
+def test_key_words_take_the_plans_irregular_entries():
+    # lessons 6, 8, 9, 10: no stop after the part of speech, a phrasal verb, a capitalized word, a word broken with
+    # a hyphen, and an image heading after the list
+    page = ("Key Words\nlounge – n. a room with comfortable furniture for relaxing\nmailroom – n a room in which mail\n"
+            "is sorted\nwork out – phrasal verb. to perform athletic exercises\nMetro - n. an underground railway\n"
+            "temperature - n. a mea-\nsurement in degrees\nyesterday - n. the day before today\nTimes of Day")
+    assert key_words(page) == [("lounge", "n", "a room with comfortable furniture for relaxing"),
+                               ("mailroom", "n", "a room in which mail is sorted"),
+                               ("work out", "phrasal verb", "to perform athletic exercises"),
+                               ("Metro", "n", "an underground railway"),
+                               ("temperature", "n", "a measurement in degrees"),
+                               ("yesterday", "n", "the day before today")]
+
+
+def test_quote_on_a_pdf_page_ignores_line_end_hyphens_only_when_needed():
+    page = squashed("In this case, “oh” means that Anna is sur-\nprised by something. Co-Workers: Surprise!")
+    assert quote_on("In this case, \"oh\" means that Anna is surprised by something.", page)
+    assert quote_on("Co-Workers: Surprise!", page)
+    assert not quote_on("Anna is not surprised", page)
+
+
 def test_conversation_splits_on_the_lesson_speakers_and_drops_stage_directions():
     page = ("<p>Pop-out player</p><p>Anna: Hello. Is this Marsha?</p><p>Marsha: Goodbye, Anna. (Later)</p>"
-            "<p>Anna: Bye!</p><h2>Listening Quiz</h2>")
+            "<p>(In the garage) Anna: Bye ! Phew!* Until next time ... (to camera person) Okay .</p><h2>Listening Quiz</h2>")
     assert conversation(page, ["Anna", "Marsha"], "Listening Quiz") == [
-        ("Anna", "Hello. Is this Marsha?"), ("Marsha", "Goodbye, Anna."), ("Anna", "Bye!")]
+        ("Anna", "Hello. Is this Marsha?"), ("Marsha", "Goodbye, Anna."),
+        ("Anna", "Bye! Phew! Until next time ... Okay.")]
     with pytest.raises(ValueError):
         conversation(page.replace("Anna: Hello", "Pete: Hello"), ["Anna", "Marsha"], "Listening Quiz")
 
@@ -72,7 +96,7 @@ def test_shipped_pack_meta_and_sources():
         assert [r[0] for r in con.execute("SELECT id FROM source")] == ["lle"]
         assert "learningenglish.voanews.com" in con.execute("SELECT license FROM source").fetchone()[0]
         assert {r[0] for r in con.execute("SELECT source FROM activity")} == {"lle"}
-        assert con.execute("SELECT count(*) FROM audio").fetchone() == (3,)
+        assert con.execute("SELECT count(*) FROM audio").fetchone() == (len(LESSON_PAGES),)  # one per lesson
     finally:
         con.close()
 
