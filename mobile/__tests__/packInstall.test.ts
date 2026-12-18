@@ -87,7 +87,9 @@ const path = require('path');
 const sha = (b: Buffer) => createHash('sha256').update(b).digest('hex');
 const SHIPPED_FR: Buffer = readFileSync(path.resolve(__dirname, '../assets/packs', BUNDLED.fr.file));
 const SHIPPED_JA: Buffer = readFileSync(path.resolve(__dirname, '../assets/packs', BUNDLED.ja.file));
+const SHIPPED_EN: Buffer = readFileSync(path.resolve(__dirname, '../assets/packs', BUNDLED.en.file));
 const JA = '/doc/packs/ja.pack.sqlite';
+const EN = '/doc/packs/en.pack.sqlite';
 const DE = '/doc/packs/de.pack.sqlite';
 const FR = '/doc/packs/fr.pack.sqlite';
 const SETTINGS = '/doc/settings.json';
@@ -103,13 +105,15 @@ beforeEach(() => {
   mockBundle.clear();
   mockBundle.set(`/bundle/packs/${BUNDLED.fr.file}`, SHIPPED_FR);
   mockBundle.set(`/bundle/packs/${BUNDLED.ja.file}`, SHIPPED_JA);
+  mockBundle.set(`/bundle/packs/${BUNDLED.en.file}`, SHIPPED_EN);
   Object.assign(mockNet, {body: V2, status: 200, failAfter: null});
 });
 
-test('the shipped French and Japanese packs are the recipe, and the app expects exactly them', () => {
+test('the shipped French, Japanese and English packs are the recipe, and the app expects exactly them', () => {
   expect([SHIPPED_FR.length, sha(SHIPPED_FR)]).toEqual([BUNDLED.fr.bytes, BUNDLED.fr.sha256]);
   expect([SHIPPED_JA.length, sha(SHIPPED_JA)]).toEqual([BUNDLED.ja.bytes, BUNDLED.ja.sha256]);
-  for (const t of ['fr', 'ja'] as const) {
+  expect([SHIPPED_EN.length, sha(SHIPPED_EN)]).toEqual([BUNDLED.en.bytes, BUNDLED.en.sha256]);
+  for (const t of ['fr', 'ja', 'en'] as const) {
     const pinned = {file: BUNDLED[t].file, bytes: BUNDLED[t].bytes, sha256: BUNDLED[t].sha256};
     expect(TARGET_PACKS[t].bundled).toEqual(pinned);
     expect(expectedPack(t)).toEqual(pinned);
@@ -122,7 +126,8 @@ test('first launch installs the bundled packs; a later launch leaves them alone'
   expect(await preparePacks()).toEqual([]);
   expect(sha(mockFiles.get(FR)!)).toBe(BUNDLED.fr.sha256);
   expect(sha(mockFiles.get(JA)!)).toBe(BUNDLED.ja.sha256);
-  expect([...mockFiles.keys()].sort()).toEqual([FR, JA]); // no .part or .old left, German not invented
+  expect(sha(mockFiles.get(EN)!)).toBe(BUNDLED.en.sha256);
+  expect([...mockFiles.keys()].sort()).toEqual([EN, FR, JA]); // no .part or .old left, German not invented
   const t = mockMtime.get(FR);
   await installBundledPacks();
   expect(mockMtime.get(FR)).toBe(t);

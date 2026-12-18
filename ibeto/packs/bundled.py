@@ -21,8 +21,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from ibeto.packs import francais_interactif, jpn101
-from ibeto.packs.build import build_french, build_japanese
+from ibeto.packs import francais_interactif, jpn101, lets_learn_english
+from ibeto.packs.build import build_english, build_french, build_japanese
 from ibeto.packs.inputs import sha256
 
 MOBILE = Path(__file__).resolve().parents[2] / "mobile"
@@ -72,6 +72,8 @@ def describe(pack: Path, audio_root: Path) -> dict:
 
 # course -> (pinned inputs file, default raw dir, builder(raw, pack, audio dir, built) -> counts)
 BUILDERS = {
+    "en": (lets_learn_english.INPUTS, "~/ibeto-data/raw/lle",
+           lambda raw, pack, audio, built: build_english(raw, pack, audio, built)),
     "fr": (francais_interactif.INPUTS, "~/ibeto-data/raw/fi",
            lambda raw, pack, audio, built: build_french(raw, pack, audio, built)),
     "ja": (jpn101.INPUTS, "~/ibeto-data/raw/jpn101",
@@ -108,9 +110,10 @@ def main() -> None:
     ap.add_argument("--only", choices=sorted(BUILDERS), help="one course (default: every bundled course)")
     ap.add_argument("--fi", type=Path, help="pinned Français interactif inputs (default ~/ibeto-data/raw/fi)")
     ap.add_argument("--jpn101", type=Path, help="pinned JPN101 PDFs (default ~/ibeto-data/raw/jpn101)")
+    ap.add_argument("--lle", type=Path, help="pinned Let's Learn English inputs (default ~/ibeto-data/raw/lle)")
     ap.add_argument("--write", action="store_true", help="replace the shipped packs and recordings with the rebuild")
     args = ap.parse_args()
-    raws = {"fr": args.fi, "ja": args.jpn101}
+    raws = {"en": args.lle, "fr": args.fi, "ja": args.jpn101}
     failed = []
     for course in [args.only] if args.only else bundled():
         spec = recipe()[course]

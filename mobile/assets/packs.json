@@ -72,5 +72,38 @@
       "inputs": "ibeto/packs/data/jpn101_inputs.json",
       "sha256": "2f2da1fcdc9af29afc52a475a6bcb680bf031f8cbcc622dadf4a631463eaa722"
     }
+  },
+  "en": {
+    "lang": "en",
+    "delivery": "bundled",
+    "script": "latin",
+    "chat": "none",
+    "preview": true,
+    "names": {
+      "English": "English",
+      "Spanish": "inglés",
+      "French": "anglais",
+      "Italian": "inglese",
+      "Portuguese": "inglês"
+    },
+    "file": "en.pack.sqlite",
+    "name": "English course (Let's Learn English, lessons 1-3, preview)",
+    "built": "2026-12-18",
+    "bytes": 192512,
+    "sha256": "1ba2e02bba0ae98491bcaaa4fe8d8864e5f10fa247639829571f709476f50149",
+    "units": 3,
+    "words": 27,
+    "activities": 19,
+    "items": 112,
+    "audio": {
+      "files": 3,
+      "bytes": 816355,
+      "sha256": "0d779a4b60be9b1898058bde3a7b0759159696ef163886d8daa8fb59423744d8"
+    },
+    "source": {
+      "inputs": "ibeto/packs/data/lle_inputs.json",
+      "sha256": "04254a8e35ada1a8a5cadddac99d242658c60f59fe492d09813e15418db4982a"
+    },
+    "ffmpeg": "8.1.1"
   }
 }

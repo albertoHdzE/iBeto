@@ -1,0 +1,361 @@
+"""Let's Learn English, Level 1 (VOA Learning English, Voice of America): the English course, a pilot of lessons 1-3.
+
+Licence: public domain. The publisher's reuse page (TERMS_URL) says: "Learning English texts, MP3s, photos and videos
+are in the public domain. You are allowed to reprint them for educational and commercial purposes, with credit to
+learningenglish.voanews.com." News-agency material (AP, Reuters, AFP) is excluded on the same page; none is used.
+The build reads that sentence from the pinned copy of the page and refuses to run without it.
+
+Sources (registered in docs/content/SOURCES.md), pinned by SHA-256 in data/lle_inputs.json:
+- the Level 1 lesson plans, one PDF for all 52 lessons (topics, goals, teaching notes, the conversation, key words
+  with definitions, writing task), read page by page;
+- each lesson's page (the conversation's text, a second copy the plan's text is checked against, and the link to
+  the conversation's MP3);
+- the conversation recordings.
+
+The curated file data/lle_course.json holds what the source does not say outright: which plan pages hold which part,
+the notes quoted for the learner, and the words each grammar exercise blanks. Everything the learner reads is
+quoted and checked against its page before the pack is written; the exercises built from the conversation are
+iBeto's adaptation and say so.
+
+    python -m ibeto.packs.lets_learn_english fetch --raw ~/ibeto-data/raw/lle   # download + verify pins
+    python -m ibeto.packs.lets_learn_english pin --raw ~/ibeto-data/raw/lle     # (re)write the pins
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import sqlite3
+from pathlib import Path
+
+from ibeto.packs import inputs
+from ibeto.packs.inputs import sha256
+from ibeto.packs.lesson_path import LessonPath, pdf_page, squash
+
+VOA = "https://learningenglish.voanews.com"
+TERMS_URL = f"{VOA}/p/6861.html"
+HUB_URL = f"{VOA}/p/5644.html"
+PLANS_URL = "https://docs.voanews.eu/en-us-learn/2021/09/09/fccd8340-337b-4d24-a750-f90c6d2d5843.pdf"
+PLANS = "lesson-plans-level-1.pdf"
+TERMS = "request-our-content.html"
+PD_STATEMENT = ("Learning English texts, MP3s, photos and videos are in the public domain. You are allowed to reprint "
+                "them for educational and commercial purposes, with credit to learningenglish.voanews.com")
+# VOA answers urllib's default agent with an error page; a browser agent gets the page.
+AGENT = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 Safari/605.1.15"}
+DATA = Path(__file__).with_name("data")
+INPUTS = DATA / "lle_inputs.json"
+CURATED = DATA / "lle_course.json"
+
+# lesson -> its page on the publisher's site (the Level 1 hub lists all 52)
+LESSON_PAGES = {
+    1: f"{VOA}/a/lets-learn-english-lesson-one/3111026.html",
+    2: f"{VOA}/a/lets-learn-english-lesson-2-hello/3113733.html",
+    3: f"{VOA}/a/lets-learn-english-lesson-3-i-am-here/3126527.html",
+}
+_MP3 = re.compile(r'https://voa-audio[^"\'\s]*\.voanews\.eu/[^"\'\s]+\.mp3')
+
+
+def page_rel(n: int) -> str:
+    return f"pages/l{n:02}.html"
+
+
+def audio_rel(n: int) -> str:
+    return f"aud/l{n:02}.mp3"
+
+
+def read_page(path: Path) -> str:
+    return path.read_text(encoding="utf-8")
+
+
+def conversation_mp3(page: str) -> str:
+    """The lesson page's conversation recording: the page links exactly one MP3 (some pages also link its
+    high-quality copy, <name>_hq.mp3; the standard one is taken, as the app re-encodes it to 32 kbit/s anyway)."""
+    found = sorted({u.replace("_hq.mp3", ".mp3") for u in _MP3.findall(page)})
+    if len(found) != 1:
+        raise ValueError(f"expected one MP3 on the lesson page, found {found}")
+    return found[0]
+
+
+def input_urls(raw: Path) -> dict[str, str]:
+    """Every input (path under `raw`) and where it comes from; the recordings are the ones the lesson pages link,
+    so the pages must be present first (fetch does that)."""
+    urls = {TERMS: TERMS_URL, PLANS: PLANS_URL}
+    for n, url in LESSON_PAGES.items():
+        urls[page_rel(n)] = url
+        if (raw / page_rel(n)).exists():
+            urls[audio_rel(n)] = conversation_mp3(read_page(raw / page_rel(n)))
+    return dict(sorted(urls.items()))
+
+
+def fetch(raw: Path) -> int:
+    """Download missing inputs (pages first, then the recordings they link). Returns the number downloaded."""
+    return sum(inputs.fetch(raw, input_urls(raw), AGENT) for _ in range(2))
+
+
+def verify(raw: Path) -> None:
+    inputs.verify(raw, INPUTS, input_urls(raw), "Let's Learn English: ")
+
+
+def visible_text(page: str) -> str:
+    """A page's visible text, whitespace collapsed (scripts and styles dropped)."""
+    page = re.sub(r"<(script|style)\b.*?</\1>", " ", page, flags=re.DOTALL | re.IGNORECASE)
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", page)).split())
+
+
+SOURCE = ("lle", "Let's Learn English, Level 1 (VOA Learning English): lesson plans, lesson pages and recordings",
+          "VOA Learning English · Voice of America", "Public domain (credit: learningenglish.voanews.com)", HUB_URL,
+          "Pilot, lessons 1-3. Quoted from the Level 1 lesson plans: each lesson's topics, goals, learning strategy, "
+          "teaching notes, key words with their definitions, the contraction exercise of lesson 3 with its answers, and "
+          "the writing tasks; the conversations as the lesson pages transcribe them, with their recordings. Adapted by "
+          "iBeto for self-study on the phone: the instructions, the order of the steps, and exercises built from the "
+          "conversations (listen and type the missing word, grammar words, reply as Anna) and from the key words "
+          "(type the word for its definition). Photographs and videos are not used. Reuse terms: " + TERMS_URL)
+GRAMMAR_REPEATS = 2  # a grammar word is blanked in at most this many sentences
+BUILT_BY_IBETO = "(Exercise made by iBeto from the VOA conversation.)"
+
+
+def curated() -> list[dict]:
+    return json.loads(CURATED.read_text(encoding="utf-8"))["lessons"]
+
+
+def unit_id(n: int) -> str:
+    return f"lle-l{n:02}"
+
+
+def sentences(text: str) -> list[str]:
+    """Sentences, split after . ! ? but not after an ellipsis ("Welcome to ... 1400 Irving Street!" is one)."""
+    return [x for x in re.split(r"(?<=[.!?])(?<!\.\.\.)\s+", text.strip()) if x]
+
+
+def conversation(page: str, speakers: list[str], end: str) -> list[tuple[str, str]]:
+    """The lesson page's transcript of the recording as (speaker, text) turns: the text between the player and
+    `end`, split on "<speaker>:" for the lesson's speakers."""
+    text = visible_text(page)
+    start = text.index("Pop-out player") + len("Pop-out player")
+    text = text[start:text.index(end, start)]
+    parts = re.split(rf"(?:^|\s)({'|'.join(map(re.escape, speakers))}):\s", text)
+    if parts[0].strip():
+        raise ValueError(f"text before the first speaker: {parts[0][:80]!r}")
+    # a stage direction ("(Later)") is not speech
+    return [(parts[i], " ".join(re.sub(r"\([A-Z][a-z]+\)", " ", parts[i + 1]).split())) for i in range(1, len(parts), 2)]
+
+
+_KEY = re.compile(r"^([a-z][a-z' ]*?) [-–] (n|v|adj|adv|interjection|prep|pron|conj)\.\s*(.*)$")
+
+
+def key_words(page_text: str) -> list[tuple[str, str, str]]:
+    """(word, part of speech, definition) from a plan page's Key Words section (pdftotext -raw): an entry starts
+    with "word - pos." and runs on over the following lines."""
+    out: list[list[str]] = []
+    on = False
+    for line in page_text.split("\n"):
+        line = line.strip()
+        if line == "Key Words":
+            on = True
+            continue
+        if not on or not line:
+            continue
+        if line in ("Conversation", "Resources") or line.startswith("Let’s Learn English"):
+            on = False
+            continue
+        if m := _KEY.match(line):
+            out.append([m.group(1), m.group(2), m.group(3)])
+        elif out:
+            out[-1][2] += " " + line
+    if not out:
+        raise ValueError("no key words on the page")
+    return [(w, pos, " ".join(d.split())) for w, pos, d in out]
+
+
+def gap(sentence: str, word: str) -> tuple[str, str] | None:
+    """The sentence with the first whole-word `word` (any case) blanked, and the word as written there."""
+    m = re.search(rf"(?<![\w’']){re.escape(word)}(?![\w’'])", sentence, flags=re.IGNORECASE)
+    if not m:
+        return None
+    return sentence[:m.start()] + "____" + sentence[m.end():], m.group(0)
+
+
+class Course(LessonPath):
+    """Writes the pilot lessons into an open pack (schema.sql), one chapter per lesson."""
+
+    def __init__(self, con: sqlite3.Connection, raw: Path, audio_dir: Path):
+        super().__init__(con, "lle")
+        self.raw, self.audio_dir = raw, audio_dir
+        self.pages: dict[int, str] = {}
+
+    def page(self, n: int) -> str:
+        if n not in self.pages:
+            self.pages[n] = pdf_page(self.raw / PLANS, n)
+        return self.pages[n]
+
+    def found(self, lesson: dict, quote: str) -> int:
+        """The plan page (within the lesson's pages) that holds `quote`; raises if none does."""
+        first, last = lesson["plan"]
+        for n in range(first, last + 1):
+            if squash(quote) in squash(self.page(n)):
+                return n
+        raise ValueError(f"lesson {lesson['n']}: not on plan pages {first}-{last}: {quote[:80]!r}")
+
+    def reading(self, lesson: dict, nid: str, title: str, sections: list[dict]) -> None:
+        pages = [self.found(lesson, line) for sec in sections for line in sec["lines"]]
+        self.note(nid, unit_id(lesson["n"]), title, f"{PLANS_URL}#page={pages[0]}", "lle",
+                  [(sec["heading"], "\n".join(sec["lines"])) for sec in sections])
+
+    def checked_turns(self, lesson: dict) -> list[tuple[str, str]]:
+        """The page's transcript, every sentence checked against the plan's copy of the conversation. The known
+        differences (curated, both sides quoted) are checked too, and each must be used."""
+        turns = conversation(read_page(self.raw / page_rel(lesson["n"])), lesson["speakers"],
+                             lesson["conversation_end"])
+        unused = set(range(len(lesson["plan_differs"])))
+        for speaker, text in turns:
+            rest = text
+            for i, (on_page, in_plan) in enumerate(lesson["plan_differs"]):
+                bare = on_page.removeprefix(f"{speaker}: ")
+                if bare in rest:
+                    self.found(lesson, in_plan)
+                    try:
+                        self.found(lesson, bare)
+                    except ValueError:
+                        pass
+                    else:
+                        raise ValueError(f"lesson {lesson['n']}: plan_differs {i} is in the plan as written")
+                    rest = rest.replace(bare, " ")
+                    unused.discard(i)
+            for sent in sentences(rest):
+                self.found(lesson, sent)
+        if unused:
+            raise ValueError(f"lesson {lesson['n']}: plan_differs not on the page: {sorted(unused)}")
+        return turns
+
+    def build(self) -> None:
+        if PD_STATEMENT not in visible_text(read_page(self.raw / TERMS)):
+            raise ValueError("the pinned reuse page no longer states the public-domain terms")
+        for ord_, lesson in enumerate(curated(), start=1):
+            self.lesson(ord_, lesson)
+
+    def lesson(self, ord_: int, lesson: dict) -> None:
+        n, unit = lesson["n"], unit_id(lesson["n"])
+        self.con.execute("INSERT INTO unit VALUES (?,?,?,?,?)",
+                         (unit, ord_, lesson["level"], f"Lesson {n}: {lesson['title']} (preview)", "lle"))
+        page_url = LESSON_PAGES[n]
+        audio = self.recording(f"lle-l{n:02}-conversation", self.raw / audio_rel(n), self.audio_dir,
+                               f"en/l{n:02}-conversation.m4a", inputs.pinned(INPUTS)[audio_rel(n)]["url"])
+        turns = self.checked_turns(lesson)
+        words = key_words(self.page(lesson["key_words_page"]))
+        self.con.executemany("INSERT INTO unit_vocab VALUES (?,?,?,?,?,NULL,'lle')",
+                             [(unit, i, "Key Words", w, d) for i, (w, _, d) in enumerate(words)])
+        role = lesson["role"]
+        sents = [(sp, s) for sp, t in turns for s in sentences(t)]
+        quiz: list[dict] = []
+
+        self.reading(lesson, f"lle-l{n:02}-goals", f"Lesson {n}: {lesson['title']}", lesson["goals"])
+
+        # 1. listen, then type the key word each line is missing (the text has not been shown yet). A sentence is
+        # used once: a second item on it would show the first item's answer. A key word left without a sentence
+        # is practised in the key words step.
+        items, used = [], set()
+        for w, _, d in words:
+            for sp, s in sents:
+                if s not in used and (g := gap(s, w)):
+                    used.add(s)
+                    items.append({"prompt": f"{sp}: {g[0]}", "answers": [g[1]], "reference": f"{sp}: {s}",
+                                  "cues": d})
+                    break
+        self.activity(f"lle-l{n:02}-listen", unit, "listening", "Listen: the missing word",
+                      "Listen to the conversation (the recording above). Type the word missing from each line. "
+                      + BUILT_BY_IBETO, "exact", items, page_url, audio=audio)
+        quiz += items[:2]
+
+        # 2. the transcript, after the learner has listened
+        self.note(f"lle-l{n:02}-conversation", unit, f"Conversation: {lesson['title']}", page_url, "lle",
+                  [("Conversation", "\n".join(f"{sp}: {t}" for sp, t in turns))])
+
+        # 3. key words: the word for its definition
+        items = [{"prompt": f"({pos}) {d}", "answers": [w], "reference": w} for w, pos, d in words]
+        self.activity(f"lle-l{n:02}-words", unit, "vocabulary", "Key words",
+                      "Type the key word for each definition. (Definitions: VOA.)", "exact", items,
+                      f"{PLANS_URL}#page={lesson['key_words_page']}")
+        quiz += items[-2:]
+
+        # 4. grammar notes, the publisher's exercise if the lesson has one, then the grammar words
+        self.reading(lesson, f"lle-l{n:02}-grammar-notes", f"Grammar and pronunciation: {lesson['title']}",
+                     lesson["notes"])
+        if c := lesson.get("contractions"):
+            at = self.found(lesson, c["answers_line"])
+            items = []
+            for k, it in enumerate(c["items"], start=1):
+                for q in (it["sentence"], f"Use {it['use']}", it["rest"], f"{k}. {it['answer']}"):
+                    self.found(lesson, q)
+                items.append({"prompt": f"{it['sentence']} (use {it['use']}) → ____ {it['rest']}",
+                              "answers": [it["answer"]], "reference": f"{it['answer']} {it['rest']}"})
+            self.activity(f"lle-l{n:02}-contractions", unit, "grammar", "Contractions with BE",
+                          "Write the short form (contraction) of the pronoun and BE.", "exact", items,
+                          f"{PLANS_URL}#page={at}")
+            quiz += items[:2]
+        items, seen, times = [], set(), dict.fromkeys(lesson["grammar"]["blanks"], 0)
+        for sp, s in sents:
+            for w in lesson["grammar"]["blanks"]:
+                if times[w] < GRAMMAR_REPEATS and (g := gap(s, w)) and g[0] not in seen:
+                    seen.add(g[0])
+                    times[w] += 1
+                    items.append({"prompt": f"{sp}: {g[0]}", "answers": [g[1]], "reference": f"{sp}: {s}"})
+                    break
+        self.activity(f"lle-l{n:02}-grammar", unit, "grammar", lesson["grammar"]["title"],
+                      "Type the missing word. You can listen to the conversation again. " + BUILT_BY_IBETO, "exact",
+                      items, page_url, audio=audio)
+        quiz += items[:2]
+
+        # 5. reply as the learner's character (not to lines the character says to herself: `reply_skip`)
+        skip = lesson.get("reply_skip", [])
+        if stale := [t for t in skip if (role, t) not in turns]:
+            raise ValueError(f"lesson {n}: reply_skip is not a line of {role}: {stale}")
+        items = [{"prompt": f"{turns[i - 1][0]}: {turns[i - 1][1]}\nYou are {role}. Reply.",
+                  "reference": f"{role}: {t}", "cues": f"Compare with what {role} says in the conversation."}
+                 for i, (sp, t) in enumerate(turns) if i and sp == role and turns[i - 1][0] != role and t not in skip]
+        self.activity(f"lle-l{n:02}-reply", unit, "communication", f"Your turn: you are {role}",
+                      f"Reply to each line as {role} would, in your own words. Then compare with the conversation. "
+                      + BUILT_BY_IBETO, "self", items, page_url)
+
+        # 6. writing
+        w = lesson["writing"]
+        at = min(self.found(lesson, cue) for cue in w["cues"])  # every cue checked; the link opens the first
+        self.activity(f"lle-l{n:02}-writing", unit, "writing", "Writing", w["prompt"], "self",
+                      [{"prompt": w["prompt"], "cues": " ".join(w["cues"])}], f"{PLANS_URL}#page={at}")
+
+        self.activity(f"lle-l{n:02}-quiz", unit, "quiz", f"Quiz: lesson {n}",
+                      "A short check: words and sentences from this lesson.", "exact", [dict(i) for i in quiz],
+                      page_url)
+
+
+def add_english_course(con: sqlite3.Connection, raw: Path, audio_dir: Path) -> dict:
+    """The Let's Learn English pilot into `con` (inputs verified against the pins first). Returns counts."""
+    verify(raw)
+    con.execute("INSERT INTO source VALUES (?,?,?,?,?,?)", SOURCE)
+    con.execute("INSERT INTO meta VALUES ('source_sha256', ?)", (sha256(INPUTS),))
+    con.execute("INSERT INTO meta VALUES ('preview', '1')")
+    Course(con, raw, audio_dir).build()
+    count = lambda t: con.execute(f"SELECT count(*) FROM {t}").fetchone()[0]
+    return {"units": count("unit"), "words": count("unit_vocab"), "activities": count("activity"),
+            "items": count("activity_item"), "notes": count("note"), "audio": count("audio"), "problems": []}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("action", choices=["fetch", "pin", "verify"])
+    ap.add_argument("--raw", type=Path, default=Path("~/ibeto-data/raw/lle"))
+    args = ap.parse_args()
+    raw = args.raw.expanduser()
+    if args.action == "fetch":
+        print(f"downloaded {fetch(raw)} files")
+    if args.action == "pin":
+        n = inputs.write_pins(raw, input_urls(raw), INPUTS, "Let's Learn English, Level 1 (VOA Learning English)")
+        print(f"pinned {n} files in {INPUTS}")
+        return
+    verify(raw)
+    print("all inputs match their pins")
+
+
+if __name__ == "__main__":
+    main()

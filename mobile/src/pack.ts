@@ -1264,6 +1264,9 @@ export function quizCheckJapanese(targets: string[], answer: string): JapaneseQu
 export type AnyQuizVerdict = QuizVerdict | FrenchQuizVerdict | JapaneseQuizVerdict;
 
 /** The answer checker for a pack language: French and Japanese have their own; anything else is German's. */
+// English is read with the French rules: punctuation, apostrophe style (I’m = I'm) and a capital on the first letter
+// do not matter, other case differences are 'case' (accepted), accents count. German's checker would apply its
+// article rule (der/die/das) to English answers.
 export function quizChecker(lang: string | null): (targets: string[], answer: string) => AnyQuizVerdict {
-  return lang === 'fr' ? quizCheckFrench : lang === 'ja' ? quizCheckJapanese : quizCheck;
+  return lang === 'fr' || lang === 'en' ? quizCheckFrench : lang === 'ja' ? quizCheckJapanese : quizCheck;
 }

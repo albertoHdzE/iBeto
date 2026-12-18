@@ -22,8 +22,8 @@ const open = (f: string): Db => {
 const ja = open('ja.pack.sqlite');
 const fr = open('fr.pack.sqlite');
 
-test('registry: German, French and the Japanese preview, from the manifest; course and reply language independent', () => {
-  expect(TARGETS).toEqual(['de', 'fr', 'ja']);
+test('registry: German, French, the Japanese and English previews, from the manifest; course and reply language independent', () => {
+  expect(TARGETS).toEqual(['de', 'fr', 'ja', 'en']);
   expect(course('ja')).toMatchObject({chat: 'none', preview: true, script: 'japanese', file: 'ja.pack.sqlite'});
   expect(course('de')).toMatchObject({chat: 'grounded', preview: false, bundled: null});
   expect(course('xx').id).toBe('de');

@@ -1,0 +1,307 @@
+{
+ "about": "Let's Learn English, Level 1 (VOA Learning English, public domain): pilot lessons 1-3. 'plan' is the range of PDF pages (index from 1) of the lesson in the Level 1 lesson plans; every quoted line must be found on one of them. 'key_words_page' is the page the key words are parsed from. The conversation is parsed from the lesson page (the recording's transcript) and compared with the plan's copy; 'plan_differs' lists the known differences, quoted from both. Instructions, prompts and the order of the steps are iBeto's.",
+ "lessons": [
+  {
+   "n": 1,
+   "title": "Welcome!",
+   "level": "A1",
+   "plan": [
+    7,
+    14
+   ],
+   "key_words_page": 11,
+   "speakers": [
+    "Pete",
+    "Anna"
+   ],
+   "role": "Anna",
+   "conversation_end": "Learn the alphabet",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Meeting people",
+      "Introduce yourself"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Verb BE (I am) in introductions; BE + location",
+      "Speaking: Meeting people; Ask question and answer “Are you (name)?”",
+      "Pronunciation: Pronouncing linked sounds"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Set a Goal",
+     "lines": [
+      "“What do you want to do in English after studying for three months?”",
+      "It is best to set a short-term and small goal."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Questions and answers with BE",
+     "lines": [
+      "The conversation between Anna and Pete has questions and answers with the verb BE."
+     ]
+    },
+    {
+     "heading": "I am, I'm",
+     "lines": [
+      "in slow speech, we say, “I am.” In faster speech, we use a contraction, “I’m.”"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "The verb BE: am, are, is",
+    "blanks": [
+     "am",
+     "are",
+     "is"
+    ]
+   },
+   "writing": {
+    "prompt": "Write a conversation between you and another student.",
+    "cues": [
+     "They can model it on the lesson conversation.",
+     "Or, they can make changes by using the names of teachers or classmates."
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "title": "Hello, I'm Anna!",
+   "level": "A1",
+   "plan": [
+    15,
+    24
+   ],
+   "key_words_page": 22,
+   "speakers": [
+    "Jonathan",
+    "Pete",
+    "Anna"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Welcoming",
+      "Saying goodbye"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: BE + noun; BE + location; Subject pronouns: I, you, he, she, we, they",
+      "Pronunciation: Contractions with BE",
+      "Speaking: Asking for names; saying your address"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Preview",
+     "lines": [
+      "Before we study something new, we can preview, or take a look ahead, to start thinking about it. That can help us get ready to learn."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Question words",
+     "lines": [
+      "’Where’ is a question word. It asks for the place.",
+      "‘Who’ is a question word, too. It asks about a person."
+     ]
+    },
+    {
+     "heading": "Contractions with BE",
+     "lines": [
+      "In Lesson 2, there are two contractions (short forms) in the conversation: who’s and you’re.",
+      "The first example is where Jonathan asks, “Hey, Pete! Who’s your friend?” He is asking, “Who is your friend?”",
+      "Later, Pete tells Anna, “Remember to call Marsha at work. Tell her you’re here.” That means “Tell her you are here.”",
+      "this contraction has a different meaning than the pronoun “your.”"
+     ]
+    },
+    {
+     "heading": "Subject pronouns",
+     "lines": [
+      "The pronouns used in this lesson are: I, you, he and she."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Subject pronouns and BE",
+    "blanks": [
+     "I",
+     "you",
+     "he",
+     "she",
+     "we",
+     "they",
+     "am",
+     "is",
+     "are"
+    ]
+   },
+   "writing": {
+    "prompt": "Write a postcard or letter to a friend or family member.",
+    "cues": [
+     "Write a postcard or letter to a friend or family member."
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "title": "I'm Here!",
+   "level": "A1",
+   "plan": [
+    25,
+    36
+   ],
+   "key_words_page": 33,
+   "speakers": [
+    "Anna",
+    "Man",
+    "Marsha"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [
+    [
+     "I want to cook dinner. Oh! Hmmm. Is there a supermarket near here?",
+     "I want to cook dinner. Hum. Is there a supermarket near here?"
+    ],
+    [
+     "There is a big supermarket on our street. And Marsha says I am a good cook! Until next time! Bye!",
+     "There is a big supermarket on my street. And Marsha says I am a good cook! Until next time … !"
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Apologizing: I’m sorry; excuse me"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Place pronouns: here; there",
+      "Pronunciation: Contractions with BE; polite telephone expressions",
+      "Speaking: Giving addresses; telephone numbers; making a telephone call"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Look for ways to practice",
+     "lines": [
+      "I can ask a friend to practice after class, walking home, or even on the phone after I get home from class."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "BE for a place",
+     "lines": [
+      "In English, the verb BE is used with the name of a person or thing.",
+      "It is sometimes used to show the place or position of a person or thing."
+     ]
+    },
+    {
+     "heading": "Here and there",
+     "lines": [
+      "“here” and “there” are opposites. “Here” means something is close to the speaker. “There” means something is away from the speaker."
+     ]
+    },
+    {
+     "heading": "On the telephone",
+     "lines": [
+      "At work, we answer with our name.",
+      "“Hello, this is John.”",
+      "“Hello, is Anna there?”"
+     ]
+    },
+    {
+     "heading": "Contractions with BE",
+     "lines": [
+      "I am I’m",
+      "You are you’re",
+      "He is he’s",
+      "She is she’s",
+      "We are we’re",
+      "They are they’re"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Here and there",
+    "blanks": [
+     "here",
+     "there"
+    ]
+   },
+   "contractions": {
+    "answers_line": "Answers: 1. She’s 2. She’s 3. You’re 4. We’re 5. He’s 6. I’m 7. They’re",
+    "items": [
+     {
+      "sentence": "Marsha is at work",
+      "use": "she + is",
+      "rest": "at work",
+      "answer": "She’s"
+     },
+     {
+      "sentence": "Anna is at the apartment",
+      "use": "she + is",
+      "rest": "at the apartment",
+      "answer": "She’s"
+     },
+     {
+      "sentence": "You are in English class.",
+      "use": "you + are",
+      "rest": "in English class.",
+      "answer": "You’re"
+     },
+     {
+      "sentence": "All of us are studying with Anna.",
+      "use": "we + are",
+      "rest": "studying with Anna.",
+      "answer": "We’re"
+     },
+     {
+      "sentence": "The man is in his office.",
+      "use": "he + is",
+      "rest": "in his office.",
+      "answer": "He’s"
+     },
+     {
+      "sentence": "I am a good student.",
+      "use": "I + am",
+      "rest": "a good student.",
+      "answer": "I’m"
+     },
+     {
+      "sentence": "Anna and Marsha are roommates.",
+      "use": "they + are",
+      "rest": "roommates.",
+      "answer": "They’re"
+     }
+    ]
+   },
+   "writing": {
+    "prompt": "Write the address of a place you want to visit. Write about the place: What can you see or do there?",
+    "cues": [
+     "Write the address of a place you want to visit. Write about the place: What can you see or do there?"
+    ]
+   },
+   "reply_skip": [
+    "One more time. 555-8986. Please be Marsha.",
+    "There is a big supermarket on our street. And Marsha says I am a good cook! Until next time! Bye!"
+   ]
+  }
+ ]
+}

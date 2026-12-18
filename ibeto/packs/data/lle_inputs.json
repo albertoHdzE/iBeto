@@ -1,0 +1,45 @@
+{
+ "source": "Let's Learn English, Level 1 (VOA Learning English)",
+ "files": {
+  "aud/l01.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/02/08/49485bf8-4277-47f6-9abe-617ee2473f8c.mp3",
+   "sha256": "f9bd90edddbb8736f64fb5cb3a34ab5a27aecd6e99510977e7b820caf47c5cf7",
+   "bytes": 236944
+  },
+  "aud/l02.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/02/10/56246d7b-5fa4-42d2-90b0-d403e6b46227.mp3",
+   "sha256": "e943ca83c8a0d33bb3e505ba61cfda86c31f821bd065feb414aa83788faed2db",
+   "bytes": 384603
+  },
+  "aud/l03.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/02/18/a82baaf4-0a91-4d43-8ab6-78f72cef8fce.mp3",
+   "sha256": "8a1d67ab3d32f3895747dc9bed42081f4f13e16ddf0879ade7bcce3ba0a7dcdb",
+   "bytes": 962841
+  },
+  "lesson-plans-level-1.pdf": {
+   "url": "https://docs.voanews.eu/en-us-learn/2021/09/09/fccd8340-337b-4d24-a750-f90c6d2d5843.pdf",
+   "sha256": "8daba536470d0fac24548e4edb128d906782b8c5395fe7ce146c58d804d7a95c",
+   "bytes": 21264031
+  },
+  "pages/l01.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-one/3111026.html",
+   "sha256": "31b3bf8664ed7f5014e2f9f018b91098206c11ed3c1ee5f754256be316e8c74b",
+   "bytes": 133351
+  },
+  "pages/l02.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-2-hello/3113733.html",
+   "sha256": "54ef47f80950b01131e60216c7f3199121df4799efc1cb744a9b13c19a0533cb",
+   "bytes": 134556
+  },
+  "pages/l03.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-3-i-am-here/3126527.html",
+   "sha256": "402adbbfc3197101348c4686f5eb068c16b091bc57c018cd807c04697eebbf60",
+   "bytes": 133629
+  },
+  "request-our-content.html": {
+   "url": "https://learningenglish.voanews.com/p/6861.html",
+   "sha256": "90de492193c103dd524596c060152db40c166bcd6da27d4e11e9dba2b24c8c82",
+   "bytes": 38686
+  }
+ }
+}

@@ -22,6 +22,7 @@ from ibeto.packs.francais_interactif import add_french_course
 from ibeto.packs.grimm import add_grammar
 from ibeto.packs.jpn101 import add_japanese_starter
 from ibeto.packs.lesson_path import add_step_legacy
+from ibeto.packs.lets_learn_english import add_english_course
 from ibeto.packs.lookup import CHECKS_AUX, FACTS_V2, GROUNDING_CONFIG
 
 PACK_FORMAT = 1
@@ -39,6 +40,7 @@ noun sentence masculine feminine neuter""".split()
 # fixture extracted from one) carries the same list; tests check it against a fresh derivation.
 _HOMOGRAPHS = Path(__file__).with_name("de_english_homographs.json")
 LANGS = {
+    "en": {"name": "English", "endonym": "English", "articles": {}},
     "fr": {"name": "French", "endonym": "Français", "articles": {}},
     "ja": {"name": "Japanese", "endonym": "日本語", "articles": {}},
     "de": {"name": "German", "endonym": "Deutsch", "articles": {"m": "der", "f": "die", "n": "das"},
@@ -158,6 +160,12 @@ def build_japanese(raw: Path, out: Path, built: str | None = None) -> dict:
     return build_course("ja", out, lambda con: add_japanese_starter(con, raw), built)
 
 
+def build_english(raw: Path, out: Path, audio_dir: Path, built: str | None = None) -> dict:
+    """The English course pack (Let's Learn English pilot) from the pinned VOA inputs in `raw`; its recordings are
+    encoded into `audio_dir`."""
+    return build_course("en", out, lambda con: add_english_course(con, raw, audio_dir), built)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("lang", choices=sorted(LANGS))
@@ -165,6 +173,7 @@ def main() -> None:
     ap.add_argument("--fi", type=Path, help="dir with the pinned Français interactif inputs (fr)")
     ap.add_argument("--audio", type=Path, help="dir the French recordings are encoded into (fr)")
     ap.add_argument("--jpn101", type=Path, help="dir with the pinned JPN101 PDFs (ja)")
+    ap.add_argument("--lle", type=Path, help="dir with the pinned Let's Learn English inputs (en)")
     ap.add_argument("--dib", help="dir with Deutsch im Blick voc{N}.html pages (de only)")
     ap.add_argument("--grimm", help="dir with Grimm Grammar <slug>.html pages (de only)")
     ap.add_argument("--out", required=True)
@@ -173,6 +182,11 @@ def main() -> None:
     if args.built and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.built):
         ap.error("--built takes YYYY-MM-DD")
     out = Path(args.out).expanduser()
+    if args.lang == "en":
+        if not args.lle or not args.audio or args.fi or args.kaikki:
+            ap.error("the English course takes --lle, --audio and --out")
+        print(f"{out}: {build_english(args.lle.expanduser(), out, args.audio.expanduser(), args.built)}")
+        return
     if args.lang == "ja":
         if not args.jpn101 or args.fi or args.kaikki:
             ap.error("the Japanese starter takes --jpn101 and --out")
