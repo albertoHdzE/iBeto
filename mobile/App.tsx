@@ -45,7 +45,7 @@ import {
   TARGET_PACKS,
   TARGETS,
 } from './src/packStore';
-import {targetName} from './src/courseStrings';
+import {stepStrings, targetName} from './src/courseStrings';
 import {
   lessonLeft,
   lessonStarted,
@@ -56,6 +56,7 @@ import {
   releaseQuietly,
   stopGeneration,
   targetSwitchedSays,
+  welcomeBack,
   turn,
   type ModelPhase,
   type Quiz,
@@ -295,6 +296,14 @@ function Tutor() {
     if (!packs[t] && !TARGET_PACKS[t].download) {
       return; // not installed and nothing to download
     }
+    // coming back after a while to a chapter under way: Beto says welcome back (src/tutor.ts welcomeBack)
+    const db = packs[t];
+    const openId = t === target ? settingsRef.current.unit : settingsRef.current.chapters?.[t] ?? null;
+    const openUnit = db && openId ? units(db).find(u => u.id === openId) ?? null : null;
+    // chats are not kept between launches: an empty chat after a restart counts as long ago (progress is kept)
+    const lastAt = threads[t]?.messages.length ? threads[t]!.at : 0;
+    const welcome = db && !(t === target && chatOpen) ? welcomeBack(db, openUnit, {progress: settingsRef.current.progress,
+      cards: cardsRef.current}, settingsRef.current.language, lastAt, Date.now()) : null;
     if (t !== target) {
       lessonEpoch.current++;
       chatEpoch.current++;
@@ -317,8 +326,11 @@ function Tutor() {
       setStats(null);
       setStreaming(null);
     }
-    setMessagesFor(t, m => (m.length ? m : [targetSwitchedSays(packs[t] ?? null, t, settingsRef.current.language)]));
+    setMessagesFor(t, m => (m.length || welcome ? m : [targetSwitchedSays(packs[t] ?? null, t, settingsRef.current.language)]));
     setChatOpen(true);
+    if (welcome) {
+      betoSays(t, [welcome]);
+    }
   };
 
   /** Start a chapter in its course's chat (the chat is opened first if it is another course's). */
@@ -496,8 +508,9 @@ function Tutor() {
     };
   }, [prepare]);
 
-  const send = async () => {
-    const text = draft.trim();
+  /** Send the draft, or `typed` (a quick reply's label, as if typed; the draft is kept). */
+  const send = async (typed?: string) => {
+    const text = (typed ?? draft).trim();
     if (!text || sending.current) {
       return;
     }
@@ -510,14 +523,16 @@ function Tutor() {
     // no model (absent, downloading, loading, failed): quiz and pack verdicts still answer, by code (tutor.turn)
     const model = phase.kind === 'ready' ? ctx.current : null;
     setMessagesFor(t, [...base, {role: 'user', content: text}]);
-    setDraft('');
+    if (typed === undefined) {
+      setDraft('');
+    }
     setStreaming('');
     try {
       const r = await turn(model, pack, settings.language, unit, quizRef.current, base, text, out => {
         if (live()) {
           setStreaming(out);
         }
-      });
+      }, {progress: settingsRef.current.progress, cards: cardsRef.current});
       if (!live()) {
         return; // unmounted, or another course's chat was opened meanwhile: this reply is dropped
       }
@@ -529,6 +544,13 @@ function Tutor() {
       }
       if (r.stats) {
         setStats(r.stats);
+      }
+      // the chapter's plan (src/lessonPlan.ts): steps done or skipped are saved; a chapter Beto opened becomes the open one
+      if (r.marks?.length) {
+        updateSettings({progress: r.marks.reduce((p, m) => markDone(p, m.unit, m.key, m.result), settingsRef.current.progress)});
+      }
+      if (r.unit && r.unit !== settingsRef.current.unit) {
+        updateSettings({unit: r.unit});
       }
       // what Beto says back appears one message at a time, each after a short pause (src/pace.ts)
       hurry.current = false;
@@ -693,7 +715,7 @@ function Tutor() {
                 )}
               </View>
             )}
-            {quiz && (
+            {quiz && !quiz.teach && (
               <View style={st.lessonBar}>
                 <Text style={st.lessonTitle} numberOfLines={1}>
                   {quiz.practice ? 'Practice' : 'Quiz'}
@@ -736,6 +758,19 @@ function Tutor() {
                   {item.letters ? <Letters d={item.letters} /> : null}
                   <Text style={st.msg}>{item.content}</Text>
                   {item.aside ? <Text style={st.aside}>{item.aside}</Text> : null}
+                  {item.replies && item === messages[messages.length - 1] && streaming === null ? (
+                    <View style={st.replies}>
+                      {item.replies.map(id => (
+                        <Chip
+                          key={id}
+                          testID={`reply-${id}`}
+                          label={stepStrings(settings.language).replies[id]}
+                          onPress={() => (id === 'words' ? setWords({unit: unit?.id ?? null, thenLesson: true})
+                            : send(stepStrings(settings.language).replies[id]))}
+                        />
+                      ))}
+                    </View>
+                  ) : null}
                   {item.start && pack ? (
                     <ChapterButton
                       isOpen={item.start === unit?.id}
@@ -766,6 +801,8 @@ function Tutor() {
                   placeholder={
                     quiz?.practice
                       ? 'The missing word (or ask me anything)…'
+                      : quiz?.teach
+                        ? 'Got it? Or ask me anything…'
                       : quiz
                         ? `Your answer in ${nameOf(target)} (or ask with ?)…`
                         : noChat
@@ -779,7 +816,7 @@ function Tutor() {
                     <View style={st.stopSquare} />
                   </Pressable>
                 ) : draft.trim() ? (
-                  <Pressable testID="send" accessibilityRole="button" accessibilityLabel="Send" hitSlop={6} style={st.send} onPress={send}>
+                  <Pressable testID="send" accessibilityRole="button" accessibilityLabel="Send" hitSlop={6} style={st.send} onPress={() => send()}>
                     <SendIcon color={C.onAccent} under={C.accent} />
                   </Pressable>
                 ) : null}
@@ -1236,6 +1273,7 @@ const st = StyleSheet.create({
   },
   bubbleBtnText: {color: C.onAccent, fontWeight: '700', fontSize: 15},
   aside: {fontSize: 13, lineHeight: 18, color: C.muted, marginTop: 8, fontStyle: 'italic'},
+  replies: {flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10},
   inputRow: {paddingHorizontal: 8, paddingTop: 6},
   inputPill: {
     flexDirection: 'row',

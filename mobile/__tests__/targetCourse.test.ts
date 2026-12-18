@@ -280,7 +280,8 @@ test('French quiz: asked in French wording, graded by the French rules, accents 
   const r2 = await turn(null, fr, 'Spanish', u, r1.quiz, r1.messages, 'Un thé.', () => {});
   expect(r2.route).toBe('quiz:right');
   expect(r2.quiz).toEqual({queue: [], asked: null, right: 1, done: 2});
-  expect(r2.messages[r2.messages.length - 1].content).toMatch(new RegExp(`${courseStrings('Spanish').lastWord}$`, 'u'));
+  expect(r2.messages.some(m => new RegExp(`${courseStrings('Spanish').lastWord}$`, 'u').test(m.content))).toBe(true);
+  expect(r2.marks?.map(m => m.key)).toEqual(['quiz']); // then the chapter's next step
   // the empty chapter: the French notice (no grammar-notes pointer)
   const empty = quizStart(fr, frUnit('fi-03'), 'course', 'Italian');
   expect(empty.quiz).toBeNull();

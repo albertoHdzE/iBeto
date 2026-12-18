@@ -145,7 +145,7 @@ export const isSelfItem = (act: Activity, item: Item): boolean => act.grading ==
 // --- progress -----------------------------------------------------------------------------------------------
 /** Per chapter, the steps finished, by step key (activity or note id): for an activity, the items right of those
  * graded by code. Build 4 keyed them by position (digits); migrateProgress moves those onto step keys. */
-export type StepResult = {right: number; total: number};
+export type StepResult = {right: number; total: number; skipped?: true}; // skipped: passed over, not done
 export type Progress = Record<string, Record<string, StepResult>>;
 
 /** A stored progress object made safe: anything malformed is dropped, the rest kept. */
@@ -162,7 +162,7 @@ export function normalizeProgress(raw: unknown): Progress {
     for (const [ord, r] of Object.entries(steps as Record<string, unknown>)) {
       const x = r as Partial<StepResult> | null;
       if (/^[\w.:-]+$/.test(ord) && x && Number.isInteger(x.right) && Number.isInteger(x.total) && x.right! >= 0 && x.total! >= x.right!) {
-        kept[ord] = {right: x.right!, total: x.total!};
+        kept[ord] = {right: x.right!, total: x.total!, ...(x.skipped === true ? {skipped: true as const} : {})};
       }
     }
     if (Object.keys(kept).length) {

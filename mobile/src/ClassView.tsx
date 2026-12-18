@@ -7,6 +7,7 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 
 import {starterWords, type Cards} from './cards';
 import {hasLessonPath, unitStatus, type Progress} from './course';
+import {planLine, planState} from './lessonPlan';
 import {units, type Db, type Unit} from './pack';
 import {Avatar, ReplyPicker, s as ui} from './ui/parts';
 import {C, R} from './ui/theme';
@@ -63,6 +64,10 @@ export function ClassView({db, id, name, unit, progress, cards, due, language, p
                 <Text testID="class-chapter" style={ui.cardTitle}>{unit.title}</Text>
                 {words.length ? (
                   <Text style={ui.sub}>Starter words: {learned} of {words.length} learned</Text>
+                ) : null}
+                {/* the chapter's plan, as Beto says it in the chat (src/lessonPlan.ts) */}
+                {db ? (
+                  <Text testID="class-plan" style={[ui.sub, st.plan]}>{planLine(planState(db, unit.id, progress, cards), language)}</Text>
                 ) : null}
                 {steps && steps.required ? (
                   <>
@@ -131,6 +136,7 @@ const st = StyleSheet.create({
   head: {alignItems: 'center', gap: 6, marginBottom: 8},
   name: {fontSize: 26, fontWeight: '800', color: C.ink, marginTop: 6},
   label: {marginTop: 22, marginBottom: 8, marginLeft: 6},
+  plan: {marginTop: 6},
   pad: {padding: 16, gap: 4, borderRadius: R.card},
   gap: {marginTop: 16},
   right: {flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1},

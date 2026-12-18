@@ -4,7 +4,9 @@ Beto's hello (no "Course language" legend) and its header has no lesson buttons;
 screen gets a hello from Beto, then its 10 words, then Beto's lead-in and the first gap in their own messages, each
 after a "writing…" pause (never all at once); a hello back to Beto is not judged (the same gap comes again); a near
 miss gets its letters marked and comes back later; "how do I say …?" mid-round is answered from the course and the
-open gap is asked again; the round ends with the score, the chapter's first grammar note and the word quiz.
+open gap is asked again; the round ends with the score and the plan goes on: the first note in a short piece
+with buttons (Tell me more / Got it / Skip), the class screen shows the plan, and after the app is closed and
+opened Beto welcomes back and Continue brings the plan and its step.
 Answers are typed as a learner would (adb input; Japanese through Gboard's romaji keyboard); a Latin-script answer
 with letters adb cannot type (ü, é, ß) is skipped ("skip")."""
 
@@ -164,33 +166,63 @@ def course_run(dev: Device, lang: str, shots: Path):
     dev.find(["Back to our gap:"])
     dev.screenshot(shots / f"{lang}_3_how_say.png")
 
-    # 6. the rest of the round, then the note and the word quiz
+    # 6. the rest of the round; its end: the score, then the plan goes on with the first note, one piece, with buttons
     for _ in range(40):
-        if any("Now without gaps" in label for label, _ in dev.labels()):
+        if any(label.startswith("📖 ") for label, _ in dev.labels()):
             break
         shown, gloss = newest_ask(dev)
         want = answers[gloss]
         send(dev, want if typable(lang, want) else "skip", lang)
     else:
         raise RuntimeError("the round never ended")
-    if dev.by_id("score")[0] != "0/0":
-        raise RuntimeError("the word quiz did not start")
-    dev.screenshot(shots / f"{lang}_4_note_quiz.png")
-    for _ in range(6):  # the score is above the note: scroll the chat back to it
+    ids = dev.ids()  # the buttons are under the newest message: read them before scrolling up
+    for _ in range(6):  # the score is above the note piece: scroll the chat back to it
         if any(label.startswith("Round over:") for label, _ in dev.labels()):
             break
         dev.shell("input", "swipe", "540", "900", "540", "1300", "300")
         time.sleep(0.4)
     over = dev.find(["Round over:"], 5, prefix=True)[0]
-    dev.find(["Now a little grammar from the chapter:"], prefix=True)
+    for _ in range(6):  # and back down to the buttons
+        dev.shell("input", "swipe", "540", "1300", "540", "700", "300")
+        time.sleep(0.3)
+    if "reply-next" not in ids or "reply-skip" not in ids:
+        raise RuntimeError(f"no quick replies under the note piece: {sorted(i for i in ids if i.startswith('reply-'))}")
+    if "score" in ids:
+        raise RuntimeError("the quiz bar is shown during a grammar step")
+    dev.screenshot(shots / f"{lang}_4_note_piece.png")
 
-    # 7. the class screen with the chapter open
+    # 7. step by step: more (if the note has more), got it, skip; each by its button
+    if "reply-more" in ids:
+        dev.tap_id("reply-more")
+        settle(dev)
+        dev.find([" · 2/"], contains=True)
+    dev.tap_id("reply-next")
+    settle(dev)
+    dev.tap_id("reply-skip")
+    settle(dev)
+    dev.screenshot(shots / f"{lang}_5_steps.png")
+
+    # 8. the class screen shows the plan
     dev.tap_fixed("open-class")
     dev.find([title])
-    dev.find(["Starter words: 10 of 10 learned"])
-    dev.screenshot(shots / f"{lang}_5_class_open.png")
+    plan = dev.by_id("class-plan")[0]
+    if "✓ Words · ✓ Gaps" not in plan:
+        raise RuntimeError(f"class screen plan: {plan!r}")
+    dev.screenshot(shots / f"{lang}_6_class_plan.png")
     dev.tap_fixed("class-close")
-    return f"{c['name']} {title}: {over!r} (lead-in {lead_in:.1f}s after the words)"
+
+    # 9. the app closed and opened again (chats are not kept): Beto welcomes back; Continue gives the plan and the step
+    dev.shell("am", "force-stop", PACKAGE)
+    dev.launch()
+    dev.open_chat(c["name"])
+    dev.find(["Welcome back! 👋 We were on"], 20, prefix=True)
+    ensure_gone(dev, ["Hi! 👋 I'm Beto."])
+    dev.tap_id("reply-continue")
+    settle(dev)
+    dev.find(["Here's our plan for"], prefix=True)
+    dev.screenshot(shots / f"{lang}_7_welcome_back.png")
+    return f"{c['name']} {title}: {over!r}, steps by button, plan on the class screen ({plan!r}), welcome back " \
+        f"(lead-in {lead_in:.1f}s after the words)"
 
 
 def main():

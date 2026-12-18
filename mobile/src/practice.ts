@@ -2,8 +2,7 @@
 // The one owner of cloze making and of the letter diff. The verdict on an answer is the course's own quiz checker
 // (pack.quizChecker: German case/article, French accents, Japanese script/small kana/voicing); this module only
 // decides what is blanked, which typed letters are wrong, and the order of the round. No model is involved.
-import {noteSections, quizChecker, unitNotes, type AnyQuizVerdict, type Db} from './pack';
-import {noteLabel} from './chapterAsk';
+import {quizChecker, type AnyQuizVerdict, type Db} from './pack';
 import {starterWords, type Cards, type Word} from './cards';
 import {sayAsked} from './howSay';
 
@@ -212,37 +211,4 @@ export function practiceIntent(c: Cloze, text: string, verdict: AnyQuizVerdict, 
   const itemWords = [...c.full.matchAll(TOKEN)].length;
   const asks = /[?？]/u.test(t) && !/[?？]/u.test(c.full);
   return asks || sayAsked(t) || words > itemWords + 2 || (words >= 3 && GREETS.test(t)) ? 'other' : 'answer';
-}
-
-// ---- after the round: the chapter's first grammar note ----
-const NOTE_CHARS = 320;
-const NOTE_MIN_WORDS = 3; // a shorter line is a table cell or a lone example: the excerpt stops there
-
-/** The opening of the chapter's first grammar note, as the course writes it: its first prose lines up to ~320
- * characters (stopping at a table or a lone word), with the note's title and its source's credit; null if none. */
-export function noteOpening(db: Db, unit: string): {title: string; excerpt: string; credit: string} | null {
-  const n = unitNotes(db, unit)[0];
-  if (!n) {
-    return null;
-  }
-  const body = noteSections(db, String(n.id)).find(x => String(x.body).trim())?.body ?? '';
-  const lines = String(body).split('\n').map(l => l.trim()).filter(Boolean);
-  let excerpt = '';
-  for (const l of lines) {
-    if (l.split(/\s+/u).length < NOTE_MIN_WORDS || excerpt.length + l.length + 1 > NOTE_CHARS) {
-      break;
-    }
-    excerpt += (excerpt ? '\n' : '') + l;
-  }
-  if (!excerpt && lines[0]) {
-    // one long first line: cut at its last sentence end within the limit
-    const head = lines[0].slice(0, NOTE_CHARS);
-    const end = Math.max(head.lastIndexOf('. '), head.lastIndexOf(': '));
-    excerpt = end > 40 ? head.slice(0, end + 1) : `${head.trim()}…`;
-  }
-  if (!excerpt) {
-    return null;
-  }
-  const src = db.all('SELECT s.title, s.license FROM note n JOIN source s ON s.id = n.source WHERE n.id = ?', [n.id])[0];
-  return {title: noteLabel(String(n.title)), excerpt, credit: src ? `${src.title} · ${src.license}` : ''};
 }

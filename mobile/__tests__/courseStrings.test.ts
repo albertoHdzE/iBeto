@@ -133,7 +133,9 @@ test('a Spanish quiz asks, scores and ends exactly like the English one', async 
   // the last word
   const last: Quiz = {queue: [], asked: first, right: 0, done: 0};
   const r = await turn(null, pack, 'Italian', u, last, [], first[1][0], () => {});
-  expect(r.messages[r.messages.length - 1].content).toMatch(/\n\nEra l'ultima parola\.$/u);
+  // the quiz's last word, then Beto goes on with the chapter's plan (src/lessonPlan.ts): the quiz step is marked done
+  expect(r.messages.some(m => /\n\nEra l'ultima parola\.$/u.test(m.content))).toBe(true);
+  expect(r.marks).toEqual([{unit: u.id, key: 'quiz', result: {right: 1, total: 1}}]);
   expect(r.quiz).toEqual({queue: [], asked: null, right: 1, done: 1});
   expect(quizStop(r.quiz!, 'Portuguese').content).toBe('Fim do quiz: 1 de 1 respostas certas.');
 });

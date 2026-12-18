@@ -11,13 +11,17 @@ import {
   otherCourseStrings,
   practiceStrings,
   sayStrings,
+  stepStrings,
   targetName,
   targetSwitched,
 } from './courseStrings';
 import {course} from './courses';
 import type {Cards} from './cards';
+import {markDone, type Progress, type StepResult} from './course';
+import {noteCredit, notePieces, planLine, planState, type Atom} from './lessonPlan';
+export {planLine};
 import {sayAsked, sayCredit, sayHits} from './howSay';
-import {checkCloze, isRight, noteOpening, practiceIntent, practiceNext, practiceRound, type Cloze, type Practice} from './practice';
+import {checkCloze, isRight, practiceIntent, practiceNext, practiceRound, SKIP, SOCIAL, type Cloze, type Practice} from './practice';
 
 import {
   coursePointer,
@@ -49,6 +53,7 @@ import {
   reply,
   tutorSetup,
   type ChatMessage,
+  type ReplyId,
   type ReplyStats,
 } from './llm';
 import type {ModelSpec} from './models';
@@ -56,7 +61,13 @@ import type {ModelSpec} from './models';
 /** The chapter's word quiz (queue/asked) or, while `practice` is set, Beto's fill-in-the-blank round (src/practice.ts;
  * queue and asked are then empty). right/done count the answers of either (the score shown in the chat). */
 export type Quiz = {queue: [string, string[]][]; asked: [string, string[]] | null; right: number; done: number;
-  practice?: Practice};
+  practice?: Practice; teach?: Teach};
+/** A grammar step open in the chat (src/lessonPlan.ts): which note, which of its pieces was sent last. */
+export type Teach = {unit: string; note: string; piece: number};
+/** What the turn finished or skipped in the chapter's plan: the app saves it in the learner's progress. */
+export type Mark = {unit: string; key: string; result: StepResult};
+/** The learner's saved state the plan is read from. */
+export type Learner = {progress: Progress; cards: Cards};
 
 /** The words for a verdict of the course's checker, written by code, in the course's own wording (German: GERMAN_QUIZ,
  * French: FRENCH_QUIZ, any other course: OTHER) and the reply language. */
@@ -104,8 +115,8 @@ export function targetSwitchedSays(pack: Db | null, target: Target, language?: s
 }
 
 /** quiz is null when the chapter has no words to practise (the message says so). */
-export function quizStart(pack: Db, unit: Unit, order: 'random' | 'course' = 'random', language?: string):
-  {quiz: Quiz | null; message: ChatMessage} {
+export function quizStart(pack: Db, unit: Unit, order: 'random' | 'course' = 'random', language?: string,
+  max = Infinity): {quiz: Quiz | null; message: ChatMessage} {
   const items = quizItems(pack, unit.id);
   const say = courseStrings(language);
   const target = packTarget(pack);
@@ -114,7 +125,7 @@ export function quizStart(pack: Db, unit: Unit, order: 'random' | 'course' = 'ra
       message: byCode((target === 'de' ? say : target === 'fr' ? frenchPilotStrings(language)
         : otherCourseStrings(language)).quizEmpty(unit.title))};
   }
-  const [first, ...rest] = order === 'random' ? shuffled(items) : items;
+  const [first, ...rest] = (order === 'random' ? shuffled(items) : items).slice(0, max);
   return {quiz: {queue: rest, asked: first, right: 0, done: 0},
     message: byCode(say.quizStart(unit.title, quizAsk(first, language, target)))};
 }
@@ -139,29 +150,22 @@ export function practiceStart(pack: Db, unit: Unit, language?: string, cards: Ca
     messages: [byCode(practiceStrings(language).start(afterWords)), byCode(clozeAsk(p.asked))]};
 }
 
-/** The end of a round: the score, the chapter's first grammar note (an excerpt, credited), then its word quiz. */
-function practiceEnd(pack: Db, unit: Unit | null, right: number, done: number, language?: string):
-  {messages: ChatMessage[]; quiz: Quiz | null} {
-  const s = practiceStrings(language);
-  const out: ChatMessage[] = [byCode(s.done(right, done))];
+/** The end of a round: the score, then the chapter's next step (src/lessonPlan.ts), the round marked done. */
+function practiceEnd(pack: Db, unit: Unit | null, right: number, done: number, language: string | undefined,
+  learner: Learner): {messages: ChatMessage[]; quiz: Quiz | null; marks: Mark[]} {
+  const out: ChatMessage[] = [byCode(practiceStrings(language).done(right, done))];
   if (!unit) {
-    return {messages: out, quiz: null};
+    return {messages: out, quiz: null, marks: []};
   }
-  const note = noteOpening(pack, unit.id);
-  if (note) {
-    out.push({...byCode(s.note(note.title, note.excerpt)), ...(note.credit ? {aside: note.credit} : {})});
-  }
-  const q = quizStart(pack, unit, 'random', language);
-  if (q.quiz?.asked) {
-    out.push(byCode(s.quizNext), byCode(quizAsk(q.quiz.asked, language, packTarget(pack))));
-  }
-  return {messages: out, quiz: q.quiz};
+  const marks = [{unit: unit.id, key: 'gaps', result: {right, total: done}}];
+  const next = nextStep(pack, unit, learner, marks, language);
+  return {messages: [...out, ...next.messages], quiz: next.quiz, marks};
 }
 
 /** A message during the round: an answer (checked by code, letter by letter), a skip, or anything else (the usual
  * turn, `rest`, answers it; then the open item is asked again). */
 async function practiceTurn(pack: Db, language: string, unit: Unit | null, quiz: Quiz & {practice: Practice},
-  messages: ChatMessage[], text: string, rest: () => Promise<Turn>): Promise<Turn> {
+  messages: ChatMessage[], text: string, rest: () => Promise<Turn>, learner: Learner): Promise<Turn> {
   const p = quiz.practice;
   const s = practiceStrings(language);
   const target = packTarget(pack);
@@ -190,9 +194,9 @@ async function practiceTurn(pack: Db, language: string, unit: Unit | null, quiz:
       stats: null, facts: '', route: `practice:${intent === 'skip' ? 'skip' : checked.verdict}`};
   }
   const open = units(pack).find(u => u.id === p.unit) ?? unit;
-  const end = practiceEnd(pack, open, right, done, language);
+  const end = practiceEnd(pack, open, right, done, language, learner);
   return {messages: [...messages, user, answer, ...end.messages], quiz: end.quiz,
-    stats: null, facts: '', route: `practice:${checked.verdict}:end`};
+    stats: null, facts: '', route: `practice:${checked.verdict}:end`, marks: end.marks};
 }
 
 /** "How do I say X?" (or "what does X mean?") answered from the open course's words, by code, with the chapter
@@ -214,7 +218,7 @@ function sayTurn(pack: Db, target: Target, language: string, unit: Unit | null, 
 }
 
 export type Turn = {messages: ChatMessage[]; quiz: Quiz | null; stats: ReplyStats | null; facts: string; route: string;
-  raw?: string};
+  raw?: string; marks?: Mark[]; unit?: string};
 
 // "Why?" right after the code's haben/sein verdict (§29): grounded on the course's auxiliary rule (VERDICT_WHY),
 // not left to the model's memory (Review 7 F1: it said "sehen, hören, wissen take sein")
@@ -335,13 +339,176 @@ export async function turn(
   messages: ChatMessage[],
   text: string,
   onText: (soFar: string) => void,
+  learner: Learner = {progress: {}, cards: {}},
 ): Promise<Turn> {
+  const rest = () => courseOrGerman(ctx, pack, language, unit, quiz, messages, text, onText);
+  if (pack && quiz?.teach) {
+    return teachTurn(pack, language, quiz as Quiz & {teach: Teach}, messages, text, learner, rest);
+  }
   if (pack && quiz?.practice) {
     // the round: open while it lasts; any other message is answered with the round paused (quiz kept as it is)
-    return practiceTurn(pack, language, unit, quiz as Quiz & {practice: Practice}, messages, text,
-      () => courseOrGerman(ctx, pack, language, unit, quiz, messages, text, onText));
+    return practiceTurn(pack, language, unit, quiz as Quiz & {practice: Practice}, messages, text, rest, learner);
   }
-  return courseOrGerman(ctx, pack, language, unit, quiz, messages, text, onText);
+  if (pack && !quiz?.asked) {
+    const step = stepAsked(text);
+    if (step) {
+      return step === 'other' ? {messages: [...messages, {role: 'user', content: text, code: true},
+        byCode(stepStrings(language).other)], quiz, stats: null, facts: '', route: 'step:other'}
+        : startTurn(pack, language, unit, messages, text, learner);
+    }
+  }
+  const r = await rest();
+  // the word quiz's last answer: the quiz step is done, the plan goes on
+  if (pack && unit && quiz?.asked && !quiz.practice && r.quiz && !r.quiz.asked && r.route.startsWith('quiz:')) {
+    const marks = [{unit: unit.id, key: 'quiz', result: {right: r.quiz.right, total: r.quiz.done}}];
+    const next = nextStep(pack, unit, learner, marks, language);
+    return {...r, messages: [...r.messages, ...next.messages], quiz: next.quiz ?? r.quiz, marks};
+  }
+  return r;
+}
+
+// ---- step by step (src/lessonPlan.ts): the chapter's plan, one small piece at a time ----
+const applyMarks = (progress: Progress, marks: Mark[]) =>
+  marks.reduce((p, m) => markDone(p, m.unit, m.key, m.result), progress);
+
+const withReplies = (m: ChatMessage, replies: ReplyId[]): ChatMessage => ({...m, replies});
+
+/** One piece of a grammar note, the course's text unchanged and credited, with its quick replies. */
+function pieceSays(pack: Db, atom: Atom, i: number): ChatMessage {
+  const pieces = notePieces(pack, atom.noteId!);
+  const credit = noteCredit(pack, atom.noteId!);
+  const head = `📖 ${atom.title}${pieces.length > 1 ? ` · ${i + 1}/${pieces.length}` : ''}`;
+  return withReplies({...byCode(`${head}\n\n${pieces[i]}`), ...(credit ? {aside: credit} : {})},
+    i + 1 < pieces.length ? ['next', 'more', 'skip'] : ['next', 'skip']);
+}
+
+/** Beto starts a step of the chapter (null: the chapter is done). */
+function stepStart(pack: Db, unit: Unit, atom: Atom | null, language: string | undefined, cards: Cards):
+  {messages: ChatMessage[]; quiz: Quiz | null} {
+  const s = stepStrings(language);
+  if (!atom) {
+    return {messages: [byCode(s.chapterDone(unit.title))], quiz: null};
+  }
+  if (atom.kind === 'words') {
+    return {messages: [withReplies(byCode(s.wordsNext), ['words'])], quiz: null};
+  }
+  if (atom.kind === 'gaps') {
+    const p = practiceStart(pack, unit, language, cards);
+    return p ?? {messages: [byCode(s.chapterDone(unit.title))], quiz: null};
+  }
+  if (atom.kind === 'note') {
+    return {messages: [pieceSays(pack, atom, 0)],
+      quiz: {queue: [], asked: null, right: 0, done: 0, teach: {unit: unit.id, note: atom.noteId!, piece: 0}}};
+  }
+  const q = quizStart(pack, unit, 'random', language, STEP_QUIZ);
+  return {messages: [q.message], quiz: q.quiz};
+}
+/** The quiz step: a few of the chapter's words, not all of them (a step is small). */
+export const STEP_QUIZ = 10;
+
+/** The step after these marks. */
+function nextStep(pack: Db, unit: Unit, learner: Learner, marks: Mark[], language: string | undefined) {
+  const state = planState(pack, unit.id, applyMarks(learner.progress, marks), learner.cards);
+  return stepStart(pack, unit, state.current, language, learner.cards);
+}
+
+// what the learner says to a step: "tell me more", "got it"/"next"/"ok" (or a hello), "skip"; the quick replies' labels
+// in any reply language count as typed
+const MORE = /^\W*(tell me more|more|more please|explain( more| that)?|m[aá]s|cu[eé]ntame m[aá]s|expl[ií]ca(me)?( m[aá]s)?|plus|dis-m'en plus|explique|di pi[uù]|dimmi di pi[uù]|spiega(mi)?|mais|conta mais|explica|mehr|erz[aä]hl mehr|erkl[aä]r)\W*$/iu;
+const NEXT = /^\W*(next|got it|understood|done|clear|entendido|entendi|listo|siguiente|compris|suivant|capito|prossimo|pr[oó]ximo|verstanden|n[aä]chste|alles klar)\W*$/iu;
+// "teach me", "what's next", "continue" (outside a round or quiz): Beto opens the plan
+const START = /^\W*(teach me|let'?s (start|begin|continue|go on|learn)|what'?s next|continue|go on|ens[eé][ñn]ame|sigamos|seguimos|seguir|continuar|contin[uú]a|qu[eé] sigue|apprends-moi|on continue|continuons|continuer|la suite|insegnami|continuiamo|continua|andiamo avanti|ensina-me|me ensina|vamos continuar|bring mir|lass uns (anfangen|weitermachen)|weitermachen|was kommt (jetzt|als n[aä]chstes))\b/iu;
+const OTHER = /^\W*(something else|otra cosa|autre chose|qualcos'altro|outra coisa|etwas anderes)\W*$/iu;
+const LABELS = (id: ReplyId) => new Set(['English', 'Spanish', 'French', 'Italian', 'Portuguese']
+  .map(l => stepStrings(l).replies[id].toLowerCase()));
+
+/** "Teach me", "continue" (start the plan), "something else", or null. */
+export function stepAsked(text: string): 'start' | 'other' | null {
+  const t = text.trim();
+  if (LABELS('other').has(t.toLowerCase()) || OTHER.test(t)) {
+    return 'other';
+  }
+  return LABELS('continue').has(t.toLowerCase()) || START.test(t) ? 'start' : null;
+}
+
+/** During a grammar step: more of the note, done (next step), skipped, or anything else. */
+export function teachIntent(text: string): 'more' | 'next' | 'skip' | 'other' {
+  const t = text.trim();
+  const low = t.toLowerCase();
+  if (LABELS('more').has(low) || MORE.test(t)) {
+    return 'more';
+  }
+  if (LABELS('next').has(low) || NEXT.test(t) || SOCIAL.test(t)) {
+    return 'next';
+  }
+  return LABELS('skip').has(low) || SKIP.test(t) ? 'skip' : 'other';
+}
+
+/** A message while a grammar step is open. */
+async function teachTurn(pack: Db, language: string, quiz: Quiz & {teach: Teach}, messages: ChatMessage[], text: string,
+  learner: Learner, rest: () => Promise<Turn>): Promise<Turn> {
+  const t = quiz.teach;
+  const unit = units(pack).find(u => u.id === t.unit);
+  const state = unit ? planState(pack, unit.id, learner.progress, learner.cards) : null;
+  const atom = state?.atoms.find(a => a.atom.noteId === t.note)?.atom;
+  if (!unit || !atom) {
+    return rest();
+  }
+  const s = stepStrings(language);
+  const user: ChatMessage = {role: 'user', content: text, code: true};
+  const intent = teachIntent(text);
+  if (intent === 'other') {
+    const r = await rest();
+    const more = t.piece + 1 < notePieces(pack, t.note).length;
+    return {...r, messages: [...r.messages, withReplies(byCode(s.goOn), more ? ['next', 'more', 'skip'] : ['next', 'skip'])],
+      quiz};
+  }
+  if (intent === 'more' && t.piece + 1 < notePieces(pack, t.note).length) {
+    return {messages: [...messages, user, pieceSays(pack, atom, t.piece + 1)],
+      quiz: {...quiz, teach: {...t, piece: t.piece + 1}}, stats: null, facts: '', route: 'step:more'};
+  }
+  const result: StepResult = intent === 'skip' ? {right: 0, total: 0, skipped: true} : {right: 0, total: 0};
+  const marks = [{unit: unit.id, key: atom.key, result}];
+  const next = nextStep(pack, unit, learner, marks, language);
+  return {messages: [...messages, user, ...(intent === 'more' ? [byCode(s.noMore)] : []), ...next.messages],
+    quiz: next.quiz, stats: null, facts: '', route: `step:${intent}`, marks};
+}
+
+/** "Teach me something" / "continue": the plan of the open chapter (or the first unfinished one) in one line, then
+ * its current step. */
+function startTurn(pack: Db, language: string, unit: Unit | null, messages: ChatMessage[], text: string,
+  learner: Learner): Turn {
+  const user: ChatMessage = {role: 'user', content: text, code: true};
+  const s = stepStrings(language);
+  const open = unit && planState(pack, unit.id, learner.progress, learner.cards).current ? unit
+    : units(pack).find(u => planState(pack, u.id, learner.progress, learner.cards).current) ?? null;
+  if (!open) {
+    return {messages: [...messages, user, byCode(s.courseDone)], quiz: null, stats: null, facts: '', route: 'step:all-done'};
+  }
+  const state = planState(pack, open.id, learner.progress, learner.cards);
+  const first = stepStart(pack, open, state.current, language, learner.cards);
+  return {messages: [...messages, user, byCode(s.plan(open.title, planLine(state, language))), ...first.messages],
+    quiz: first.quiz, stats: null, facts: '', route: `step:start:${state.current!.kind}`,
+    ...(open.id !== unit?.id ? {unit: open.id} : {})};
+}
+
+/** Beto's welcome when the learner comes back to a chat after a while with a chapter under way, or null. */
+export const WELCOME_AFTER_MS = 60 * 60 * 1000;
+export function welcomeBack(pack: Db, unit: Unit | null, learner: Learner, language: string | undefined,
+  lastAt: number, now: number): ChatMessage | null {
+  if (!unit || now - lastAt < WELCOME_AFTER_MS) {
+    return null;
+  }
+  const state = planState(pack, unit.id, learner.progress, learner.cards);
+  if (!state.current || state.atoms.every(a => a.status === 'todo')) {
+    return null; // done, or not started: nothing to come back to
+  }
+  const s = stepStrings(language);
+  const k = state.current.kind;
+  const notes = state.atoms.filter(a => a.atom.kind === 'note');
+  const step = k === 'words' ? s.words : k === 'gaps' ? s.gaps : k === 'quiz' ? s.quiz
+    : `${s.grammar(notes.findIndex(n => n.atom === state.current) + 1, notes.length)} (${state.current.title})`;
+  return withReplies(byCode(s.welcome(unit.title, step)), ['continue', 'other']);
 }
 
 async function courseOrGerman(

@@ -10,11 +10,12 @@ import path from 'path';
 import {starterWords, type Word} from '../src/cards';
 import {units, type Db, type Unit} from '../src/pack';
 import {
-  checkCloze, cloze, diffText, letterDiff, MAX_BACK, noteOpening, PHRASE_BLANK, practiceIntent, practiceNext,
+  checkCloze, cloze, diffText, letterDiff, MAX_BACK, PHRASE_BLANK, practiceIntent, practiceNext,
   practiceRound, type Cloze,
 } from '../src/practice';
 import {practiceStart, quizStop, turn, type Quiz} from '../src/tutor';
 import {practiceStrings} from '../src/courseStrings';
+import {chapterAtoms, noteCredit, notePieces} from '../src/lessonPlan';
 import type {ChatMessage} from '../src/llm';
 import {aux4Db, nodeDb} from '../test-utils/packDb';
 
@@ -164,47 +165,40 @@ test('practiceIntent: a hello or an "ok" back to Beto is not judged; the right o
   expect(it(yes, 'ja')).toBe('answer');
 });
 
-test('noteOpening: the first note of a chapter, short and credited', () => {
-  for (const [db, unit] of [[de, 'dib-01'], [fr, 'fi-c01'], [ja, 'jpn-01']] as const) {
-    const n = noteOpening(db, unit)!;
-    expect(n.excerpt.length).toBeGreaterThan(40);
-    expect(n.excerpt.length).toBeLessThanOrEqual(330);
-    expect(n.credit).toMatch(/CC BY/u);
-  }
-  expect(noteOpening(de, 'dib-01')!.title).toBe('nominative case');
-});
-
 // ---- the round through tutor.turn, as the chat runs it ----
 const unitOf = (db: Db, id: string) => units(db).find(u => u.id === id) as Unit;
 async function say(db: Db, unit: Unit, quiz: Quiz | null, messages: ChatMessage[], text: string) {
   return turn(null, db, 'English', unit, quiz, messages, text, () => {});
 }
 
-test.each(PACKS)('%s: a round answered right ends with the score, the first note and the word quiz', async (_l, db) => {
+test.each(PACKS)('%s: a round answered right ends with the score, then the plan goes on: the first note, a piece', async (_l, db) => {
   const unit = units(db)[0];
   const start = practiceStart(db, unit, 'English')!;
   // what the round is, then the first gap in its own message
   expect(start.messages.map(m => m.content)).toEqual([practiceStrings('English').start(false),
     `${start.quiz.practice!.asked.shown}\n“${start.quiz.practice!.asked.gloss}”`]);
+  const learner = {progress: {[unit.id]: {words: {right: 0, total: 0}}}, cards: {}}; // its words seen
   let quiz: Quiz | null = start.quiz;
   let messages: ChatMessage[] = start.messages;
+  let marks;
   let n = 0;
   while (quiz?.practice && n < 30) {
-    const r = await say(db, unit, quiz, messages, quiz.practice.asked.blank);
+    const r = await turn(null, db, 'English', unit, quiz, messages, quiz.practice.asked.blank, () => {}, learner);
     expect(r.route).toMatch(/^practice:right/u);
-    ({quiz, messages} = r);
+    ({quiz, messages, marks} = r);
     n++;
   }
   expect(n).toBe(starterWords(db, unit.id).length);
-  const tail = messages.slice(-4).map(m => m.content).join('\n');
-  expect(tail).toContain(`Round over: ${n} of ${n} right.`);
-  expect(tail).toContain('Now without gaps');
-  const note = noteOpening(db, unit.id)!;
-  const noteMsg = messages.find(m => m.content.includes(note.excerpt))!; // the first note, with its credit (Review F3)
-  expect(noteMsg.content).toContain(note.title);
-  expect(noteMsg.aside).toBe(note.credit);
-  expect(quiz?.practice).toBeUndefined();
-  expect(quiz?.asked).not.toBeNull(); // the word quiz is open
+  expect(marks).toEqual([{unit: unit.id, key: 'gaps', result: {right: n, total: n}}]);
+  expect(messages[messages.length - 2].content).toBe(`Round over: ${n} of ${n} right.`);
+  // the chapter's first note, its first piece only: the course's text, credited, with quick replies (Review F3)
+  const first = chapterAtoms(db, unit.id).find(a => a.kind === 'note')!;
+  const piece = messages[messages.length - 1];
+  expect(piece.content).toContain(`📖 ${first.title}`);
+  expect(piece.content).toContain(notePieces(db, first.noteId!)[0]);
+  expect(piece.aside).toBe(noteCredit(db, first.noteId!));
+  expect(piece.replies).toContain('next');
+  expect(quiz?.teach).toEqual({unit: unit.id, note: first.noteId, piece: 0});
   expect(messages.every(m => m.role === 'user' || m.code)).toBe(true); // no model message anywhere
 });
 
@@ -241,10 +235,8 @@ test('a hello mid-round: Beto answers in kind and asks the same gap again; nothi
   const start = practiceStart(de, unit, 'English', {}, true)!;
   expect(start.messages[0].content).toBe(practiceStrings('English').start(true));
   const asked = start.quiz.practice!.asked;
-  if (asked.full.toLowerCase().startsWith('hallo')) {
-    throw new Error('test needs a first item that is not Hallo');
-  }
-  const r = await say(de, unit, start.quiz, start.messages, 'Hallo!');
+  const hi = asked.full.toLowerCase().startsWith('hallo') ? 'ok' : 'Hallo!'; // the round's order is random
+  const r = await say(de, unit, start.quiz, start.messages, hi);
   expect(r.route).toBe('practice:social');
   expect(r.quiz).toBe(start.quiz);
   expect(r.messages.slice(-2).map(m => m.content)).toEqual(['😊 Here you go:', `${asked.shown}\n“${asked.gloss}”`]);

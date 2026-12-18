@@ -26,7 +26,23 @@ export type ChatMessage = {
   start?: string;
   /** a practice answer's letters, the learner's and the course's (src/practice.ts letterDiff), shown above it */
   letters?: LetterDiff;
+  /** quick replies under Beto's message (src/lessonPlan.ts steps): tapping one sends its label, or opens the words */
+  replies?: ReplyId[];
 };
+
+export type ReplyId = 'next' | 'more' | 'skip' | 'words' | 'continue' | 'other';
+
+/** A model reply's length cap (tokens): a chat message, not a lecture (user feedback 2026-12-17: "Teach me
+ * something" got a monologue). The prompt asks for two or three short sentences; this is the backstop. */
+export const REPLY_TOKENS = 200;
+
+/** A reply cut at the token cap, back to its last full sentence (unchanged if it has none). */
+export function wholeSentences(text: string): string {
+  const t = text.trimEnd();
+  const ends = [...t.matchAll(/[.!?…。！？](?=\s|$)/gu)];
+  const last = ends[ends.length - 1];
+  return last && last.index! >= t.length / 3 ? t.slice(0, last.index! + 1) : t;
+}
 
 /** What the model sees of the conversation: no app-written message, no aside. */
 export const modelHistory = (h: ChatMessage[]) =>
@@ -136,7 +152,7 @@ export async function reply(
       jinja: true,
       enable_thinking: false,
       reasoning_format: 'auto', // any stray reasoning goes to reasoning_content, not the reply
-      n_predict: 512,
+      n_predict: REPLY_TOKENS,
       temperature: 0.3,
     },
     data => {
@@ -144,8 +160,9 @@ export async function reply(
       onText(withoutCodeLines(data.content ?? raw));
     },
   );
+  const text = withoutCodeLines(res.content ?? res.text);
   return {
-    text: withoutCodeLines(res.content ?? res.text),
+    text: res.stopped_limit ? wholeSentences(text) : text,
     raw: res.content ?? res.text, // before the filter: the self-test logs it, so a copied line stays visible
     stats: {
       tokensPerSecond: res.timings?.predicted_per_second ?? 0,
