@@ -17,6 +17,7 @@ from ibeto.packs.lets_learn_english import (
     gap,
     key_words,
     sentences,
+    word_forms,
 )
 from ibeto.packs.lesson_path import quote_on, squashed
 
@@ -32,6 +33,7 @@ def test_sentences_keep_an_ellipsis_inside_the_sentence():
     assert sentences("Right. Thanks ... Ms. Weaver") == ["Right.", "Thanks ... Ms. Weaver"]  # a title is not an end
     assert sentences("In Washington, D.C. seeing a politician is usual. Seeing the Queen is not!") == [
         "In Washington, D.C. seeing a politician is usual.", "Seeing the Queen is not!"]  # nor an abbreviation
+    assert sentences("I want to see the U.S. Capitol. Me too!") == ["I want to see the U.S. Capitol.", "Me too!"]
 
 
 def test_page_typos_are_corrected_and_must_be_used():
@@ -110,6 +112,53 @@ def test_key_words_take_the_dash_and_stop_variants_and_end_at_a_second_list():
                                ("shrimp", "n", "small shellfish"), ("traditional", "adj", "following the tradition")]
 
 
+def test_key_words_take_forms_stops_senses_phrases_and_subheadings():
+    # lessons 25-31: "build / built", "catch/caught", "be careful!", "Watch out!", "Guess what?", "(air)plane",
+    # "proper noun", "um–hum / uh-huh - interjection —", a second sense ("- n."), a phrase with the word above, a
+    # title-case sub-heading before more entries, and a definition's capitalized last line ending in a stop
+    page = ("Key Words\nbuild / built - v. to make\nbe careful! - an instruction to take care\ncatch/caught - v. to "
+            "capture\nmemory - n. the power of remembering\nin memory of or in someone’s memory - made to honor\n"
+            "Watch out! - phrasal verb. to be aware\nGuess what? - expression. a phrase\n(air)plane - n. a vehicle\n"
+            "Potomac River - proper noun. a river\nbrake - v. to use the brake\n- n. a device for slowing\n"
+            "um–hum / uh-huh - interjection — used to express agreement\nFord’s Theatre - n. the site of the shooting of"
+            "\nPresident Abraham Lincoln on April 14, 1865.\nplanet - n. a large object\nPast Tense Verbs\n"
+            "cut / cut - v. to use a sharp tool\nAmerican Presidents and Symbols (Part Two)\nAbraham Lincoln\n"
+            "America’s 16th President")
+    assert key_words(page) == [
+        ("build / built", "v", "to make"), ("be careful!", "", "an instruction to take care"),
+        ("catch/caught", "v", "to capture"), ("memory", "n", "the power of remembering"),
+        ("in memory of or in someone’s memory", "", "made to honor"), ("Watch out!", "phrasal verb", "to be aware"),
+        ("Guess what?", "expression", "a phrase"), ("(air)plane", "n", "a vehicle"),
+        ("Potomac River", "proper noun", "a river"), ("brake", "v", "to use the brake"),
+        ("brake", "n", "a device for slowing"), ("um–hum / uh-huh", "interjection", "used to express agreement"),
+        ("Ford’s Theatre", "n", "the site of the shooting of President Abraham Lincoln on April 14, 1865."),
+        ("planet", "n", "a large object"), ("cut / cut", "v", "to use a sharp tool")]
+
+
+def test_key_words_continue_on_the_next_page_without_its_header():
+    first = "Let’s Learn English Lesson 25 279\nKey Words\nsymbol - n. an object that\nrepresents an idea"
+    second = "Let’s Learn English Lesson 25 280\nUncle Sam - n. A common symbol\nAmerica’s Presidents\nThomas Jefferson"
+    assert key_words(first) == [("symbol", "n", "an object that represents an idea")]
+    assert key_words(first, second) == [("symbol", "n", "an object that represents an idea"),
+                                        ("Uncle Sam", "n", "A common symbol")]
+    with pytest.raises(ValueError, match="not a plan page header"):
+        key_words(first, "Uncle Sam - n. A common symbol")
+
+
+def test_word_forms_are_the_answers_a_key_word_accepts():
+    assert word_forms("flag") == ["flag"]
+    assert word_forms("build / built") == ["build / built", "build", "built"]
+    assert word_forms("cut / cut") == ["cut / cut", "cut"]
+    assert word_forms("bicycle/bike") == ["bicycle/bike", "bicycle", "bike"]
+    assert word_forms("photo (photograph)") == ["photo (photograph)", "photo", "photograph"]
+    assert word_forms("cheer(s)") == ["cheer(s)", "cheer", "cheers"]
+    assert word_forms("(air)plane") == ["(air)plane", "airplane", "plane"]
+    assert word_forms("Watch out!") == ["Watch out!", "Watch out"]
+    assert word_forms("in memory of or in someone’s memory") == [
+        "in memory of or in someone’s memory", "in memory of", "in someone’s memory"]
+    assert word_forms("lot(s) or a lot (informal)") == ["lot(s) or a lot (informal)"]  # lesson 20: as printed
+
+
 def test_quote_on_a_pdf_page_ignores_line_end_hyphens_only_when_needed():
     page = squashed("In this case, “oh” means that Anna is sur-\nprised by something. Co-Workers: Surprise!")
     assert quote_on("In this case, \"oh\" means that Anna is surprised by something.", page)
@@ -123,6 +172,8 @@ def test_conversation_splits_on_the_lesson_speakers_and_drops_stage_directions()
     assert conversation(page, ["Anna", "Marsha"], "Listening Quiz") == [
         ("Anna", "Hello. Is this Marsha?"), ("Marsha", "Goodbye, Anna."),
         ("Anna", "Bye! Phew! Until next time ... Okay.")]
+    assert conversation(page.replace("Goodbye, Anna. (Later)</p><p>(In the garage)", "(laughs)</p><p>"), ["Anna", "Marsha"], "Listening Quiz")[1] == (
+        "Marsha", "(laughs)")  # a turn that is only a direction keeps it (lesson 29)
     with pytest.raises(ValueError):
         conversation(page.replace("Anna: Hello", "Pete: Hello"), ["Anna", "Marsha"], "Listening Quiz")
 

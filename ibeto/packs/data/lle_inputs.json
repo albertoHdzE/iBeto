@@ -121,6 +121,41 @@
    "sha256": "3001af7157f2dd64dd224de43bd28a24ff3d69b01d0bb3911a651e6e246a3c4a",
    "bytes": 1261494
   },
+  "aud/l25.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/08/16/c98eed28-bb2e-4055-9d08-6f7834b85aa9.mp3",
+   "sha256": "f27ba38ee2fac004c8cafa9993ae3ea291783f4909ad9135307d1f287e348699",
+   "bytes": 1199059
+  },
+  "aud/l26.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/08/21/5085086e-5053-401a-9f9c-826aabe8abcb.mp3",
+   "sha256": "6d50f14b9694f183adf64e4918856ee0255b213abc19ef259bf0b88785f53bc9",
+   "bytes": 978277
+  },
+  "aud/l27.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/08/30/4b0918a8-33b1-4b9d-8d88-f54d8a1be9ea.mp3",
+   "sha256": "2a7d143516e78cb9333e6fe850d7f6fd9778215933cdeaeb3b8e6cd84c62c1a8",
+   "bytes": 1615764
+  },
+  "aud/l28.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/09/08/a087a1f8-4939-4f40-8612-e99605e88caf.mp3",
+   "sha256": "edd8691600e4c7620dbd74a7ddf5b0949aa38df2a9deaa7248d298ef1b53e864",
+   "bytes": 1588079
+  },
+  "aud/l29.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/09/15/e7c6ba11-8320-4bcc-8fc5-27fa4e385e23.mp3",
+   "sha256": "0b43e8cc6f6722c6d79e36d73ccea5403e3f1855bceabd2b5aac0e4cd18b982d",
+   "bytes": 1603962
+  },
+  "aud/l30.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/09/27/a8dbb32b-ada5-4441-a2d1-340924241a4b.mp3",
+   "sha256": "e8614bf528eb11a4ca2b21c14dea8418ccb5082b3c69001945a9f518cc9a7ea2",
+   "bytes": 1594657
+  },
+  "aud/l31.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/10/06/81890cf1-5a16-4426-87db-fdb240c750cc.mp3",
+   "sha256": "74ab8891d1e8c754b6fbff8d5b5e11003e668caa2b4d318949e1ae5167ae9e05",
+   "bytes": 1679404
+  },
   "lesson-plans-level-1.pdf": {
    "url": "https://docs.voanews.eu/en-us-learn/2021/09/09/fccd8340-337b-4d24-a750-f90c6d2d5843.pdf",
    "sha256": "8daba536470d0fac24548e4edb128d906782b8c5395fe7ce146c58d804d7a95c",
@@ -245,6 +280,41 @@
    "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-24-yesterday-was-amazing/3439164.html",
    "sha256": "1b06f27b77557785c59081cd1c82c7863f2f3686a3b020cb1b3fa44abd0b779c",
    "bytes": 138646
+  },
+  "pages/l25.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-25-watch-out/3431138.html",
+   "sha256": "1097774a9e3f0d5c22ab771c35833414b644b2083dd9032bdaf6448360f6fabb",
+   "bytes": 138312
+  },
+  "pages/l26.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-26-this-game-is-fun/3457248.html",
+   "sha256": "6d0e403e416f307596e4ffabbe105a3f2a17bee91676b8c45fbee3dbfecffa36",
+   "bytes": 138022
+  },
+  "pages/l27.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-27-i-cant-come-in/3457316.html",
+   "sha256": "9f15eeaa953b7bcc3b79b831702d0a885a37cf66ada59e373120e63b0040fc86",
+   "bytes": 139165
+  },
+  "pages/l28.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-28-i-passed-it/3487865.html",
+   "sha256": "ea5983a90051a94bc01377c37c44a96fce1f6a8dfd383709167d558ed8daa894",
+   "bytes": 138904
+  },
+  "pages/l29.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-29-a-long-time-ago/3509519.html",
+   "sha256": "089b93e6507a02d87302a42b26ae83255ee0b157b72a07745303aaf6db8b83cf",
+   "bytes": 139645
+  },
+  "pages/l30.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-30-rolling-river/3522798.html",
+   "sha256": "365a4977f7308ec8a72348be5df7a800b652b4b863454fba018fd9ca98e46083",
+   "bytes": 138983
+  },
+  "pages/l31.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-31-take-me-out-to-the-ball-game/3535235.html",
+   "sha256": "85c647d6d1b44b36de3fd7d6c44b6001bee242f25f54508feeca65f6b21dadaa",
+   "bytes": 141658
   },
   "request-our-content.html": {
    "url": "https://learningenglish.voanews.com/p/6861.html",

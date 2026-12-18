@@ -1,4 +1,4 @@
-// The English preview (assets/packs/en.pack.sqlite, Let's Learn English lessons 1-24, VOA, public domain) through the
+// The English preview (assets/packs/en.pack.sqlite, Let's Learn English lessons 1-31, VOA, public domain) through the
 // learner path: every chapter completed by code alone, every listed answer accepted with the checker English uses
 // (the French rules: punctuation, apostrophe style and a first capital do not matter), wrong forms refused, the
 // recordings attached, English practice chat through the shared practice prompt (ibeto/prompts/practice.md), and
@@ -34,7 +34,7 @@ test('registry: the English preview, a course like any other, named in every rep
   expect(packMatches(ja, 'en')).toBe(false);
 });
 
-test('lessons 1-24 labelled preview, each completed by code alone; every listed answer is accepted', () => {
+test('lessons 1-31 labelled preview, each completed by code alone; every listed answer is accepted', () => {
   const us = units(en);
   expect(us.map(u => u.title)).toEqual([
     'Lesson 1: Welcome! (preview)', "Lesson 2: Hello, I'm Anna! (preview)", "Lesson 3: I'm Here! (preview)",
@@ -47,7 +47,10 @@ test('lessons 1-24 labelled preview, each completed by code alone; every listed 
     'Lesson 18: She Always Does That (preview)', 'Lesson 19: When Do I Start? (preview)',
     'Lesson 20: What Can You Do? (preview)', 'Lesson 21: Can You Come to the Party? (preview)',
     'Lesson 22: Next Summer (preview)', 'Lesson 23: What Do You Want? (preview)',
-    'Lesson 24: Yesterday Was Amazing! (preview)']);
+    'Lesson 24: Yesterday Was Amazing! (preview)', 'Lesson 25: Watch Out! (preview)',
+    'Lesson 26: This Game Is Fun! (preview)', "Lesson 27: I Can't Come In (preview)", 'Lesson 28: I Passed It! (preview)',
+    'Lesson 29: A Long Time Ago (preview)', 'Lesson 30: Rolling on the River (preview)',
+    'Lesson 31: Take Me Out to the Ball Game (preview)']);
   for (const u of us) {
     const steps = lessonSteps(en, u.id);
     expect(steps[0].kind).toBe('reading');

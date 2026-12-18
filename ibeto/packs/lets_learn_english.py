@@ -1,4 +1,4 @@
-"""Let's Learn English, Level 1 (VOA Learning English, Voice of America): the English course, lessons 1-24 so far.
+"""Let's Learn English, Level 1 (VOA Learning English, Voice of America): the English course, lessons 1-31 so far.
 
 Licence: public domain. The publisher's reuse page (TERMS_URL) says: "Learning English texts, MP3s, photos and videos
 are in the public domain. You are allowed to reprint them for educational and commercial purposes, with credit to
@@ -74,6 +74,13 @@ LESSON_PAGES = {
     22: f"{VOA}/a/lets-learn-english-lesson-22/3397314.html",
     23: f"{VOA}/a/lets-learn-english-lesson-23-what-do-you-want/3413753.html",
     24: f"{VOA}/a/lets-learn-english-lesson-24-yesterday-was-amazing/3439164.html",
+    25: f"{VOA}/a/lets-learn-english-lesson-25-watch-out/3431138.html",
+    26: f"{VOA}/a/lets-learn-english-lesson-26-this-game-is-fun/3457248.html",
+    27: f"{VOA}/a/lets-learn-english-lesson-27-i-cant-come-in/3457316.html",
+    28: f"{VOA}/a/lets-learn-english-lesson-28-i-passed-it/3487865.html",
+    29: f"{VOA}/a/lets-learn-english-lesson-29-a-long-time-ago/3509519.html",
+    30: f"{VOA}/a/lets-learn-english-lesson-30-rolling-river/3522798.html",
+    31: f"{VOA}/a/lets-learn-english-lesson-31-take-me-out-to-the-ball-game/3535235.html",
 }
 _MP3 = re.compile(r'https://voa-audio[^"\'\s]*\.voanews\.eu/[^"\'\s]+\.mp3')
 
@@ -127,7 +134,7 @@ def visible_text(page: str) -> str:
 
 SOURCE = ("lle", "Let's Learn English, Level 1 (VOA Learning English): lesson plans, lesson pages and recordings",
           "VOA Learning English · Voice of America", "Public domain (credit: learningenglish.voanews.com)", HUB_URL,
-          "Lessons 1-24. Quoted from the Level 1 lesson plans: each lesson's topics, goals, learning strategy, "
+          "Lessons 1-31. Quoted from the Level 1 lesson plans: each lesson's topics, goals, learning strategy, "
           "teaching notes, key words with their definitions, the contraction exercise of lesson 3 with its answers, and "
           "the writing tasks; the conversations as the lesson pages transcribe them, with their recordings. Adapted by "
           "iBeto for self-study on the phone: the instructions, the order of the steps, and exercises built from the "
@@ -147,8 +154,9 @@ def unit_id(n: int) -> str:
 
 def sentences(text: str) -> list[str]:
     """Sentences, split after . ! ? but not after an ellipsis ("Welcome to ... 1400 Irving Street!" is one), a
-    title ("Ms. Weaver") or before a lower-case word ("In Washington, D.C. seeing a politician ...")."""
-    return [x for x in re.split(r"(?<=[.!?])(?<!\.\.\.)(?<!\bMs\.)(?<!\bMr\.)(?<!\bMrs\.)(?<!\bDr\.)\s+(?![a-z])",
+    title ("Ms. Weaver"), "U.S." ("the U.S. Capitol") or before a lower-case word ("In Washington, D.C. seeing a
+    politician ...")."""
+    return [x for x in re.split(r"(?<=[.!?])(?<!\.\.\.)(?<!\bMs\.)(?<!\bMr\.)(?<!\bMrs\.)(?<!\bDr\.)(?<!\bU\.S\.)\s+(?![a-z])",
                                 text.strip()) if x]
 
 
@@ -173,8 +181,10 @@ def conversation(page: str, speakers: list[str], end: str) -> list[tuple[str, st
     if parts[0].strip():
         raise ValueError(f"text before the first speaker: {parts[0][:80]!r}")
     # a stage direction ("(Later)", "(In the garage)", "(to camera person)") and a footnote mark ("Phew!*") are
-    # not speech; the page's space before a stop ("windy .", "sunny !") is dropped, an ellipsis (" ...") kept
-    return [(parts[i], re.sub(r"\s+([.!?,])(?!\.)", r"\1", " ".join(re.sub(r"\([^)]*\)|\*", " ", parts[i + 1]).split())))
+    # not speech, but a turn that is only a direction keeps it ("Marsha: (laughs)"); the page's space before a stop
+    # ("windy .", "sunny !") is dropped, an ellipsis (" ...") kept
+    return [(parts[i], re.sub(r"\s+([.!?,])(?!\.)", r"\1", " ".join(re.sub(r"\([^)]*\)|\*", " ", parts[i + 1]).split())
+                              or " ".join(parts[i + 1].split())))
             for i in range(1, len(parts), 2)]
 
 
@@ -182,25 +192,47 @@ def conversation(page: str, speakers: list[str], end: str) -> list[tuple[str, st
 # capitalize the word ("Metro - n.", "Scrabble - trademark.") or write it with a hyphen or a long form
 # ("people-watch - v.", "photo (photograph) - n.", "U.S. Capitol – n."); the dash can lose its first space or be
 # doubled ("beef- n.", "shrimp -- n.") and the definition can start after a doubled stop or a dash ("mean - v.. to",
-# "code - n. - a set")
-_KEY = re.compile(r"^([A-Za-z][A-Za-z'’ ().-]*?) ?[-–]{1,2} ?(n|v|adj|adv|interjection|prep|pron|conj|phrasal verb|"
-                  r"modal verb|trademark|expression)(?:\.+\s*|\s+)(?:[-–]\s+)?(.*)$")
-# ... or give no part of speech: "board games - a game", "have a seat - a polite invitation" (at most three words)
-_BARE = re.compile(r"^([a-z][a-z'’-]*(?: [a-z][a-z'’-]*){0,2}) [-–] (\S.*)$")
+# "code - n. - a set"); the word can give two forms or an optional part ("build / built", "bicycle/bike",
+# "cheer(s)", "(air)plane", "um–hum / uh-huh") or end with its stop ("Watch out!", "Guess what?")
+_POS = r"n|v|adj|adv|interjection|prep|pron|conj|phrasal verb|modal verb|proper noun|trademark|expression"
+_KEY = re.compile(rf"^([A-Za-z(][A-Za-z'’ ().–/-]*?[!?]?) ?[-–]{{1,2}} ?({_POS})(?:\.+\s*|\s+)(?:[-–—]\s+)?(.*)$")
+# ... or give no part of speech: "board games - a game", "have a seat - a polite invitation", "be careful! - an
+# instruction" (at most three words)
+_BARE = re.compile(r"^([a-z][a-z'’-]*(?: [a-z][a-z'’-]*){0,2}[!?]?) [-–] (\S.*)$")
 # ... or a phrase on its own line after an entry: "right now = immediately"
 _SAME = re.compile(r"^([a-z][a-z'’]*(?: [a-z][a-z'’]*){0,2}) = (\S.*)$")
+# ... or another sense of the entry above on its own line: "brake - v. to use the brake\n- n. a device"
+_SENSE = re.compile(rf"^[-–] ?({_POS})\.\s*(\S.*)$")
+# ... or a longer phrase with the word of the entry above: "memory - n. ...\nin memory of or in someone’s memory - made"
+_PHRASE = re.compile(r"^([a-z][a-z'’ ]*?) [-–] (\S.*)$")
+_MINOR = {"a", "an", "and", "at", "for", "in", "of", "on", "the", "to"}
 
 
-def key_words(page_text: str) -> list[tuple[str, str, str]]:
-    """(word, part of speech, definition) from a plan page's Key Words section (pdftotext -raw): an entry starts
-    with "word - pos." (or "word - " and no part of speech, given as "") and runs on over the following lines (a word
-    broken with a hyphen is joined: "mea- surement"). A capitalized line that is not an entry is a heading after the
-    list ("Times of Day", "Days of the Week:", "Past tense verbs\nstart - started") and ends it; a long one ("...
-    considered to start on\nSunday and end on Saturday, while ...") or one before an entry with a part of speech
-    ("... of Anakin\nSkywalker\nstart - v.") runs on."""
+def _title_case(line: str) -> bool:
+    """Every word capitalized but the small ones, and no closing stop: "Past Tense Verbs", "American Presidents and
+    Symbols (Part Two)" (not a definition's last line, "President Abraham Lincoln on April 14, 1865.")."""
+    words = re.findall(r"[A-Za-z’']+", line)
+    return len(words) >= 2 and all(w[0].isupper() or w in _MINOR for w in words) and not re.search(r"[.,;:]$", line)
+
+
+def key_words(page_text: str, *more_pages: str) -> list[tuple[str, str, str]]:
+    """(word, part of speech, definition) from a plan page's Key Words section (pdftotext -raw), continued on
+    `more_pages` (their header line dropped) when the list runs over: an entry starts with "word - pos." (or "word - "
+    and no part of speech, given as "") and runs on over the following lines (a word broken with a hyphen is joined:
+    "mea- surement"); a line "- pos. definition" is another sense of the same word. A capitalized line that is not an
+    entry is a heading after the list ("Times of Day", "Days of the Week:", "Past tense verbs\nstart - started",
+    "American Presidents and Symbols (Part Two)") and ends it, but a title-case one before an entry with a part of
+    speech heads more key words ("Past Tense Verbs\ncut / cut - v.") and is skipped; any other long one ("... considered
+    to start on\nSunday and end on Saturday, while ...") or one before an entry ("... of Anakin\nSkywalker\nstart -
+    v.") runs on."""
     out: list[list[str]] = []
     on = False
     lines = [x.strip() for x in page_text.split("\n")]
+    for page in more_pages:
+        head, *rest = page.split("\n")
+        if not head.startswith("Let’s Learn English"):
+            raise ValueError(f"not a plan page header: {head[:60]!r}")
+        lines += [x.strip() for x in rest]
     for i, line in enumerate(lines):
         if line == "Key Words":
             on = True
@@ -210,11 +242,18 @@ def key_words(page_text: str) -> list[tuple[str, str, str]]:
         if line in ("Conversation", "Resources") or line.startswith("Let’s Learn English"):
             on = False
             continue
+        before_entry = i + 1 < len(lines) and _KEY.match(lines[i + 1])
         if m := _KEY.match(line):
             out.append([m.group(1), m.group(2), m.group(3)])
         elif m := _BARE.match(line) or _SAME.match(line):
             out.append([m.group(1), "", m.group(2)])
-        elif line[0].isupper() and len(line.split()) <= 4 and not (i + 1 < len(lines) and _KEY.match(lines[i + 1])):
+        elif out and (m := _SENSE.match(line)):
+            out.append([out[-1][0], m.group(1), m.group(2)])
+        elif out and (m := _PHRASE.match(line)) and out[-1][0].lower() in m.group(1).split():
+            out.append([m.group(1), "", m.group(2)])
+        elif before_entry and _title_case(line):
+            continue
+        elif line[0].isupper() and (len(line.split()) <= 4 or _title_case(line)) and not before_entry:
             on = False
         elif out:
             d = out[-1][2]
@@ -222,6 +261,26 @@ def key_words(page_text: str) -> list[tuple[str, str, str]]:
     if not out:
         raise ValueError("no key words on the page")
     return [(w, pos, " ".join(d.split())) for w, pos, d in out]
+
+
+def word_forms(word: str) -> list[str]:
+    """The answers a key word accepts: as printed, then its forms: "build / built", "bicycle/bike", "in memory of
+    or in someone’s memory" and "photo (photograph)" (each), "cheer(s)" (cheer, cheers), "(air)plane" (airplane,
+    plane), "Watch out!" (without its stop). A word with no such forms has only itself."""
+    w = word.rstrip("!?")
+    if "/" in w:
+        forms = [x.strip() for x in w.split("/")]
+    elif " or " in w and "(" not in w:  # "in memory of or in someone’s memory"
+        forms = w.split(" or ")
+    elif m := re.fullmatch(r"(\w+) \((\w+)\)", w):
+        forms = [m[1], m[2]]
+    elif m := re.fullmatch(r"(\w+)\((\w+)\)", w):
+        forms = [m[1], m[1] + m[2]]
+    elif m := re.fullmatch(r"\((\w+)\)(\w+)", w):
+        forms = [m[1] + m[2], m[2]]
+    else:
+        forms = [w]
+    return list(dict.fromkeys([word, *forms]))
 
 
 def gap(sentence: str, word: str) -> tuple[str, str] | None:
@@ -313,7 +372,8 @@ class Course(LessonPath):
         audio = self.recording(f"lle-l{n:02}-conversation", self.raw / audio_rel(n), self.audio_dir,
                                f"en/l{n:02}-conversation.m4a", inputs.pinned(INPUTS)[audio_rel(n)]["url"])
         turns = self.checked_turns(lesson)
-        words = key_words(self.page(lesson["key_words_page"]))
+        k = lesson["key_words_page"]
+        words = key_words(self.page(k), *([self.page(k + 1)] if lesson.get("key_words_continue") else []))
         self.con.executemany("INSERT INTO unit_vocab VALUES (?,?,?,?,?,NULL,'lle')",
                              [(unit, i, "Key Words", w, d) for i, (w, _, d) in enumerate(words)])
         role = lesson["role"]
@@ -325,16 +385,17 @@ class Course(LessonPath):
         # 1. listen, then type the key word each line is missing (the text has not been shown yet). A sentence is
         # used once: a second item on it would show the first item's answer. Two items never look the same
         # ("I am in the ____!" for kitchen and bathroom). A key word left without a sentence is practised in the
-        # key words step.
+        # key words step. A word with forms is looked for by its forms ("built" for "build / built").
         items, used, shown = [], set(), set()
         for w, _, d in words:
-            for sp, s in sents:
-                if s not in used and (g := gap(s, w)) and (sp, g[0]) not in shown:
-                    used.add(s)
-                    shown.add((sp, g[0]))
-                    items.append({"prompt": f"{sp}: {g[0]}", "answers": [g[1]], "reference": f"{sp}: {s}",
-                                  "cues": d})
-                    break
+            forms = word_forms(w)[1:] or [w]
+            hit = next(((sp, s, g) for sp, s in sents if s not in used for f in forms
+                        if (g := gap(s, f)) and (sp, g[0]) not in shown), None)
+            if hit:
+                sp, s, g = hit
+                used.add(s)
+                shown.add((sp, g[0]))
+                items.append({"prompt": f"{sp}: {g[0]}", "answers": [g[1]], "reference": f"{sp}: {s}", "cues": d})
         self.activity(f"lle-l{n:02}-listen", unit, "listening", "Listen: the missing word",
                       "Listen to the conversation (the recording above). Type the word missing from each line. "
                       + BUILT_BY_IBETO, "exact", items, page_url, audio=audio)
@@ -345,7 +406,8 @@ class Course(LessonPath):
                   [("Conversation", "\n".join(f"{sp}: {t}" for sp, t in turns))])
 
         # 3. key words: the word for its definition
-        items = [{"prompt": f"({pos}) {d}" if pos else d, "answers": [w], "reference": w} for w, pos, d in words]
+        items = [{"prompt": f"({pos}) {d}" if pos else d, "answers": word_forms(w), "reference": w}
+                 for w, pos, d in words]
         self.activity(f"lle-l{n:02}-words", unit, "vocabulary", "Key words",
                       "Type the key word for each definition. (Definitions: VOA.)", "exact", items,
                       f"{PLANS_URL}#page={lesson['key_words_page']}")

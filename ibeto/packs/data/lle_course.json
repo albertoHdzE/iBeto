@@ -1,5 +1,5 @@
 {
- "about": "Let's Learn English, Level 1 (VOA Learning English, public domain): lessons 1-24. 'plan' is the range of PDF pages (index from 1) of the lesson in the Level 1 lesson plans; every quoted line must be found on one of them. 'key_words_page' is the page the key words are parsed from. The conversation is parsed from the lesson page (the recording's transcript) and compared with the plan's copy; 'plan_differs' lists the known differences, quoted from both; 'page_only' lists the page's sentences the plan's copy leaves out. Instructions, prompts and the order of the steps are iBeto's. 'page_typos' lists typos on the lesson page ([as printed, corrected]; the plan prints some of them too), corrected in what the learner reads; 'reply_skip' lists the role's lines that are not replies (self-talk, scene changes, lines to the camera).",
+ "about": "Let's Learn English, Level 1 (VOA Learning English, public domain): lessons 1-31. 'plan' is the range of PDF pages (index from 1) of the lesson in the Level 1 lesson plans; every quoted line must be found on one of them. 'key_words_page' is the page the key words are parsed from ('key_words_continue': and the next page, where the list runs on). The conversation is parsed from the lesson page (the recording's transcript) and compared with the plan's copy; 'plan_differs' lists the known differences, quoted from both; 'page_only' lists the page's sentences the plan's copy leaves out. Instructions, prompts and the order of the steps are iBeto's. 'page_typos' lists typos on the lesson page ([as printed, corrected]; the plan prints some of them too), corrected in what the learner reads; 'reply_skip' lists the role's lines that are not replies (self-talk, scene changes, lines to the camera).",
  "lessons": [
   {
    "n": 1,
@@ -2135,6 +2135,688 @@
     [
      "games!”",
      "games!"
+    ]
+   ]
+  },
+  {
+   "n": 25,
+   "title": "Watch Out!",
+   "level": "A1",
+   "plan": [
+    276,
+    286
+   ],
+   "key_words_page": 282,
+   "key_words_continue": true,
+   "speakers": [
+    "Anna",
+    "Dan",
+    "Voice"
+   ],
+   "role": "Anna",
+   "conversation_end": "*See",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Playing games",
+      "Warnings",
+      "Recommending products, giving advice"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Should; ought to",
+      "Speaking: Making recommendations using ‘should’",
+      "Pronunciation: Past tense contractions (didn’t)"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Make associations",
+     "lines": [
+      "When we think of connections between things, we are making associations.",
+      "Often, the connection can help you remember the words."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Should and ought to",
+     "lines": [
+      "In English, the modal verb “should” is used to say or suggest that something is the proper, reasonable, or best thing to do.",
+      "You will often hear Americans make recommendations using “should.”",
+      "Dan: Then you should play this game.",
+      "Dan: You ought to buy the app right now.",
+      "It has the same meaning as should and is used in the same ways, but it is less common and somewhat more formal."
+     ]
+    },
+    {
+     "heading": "Did not, didn’t",
+     "lines": [
+      "In slow speech, Americans say “did not” to negate the verb “did,” which is the past tense of the verb, “do.”",
+      "Dan: I’m sorry. I did not see you.",
+      "In fast speech, Americans put the words together. They say “didn’t” instead of “did not.”",
+      "Dan: Sorry! I didn’t see you."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Should, ought to, didn’t",
+    "blanks": [
+     "should",
+     "ought to",
+     "didn’t"
+    ]
+   },
+   "writing": {
+    "prompt": "In this lesson, Anna learns about a new video game. What games do you like to play? Choose one or two games and describe how to play them.",
+    "cues": [
+     "What games do you like to play?",
+     "Choose one or two games and describe how to play them."
+    ]
+   },
+   "page_typos": [
+    [
+     "caught :",
+     "caught:"
+    ],
+    [
+     "“ Catch",
+     "“Catch"
+    ]
+   ],
+   "reply_skip": [
+    "This is the Jefferson Memorial. I know that Thomas Jefferson signed the Declaration of Independence! Now, where is that symbol?"
+   ]
+  },
+  {
+   "n": 26,
+   "title": "This Game Is Fun!",
+   "level": "A1",
+   "plan": [
+    287,
+    296
+   ],
+   "key_words_page": 293,
+   "speakers": [
+    "Anna",
+    "Dan",
+    "Voice"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Warning of danger",
+      "U.S. Presidents",
+      "Symbols of the United States"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: modal “ought to”; irregular past tense verbs",
+      "Speaking: Giving warnings with the expression “look out”",
+      "Pronunciation: Pronouncing “ought to” in fast speech"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Make associations",
+     "lines": [
+      "When we think about the dangers of playing games, we are making associations."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Look out!",
+     "lines": [
+      "When someone may be in danger, we can say, “Look out!” This is a warning to someone to be careful.",
+      "Dan: Hey, look out!",
+      "You can also say, “Look out for (something).”",
+      "Dan: Hey, Anna! Look out for that tree!"
+     ]
+    },
+    {
+     "heading": "Ought to, oughta",
+     "lines": [
+      "When English speakers give advice with “ought to” they sometimes say it quickly. It sounds like “oughta.”",
+      "Anna: I learned a lot about presidents with this game. But I ought to be more careful."
+     ]
+    },
+    {
+     "heading": "Find, found; win, won",
+     "lines": [
+      "Anna: Yay! I found Uncle Sam and I won another 40 points!",
+      "Dan: Did you find any symbols?",
+      "Anna: Yes, I found three and won 120 points!"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Ought to; found, won",
+    "blanks": [
+     "ought to",
+     "found",
+     "won",
+     "should",
+     "didn’t"
+    ]
+   },
+   "writing": {
+    "prompt": "Are there any memorials to famous leaders in your town or in your country? Write a paragraph about one of them. Do you admire the leader?",
+    "cues": [
+     "Are there any memorials to famous leaders in your town or in your country?",
+     "Write a paragraph about one of them.",
+     "Do you admire the leader?"
+    ]
+   },
+   "page_typos": [
+    [
+     "Anna remembers that Dan said: ",
+     "(Anna remembers that Dan said:) "
+    ]
+   ],
+   "reply_skip": [
+    "I learned a lot about presidents with this game. But I ought to be more careful. Until next time …!"
+   ]
+  },
+  {
+   "n": 27,
+   "title": "I Can't Come In",
+   "level": "A1",
+   "plan": [
+    297,
+    308
+   ],
+   "key_words_page": 305,
+   "key_words_continue": true,
+   "speakers": [
+    "Anna",
+    "Caty",
+    "Dr. Bennett"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Asking about health problems",
+      "Giving advice for health problems"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Irregular past tense verbs",
+      "Speaking: Health problems and excuses",
+      "Pronunciation: Wh-questions and Yes/No question intonation"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Analyze information",
+     "lines": [
+      "Today’s lesson will help us learn to think carefully about information.",
+      "You can think about the meaning of information, too, any time you read or listen in English."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Irregular past tense verbs",
+     "lines": [
+      "Regular verbs have an -ed ending.",
+      "Anna: In the morning I painted for hours.",
+      "Irregular verbs do not take an -ed ending like regular verbs.",
+      "In the lesson, you hear two verbs that remain the same in the present and past tenses. They are “hurt” and “cut.”",
+      "In these verbs, the last sound changes:",
+      "build built",
+      "make made",
+      "Finally, in these verbs, the vowel changes in the middle of the word:",
+      "draw drew",
+      "drink drank",
+      "These verbs have different rules:",
+      "do did",
+      "feel felt",
+      "hear heard",
+      "say said",
+      "sleep slept"
+     ]
+    },
+    {
+     "heading": "Questions: voice down, voice up",
+     "lines": [
+      "When English speakers ask questions that start with Wh- or H- their voice goes down at the end.",
+      "Dr. Bennett: When did you start feeling sick?",
+      "When English speakers ask a question that begins with Do, Is, and Can, their voice goes up at the end of the question.",
+      "Dr. Bennett: Do you have a sore throat?"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Irregular past tense",
+    "blanks": [
+     "felt",
+     "cut",
+     "built",
+     "had",
+     "slept",
+     "drank",
+     "heard",
+     "said"
+    ]
+   },
+   "writing": {
+    "prompt": "What happens when you get the flu? Does your family have a special way to get well again?",
+    "cues": [
+     "What happens when you get the flu?",
+     "Does your family have a special way to get well again?"
+    ]
+   },
+   "page_typos": [
+    [
+     "D.C,.",
+     "D.C.,"
+    ]
+   ]
+  },
+  {
+   "n": 28,
+   "title": "I Passed It!",
+   "level": "A1",
+   "plan": [
+    309,
+    320
+   ],
+   "key_words_page": 318,
+   "speakers": [
+    "Anna",
+    "Marsha",
+    "John",
+    "Anna and John"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Apologizing",
+      "Giving reasons or excuses"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Imperative (command) verb forms; BE verb in the past tense",
+      "Speaking: How to apologize",
+      "Pronunciation: Saying “well” when giving an unexpected answer"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Self talk",
+     "lines": [
+      "Let’s try using something called self-talk. It means telling yourself you can do something well, like using English.",
+      "When we need to be more confident, we can use self-talk.",
+      "Talking to yourself in English can help you relax and do better."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Imperatives",
+     "lines": [
+      "An imperative is the base verb which is the same as the first person simple present form of the verb.",
+      "Imperatives are direct, and people sometimes use them when angry or afraid.",
+      "To be polite, people sometimes use “please” with an imperative verb.",
+      "Please start the car.",
+      "Okay, when you are ready, turn.",
+      "Anna, stay on the street!"
+     ]
+    },
+    {
+     "heading": "Sorry, and a reason",
+     "lines": [
+      "Sometimes we have to apologize, or say we are sorry for doing something.",
+      "Anna: Please don’t yell at me!",
+      "John: I’m sorry. I was afraid.",
+      "In many cultures, people give a reason, or an excuse, when they apologize."
+     ]
+    },
+    {
+     "heading": "Well …",
+     "lines": [
+      "One of these common words is “well,” which is sometimes used to show that you are going to tell someone something that they do not expect.",
+      "Marsha: Did you pass the test the first time?",
+      "Anna: Well... No, but I did pass the second time."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Imperatives; was, were",
+    "blanks": [
+     "was",
+     "were",
+     "start",
+     "look",
+     "stay",
+     "turn"
+    ]
+   },
+   "writing": {
+    "prompt": "Think of a time you learned to do something new. How did you feel? What helped you to learn the new skill?",
+    "cues": [
+     "Think of a time you learned to do something new.",
+     "How did you feel?",
+     "What helped you to learn the new skill?"
+    ]
+   }
+  },
+  {
+   "n": 29,
+   "title": "A Long Time Ago",
+   "level": "A1",
+   "plan": [
+    321,
+    332
+   ],
+   "key_words_page": 329,
+   "key_words_continue": true,
+   "speakers": [
+    "Anna",
+    "Marsha",
+    "Anna's voice",
+    "Marsha's Voice"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [
+    [
+     "We’re going to see a show at Ford’s Theatre just like Abraham Lincoln did when he died!",
+     "We’re going to see a show at Ford’s Theatre just like Abraham Lincoln did"
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Active listening",
+      "Childhood dreams"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Review simple past and irregular past tense verbs; Using adjectives with correct adjective placement; Infinitives: to read, to be; to work",
+      "Speaking: Using adjectives",
+      "Pronunciation: Active listening using uh-huh and um-hum"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Personalize",
+     "lines": [
+      "She’s personalizing the new things she learned about Ford’s Theater from Marsha.",
+      "You can use personalizing to help you remember new words and grammar in English."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Adjectives",
+     "lines": [
+      "An adjective is a word that describes a noun or pronoun.",
+      "In English, you can use adjectives in two places. One is after a linking verb, like “be” or “seem.” Another place is before a noun.",
+      "I am tired. (after a linking verb)",
+      "Today was a busy day at work. (before a noun)",
+      "You can also use more than one adjective to describe a noun or pronoun.",
+      "Anna: I was a tall, serious child.",
+      "Adjectives help us talk about how we feel."
+     ]
+    },
+    {
+     "heading": "Um-hum, uh huh",
+     "lines": [
+      "When listening in English, people often make sounds that show they are listening and understanding.",
+      "Marsha: Um-hum, it is.",
+      "Notice she says “Um-hum” to show she is listening.",
+      "These noises let someone know we are listening."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Past tense; adjectives",
+    "blanks": [
+     "was",
+     "wanted",
+     "played",
+     "loved",
+     "tired",
+     "busy",
+     "serious"
+    ]
+   },
+   "writing": {
+    "prompt": "In this lesson you learn about Anna and Marsha’s childhood dreams. What was your childhood dream? What did you want to be?",
+    "cues": [
+     "What was your childhood dream?",
+     "What did you want to be?"
+    ]
+   },
+   "page_typos": [
+    [
+     "played ball But",
+     "played ball. But"
+    ]
+   ],
+   "reply_skip": [
+    "In fact, I wanted to be … don’t laugh … President of the United States."
+   ]
+  },
+  {
+   "n": 30,
+   "title": "Rolling on the River",
+   "level": "A1",
+   "plan": [
+    333,
+    344
+   ],
+   "key_words_page": 340,
+   "key_words_continue": true,
+   "speakers": [
+    "Anna",
+    "Pete"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [
+    [
+     "And a friend is bringing a salad and many ears of corn-on-the-cob.",
+     "And a friend is bringing a salad and many e ears of corn-on-the-cob."
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Asking for and making food recommendations",
+      "Units of measure & their abbreviations",
+      "Dollar amounts expressed in numerals"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Comparative and superlative adjectives; quantitatives (much/many); count/non-count nouns",
+      "Speaking: Using count and non-count nouns",
+      "Pronunciation: Abbreviations for amounts"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Make inferences (guess)",
+     "lines": [
+      "In fact, we often guess things based on information we get from the world around us.",
+      "When Anna says, “I love being on the water,” Pete guesses again: “You know how to sail?” We call this making an inference."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Much or many?",
+     "lines": [
+      "One is count nouns. These are things you can count. You can put a number before these nouns.",
+      "For example, “I have three dollars.”",
+      "The other kind is non count nouns.",
+      "You cannot put a number before these nouns.",
+      "Use “many” with a noun that has a plural form.",
+      "For example, Pete asks: How many crabs do you want?",
+      "Use “much” with non-count nouns. These are nouns that do not have a plural.",
+      "How much money can you spend?"
+     ]
+    },
+    {
+     "heading": "Large, larger, the largest",
+     "lines": [
+      "This is a large crab.",
+      "This is a larger crab.",
+      "This is the largest crab.",
+      "the -er ending (or suffix) is used to compare something with a greater amount of a quality, while the -est suffix is used to describe something with the highest degree of a quality.",
+      "Pete: You should get the larger crabs. They have the most meat."
+     ]
+    },
+    {
+     "heading": "A dozen, a pound",
+     "lines": [
+      "The abbreviation or short form of the word dozen is doz.",
+      "How much is the corn?",
+      "It’s $12 a dozen.",
+      "The abbreviation for pound is lb. Signs may say lb. or lbs. for more than one pound.",
+      "When we say the cost, we say, “a pound” or “for two pounds.”"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Much, many; -er, -est",
+    "blanks": [
+     "much",
+     "many",
+     "larger",
+     "most",
+     "best",
+     "freshest",
+     "oldest"
+    ]
+   },
+   "writing": {
+    "prompt": "Where do you (or your family) buy fresh food? Is there a seafood or vegetable market near where you live? Try to use some of the words from this lesson, like best, freshest, oldest, spend, money, and larger.",
+    "cues": [
+     "Where do you (or your family) buy fresh food?",
+     "Is there a seafood or vegetable market near where you live?"
+    ]
+   },
+   "reply_skip": [
+    "Yes, rivers are important to the history and culture of Washington, D.C. And now I am part of this city’s interesting waterfront culture. Until next time!"
+   ]
+  },
+  {
+   "n": 31,
+   "title": "Take Me Out to the Ball Game",
+   "level": "A1",
+   "plan": [
+    345,
+    356
+   ],
+   "key_words_page": 353,
+   "key_words_continue": true,
+   "speakers": [
+    "Anna",
+    "Jonathan",
+    "Ashley",
+    "Fan"
+   ],
+   "role": "Anna",
+   "conversation_end": "____",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Making comparisons",
+      "Asking for and giving advice"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Comparatives: faster, earlier",
+      "Speaking: Using comparative and superlative adjectives",
+      "Pronunciation: Pronouncing reduced “than” in comparative sentences"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Visualize",
+     "lines": [
+      "Visualizing means creating a picture in your mind.",
+      "We can visualize to help us understand or remember what we are learning."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Faster than",
+     "lines": [
+      "To compare two or more things, use a comparative adjective.",
+      "In this lesson, Ashley says, “A bicycle is faster than a taxi.” Later, Anna says, “Being early is better than being late.”"
+     ]
+    },
+    {
+     "heading": "The fastest",
+     "lines": [
+      "Superlative adjectives describe one thing as having more of a quality than all of the other things in the group.",
+      "Pete uses a superlative adjective because there are many places to buy seafood.",
+      "For the adjective “fast,” the superlative is “fastest.”"
+     ]
+    },
+    {
+     "heading": "Than, ’ən",
+     "lines": [
+      "When English speakers use comparative adjectives, they sometimes do not pronounce the word “than” clearly.",
+      "So, you may hear someone say, “The Metro is faster than a taxi.”",
+      "Or, you may hear, “The Metro is faster ’ən a taxi.”"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Comparatives: faster than",
+    "blanks": [
+     "faster",
+     "earlier",
+     "better",
+     "than"
+    ]
+   },
+   "writing": {
+    "prompt": "Before buying something, do you compare it with similar products? Write about something that you needed to buy in order to do or make something.",
+    "cues": [
+     "Before buying something, do you compare it with similar products?",
+     "Write about something that you needed to buy in order to do or make something."
+    ]
+   },
+   "page_typos": [
+    [
+     "Jonathan.Taxi",
+     "Jonathan. Taxi"
+    ],
+    [
+     "Nooooooo!Nooooooo!",
+     "Nooooooo! Nooooooo!"
     ]
    ]
   }
