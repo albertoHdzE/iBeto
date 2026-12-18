@@ -1,4 +1,4 @@
-// The English preview (assets/packs/en.pack.sqlite, Let's Learn English lessons 1-17, VOA, public domain) through the
+// The English preview (assets/packs/en.pack.sqlite, Let's Learn English lessons 1-24, VOA, public domain) through the
 // learner path: every chapter completed by code alone, every listed answer accepted with the checker English uses
 // (the French rules: punctuation, apostrophe style and a first capital do not matter), wrong forms refused, the
 // recordings attached, English practice chat through the shared practice prompt (ibeto/prompts/practice.md), and
@@ -34,7 +34,7 @@ test('registry: the English preview, a course like any other, named in every rep
   expect(packMatches(ja, 'en')).toBe(false);
 });
 
-test('lessons 1-17 labelled preview, each completed by code alone; every listed answer is accepted', () => {
+test('lessons 1-24 labelled preview, each completed by code alone; every listed answer is accepted', () => {
   const us = units(en);
   expect(us.map(u => u.title)).toEqual([
     'Lesson 1: Welcome! (preview)', "Lesson 2: Hello, I'm Anna! (preview)", "Lesson 3: I'm Here! (preview)",
@@ -43,7 +43,11 @@ test('lessons 1-17 labelled preview, each completed by code alone; every listed 
     'Lesson 10: Come Over to My Place (preview)', 'Lesson 11: This Is My Neighborhood (preview)',
     'Lesson 12: Meet My Family (preview)', 'Lesson 13: Happy Birthday, William Shakespeare! (preview)',
     'Lesson 14: How About This? (preview)', 'Lesson 15: I Love People-Watching! (preview)',
-    'Lesson 16: Where Are You From? (preview)', 'Lesson 17: Are You Free on Friday? (preview)']);
+    'Lesson 16: Where Are You From? (preview)', 'Lesson 17: Are You Free on Friday? (preview)',
+    'Lesson 18: She Always Does That (preview)', 'Lesson 19: When Do I Start? (preview)',
+    'Lesson 20: What Can You Do? (preview)', 'Lesson 21: Can You Come to the Party? (preview)',
+    'Lesson 22: Next Summer (preview)', 'Lesson 23: What Do You Want? (preview)',
+    'Lesson 24: Yesterday Was Amazing! (preview)']);
   for (const u of us) {
     const steps = lessonSteps(en, u.id);
     expect(steps[0].kind).toBe('reading');

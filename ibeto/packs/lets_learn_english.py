@@ -1,4 +1,4 @@
-"""Let's Learn English, Level 1 (VOA Learning English, Voice of America): the English course, lessons 1-17 so far.
+"""Let's Learn English, Level 1 (VOA Learning English, Voice of America): the English course, lessons 1-24 so far.
 
 Licence: public domain. The publisher's reuse page (TERMS_URL) says: "Learning English texts, MP3s, photos and videos
 are in the public domain. You are allowed to reprint them for educational and commercial purposes, with credit to
@@ -67,6 +67,13 @@ LESSON_PAGES = {
     15: f"{VOA}/a/lets-learn-english-lesson-15-i-love-people-watching/3343720.html",
     16: f"{VOA}/a/lets-learn-english-lesson-16-where-are-you-from/3355849.html",
     17: f"{VOA}/a/are-you-free-on-friday-lets-learn-english/3355785.html",
+    18: f"{VOA}/a/lets-learn-english-lesson-18-she-always-does-that/3357748.html",
+    19: f"{VOA}/a/lets-learn-english-lesson-19-when-do-you-start/3357760.html",
+    20: f"{VOA}/a/lets-learn-english-lesson-20-what-can-you-do/3384429.html",
+    21: f"{VOA}/a/lets-learn-english-lesson-21-can-you-come-to-the-party/3406732.html",
+    22: f"{VOA}/a/lets-learn-english-lesson-22/3397314.html",
+    23: f"{VOA}/a/lets-learn-english-lesson-23-what-do-you-want/3413753.html",
+    24: f"{VOA}/a/lets-learn-english-lesson-24-yesterday-was-amazing/3439164.html",
 }
 _MP3 = re.compile(r'https://voa-audio[^"\'\s]*\.voanews\.eu/[^"\'\s]+\.mp3')
 
@@ -120,7 +127,7 @@ def visible_text(page: str) -> str:
 
 SOURCE = ("lle", "Let's Learn English, Level 1 (VOA Learning English): lesson plans, lesson pages and recordings",
           "VOA Learning English · Voice of America", "Public domain (credit: learningenglish.voanews.com)", HUB_URL,
-          "Lessons 1-17. Quoted from the Level 1 lesson plans: each lesson's topics, goals, learning strategy, "
+          "Lessons 1-24. Quoted from the Level 1 lesson plans: each lesson's topics, goals, learning strategy, "
           "teaching notes, key words with their definitions, the contraction exercise of lesson 3 with its answers, and "
           "the writing tasks; the conversations as the lesson pages transcribe them, with their recordings. Adapted by "
           "iBeto for self-study on the phone: the instructions, the order of the steps, and exercises built from the "
@@ -173,19 +180,24 @@ def conversation(page: str, speakers: list[str], end: str) -> list[tuple[str, st
 
 # "word - pos. definition"; the plans sometimes drop the stop ("mailroom – n a room") or the space ("sheep -n."),
 # capitalize the word ("Metro - n.", "Scrabble - trademark.") or write it with a hyphen or a long form
-# ("people-watch - v.", "photo (photograph) - n.", "U.S. Capitol – n.")
-_KEY = re.compile(r"^([A-Za-z][A-Za-z'’ ().-]*?) [-–] ?(n|v|adj|adv|interjection|prep|pron|conj|phrasal verb|modal verb|"
-                  r"trademark)(?:\.\s*|\s+)(.*)$")
+# ("people-watch - v.", "photo (photograph) - n.", "U.S. Capitol – n."); the dash can lose its first space or be
+# doubled ("beef- n.", "shrimp -- n.") and the definition can start after a doubled stop or a dash ("mean - v.. to",
+# "code - n. - a set")
+_KEY = re.compile(r"^([A-Za-z][A-Za-z'’ ().-]*?) ?[-–]{1,2} ?(n|v|adj|adv|interjection|prep|pron|conj|phrasal verb|"
+                  r"modal verb|trademark|expression)(?:\.+\s*|\s+)(?:[-–]\s+)?(.*)$")
 # ... or give no part of speech: "board games - a game", "have a seat - a polite invitation" (at most three words)
 _BARE = re.compile(r"^([a-z][a-z'’-]*(?: [a-z][a-z'’-]*){0,2}) [-–] (\S.*)$")
+# ... or a phrase on its own line after an entry: "right now = immediately"
+_SAME = re.compile(r"^([a-z][a-z'’]*(?: [a-z][a-z'’]*){0,2}) = (\S.*)$")
 
 
 def key_words(page_text: str) -> list[tuple[str, str, str]]:
     """(word, part of speech, definition) from a plan page's Key Words section (pdftotext -raw): an entry starts
     with "word - pos." (or "word - " and no part of speech, given as "") and runs on over the following lines (a word
     broken with a hyphen is joined: "mea- surement"). A capitalized line that is not an entry is a heading after the
-    list ("Times of Day", "Days of the Week:") and ends it; a long one ("... considered to start on\nSunday and end on
-    Saturday, while ...") or one before an entry ("... of Anakin\nSkywalker\nstart - v.") runs on."""
+    list ("Times of Day", "Days of the Week:", "Past tense verbs\nstart - started") and ends it; a long one ("...
+    considered to start on\nSunday and end on Saturday, while ...") or one before an entry with a part of speech
+    ("... of Anakin\nSkywalker\nstart - v.") runs on."""
     out: list[list[str]] = []
     on = False
     lines = [x.strip() for x in page_text.split("\n")]
@@ -200,10 +212,9 @@ def key_words(page_text: str) -> list[tuple[str, str, str]]:
             continue
         if m := _KEY.match(line):
             out.append([m.group(1), m.group(2), m.group(3)])
-        elif m := _BARE.match(line):
+        elif m := _BARE.match(line) or _SAME.match(line):
             out.append([m.group(1), "", m.group(2)])
-        elif line[0].isupper() and len(line.split()) <= 4 and not (
-                i + 1 < len(lines) and (_KEY.match(lines[i + 1]) or _BARE.match(lines[i + 1]))):
+        elif line[0].isupper() and len(line.split()) <= 4 and not (i + 1 < len(lines) and _KEY.match(lines[i + 1])):
             on = False
         elif out:
             d = out[-1][2]
@@ -214,8 +225,9 @@ def key_words(page_text: str) -> list[tuple[str, str, str]]:
 
 
 def gap(sentence: str, word: str) -> tuple[str, str] | None:
-    """The sentence with the first whole-word `word` (any case) blanked, and the word as written there."""
-    m = re.search(rf"(?<![\w’']){re.escape(word)}(?![\w’'])", sentence, flags=re.IGNORECASE)
+    """The sentence with the first whole-word `word` (any case) blanked, and the word as written there; not a part
+    of a hyphenated word ("Good-bye")."""
+    m = re.search(rf"(?<![\w’'-]){re.escape(word)}(?![\w’'-])", sentence, flags=re.IGNORECASE)
     if not m:
         return None
     return sentence[:m.start()] + "____" + sentence[m.end():], m.group(0)
@@ -252,10 +264,12 @@ class Course(LessonPath):
 
     def checked_turns(self, lesson: dict) -> list[tuple[str, str]]:
         """The page's transcript, every sentence checked against the plan's copy of the conversation. The known
-        differences (curated, both sides quoted) are checked too, and each must be used."""
+        differences (curated, both sides quoted) are checked too, and each must be used; so are the sentences the
+        plan's copy leaves out (`page_only`, "speaker: sentence"; each must be on the page and not in the plan)."""
         turns = conversation(read_page(self.raw / page_rel(lesson["n"])), lesson["speakers"],
                              lesson["conversation_end"])
         unused = set(range(len(lesson["plan_differs"])))
+        page_only, only_used = lesson.get("page_only", []), set()
         for speaker, text in turns:
             rest = text
             for i, (on_page, in_plan) in enumerate(lesson["plan_differs"]):
@@ -271,9 +285,18 @@ class Course(LessonPath):
                     rest = rest.replace(bare, " ")
                     unused.discard(i)
             for sent in sentences(rest):
+                if (line := f"{speaker}: {sent}") in page_only:
+                    try:
+                        self.found(lesson, sent)
+                    except ValueError:
+                        only_used.add(line)
+                        continue
+                    raise ValueError(f"lesson {lesson['n']}: page_only is in the plan: {line!r}")
                 self.found(lesson, sent)
         if unused:
             raise ValueError(f"lesson {lesson['n']}: plan_differs not on the page: {sorted(unused)}")
+        if stale := [x for x in page_only if x not in only_used]:
+            raise ValueError(f"lesson {lesson['n']}: page_only not on the page: {stale}")
         return fix_typos(turns, lesson.get("page_typos", []), lesson["n"])
 
     def build(self) -> None:
@@ -345,8 +368,9 @@ class Course(LessonPath):
             quiz += items[:2]
         items, seen, times = [], set(), dict.fromkeys(lesson["grammar"]["blanks"], 0)
         for sp, s in sents:
-            for w in lesson["grammar"]["blanks"]:
-                if times[w] < GRAMMAR_REPEATS and (g := gap(s, w)) and g[0] not in seen:
+            for w in lesson["grammar"]["blanks"]:  # not in a sentence that is the word alone ("Great …")
+                if times[w] < GRAMMAR_REPEATS and (g := gap(s, w)) and g[0] not in seen and re.search(
+                        r"\w", g[0].replace("____", "")):
                     seen.add(g[0])
                     times[w] += 1
                     items.append({"prompt": f"{sp}: {g[0]}", "answers": [g[1]], "reference": f"{sp}: {s}"})

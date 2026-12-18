@@ -86,6 +86,41 @@
    "sha256": "0dfdffd9625a93125c93ebd0231da2e8810024eb0efc7e04b49fe5dfbd7b6304",
    "bytes": 1220312
   },
+  "aud/l18.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/06/15/6581d80f-fd20-40f9-b363-3f998c3f1142.mp3",
+   "sha256": "e9ebb359f405680d641b47e167e339cb99663085f40cb34bd8f473a7f7bca9bd",
+   "bytes": 1942509
+  },
+  "aud/l19.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/06/20/11279270-a48f-4bca-851e-e6477329717b.mp3",
+   "sha256": "be8d1a714122b159085b9c13754dcfe2cc35118ffcee205dcaa87a9dcea4b6da",
+   "bytes": 1364361
+  },
+  "aud/l20.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/06/29/8225db0f-179b-453f-92bb-50f548175c42.mp3",
+   "sha256": "51bb64fcdc6e7da8b68b3e9acf8452dfd3fd9c0f05304c75cd362d3216de6ece",
+   "bytes": 1754944
+  },
+  "aud/l21.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/07/11/e0c9e4c4-584b-4bd7-a4d5-a4b1f7bdfa8f.mp3",
+   "sha256": "17bb1552593e80fa5b5681f0a6d79f57d5de50de08fea045da7eddf579aa2648",
+   "bytes": 1418179
+  },
+  "aud/l22.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/07/25/2dc70acb-f8c2-4e93-9e8d-e3d37348d819.mp3",
+   "sha256": "bdfe88a774e9da483b0b634a3830a56ce1e8f620ba1bc19e9d8d13c0345a9f42",
+   "bytes": 1559130
+  },
+  "aud/l23.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/07/27/f5ba9389-58a1-4643-9ec4-3bbfcd8c96e6.mp3",
+   "sha256": "42d83f7eb8126e78eba8c7b97efc5855de2ff000d741b81fe17d67828eafdda6",
+   "bytes": 1419642
+  },
+  "aud/l24.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/07/29/7202578e-98dd-4e93-8a9b-166c72f520ea.mp3",
+   "sha256": "3001af7157f2dd64dd224de43bd28a24ff3d69b01d0bb3911a651e6e246a3c4a",
+   "bytes": 1261494
+  },
   "lesson-plans-level-1.pdf": {
    "url": "https://docs.voanews.eu/en-us-learn/2021/09/09/fccd8340-337b-4d24-a750-f90c6d2d5843.pdf",
    "sha256": "8daba536470d0fac24548e4edb128d906782b8c5395fe7ce146c58d804d7a95c",
@@ -175,6 +210,41 @@
    "url": "https://learningenglish.voanews.com/a/are-you-free-on-friday-lets-learn-english/3355785.html",
    "sha256": "945b69ea021f577e49bfe58ad493cf28dcb8c6dec3e20e99e3f1f321cce89139",
    "bytes": 140406
+  },
+  "pages/l18.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-18-she-always-does-that/3357748.html",
+   "sha256": "af564e2acfc7f662cf43c948672c3431755481e8d0e2dd6bbf43ae36b9f25bd9",
+   "bytes": 141127
+  },
+  "pages/l19.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-19-when-do-you-start/3357760.html",
+   "sha256": "9e9b882a6a918a0777d752b5d43d52ce94391694f7c94e07cd49e323039fbc6e",
+   "bytes": 139106
+  },
+  "pages/l20.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-20-what-can-you-do/3384429.html",
+   "sha256": "b008d59acdf038f6a6d7b60c3e96feb0f86b46fc5dc38cc51f527a76dca8cd7c",
+   "bytes": 138336
+  },
+  "pages/l21.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-21-can-you-come-to-the-party/3406732.html",
+   "sha256": "abd1da3c406b035a56fd816610aa54ca0e4bee3c65872cb64ee72be14251a414",
+   "bytes": 139961
+  },
+  "pages/l22.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-22/3397314.html",
+   "sha256": "24e0ffb1f447a1d4f3376adfdab09b85f5ed1d41e1708d0f83a75b998c4d8e62",
+   "bytes": 137382
+  },
+  "pages/l23.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-23-what-do-you-want/3413753.html",
+   "sha256": "9d06b17c469adb4886e31f2407ac07e420400e53e6efc5621677c61dbfe55836",
+   "bytes": 139420
+  },
+  "pages/l24.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-24-yesterday-was-amazing/3439164.html",
+   "sha256": "1b06f27b77557785c59081cd1c82c7863f2f3686a3b020cb1b3fa44abd0b779c",
+   "bytes": 138646
   },
   "request-our-content.html": {
    "url": "https://learningenglish.voanews.com/p/6861.html",

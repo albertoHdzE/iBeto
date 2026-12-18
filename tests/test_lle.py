@@ -9,6 +9,7 @@ import pytest
 
 from ibeto.packs.lets_learn_english import (
     CURATED,
+    Course,
     LESSON_PAGES,
     conversation,
     curated,
@@ -47,6 +48,7 @@ def test_gap_blanks_whole_words_only_and_keeps_the_written_case():
     assert gap("Who’s your friend?", "you") is None  # not inside who's / your
     assert gap("I am here.", "am") == ("I ____ here.", "am")
     assert gap("I’m Anna.", "I") is None  # the contraction is one word
+    assert gap("Of course. Good-bye.", "good") is None  # nor half of a hyphenated word
 
 
 def test_key_words_run_on_over_lines_and_stop_at_the_next_section():
@@ -95,6 +97,19 @@ def test_key_words_take_entries_without_a_part_of_speech_and_odd_words():
                                ("will", "modal verb", "used to say that something is expected")]
 
 
+def test_key_words_take_the_dash_and_stop_variants_and_end_at_a_second_list():
+    # lessons 19, 20, 22, 23, 24: "v..", "n. -", "expression", "beef- n.", "shrimp -- n.", "right now = ...", and a
+    # second list ("Past tense verbs\nstart - started") that is not key words
+    page = ("Key Words\nmean - v.. to cause\ncode - n. - a set of instructions\ngood luck - expression. used to say\n"
+            "right - adv. in a direct course\nright now = immediately\nbeef- n. meat from a cow\n"
+            "shrimp -- n. small shellfish\ntraditional - adj. following the tradition\nPast tense verbs\n"
+            "start - started\nwant - wanted")
+    assert key_words(page) == [("mean", "v", "to cause"), ("code", "n", "a set of instructions"),
+                               ("good luck", "expression", "used to say"), ("right", "adv", "in a direct course"),
+                               ("right now", "", "immediately"), ("beef", "n", "meat from a cow"),
+                               ("shrimp", "n", "small shellfish"), ("traditional", "adj", "following the tradition")]
+
+
 def test_quote_on_a_pdf_page_ignores_line_end_hyphens_only_when_needed():
     page = squashed("In this case, “oh” means that Anna is sur-\nprised by something. Co-Workers: Surprise!")
     assert quote_on("In this case, \"oh\" means that Anna is surprised by something.", page)
@@ -110,6 +125,30 @@ def test_conversation_splits_on_the_lesson_speakers_and_drops_stage_directions()
         ("Anna", "Bye! Phew! Until next time ... Okay.")]
     with pytest.raises(ValueError):
         conversation(page.replace("Anna: Hello", "Pete: Hello"), ["Anna", "Marsha"], "Listening Quiz")
+
+
+def test_page_only_sentences_must_be_on_the_page_and_not_in_the_plan(tmp_path):
+    (tmp_path / "pages").mkdir()
+    (tmp_path / "pages/l01.html").write_text(
+        "<p>Pop-out player</p><p>Anna: Hi there. I am nervous.</p><p>Caty: Ready?</p><h2>Quiz</h2>", encoding="utf-8")
+    plan = {"Hi there.", "Ready?"}
+
+    def found(lesson, quote):
+        if quote not in plan:
+            raise ValueError(f"not on plan pages: {quote}")
+        return 1
+    course = Course.__new__(Course)
+    course.raw, course.found = tmp_path, found
+    lesson = {"n": 1, "speakers": ["Anna", "Caty"], "conversation_end": "Quiz", "plan_differs": [],
+              "page_only": ["Anna: I am nervous."]}
+    assert course.checked_turns(lesson) == [("Anna", "Hi there. I am nervous."), ("Caty", "Ready?")]
+    with pytest.raises(ValueError, match="not on plan pages: I am nervous"):
+        course.checked_turns({**lesson, "page_only": []})
+    with pytest.raises(ValueError, match="page_only not on the page"):
+        course.checked_turns({**lesson, "page_only": ["Anna: I am nervous.", "Caty: Gone."]})
+    plan.add("I am nervous.")
+    with pytest.raises(ValueError, match="page_only is in the plan"):
+        course.checked_turns(lesson)
 
 
 def test_curated_lessons_are_the_pinned_ones_and_name_their_pages():
