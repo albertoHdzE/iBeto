@@ -1,5 +1,5 @@
 {
- "about": "Let's Learn English, Level 1 (VOA Learning English, public domain): lessons 1-31. 'plan' is the range of PDF pages (index from 1) of the lesson in the Level 1 lesson plans; every quoted line must be found on one of them. 'key_words_page' is the page the key words are parsed from ('key_words_continue': and the next page, where the list runs on). The conversation is parsed from the lesson page (the recording's transcript) and compared with the plan's copy; 'plan_differs' lists the known differences, quoted from both; 'page_only' lists the page's sentences the plan's copy leaves out. Instructions, prompts and the order of the steps are iBeto's. 'page_typos' lists typos on the lesson page ([as printed, corrected]; the plan prints some of them too), corrected in what the learner reads; 'reply_skip' lists the role's lines that are not replies (self-talk, scene changes, lines to the camera).",
+ "about": "Let's Learn English, Level 1 (VOA Learning English, public domain): lessons 1-38. 'plan' is the range of PDF pages (index from 1) of the lesson in the Level 1 lesson plans; every quoted line must be found on one of them. 'key_words_page' is the page the key words are parsed from ('key_words_continue': and the next page, where the list runs on). The conversation is parsed from the lesson page (the recording's transcript) and compared with the plan's copy; 'plan_differs' lists the known differences, quoted from both; 'page_only' lists the page's sentences the plan's copy leaves out. Instructions, prompts and the order of the steps are iBeto's. 'page_typos' lists typos on the lesson page ([as printed, corrected]; the plan prints some of them too), corrected in what the learner reads; 'reply_skip' lists the role's lines that are not replies (self-talk, scene changes, lines to the camera).",
  "lessons": [
   {
    "n": 1,
@@ -2818,6 +2818,666 @@
      "Nooooooo!Nooooooo!",
      "Nooooooo! Nooooooo!"
     ]
+   ]
+  },
+  {
+   "n": 32,
+   "title": "Welcome to the Treehouse!",
+   "level": "A1",
+   "plan": [
+    357,
+    369
+   ],
+   "key_words_page": 365,
+   "key_words_continue": true,
+   "speakers": [
+    "Anna",
+    "Ms. Weaver",
+    "Coworker 1",
+    "Coworker 2",
+    "Coworker 3",
+    "Coworkers",
+    "MINDY",
+    "Layla",
+    "Announcer"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Requesting help or information",
+      "Talking about technology"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Direct and indirect objects; interjections",
+      "Speaking: Indirect objects",
+      "Pronunciation: Interjections"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Monitor",
+     "lines": [
+      "We call this monitoring, or being aware of how we are doing something.",
+      "For example, when you say ‘oops,’ you are showing that you know you made a mistake."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Direct and indirect objects",
+     "lines": [
+      "A DIRECT OBJECT is a noun, pronoun or noun phrase that names the person or thing that receives the action of a verb.",
+      "For example, MINDY says, “Anna, do not forget me.” In this example, “me” is the direct object because it is receiving the action of the verb “forget.”",
+      "It names the person or thing that the action is done for or to.",
+      "MINDY: Layla asks us this question.",
+      "In this example, “us” is the indirect object and “this question” is the direct object.",
+      "Anna: MINDY, we need to find her an answer.",
+      "It means, “We need to find an answer for her.”",
+      "Throw the baseball to me.",
+      "Throw me the baseball."
+     ]
+    },
+    {
+     "heading": "Interjections",
+     "lines": [
+      "Interjections are spoken words, phrases or sounds that we use to quickly show feelings.",
+      "For instance, a short, quick way to say, “I am disappointed” is “Aw, man.”",
+      "Coworker: Aw man! Will the shark eat her?"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Objects: me, us, her, them",
+    "blanks": [
+     "us",
+     "her",
+     "them",
+     "me"
+    ]
+   },
+   "writing": {
+    "prompt": "What do you think of Anna’s new show? How is it different from other children’s shows that you have seen? Tell us about your opinion of Anna’s show and suggest other questions for Anna to answer.",
+    "cues": [
+     "What do you think of Anna’s new show?",
+     "How is it different from other children’s shows that you have seen?"
+    ]
+   },
+   "key_words_typos": [
+    [
+     "againorto",
+     "again or to"
+    ],
+    [
+     "asfacts",
+     "as facts"
+    ]
+   ],
+   "page_only": [
+    "Anna: Today you are going to watch my new show.",
+    "Anna: I hope you like it"
+   ],
+   "page_typos": [
+    [
+     "I hope you like it",
+     "I hope you like it."
+    ],
+    [
+     "Where I am now!?",
+     "Where am I now!?"
+    ],
+    [
+     "my navigation device",
+     "my navigation device."
+    ],
+    [
+     "They’re in the conference room. They’re in the conference room.",
+     "They’re in the conference room."
+    ],
+    [
+     "one minute ….",
+     "one minute …"
+    ],
+    [
+     "Treehouse! ”",
+     "Treehouse!”"
+    ]
+   ],
+   "reply_skip": [
+    "Hello, everyone. I’m Anna, and thanks for coming!",
+    "Where am I now? MINDY, now I am on a snowy mountain!",
+    "Where am I now!? MINDY, I am in the ocean! An ocean cannot teach us about baseball!"
+   ]
+  },
+  {
+   "n": 33,
+   "title": "Learning America's Sport",
+   "level": "A1",
+   "plan": [
+    370,
+    378
+   ],
+   "key_words_page": 376,
+   "speakers": [
+    "Anna",
+    "MINDY",
+    "Announcer",
+    "Coworker 1",
+    "Coworker 2",
+    "Coworker 3"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Complimenting someone’s ability",
+      "Explaining how to play a sport or activity"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Agent nouns",
+      "Speaking: Agent nouns",
+      "Pronunciation: American pronunciation of -er endings"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Sequence",
+     "lines": [
+      "Anna is telling us the sequence, or order of the actions, in the game.",
+      "For example, Anna says ‘first’ to begin the sequence. She uses the word ‘then’ to talk about later actions."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Agent nouns: -er",
+     "lines": [
+      "Agent nouns are nouns that indicate someone or something that performs the action of a verb. Usually, they end in -er.",
+      "When you make an agent noun, you change the verb, usually by adding -er to the ending.",
+      "Anna: Each team has many players.",
+      "Pitchers pitch the ball. Catchers catch the ball. Batters bat the ball. Runners run the bases. Fielders field the ball.",
+      "The batter bats the ball. The runner runs to first base."
+     ]
+    },
+    {
+     "heading": "Compliments",
+     "lines": [
+      "Anna: MINDY, MINDY, it took you a long time. But you did it!",
+      "MINDY: Good job! That was fast.",
+      "Coworker 3: Good job Anna. You know, I still don’t like children’s shows, but I like this children’s show."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Agent nouns: pitchers, batters",
+    "blanks": [
+     "players",
+     "pitchers",
+     "catchers",
+     "batters",
+     "runners",
+     "fielders"
+    ]
+   },
+   "writing": {
+    "prompt": "Do you work with or play on a team? Did you work with or play on a team in the past? What kind of team? What are the steps to the game? Write the order of steps for how to play the game.",
+    "cues": [
+     "Do you work with or play on a team?",
+     "What are the steps to the game?"
+    ]
+   }
+  },
+  {
+   "n": 34,
+   "title": "What Will I Do?",
+   "level": "A1",
+   "plan": [
+    379,
+    389
+   ],
+   "key_words_page": 386,
+   "speakers": [
+    "Anna",
+    "Genie",
+    "Rebecca",
+    "Kaveh"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Life events",
+      "American customs"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: modals “might” and “will”",
+      "Speaking: the future; expressing probability & possibility",
+      "Pronunciation: Stress on the words “might” and “will”"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Make your best guess (Make an inference)",
+     "lines": [
+      "For example, in the video, a young woman says that she is a student. Anna tells her that she will graduate soon.",
+      "Anna is making her best guess based on what she knows about the young woman."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Will and might",
+     "lines": [
+      "English speakers use the modal verbs ‘will’ and ‘might’ to talk about the future.",
+      "For example, Rebecca plans to graduate in one year.",
+      "Anna: Okay. Wait. You are thinking … you will graduate from college in about one year.",
+      "“Might” shows that the person thinks it is possible that the event will happen, but it is also possible that the event will NOT happen.",
+      "Anna: Right. Um, wait. There’s more. You are thinking… you might get a job writing the news."
+     ]
+    },
+    {
+     "heading": "Saying “might” louder",
+     "lines": [
+      "Usually the modal verb does not get any special stress, or loudness in the sentence.",
+      "But when Rebecca said the modal “might,” she gives it a special stress. This shows she has strong feelings.",
+      "Rebecca: I MIGHT get a job writing the news? I MIGHT?! That means I might not."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Might, will",
+    "blanks": [
+     "might",
+     "will",
+     "won’t"
+    ]
+   },
+   "writing": {
+    "prompt": "What do you think about your future? Where might you live and work in five years? What might happen in your life?",
+    "cues": [
+     "What do you think about your future?",
+     "Where might you live and work in five years?",
+     "What might happen in your life?"
+    ]
+   },
+   "key_words_typos": [
+    [
+     "(someone)orto",
+     "(someone) or to"
+    ]
+   ]
+  },
+  {
+   "n": 35,
+   "title": "Let’s Make Dinner!",
+   "level": "A1",
+   "plan": [
+    390,
+    401
+   ],
+   "key_words_page": 396,
+   "speakers": [
+    "Anna",
+    "Marsha",
+    "Anna/Marsha"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Foods",
+      "Shopping",
+      "Giving reasons for concern"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: partitives (measure words) with count and noncount nouns",
+      "Speaking: using measure words, like “jar of” and “bag of.”",
+      "Pronunciation: reduced form of the word “of” before measure words"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Cooperate",
+     "lines": [
+      "Anna and Marsha are working together to get ready for the party.",
+      "In English, we call working together cooperating.",
+      "When you practice speaking English with a friend, you are cooperating."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Measure words",
+     "lines": [
+      "Examples include peanut butter and rice.",
+      "To talk about noncount nouns in English, we need to use another word, called a “measure word.”",
+      "Marsha: Let me see. You bought a bunch of bananas, a box of pancake mix, a bag of coffee … Anna, this is all wrong!",
+      "Anna: What do you mean wrong? I bought a jar of peanut butter and a loaf of bread … no, wait … two loaves of bread."
+     ]
+    },
+    {
+     "heading": "Of, /ə/",
+     "lines": [
+      "For example, “I bought a jar of peanut butter” sounds like “jar-/ə/ peanut butter.”",
+      "Remember, the schwa symbol “ə” sounds like “uh.”"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Measure words: a jar of",
+    "blanks": [
+     "bunch",
+     "box",
+     "bag",
+     "jar",
+     "loaf",
+     "loaves"
+    ]
+   },
+   "writing": {
+    "prompt": "Do you like shopping for food? What do you like to make for a dinner with guests?",
+    "cues": [
+     "Do you like shopping for food?",
+     "What do you like to make for a dinner with guests?"
+    ]
+   }
+  },
+  {
+   "n": 36,
+   "title": "I Can Fix This!",
+   "level": "A1",
+   "plan": [
+    402,
+    411
+   ],
+   "key_words_page": 409,
+   "speakers": [
+    "Anna",
+    "Marsha"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Locations",
+      "Objects in the Kitchen"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Prepositions",
+      "Speaking: Prepositions of location",
+      "Pronunciation: Compound nouns"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Substitute",
+     "lines": [
+      "She substitutes a breakfast food for a dinner food.",
+      "When your partner understands the message from your words and gestures, you are doing the job of communicating with what you know."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Prepositions of location",
+     "lines": [
+      "Prepositions of location show where something is in relation to something else.",
+      "Anna: I put the flour inside the refrigerator.",
+      "In and inside have almost the same meaning.",
+      "“Inside” means within something.",
+      "“Under” means below something.",
+      "You can use more than one preposition to tell where something is.",
+      "Anna: The eggs are inside the cabinet under the sink."
+     ]
+    },
+    {
+     "heading": "Compound nouns",
+     "lines": [
+      "Some food names are compound nouns, or nouns that have two or more words.",
+      "Notice the stress pattern in the compound noun “shopping list.”",
+      "Say these compound nouns and put more stress on the first part of the first word.",
+      "Pancake Mix",
+      "Peanut butter"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Prepositions: in, inside, under",
+    "blanks": [
+     "under",
+     "inside",
+     "in"
+    ]
+   },
+   "writing": {
+    "prompt": "What is your favorite recipe? Is it an easy food to cook? Write how to make it.",
+    "cues": [
+     "What is your favorite recipe?",
+     "Is it an easy food to cook?",
+     "Write how to make it."
+    ]
+   },
+   "page_typos": [
+    [
+     "favorite recipe :",
+     "favorite recipe:"
+    ]
+   ],
+   "reply_skip": [
+    "That’s our guests!"
+   ]
+  },
+  {
+   "n": 37,
+   "title": "Let's Agree to Disagree",
+   "level": "A1",
+   "plan": [
+    412,
+    422
+   ],
+   "key_words_page": 419,
+   "speakers": [
+    "Anna",
+    "Dr. Jill",
+    "Sarah",
+    "Phil"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listen to short videos",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Exchanging opinions",
+      "Agreement and disagreement",
+      "Comparing things, places, & people"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Possessive pronouns",
+      "Speaking: Giving a reason for your opinion",
+      "Pronunciation: Pronouncing possessive pronouns"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Personalize",
+     "lines": [
+      "It is easier to remember things that we connect to ourselves.",
+      "We think of the things we know, what we experienced, and what we like.",
+      "When we think about the things we like, and tell others the reasons for our opinions, we are Personalizing."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Giving a reason",
+     "lines": [
+      "When giving your opinion in English, you should give a reason for your opinion.",
+      "Phil: The city is not beautiful. It’s noisy and dirty.",
+      "Anna: I disagree. I think all the different buildings are beautiful. And I like to watch all the different people."
+     ]
+    },
+    {
+     "heading": "Mine, yours, hers",
+     "lines": [
+      "The possessive pronouns in this lesson sound like the possessive adjectives. The difference is the sound at the end.",
+      "So, to say them clearly, say the last sound carefully.",
+      "my - mine",
+      "your - yours",
+      "her - hers",
+      "our - ours",
+      "Anna: Excuse me. Is this bag yours?",
+      "Dr. Jill: No. It’s not mine. It might be hers.",
+      "Phil: Yes, that’s mine."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Mine, yours, hers, his, ours, theirs",
+    "blanks": [
+     "mine",
+     "yours",
+     "hers",
+     "his",
+     "ours",
+     "theirs"
+    ]
+   },
+   "writing": {
+    "prompt": "What is the best place to live? Write about where you live now or where you want to live. Be sure to give a few reasons.",
+    "cues": [
+     "What is the best place to live?",
+     "Write about where you live now or where you want to live."
+    ]
+   }
+  },
+  {
+   "n": 38,
+   "title": "She's My Best Friend!",
+   "level": "A1",
+   "plan": [
+    423,
+    433
+   ],
+   "key_words_page": 430,
+   "speakers": [
+    "Anna",
+    "Penelope"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [
+    [
+     "Penelope, why don't you move here and live with me and Marsha?",
+     "Why don’t you move here and live with me and Marsha?"
+    ],
+    [
+     "And I have awesome friends.",
+     "And I have awesome friends -- both old and new."
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Describing people, places, & things",
+      "Reporting details",
+      "Identifying positive & negative personal qualities"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar and Speaking: Superlative adjectives",
+      "Speaking: Superlative adjectives",
+      "Pronunciation: Pronouncing superlative adjectives"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Evaluate",
+     "lines": [
+      "There are often times when we have to say what we think about something, and explain why we have that opinion. We call this evaluating.",
+      "When we evaluate, we may compare different things, or we may think of the value of one thing.",
+      "Evaluating can help when we are learning about new things in English because we remember better when we connect new information to our own opinions."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "The nicest, the messiest",
+     "lines": [
+      "Anna: Jonathan and Ashley are two other good friends of mine. In the city, they are the friendliest people I know.",
+      "For example, “messy” becomes “messiest.”",
+      "Notice that Anna uses the word “the” before “nicest” and “messiest.”",
+      "Before superlative adjectives, we usually use the word “the” unless the adjective does not come before the noun."
+     ]
+    },
+    {
+     "heading": "The most famous",
+     "lines": [
+      "Sometimes, superlative adjectives do not end in -est.",
+      "The superlative that Anna uses to describe Penelope is “the most famous.”",
+      "Anna: I didn’t forget. You are the most famous turkey farmer I know!",
+      "For example, “famous” becomes “the most famous.”"
+     ]
+    },
+    {
+     "heading": "Say it louder",
+     "lines": [
+      "In sentences with superlative adjectives, we often put more stress on the adjective or say it louder.",
+      "Marsha is the nicest person I know in this city."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Superlatives: the nicest, the most",
+    "blanks": [
+     "nicest",
+     "messiest",
+     "silliest",
+     "friendliest",
+     "luckiest",
+     "best",
+     "most"
+    ]
+   },
+   "writing": {
+    "prompt": "Who is the most important person in your life? They can be a family member or a friend. Write about them using some superlative adjectives, such as nicest or silliest.",
+    "cues": [
+     "Who is the most important person in your life?",
+     "They can be a family member or a friend."
+    ]
+   },
+   "reply_skip": [
+    "I have a great apartment. I love my work. And I have awesome friends. I am the luckiest woman in Washington, D.C."
    ]
   }
  ]

@@ -156,6 +156,41 @@
    "sha256": "74ab8891d1e8c754b6fbff8d5b5e11003e668caa2b4d318949e1ae5167ae9e05",
    "bytes": 1679404
   },
+  "aud/l32.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/10/13/054d9504-47b3-4cc2-80d1-cb66fff404e4.mp3",
+   "sha256": "130fef40f283325dce45c0a6d398b5b5b1ba3b17b11d4e70737e535521bf752a",
+   "bytes": 1826562
+  },
+  "aud/l33.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/10/21/f7144253-3403-4acd-9e09-9c31443113f7.mp3",
+   "sha256": "20bd19d542c304a0dd687a1bbf0bca2e98be9feb98b2e8e45a39d6c5abad5c14",
+   "bytes": 1824676
+  },
+  "aud/l34.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/10/26/a9095f28-b489-4110-98fd-7ce6be485793.mp3",
+   "sha256": "2655b9f75bd0ef1eaa237daceb8567163639af5d805acac191240ebf5e94dfa5",
+   "bytes": 1953266
+  },
+  "aud/l35.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/11/02/0c67a47c-b66d-4d36-85f5-41dca2d12bde.mp3",
+   "sha256": "332514d5145ef9b3b79815921e3c671087b5aa886c32ca7069b06b91e1ce4b3a",
+   "bytes": 1333641
+  },
+  "aud/l36.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/11/14/65b768cd-1b20-4074-beb4-3279d8f8e715.mp3",
+   "sha256": "29e177276c85eadb6c9eac2189f7b8b38f11e4e1cd3a266c4d0b90a0a20b8379",
+   "bytes": 982666
+  },
+  "aud/l37.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/11/17/a0f8f1e0-4d24-425c-8db5-0322d86f3de9.mp3",
+   "sha256": "f68b68c6db0f2ce8c94c04501615f9809656dd3279d5e8ac3ab63d07b3c40882",
+   "bytes": 1743560
+  },
+  "aud/l38.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/12/01/7b357de6-9247-45fd-8e49-77197599f6d5.mp3",
+   "sha256": "db3c089894c24557f9cd8ed436cd6ec1d90be9885c102f6d38ace50f46a9df87",
+   "bytes": 1684469
+  },
   "lesson-plans-level-1.pdf": {
    "url": "https://docs.voanews.eu/en-us-learn/2021/09/09/fccd8340-337b-4d24-a750-f90c6d2d5843.pdf",
    "sha256": "8daba536470d0fac24548e4edb128d906782b8c5395fe7ce146c58d804d7a95c",
@@ -315,6 +350,41 @@
    "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-31-take-me-out-to-the-ball-game/3535235.html",
    "sha256": "85c647d6d1b44b36de3fd7d6c44b6001bee242f25f54508feeca65f6b21dadaa",
    "bytes": 141658
+  },
+  "pages/l32.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-32-welcome-treehouse/3547306.html",
+   "sha256": "e3a6533dafecb0e48bbe508d24ac685b6e50cddc559d841647dbbb1aae7ec6b3",
+   "bytes": 140514
+  },
+  "pages/l33.html": {
+   "url": "https://learningenglish.voanews.com/a/lesson-33-learning-americas-sport/3555047.html",
+   "sha256": "2dfbc7eae404b872beacc4c4999d43e2d71be11489623a2d1469ae145296cb76",
+   "bytes": 139043
+  },
+  "pages/l34.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-34-what-will-i-do/3566043.html",
+   "sha256": "94d23c2a8fa3a6e20767a5bfaeddaa64ebee4cf57254528bf48e21a2b3211e95",
+   "bytes": 137865
+  },
+  "pages/l35.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-35-lets-make-dinner/3571922.html",
+   "sha256": "ec56e643616c347f6f67817efe04bb5d6e0dccdbd295783d0f753fd654eccfb7",
+   "bytes": 138994
+  },
+  "pages/l36.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-36-i-can-fix-this/3568962.html",
+   "sha256": "f4481250b319b68d38a4ce53c27031a85290eb3b580e07ae9ecfe8c0bb2d1247",
+   "bytes": 138303
+  },
+  "pages/l37.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-37-lets-agree-to-disagree/3574029.html",
+   "sha256": "0792642205585a4b877e9de943fcfa22283f4751fe2f74e121deb297dad14b88",
+   "bytes": 139283
+  },
+  "pages/l38.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-38-shes-my-best-friend/3591967.html",
+   "sha256": "4591b59b176a27583dd538e2187286782c1c4dafefb3d16188b85394e0e849ca",
+   "bytes": 140045
   },
   "request-our-content.html": {
    "url": "https://learningenglish.voanews.com/p/6861.html",

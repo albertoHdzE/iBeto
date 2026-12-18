@@ -13,6 +13,7 @@ from ibeto.packs.lets_learn_english import (
     LESSON_PAGES,
     conversation,
     curated,
+    fix_key_word_typos,
     fix_typos,
     gap,
     key_words,
@@ -145,6 +146,28 @@ def test_key_words_continue_on_the_next_page_without_its_header():
         key_words(first, "Uncle Sam - n. A common symbol")
 
 
+def test_key_words_take_footnotes_short_parts_of_speech_and_printed_superlatives():
+    page = ("Key Words\nmound – n. the raised area\nout* – adv. baseball. no longer batting\n"
+            "* This word is not in the conversation but may be used\nmight - modal. used to say that something is "
+            "possible\ninside - p. in or into the inner part of\nlucky - adj. having good luck luckiest - superlative "
+            "adj.\nmessy - adj. not clean or tidy messiest superlative adj.\nsilly - adj. silliest - superlative adj. "
+            "playful and funny")
+    assert key_words(page) == [("mound", "n", "the raised area"), ("out", "adv", "baseball. no longer batting")]
+    assert key_words(page.replace("* This word", "This word"))[1:] == [
+        ("out", "adv", "baseball. no longer batting This word is not in the conversation but may be used"),
+        ("might", "modal", "used to say that something is possible"),
+        ("inside", "p", "in or into the inner part of"), ("lucky / luckiest", "adj", "having good luck"),
+        ("messy / messiest", "adj", "not clean or tidy"), ("silly / silliest", "adj", "playful and funny")]
+
+
+def test_key_word_typos_are_corrected_and_must_be_used():
+    words = [("fix", "v", "to make (something) work againorto repair (something)")]
+    assert fix_key_word_typos(words, [["againorto", "again or to"]], 32) == [
+        ("fix", "v", "to make (something) work again or to repair (something)")]
+    with pytest.raises(ValueError, match="lesson 32: key_words_typos not in a definition"):
+        fix_key_word_typos(words, [["asfacts", "as facts"]], 32)
+
+
 def test_word_forms_are_the_answers_a_key_word_accepts():
     assert word_forms("flag") == ["flag"]
     assert word_forms("build / built") == ["build / built", "build", "built"]
@@ -157,6 +180,8 @@ def test_word_forms_are_the_answers_a_key_word_accepts():
     assert word_forms("in memory of or in someone’s memory") == [
         "in memory of or in someone’s memory", "in memory of", "in someone’s memory"]
     assert word_forms("lot(s) or a lot (informal)") == ["lot(s) or a lot (informal)"]  # lesson 20: as printed
+    assert word_forms("catch up (with)") == ["catch up (with)", "catch up", "catch up with"]
+    assert word_forms("lucky / luckiest") == ["lucky / luckiest", "lucky", "luckiest"]
 
 
 def test_quote_on_a_pdf_page_ignores_line_end_hyphens_only_when_needed():
