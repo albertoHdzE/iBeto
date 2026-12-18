@@ -1,4 +1,4 @@
-"""Let's Learn English, Level 1 (VOA Learning English, Voice of America): the English course, lessons 1-38 so far.
+"""Let's Learn English, Level 1 (VOA Learning English, Voice of America): the English course, lessons 1-45 so far.
 
 Licence: public domain. The publisher's reuse page (TERMS_URL) says: "Learning English texts, MP3s, photos and videos
 are in the public domain. You are allowed to reprint them for educational and commercial purposes, with credit to
@@ -88,6 +88,13 @@ LESSON_PAGES = {
     36: f"{VOA}/a/lets-learn-english-lesson-36-i-can-fix-this/3568962.html",
     37: f"{VOA}/a/lets-learn-english-lesson-37-lets-agree-to-disagree/3574029.html",
     38: f"{VOA}/a/lets-learn-english-lesson-38-shes-my-best-friend/3591967.html",
+    39: f"{VOA}/a/lets-learn-english-lesson-39-its-unbelieveable/3598920.html",
+    40: f"{VOA}/a/lets-learn-english-lesson-40-the-woods-are-alive/3630341.html",
+    41: f"{VOA}/a/lets-learn-english-lesson-41-teamwork/3635015.html",
+    42: f"{VOA}/a/lets-learn-english-lesson-42-i-was-minding-my-own-business/3647264.html",
+    43: f"{VOA}/a/lets-learn-english-lesson-43-time-for-plan-b/3666458.html",
+    44: f"{VOA}/a/lets-learn-english-lesson-44-making-healthy-choices/3688552.html",
+    45: f"{VOA}/a/lesson-45-this-land-is-your-land/3710209.html",
 }
 _MP3 = re.compile(r'https://voa-audio[^"\'\s]*\.voanews\.eu/[^"\'\s]+\.mp3')
 
@@ -141,7 +148,7 @@ def visible_text(page: str) -> str:
 
 SOURCE = ("lle", "Let's Learn English, Level 1 (VOA Learning English): lesson plans, lesson pages and recordings",
           "VOA Learning English · Voice of America", "Public domain (credit: learningenglish.voanews.com)", HUB_URL,
-          "Lessons 1-38. Quoted from the Level 1 lesson plans: each lesson's topics, goals, learning strategy, "
+          "Lessons 1-45. Quoted from the Level 1 lesson plans: each lesson's topics, goals, learning strategy, "
           "teaching notes, key words with their definitions, the contraction exercise of lesson 3 with its answers, and "
           "the writing tasks; the conversations as the lesson pages transcribe them, with their recordings. Adapted by "
           "iBeto for self-study on the phone: the instructions, the order of the steps, and exercises built from the "
@@ -188,13 +195,22 @@ def fix_typos(turns: list[tuple[str, str]], typos: list[list[str]], n: int) -> l
     return turns
 
 
+def fix_speakers(turns: list[tuple[str, str]], typos: list[list[str]], n: int) -> list[tuple[str, str]]:
+    """The turns with whole speaker labels corrected ([as printed, corrected]): the page's short labels that a text
+    replacement would also change elsewhere ("C" for Ms. Weaver, "A VO" for Anna's voice-over); each must be used."""
+    names = dict(typos)
+    if stale := [x for x in names if not any(sp == x for sp, _ in turns)]:
+        raise ValueError(f"lesson {n}: speaker_typos not a speaker on the page: {stale}")
+    return [(names.get(sp, sp), text) for sp, text in turns]
+
+
 def conversation(page: str, speakers: list[str], end: str) -> list[tuple[str, str]]:
     """The lesson page's transcript of the recording as (speaker, text) turns: the text between the player and
-    `end`, split on "<speaker>:" for the lesson's speakers."""
+    `end`, split on "<speaker>:" (or "<speaker>*:", a footnote mark) for the lesson's speakers."""
     text = visible_text(page)
     start = text.index("Pop-out player") + len("Pop-out player")
     text = text[start:text.index(end, start)]
-    parts = re.split(rf"(?:^|\s)({'|'.join(map(re.escape, speakers))}):\s", text)
+    parts = re.split(rf"(?:^|\s)({'|'.join(map(re.escape, speakers))})\*?:\s", text)  # "Healthy*: Anna, ..." too
     if parts[0].strip():
         raise ValueError(f"text before the first speaker: {parts[0][:80]!r}")
     # a stage direction ("(Later)", "(In the garage)", "(to camera person)") and a footnote mark ("Phew!*") are
@@ -211,8 +227,10 @@ def conversation(page: str, speakers: list[str], end: str) -> list[tuple[str, st
 # doubled ("beef- n.", "shrimp -- n.") and the definition can start after a doubled stop or a dash ("mean - v.. to",
 # "code - n. - a set"); the word can give two forms or an optional part ("build / built", "bicycle/bike",
 # "cheer(s)", "(air)plane", "um–hum / uh-huh") or end with its stop ("Watch out!", "Guess what?") or a footnote
-# mark ("out* – adv."); the part of speech can be short ("inside - p.", "might - modal.")
-_POS = r"n|v|adj|adv|interjection|prep|pron|conj|phrasal verb|modal verb|proper noun|trademark|expression|modal|p"
+# mark ("out* – adv."); the part of speech can be short ("inside - p.", "might - modal.") or a kind of phrase
+# ("right-side up - noun phrase.", "minding my own business - idiom.")
+_POS = (r"n|v|adj|adv|interjection|prep|pron|conj|phrasal verb|modal verb|proper noun|trademark|expression|modal|"
+        r"noun phrase|idiom|p")
 _KEY = re.compile(rf"^([A-Za-z(][A-Za-z'’ ().–/-]*?[!?]?)\*? ?[-–]{{1,2}} ?({_POS})(?:\.+\s*|\s+)(?:[-–—]\s+)?(.*)$")
 # ... or give no part of speech: "board games - a game", "have a seat - a polite invitation", "be careful! - an
 # instruction" (at most three words)
@@ -227,6 +245,9 @@ _MINOR = {"a", "an", "and", "at", "for", "in", "of", "on", "the", "to"}
 # a comparative or superlative form printed in the definition: "lucky - adj. having good luck luckiest - superlative
 # adj.", "messy - adj. not clean or tidy messiest superlative adj.", "silly - adj. silliest - superlative adj. playful"
 _DEGREE = re.compile(r"\s*\b([a-z]+(?:er|est)) (?:[-–] )?(?:comparative|superlative) adj\.\s*")
+# ... or an inflected form in parentheses, before the dash or in the definition: "fall (past tense: fell) - v.",
+# "lie - v. (gerund: lying) to be", "freeze - v. to become ... cold (past participle: frozen)"
+_INFLECTED = r"\((?:past tense|past participle|gerund): ([a-z][a-z ]*)\)"
 
 
 def _title_case(line: str) -> bool:
@@ -246,7 +267,8 @@ def key_words(page_text: str, *more_pages: str) -> list[tuple[str, str, str]]:
     speech heads more key words ("Past Tense Verbs\ncut / cut - v.") and is skipped; any other long one ("... considered
     to start on\nSunday and end on Saturday, while ...") or one before an entry ("... of Anakin\nSkywalker\nstart -
     v.") runs on. A footnote ("* This word is not in the conversation ...") ends the list. A comparative or superlative
-    printed in a definition becomes a second form of the word ("lucky / luckiest")."""
+    printed in a definition becomes a second form of the word ("lucky / luckiest"), and so does an inflected form in
+    parentheses ("fall (past tense: fell) - v." and "lie - v. (gerund: lying)" give "fall / fell", "lie / lying")."""
     out: list[list[str]] = []
     on = False
     lines = [x.strip() for x in page_text.split("\n")]
@@ -264,6 +286,7 @@ def key_words(page_text: str, *more_pages: str) -> list[tuple[str, str, str]]:
         if line in ("Conversation", "Resources") or line.startswith(("Let’s Learn English", "* ")):
             on = False
             continue
+        line = re.sub(rf"^([a-z][a-z ]*) ({_INFLECTED}) ([-–] ?(?:{_POS})\.)", r"\1 \4 \2", line)
         before_entry = i + 1 < len(lines) and _KEY.match(lines[i + 1])
         if m := _KEY.match(line):
             out.append([m.group(1), m.group(2), m.group(3)])
@@ -283,7 +306,7 @@ def key_words(page_text: str, *more_pages: str) -> list[tuple[str, str, str]]:
     if not out:
         raise ValueError("no key words on the page")
     for e in out:
-        if m := _DEGREE.search(e[2]):
+        if m := _DEGREE.search(e[2]) or re.search(rf"\s*{_INFLECTED}\s*", e[2]):
             e[0], e[2] = f"{e[0]} / {m[1]}", e[2][:m.start()] + " " + e[2][m.end():]
     return [(w, pos, " ".join(d.split())) for w, pos, d in out]
 
@@ -383,7 +406,8 @@ class Course(LessonPath):
             raise ValueError(f"lesson {lesson['n']}: plan_differs not on the page: {sorted(unused)}")
         if stale := [x for x in page_only if x not in only_used]:
             raise ValueError(f"lesson {lesson['n']}: page_only not on the page: {stale}")
-        return fix_typos(turns, lesson.get("page_typos", []), lesson["n"])
+        turns = fix_typos(turns, lesson.get("page_typos", []), lesson["n"])
+        return fix_speakers(turns, lesson.get("speaker_typos", []), lesson["n"])
 
     def build(self) -> None:
         if PD_STATEMENT not in visible_text(read_page(self.raw / TERMS)):
@@ -413,8 +437,13 @@ class Course(LessonPath):
         # 1. listen, then type the key word each line is missing (the text has not been shown yet). A sentence is
         # used once: a second item on it would show the first item's answer. Two items never look the same
         # ("I am in the ____!" for kitchen and bathroom). A key word left without a sentence is practised in the
-        # key words step. A word with forms is looked for by its forms ("built" for "build / built").
-        items, used, shown = [], set(), set()
+        # key words step. A word with forms is looked for by its forms ("built" for "build / built"). A sentence in
+        # `listen_skip` is not used: its word is another word spelled the same ("D.C. can be really windy" for the
+        # noun "can", a container).
+        skip = lesson.get("listen_skip", [])
+        if stale := [x for x in skip if x not in {s for _, s in sents}]:
+            raise ValueError(f"lesson {n}: listen_skip is not a sentence of the page: {stale}")
+        items, used, shown = [], set(skip), set()
         for w, _, d in words:
             forms = word_forms(w)[1:] or [w]
             hit = next(((sp, s, g) for sp, s in sents if s not in used for f in forms

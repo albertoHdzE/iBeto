@@ -191,6 +191,41 @@
    "sha256": "db3c089894c24557f9cd8ed436cd6ec1d90be9885c102f6d38ace50f46a9df87",
    "bytes": 1684469
   },
+  "aud/l39.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/12/02/5fd0aa74-ef38-40c2-85fb-47f536c14e28.mp3",
+   "sha256": "42673907568013bc6b8655e13fafa0610f18c6dc66a752342ad004152643f18a",
+   "bytes": 1658605
+  },
+  "aud/l40.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/12/29/b24ae633-80a3-46e9-afc8-5e2719ed1fa7.mp3",
+   "sha256": "cb738c142b2e075bddc34d1bc191b724bfd7dfd0b8266e6c3475a6682cf234ec",
+   "bytes": 2008640
+  },
+  "aud/l41.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/01/05/64e9d749-33ff-4b41-934d-9f44e81cfea0.mp3",
+   "sha256": "70be50b2ed90b684b8700af105db3163e6e02a6a19c7fe83a8d7df8a75e13f2f",
+   "bytes": 1697266
+  },
+  "aud/l42.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/01/12/51393a0f-7412-4703-8f47-866cfd57955c.mp3",
+   "sha256": "881ff869b2266d21bf563330d08ba04abca234e6cbaa8e7d89236dff4259adcb",
+   "bytes": 1448162
+  },
+  "aud/l43.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/01/18/b97c84f3-f68d-4b35-bf71-9c369a107e82.mp3",
+   "sha256": "3e813268b3ea2ef90b8218c0109afbd7728eb9e0ac51068bd7d127db20f2a6c3",
+   "bytes": 1750039
+  },
+  "aud/l44.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/01/30/e8edcdf8-a252-41eb-af50-d1337bbb614f.mp3",
+   "sha256": "98cee757675f6dcaef2c421e097643a08e2e5a0877f429df31bf9771e5c4fefd",
+   "bytes": 1713561
+  },
+  "aud/l45.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/02/07/1fb535dc-77e2-4e0e-930e-b50fab4e45cd.mp3",
+   "sha256": "91f72e651a354b1bd91e1eaf101a2f5fdf79d262fd44d9f06b85f71bf13350df",
+   "bytes": 1917948
+  },
   "lesson-plans-level-1.pdf": {
    "url": "https://docs.voanews.eu/en-us-learn/2021/09/09/fccd8340-337b-4d24-a750-f90c6d2d5843.pdf",
    "sha256": "8daba536470d0fac24548e4edb128d906782b8c5395fe7ce146c58d804d7a95c",
@@ -385,6 +420,41 @@
    "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-38-shes-my-best-friend/3591967.html",
    "sha256": "4591b59b176a27583dd538e2187286782c1c4dafefb3d16188b85394e0e849ca",
    "bytes": 140045
+  },
+  "pages/l39.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-39-its-unbelieveable/3598920.html",
+   "sha256": "f21a4451570f9b412c1ca561c2aa991769cc73257ef9f82958c46aab2f4230e3",
+   "bytes": 139430
+  },
+  "pages/l40.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-40-the-woods-are-alive/3630341.html",
+   "sha256": "c825f8825eb1d2bba8586737e0b63bfc3f75c22f50f09fd11c8c78c923dc18cf",
+   "bytes": 139116
+  },
+  "pages/l41.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-41-teamwork/3635015.html",
+   "sha256": "61eab6b9aa569d2c706621bac9edc7b7cf66402feb2b27b2783d111ff330cedf",
+   "bytes": 139850
+  },
+  "pages/l42.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-42-i-was-minding-my-own-business/3647264.html",
+   "sha256": "5fe3693e9a8c5bc037a5aca69398c8fea4956b665a762bf88e0de3f434c6c266",
+   "bytes": 140691
+  },
+  "pages/l43.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-43-time-for-plan-b/3666458.html",
+   "sha256": "00e50d50d4f49911305121a3939b9ab0e45245f43d3a720640e12e75822d0931",
+   "bytes": 139232
+  },
+  "pages/l44.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-44-making-healthy-choices/3688552.html",
+   "sha256": "308e0c67a4cd144b569f16c58136aa1419d727036ffe2c77423d4b3e123ef223",
+   "bytes": 140285
+  },
+  "pages/l45.html": {
+   "url": "https://learningenglish.voanews.com/a/lesson-45-this-land-is-your-land/3710209.html",
+   "sha256": "c3eef4bff25d336c490ca84a317bffbafc9ed5193843fa88895992482e4d582e",
+   "bytes": 140000
   },
   "request-our-content.html": {
    "url": "https://learningenglish.voanews.com/p/6861.html",

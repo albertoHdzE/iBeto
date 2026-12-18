@@ -20,7 +20,7 @@ def squash(s: str) -> str:
     """Text as compared with a PDF page: apostrophe, quote and ellipsis styles unified, whitespace dropped,
     lower case (pdftotext splits and joins words unpredictably)."""
     s = s.replace("’", "'").replace("‘", "'").replace("ʼ", "'").replace("«", '"').replace("»", '"')
-    s = s.replace("“", '"').replace("”", '"').replace("…", "...").replace("œ", "oe").replace("ﬁ", "fi")
+    s = s.replace("“", '"').replace("”", '"').replace("…", "...").replace("œ", "oe").replace("ﬁ", "fi").replace("ﬂ", "fl")
     return re.sub(r"\s+", "", s).lower()
 
 

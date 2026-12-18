@@ -1,4 +1,4 @@
-// The English preview (assets/packs/en.pack.sqlite, Let's Learn English lessons 1-38, VOA, public domain) through the
+// The English preview (assets/packs/en.pack.sqlite, Let's Learn English lessons 1-45, VOA, public domain) through the
 // learner path: every chapter completed by code alone, every listed answer accepted with the checker English uses
 // (the French rules: punctuation, apostrophe style and a first capital do not matter), wrong forms refused, the
 // recordings attached, English practice chat through the shared practice prompt (ibeto/prompts/practice.md), and
@@ -34,7 +34,7 @@ test('registry: the English preview, a course like any other, named in every rep
   expect(packMatches(ja, 'en')).toBe(false);
 });
 
-test('lessons 1-38 labelled preview, each completed by code alone; every listed answer is accepted', () => {
+test('lessons 1-45 labelled preview, each completed by code alone; every listed answer is accepted', () => {
   const us = units(en);
   expect(us.map(u => u.title)).toEqual([
     'Lesson 1: Welcome! (preview)', "Lesson 2: Hello, I'm Anna! (preview)", "Lesson 3: I'm Here! (preview)",
@@ -53,7 +53,11 @@ test('lessons 1-38 labelled preview, each completed by code alone; every listed 
     'Lesson 31: Take Me Out to the Ball Game (preview)', 'Lesson 32: Welcome to the Treehouse! (preview)',
     "Lesson 33: Learning America's Sport (preview)", 'Lesson 34: What Will I Do? (preview)',
     'Lesson 35: Let’s Make Dinner! (preview)', 'Lesson 36: I Can Fix This! (preview)',
-    "Lesson 37: Let's Agree to Disagree (preview)", "Lesson 38: She's My Best Friend! (preview)"]);
+    "Lesson 37: Let's Agree to Disagree (preview)", "Lesson 38: She's My Best Friend! (preview)",
+    'Lesson 39: It’s Unbelievable! (preview)', 'Lesson 40: The Woods Are Alive (preview)',
+    'Lesson 41: Teamwork Works Best With a Team (preview)', 'Lesson 42: I Was Minding My Own Business (preview)',
+    'Lesson 43: Time for Plan B (preview)', 'Lesson 44: Making Healthy Choices (preview)',
+    'Lesson 45: This Land is Your Land (preview)']);
   for (const u of us) {
     const steps = lessonSteps(en, u.id);
     expect(steps[0].kind).toBe('reading');

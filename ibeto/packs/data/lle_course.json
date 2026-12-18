@@ -1,5 +1,5 @@
 {
- "about": "Let's Learn English, Level 1 (VOA Learning English, public domain): lessons 1-38. 'plan' is the range of PDF pages (index from 1) of the lesson in the Level 1 lesson plans; every quoted line must be found on one of them. 'key_words_page' is the page the key words are parsed from ('key_words_continue': and the next page, where the list runs on). The conversation is parsed from the lesson page (the recording's transcript) and compared with the plan's copy; 'plan_differs' lists the known differences, quoted from both; 'page_only' lists the page's sentences the plan's copy leaves out. Instructions, prompts and the order of the steps are iBeto's. 'page_typos' lists typos on the lesson page ([as printed, corrected]; the plan prints some of them too), corrected in what the learner reads; 'reply_skip' lists the role's lines that are not replies (self-talk, scene changes, lines to the camera).",
+ "about": "Let's Learn English, Level 1 (VOA Learning English, public domain): lessons 1-45. 'plan' is the range of PDF pages (index from 1) of the lesson in the Level 1 lesson plans; every quoted line must be found on one of them. 'key_words_page' is the page the key words are parsed from ('key_words_continue': and the next page, where the list runs on). The conversation is parsed from the lesson page (the recording's transcript) and compared with the plan's copy; 'plan_differs' lists the known differences, quoted from both; 'page_only' lists the page's sentences the plan's copy leaves out. Instructions, prompts and the order of the steps are iBeto's. 'page_typos' lists typos on the lesson page ([as printed, corrected]; the plan prints some of them too), corrected in what the learner reads; 'reply_skip' lists the role's lines that are not replies (self-talk, scene changes, lines to the camera).",
  "lessons": [
   {
    "n": 1,
@@ -3478,6 +3478,656 @@
    },
    "reply_skip": [
     "I have a great apartment. I love my work. And I have awesome friends. I am the luckiest woman in Washington, D.C."
+   ]
+  },
+  {
+   "n": 39,
+   "title": "It’s Unbelievable!",
+   "level": "A1",
+   "plan": [
+    434,
+    447
+   ],
+   "key_words_page": 441,
+   "speakers": [
+    "Anna",
+    "Pete",
+    "Amelia"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [
+    [
+     "You should call it \"Hair Be Really, Really Bad!\"",
+     "You should call it “Hair Be Really Bad!”"
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Shopping online",
+      "Interpreting factual statements",
+      "Critical thinking about advertisements"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Adjectives with negative prefixes (in-, un-, dis-, im-)",
+      "Speaking: Using negative prefixes with adjectives",
+      "Pronunciation: Pronouncing “comfortable” and “uncomfortable.”"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Ask questions to clarify or get more information",
+     "lines": [
+      "Anna learned that she cannot believe everything that she sees in ads, even when the ads have her friends in them.",
+      "Why is the famous person / actor using the product?",
+      "Will it work for me as well as it seems to work for the actor?",
+      "Do common people like this product?"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Negative prefixes",
+     "lines": [
+      "Prefixes come before a word and change its meaning. The prefixes in this lesson are in-, un-, dis- and im-.",
+      "These prefixes give the opposite meaning to an adjective.",
+      "Anna: Yes. I bought it. You said in your ad it was a perfect product. This is not perfect. This is imperfect!",
+      "In this example, “imperfect” means the opposite of “perfect.”",
+      "Words from German use the prefix un- but words from Latin use the prefix in-.",
+      "The prefix in- changes to im- before adjectives that begin with p, b and m, as in “impossible” and “imperfect.”",
+      "The prefix in- changes to il- before l, as in “illiterate” or not able to read."
+     ]
+    },
+    {
+     "heading": "Comfortable, uncomfortable",
+     "lines": [
+      "When you say this word, you do not pronounce some of the letters that you see in the written word.",
+      "Pete: Are you tired of your untidy hair?",
+      "Anna: Yes, yes I am. And it’s uncomfortable!",
+      "Are you comfortable?"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Prefixes: un-, in-, im-, dis-",
+    "blanks": [
+     "imperfect",
+     "dishonest",
+     "inexpensive",
+     "unbelievable",
+     "uncomfortable",
+     "untidy"
+    ]
+   },
+   "writing": {
+    "prompt": "Think of an ad you recently saw on television, the radio or the internet. Did you believe the ad? Describe the ad and write why you did or didn’t believe it.",
+    "cues": [
+     "Did you believe the ad?",
+     "Describe the ad and write why you did or didn’t believe it."
+    ]
+   },
+   "key_words_typos": [
+    [
+     "o rnot",
+     "or not"
+    ]
+   ],
+   "listen_skip": [
+    "Winter weather in Washington, D.C. can be really windy."
+   ]
+  },
+  {
+   "n": 40,
+   "title": "The Woods Are Alive",
+   "level": "A1",
+   "plan": [
+    448,
+    459
+   ],
+   "key_words_page": 456,
+   "speakers": [
+    "Anna",
+    "Director"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Describing people’s actions",
+      "Asking for & giving feedback"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Adverbs (loudly, quietly, slowly); comparatives of adverbs (more seriously)",
+      "Speaking: Asking for and giving feedback",
+      "Pronunciation: Projecting when public speaking"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Self-evaluate",
+     "lines": [
+      "She is asking the director to tell her if her acting is good or not.",
+      "She listens to the director and changes her voice to sound louder, for example.",
+      "Self-evaluating when you speak English can really help you improve."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Adverbs",
+     "lines": [
+      "‘Loudly’ is an example of an adverb.",
+      "Director: Anna, you are speaking too softly.",
+      "Can you speak more loudly and a little more, um, seriously?",
+      "You are walking quickly and loudly. Walk slowly and quietly."
+     ]
+    },
+    {
+     "heading": "Asking for feedback",
+     "lines": [
+      "Anna: Director, how am I doing?",
+      "When we ask about our work we should listen carefully to the information, or feedback that others give us.",
+      "Anna: Sorry. Sorry. Let me try again."
+     ]
+    },
+    {
+     "heading": "Speaking to a group",
+     "lines": [
+      "To speak well to a group, you must learn to talk at a louder level and send your voice farther.",
+      "Breathe in and count to five.",
+      "Now say it as if your friend is on the other side of a large room."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Adverbs: softly, loudly, quietly",
+    "blanks": [
+     "softly",
+     "loudly",
+     "quietly",
+     "slowly",
+     "quickly",
+     "seriously",
+     "suddenly",
+     "desperately"
+    ]
+   },
+   "writing": {
+    "prompt": "In this lesson, Anna tries something new. What new activity do you want to try in the coming year? Why do you want to do it?",
+    "cues": [
+     "What new activity do you want to try in the coming year?",
+     "Why do you want to do it?"
+    ]
+   }
+  },
+  {
+   "n": 41,
+   "title": "Teamwork Works Best With a Team",
+   "level": "A1",
+   "plan": [
+    460,
+    472
+   ],
+   "key_words_page": 470,
+   "speakers": [
+    "Anna",
+    "Ms. Weaver",
+    "Amelia",
+    "Bryan",
+    "MINDY"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Asking for & giving feedback about job performance",
+      "Identifying ways to improve performance at work or school",
+      "Interpreting advice"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: future real conditional (if clauses)",
+      "Speaking: sentences that include the words “if” and “will.”",
+      "Pronunciation: pronouncing contrastive stress"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Focus",
+     "lines": [
+      "We sometimes say a person is ‘listening with only one ear’ when they are not listening carefully.",
+      "For example, when your teacher is talking and suddenly you hear the word ‘test,’ do you stop thinking about lunch and listen more carefully?",
+      "Let’s call this ‘focusing.’"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "If ... will",
+     "lines": [
+      "The word if is used to talk about the result or effect of something that may happen or may be true.",
+      "A sentence with if and will is an English structure we call the future real conditional.",
+      "Ms. Weaver: If you look at this chart, you will see something good. Your audience is big.",
+      "In the first half of the sentence Ms. Weaver uses the simple present verb “look.” In the second half of the sentence she uses the simple future verb “will see.”",
+      "If I practice with Let’s Learn English every day, I will learn how to speak American English."
+     ]
+    },
+    {
+     "heading": "Louder for contrast",
+     "lines": [
+      "When we want our listener to notice one or two words in a sentence we can say them louder.",
+      "For example, when Anna reads the poster in this lesson, she says, “Working hard LOOKS hard because it IS hard.”",
+      "I didn’t learn English from a BOOK; I learned it from the WEB."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "If ... will",
+    "blanks": [
+     "if",
+     "will"
+    ]
+   },
+   "writing": {
+    "prompt": "Think of a time someone gave you good advice or feedback that helped you to improve yourself. What did the person say to you? What did you do?",
+    "cues": [
+     "What did the person say to you?",
+     "What did you do?"
+    ]
+   },
+   "page_typos": [
+    [
+     "success. ”",
+     "success.”"
+    ]
+   ]
+  },
+  {
+   "n": 42,
+   "title": "I Was Minding My Own Business",
+   "level": "A1",
+   "plan": [
+    473,
+    486
+   ],
+   "key_words_page": 480,
+   "key_words_continue": true,
+   "speakers": [
+    "Anna",
+    "Guy",
+    "A VO",
+    "C"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Describing ongoing past activities",
+      "Asking about past events",
+      "Giving information about past events",
+      "Describing a sequence of events"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: reflexive pronouns; while-clauses; past continuous tense",
+      "Speaking: reflexive pronouns: herself, ourselves, and yourself",
+      "Pronunciation: pronouncing /didjə/"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Read between the lines",
+     "lines": [
+      "They listen to people and think about what the people are not saying directly. We call that ‘reading between the lines.’",
+      "Let’s say I tell you, ‘Be sure to review this lesson before Friday.’ You can read between the lines and guess that I will give you a quiz on Friday.",
+      "And when you read in English, you can do the same thing to guess at the meaning of the writer."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Was + -ing, while",
+     "lines": [
+      "BE (past) + Verb + ing = past continuous",
+      "It looks like she hurt herself while she was trying to stop the crime.",
+      "While I was running, I tripped and fell.",
+      "While I was lying on the ground, someone stepped on my arm!",
+      "These sentences use ‘while’ and the past continuous to tell us that there was an action going on for some time, then one or more other actions or events happened during that time."
+     ]
+    },
+    {
+     "heading": "Herself, ourselves, yourself",
+     "lines": [
+      "We use a reflexive pronoun when the same person is the subject and the object of the sentence.",
+      "Guy: It looks like she hurt herself when she was trying to stop the crime.",
+      "myself",
+      "yourself",
+      "herself",
+      "himself",
+      "itself",
+      "ourselves",
+      "yourselves",
+      "themselves"
+     ]
+    },
+    {
+     "heading": "Did you: /didjə/",
+     "lines": [
+      "When English speakers pronounce the words “did you” quickly, they usually say them as /didjə/.",
+      "How did you hurt yourself?"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Reflexive pronouns: herself, ourselves",
+    "blanks": [
+     "herself",
+     "yourself",
+     "ourselves",
+     "myself"
+    ]
+   },
+   "writing": {
+    "prompt": "In this lesson, Anna hurt herself in the vending machine. Did you ever hurt yourself by accident? What were you doing when you hurt yourself?",
+    "cues": [
+     "Did you ever hurt yourself by accident?",
+     "What were you doing when you hurt yourself?"
+    ]
+   },
+   "speaker_typos": [
+    [
+     "A VO",
+     "Anna"
+    ],
+    [
+     "C",
+     "Ms. Weaver"
+    ]
+   ],
+   "reply_skip": [
+    "Until next time! Hi Mom!"
+   ]
+  },
+  {
+   "n": 43,
+   "title": "Time for Plan B",
+   "level": "A1",
+   "plan": [
+    487,
+    497
+   ],
+   "key_words_page": 494,
+   "speakers": [
+    "Anna",
+    "Marsha",
+    "Ashley",
+    "Jonathan"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [
+    [
+     "He said, “Anna, never … ” No wait, “Always have emergency money.”.” It's empty.",
+     "He said, “Anna, never … ” No wait, “Always have emergency money.” .”"
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Polite requests",
+      "Expressing past and future ability and obligation"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Modal verbs",
+      "Speaking: Modal verbs “would” and “could”",
+      "Pronunciation: Informal pronunciation with “what are you” and “would you”"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Use what you know",
+     "lines": [
+      "Anna knows that other people earn money by playing music on the street. She also knows how to play the ukulele. So she used what she knows to solve her problem.",
+      "When we are speaking English and meet with a problem, we can also use what we know.",
+      "So, I can use some words I do know in English to describe it."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Would, could",
+     "lines": [
+      "She uses modal verbs to make her requests more polite.",
+      "Anna: Would you be able to come downtown? And could you give me $20?",
+      "Another way to ask politely is to use “could.”",
+      "Anna: Well, I was wondering if you could give me some money."
+     ]
+    },
+    {
+     "heading": "What are you, would you",
+     "lines": [
+      "When we talk with our friends, it is polite to sound more friendly by using casual or informal pronunciation.",
+      "What are you doing tomorrow? Would you like to go to the movies?"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Would, could",
+    "blanks": [
+     "could",
+     "would"
+    ]
+   },
+   "writing": {
+    "prompt": "Did you ever have a problem that a friend helped you to solve? Tell what happened.",
+    "cues": [
+     "Did you ever have a problem that a friend helped you to solve?"
+    ]
+   },
+   "page_typos": [
+    [
+     "money.”.”",
+     "money.”"
+    ]
+   ],
+   "reply_skip": [
+    "Time for Plan D.",
+    "Well, Plans A, B, C, D and E did not work. Think, Anna, think. Time for Plan F."
+   ]
+  },
+  {
+   "n": 44,
+   "title": "Making Healthy Choices",
+   "level": "A1",
+   "plan": [
+    498,
+    507
+   ],
+   "key_words_page": 505,
+   "speakers": [
+    "Anna",
+    "Healthy",
+    "Junky",
+    "Ashley"
+   ],
+   "role": "Anna",
+   "conversation_end": "Note:",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Nutrition",
+      "Food Choices"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Modals",
+      "Speaking: “Mustn’t” and “don’t have to”",
+      "Pronunciation: “Mustn’t”"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Classify",
+     "lines": [
+      "Anna is classifying when she says she has some thoughts about eating healthy foods, and different thoughts about eating junk food.",
+      "You can classify when you group words that you want to learn.",
+      "For example, you can think about whether a new word is a noun or a verb. Or you can group words used to talk about a topic, like food."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Mustn’t, don’t have to",
+     "lines": [
+      "The modal verb “must” means that a person has a strong obligation or need to do something, as in “You must drink water to live.”",
+      "When “must” is used with a negative, “not,” it means you have a strong obligation to NOT do that thing. The short form of “must not” is “mustn’t.”",
+      "Healthy: Anna, you mustn’t eat junk food. Junk food will kill you.",
+      "It is not necessary to do the thing.",
+      "Junky: You don’t have to buy bread. Buy some donuts, Anna!"
+     ]
+    },
+    {
+     "heading": "Must, mustn’t: the /t/",
+     "lines": [
+      "When English speakers say the word “must” they pronounce the /t/ sound at the end.",
+      "But when English speakers say the word “mustn’t” they do not pronounce the first /t/ sound.",
+      "I must practice English every day."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Must, mustn’t, don’t have to",
+    "blanks": [
+     "mustn’t",
+     "must",
+     "have to"
+    ]
+   },
+   "writing": {
+    "prompt": "What do you think about when you shop for food? Do you sometimes fight with yourself as Anna does in this lesson? What do you fight about?",
+    "cues": [
+     "What do you think about when you shop for food?",
+     "Do you sometimes fight with yourself as Anna does in this lesson?"
+    ]
+   },
+   "page_typos": [
+    [
+     "c elery",
+     "celery"
+    ]
+   ],
+   "reply_skip": [
+    "Wow! This supermarket is huge! Look at all of these fruits and vegetables! I should eat more vegetables."
+   ]
+  },
+  {
+   "n": 45,
+   "title": "This Land is Your Land",
+   "level": "A1",
+   "plan": [
+    508,
+    520
+   ],
+   "key_words_page": 516,
+   "speakers": [
+    "Anna",
+    "Marsha",
+    "BOTH"
+   ],
+   "role": "Anna",
+   "conversation_end": "* This Land",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Expressing desires to see sights or do activities on a trip"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Future continuous verb tense",
+      "Speaking and Pronunciation: Reduced form of “will” in future continuous tense"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Predict",
+     "lines": [
+      "Predicting is making a guess about what will happen.",
+      "When we can predict that something will happen, we can prepare our minds for it.",
+      "In reading or listening to English, if we predict what might happen, our brains may find it easier to understand the language we hear."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Will be + -ing",
+     "lines": [
+      "The future continuous tense shows that an action in the future goes on for a period of time.",
+      "Marsha: We will be driving for a long time. So, we might get bored.",
+      "Anna: Okay, we will be stopping for gas and a bathroom break in about an hour.",
+      "will + BE + verb + ing"
+     ]
+    },
+    {
+     "heading": "We’ll: /l/",
+     "lines": [
+      "When Americans use this tense, they usually reduce, or shorten, the word “will” to /l/.",
+      "Anna: We’ll be eating lunch in about two hours.",
+      "Notice that American English speakers also reduce the time expressions such as “in about two hours” to /nabout/ two hours."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Future continuous: will be + -ing",
+    "blanks": [
+     "won’t",
+     "will",
+     "be"
+    ]
+   },
+   "writing": {
+    "prompt": "Did you ever take a road trip or a journey with a friend? Where did you go and what did you do there? Did you see any sights along the way? If you have not taken a road trip, tell about where you would like to go on a road trip.",
+    "cues": [
+     "Did you ever take a road trip or a journey with a friend?",
+     "Where did you go and what did you do there?"
+    ]
+   },
+   "speaker_typos": [
+    [
+     "BOTH",
+     "Anna & Marsha"
+    ]
+   ],
+   "page_typos": [
+    [
+     "fores t",
+     "forest"
+    ]
    ]
   }
  ]

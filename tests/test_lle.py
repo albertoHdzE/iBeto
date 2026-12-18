@@ -14,6 +14,7 @@ from ibeto.packs.lets_learn_english import (
     conversation,
     curated,
     fix_key_word_typos,
+    fix_speakers,
     fix_typos,
     gap,
     key_words,
@@ -160,6 +161,27 @@ def test_key_words_take_footnotes_short_parts_of_speech_and_printed_superlatives
         ("messy / messiest", "adj", "not clean or tidy"), ("silly / silliest", "adj", "playful and funny")]
 
 
+def test_key_words_take_inflected_forms_in_parentheses_and_phrase_kinds():
+    page = ("Key Words\ncrime - n. an illegal act\nfall (past tense: fell) - v. to come or go down suddenly\n"
+            "lie - v. (gerund: lying) to be in a flat position\nminding my own business - idiom. doing what you "
+            "normally do\nfreeze - v. to become a hard substance because of cold (past participle: frozen)\n"
+            "right-side up - noun phrase. with the top facing up")
+    assert key_words(page) == [
+        ("crime", "n", "an illegal act"), ("fall / fell", "v", "to come or go down suddenly"),
+        ("lie / lying", "v", "to be in a flat position"),
+        ("minding my own business", "idiom", "doing what you normally do"),
+        ("freeze / frozen", "v", "to become a hard substance because of cold"),
+        ("right-side up", "noun phrase", "with the top facing up")]
+
+
+def test_speaker_typos_replace_whole_labels_and_must_be_used():
+    turns = [("C", "Anna, I'm calling for help."), ("Guy", "News Channel XYZ.")]
+    assert fix_speakers(turns, [["C", "Ms. Weaver"]], 42) == [
+        ("Ms. Weaver", "Anna, I'm calling for help."), ("Guy", "News Channel XYZ.")]  # not the C in "Channel"
+    with pytest.raises(ValueError, match="lesson 42: speaker_typos not a speaker on the page"):
+        fix_speakers(turns, [["A VO", "Anna"]], 42)
+
+
 def test_key_word_typos_are_corrected_and_must_be_used():
     words = [("fix", "v", "to make (something) work againorto repair (something)")]
     assert fix_key_word_typos(words, [["againorto", "again or to"]], 32) == [
@@ -189,6 +211,7 @@ def test_quote_on_a_pdf_page_ignores_line_end_hyphens_only_when_needed():
     assert quote_on("In this case, \"oh\" means that Anna is surprised by something.", page)
     assert quote_on("Co-Workers: Surprise!", page)
     assert not quote_on("Anna is not surprised", page)
+    assert quote_on("Grammar: reflexive pronouns", squashed("Grammar: reﬂexive pronouns"))  # the PDF's ligature
 
 
 def test_conversation_splits_on_the_lesson_speakers_and_drops_stage_directions():
@@ -201,6 +224,8 @@ def test_conversation_splits_on_the_lesson_speakers_and_drops_stage_directions()
         "Marsha", "(laughs)")  # a turn that is only a direction keeps it (lesson 29)
     with pytest.raises(ValueError):
         conversation(page.replace("Anna: Hello", "Pete: Hello"), ["Anna", "Marsha"], "Listening Quiz")
+    assert conversation(page.replace("Marsha:", "Marsha*:"), ["Anna", "Marsha"], "Listening Quiz")[1] == (
+        "Marsha", "Goodbye, Anna.")  # a footnote mark on the label (lesson 44's "Healthy*:")
 
 
 def test_page_only_sentences_must_be_on_the_page_and_not_in_the_plan(tmp_path):
