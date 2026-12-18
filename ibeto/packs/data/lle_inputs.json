@@ -1,5 +1,5 @@
 {
- "source": "Let's Learn English, Level 1 (VOA Learning English)",
+ "source": "Let's Learn English, Levels 1 and 2 (VOA Learning English)",
  "files": {
   "aud/l01.mp3": {
    "url": "https://voa-audio.voanews.eu/vle/2016/02/08/49485bf8-4277-47f6-9abe-617ee2473f8c.mp3",
@@ -265,6 +265,81 @@
    "url": "https://docs.voanews.eu/en-us-learn/2021/09/09/fccd8340-337b-4d24-a750-f90c6d2d5843.pdf",
    "sha256": "8daba536470d0fac24548e4edb128d906782b8c5395fe7ce146c58d804d7a95c",
    "bytes": 21264031
+  },
+  "level2/aud/l01.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/08/31/3bf697ff-3ef5-4d59-8dcd-52613e2e7e9d.mp3",
+   "sha256": "3a22f98abf8a3234a32cdbd9a8acc03960bac4d028d4e2ba7e86298c3cc90382",
+   "bytes": 1982461
+  },
+  "level2/aud/l02.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/09/05/676d9800-cee0-4a59-9e79-b9378e0061ad.mp3",
+   "sha256": "6d9fd55cf3466a77f3cb7a6ea801d06cadc8aac88be3aedc84644eeb73ebba72",
+   "bytes": 1963715
+  },
+  "level2/aud/l03.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/09/15/078ffce1-f691-4e1e-811e-058154119d2d.mp3",
+   "sha256": "d6644e385b53ba550b8e6c79f8930ed63b4d597c67e213b33dd896087afabf51",
+   "bytes": 2364120
+  },
+  "level2/aud/l04.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/09/19/56dbc988-a70f-4417-8668-c3916f6b73e7.mp3",
+   "sha256": "49106028cd61ca287d69e55e2e409f74b92a28ed0efff4865e7338611c6ebc74",
+   "bytes": 2411496
+  },
+  "level2/aud/l05.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/09/27/11289bfa-a821-47fb-905b-7b4174ae0c5e.mp3",
+   "sha256": "82673230f48c01c03ec800dd869083a6ed55e3f690c4075afeebd62844d65bb7",
+   "bytes": 2327904
+  },
+  "level2/aud/l06.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/10/10/4814fa95-feaa-447a-a081-499d11b1d5f3.mp3",
+   "sha256": "f7bbcccba6762f57f8fce6aa6f2d03791cce2a1613a0c995b0161d7656106562",
+   "bytes": 2278794
+  },
+  "level2/aud/l07.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/10/17/45e008c5-648b-4275-ad2d-d3b058d199a6.mp3",
+   "sha256": "67860f539c5c32b1a63634604bb5975b2b833d7468a6d2e526d9e08bf8456758",
+   "bytes": 1899914
+  },
+  "level2/lesson-plans-1-10.pdf": {
+   "url": "https://docs.voanews.eu/en-us-learn/2021/06/04/8c4a5307-c714-457f-b13d-53ba3ce3e324.pdf",
+   "sha256": "ea1d5abb38f8be922afa8402c331e3e3388674408b77d207d1b994e23616636e",
+   "bytes": 5932350
+  },
+  "level2/pages/l01.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson1/3960391.html",
+   "sha256": "f4a919c6be6715e1a6c1761f9822249c9848bf7aace8f32993d281fd08d0150e",
+   "bytes": 107083
+  },
+  "level2/pages/l02.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-2/3960471.html",
+   "sha256": "0739af99f48e2740d937877bf5c10178f6ba08762dc827d51ede106f01a48863",
+   "bytes": 107683
+  },
+  "level2/pages/l03.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-3/4027340.html",
+   "sha256": "a547ec7410e17325cfeecd798c5617e26622c8f9be6590841ddbdf69567f15ab",
+   "bytes": 107024
+  },
+  "level2/pages/l04.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-4-run-away-with-the-circus/4034187.html",
+   "sha256": "a6eab24754c493b59ba4fb7396d462578ad012110288b68a0bc66c1529660b5a",
+   "bytes": 109766
+  },
+  "level2/pages/l05.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-5-greatest-vacation/4035571.html",
+   "sha256": "30cc1d5f34a989e909827ae60068b53b56e5a366a20c10304831a76e22bb837f",
+   "bytes": 108590
+  },
+  "level2/pages/l06.html": {
+   "url": "https://learningenglish.voanews.com/a/lesson-6-will-it-float/4064553.html",
+   "sha256": "119c2e66b91096ce8f9e1dbf6c4cdcf0ef22059ce1f07fd82d66d9c5fb1dee48",
+   "bytes": 107133
+  },
+  "level2/pages/l07.html": {
+   "url": "https://learningenglish.voanews.com/a/lesson-7-tip-your-tour-guide/4064769.html",
+   "sha256": "60cb426135b9b14f1fbb3f432928cac68640e433f482aee0e233a96a899923ef",
+   "bytes": 109906
   },
   "pages/l01.html": {
    "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-one/3111026.html",

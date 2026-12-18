@@ -1,0 +1,570 @@
+{
+ "about": "Let's Learn English, Level 2 (VOA Learning English, public domain): lessons 1-3. Same fields as lle_course.json (Level 1), with these differences. 'plan' is the range of PDF pages (index from 1) in the lesson's Level 2 plan PDF (one per ten lessons). The key words are curated: 'key_words' lists [word, part of speech, definition] as printed on 'key_words_pages' (an empty word is another sense of the word above), and the build checks that the pages' text, without the 'key_words_other' lines (headings), is exactly these entries in order; 'key_word_answers' adds answers a printed word does not give. Professor Bot (the narrator) speaks to the viewer: the reply step never answers his lines. 'transcript_fixes' ([as printed, corrected]) are applied to the page's transcript before it is split into turns, for a speaker label printed inside a turn.",
+ "lessons": [
+  {
+   "n": 1,
+   "title": "Budget Cuts",
+   "level": "A2",
+   "plan": [
+    1,
+    9
+   ],
+   "key_words_page": 7,
+   "key_words_pages": [
+    7
+   ],
+   "speakers": [
+    "Amelia",
+    "Anna",
+    "Jonathan",
+    "Kaveh",
+    "Ms. Weaver",
+    "Penelope",
+    "Professor Bot"
+   ],
+   "role": "Anna",
+   "conversation_end": "Here's a list you can check",
+   "plan_differs": [
+    [
+     "Kaveh reports, so, he's a reporter.",
+     "Kaveh reports; so, he’s a reporter."
+    ],
+    [
+     "How did you do?",
+     "How about you?"
+    ]
+   ],
+   "key_words": [
+    [
+     "accounting",
+     "n",
+     "the skill, system, or job of keeping the financial records of a business or person"
+    ],
+    [
+     "boss",
+     "n",
+     "the person whose job is to tell other workers what to do"
+    ],
+    [
+     "budget",
+     "n",
+     "an amount of money available for spending that is based on a plan for how it will be spent"
+    ],
+    [
+     "calm",
+     "adj",
+     "not angry, upset, excited, etc"
+    ],
+    [
+     "criminal",
+     "n",
+     "a person who has committed a crime or who has been proven to be guilty of a crime by a court"
+    ],
+    [
+     "detective",
+     "n",
+     "a police officer whose job is to find information about crimes that have occurred and to catch criminals"
+    ],
+    [
+     "e-mail",
+     "n",
+     "a system for sending messages from one computer to another computer"
+    ],
+    [
+     "fire",
+     "v",
+     "to dismiss (someone) from a job"
+    ],
+    [
+     "rumor",
+     "n",
+     "information or a story that is passed from person to person but has not been proven to be true"
+    ],
+    [
+     "scare",
+     "v",
+     "to cause (someone) to become afraid"
+    ],
+    [
+     "update",
+     "v",
+     "to change (something) by including the most recent information"
+    ],
+    [
+     "videographer",
+     "n",
+     "a person who records images or events using a video camera"
+    ],
+    [
+     "gossip",
+     "v.",
+     "to talk about the personal lives of other people"
+    ],
+    [
+     "get out",
+     "phrasal verb.",
+     "used as an angry way to tell someone to leave"
+    ],
+    [
+     "get the ax",
+     "informal expression.",
+     "to lose your job : to be fired from your job"
+    ],
+    [
+     "give (someone) the boot",
+     "informal expression.",
+     "to dismiss from a job or discharge from a group"
+    ],
+    [
+     "kick out",
+     "phrasal verb.",
+     "to force (someone) to leave a place, group, or school"
+    ]
+   ],
+   "key_words_other": [
+    "Key Words",
+    "Expressions"
+   ],
+   "key_word_answers": {
+    "give (someone) the boot": [
+     "give someone the boot"
+    ],
+    "e-mail": [
+     "email"
+    ]
+   },
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Agent nouns",
+      "New occupations",
+      "Evaluating people’s activities"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Use the Present perfect; Present perfect continuous"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Make Inferences",
+     "lines": [
+      "Making an inference means making a guess based on what you know.",
+      "As you learn English, you can use this strategy to help when you do not understand every word you hear or read."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Job names from verbs",
+     "lines": [
+      "You can make the name of a job by adding an ending to a verb!",
+      "Kaveh reports; so, he’s a reporter.",
+      "Amelia used to detect, so she was a detective.",
+      "If you teach, you’re a teacher."
+     ]
+    },
+    {
+     "heading": "Present perfect continuous: HAVE + BE + verb + ing",
+     "lines": [
+      "Wait, who has been talking about budget cuts?",
+      "Well, everyone has been worrying about, you know …",
+      "We’ve been worrying that you are going to fire us!",
+      "Budget cuts have been happening."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Present perfect and present perfect continuous",
+    "blanks": [
+     "been",
+     "heard",
+     "done",
+     "updated"
+    ]
+   },
+   "writing": {
+    "prompt": "What job would you like to do in the future? Tell how you will use English in the job.",
+    "cues": [
+     "What job would you like to do in the future? Tell how you will use English in the job."
+    ]
+   },
+   "page_only": [
+    "Professor Bot: Back to the story."
+   ]
+  },
+  {
+   "n": 2,
+   "title": "The Interview",
+   "level": "A2",
+   "plan": [
+    10,
+    20
+   ],
+   "key_words_page": 17,
+   "key_words_pages": [
+    17
+   ],
+   "speakers": [
+    "Anna",
+    "Mimi",
+    "Ms. Weaver",
+    "Pete",
+    "Professor Bot"
+   ],
+   "role": "Anna",
+   "conversation_end": "Here is the list",
+   "plan_differs": [
+    [
+     "Professor Bot here!",
+     "Prof. Bot here!"
+    ],
+    [
+     "Anna, you're good at asking questions.",
+     "Anna, you are good at asking questions."
+    ],
+    [
+     "You're also a team player.",
+     "And you are a team player."
+    ],
+    [
+     "So, I want you team up with someone",
+     "So, I want you to team up with someone"
+    ],
+    [
+     "someone who is very \"different\" from you.",
+     "someone who is very different from you."
+    ],
+    [
+     "Well, you are very cheerful, you're a people person.",
+     "Well, you are very cheerful, a real people-person."
+    ],
+    [
+     "Pete, forget about the crossword puzzle.",
+     "Pete, forget the crossword puzzle."
+    ],
+    [
+     "But what do you mean “different”?",
+     "But what do you mean “different?”"
+    ],
+    [
+     "Pete, what work of yours are you most proud of?",
+     "Pete. What work of yours are you most proud of?"
+    ],
+    [
+     "I didn't speak to anybody the entire time!",
+     "I didn’t talk to anyone the entire time!"
+    ]
+   ],
+   "key_words": [
+    [
+     "cabin",
+     "n.",
+     "a small, simple house made of wood"
+    ],
+    [
+     "cheery",
+     "adj.",
+     "having or causing happy feelings"
+    ],
+    [
+     "crossword puzzle",
+     "n.",
+     "a puzzle in which words that are the answers to clues are written into a pattern of numbered squares that go across and down"
+    ],
+    [
+     "entire",
+     "adj.",
+     "complete or full or not lacking or leaving out any part"
+    ],
+    [
+     "grumpy",
+     "adj.",
+     "easily annoyed or angered; having a bad temper or complaining often"
+    ],
+    [
+     "helicopter",
+     "n.",
+     "an aircraft that can stay in the air without moving forward and that has metal blades that turn around on its top"
+    ],
+    [
+     "offer",
+     "n.",
+     "the act of giving someone the opportunity to accept something"
+    ],
+    [
+     "lock",
+     "v.",
+     "to fasten (something) with a lock"
+    ],
+    [
+     "people person",
+     "n.",
+     "a person who enjoys or is particularly good at interacting with others"
+    ],
+    [
+     "personal skills",
+     "n.",
+     "(interpersonal skills) the skills used by a person to interact with others properly"
+    ],
+    [
+     "want ad",
+     "n.",
+     "a notice in a newspaper, magazine, or website that lets people know about something that you want to buy or sell or a job that is available"
+    ],
+    [
+     "come in",
+     "phrasal verb.",
+     "to enter a place"
+    ],
+    [
+     "find out",
+     "phrasal verb.",
+     "to learn (something) by making an effort"
+    ],
+    [
+     "give out",
+     "phrasal verb.",
+     "to give (something) to many people or to hand out (something)"
+    ],
+    [
+     "go back",
+     "phrasal verb.",
+     "to return to a person, place, subject, or activity"
+    ],
+    [
+     "take on",
+     "phrasal verb.",
+     "to begin to deal with (something, such as a job or responsibility)"
+    ],
+    [
+     "team up",
+     "phrasal verb.",
+     "to join with someone to work together"
+    ],
+    [
+     "tear up",
+     "phrasal verb.",
+     "to completely destroy (something) by tearing it into pieces"
+    ],
+    [
+     "throw away",
+     "phrasal verb.",
+     "to put (something that is no longer useful or wanted) in a trash can, garbage can, rubbish bin"
+    ]
+   ],
+   "key_words_other": [
+    "Two-Part Verbs",
+    "Key Words"
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Job hunting",
+      "Describing talents and skills",
+      "Describing accomplishments",
+      "Job interviews"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Use Two-word verbs"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Set a Goal",
+     "lines": [
+      "When we decide to do something, we can say we are setting a goal to do it.",
+      "Setting a goal is a powerful learning strategy. When we learn English, we often set goals. They help us focus on what we need to do."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Two-word (phrasal) verbs",
+     "lines": [
+      "look for phrasal, or two-word verbs.",
+      "Some stay together, like “go back” and some can come apart, like “give [assignments] out.”",
+      "Pete can throw the want ads away! Throw away is a two-word verb."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Two-word verbs",
+    "blanks": [
+     "out",
+     "back",
+     "up",
+     "away"
+    ]
+   },
+   "writing": {
+    "prompt": "What skills or abilities do you have that you use now at work or you can use in the future in a job? Write one paragraph: a topic sentence, supporting sentences and a concluding sentence.",
+    "cues": [
+     "What skills or abilities do you have that you use now at work or you can use in the future in a job?"
+    ]
+   },
+   "page_typos": [
+    [
+     "want you team up",
+     "want you to team up"
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "title": "He Said - She Said",
+   "level": "A2",
+   "plan": [
+    21,
+    31
+   ],
+   "key_words_page": 27,
+   "key_words_pages": [
+    27
+   ],
+   "speakers": [
+    "Anna",
+    "Kelly",
+    "Pete",
+    "Prof Bot",
+    "Prof. Bot"
+   ],
+   "role": "Anna",
+   "speaker_typos": [
+    [
+     "Prof Bot",
+     "Professor Bot"
+    ],
+    [
+     "Prof. Bot",
+     "Professor Bot"
+    ]
+   ],
+   "conversation_end": "* Business people",
+   "plan_differs": [],
+   "key_words": [
+    [
+     "commute",
+     "v",
+     "to travel regularly to and from a place and especially between where you live and where you work"
+    ],
+    [
+     "consultant",
+     "n",
+     "a person who gives professional advice or services to companies for a fee"
+    ],
+    [
+     "event",
+     "n",
+     "something (especially something important or notable) that happens"
+    ],
+    [
+     "exactly",
+     "adv",
+     "used to stress that something is accurate, complete, or correct"
+    ],
+    [
+     "hug",
+     "v",
+     "to put your arms around someone especially as a way of showing love or friendship"
+    ],
+    [
+     "point of view",
+     "n",
+     "a way of looking at or thinking about something"
+    ],
+    [
+     "pond",
+     "n",
+     "an area of water that is surrounded by land and that is smaller than a lake"
+    ],
+    [
+     "promise",
+     "v",
+     "to tell someone that you will definitely do something or that something will definitely happen in the future"
+    ],
+    [
+     "scooter",
+     "n",
+     "a child's vehicle that is made of a narrow board with two small wheels attached"
+    ],
+    [
+     "waste",
+     "v",
+     "to use (something valuable) in a way that is not necessary or effective"
+    ]
+   ],
+   "key_words_other": [
+    "Key Words"
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Time",
+      "Daily Routines & schedules",
+      "Explaining why you are late",
+      "Leaving and taking messages"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Past perfect"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Monitor",
+     "lines": [
+      "That means to be aware of what is happening. As you use English, you can check your understanding. Do you understand? If not, what is the problem? You can also check how you write or speak. Are others understanding you? If not, what is the problem?"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Past perfect: had + past participle",
+     "lines": [
+      "The best way to understand the past perfect is to see that it is used with two events that took place in the past. One event happened before the other - they do not take place at the same time.",
+      "We started English class at 10:00.",
+      "The fire bell rang at 10:15.",
+      "We had started English class when the fire bell rang.",
+      "When we talk about two things in the past, we can use the past perfect for the first event. Put “had” before the past participle. “Pete had promised he would meet Anna.”"
+     ]
+    },
+    {
+     "heading": "Being on time",
+     "lines": [
+      "Business people in the U.S. think you should come to a meeting at the exact time. If you are late to a business appointment, you should call and explain why."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Past perfect: had + past participle",
+    "blanks": [
+     "promised",
+     "waited",
+     "wasted",
+     "arrived",
+     "fed"
+    ]
+   },
+   "writing": {
+    "prompt": "Think of a friend who thinks about things differently from you. Tell about a time when you saw the same event or situation in very different ways.",
+    "cues": [
+     "Think of a friend who thinks about things differently from you. Tell about a time when you saw the same event or situation in very different ways."
+    ]
+   },
+   "transcript_fixes": [
+    [
+     "Anna said, Anna: \"After Pete had wasted time waiting for coffee, we were late. Look",
+     "Anna said, \"After Pete had wasted time waiting for coffee, we were late.\" Look"
+    ]
+   ]
+  }
+ ]
+}

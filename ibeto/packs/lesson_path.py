@@ -21,6 +21,7 @@ def squash(s: str) -> str:
     lower case (pdftotext splits and joins words unpredictably)."""
     s = s.replace("’", "'").replace("‘", "'").replace("ʼ", "'").replace("«", '"').replace("»", '"')
     s = s.replace("“", '"').replace("”", '"').replace("…", "...").replace("œ", "oe").replace("ﬁ", "fi").replace("ﬂ", "fl")
+    s = s.replace("ﬀ", "ff").replace("ﬃ", "ffi").replace("ﬄ", "ffl")
     return re.sub(r"\s+", "", s).lower()
 
 

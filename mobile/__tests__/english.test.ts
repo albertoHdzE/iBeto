@@ -34,7 +34,7 @@ test('registry: the English preview, a course like any other, named in every rep
   expect(packMatches(ja, 'en')).toBe(false);
 });
 
-test('lessons 1-52 labelled preview, each completed by code alone; every listed answer is accepted', () => {
+test('Level 1 lessons 1-52 and Level 2 lessons 1-3 labelled preview, each completed by code alone; every listed answer is accepted', () => {
   const us = units(en);
   expect(us.map(u => u.title)).toEqual([
     'Lesson 1: Welcome! (preview)', "Lesson 2: Hello, I'm Anna! (preview)", "Lesson 3: I'm Here! (preview)",
@@ -60,7 +60,9 @@ test('lessons 1-52 labelled preview, each completed by code alone; every listed 
     'Lesson 45: This Land is Your Land (preview)', 'Lesson 46: May I Borrow That? (preview)',
     'Lesson 47: How Can I Help? (preview)', 'Lesson 48: Have You Ever ...? (preview)',
     'Lesson 49: Operation Spy! (preview)', 'Lesson 50: Back to School (preview)',
-    'Lesson 51: A Good Habit (preview)', 'Lesson 52: Taking Chances (preview)']);
+    'Lesson 51: A Good Habit (preview)', 'Lesson 52: Taking Chances (preview)',
+    'Level 2, Lesson 1: Budget Cuts (preview)', 'Level 2, Lesson 2: The Interview (preview)',
+    'Level 2, Lesson 3: He Said - She Said (preview)']);
   for (const u of us) {
     const steps = lessonSteps(en, u.id);
     expect(steps[0].kind).toBe('reading');
@@ -91,7 +93,7 @@ test('the listening step comes before the transcript, and both listening exercis
     expect(keys.indexOf(`${u.id}-listen`)).toBeLessThan(keys.indexOf(`${u.id}-conversation`));
     for (const id of [`${u.id}-listen`, `${u.id}-grammar`]) {
       expect(en.all('SELECT a.file FROM activity t JOIN audio a ON a.id = t.audio_id WHERE t.id = ?', [id]))
-        .toEqual([{file: `en/${u.id.slice(4)}-conversation.m4a`}]);
+        .toEqual([{file: `en/${u.id.startsWith('lle-') ? u.id.slice(4) : u.id}-conversation.m4a`}]);  // Level 2: lle2-lNN
     }
   }
 });

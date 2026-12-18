@@ -9,8 +9,9 @@ import pytest
 
 from ibeto.packs.lets_learn_english import (
     CURATED,
-    Course,
     LESSON_PAGES,
+    LEVEL2,
+    Course,
     conversation,
     curated,
     fix_key_word_typos,
@@ -18,6 +19,7 @@ from ibeto.packs.lets_learn_english import (
     fix_typos,
     gap,
     key_words,
+    listed_key_words,
     sentences,
     word_forms,
 )
@@ -265,6 +267,37 @@ def test_page_only_sentences_must_be_on_the_page_and_not_in_the_plan(tmp_path):
         course.checked_turns(lesson)
 
 
+def test_listed_key_words_are_exactly_the_pages_text_in_order():
+    pages = ["Let’s Learn English Level 2 Lesson 6 63\nKey Words\ncrossword\npuzzle\nn. a puzzle in which\nwords are written\n"
+             "tip n an extra amount\nv\nto give an extra amount\nPrepositions\naboard prep on or into (a train, ship, etc",
+             "Let’s Learn English Level 2 Lesson 6 64\nacross prep from one side to the other side of (something)"]
+    entries = [["crossword puzzle", "n.", "a puzzle in which words are written"], ["tip", "n", "an extra amount"],
+               ["", "v", "to give an extra amount"], ["aboard", "prep", "on or into (a train, ship, etc"],
+               ["across", "prep", "from one side to the other side of (something)"]]
+    other = ["Key Words", "Prepositions"]
+    assert listed_key_words(pages, entries, other) == [
+        ("crossword puzzle", "n", "a puzzle in which words are written"), ("tip", "n", "an extra amount"),
+        ("tip", "v", "to give an extra amount"), ("aboard", "prep", "on or into (a train, ship, etc"),
+        ("across", "prep", "from one side to the other side of (something)")]
+    with pytest.raises(ValueError, match="differ from the page"):  # an entry left out
+        listed_key_words(pages, entries[:-1], other)
+    with pytest.raises(ValueError, match="not a key word entry"):  # a word run into its part of speech
+        listed_key_words(pages, [["crossword", "puzzle n.", "a puzzle in which words are written"]] + entries[1:], other)
+    with pytest.raises(ValueError, match="key_words_other not on"):
+        listed_key_words(pages, entries, other + ["Expressions"])
+    with pytest.raises(ValueError, match="not a plan page header"):
+        listed_key_words(["Key Words\n" + pages[0]], entries, other)
+
+
+def test_transcript_fixes_apply_before_the_split_and_must_be_used():
+    page = '<p>Pop-out player</p><p>Bot: I did. Anna said, Anna: "Late. Look!</p><p>Anna: Hi.</p><h2>Quiz</h2>'
+    fix = [['Anna said, Anna: "Late.', 'Anna said, "Late."']]
+    assert conversation(page, ["Anna", "Bot"], "Quiz", fix) == [("Bot", 'I did. Anna said, "Late." Look!'),
+                                                                ("Anna", "Hi.")]
+    with pytest.raises(ValueError, match="transcript_fixes not in the transcript"):
+        conversation(page, ["Anna", "Bot"], "Quiz", fix + [["Gone:", "x"]])
+
+
 def test_curated_lessons_are_the_pinned_ones_and_name_their_pages():
     lessons = curated()
     assert [x["n"] for x in lessons] == sorted(LESSON_PAGES)
@@ -274,6 +307,12 @@ def test_curated_lessons_are_the_pinned_ones_and_name_their_pages():
         assert x["role"] in x["speakers"]
         assert all(len(d) == 2 and d[0] != d[1] for d in x["plan_differs"] + x.get("page_typos", []))
     assert json.loads(CURATED.read_text(encoding="utf-8"))["about"]
+    level2 = curated(LEVEL2)
+    assert [x["n"] for x in level2] == sorted(LEVEL2.pages)[:len(level2)]
+    for x in level2:
+        first, last = x["plan"]
+        assert first <= x["key_words_page"] == x["key_words_pages"][0] <= x["key_words_pages"][-1] <= last
+        assert x["role"] in x["speakers"] and x["level_of_course"] == 2
 
 
 def test_shipped_pack_meta_and_sources():
@@ -281,10 +320,12 @@ def test_shipped_pack_meta_and_sources():
     try:
         meta = dict(con.execute("SELECT key, value FROM meta"))
         assert (meta["lang"], meta["format"], meta["preview"], meta["license"]) == ("en", "2", "1", "CC BY-SA 4.0")
-        assert [r[0] for r in con.execute("SELECT id FROM source")] == ["lle"]
+        assert [r[0] for r in con.execute("SELECT id FROM source")] == ["lle", "lle2"]
         assert "learningenglish.voanews.com" in con.execute("SELECT license FROM source").fetchone()[0]
-        assert {r[0] for r in con.execute("SELECT source FROM activity")} == {"lle"}
-        assert con.execute("SELECT count(*) FROM audio").fetchone() == (len(LESSON_PAGES),)  # one per lesson
+        assert {r[0] for r in con.execute("SELECT source FROM activity")} == {"lle", "lle2"}
+        assert {r[0] for r in con.execute("SELECT source FROM unit_vocab WHERE unit_id LIKE 'lle2-%'")} == {"lle2"}
+        # one recording per lesson
+        assert con.execute("SELECT count(*) FROM audio").fetchone() == (len(LESSON_PAGES) + len(curated(LEVEL2)),)
     finally:
         con.close()
 

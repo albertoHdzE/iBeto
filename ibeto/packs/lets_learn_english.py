@@ -1,4 +1,5 @@
-"""Let's Learn English, Level 1 (VOA Learning English, Voice of America): the English course, lessons 1-52 (all of Level 1).
+"""Let's Learn English (VOA Learning English, Voice of America): the English course, Level 1 lessons 1-52 (all of
+Level 1) and Level 2 lessons 1-3 (the pages and recordings of lessons 1-7 are pinned).
 
 Licence: public domain. The publisher's reuse page (TERMS_URL) says: "Learning English texts, MP3s, photos and videos
 are in the public domain. You are allowed to reprint them for educational and commercial purposes, with credit to
@@ -7,12 +8,13 @@ The build reads that sentence from the pinned copy of the page and refuses to ru
 
 Sources (registered in docs/content/SOURCES.md), pinned by SHA-256 in data/lle_inputs.json:
 - the Level 1 lesson plans, one PDF for all 52 lessons (topics, goals, teaching notes, the conversation, key words
-  with definitions, writing task), read page by page;
+  with definitions, writing task), read page by page; the Level 2 lesson plans, one PDF per ten lessons (the
+  publisher's complete Level 2 book has no usable text layer: its fonts lost their character map);
 - each lesson's page (the conversation's text, a second copy the plan's text is checked against, and the link to
   the conversation's MP3);
 - the conversation recordings.
 
-The curated file data/lle_course.json holds what the source does not say outright: which plan pages hold which part,
+The curated files data/lle_course.json (Level 1) and data/lle2_course.json (Level 2) hold what the source does not say outright: which plan pages hold which part,
 the notes quoted for the learner, and the words each grammar exercise blanks. Everything the learner reads is
 quoted and checked against its page before the pack is written; the exercises built from the conversation are
 iBeto's adaptation and say so.
@@ -28,11 +30,12 @@ import html
 import json
 import re
 import sqlite3
+from dataclasses import dataclass
 from pathlib import Path
 
 from ibeto.packs import inputs
 from ibeto.packs.inputs import sha256
-from ibeto.packs.lesson_path import LessonPath, pdf_page, quote_on, squashed
+from ibeto.packs.lesson_path import LessonPath, pdf_page, quote_on, squash, squashed
 
 VOA = "https://learningenglish.voanews.com"
 TERMS_URL = f"{VOA}/p/6861.html"
@@ -103,15 +106,64 @@ LESSON_PAGES = {
     51: f"{VOA}/a/lets-learn-english-lesson-51-a-good-habit/3773577.html",
     52: f"{VOA}/a/lets-learn-english-lesson-52-taking-chances/3805454.html",
 }
+# Level 2 (its hub lists 30 lessons and a review after every fifth; the reviews have no lesson plan)
+HUB2_URL = f"{VOA}/p/6765.html"
+LESSON_PAGES_2 = {
+    1: f"{VOA}/a/lets-learn-english-level-2-lesson1/3960391.html",
+    2: f"{VOA}/a/lets-learn-english-level-2-lesson-2/3960471.html",
+    3: f"{VOA}/a/lets-learn-english-level-2-lesson-3/4027340.html",
+    4: f"{VOA}/a/lets-learn-english-level-2-lesson-4-run-away-with-the-circus/4034187.html",
+    5: f"{VOA}/a/lets-learn-english-level-2-lesson-5-greatest-vacation/4035571.html",
+    6: f"{VOA}/a/lesson-6-will-it-float/4064553.html",
+    7: f"{VOA}/a/lesson-7-tip-your-tour-guide/4064769.html",
+}
 _MP3 = re.compile(r'https://voa-audio[^"\'\s]*\.voanews\.eu/[^"\'\s]+\.mp3')
 
 
-def page_rel(n: int) -> str:
-    return f"pages/l{n:02}.html"
+@dataclass(frozen=True)
+class Book:
+    """One level of the course: its lesson pages, its lesson plans (PDF file under the raw dir, URL, the lessons it
+    holds), where its inputs sit under the raw dir, its ids and its credit."""
+    level: int
+    prefix: str  # ids: "lle-l07" (Level 1), "lle2-l07" (Level 2)
+    dir: str  # under the raw dir
+    pages: dict[int, str]
+    plans: tuple[tuple[str, str, int, int], ...]  # (file, url, first lesson, last lesson)
+    curated: Path
+    source: str  # source id (credits)
+    narrator: str | None = None  # a speaker who talks to the viewer, not to the characters
+
+    def plan(self, n: int) -> tuple[str, str]:
+        """The lesson's plan PDF: (file under the raw dir, url)."""
+        return next((f, u) for f, u, a, b in self.plans if a <= n <= b)
+
+    def tag(self, n: int) -> str:
+        return f"{self.prefix}-l{n:02}"
+
+    def name(self, n: int) -> str:
+        return f"Lesson {n}" if self.level == 1 else f"Level {self.level}, Lesson {n}"
+
+    def page_rel(self, n: int) -> str:
+        return f"{self.dir}pages/l{n:02}.html"
+
+    def audio_rel(self, n: int) -> str:
+        return f"{self.dir}aud/l{n:02}.mp3"
+
+    def m4a(self, n: int) -> str:
+        """The shipped recording (flat in the pack's audio dir: bundled.audio_digest allows no subdirectory)."""
+        return f"en/l{n:02}-conversation.m4a" if self.level == 1 else f"en/{self.tag(n)}-conversation.m4a"
 
 
-def audio_rel(n: int) -> str:
-    return f"aud/l{n:02}.mp3"
+LEVEL1 = Book(1, "lle", "", LESSON_PAGES, ((PLANS, PLANS_URL, 1, 52),), CURATED, "lle")
+LEVEL2 = Book(2, "lle2", "level2/", LESSON_PAGES_2,
+              (("level2/lesson-plans-1-10.pdf",
+                "https://docs.voanews.eu/en-us-learn/2021/06/04/8c4a5307-c714-457f-b13d-53ba3ce3e324.pdf", 1, 10),),
+              DATA / "lle2_course.json", "lle2", narrator="Professor Bot")
+BOOKS = (LEVEL1, LEVEL2)
+
+
+def book_of(lesson: dict) -> Book:
+    return BOOKS[lesson.get("level_of_course", 1) - 1]
 
 
 def read_page(path: Path) -> str:
@@ -130,11 +182,13 @@ def conversation_mp3(page: str) -> str:
 def input_urls(raw: Path) -> dict[str, str]:
     """Every input (path under `raw`) and where it comes from; the recordings are the ones the lesson pages link,
     so the pages must be present first (fetch does that)."""
-    urls = {TERMS: TERMS_URL, PLANS: PLANS_URL}
-    for n, url in LESSON_PAGES.items():
-        urls[page_rel(n)] = url
-        if (raw / page_rel(n)).exists():
-            urls[audio_rel(n)] = conversation_mp3(read_page(raw / page_rel(n)))
+    urls = {TERMS: TERMS_URL}
+    for b in BOOKS:
+        urls |= {f: u for f, u, _, _ in b.plans}
+        for n, url in b.pages.items():
+            urls[b.page_rel(n)] = url
+            if (raw / b.page_rel(n)).exists():
+                urls[b.audio_rel(n)] = conversation_mp3(read_page(raw / b.page_rel(n)))
     return dict(sorted(urls.items()))
 
 
@@ -161,16 +215,23 @@ SOURCE = ("lle", "Let's Learn English, Level 1 (VOA Learning English): lesson pl
           "iBeto for self-study on the phone: the instructions, the order of the steps, and exercises built from the "
           "conversations (listen and type the missing word, grammar words, reply as Anna) and from the key words "
           "(type the word for its definition). Photographs and videos are not used. Reuse terms: " + TERMS_URL)
+SOURCE2 = ("lle2", "Let's Learn English, Level 2 (VOA Learning English): lesson plans, lesson pages and recordings",
+           "VOA Learning English · Voice of America", "Public domain (credit: learningenglish.voanews.com)", HUB2_URL,
+           "Lessons 1-3. Quoted from the Level 2 lesson plans: each lesson's topics, goals, learning strategy, "
+           "Professor Bot's lesson, key words with their definitions, and the writing tasks; the conversations as the "
+           "lesson pages transcribe them, with their recordings. Adapted by iBeto for self-study on the phone: the "
+           "instructions, the order of the steps, and exercises built from the conversations (listen and type the "
+           "missing word, grammar words, reply as Anna) and from the key words (type the word for its definition). "
+           "Photographs and videos are not used. Reuse terms: " + TERMS_URL)
 GRAMMAR_REPEATS = 2  # a grammar word is blanked in at most this many sentences
 BUILT_BY_IBETO = "(Exercise made by iBeto from the VOA conversation.)"
 
 
-def curated() -> list[dict]:
-    return json.loads(CURATED.read_text(encoding="utf-8"))["lessons"]
-
-
-def unit_id(n: int) -> str:
-    return f"lle-l{n:02}"
+def curated(book: Book = LEVEL1) -> list[dict]:
+    """The book's curated lessons, each marked with its level ("level_of_course"; "level" is the CEFR level)."""
+    if not book.curated.exists():
+        return []
+    return [x | {"level_of_course": book.level} for x in json.loads(book.curated.read_text(encoding="utf-8"))["lessons"]]
 
 
 def sentences(text: str) -> list[str]:
@@ -211,13 +272,18 @@ def fix_speakers(turns: list[tuple[str, str]], typos: list[list[str]], n: int) -
     return [(names.get(sp, sp), text) for sp, text in turns]
 
 
-def conversation(page: str, speakers: list[str], end: str) -> list[tuple[str, str]]:
+def conversation(page: str, speakers: list[str], end: str, fixes: list[list[str]] = ()) -> list[tuple[str, str]]:
     """The lesson page's transcript of the recording as (speaker, text) turns: the text between the player and
     `end`, split on "<speaker>:" (or "<speaker>*:", a footnote mark, or "<speaker> (a stage direction):", which is
-    dropped) for the lesson's speakers."""
+    dropped) for the lesson's speakers. `fixes` ([as printed, corrected], each must be used) are applied before the
+    split, for a label the page prints inside a turn ('Anna said, Anna: "After ...' in Professor Bot's)."""
     text = visible_text(page)
     start = text.index("Pop-out player") + len("Pop-out player")
     text = text[start:text.index(end, start)]
+    for printed, fixed in fixes:
+        if printed not in text:
+            raise ValueError(f"transcript_fixes not in the transcript: {printed!r}")
+        text = text.replace(printed, fixed)
     parts = re.split(rf"(?:^|\s)({'|'.join(map(re.escape, speakers))})(?:\*| \([^)]*\))?:\s", text)  # "Healthy*:" too
     if parts[0].strip():
         raise ValueError(f"text before the first speaker: {parts[0][:80]!r}")
@@ -321,6 +387,42 @@ def key_words(page_text: str, *more_pages: str) -> list[tuple[str, str, str]]:
     return [(w, pos, " ".join(d.replace("\u200b", " ").split())) for w, pos, d in out]
 
 
+# the parts of speech the Level 2 key-word tables print (with or without a stop)
+POS2 = {"n", "v", "adj", "adv", "prep", "pron", "conj", "interjection", "phrasal verb", "expression", "idiom",
+        "informal expression", "noun phrase", "modal verb", "abbreviation"}
+
+
+def listed_key_words(pages: list[str], entries: list[list[str]], other: list[str]) -> list[tuple[str, str, str]]:
+    """(word, part of speech, definition) from the curated `entries` ([word, part of speech, definition] as printed,
+    in the table's order; an empty word is another sense of the word above, "tip n ... / v ..."), checked against the
+    Level 2 plan's Key Words pages: pdftotext cannot tell the table's columns apart ("crossword\npuzzle\nn. a puzzle
+    ..."), so instead of a parser the check is that the pages' text (each page's header line dropped, then each of the
+    `other` lines once: headings such as "Key Words", "Expressions", "Prepositions") is exactly the entries' text in
+    order, whitespace, ligatures and quote styles aside; every part of speech must be one of POS2, which keeps a word
+    from running into its definition. The part of speech loses its stop ("phrasal verb." -> "phrasal verb")."""
+    text = ""
+    for page in pages:
+        head, _, rest = page.partition("\n")
+        if not head.startswith("Let’s Learn English Level 2"):
+            raise ValueError(f"not a plan page header: {head[:60]!r}")
+        text += squash(rest)
+    for line in other:
+        if (q := squash(line)) not in text:
+            raise ValueError(f"key_words_other not on the key words pages: {line!r}")
+        text = text.replace(q, "", 1)
+    listed = "".join(squash(w + pos + d) for w, pos, d in entries)
+    if text != listed:
+        i = next((i for i, (a, b) in enumerate(zip(text, listed)) if a != b), min(len(text), len(listed)))
+        raise ValueError(f"key words differ from the page at {i}: page {text[max(0, i - 30):i + 30]!r}, "
+                         f"curated {listed[max(0, i - 30):i + 30]!r}")
+    out: list[tuple[str, str, str]] = []
+    for w, pos, d in entries:
+        if pos.rstrip(".") not in POS2 or not (w or out) or not d:
+            raise ValueError(f"not a key word entry: {[w, pos, d]}")
+        out.append((w or out[-1][0], pos.rstrip("."), " ".join(d.split())))
+    return out
+
+
 def word_forms(word: str) -> list[str]:
     """The answers a key word accepts: as printed, then its forms: "build / built", "bicycle/bike", "in memory of
     or in someone’s memory" and "photo (photograph)" (each), "cheer(s)" (cheer, cheers), "(air)plane" (airplane,
@@ -358,35 +460,37 @@ class Course(LessonPath):
     def __init__(self, con: sqlite3.Connection, raw: Path, audio_dir: Path):
         super().__init__(con, "lle")
         self.raw, self.audio_dir = raw, audio_dir
-        self.pages: dict[int, str] = {}
-        self.squashed: dict[int, tuple[str, str]] = {}
+        self.pages: dict[tuple[str, int], str] = {}
+        self.squashed: dict[tuple[str, int], tuple[str, str]] = {}
 
-    def page(self, n: int) -> str:
-        if n not in self.pages:
-            self.pages[n] = pdf_page(self.raw / PLANS, n)
-        return self.pages[n]
+    def page(self, n: int, pdf: str = PLANS) -> str:
+        if (pdf, n) not in self.pages:
+            self.pages[pdf, n] = pdf_page(self.raw / pdf, n)
+        return self.pages[pdf, n]
 
     def found(self, lesson: dict, quote: str) -> int:
         """The plan page (within the lesson's pages) that holds `quote` (lesson_path.quote_on); raises if none does."""
         first, last = lesson["plan"]
+        pdf = book_of(lesson).plan(lesson["n"])[0]
         for n in range(first, last + 1):
-            if n not in self.squashed:
-                self.squashed[n] = squashed(self.page(n))
-            if quote_on(quote, self.squashed[n]):
+            if (pdf, n) not in self.squashed:
+                self.squashed[pdf, n] = squashed(self.page(n, pdf))
+            if quote_on(quote, self.squashed[pdf, n]):
                 return n
         raise ValueError(f"lesson {lesson['n']}: not on plan pages {first}-{last}: {quote[:80]!r}")
 
     def reading(self, lesson: dict, nid: str, title: str, sections: list[dict]) -> None:
         pages = [self.found(lesson, line) for sec in sections for line in sec["lines"]]
-        self.note(nid, unit_id(lesson["n"]), title, f"{PLANS_URL}#page={pages[0]}", "lle",
+        book = book_of(lesson)
+        self.note(nid, book.tag(lesson["n"]), title, f"{book.plan(lesson['n'])[1]}#page={pages[0]}", book.source,
                   [(sec["heading"], "\n".join(sec["lines"])) for sec in sections])
 
     def checked_turns(self, lesson: dict) -> list[tuple[str, str]]:
         """The page's transcript, every sentence checked against the plan's copy of the conversation. The known
         differences (curated, both sides quoted) are checked too, and each must be used; so are the sentences the
         plan's copy leaves out (`page_only`, "speaker: sentence"; each must be on the page and not in the plan)."""
-        turns = conversation(read_page(self.raw / page_rel(lesson["n"])), lesson["speakers"],
-                             lesson["conversation_end"])
+        turns = conversation(read_page(self.raw / book_of(lesson).page_rel(lesson["n"])), lesson["speakers"],
+                             lesson["conversation_end"], lesson.get("transcript_fixes", []))
         unused = set(range(len(lesson["plan_differs"])))
         page_only, only_used = lesson.get("page_only", []), set()
         for speaker, text in turns:
@@ -422,27 +526,40 @@ class Course(LessonPath):
     def build(self) -> None:
         if PD_STATEMENT not in visible_text(read_page(self.raw / TERMS)):
             raise ValueError("the pinned reuse page no longer states the public-domain terms")
-        for ord_, lesson in enumerate(curated(), start=1):
+        for ord_, lesson in enumerate([x for b in BOOKS for x in curated(b)], start=1):
             self.lesson(ord_, lesson)
 
     def lesson(self, ord_: int, lesson: dict) -> None:
-        n, unit = lesson["n"], unit_id(lesson["n"])
+        book = book_of(lesson)
+        n, unit = lesson["n"], book.tag(lesson["n"])
+        pdf, plans_url = book.plan(n)
+        self.source = book.source
         self.con.execute("INSERT INTO unit VALUES (?,?,?,?,?)",
-                         (unit, ord_, lesson["level"], f"Lesson {n}: {lesson['title']} (preview)", "lle"))
-        page_url = LESSON_PAGES[n]
-        audio = self.recording(f"lle-l{n:02}-conversation", self.raw / audio_rel(n), self.audio_dir,
-                               f"en/l{n:02}-conversation.m4a", inputs.pinned(INPUTS)[audio_rel(n)]["url"])
+                         (unit, ord_, lesson["level"], f"{book.name(n)}: {lesson['title']} (preview)", book.source))
+        page_url = book.pages[n]
+        audio = self.recording(f"{unit}-conversation", self.raw / book.audio_rel(n), self.audio_dir,
+                               book.m4a(n), inputs.pinned(INPUTS)[book.audio_rel(n)]["url"])
         turns = self.checked_turns(lesson)
         k = lesson["key_words_page"]
-        words = key_words(self.page(k), *([self.page(k + 1)] if lesson.get("key_words_continue") else []))
+        if "key_words" in lesson:  # Level 2: curated, checked against the pages
+            words = listed_key_words([self.page(p, pdf) for p in lesson["key_words_pages"]], lesson["key_words"],
+                                     lesson.get("key_words_other", []))
+        else:
+            words = key_words(self.page(k), *([self.page(k + 1)] if lesson.get("key_words_continue") else []))
         words = fix_key_word_typos(words, lesson.get("key_words_typos", []), n)
-        self.con.executemany("INSERT INTO unit_vocab VALUES (?,?,?,?,?,NULL,'lle')",
-                             [(unit, i, "Key Words", w, d) for i, (w, _, d) in enumerate(words)])
+        more = lesson.get("key_word_answers", {})  # answers a printed word does not give ("give someone the boot")
+        if stale := [w for w in more if w not in {x for x, _, _ in words}]:
+            raise ValueError(f"lesson {n}: key_word_answers not a key word: {stale}")
+
+        def forms(w: str) -> list[str]:
+            return list(dict.fromkeys(word_forms(w) + more.get(w, [])))
+        self.con.executemany("INSERT INTO unit_vocab VALUES (?,?,?,?,?,NULL,?)",
+                             [(unit, i, "Key Words", w, d, book.source) for i, (w, _, d) in enumerate(words)])
         role = lesson["role"]
         sents = [(sp, s) for sp, t in turns for s in sentences(t)]
         quiz: list[dict] = []
 
-        self.reading(lesson, f"lle-l{n:02}-goals", f"Lesson {n}: {lesson['title']}", lesson["goals"])
+        self.reading(lesson, f"{unit}-goals", f"{book.name(n)}: {lesson['title']}", lesson["goals"])
 
         # 1. listen, then type the key word each line is missing (the text has not been shown yet). A sentence is
         # used once: a second item on it would show the first item's answer. Two items never look the same
@@ -455,33 +572,32 @@ class Course(LessonPath):
             raise ValueError(f"lesson {n}: listen_skip is not a sentence of the page: {stale}")
         items, used, shown = [], set(skip), set()
         for w, _, d in words:
-            forms = word_forms(w)[1:] or [w]
-            hit = next(((sp, s, g) for sp, s in sents if s not in used for f in forms
+            hit = next(((sp, s, g) for sp, s in sents if s not in used for f in (forms(w)[1:] or [w])
                         if (g := gap(s, f)) and (sp, g[0]) not in shown), None)
             if hit:
                 sp, s, g = hit
                 used.add(s)
                 shown.add((sp, g[0]))
                 items.append({"prompt": f"{sp}: {g[0]}", "answers": [g[1]], "reference": f"{sp}: {s}", "cues": d})
-        self.activity(f"lle-l{n:02}-listen", unit, "listening", "Listen: the missing word",
+        self.activity(f"{unit}-listen", unit, "listening", "Listen: the missing word",
                       "Listen to the conversation (the recording above). Type the word missing from each line. "
                       + BUILT_BY_IBETO, "exact", items, page_url, audio=audio)
         quiz += items[:2]
 
         # 2. the transcript, after the learner has listened
-        self.note(f"lle-l{n:02}-conversation", unit, f"Conversation: {lesson['title']}", page_url, "lle",
+        self.note(f"{unit}-conversation", unit, f"Conversation: {lesson['title']}", page_url, book.source,
                   [("Conversation", "\n".join(f"{sp}: {t}" for sp, t in turns))])
 
         # 3. key words: the word for its definition
-        items = [{"prompt": f"({pos}) {d}" if pos else d, "answers": word_forms(w), "reference": w}
+        items = [{"prompt": f"({pos}) {d}" if pos else d, "answers": forms(w), "reference": w}
                  for w, pos, d in words]
-        self.activity(f"lle-l{n:02}-words", unit, "vocabulary", "Key words",
+        self.activity(f"{unit}-words", unit, "vocabulary", "Key words",
                       "Type the key word for each definition. (Definitions: VOA.)", "exact", items,
-                      f"{PLANS_URL}#page={lesson['key_words_page']}")
+                      f"{plans_url}#page={k}")
         quiz += items[-2:]
 
         # 4. grammar notes, the publisher's exercise if the lesson has one, then the grammar words
-        self.reading(lesson, f"lle-l{n:02}-grammar-notes", f"Grammar and pronunciation: {lesson['title']}",
+        self.reading(lesson, f"{unit}-grammar-notes", f"Grammar and pronunciation: {lesson['title']}",
                      lesson["notes"])
         if c := lesson.get("contractions"):
             at = self.found(lesson, c["answers_line"])
@@ -491,42 +607,44 @@ class Course(LessonPath):
                     self.found(lesson, q)
                 items.append({"prompt": f"{it['sentence']} (use {it['use']}) → ____ {it['rest']}",
                               "answers": [it["answer"]], "reference": f"{it['answer']} {it['rest']}"})
-            self.activity(f"lle-l{n:02}-contractions", unit, "grammar", "Contractions with BE",
+            self.activity(f"{unit}-contractions", unit, "grammar", "Contractions with BE",
                           "Write the short form (contraction) of the pronoun and BE.", "exact", items,
-                          f"{PLANS_URL}#page={at}")
+                          f"{plans_url}#page={at}")
             quiz += items[:2]
         items, seen, times = [], set(), dict.fromkeys(lesson["grammar"]["blanks"], 0)
-        for sp, s in sents:
-            for w in lesson["grammar"]["blanks"]:  # not in a sentence that is the word alone ("Great …")
+        for sp, s in sents:  # not the narrator's lines: they explain the grammar point and give the answer away
+            for w in lesson["grammar"]["blanks"] if sp != book.narrator else ():  # not in a sentence that is the word alone ("Great …")
                 if times[w] < GRAMMAR_REPEATS and (g := gap(s, w)) and g[0] not in seen and re.search(
                         r"\w", g[0].replace("____", "")):
                     seen.add(g[0])
                     times[w] += 1
                     items.append({"prompt": f"{sp}: {g[0]}", "answers": [g[1]], "reference": f"{sp}: {s}"})
                     break
-        self.activity(f"lle-l{n:02}-grammar", unit, "grammar", lesson["grammar"]["title"],
+        self.activity(f"{unit}-grammar", unit, "grammar", lesson["grammar"]["title"],
                       "Type the missing word. You can listen to the conversation again. " + BUILT_BY_IBETO, "exact",
                       items, page_url, audio=audio)
         quiz += items[:2]
 
-        # 5. reply as the learner's character (not to lines the character says to herself: `reply_skip`)
+        # 5. reply as the learner's character (not to lines the character says to herself: `reply_skip`; not to
+        # the narrator, who talks to the viewer)
         skip = lesson.get("reply_skip", [])
         if stale := [t for t in skip if (role, t) not in turns]:
             raise ValueError(f"lesson {n}: reply_skip is not a line of {role}: {stale}")
         items = [{"prompt": f"{turns[i - 1][0]}: {turns[i - 1][1]}\nYou are {role}. Reply.",
                   "reference": f"{role}: {t}", "cues": f"Compare with what {role} says in the conversation."}
-                 for i, (sp, t) in enumerate(turns) if i and sp == role and turns[i - 1][0] != role and t not in skip]
-        self.activity(f"lle-l{n:02}-reply", unit, "communication", f"Your turn: you are {role}",
+                 for i, (sp, t) in enumerate(turns)
+                 if i and sp == role and turns[i - 1][0] not in (role, book.narrator) and t not in skip]
+        self.activity(f"{unit}-reply", unit, "communication", f"Your turn: you are {role}",
                       f"Reply to each line as {role} would, in your own words. Then compare with the conversation. "
                       + BUILT_BY_IBETO, "self", items, page_url)
 
         # 6. writing
         w = lesson["writing"]
         at = min(self.found(lesson, cue) for cue in w["cues"])  # every cue checked; the link opens the first
-        self.activity(f"lle-l{n:02}-writing", unit, "writing", "Writing", w["prompt"], "self",
-                      [{"prompt": w["prompt"], "cues": " ".join(w["cues"])}], f"{PLANS_URL}#page={at}")
+        self.activity(f"{unit}-writing", unit, "writing", "Writing", w["prompt"], "self",
+                      [{"prompt": w["prompt"], "cues": " ".join(w["cues"])}], f"{plans_url}#page={at}")
 
-        self.activity(f"lle-l{n:02}-quiz", unit, "quiz", f"Quiz: lesson {n}",
+        self.activity(f"{unit}-quiz", unit, "quiz", f"Quiz: lesson {n}" if book.level == 1 else f"Quiz: {book.name(n)}",
                       "A short check: words and sentences from this lesson.", "exact", [dict(i) for i in quiz],
                       page_url)
 
@@ -535,6 +653,8 @@ def add_english_course(con: sqlite3.Connection, raw: Path, audio_dir: Path) -> d
     """The Let's Learn English pilot into `con` (inputs verified against the pins first). Returns counts."""
     verify(raw)
     con.execute("INSERT INTO source VALUES (?,?,?,?,?,?)", SOURCE)
+    if curated(LEVEL2):
+        con.execute("INSERT INTO source VALUES (?,?,?,?,?,?)", SOURCE2)
     con.execute("INSERT INTO meta VALUES ('source_sha256', ?)", (sha256(INPUTS),))
     con.execute("INSERT INTO meta VALUES ('preview', '1')")
     Course(con, raw, audio_dir).build()
@@ -552,7 +672,7 @@ def main() -> None:
     if args.action == "fetch":
         print(f"downloaded {fetch(raw)} files")
     if args.action == "pin":
-        n = inputs.write_pins(raw, input_urls(raw), INPUTS, "Let's Learn English, Level 1 (VOA Learning English)")
+        n = inputs.write_pins(raw, input_urls(raw), INPUTS, "Let's Learn English, Levels 1 and 2 (VOA Learning English)")
         print(f"pinned {n} files in {INPUTS}")
         return
     verify(raw)
