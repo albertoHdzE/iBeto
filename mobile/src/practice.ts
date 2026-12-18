@@ -183,13 +183,20 @@ export function practiceNext(p: Practice, right: boolean): {next: Practice | nul
 
 // A message that is not an answer: the open item stays and Beto asks it again after replying.
 const GREETS = /^\W*(hey|hi|hello|hola|oye|salut|ciao|ol[aá]|hallo|beto)\b/iu;
-const SKIP = /^\W*(skip|pass|next|i don'?t know|dunno|no idea|no s[eé]|ni idea|paso|siguiente|je ne sais pas|aucune id[eé]e|passe|suivant|non lo so|salta|n[aã]o sei|pr[oó]ximo|wei[sß] nicht|ich wei[sß] (es )?nicht|keine ahnung|weiter)\W*$/iu;
+// A hello or an "ok, let's go" (what a person says back to Beto's lead-in): Beto greets back and asks the item again;
+// it is not judged as an answer (a right or near one still is: those are checked first).
+const SOCIAL_WORDS = "hey|hi|hii+|hello|hallo|hola|holi|oye|salut|bonjour|coucou|ciao|ol[aá]|oi|servus|moin|beto|" +
+  "ok|okay|okey|yes|yeah|yep|sure|ready|let'?s go|go|great|cool|nice|thanks|thank you|vale|s[ií]|claro|dale|vamos|" +
+  "venga|listo|lista|gracias|oui|d'accord|allez|on y va|merci|va bene|certo|andiamo|grazie|sim|bora|obrigad[oa]|" +
+  "ja|klar|los geht'?s|gerne|danke|こんにちは|はい|よろしく";
+export const SOCIAL = new RegExp(`^[\\s\\p{P}\\p{S}]*(?:(?:${SOCIAL_WORDS})(?![\\p{L}\\p{M}])[\\s\\p{P}\\p{S}]*)*$`, 'iu');
+export const SKIP = /^\W*(skip|pass|next|i don'?t know|dunno|no idea|no s[eé]|ni idea|paso|siguiente|je ne sais pas|aucune id[eé]e|passe|suivant|non lo so|salta|n[aã]o sei|pr[oó]ximo|wei[sß] nicht|ich wei[sß] (es )?nicht|keine ahnung|weiter)\W*$/iu;
 
-/** What a message during the round is: an answer, a request to skip (counts as missed: the answer is shown), or
- * something else (a question: the normal turn answers it, then the item is asked again). A message the checker
+/** What a message during the round is: an answer, a request to skip (counts as missed: the answer is shown), a hello
+ * or an "ok" (not judged: Beto replies and asks the item again), or something else (a question: the normal turn answers it, then the item is asked again). A message the checker
  * finds right is always an answer; so is a short one, unless it asks with '?' (and the item is not a question). */
 export function practiceIntent(c: Cloze, text: string, verdict: AnyQuizVerdict, near = false):
-  'answer' | 'skip' | 'other' {
+  'answer' | 'skip' | 'social' | 'other' {
   // a right or near answer is an answer, however unsure ("Margen?"): it is checked, not sent on (Review F6)
   if (isRight(verdict) || (near && !sayAsked(text))) {
     return 'answer';
@@ -197,6 +204,9 @@ export function practiceIntent(c: Cloze, text: string, verdict: AnyQuizVerdict, 
   const t = text.trim();
   if (SKIP.test(t)) {
     return 'skip';
+  }
+  if (SOCIAL.test(t)) {
+    return 'social';
   }
   const words = t.split(/\s+/u).length;
   const itemWords = [...c.full.matchAll(TOKEN)].length;

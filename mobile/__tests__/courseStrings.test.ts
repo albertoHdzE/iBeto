@@ -5,7 +5,7 @@
 jest.mock('llama.rn', () => ({}));
 jest.mock('@dr.pogodin/react-native-fs', () => ({DocumentDirectoryPath: '/tmp'}));
 
-import {courseLocale, courseStrings, germanQuizStrings} from '../src/courseStrings';
+import {courseLocale, courseStrings, germanQuizStrings, practiceStrings} from '../src/courseStrings';
 import {REPLY_LANGUAGES} from '../src/settings';
 import {quizItems, units, type Db, type QuizVerdict, type Unit} from '../src/pack';
 import {lessonLeft, lessonStarted, modelAbsentSays, quizStart, quizStop, turn, type Quiz} from '../src/tutor';
@@ -23,7 +23,8 @@ const unit = {id: 'u7', title: TITLE, level: 'A1', course: 'C'} as unknown as Un
 test('English (and no language) is exactly what the app wrote before', () => {
   for (const lang of ['English', undefined]) {
     expect(lessonStarted(unit, lang).content).toBe(
-      `Lesson: ${TITLE}. First its words, then we practise them here. Ask me anything along the way.`);
+      `Hi! 👋 Today: ${TITLE}. Have a look at its words first; I'll be right here.`);
+    expect(lessonStarted(unit, lang, false).content).toBe(`Hi! 👋 Back to ${TITLE}. Let's warm up with its words.`);
     expect(lessonLeft(unit, lang).content).toBe(`You left ${TITLE}. Tap the course name at the top to pick a chapter.`);
     expect(quizStop({queue: [], asked: null, right: 2, done: 5}, lang).content).toBe('Quiz over: 2 of 5 right.');
     expect(quizStart({all: () => []}, unit, 'course', lang).message.content).toBe(
@@ -46,7 +47,9 @@ test('every reply language has its own wording; unknown, empty or missing langua
   }
   for (const name of NON_ENGLISH) {
     const s = courseStrings(name);
-    expect(s.lessonStarted(TITLE)).not.toBe(en.lessonStarted(TITLE));
+    for (const w of [true, false]) {
+      expect(practiceStrings(name).hello(TITLE, w)).not.toBe(practiceStrings('English').hello(TITLE, w));
+    }
     expect(s.lastWord).not.toBe(en.lastWord);
     expect(s.absentCourse).not.toBe(en.absentCourse);
   }
@@ -59,11 +62,12 @@ test('every reply language has its own wording; unknown, empty or missing langua
 test('course messages: the title is quoted unchanged, screen names keep their UI names, no removed button is named', () => {
   for (const [, name] of REPLY_LANGUAGES) {
     const s = courseStrings(name);
-    for (const msg of [s.lessonStarted(TITLE), s.lessonLeft(TITLE), s.quizEmpty(TITLE), s.quizStart(TITLE, 'ASK')]) {
+    const hello = [true, false].map(w => practiceStrings(name).hello(TITLE, w));
+    for (const msg of [...hello, s.lessonLeft(TITLE), s.quizEmpty(TITLE), s.quizStart(TITLE, 'ASK')]) {
       expect(msg).toContain(TITLE);
     }
     // the chat has no Quiz, Lessons or Path button any more (2026-12-17: the class screen holds them)
-    for (const msg of [s.lessonStarted(TITLE), s.lessonLeft(TITLE), s.quizEmpty(TITLE), s.absentCourse]) {
+    for (const msg of [...hello, s.lessonLeft(TITLE), s.quizEmpty(TITLE), s.absentCourse]) {
       expect(msg).not.toMatch(/\b(Quiz|Lessons|Path)\b/u);
     }
     expect(s.quizEmpty(TITLE)).toContain('Chapters');

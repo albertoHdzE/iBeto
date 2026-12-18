@@ -247,7 +247,7 @@ def main():
     # 2 French pilot, offline: nothing to download, no developer step
     airplane(dev, True)
     dev.switch("German", "French")
-    dev.find(["Course language: French. French pilot pack: 3 chapters, 66 words"], prefix=True)
+    dev.find(["Hi! 👋 I'm Beto."], prefix=True)  # Beto's hello (build 9: no "Course language" legend)
     fr_unit = lesson(dev, fr, "Salutations")
     print("French quiz offline:", fr_unit, quiz(dev, fr, fr_unit))
     dev.screenshot(args.shots / "a2_french_quiz.png")

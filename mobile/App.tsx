@@ -69,6 +69,7 @@ import type {LetterDiff} from './src/practice';
 import {dueCount, loadCards, saveCards, wordsLearned, type Card, type Cards} from './src/cards';
 import {course} from './src/courses';
 import {type ChatMessage, type ReplyStats} from './src/llm';
+import {reveal} from './src/pace';
 import {TabBar, type Tab} from './src/ui/TabBar';
 import {SendIcon} from './src/ui/icons';
 import {Avatar, Button, CourseBrowser, Credits, GB, ReplyPicker, ScreenTitle, Setup, s as ui} from './src/ui/parts';
@@ -139,6 +140,7 @@ function Tutor() {
   const sending = useRef(false);
   const quizRef = useRef<Quiz | null>(null);
   const lessonEpoch = useRef(0); // bumped by every lesson/quiz action: a reply finishing later does not undo it
+  const hurry = useRef(false); // Stop pressed: the paced messages left are shown without their pauses
   const chatEpoch = useRef(0); // bumped by a course switch: a reply finishing later is dropped, not shown in the new chat
   const settingsRef = useRef<Settings>(DEFAULT_SETTINGS);
   const settingsLoaded = useRef(false);
@@ -326,24 +328,50 @@ function Tutor() {
     updateSettings({unit: u.id});
     setQuiz(null);
     setBrowse(null);
-    setMessagesFor(t, m => [...m, lessonStarted(u, settingsRef.current.language, t)]);
     const db = packs[t];
-    if (db && !wordsLearned(db, u.id, cardsRef.current)) {
-      setWords({unit: u.id, thenLesson: true}); // the chapter's words first; Close skips them (not locked)
-    } else {
-      startPractice(t, u); // Beto takes the initiative: the round starts in the chat at once
-    }
+    const wordsFirst = !!db && !wordsLearned(db, u.id, cardsRef.current);
+    const epoch = lessonEpoch.current;
+    // Beto says hello first, then its words (Close skips them: not locked) or, already seen, the round
+    betoSays(t, [lessonStarted(u, settingsRef.current.language, wordsFirst)]).then(shown => {
+      if (!shown || epoch !== lessonEpoch.current) {
+        return; // another chat or another lesson action meanwhile
+      }
+      if (wordsFirst) {
+        setWords({unit: u.id, thenLesson: true});
+      } else {
+        startPractice(t, u);
+      }
+    });
   };
-  /** Beto's fill-in-the-blank round on a chapter's starter words (src/practice.ts), in its course's chat. */
-  const startPractice = (t: Target, u: Unit) => {
+  /** Beto's own messages appended to a course's chat one at a time, each after a short "writing…" pause (src/pace.ts);
+   * false if that chat was left meanwhile (the rest is not shown). Sending waits until they are all shown. */
+  const betoSays = async (t: Target, said: ChatMessage[]): Promise<boolean> => {
+    const chat = chatEpoch.current;
+    const live = () => mounted.current && chat === chatEpoch.current;
+    const mine = !sending.current;
+    sending.current = true;
+    hurry.current = false;
+    try {
+      await reveal(said, m => setMessagesFor(t, cur => [...cur, m]), on => live() && setStreaming(on ? '' : null), live,
+        () => hurry.current);
+    } finally {
+      if (mine) {
+        sending.current = false;
+      }
+    }
+    return live();
+  };
+  /** Beto's fill-in-the-blank round on a chapter's starter words (src/practice.ts), in its course's chat.
+   * `afterWords`: the learner has just seen them. */
+  const startPractice = (t: Target, u: Unit, afterWords = false) => {
     const db = packs[t];
-    const p = db ? practiceStart(db, u, settingsRef.current.language, cardsRef.current) : null;
+    const p = db ? practiceStart(db, u, settingsRef.current.language, cardsRef.current, afterWords) : null;
     if (!p) {
       return; // a chapter with no words: its lesson message stays the last word
     }
     lessonEpoch.current++;
     setQuiz(p.quiz);
-    setMessagesFor(t, m => [...m, p.message]);
+    betoSays(t, p.messages);
   };
   const stepDone = (key: string, result: {right: number; total: number}) => {
     const id = settingsRef.current.unit;
@@ -494,13 +522,18 @@ function Tutor() {
         return; // unmounted, or another course's chat was opened meanwhile: this reply is dropped
       }
       // a lesson/quiz action taken during the reply keeps its message (after the reply) and its quiz state
-      setMessagesFor(t, cur => [...r.messages, ...cur.slice(base.length + 1)]);
+      const head = r.messages[base.length]?.role === 'user' ? base.length + 1 : base.length;
+      setMessagesFor(t, cur => [...r.messages.slice(0, head), ...cur.slice(base.length + 1)]);
       if (epoch === lessonEpoch.current) {
         setQuiz(r.quiz);
       }
       if (r.stats) {
         setStats(r.stats);
       }
+      // what Beto says back appears one message at a time, each after a short pause (src/pace.ts)
+      hurry.current = false;
+      await reveal(r.messages.slice(head), (m, i) => setMessagesFor(t, cur => [...cur.slice(0, head + i), m, ...cur.slice(head + i)]),
+        on => live() && setStreaming(on ? '' : null), live, () => hurry.current);
     } catch (e) {
       if (live()) {
         setMessagesFor(t, m => [...m, {role: 'assistant', content: `⚠️ ${String(e)}`, code: true}]);
@@ -547,7 +580,10 @@ function Tutor() {
     }).catch(e => setSelftest(`Self-test failed: ${String(e)}`));
   }, [phase.kind, packs]);
 
-  const stop = () => stopGeneration(ctx.current);
+  const stop = () => {
+    hurry.current = true; // Beto's own messages still to come appear at once
+    return stopGeneration(ctx.current);
+  };
   const ready = phase.kind === 'ready';
   const replyLabel = REPLY_LANGUAGES.find(([, n]) => n === settings.language)?.[0] ?? settings.language;
 
@@ -775,7 +811,7 @@ function Tutor() {
                     const u = units(pack).find(x => x.id === words.unit);
                     setWords(null);
                     if (u && !quizRef.current?.practice) {
-                      startPractice(target, u); // Beto starts the practice in the chat
+                      startPractice(target, u, true); // Beto starts the practice in the chat
                     }
                   }
                 : null

@@ -105,3 +105,28 @@ verified by running it:
 Open (human/product): whether near matches should be offered at all; the 5-language wording of the new strings and
 skip phrases (some, e.g. "passe", "weiter", could be answers; a right answer wins); two-kana Japanese clozes; whether
 the note excerpts are good teaching for every chapter.
+
+## Build 9: Beto talks like a person (user feedback on build 8, 2026-12-17)
+
+Feedback: (1) "Course language: German." repeats the chat header; (2) starting German Kapitel 1 put the gap on
+screen at once, textbook-like ("that is not how I deal with my friends"): Beto should say hello first, and its
+automatic messages should come with a short, human pause; (3, reproduced on the emulator) answering Beto's
+lead-in with "Hallo" was judged: "Not quite. The course says: Bis bald!".
+
+Changes:
+- A course's empty chat opens with Beto's hello (`targetSwitched`, 5 languages); no legend. French/Japanese keep
+  their coverage line after it.
+- Starting a chapter: Beto's hello (`practiceStrings.hello`, one wording for all courses; replaces the three
+  `lessonStarted` copies), then the words view; after the words, Beto's lead-in ("Nice, you've seen its words!
+  Shall we use them? …") and the first gap as separate messages. Verdict and next gap are separate messages; the
+  word quiz's lead-in and first question too; "Back to our gap:" then the gap.
+- `src/pace.ts` (owner of timing): Beto's own (code-written) messages appear one at a time after "writing…" for
+  `paceMs` = 450 ms + 6 ms/character, clamped to [600, 1600] ms; the learner's and the model's (streamed) at once;
+  Stop shows the rest at once; a chat left meanwhile shows nothing more. Sending waits until they are shown.
+- `practiceIntent` → 'social' for a hello or an "ok" in any reply language (and 👍/😊): Beto answers "😊 Here you
+  go:" and the same gap; nothing scored. A right or near answer is checked first ("Hallo" for "Hallo!" is right).
+
+Checks: jest 4155 (pace.test.ts new; social cases incl. words that only start like a hello: "Halloo", "Okapi",
+"Hallo Welt"); tsc clean; planted defects caught: social off, social before the right check, no pause, next gap
+dropped, legend back. Emulator: `android_practice_test.py` now runs French, Japanese (typed through Gboard romaji)
+and German (shipped pack sideloaded); result below.

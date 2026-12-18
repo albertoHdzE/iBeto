@@ -86,9 +86,9 @@ function shuffled<T>(xs: T[]): T[] {
 const byCode = (content: string): ChatMessage => ({role: 'assistant', content, code: true});
 
 // `language` (all below): the reply language, as in settings.ts; omitted or unknown -> the English wording.
-export const lessonStarted = (u: Unit, language?: string, target: Target = 'de') =>
-  byCode((target === 'de' ? courseStrings(language) : target === 'fr' ? frenchPilotStrings(language)
-    : otherCourseStrings(language)).lessonStarted(u.title));
+/** Beto opens a chapter (the same words in every course); `wordsFirst`: its words are shown next. */
+export const lessonStarted = (u: Unit, language?: string, wordsFirst = true) =>
+  byCode(practiceStrings(language).hello(u.title, wordsFirst));
 export const lessonLeft = (u: Unit, language?: string) => byCode(courseStrings(language).lessonLeft(u.title));
 
 /** What a course other than German says about its pack: what it actually holds, counted. */
@@ -126,16 +126,17 @@ export const quizStop = (quiz: Quiz, language?: string) =>
 // ---- Beto-led practice (src/practice.ts): the round's messages; the checking is practice.ts's ----
 const clozeAsk = (c: Cloze) => `${c.shown}\n“${c.gloss}”`;
 
-/** Beto starts the chapter's fill-in-the-blank round (after its starter words), or null if it has no words. `cards`:
- * the learner's cards, so the round has the words studied. */
-export function practiceStart(pack: Db, unit: Unit, language?: string, cards: Cards = {}):
-  {quiz: Quiz; message: ChatMessage} | null {
+/** Beto starts the chapter's fill-in-the-blank round (after its starter words), or null if it has no words: what the
+ * round is, then its first gap, as two messages (the app shows them one after the other, src/pace.ts). `cards`: the
+ * learner's cards, so the round has the words studied; `afterWords`: the learner has just seen them. */
+export function practiceStart(pack: Db, unit: Unit, language?: string, cards: Cards = {}, afterWords = false):
+  {quiz: Quiz; messages: ChatMessage[]} | null {
   const p = practiceRound(pack, unit.id, cards);
   if (!p) {
     return null;
   }
   return {quiz: {queue: [], asked: null, right: 0, done: 0, practice: p},
-    message: byCode(`${practiceStrings(language).start(unit.title)}\n\n${clozeAsk(p.asked)}`)};
+    messages: [byCode(practiceStrings(language).start(afterWords)), byCode(clozeAsk(p.asked))]};
 }
 
 /** The end of a round: the score, the chapter's first grammar note (an excerpt, credited), then its word quiz. */
@@ -152,7 +153,7 @@ function practiceEnd(pack: Db, unit: Unit | null, right: number, done: number, l
   }
   const q = quizStart(pack, unit, 'random', language);
   if (q.quiz?.asked) {
-    out.push(byCode(`${s.quizNext}\n\n${quizAsk(q.quiz.asked, language, packTarget(pack))}`));
+    out.push(byCode(s.quizNext), byCode(quizAsk(q.quiz.asked, language, packTarget(pack))));
   }
   return {messages: out, quiz: q.quiz};
 }
@@ -168,7 +169,11 @@ async function practiceTurn(pack: Db, language: string, unit: Unit | null, quiz:
   const intent = practiceIntent(p.asked, text, checked.verdict, checked.letters !== null);
   if (intent === 'other') {
     const r = await rest();
-    return {...r, messages: [...r.messages, byCode(s.resume(clozeAsk(p.asked)))]};
+    return {...r, messages: [...r.messages, byCode(s.resume), byCode(clozeAsk(p.asked))]};
+  }
+  if (intent === 'social') { // "Hallo!", "ok": a person answers in kind, then the gap again; nothing is judged
+    return {messages: [...messages, {role: 'user', content: text, code: true}, byCode(s.social), byCode(clozeAsk(p.asked))],
+      quiz, stats: null, facts: '', route: 'practice:social'};
   }
   const ok = intent === 'answer' && isRight(checked.verdict);
   const said = verdictSays(target, intent === 'skip' ? 'wrong' : checked.verdict, p.asked.full, language);
@@ -176,12 +181,12 @@ async function practiceTurn(pack: Db, language: string, unit: Unit | null, quiz:
   const right = quiz.right + (ok ? 1 : 0);
   const done = quiz.done + 1;
   const answer: ChatMessage = {
-    ...byCode([said, back ? s.back : '', next ? `${s.next} ${clozeAsk(next.asked)}` : ''].filter(Boolean).join('\n\n')),
+    ...byCode([said, back ? s.back : ''].filter(Boolean).join('\n\n')),
     ...(intent === 'answer' && checked.letters ? {letters: checked.letters} : {}),
   };
   const user: ChatMessage = {role: 'user', content: text, code: true};
-  if (next) {
-    return {messages: [...messages, user, answer], quiz: {...quiz, practice: next, right, done},
+  if (next) { // the verdict, then the next gap in its own message
+    return {messages: [...messages, user, answer, byCode(clozeAsk(next.asked))], quiz: {...quiz, practice: next, right, done},
       stats: null, facts: '', route: `practice:${intent === 'skip' ? 'skip' : checked.verdict}`};
   }
   const open = units(pack).find(u => u.id === p.unit) ?? unit;

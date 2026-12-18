@@ -70,7 +70,7 @@ export async function runSelftest(
       unit = (pack && units(pack).find(u => u.id === step.lesson)) || null;
       quiz = null;
       if (unit) {
-        messages = [...messages, lessonStarted(unit, language, target)];
+        messages = [...messages, lessonStarted(unit, language)];
       }
     } else if (step.readFirstNote && pack && unit) {
       const firstNote = unitNotes(pack, unit.id)[0];

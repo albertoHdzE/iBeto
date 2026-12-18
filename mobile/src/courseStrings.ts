@@ -23,7 +23,6 @@ export function courseLocale(language: string | null | undefined): CourseLocale 
 }
 
 export type CourseStrings = {
-  lessonStarted: (title: string) => string;
   lessonLeft: (title: string) => string;
   quizEmpty: (title: string) => string;
   /** `ask` is the pack's quiz question for the first word */
@@ -39,7 +38,6 @@ export type CourseStrings = {
 
 const COURSE: Record<CourseLocale, CourseStrings> = {
   English: {
-    lessonStarted: t => `Lesson: ${dot(t)} First its words, then we practise them here. Ask me anything along the way.`,
     lessonLeft: t => `You left ${dot(t)} Tap the course name at the top to pick a chapter.`,
     quizEmpty: t => `${t} has no words to practise. Its grammar notes are in Chapters (tap the course name at the top).`,
     quizStart: (t, ask) => `Quiz on ${t}. ${ask}`,
@@ -51,8 +49,6 @@ const COURSE: Record<CourseLocale, CourseStrings> = {
     absentNoPack: 'Meanwhile, get the language pack above for the course.',
   },
   Spanish: {
-    lessonStarted: t =>
-      `Lección: ${dot(t)} Primero sus palabras, luego las practicamos aquí. Pregúntame lo que quieras mientras tanto.`,
     lessonLeft: t => `Has salido de ${dot(t)} Toca el nombre del curso arriba para elegir un capítulo.`,
     quizEmpty: t => `${t} no tiene palabras para practicar. Sus notas de gramática están en "Chapters" (toca el nombre del curso arriba).`,
     quizStart: (t, ask) => `Quiz sobre ${t}. ${ask}`,
@@ -65,8 +61,6 @@ const COURSE: Record<CourseLocale, CourseStrings> = {
     absentNoPack: 'Mientras tanto, descarga arriba el paquete de idioma para tener el curso.',
   },
   French: {
-    lessonStarted: t =>
-      `Leçon : ${dot(t)} D'abord ses mots, puis on les pratique ici. Pose-moi tes questions quand tu veux.`,
     lessonLeft: t => `Tu as quitté ${dot(t)} Touche le nom du cours en haut pour choisir un chapitre.`,
     quizEmpty: t => `${t} n'a pas de mots à pratiquer. Ses notes de grammaire sont dans « Chapters » (touche le nom du cours en haut).`,
     quizStart: (t, ask) => `Quiz sur ${t}. ${ask}`,
@@ -79,8 +73,6 @@ const COURSE: Record<CourseLocale, CourseStrings> = {
     absentNoPack: 'En attendant, télécharge le pack de langue ci-dessus pour avoir le cours.',
   },
   Italian: {
-    lessonStarted: t =>
-      `Lezione: ${dot(t)} Prima le sue parole, poi le esercitiamo qui. Chiedimi pure quello che vuoi.`,
     lessonLeft: t => `Hai lasciato ${dot(t)} Tocca il nome del corso in alto per scegliere un capitolo.`,
     quizEmpty: t => `${t} non ha parole da esercitare. Le sue note di grammatica sono in "Chapters" (tocca il nome del corso in alto).`,
     quizStart: (t, ask) => `Quiz su ${t}. ${ask}`,
@@ -93,8 +85,6 @@ const COURSE: Record<CourseLocale, CourseStrings> = {
     absentNoPack: 'Intanto scarica qui sopra il pacchetto della lingua per avere il corso.',
   },
   Portuguese: {
-    lessonStarted: t =>
-      `Lição: ${dot(t)} Primeiro as palavras, depois praticamos aqui. Pergunte o que quiser pelo caminho.`,
     lessonLeft: t => `Você saiu de ${dot(t)} Toque no nome do curso no topo para escolher um capítulo.`,
     quizEmpty: t => `${t} não tem palavras para praticar. As notas de gramática estão em "Chapters" (toque no nome do curso no topo).`,
     quizStart: (t, ask) => `Quiz sobre ${t}. ${ask}`,
@@ -227,7 +217,6 @@ export function frenchQuizStrings(language: string | null | undefined): FrenchQu
 
 /** The app's French-course messages. Coverage is counted from the pack (packCoverage), never assumed. */
 export type FrenchPilotStrings = {
-  lessonStarted: (title: string) => string;
   quizEmpty: (title: string) => string;
   coverage: (c: PackCoverage) => string;
   /** chat with no French tutor setup: `then` is absentQuizOpen(...) or `practise` */
@@ -239,7 +228,6 @@ export type FrenchPilotStrings = {
 
 const FRENCH_PILOT: Record<CourseLocale, FrenchPilotStrings> = {
   English: {
-    lessonStarted: t => `Chapter: ${dot(t)} First its words, then we practise them here. Its lesson steps are in the class screen (tap the course name at the top).`,
     quizEmpty: t => `${t} has no words to practise.`,
     coverage: c =>
       `French course: ${c.units} chapters, ${c.words} words, ${c.notes} grammar notes, ${c.entries} dictionary entries.`,
@@ -249,7 +237,6 @@ const FRENCH_PILOT: Record<CourseLocale, FrenchPilotStrings> = {
     practiceAside: "French: this reply is the AI model's own; it was not checked against the French course or a dictionary.",
   },
   Spanish: {
-    lessonStarted: t => `Capítulo: ${dot(t)} Primero sus palabras, luego las practicamos aquí. Sus pasos de lección están en la pantalla de la clase (toca el nombre del curso arriba).`,
     quizEmpty: t => `${t} no tiene palabras para practicar.`,
     coverage: c =>
       `Curso de francés: ${c.units} capítulos, ${c.words} palabras, ${c.notes} notas de gramática, ` +
@@ -260,7 +247,6 @@ const FRENCH_PILOT: Record<CourseLocale, FrenchPilotStrings> = {
     practiceAside: 'Francés: esta respuesta es del modelo de IA; no se ha comprobado con el curso de francés ni con un diccionario.',
   },
   French: {
-    lessonStarted: t => `Chapitre : ${dot(t)} D'abord ses mots, puis on les pratique ici. Ses étapes de leçon sont dans l'écran de la classe (touche le nom du cours en haut).`,
     quizEmpty: t => `${t} n'a pas de mots à pratiquer.`,
     coverage: c =>
       `Cours de français : ${c.units} chapitres, ${c.words} mots, ${c.notes} notes de grammaire, ` +
@@ -271,7 +257,6 @@ const FRENCH_PILOT: Record<CourseLocale, FrenchPilotStrings> = {
     practiceAside: "Français : cette réponse vient du modèle d'IA ; elle n'a pas été vérifiée avec le cours de français ni un dictionnaire.",
   },
   Italian: {
-    lessonStarted: t => `Capitolo: ${dot(t)} Prima le sue parole, poi le esercitiamo qui. I passi della lezione sono nella schermata della classe (tocca il nome del corso in alto).`,
     quizEmpty: t => `${t} non ha parole da esercitare.`,
     coverage: c =>
       `Corso di francese: ${c.units} capitoli, ${c.words} parole, ${c.notes} note di grammatica, ` +
@@ -282,7 +267,6 @@ const FRENCH_PILOT: Record<CourseLocale, FrenchPilotStrings> = {
     practiceAside: 'Francese: questa risposta è del modello di IA; non è stata verificata con il corso di francese né con un dizionario.',
   },
   Portuguese: {
-    lessonStarted: t => `Capítulo: ${dot(t)} Primeiro as palavras, depois praticamos aqui. Os passos da lição estão na tela da turma (toque no nome do curso no topo).`,
     quizEmpty: t => `${t} não tem palavras para praticar.`,
     coverage: c =>
       `Curso de francês: ${c.units} capítulos, ${c.words} palavras, ${c.notes} notas de gramática, ` +
@@ -298,13 +282,14 @@ export function frenchPilotStrings(language: string | null | undefined): FrenchP
   return FRENCH_PILOT[courseLocale(language)];
 }
 
-/** The notice after switching course; each course's name in each reply language is in the registry. */
+/** Beto's hello when a course's chat opens empty (the header already says which course it is); each course's name in
+ * each reply language is in the registry. */
 const SWITCHED: Record<CourseLocale, (name: string) => string> = {
-  English: n => `Course language: ${n}.`,
-  Spanish: n => `Idioma del curso: ${n}.`,
-  French: n => `Langue du cours : ${n}.`,
-  Italian: n => `Lingua del corso: ${n}.`,
-  Portuguese: n => `Idioma do curso: ${n}.`,
+  English: n => `Hi! 👋 I'm Beto. Ask me how to say something in ${n}, or tap the course name at the top to pick a chapter.`,
+  Spanish: n => `¡Hola! 👋 Soy Beto. Pregúntame cómo se dice algo en ${n}, o toca el nombre del curso arriba para elegir un capítulo.`,
+  French: n => `Salut ! 👋 Moi, c'est Beto. Demande-moi comment on dit quelque chose en ${n}, ou touche le nom du cours en haut pour choisir un chapitre.`,
+  Italian: n => `Ciao! 👋 Sono Beto. Chiedimi come si dice qualcosa in ${n}, o tocca il nome del corso in alto per scegliere un capitolo.`,
+  Portuguese: n => `Oi! 👋 Eu sou o Beto. Pergunte como se diz algo em ${n}, ou toque no nome do curso no topo para escolher um capítulo.`,
 };
 
 export function targetName(target: Target, language: string | null | undefined): string {
@@ -318,7 +303,6 @@ export function targetSwitched(target: Target, language: string | null | undefin
 // Any other course (e.g. the Japanese preview): the course's name comes from the registry, in the reply language.
 // Its quiz verdicts are its checker's (quizChecker): script, small kana and voicing say why an answer is refused.
 export type OtherCourseStrings = {
-  lessonStarted: (title: string) => string;
   quizEmpty: (title: string) => string;
   coverage: (c: PackCoverage, name: string, preview: boolean) => string;
   chatUnavailable: (name: string, coverage: string, then: string) => string;
@@ -329,7 +313,6 @@ export type OtherCourseStrings = {
 
 const OTHER: Record<CourseLocale, OtherCourseStrings> = {
   English: {
-    lessonStarted: t => `Chapter: ${dot(t)} First its words, then we practise them here. Its lesson steps are in the class screen (tap the course name at the top).`,
     quizEmpty: t => `${t} has no words to practise.`,
     coverage: (c, n, p) => `${n[0].toUpperCase()}${n.slice(1)} course${p ? ' (preview)' : ''}: ${c.units} chapter(s), ${c.words} words, ${c.notes} readings.`,
     chatUnavailable: (n, cov, then) => `Open chat in ${n} is not available: Beto has not verified a model for it. ${cov} ${then}`,
@@ -347,7 +330,6 @@ const OTHER: Record<CourseLocale, OtherCourseStrings> = {
     },
   },
   Spanish: {
-    lessonStarted: t => `Capítulo: ${dot(t)} Primero sus palabras, luego las practicamos aquí. Sus pasos de lección están en la pantalla de la clase (toca el nombre del curso arriba).`,
     quizEmpty: t => `${t} no tiene palabras para practicar.`,
     coverage: (c, n, p) => `Curso de ${n}${p ? ' (versión preliminar)' : ''}: ${c.units} capítulo(s), ${c.words} palabras, ${c.notes} lecturas.`,
     chatUnavailable: (n, cov, then) => `El chat libre en ${n} no está disponible: Beto no ha verificado un modelo para ello. ${cov} ${then}`,
@@ -365,7 +347,6 @@ const OTHER: Record<CourseLocale, OtherCourseStrings> = {
     },
   },
   French: {
-    lessonStarted: t => `Chapitre : ${dot(t)} D'abord ses mots, puis on les pratique ici. Ses étapes de leçon sont dans l'écran de la classe (touche le nom du cours en haut).`,
     quizEmpty: t => `${t} n'a pas de mots à pratiquer.`,
     coverage: (c, n, p) => `Cours de ${n}${p ? ' (aperçu)' : ''} : ${c.units} chapitre(s), ${c.words} mots, ${c.notes} lectures.`,
     chatUnavailable: (n, cov, then) => `La conversation libre en ${n} n'est pas disponible : Beto n'a pas vérifié de modèle pour cela. ${cov} ${then}`,
@@ -383,7 +364,6 @@ const OTHER: Record<CourseLocale, OtherCourseStrings> = {
     },
   },
   Italian: {
-    lessonStarted: t => `Capitolo: ${dot(t)} Prima le sue parole, poi le esercitiamo qui. I passi della lezione sono nella schermata della classe (tocca il nome del corso in alto).`,
     quizEmpty: t => `${t} non ha parole da esercitare.`,
     coverage: (c, n, p) => `Corso di ${n}${p ? ' (anteprima)' : ''}: ${c.units} capitolo/i, ${c.words} parole, ${c.notes} letture.`,
     chatUnavailable: (n, cov, then) => `La chat libera in ${n} non è disponibile: Beto non ha verificato un modello per questo. ${cov} ${then}`,
@@ -401,7 +381,6 @@ const OTHER: Record<CourseLocale, OtherCourseStrings> = {
     },
   },
   Portuguese: {
-    lessonStarted: t => `Capítulo: ${dot(t)} Primeiro as palavras, depois praticamos aqui. Os passos da lição estão na tela da turma (toque no nome do curso no topo).`,
     quizEmpty: t => `${t} não tem palavras para praticar.`,
     coverage: (c, n, p) => `Curso de ${n}${p ? ' (prévia)' : ''}: ${c.units} capítulo(s), ${c.words} palavras, ${c.notes} leituras.`,
     chatUnavailable: (n, cov, then) => `O chat livre em ${n} não está disponível: o Beto não verificou um modelo para isso. ${cov} ${then}`,
@@ -497,17 +476,21 @@ export function chapterStrings(language: string | null | undefined): ChapterStri
 /** Beto-led practice (src/practice.ts): the round's own words. Verdict feedback is each course's quiz wording
  * (germanQuizStrings / frenchQuizStrings / otherCourseStrings .says); the shown phrase and gloss are the pack's. */
 export type PracticeStrings = {
-  start: (title: string) => string;
+  /** Beto opens a chapter, as a friend would: its words first, or (already seen) straight to the warm-up */
+  hello: (title: string, wordsFirst: boolean) => string;
+  /** what the round is, before its first gap; `afterWords`: right after the learner saw the chapter's words */
+  start: (afterWords: boolean) => string;
+  /** a hello or an "ok" during the round: not judged, the gap comes again */
+  social: string;
   /** a missed item: it is asked again later in the round */
   back: string;
-  next: string;
   done: (right: number, done: number) => string;
   /** the chapter's first grammar note: its title and a short excerpt */
   note: (title: string, excerpt: string) => string;
   /** then the chapter's word quiz starts by itself */
   quizNext: string;
-  /** after a question mid-round: the open item again */
-  resume: (ask: string) => string;
+  /** after a question mid-round: the open item comes again (in its own message) */
+  resume: string;
   stop: (right: number, done: number) => string;
   /** the learner's letters and the course's, shown above the feedback */
   yours: string;
@@ -516,61 +499,66 @@ export type PracticeStrings = {
 
 const PRACTICE: Record<CourseLocale, PracticeStrings> = {
   English: {
-    start: t => `Let's practise the words of ${dot(t)} Fill in the gap; I check every letter. Ask me anything along the way.`,
+    hello: (t, w) => (w ? `Hi! 👋 Today: ${dot(t)} Have a look at its words first; I'll be right here.` : `Hi! 👋 Back to ${dot(t)} Let's warm up with its words.`),
+    start: a => `${a ? "Nice, you've seen its words! Shall we use them? " : ''}I'll send you a phrase with a gap: you fill it in, and I check every letter. Ask me anything along the way.`,
+    social: '😊 Here you go:',
     back: 'This one comes back later.',
-    next: 'Next:',
     done: (r, d) => `Round over: ${r} of ${d} right.`,
     note: (t, x) => `Now a little grammar from the chapter: ${t}.\n\n${x}\n\nThe whole note is in Chapters (tap the course name at the top).`,
     quizNext: 'Now without gaps: write each word from its meaning.',
-    resume: ask => `Back to the practice: ${ask}`,
+    resume: 'Back to our gap:',
     stop: (r, d) => `Practice stopped: ${r} of ${d} right.`,
     yours: 'You',
     course: 'Course',
   },
   Spanish: {
-    start: t => `Practiquemos las palabras de ${dot(t)} Completa el hueco; reviso cada letra. Pregúntame lo que quieras mientras tanto.`,
+    hello: (t, w) => (w ? `¡Hola! 👋 Hoy toca ${dot(t)} Mira primero sus palabras; aquí te espero.` : `¡Hola! 👋 Volvemos a ${dot(t)} Calentemos con sus palabras.`),
+    start: a => `${a ? '¡Bien, ya viste sus palabras! ¿Las usamos? ' : ''}Te mando una frase con un hueco: tú lo completas y yo reviso cada letra. Pregúntame lo que quieras mientras tanto.`,
+    social: '😊 Ahí va:',
     back: 'Esta vuelve más tarde.',
-    next: 'Siguiente:',
     done: (r, d) => `Ronda terminada: ${r} de ${d} correctas.`,
     note: (t, x) => `Ahora un poco de gramática del capítulo: ${t}.\n\n${x}\n\nLa nota completa está en "Chapters" (toca el nombre del curso arriba).`,
     quizNext: 'Ahora sin huecos: escribe cada palabra a partir de su significado.',
-    resume: ask => `Volvamos a la práctica: ${ask}`,
+    resume: 'Volvamos a nuestro hueco:',
     stop: (r, d) => `Práctica detenida: ${r} de ${d} correctas.`,
     yours: 'Tú',
     course: 'Curso',
   },
   French: {
-    start: t => `Pratiquons les mots de ${dot(t)} Complète le trou ; je vérifie chaque lettre. Pose-moi tes questions quand tu veux.`,
+    hello: (t, w) => (w ? `Salut ! 👋 Aujourd'hui : ${dot(t)} Regarde d'abord ses mots ; je suis là.` : `Salut ! 👋 On reprend ${dot(t)} On s'échauffe avec ses mots.`),
+    start: a => `${a ? 'Super, tu as vu ses mots ! On les utilise ? ' : ''}Je t'envoie une phrase à trou : tu la complètes et je vérifie chaque lettre. Pose-moi tes questions quand tu veux.`,
+    social: '😊 C\'est parti :',
     back: 'Celui-ci reviendra plus tard.',
-    next: 'Suivant :',
     done: (r, d) => `Série terminée : ${r} sur ${d} justes.`,
     note: (t, x) => `Maintenant un peu de grammaire du chapitre : ${t}.\n\n${x}\n\nLa note complète est dans « Chapters » (touche le nom du cours en haut).`,
     quizNext: 'Maintenant sans trous : écris chaque mot à partir de son sens.',
-    resume: ask => `Revenons à l'exercice : ${ask}`,
+    resume: 'Revenons à notre trou :',
     stop: (r, d) => `Exercice arrêté : ${r} sur ${d} justes.`,
     yours: 'Toi',
     course: 'Cours',
   },
   Italian: {
-    start: t => `Esercitiamoci con le parole di ${dot(t)} Completa lo spazio; controllo ogni lettera. Chiedimi pure quello che vuoi.`,
+    hello: (t, w) => (w ? `Ciao! 👋 Oggi tocca a ${dot(t)} Guarda prima le sue parole; ti aspetto qui.` : `Ciao! 👋 Torniamo a ${dot(t)} Scaldiamoci con le sue parole.`),
+    start: a => `${a ? 'Bene, hai visto le sue parole! Le usiamo? ' : ''}Ti mando una frase con uno spazio: tu lo completi e io controllo ogni lettera. Chiedimi pure quello che vuoi.`,
+    social: '😊 Ecco:',
     back: 'Questa torna più tardi.',
-    next: 'Prossima:',
     done: (r, d) => `Giro finito: ${r} su ${d} giuste.`,
     note: (t, x) => `Ora un po' di grammatica del capitolo: ${t}.\n\n${x}\n\nLa nota completa è in "Chapters" (tocca il nome del corso in alto).`,
     quizNext: 'Ora senza spazi: scrivi ogni parola a partire dal suo significato.',
-    resume: ask => `Torniamo all'esercizio: ${ask}`,
+    resume: 'Torniamo al nostro spazio:',
     stop: (r, d) => `Esercizio interrotto: ${r} su ${d} giuste.`,
     yours: 'Tu',
     course: 'Corso',
   },
   Portuguese: {
-    start: t => `Vamos praticar as palavras de ${dot(t)} Preencha a lacuna; eu verifico cada letra. Pergunte o que quiser pelo caminho.`,
+    hello: (t, w) => (w ? `Oi! 👋 Hoje é ${dot(t)} Veja primeiro as palavras; estou aqui.` : `Oi! 👋 De volta a ${dot(t)} Vamos aquecer com as palavras.`),
+    start: a => `${a ? 'Boa, você já viu as palavras! Vamos usá-las? ' : ''}Mando uma frase com uma lacuna: você completa e eu verifico cada letra. Pergunte o que quiser pelo caminho.`,
+    social: '😊 Lá vai:',
     back: 'Esta volta mais tarde.',
-    next: 'Próxima:',
     done: (r, d) => `Rodada terminada: ${r} de ${d} certas.`,
     note: (t, x) => `Agora um pouco de gramática do capítulo: ${t}.\n\n${x}\n\nA nota completa está em "Chapters" (toque no nome do curso no topo).`,
     quizNext: 'Agora sem lacunas: escreva cada palavra a partir do seu significado.',
-    resume: ask => `De volta à prática: ${ask}`,
+    resume: 'De volta à nossa lacuna:',
     stop: (r, d) => `Prática interrompida: ${r} de ${d} certas.`,
     yours: 'Você',
     course: 'Curso',
@@ -613,4 +601,99 @@ const SAY: Record<CourseLocale, SayStrings> = {
 
 export function sayStrings(language: string | null | undefined): SayStrings {
   return SAY[courseLocale(language)];
+}
+
+/** Beto's step-by-step lesson (src/lessonPlan.ts): the plan line, each step's lead, the quick replies. The note
+ * pieces themselves are the course's text, unchanged. */
+export type StepStrings = {
+  /** the chapter's plan in one line: `line` is the steps with ✓ done, ↷ skipped, ▸ now */
+  plan: (title: string, line: string) => string;
+  words: string;
+  gaps: string;
+  grammar: (i: number, n: number) => string;
+  quiz: string;
+  /** the next step is the chapter's words (a button opens them) */
+  wordsNext: string;
+  /** after a note's last piece */
+  noMore: string;
+  /** after a question in the middle of a step */
+  goOn: string;
+  chapterDone: (title: string) => string;
+  /** no chapter left to do in the course */
+  courseDone: string;
+  welcome: (title: string, step: string) => string;
+  other: string;
+  replies: Record<'next' | 'more' | 'skip' | 'words' | 'continue' | 'other', string>;
+};
+
+const STEPS: Record<CourseLocale, StepStrings> = {
+  English: {
+    plan: (t, l) => `Here's our plan for ${t}:\n${l}`,
+    words: 'Words', gaps: 'Gaps', grammar: (i, n) => `Grammar ${i} of ${n}`, quiz: 'Quiz',
+    wordsNext: 'First, its words: have a look and tell me when you know them.',
+    noMore: "That's all the course says about it.",
+    goOn: 'Shall we go on?',
+    chapterDone: t => `That's ${dot(t)} done! 🎉 Tap the course name at the top for the next chapter.`,
+    courseDone: "You've done every chapter of this course! 🎉 Ask me anything, or review your words.",
+    welcome: (t, s) => `Welcome back! 👋 We were on ${t}: ${s}. Shall we continue?`,
+    other: 'Sure! Ask me anything: how to say something, or about the course.',
+    replies: {next: 'Got it ✓', more: 'Tell me more', skip: 'Skip', words: 'Show the words', continue: 'Continue',
+      other: 'Something else'},
+  },
+  Spanish: {
+    plan: (t, l) => `Este es nuestro plan para ${t}:\n${l}`,
+    words: 'Palabras', gaps: 'Huecos', grammar: (i, n) => `Gramática ${i} de ${n}`, quiz: 'Prueba',
+    wordsNext: 'Primero, sus palabras: míralas y dime cuando las sepas.',
+    noMore: 'Eso es todo lo que dice el curso sobre esto.',
+    goOn: '¿Seguimos?',
+    chapterDone: t => `¡${dot(t)} terminado! 🎉 Toca el nombre del curso arriba para el siguiente capítulo.`,
+    courseDone: '¡Has hecho todos los capítulos de este curso! 🎉 Pregúntame lo que quieras o repasa tus palabras.',
+    welcome: (t, s) => `¡Hola de nuevo! 👋 Íbamos por ${t}: ${s}. ¿Seguimos?`,
+    other: '¡Claro! Pregúntame lo que quieras: cómo se dice algo, o sobre el curso.',
+    replies: {next: 'Entendido ✓', more: 'Cuéntame más', skip: 'Saltar', words: 'Ver las palabras', continue: 'Seguir',
+      other: 'Otra cosa'},
+  },
+  French: {
+    plan: (t, l) => `Voici notre plan pour ${t} :\n${l}`,
+    words: 'Mots', gaps: 'Trous', grammar: (i, n) => `Grammaire ${i} sur ${n}`, quiz: 'Quiz',
+    wordsNext: "D'abord, ses mots : regarde-les et dis-moi quand tu les connais.",
+    noMore: "C'est tout ce que le cours en dit.",
+    goOn: 'On continue ?',
+    chapterDone: t => `${dot(t)} C'est fini ! 🎉 Touche le nom du cours en haut pour le chapitre suivant.`,
+    courseDone: "Tu as fait tous les chapitres de ce cours ! 🎉 Pose-moi tes questions, ou révise tes mots.",
+    welcome: (t, s) => `Re-bonjour ! 👋 On en était à ${t} : ${s}. On continue ?`,
+    other: "Bien sûr ! Demande-moi ce que tu veux : comment on dit quelque chose, ou sur le cours.",
+    replies: {next: 'Compris ✓', more: "Dis-m'en plus", skip: 'Passer', words: 'Voir les mots', continue: 'Continuer',
+      other: 'Autre chose'},
+  },
+  Italian: {
+    plan: (t, l) => `Ecco il nostro piano per ${t}:\n${l}`,
+    words: 'Parole', gaps: 'Spazi', grammar: (i, n) => `Grammatica ${i} di ${n}`, quiz: 'Quiz',
+    wordsNext: 'Prima, le sue parole: guardale e dimmi quando le sai.',
+    noMore: 'È tutto quello che dice il corso su questo.',
+    goOn: 'Andiamo avanti?',
+    chapterDone: t => `${dot(t)} Finito! 🎉 Tocca il nome del corso in alto per il prossimo capitolo.`,
+    courseDone: 'Hai fatto tutti i capitoli di questo corso! 🎉 Chiedimi quello che vuoi, o ripassa le tue parole.',
+    welcome: (t, s) => `Bentornato! 👋 Eravamo a ${t}: ${s}. Continuiamo?`,
+    other: 'Certo! Chiedimi quello che vuoi: come si dice qualcosa, o sul corso.',
+    replies: {next: 'Capito ✓', more: 'Dimmi di più', skip: 'Salta', words: 'Vedi le parole', continue: 'Continua',
+      other: "Qualcos'altro"},
+  },
+  Portuguese: {
+    plan: (t, l) => `Este é o nosso plano para ${t}:\n${l}`,
+    words: 'Palavras', gaps: 'Lacunas', grammar: (i, n) => `Gramática ${i} de ${n}`, quiz: 'Teste',
+    wordsNext: 'Primeiro, as palavras: veja e me diga quando souber.',
+    noMore: 'É tudo o que o curso diz sobre isso.',
+    goOn: 'Vamos continuar?',
+    chapterDone: t => `${dot(t)} Concluído! 🎉 Toque no nome do curso no topo para o próximo capítulo.`,
+    courseDone: 'Você fez todos os capítulos deste curso! 🎉 Pergunte o que quiser, ou revise suas palavras.',
+    welcome: (t, s) => `Que bom te ver de novo! 👋 Estávamos em ${t}: ${s}. Vamos continuar?`,
+    other: 'Claro! Pergunte o que quiser: como se diz algo, ou sobre o curso.',
+    replies: {next: 'Entendi ✓', more: 'Conta mais', skip: 'Pular', words: 'Ver as palavras', continue: 'Continuar',
+      other: 'Outra coisa'},
+  },
+};
+
+export function stepStrings(language: string | null | undefined): StepStrings {
+  return STEPS[courseLocale(language)];
 }

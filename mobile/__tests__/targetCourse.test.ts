@@ -40,6 +40,7 @@ import {
 import {
   courseStrings,
   frenchPilotStrings,
+  practiceStrings,
   frenchQuizStrings,
   germanQuizStrings,
   targetName,
@@ -233,8 +234,6 @@ test('French pilot notices: own wording per language, counts as given, course na
     const fp = frenchPilotStrings(name);
     const c = fp.coverage(cov);
     expect(c).toMatch(/\b3\b[^\d]*\b6\b[^\d]*\b0\b[^\d]*\b0\b/u);
-    expect(fp.lessonStarted('Salutations')).toContain('Salutations');
-    expect(fp.lessonStarted('Salutations')).not.toMatch(/\b(Quiz|Lessons|Path)\b/u); // buttons now in the class screen
     expect(fp.practise).not.toMatch(/\b(Quiz|Lessons|Path)\b/u);
     expect(fp.chatUnavailable('COV', 'THEN')).toMatch(/COV THEN$/u);
     expect(fp.quizEmpty('Vide')).toContain('Vide');
@@ -244,24 +243,27 @@ test('French pilot notices: own wording per language, counts as given, course na
     expect(targetSwitched('fr', name)).toContain(FRENCH_WORD[name]);
   }
   expect(seen.size).toBe(LANGS.length);
-  expect(targetSwitched('de', 'English')).toBe('Course language: German.');
+  // Beto's hello, not a "Course language: German." legend (the chat header already names the course, 2026-12-17)
+  expect(targetSwitched('de', 'English')).toBe(
+    "Hi! 👋 I'm Beto. Ask me how to say something in German, or tap the course name at the top to pick a chapter.");
+  for (const name of LANGS) {
+    expect(targetSwitched('de', name)).not.toMatch(/Course language|Idioma del curso|Langue du cours|Lingua del corso|Idioma do curso/u);
+  }
 });
 
 // --- through tutor.ts with the French pack ----------------------------------------------------------------------
 
-test('lesson and switch notices: German unchanged by default, French says what the pack holds', () => {
+test('lesson and switch notices: Beto says hello (the same in every course), French adds what the pack holds', () => {
   const u = frUnit('fi-01');
-  expect(lessonStarted(u, 'English')).toEqual(lessonStarted(u, 'English', 'de'));
-  expect(lessonStarted(u, 'English').content).toBe(courseStrings('English').lessonStarted('Salutations'));
   for (const name of LANGS) {
-    const m = lessonStarted(u, name, 'fr');
+    const m = lessonStarted(u, name); // Beto's hello: the same words in every course
     expect(m.code).toBe(true);
-    expect(m.content).toBe(frenchPilotStrings(name).lessonStarted('Salutations'));
+    expect(m.content).toBe(practiceStrings(name).hello('Salutations', true));
     const sw = targetSwitchedSays(fr, 'fr', name);
     expect(sw.code).toBe(true);
     expect(sw.content).toBe(`${targetSwitched('fr', name)} ${frenchPilotStrings(name).coverage(packCoverage(fr))}`);
   }
-  expect(targetSwitchedSays(de, 'de', 'English').content).toBe('Course language: German.');
+  expect(targetSwitchedSays(de, 'de', 'English').content).toBe(targetSwitched('de', 'English'));
 });
 
 test('French quiz: asked in French wording, graded by the French rules, accents not scored right', async () => {

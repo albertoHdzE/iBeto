@@ -14,6 +14,7 @@ import {
   practiceRound, type Cloze,
 } from '../src/practice';
 import {practiceStart, quizStop, turn, type Quiz} from '../src/tutor';
+import {practiceStrings} from '../src/courseStrings';
 import type {ChatMessage} from '../src/llm';
 import {aux4Db, nodeDb} from '../test-utils/packDb';
 
@@ -143,6 +144,26 @@ test('practiceIntent: answers, skips, and questions that pause the round', () =>
   expect(practiceIntent(q, 'kommst?', checkCloze(q, 'kommst?', 'de').verdict)).toBe('answer'); // the item asks itself
 });
 
+test('practiceIntent: a hello or an "ok" back to Beto is not judged; the right or a near answer still is', () => {
+  const c = C(['Guten Morgen!']);
+  const it = (cz: ReturnType<typeof C>, t: string) => {
+    const r = checkCloze(cz, t, 'de');
+    return practiceIntent(cz, t, r.verdict, r.letters !== null);
+  };
+  const social = ['Hallo', 'hallo!', 'Hi Beto 👋', 'hey', 'ok', 'OK!', "ok, let's go", 'yes', 'sure', '👍', '😊',
+    'Hola Beto', 'sí, vamos', 'dale', 'Bonjour !', "d'accord", 'ciao', 'va bene', 'oi', 'bora', 'ja', 'los geht\'s',
+    'こんにちは', 'はい'];
+  expect(social.map(t => it(c, t))).toEqual(social.map(() => 'social'));
+  // words that only start like a hello, or a hello with more: not social
+  expect(['Halloo', 'Okapi', 'Hallo Welt', 'Morgen ok'].map(t => it(c, t))).toEqual(['answer', 'answer', 'answer', 'answer']);
+  expect(it(c, 'Hi, how do I say thanks?')).toBe('other');
+  // the item's own answer is an answer, even when it is a hello: right, or near (letters shown)
+  const hallo = C(['Hallo!']);
+  expect([it(hallo, 'Hallo'), it(hallo, 'Halo'), it(hallo, 'hallo!')]).toEqual(['answer', 'answer', 'answer']);
+  const yes = C(['Ja']); // (in 'Ja, gern.' the gap is 'gern': there 'ja' is just a yes)
+  expect(it(yes, 'ja')).toBe('answer');
+});
+
 test('noteOpening: the first note of a chapter, short and credited', () => {
   for (const [db, unit] of [[de, 'dib-01'], [fr, 'fi-c01'], [ja, 'jpn-01']] as const) {
     const n = noteOpening(db, unit)!;
@@ -162,9 +183,11 @@ async function say(db: Db, unit: Unit, quiz: Quiz | null, messages: ChatMessage[
 test.each(PACKS)('%s: a round answered right ends with the score, the first note and the word quiz', async (_l, db) => {
   const unit = units(db)[0];
   const start = practiceStart(db, unit, 'English')!;
-  expect(start.message.content).toContain(start.quiz.practice!.asked.shown);
+  // what the round is, then the first gap in its own message
+  expect(start.messages.map(m => m.content)).toEqual([practiceStrings('English').start(false),
+    `${start.quiz.practice!.asked.shown}\n“${start.quiz.practice!.asked.gloss}”`]);
   let quiz: Quiz | null = start.quiz;
-  let messages: ChatMessage[] = [start.message];
+  let messages: ChatMessage[] = start.messages;
   let n = 0;
   while (quiz?.practice && n < 30) {
     const r = await say(db, unit, quiz, messages, quiz.practice.asked.blank);
@@ -173,7 +196,7 @@ test.each(PACKS)('%s: a round answered right ends with the score, the first note
     n++;
   }
   expect(n).toBe(starterWords(db, unit.id).length);
-  const tail = messages.slice(-3).map(m => m.content).join('\n');
+  const tail = messages.slice(-4).map(m => m.content).join('\n');
   expect(tail).toContain(`Round over: ${n} of ${n} right.`);
   expect(tail).toContain('Now without gaps');
   const note = noteOpening(db, unit.id)!;
@@ -190,10 +213,11 @@ test('a wrong answer: letters on the message, the item comes back later; Stop sa
   const start = practiceStart(de, unit, 'English')!;
   const first = start.quiz.practice!.asked;
   const wrong = first.blank.slice(0, -1) + (first.blank.endsWith('x') ? 'y' : 'x');
-  const r = await say(de, unit, start.quiz, [start.message], wrong);
+  const r = await say(de, unit, start.quiz, start.messages, wrong);
   expect(r.route).toBe('practice:wrong');
-  const reply = r.messages[r.messages.length - 1];
+  const reply = r.messages[r.messages.length - 2]; // the verdict; then the next gap in its own message
   expect(reply.letters).toBeDefined();
+  expect(r.messages[r.messages.length - 1].content).toBe(`${r.quiz!.practice!.asked.shown}\n“${r.quiz!.practice!.asked.gloss}”`);
   expect(reply.content).toContain('This one comes back later.');
   expect(r.quiz!.practice!.queue[r.quiz!.practice!.queue.length - 1].key).toBe(first.key);
   expect([r.quiz!.right, r.quiz!.done]).toEqual([0, 1]);
@@ -203,19 +227,34 @@ test('a wrong answer: letters on the message, the item comes back later; Stop sa
 test('a question mid-round: answered from the course, then the open item again; the round is unchanged', async () => {
   const unit = unitOf(de, 'dib-01');
   const start = practiceStart(de, unit, 'English')!;
-  const r = await say(de, unit, start.quiz, [start.message], "hey Beto, how do I say 'where are you from?'");
+  const r = await say(de, unit, start.quiz, start.messages, "hey Beto, how do I say 'where are you from?'");
   expect(r.route).toBe('say:near');
   const texts = r.messages.map(m => m.content);
-  expect(texts[texts.length - 2]).toContain('Woher kommst du?');
-  expect(texts[texts.length - 2]).toContain('Woher kommen Sie?');
-  expect(texts[texts.length - 1]).toBe(`Back to the practice: ${start.quiz.practice!.asked.shown}\n“${start.quiz.practice!.asked.gloss}”`);
+  expect(texts[texts.length - 3]).toContain('Woher kommst du?');
+  expect(texts[texts.length - 3]).toContain('Woher kommen Sie?');
+  expect(texts.slice(-2)).toEqual(['Back to our gap:', `${start.quiz.practice!.asked.shown}\n“${start.quiz.practice!.asked.gloss}”`]);
   expect(r.quiz).toBe(start.quiz);
+});
+
+test('a hello mid-round: Beto answers in kind and asks the same gap again; nothing is scored', async () => {
+  const unit = unitOf(de, 'dib-01');
+  const start = practiceStart(de, unit, 'English', {}, true)!;
+  expect(start.messages[0].content).toBe(practiceStrings('English').start(true));
+  const asked = start.quiz.practice!.asked;
+  if (asked.full.toLowerCase().startsWith('hallo')) {
+    throw new Error('test needs a first item that is not Hallo');
+  }
+  const r = await say(de, unit, start.quiz, start.messages, 'Hallo!');
+  expect(r.route).toBe('practice:social');
+  expect(r.quiz).toBe(start.quiz);
+  expect(r.messages.slice(-2).map(m => m.content)).toEqual(['😊 Here you go:', `${asked.shown}\n“${asked.gloss}”`]);
+  expect(r.messages.slice(-3).every(m => m.code && !m.letters)).toBe(true);
 });
 
 test('a question mid-round with no model and nothing in the course: the notice, then the item again', async () => {
   const unit = unitOf(de, 'dib-01');
   const start = practiceStart(de, unit, 'English')!;
-  const r = await say(de, unit, start.quiz, [start.message], 'Why is German so hard? Tell me a story.');
+  const r = await say(de, unit, start.quiz, start.messages, 'Why is German so hard? Tell me a story.');
   expect(r.route).toBe('no-model');
-  expect(r.messages[r.messages.length - 1].content).toMatch(/^Back to the practice: /u);
+  expect(r.messages[r.messages.length - 2].content).toBe('Back to our gap:');
 });
