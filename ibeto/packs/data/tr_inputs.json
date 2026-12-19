@@ -1,0 +1,335 @@
+{
+ "source": "Trayectos Vol. 1 (COERLL / Texas A&M), CC BY-SA 4.0",
+ "files": {
+  "Trayectos_Vol1-2023.pdf": {
+   "url": "https://trayectosoer.org/wp-content/uploads/Trayectos_Vol1-2023.pdf",
+   "sha256": "d5c3466d55faf6774059637a171153f9c674af16f158ea7f0981454ef6b21edf",
+   "bytes": 8296361
+  },
+  "audio/Trayectos_Mod0_Audio0.1.1-1.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.1.1-1.mp3",
+   "sha256": "b48a3ee617f5b9d0eaec476d4f48b6978e61137a02112528d077c7860d537103",
+   "bytes": 305277
+  },
+  "audio/Trayectos_Mod0_Audio0.1.2.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.1.2.mp3",
+   "sha256": "9fbd60e93bda2120ec11886670790bf66c6c3401e8ab560d42f1074e0b804857",
+   "bytes": 264840
+  },
+  "audio/Trayectos_Mod0_Audio0.1.3-1.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.1.3-1.mp3",
+   "sha256": "c435c232134465a7c69ea683cda36ce3cf10af836eaca0aed352399dfca07583",
+   "bytes": 173974
+  },
+  "audio/Trayectos_Mod0_Audio0.2.1-1.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.2.1-1.mp3",
+   "sha256": "583ff2169f8fc87f1f2d5157e9023fbaed517e4d871097345e24d7c0bd2b91c5",
+   "bytes": 320451
+  },
+  "audio/Trayectos_Mod0_Audio0.2.2-1.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.2.2-1.mp3",
+   "sha256": "89262a53e45e830aba434b98fdf22ee9c2ad74b52fabc8f0e7c2dd46f529868b",
+   "bytes": 146307
+  },
+  "audio/Trayectos_Mod0_Audio0.2.3-1.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.2.3-1.mp3",
+   "sha256": "901602e691dae559c6480dab7340c333302f9bdbe3efc0a1c7b83b4d9414fe22",
+   "bytes": 504929
+  },
+  "audio/Trayectos_Mod0_Audio0.2.4-1.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.2.4-1.mp3",
+   "sha256": "6138ba930f22da919156d563ac0dcfc6fa7454ee3c3081c0e828cf3fd8083d16",
+   "bytes": 218786
+  },
+  "audio/Trayectos_Mod0_Audio0.2.5-1.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.2.5-1.mp3",
+   "sha256": "c1f7ccc040243c207013e887361ad061a2faaeaa1918a257d0d04acba26de2ac",
+   "bytes": 275720
+  },
+  "audio/Trayectos_Mod0_Audio0.3.1-1.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.3.1-1.mp3",
+   "sha256": "3edbfe19ed9bc5efae361f08bc135bdb6c3d05e6ef44eb5370a289181e19fe70",
+   "bytes": 952008
+  },
+  "audio/Trayectos_Mod0_Audio0.5-1.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.5-1.mp3",
+   "sha256": "edc3e0384498ca2bda3b6bc1d267fe51657e3c786f9843418a3677ca4578ceba",
+   "bytes": 571137
+  },
+  "audio/Trayectos_Mod0_Audio0.5.1-1.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.5.1-1.mp3",
+   "sha256": "399b3cd3f4555c1c7af836e296cc68630bff8c0e525f8c723e4affb5f534aafc",
+   "bytes": 572016
+  },
+  "audio/Trayectos_Mod0_Audio0.6.1-1.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.6.1-1.mp3",
+   "sha256": "bfef144a6a8150e9398742114feab832ea9424257bdfccadc2664029121fd842",
+   "bytes": 602817
+  },
+  "audio/Trayectos_Mod0_Audio0.6.2-1.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.6.2-1.mp3",
+   "sha256": "8147e7dd9925ed68fa08b5f749a9a2e3e09989db48f66585e1b99f236115d1af",
+   "bytes": 428865
+  },
+  "audio/Trayectos_Mod0_Audio0.6.3-1.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.6.3-1.mp3",
+   "sha256": "15455f686d6bed6738573a852aa51d7c5a155b82d646f25c55909ff4726c5e9d",
+   "bytes": 430320
+  },
+  "audio/Trayectos_Mod0_Audio0.6.4-1.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.6.4-1.mp3",
+   "sha256": "2d59cd9f43f44ce27978210ff4b07c9ef5de431058ad25098b1efbe2c90b390f",
+   "bytes": 405696
+  },
+  "audio/Trayectos_Mod0_LetraA.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraA.mp3",
+   "sha256": "3f5e7b1e698af838d6edb3a4637f40647465fea583a3ea06b71a9fa0ce6afce2",
+   "bytes": 82876
+  },
+  "audio/Trayectos_Mod0_LetraB.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraB.mp3",
+   "sha256": "f1cd92663609dc4b7e5e5f153b23f2223904e0046850a7b92905bd82ab15236f",
+   "bytes": 79076
+  },
+  "audio/Trayectos_Mod0_LetraC.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraC.mp3",
+   "sha256": "a0c0ef3ee1f8c6fa9e990c21b16b802e546c6b90761bd39c032c4a7060242283",
+   "bytes": 68294
+  },
+  "audio/Trayectos_Mod0_LetraD.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraD.mp3",
+   "sha256": "5725e72eca979bd2024112572fa7ffe271199031304e31a7b871370a2da9e363",
+   "bytes": 73767
+  },
+  "audio/Trayectos_Mod0_LetraE.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraE.mp3",
+   "sha256": "ec5682f3d9ce036a8153b2803246af74f6adb9d3e1bc195ee734dd081229c7c8",
+   "bytes": 196161
+  },
+  "audio/Trayectos_Mod0_LetraF.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraF.mp3",
+   "sha256": "ebce03829e2a972ef3d1e2c2f8691dbfe950d580154ae2d523f955b8dff91f90",
+   "bytes": 81911
+  },
+  "audio/Trayectos_Mod0_LetraG.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraG.mp3",
+   "sha256": "72ed731b7b2fd3c5a18a1f8ff93a781b15cb9940c902f014cc5fbe10d65ac9e8",
+   "bytes": 88104
+  },
+  "audio/Trayectos_Mod0_LetraH.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraH.mp3",
+   "sha256": "5e347352a8edf89bb37eea3efe464b3b51fc9f01b01d1a9fc5dd0ed5cbbd425a",
+   "bytes": 43491
+  },
+  "audio/Trayectos_Mod0_LetraI.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraI.mp3",
+   "sha256": "c117d7e3b0a2865dac149f1943d07608dc23040d1d42bf283c2043b1078f6dd9",
+   "bytes": 171969
+  },
+  "audio/Trayectos_Mod0_LetraJ.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraJ.mp3",
+   "sha256": "ce99e6f3ac0fe994bab9d1ee871636b63316ccf5dff1b961effb8a48cf8d3c13",
+   "bytes": 53847
+  },
+  "audio/Trayectos_Mod0_LetraK.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraK.mp3",
+   "sha256": "3a5bb391644c94cfa27954a96e79ca1a3e0c552a5df3e0716d6bdb358e7cec56",
+   "bytes": 150657
+  },
+  "audio/Trayectos_Mod0_LetraL.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraL.mp3",
+   "sha256": "5a546fe4f5a370c8fe2ccabe474fcbf9401bd4666661b1a1ea492975f1dc8c5f",
+   "bytes": 44005
+  },
+  "audio/Trayectos_Mod0_LetraM.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraM.mp3",
+   "sha256": "c365dfeed7d129679271d67ebd8aff4670de3205dec0df76b3ef84c6fca7af84",
+   "bytes": 81627
+  },
+  "audio/Trayectos_Mod0_LetraN.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraN.mp3",
+   "sha256": "88f33a985cd90bd86978009bc261ef8ede18b972f91b8d436ebd0933c5cb3951",
+   "bytes": 157569
+  },
+  "audio/Trayectos_Mod0_LetraO.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraO.mp3",
+   "sha256": "533439c181d0f12e4cb213e7a0f9e3ce9f63ef3b12bfa75419d456def3314945",
+   "bytes": 54748
+  },
+  "audio/Trayectos_Mod0_LetraP.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraP.mp3",
+   "sha256": "61c7b9c19546827e636fb70fcd63dd5fcc5712659a03ca61ffa24103353a6044",
+   "bytes": 67858
+  },
+  "audio/Trayectos_Mod0_LetraQ.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraQ.mp3",
+   "sha256": "1d482f8c75544fc11f1aacba913675698e10d0e30c2718ef5bbfe89419623ca6",
+   "bytes": 124737
+  },
+  "audio/Trayectos_Mod0_LetraR.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraR.mp3",
+   "sha256": "09876a6469a3742197350f4c935b25120b73c34ca99b73691756974b8258f236",
+   "bytes": 47376
+  },
+  "audio/Trayectos_Mod0_LetraS.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraS.mp3",
+   "sha256": "baa328555a9e3d447fadf8707f012ab5f9908f2559f8464ad0a82438bcb7ed09",
+   "bytes": 140865
+  },
+  "audio/Trayectos_Mod0_LetraT.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraT.mp3",
+   "sha256": "696af97c2b12fbedf5720843ccc34ecda1252dd193c47ec557267e11f909baf1",
+   "bytes": 48289
+  },
+  "audio/Trayectos_Mod0_LetraU.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraU.mp3",
+   "sha256": "f1a72504aa36154c78d6c845c61859b54dc2571f2464342305b88a5f1c58b209",
+   "bytes": 147777
+  },
+  "audio/Trayectos_Mod0_LetraV.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraV.mp3",
+   "sha256": "6c49481b2cbac944e3c5c75dedee2ffed8ccd51530ca17b2b8a7dbd764247468",
+   "bytes": 46935
+  },
+  "audio/Trayectos_Mod0_LetraW.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraW.mp3",
+   "sha256": "054c3847bf52684c28d0d90a67a89f089ba3c10d43e3755b5440ae8492a99d0f",
+   "bytes": 175425
+  },
+  "audio/Trayectos_Mod0_LetraX.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraX.mp3",
+   "sha256": "c5aee74028624c1e59c2f04d18c4f94a48aed1b56d0586b4216f0ae351b54122",
+   "bytes": 154689
+  },
+  "audio/Trayectos_Mod0_LetraY.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraY.mp3",
+   "sha256": "061057fa53224c1a39c247ef16a705a20c8b7731428bda9442d4a2d7f94901d4",
+   "bytes": 138561
+  },
+  "audio/Trayectos_Mod0_LetraZ.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraZ.mp3",
+   "sha256": "d5b67a2c4e0590180e0424ee5f1030cc924e04e4fc7117b2fefb9faacbae1fdd",
+   "bytes": 61226
+  },
+  "audio/Trayectos_Mod0_Letrañ.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Letran%CC%83.mp3",
+   "sha256": "a325cf6c83978dd8cee4b19d9545d75a6de3977fc9e76f7e799415c4668fe10d",
+   "bytes": 31932
+  },
+  "h5p/content/38/audios/sample-5cf46525ef4fa.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/h5p/content/38/audios/sample-5cf46525ef4fa.mp3",
+   "sha256": "4516b145704653f9f8a446dd303833d25a75bb35d1819b119ea91047a57c1692",
+   "bytes": 51613
+  },
+  "h5p/content/38/audios/sample-5cf4654480580.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/h5p/content/38/audios/sample-5cf4654480580.mp3",
+   "sha256": "057a8bc27c03af17f4c4c5b5a3fd825017f7f0fce1b02104c2d30dd13237a09a",
+   "bytes": 67833
+  },
+  "h5p/content/38/audios/sample-5cf46560241fd.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/h5p/content/38/audios/sample-5cf46560241fd.mp3",
+   "sha256": "61a60c2356b4a904cddbfa698c062f3632d7cb9a47300732dde8e0022aefb7e2",
+   "bytes": 75891
+  },
+  "h5p/content/38/audios/sample-5cf4657f706ba.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/h5p/content/38/audios/sample-5cf4657f706ba.mp3",
+   "sha256": "2b54aaca62bfd3f10cfb5e1a573868b9858b40a0bd07d5fa2d866b9733b570df",
+   "bytes": 84395
+  },
+  "h5p/content/38/audios/sample-5cf46599967c8.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/h5p/content/38/audios/sample-5cf46599967c8.mp3",
+   "sha256": "1c0263f8f638ace47af2f901a9bed6bf555d5a6b13854c7a1620005ea496926f",
+   "bytes": 88514
+  },
+  "h5p/content/38/audios/sample-5cf465b1a46eb.mp3": {
+   "url": "https://trayectos.coerll.utexas.edu/wp-content/uploads/h5p/content/38/audios/sample-5cf465b1a46eb.mp3",
+   "sha256": "ef48cc5f45027da1c15e289ddc59737dcb3f90ada473375d6c6bc3e93c2437ae",
+   "bytes": 98032
+  },
+  "home.html": {
+   "url": "https://trayectosoer.org/",
+   "sha256": "5ead5f334cdac4ccd5745ffb128b4773c8c35fd7b376d89477e14a8ceccda341",
+   "bytes": 48382
+  },
+  "practica/1552.html": {
+   "url": "https://trayectos.coerll.utexas.edu/?p=1552",
+   "sha256": "3a31b357423d2473d7e9331fd188d81eb16b96bf30a26f37e3fa1433ed01a03d",
+   "bytes": 95865
+  },
+  "practica/1565.html": {
+   "url": "https://trayectos.coerll.utexas.edu/?p=1565",
+   "sha256": "3f28619045d4b6e47aaa18550f72a73a4c7b364b908b617436cf0ade3eb6287c",
+   "bytes": 90179
+  },
+  "practica/1637.html": {
+   "url": "https://trayectos.coerll.utexas.edu/?p=1637",
+   "sha256": "5d5a5ef4325e41e1c84bc9d6ff315ea8e2251ec8ba7d5d1533890f256c200d26",
+   "bytes": 82047
+  },
+  "practica/1641.html": {
+   "url": "https://trayectos.coerll.utexas.edu/?p=1641",
+   "sha256": "b395c3daa613f3b3d9169fb11b5509cd65c7a604958119c50040c2e49615d02b",
+   "bytes": 75713
+  },
+  "practica/1646.html": {
+   "url": "https://trayectos.coerll.utexas.edu/?p=1646",
+   "sha256": "d156de6b38e7e3cf814c8c6ffdf4847d3f49a2d32c40b44247a7137b471d1ec2",
+   "bytes": 100442
+  },
+  "practica/1648.html": {
+   "url": "https://trayectos.coerll.utexas.edu/?p=1648",
+   "sha256": "ff4519b1125fb3f194297fa7e6c2f6653888eeb3bc6b5b6a1c082eb5651ba801",
+   "bytes": 69159
+  },
+  "practica/1650.html": {
+   "url": "https://trayectos.coerll.utexas.edu/?p=1650",
+   "sha256": "fe48e16bb20caa50ae4d13d4be16300e9d71f59dd08295b5ae313d599440a110",
+   "bytes": 82877
+  },
+  "v1/mod0/el-alfabeto-espanol.html": {
+   "url": "https://trayectosoer.org/v1/mod0/el-alfabeto-espanol/",
+   "sha256": "36f3e9e90d930c124cced882d961112e958a0ba9a61a1e640b3f3a6ed5952e84",
+   "bytes": 69063
+  },
+  "v1/mod0/gramatica-estructura-1.html": {
+   "url": "https://trayectosoer.org/v1/mod0/gramatica-estructura-1/",
+   "sha256": "f45c1debfc5b4f722853ca89cd9a0a6347791234ee8bd20423c210f117f31ee5",
+   "bytes": 58052
+  },
+  "v1/mod0/gramatica-estructura-2.html": {
+   "url": "https://trayectosoer.org/v1/mod0/gramatica-estructura-2/",
+   "sha256": "56119fd0fd6fa98d02e7990d869189dc114c2f1080c4c51e4691add989bcc499",
+   "bytes": 59984
+  },
+  "v1/mod0/hablemos-mas.html": {
+   "url": "https://trayectosoer.org/v1/mod0/hablemos-mas/",
+   "sha256": "41a76b4ce3e09bf5d3f18480a7ba0b259ff110e82ea7eecff4af3e7c1eca212e",
+   "bytes": 56333
+  },
+  "v1/mod0/introduccion-comunicativa.html": {
+   "url": "https://trayectosoer.org/v1/mod0/introduccion-comunicativa/",
+   "sha256": "10e60951578d4872bffb6dbbc656c6269878c5b0e13bc3350c7faf84d768996d",
+   "bytes": 55349
+  },
+  "v1/mod0/las-expresiones-de-la-clase.html": {
+   "url": "https://trayectosoer.org/v1/mod0/las-expresiones-de-la-clase/",
+   "sha256": "d2a11fa1bbdb9acf6698a514d239896ad2896a3bac75425467abae1c66f8839d",
+   "bytes": 52585
+  },
+  "v1/mod0/mas-comunicacion.html": {
+   "url": "https://trayectosoer.org/v1/mod0/mas-comunicacion/",
+   "sha256": "c5c117798d561bef7f9dc009a83c2df20b93ad7baa12ac952e9e1882d99b1425",
+   "bytes": 56467
+  },
+  "v1/mod0/para-terminar-a-escuchar.html": {
+   "url": "https://trayectosoer.org/v1/mod0/para-terminar-a-escuchar/",
+   "sha256": "94c5ec8e03f864abf2f99f46f59922c7855fcceb39c407fd2507707ea9fb2422",
+   "bytes": 48074
+  },
+  "v1/mod0/y-despues-uso-forma-y-cultura.html": {
+   "url": "https://trayectosoer.org/v1/mod0/y-despues-uso-forma-y-cultura/",
+   "sha256": "a64f26ffffeb84439b9fbf693c5465dcaaf314bfc8d2e8a759119e7ec4e69b81",
+   "bytes": 49477
+  }
+ }
+}

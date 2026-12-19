@@ -16,6 +16,11 @@ OWNERS = {
     # a quote matched on a PDF page with line-end hyphens dropped (was francais_interactif.in_textbook only)
     '.replace("-", "") in page[1]': "ibeto/packs/lesson_path.py",
     "staged.replace(out)": "ibeto/packs/build.py",
+    # H5P sets (Testez-vous!, Práctica individual) and their keyed blanks (was francais_interactif only)
+    'page.index("H5PIntegration")': "ibeto/packs/h5p.py",
+    're.finditer(r"\\*([^*]+)\\*"': "ibeto/packs/h5p.py",
+    # an HTML fragment's visible text (was francais_interactif only)
+    "def clean(fragment": "ibeto/packs/lesson_path.py",
 }
 
 

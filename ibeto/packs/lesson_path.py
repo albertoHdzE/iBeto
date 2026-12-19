@@ -7,6 +7,7 @@ source (pages, quotes, recordings).
 
 from __future__ import annotations
 
+import html
 import json
 import re
 import sqlite3
@@ -14,6 +15,24 @@ import subprocess
 from pathlib import Path
 
 from ibeto.packs.inputs import sha256
+
+
+def read_html(path: Path) -> str:
+    """The page's text in its declared charset (Tex pages are ISO-8859-1, the FI site UTF-8)."""
+    raw = path.read_bytes()
+    m = re.search(rb'charset=["\']?([-\w]+)', raw[:3000])
+    enc = m.group(1).decode().lower() if m else "utf-8"
+    return raw.decode("cp1252" if enc in ("iso-8859-1", "latin-1") else enc, errors="strict")
+
+
+_BLOCK = re.compile(r"<(?:br|/?p|/?div|/?td|/?th|/?tr|/?li|/?ul|/?table|/?h\d|/?center)\b[^>]*>", re.IGNORECASE)
+
+
+def clean(fragment: str) -> str:
+    """Visible text of an HTML fragment, whitespace collapsed. Block tags separate words; inline tags (a stressed
+    syllable in <span>, a bold form) do not: "cathé<span>DRALE</span>" stays one word."""
+    fragment = _BLOCK.sub(" ", fragment)
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", "", fragment)).split())
 
 
 def squash(s: str) -> str:

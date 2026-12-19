@@ -86,3 +86,37 @@ A conocernos (dialogues), Saludamos (vocabulary), subject pronouns + *ser* (gram
 *hay* + numbers 0-30, question words, the alphabet (with its letter recordings), classroom expressions, ¡A escuchar!.
 Start by fetching the module 0 online pages and Práctica individual pages, listing their MP3s and H5P content types,
 then write the inputs list and the pin step. Modules 1-3 follow as batches 2-4.
+
+## Batch 1 progress (2026-12-19, second session)
+
+Done: `ibeto/packs/trayectos.py` (inputs, licence guard, section parser, PDF check, Práctica individual parser,
+`survey` / `batch` commands), `ibeto/packs/data/tr_inputs.json` (66 pins: Vol. 1 PDF sha256 d5c3466d…, home page,
+9 module 0 section pages, 42 MP3s = 15 dialogue/vocabulary + 27 alphabet letters, 7 Práctica pages, 6 Dictation
+recordings). H5P parsing moved to its own owner `ibeto/packs/h5p.py` (French `testez_vous` output identical on
+chapters 1-13, 713 items); `clean`/`read_html` moved to `lesson_path.py`. Raw inputs: `~/ibeto-data/raw/tr`
+(fetch needs `SSL_CERT_FILE=$(.venv/bin/python -m certifi)` with the uv Python).
+
+Findings:
+- 13 online sections in module 0 (next-arrow crawl); 9 used, 4 in `SKIPPED` (culture, Lectura, Conversemos,
+  Antes de partir). PDF page = printed + 28. Section pages: printed 2-4, 4-8, 9-13, 13-14, 14-18, 18-23, 23-26,
+  30-32, 32-33 (`MODULES[0]`).
+- Short links (`SHORT_LINKS`, `links` re-checks): Audio01-06 → section pages; PracticaIndividual01-07 →
+  `?p=1552,1565,1637,1641,1646,1648,1650` (pages served at that URL, HTTP 200, no further redirect).
+- H5P in module 0: 21 sets. Shown: DragQuestion, Blanks ×5, DragText ×2, QuestionSet (TrueFalse ×2, MultiChoice
+  ×1), Dictation ×1 (PD recordings, Paloma Serrano, CC PDM). Not shown: InteractiveVideo ×3, MemoryGame ×1
+  (image cards), DragQuestion cid-39 (zones are pictures) and cid-28 (any adjective fits: no key). cid-12 has two
+  image draggables but its zones are names: check in curation. All sets have H5P licence "U" → page footer CC BY-SA 4.0.
+- Survey (`python -m ibeto.packs.trayectos survey`): passages not on the section's PDF pages: 3/34, 7/96, 12/101,
+  9/24, 8/95, 16/87, 7/169, 4/54, 1/12. Most are web-only (navigation "Click on the following button…", "Now it's
+  time to…", activity headings, links). To look at: gramática 1 *vos* rows and the "One important difference…"
+  paragraph, the "Los números 0-30" caption, Actividad 0-12 blanks (no key: pair work).
+- SGIC: 2 paragraphs on gramática 1 link to it and are dropped (`dropped`).
+
+Next (batch 1, continued):
+1. Curated `ibeto/packs/data/tr_course/mod0.json`: per section, what to keep (recordings → conversation or
+   vocabulary, notes by heading, web-only lines to drop, accepted PDF differences), English instructions per
+   Práctica set, ¡A escuchar! as a self-check listening task (4 speakers, questions without a key).
+2. `Course(LessonPath)` in trayectos.py on the French pattern (`unit`/`step`/`activity`/`note`/`recording`),
+   vocabulary via `row_items` / `accepted_forms` (Spanish `Encantado/a`, `(Muy) Bien` forms), ids `tr-0-NN`,
+   audio `es/tr-0-NN-*.m4a`, `SOURCES` rows (book CC BY-SA 4.0 p. iii; site + Práctica CC BY-SA 4.0 footer).
+3. Wire into `build.py` (`--tr`), golden fixture, checks (no SGIC URL in notes, MP3 durations > 0).

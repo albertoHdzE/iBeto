@@ -39,9 +39,9 @@ import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
 
-from ibeto.packs import inputs
+from ibeto.packs import h5p, inputs
 from ibeto.packs.inputs import sha256
-from ibeto.packs.lesson_path import LessonPath, quote_on, squashed
+from ibeto.packs.lesson_path import LessonPath, clean, quote_on, read_html, squashed
 from ibeto.packs.lesson_path import pdf_page as textbook_page
 from ibeto.packs.lesson_path import squash as _squash
 
@@ -92,24 +92,6 @@ SOURCES = {
 
 def unit_id(chapter: int) -> str:
     return f"fi-c{chapter:02}"
-
-
-def read_html(path: Path) -> str:
-    """The page's text in its declared charset (Tex pages are ISO-8859-1, the FI site UTF-8)."""
-    raw = path.read_bytes()
-    m = re.search(rb'charset=["\']?([-\w]+)', raw[:3000])
-    enc = m.group(1).decode().lower() if m else "utf-8"
-    return raw.decode("cp1252" if enc in ("iso-8859-1", "latin-1") else enc, errors="strict")
-
-
-_BLOCK = re.compile(r"<(?:br|/?p|/?div|/?td|/?th|/?tr|/?li|/?ul|/?table|/?h\d|/?center)\b[^>]*>", re.IGNORECASE)
-
-
-def clean(fragment: str) -> str:
-    """Visible text of an HTML fragment, whitespace collapsed. Block tags separate words; inline tags (a stressed
-    syllable in <span>, a bold form) do not: "cathé<span>DRALE</span>" stays one word."""
-    fragment = _BLOCK.sub(" ", fragment)
-    return " ".join(html.unescape(re.sub(r"<[^>]+>", "", fragment)).split())
 
 
 # --- inputs ------------------------------------------------------------------------------------------------
@@ -598,78 +580,21 @@ def answer_key(raw: Path, chapter: int) -> list[list[str]]:
     return [cells.get(k, [v]) for k, (kind, v) in enumerate(ev) if kind in ("ROW", "TEXT")]
 
 
-def _expand(answer: str) -> list[str]:
-    """One H5P blank's accepted answers. '/' separates alternatives (H5P syntax), but the publisher also wrote
-    word choices inside one sentence ("Les hommes sont plus/aussi/moins intelligents que les femmes."): when a
-    piece is not a complete alternative (only the outer pieces carry the rest of the sentence) it is expanded
-    into full sentences. "un(e) bon(ne)" and "allé(e)" accept the form with and without the bracketed letters."""
-    answer = " ".join(answer.split())
-    if ":" in answer and not re.search(r"\d:\d", answer):  # "answer:tip" (H5P tip)
-        answer = answer.split(":", 1)[0].strip()
-    if " / " in answer:
-        forms = [f.strip() for f in answer.split(" / ")]
-    elif "/" in answer and len(answer.split()) > 2 and len(answer.split("/")) > 2:
-        # head + first choice / middle choices / last choice + tail: the choices have the middle's length
-        pieces = [p.strip() for p in answer.split("/")]
-        k = len(pieces[1].split())
-        head, first = pieces[0].rsplit(" ", 1)
-        last_words = pieces[-1].split()
-        choices = [first, *pieces[1:-1], " ".join(last_words[:k])]
-        tail = " ".join(last_words[k:])
-        forms = [" ".join(f"{head} {c} {tail}".split()) for c in choices]
-    else:
-        forms = [f.strip() for f in answer.split("/")]
-    out = []
-    for f in forms:
-        for g in ([f, re.sub(r"\((\w{1,3})\)", r"\1", f), re.sub(r"\(\w{1,3}\)", "", f)] if re.search(r"\(\w{1,3}\)", f)
-                  else [f]):
-            g = " ".join(g.split())
-            if g and g not in out:
-                out.append(g)
-    return out
-
-
 def testez_vous(raw: Path, chapter: int) -> list[dict]:
     """The chapter's "Testez-vous!" self-tests: one per grammar point, with the publisher's keys. Each
     paragraph is one item; a paragraph with several blanks gives one item per blank (the others shown as …)."""
     p = raw / f"tv/{chapter:02}.html"
     if not p.exists():
         return []
-    t = read_html(p)
-    d, _ = json.JSONDecoder().raw_decode(t[t.index("{", t.index("H5PIntegration")):])
     out = []
-    for cid, v in d["contents"].items():
-        j = json.loads(v["jsonContent"])
-        md = v.get("metadata") or {}
-        items = []
-        for q in j["questions"]:
-            for para in re.split(r"</p>\s*<p>|<br\s*/?>|\n", q):
-                blanks = list(re.finditer(r"\*([^*]+)\*", para))
-                for k, b in enumerate(blanks):
-                    shown = "".join(
-                        ("____" if i == k else "…") if isinstance(seg, re.Match) else seg
-                        for i, seg in _segments(para, blanks))
-                    filled = "".join(  # the other blanks with their keys: the item alone, for the chapter quiz
-                        ("____" if i == k else html.unescape(_expand(seg.group(1))[0])) if isinstance(seg, re.Match)
-                        else seg for i, seg in _segments(para, blanks))
-                    key = html.unescape(clean(b.group(1)))
-                    items.append({"prompt": clean(shown), "answers": _expand(key), "key": key, "alone": clean(filled)})
+    for c in h5p.contents(read_html(p)):
+        j, md = c["params"], c["metadata"]
+        items = [it for q in j["questions"] for it in h5p.blank_items(q)]
         lic = md.get("license"), md.get("licenseVersion")
-        out.append({"id": cid, "title": clean(v["title"]), "instructions": clean(j.get("text", "")),
+        out.append({"id": c["id"], "title": c["title"], "instructions": clean(j.get("text", "")),
                      "license": f"{lic[0]} {lic[1]}" if lic[0] == "CC BY" and lic[1] else "CC BY 3.0 (page footer)",
                      "items": items})
     return out
-
-
-def _segments(para: str, blanks: list) -> list:
-    """The paragraph as text pieces and blank matches, in order, with a running blank index."""
-    out, pos = [], 0
-    for i, b in enumerate(blanks):
-        out.append((None, para[pos:b.start()]))
-        out.append((i, b))
-        pos = b.end()
-    out.append((None, para[pos:]))
-    return [(i if i is not None else -1, seg) for i, seg in out]
 
 
 def listening(raw: Path, chapter: int) -> list[tuple[str, str]]:

@@ -1,6 +1,7 @@
 import pytest
 
-from ibeto.packs.francais_interactif import _expand, accepted_forms, clean
+from ibeto.packs.francais_interactif import accepted_forms, clean
+from ibeto.packs.h5p import expand as _expand
 
 
 @pytest.mark.parametrize("answer, forms", [
