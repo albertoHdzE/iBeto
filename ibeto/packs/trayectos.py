@@ -22,7 +22,7 @@ are culture readings, pair work without a key, or the module's self-check list a
     python -m ibeto.packs.trayectos pin --raw ~/ibeto-data/raw/tr      # (re)write the pins
     python -m ibeto.packs.trayectos links                               # re-resolve the bit.ly links
     python -m ibeto.packs.trayectos survey --raw ~/ibeto-data/raw/tr   # per-section counts and PDF check
-    python -m ibeto.packs.trayectos batch 0 --raw ~/ibeto-data/raw/tr --out FILE.json   # module 0 as parsed
+    python -m ibeto.packs.trayectos batch N --raw ~/ibeto-data/raw/tr --out FILE.json   # module N as parsed
 
 The course (Course, Section) is written from the curated files data/tr_course/modN.json, iBeto's adaptation:
     python -m ibeto.packs.build es --tr ~/ibeto-data/raw/tr --audio DIR --out es.pack.sqlite
@@ -441,11 +441,31 @@ def stem(name: str) -> str:
     return s.lower()
 
 
+RECORDING_KINDS = {"dialogue", "vocabulary", "numbers", "letter", "self_check", "skip"}
+
+
+def table_rows(rows: list[list[str]], pairs: list[list[int]] | None, where: str) -> list[tuple[str, str]]:
+    """A recording's own table as (target, gloss) rows: one-cell rows (the table's subheadings) dropped, then each
+    curated column pair read top to bottom, the pairs in order (a four-column list is two lists side by side);
+    columns no pair names (example sentences) are not used, so a table wider than two columns must name its pairs.
+    A pair left empty in a row is skipped."""
+    body = [r for r in rows if len(r) > 1]
+    widths = {len(r) for r in body}
+    if pairs is None and widths == {2}:
+        pairs = [[0, 1]]
+    if pairs is None or len(widths) != 1 or max(i for p in pairs for i in p) >= min(widths):
+        raise ValueError(f"{where}: table rows of {sorted(widths)} cells do not fit the column pairs {pairs}")
+    return [(r[a], r[b]) for a, b in pairs for r in body if r[a] or r[b]]
+
+
 def recording_kind(name: str, globs: dict[str, str], where: str) -> str:
-    """What a recording is (dialogue, vocabulary, numbers, letter, self_check): exactly one curated glob names it."""
+    """What a recording is (dialogue, vocabulary, numbers, letter, self_check, or skip: not imported, e.g. a recording
+    whose words are only in a photo): exactly one curated glob names it."""
     hits = [k for g, k in globs.items() if fnmatch.fnmatchcase(name, g)]
     if len(hits) != 1:
         raise ValueError(f"{where}: recording {name} matches {len(hits)} curated kinds")
+    if hits[0] not in RECORDING_KINDS:
+        raise ValueError(f"{where}: recording {name}: unknown kind {hits[0]!r}")
     return hits[0]
 
 
@@ -585,7 +605,7 @@ class Section:
             self.dialogue(k, r)
         if dialogues:
             self.c.note(f"{self.unit}-dialogues", self.unit, f"Conversaciones: {self.spec['title']}", self.url, "tr-site",
-                        [(" ".join(r["caption"]).split(".")[0],
+                        [(r["caption"][0].split(".")[0],
                           "\n".join([*map(self.checked, r["caption"]),
                                      *(f"{sp}: {self.checked(t)}" for sp, t in r["lines"])])) for r in dialogues])
         self.vocabulary([r for r, k in zip(recs, kinds) if k == "vocabulary"])
@@ -603,9 +623,10 @@ class Section:
 
     def dialogue(self, k: int, r: dict) -> None:
         caption = " ".join(self.checked(c) for c in r["caption"])
+        title = self.checked(r["caption"][0]).split(".")[0]
         items = [{"prompt": f"{sp}: {self.checked(t)}", "reference": f"{sp}: {self.checked(t)}",
                   "cues": "Read the line aloud, then compare with the speaker in the recording."} for sp, t in r["lines"]]
-        self.c.activity(f"{self.unit}-d{k}", self.unit, "listening", caption.split(".")[0],
+        self.c.activity(f"{self.unit}-d{k}", self.unit, "listening", title,
                         f"{caption} Listen to the conversation (the recording above), then read each line aloud and "
                         "compare with the recording.", "self", items, self.url, audio=self.rec(r["audio"]))
 
@@ -620,19 +641,33 @@ class Section:
             for v in self.spec["vocabulary"]:
                 if v["audio"] not in names:
                     raise ValueError(f"{self.where}: {v['audio']} is not a vocabulary recording of the page")
-                rows = [(cells[i][0], cells[i][1]) for i in kept(texts, [v["rows"]], self.where)]
-                lists.append((v["audio"], v["topic"], v["gloss_topic"], rows, v.get("book_rows")))
+                if "rows" in v:  # a range of the page's table rows
+                    rows = [(cells[i][0], cells[i][1]) for i in kept(texts, [v["rows"]], self.where)]
+                else:  # the recording's own table
+                    (r,) = [r for r in recs if r["audio"] == v["audio"]]
+                    rows = table_rows(r["rows"], v.get("columns"), self.where)
+                lists.append((v["audio"], v["topic"], v["gloss_topic"], rows, v.get("book_rows"), v.get("glosses")))
             if len(lists) != len(recs):
                 raise ValueError(f"{self.where}: {len(recs)} vocabulary recordings, {len(lists)} curated lists")
         else:
             for r in recs:
                 topic, gloss_topic = heading_topic(r["heading"])
-                lists.append((r["audio"], topic, gloss_topic, [tuple(row) for row in r["rows"]], None))
+                lists.append((r["audio"], topic, gloss_topic, table_rows(r["rows"], None, self.where), None, None))
         fixes = self.spec.get("vocabulary_items", {})
         used = set()
         ord_ = self.c.con.execute("SELECT count(*) FROM unit_vocab WHERE unit_id = ?", (self.unit,)).fetchone()[0]
-        for k, (audio, topic, gloss_topic, rows, book) in enumerate(lists, 1):
-            rows = [(self.checked(t), self.checked(g), "tr-site") for t, g in rows]
+        for k, (audio, topic, gloss_topic, rows, book, glosses) in enumerate(lists, 1):
+            if glosses:  # English by iBeto: cells the page leaves empty (to fill in) or misprints
+                if missing := [t for t, g in rows if not g and t not in glosses["rows"]]:
+                    raise ValueError(f"{self.where}: list “{topic}”: no gloss for {missing}")
+                if stale := set(glosses["rows"]) - {t for t, _ in rows}:
+                    raise ValueError(f"{self.where}: list “{topic}”: curated glosses for no row: {sorted(stale)}")
+                self.c.adaptations.append(("tr-site", (f"mod{self.m} list “{topic}”: {len(glosses['rows'])} English "
+                                                       f"gloss{'es' * (len(glosses['rows']) > 1)} by iBeto ({glosses['why']})")))
+            elif missing := [t for t, g in rows if not g]:
+                raise ValueError(f"{self.where}: list “{topic}”: no gloss for {missing}")
+            gl = (glosses or {}).get("rows", {})
+            rows = [(self.checked(t), gl[t] if t in gl else self.checked(g), "tr-site") for t, g in rows]
             if book:
                 pages = pdf_pages(self.c.raw, book["pages"][0], book["pages"][-1], self.c.pages)
                 for t, g in book["rows"]:
@@ -750,6 +785,11 @@ class Section:
 
     def set_items(self, pid: int, t: dict, spec: dict) -> tuple[list[dict], str, str | None]:
         lib = t["library"]
+        if isinstance(spec.get("prompts"), list):  # the publisher's cue is a picture: iBeto's words instead
+            if len(spec["prompts"]) != len(t["items"]):
+                raise ValueError(f"{self.where} {t['id']}: {len(spec['prompts'])} prompts for {len(t['items'])} items")
+            self.c.adaptations.append(("tr-practica", f"“{t['title']}”: {spec['prompts_why']}"))
+            t = t | {"items": [it | {"prompt": p} for p, it in zip(spec["prompts"], t["items"])]}
         if "rebuild" in spec:  # a word-order board: the answer shown, the question typed
             bank = {w.lower() for it in t["items"] for w in _words(it["prompt"])}
             labels = re.sub(r"\W", "", t["instructions"].lower())
@@ -766,7 +806,7 @@ class Section:
                 lic = it["sample_licence"]
                 if lic.get("license") != "PD":
                     raise ValueError(f"{self.where} {t['id']}: recording {k} is not public domain: {lic}")
-                self.c.pd_recordings.add(f"{lic.get('author', '?')}, {lic.get('version') or 'PD'}")
+                self.c.pd_recordings.add(f"{lic.get('author', 'author not stated')}, {lic.get('version') or 'PD'}")
                 rel = f"h5p/content/{t['id'].removeprefix('cid-')}/{it['sample']}"
                 a = self.c.audio(self.m, self.unit, rel, f"p{t['id'].removeprefix('cid-')}-{k}")
                 items.append({"prompt": f"Word {k}", "answers": it["answers"], "audio": a})
@@ -800,12 +840,13 @@ def credits(con: sqlite3.Connection, course: Course) -> dict[str, str]:
             f"{done('tr-book')}. Licence: {BYSA4}")
     practica_ = (f"{len(course.sets['shown'])} sets with the publisher's keys and English instructions by iBeto; not shown "
                  f"(pictures, videos, no key): {', '.join(course.sets['skipped'])}. {done('tr-practica')}."
-                 + (f" The spelled-word recordings are public domain ({'; '.join(sorted(course.pd_recordings))}, "
+                 + (f" The Dictation sets' recordings are public domain ({'; '.join(sorted(course.pd_recordings))}, "
                     "H5P metadata)." if course.pd_recordings else "") + f" Licence: {BYSA4}")
     return {"tr-site": site, "tr-book": book, "tr-practica": practica_}
 
 
-def add_spanish_course(con: sqlite3.Connection, raw: Path, audio_dir: Path, modules: tuple[int, ...] = (0,)) -> dict:
+def add_spanish_course(con: sqlite3.Connection, raw: Path, audio_dir: Path,
+                       modules: tuple[int, ...] = tuple(MODULES)) -> dict:
     """The imported modules into `con`; recordings encoded into `audio_dir`. Inputs are verified against the pins
     first. Returns counts and the list of problems."""
     verify(raw)

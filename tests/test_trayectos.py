@@ -85,7 +85,7 @@ def test_blank_items_one_item_per_blank():
 # --- the course (curated module files -> lesson path) ----------------------------------------------------------
 
 RAW = Path("~/ibeto-data/raw/tr").expanduser()
-GOLDEN = Path(__file__).with_name("fixtures") / "tr_mod0_golden.json"
+GOLDEN = Path(__file__).with_name("fixtures") / "tr_golden.json"
 KINDS = {"vocabulary", "grammar", "pronunciation", "listening", "culture", "reading", "communication", "quiz"}
 
 
@@ -104,10 +104,11 @@ def test_kept_ranges_follow_each_other_and_fail_loudly():
         kept(texts, [["One important"], ["Number"]], "t")  # not after the previous range
 
 
-def test_curated_module_0_names_every_section_and_set():
-    cur = curated(0)
-    assert cur["about"] and cur["module"] == 0
-    assert list(cur["sections"]) == [s[0] for s in MODULES[0][1]]
+@pytest.mark.parametrize("m", sorted(MODULES))
+def test_curated_modules_name_every_section_and_set(m):
+    cur = curated(m)
+    assert cur["about"] and cur["module"] == m
+    assert list(cur["sections"]) == [s[0] for s in MODULES[m][1]]
     shown = [s for s in cur["sections"].values() if "skip" not in s]
     assert [s["n"] for s in shown] == list(range(1, len(shown) + 1))
     for s in shown:
@@ -144,9 +145,9 @@ def built(tmp_path_factory):
 
 
 @needs_raw
-def test_module_0_golden(built):
+def test_golden(built):
     counts, d = built
-    assert counts["problems"] == [] and counts["units"] == 8
+    assert counts["problems"] == [] and counts["units"] == 14  # module 0: 8, module 1: 6
     got = dump(d / "es.pack.sqlite")
     if os.environ.get("IBETO_REGEN_GOLDEN"):
         GOLDEN.parent.mkdir(exist_ok=True)
@@ -158,14 +159,14 @@ def test_module_0_golden(built):
     assert {r[0] for r in got["source"]} == set(trayectos.SOURCES) and all("N" + "C" not in r[3] for r in got["source"])
 
 
-def _plant(monkeypatch, edit):
-    cur = curated(0)
+def _plant(monkeypatch, module, edit):
+    cur = curated(module)
     edit(cur["sections"])
-    monkeypatch.setattr(trayectos, "curated", lambda m: cur)
+    monkeypatch.setattr(trayectos, "curated", lambda m, real=curated: cur if m == module else real(m))
 
 
 @needs_raw
-@pytest.mark.parametrize("edit, message", [
+@pytest.mark.parametrize("module, edit, message", [(0, *c) for c in [
     (lambda s: s["hablemos-mas"]["errata"].append(["Nunca dicho", "x", "planted"]), "match nothing"),
     (lambda s: s["gramatica-estructura-1"]["pdf_differs"].pop(0), "not on PDF"),
     (lambda s: s["hablemos-mas"]["notes"][0]["sections"][0]["keep"].append(["No such paragraph"]), "no paragraph range"),
@@ -173,9 +174,17 @@ def _plant(monkeypatch, edit):
     (lambda s: s["hablemos-mas"]["vocabulary_items"].pop("Encantado/a."), "curated entry"),
     (lambda s: s["gramatica-estructura-2"]["practica"]["cid-35"]["rebuild"][0]["answers"].__setitem__(0, "¿Qué son tus amigos?"),
      "not among the set's words"),
-])
-def test_planted_curation_defects_fail_the_build(tmp_path, monkeypatch, edit, message):
+]] + [(1, *c) for c in [
+    (lambda s: s["hablemos-mas"]["vocabulary"][3]["glosses"]["rows"].pop("el mapa"), "no gloss for"),
+    (lambda s: s["hablemos-mas"]["vocabulary"][3]["glosses"]["rows"].__setitem__("el mapamundi", "x"), "glosses for no row"),
+    (lambda s: s["hablemos-de-gramatica-estructura-2"]["vocabulary"][1].pop("columns"), "do not fit the column pairs"),
+    (lambda s: s["mas-comunicacion-cuando-la-hora-y-los-dias-de-la-semana"]["practica"]["cid-61"]["prompts"].pop(),
+     "prompts for"),
+    (lambda s: s["hablemos-mas"]["recordings"].__setitem__("Trayectos_Mod1_Audio1.2.[12].mp3", "photo"), "unknown kind"),
+    (lambda s: s["hablemos-de-cultura"]["pdf_differs"].pop(1), "not on PDF"),
+]])
+def test_planted_curation_defects_fail_the_build(tmp_path, monkeypatch, module, edit, message):
     from ibeto.packs.build import build_spanish
-    _plant(monkeypatch, edit)
+    _plant(monkeypatch, module, edit)
     with pytest.raises(ValueError, match=message):
         build_spanish(RAW, tmp_path / "es.pack.sqlite", tmp_path / "audio", "2026-12-19")

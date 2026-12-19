@@ -144,3 +144,32 @@ Next (batch 1, continued):
 Open before Spanish reaches the phone: `mobile/src/pack.ts` `quizChecker` has no `es` (it falls to the German
 checker); Spanish needs the French-style checker with ¿ ¡ ignored. No `packs.json` entry or bundling yet, no unit quiz.
 Next: batch 2 (Módulo 1): pin its section and Práctica pages (`MODULES[1]`, `SHORT_LINKS`), survey, `mod1.json`.
+
+## Batch 2 done (2026-12-19, fourth session)
+
+- Módulo 1 *Somos estudiantes universitarios* (printed p. 38-90): 13 online sections (next-arrow crawl). `MODULES[1]`
+  has 9 (printed p. 39-40, 40-46, 46-53, 53-55, 55-58, 58-66, 66-73, 79-81, 81-83); 4 in `SKIPPED` (Trayectos
+  hispanos: Educadores, ¡Conversemos!, Proyecto digital, Antes de partir).
+- Short links: the book numbers them per module, `Audio1-1Trayectos`…`Audio1-4Trayectos` and
+  `PracticaIndividual1-1`…`1-8` (not Audio07+/PracticaIndividual08+). All 12 resolve in one 301 hop: audio → the
+  section pages, Práctica → `?p=1819, 1821, 1883, 1826, 1828, 1885, 1887, 1992`; `links` checks 25 short links.
+- Pins: 104 (66 + 38: 9 section pages, 8 Práctica pages, 13 MP3s, 8 Dictation recordings).
+- `mod1.json`: 6 units `tr-1-01…06` (Compañeras de cuarto; Las clases en la universidad; Gender, number, and
+  articles; México: San Miguel de Allende; Present tense of -ar verbs; La hora y los días de la semana). Not shown:
+  Y después (YouTube video), Cartelera (third-party short film), Lectura (the text is only an image, also in the
+  PDF). Práctica: 16 sets shown, 3 not (picture items, picture zones, interactive video), 3 more in skipped sections.
+- New curation fields (`Section`, failing loudly, planted in tests): vocabulary lists read from the recording's own
+  table (`columns`: a 4-column verb list is two lists side by side; a table wider than 2 columns must name its pairs);
+  `glosses` (English by iBeto: 41 cognates the page leaves blank, dibujar “to dance” → “to draw”); recording kind
+  `skip` (two recordings whose words are only in a photo); `prompts` for any set whose cue is a picture (calendar dates
+  of August 2017 in words; “estudiante (a woman)”). Errata: “blacboard”, “la ciencias políticas”, “ellos/ellos”
+  (the PDF p. 59 prints ellos/ellas). 14 PDF differences with reasons (dash/arrow typography, a table column order
+  in the PDF text layer, page numbers or photo credits inside a paragraph, the San Miguel text revised online).
+- Textbook Actividad 1-10 (p. 63, Carolina's blog, 14 verbs) with a key by iBeto.
+- Build: `build.py es` now builds every module in `MODULES` (`add_spanish_course` default). Modules 0+1: 14 units,
+  205 vocabulary rows, 60 activities, 560 items, 15 notes, 67 recordings; module 1 alone: 6 units, 121 rows, 28
+  activities, 294 items, 8 notes, 19 recordings. Golden renamed `tests/fixtures/tr_golden.json`; its module 0
+  records are identical to the batch 1 golden (only the three credit texts change). 12 planted defects (6 per module).
+
+Still open before Spanish reaches the phone (unchanged): `quizChecker` has no `es`, no `packs.json` entry, no unit quiz.
+Next: batch 3 (Módulo 2), same steps.

@@ -1,0 +1,749 @@
+{
+ "about": "iBeto's adaptation of Trayectos Vol. 1, Módulo 1 (Somos estudiantes universitarios), CC BY-SA 4.0. Same format as mod0.json: per online section its unit number, what each recording is (skip: the words are only in a photo), the vocabulary lists (rows from the recording's own table: column pairs, English glosses by iBeto where the page leaves the cell empty or misprints it), the note paragraphs kept, the passages accepted although the PDF prints them differently, publisher misprints corrected, the textbook exercises with a key written by iBeto, and per Práctica individual set English instructions (prompts: iBeto's words where the publisher's cue is a picture) or the reason it is not shown. Read by ibeto/packs/trayectos.py (Course); every entry must match the pinned pages or the build fails.",
+ "module": 1,
+ "sections": {
+  "introduccion-comunicativa": {
+   "n": 1,
+   "title": "Compañeras de cuarto",
+   "pdf_differs": [
+    {
+     "text": "Carolina es una estudiante de México.",
+     "why": "the PDF p. 39 adds the page reference “(pg. 40)” after Hablemos más"
+    }
+   ],
+   "recordings": {
+    "Trayectos_Mod1_Audio1.1.mp3": "dialogue"
+   },
+   "practica": {
+    "cid-44": {
+     "title": "El primer día",
+     "kind": "listening",
+     "instructions": "Listen to (or read) the conversation between Bailey and Carolina again, then answer Verdadero (true) or Falso (false) for each statement."
+    },
+    "cid-45": {
+     "skip": "the things to choose are pictures"
+    },
+    "cid-46": {
+     "title": "¿Qué clases toman?",
+     "kind": "listening",
+     "instructions": "Bailey and Carolina take different courses. Who takes this one: Carolina or Bailey? (For the course they both take, either name counts.)"
+    }
+   }
+  },
+  "hablemos-mas": {
+   "n": 2,
+   "title": "Las clases en la universidad",
+   "recordings": {
+    "Trayectos_Mod1_Audio1.2.[12].mp3": "skip",
+    "Trayectos_Mod1_Audio1.2.[3-6].mp3": "vocabulary"
+   },
+   "errata": [
+    [
+     "blacboard",
+     "blackboard",
+     "“blacboard” in the English of el borrador"
+    ],
+    [
+     "la ciencias políticas",
+     "las ciencias políticas",
+     "“la ciencias políticas” (singular article, plural noun)"
+    ]
+   ],
+   "vocabulary": [
+    {
+     "audio": "Trayectos_Mod1_Audio1.2.3.mp3",
+     "topic": "Los objetos de la clase",
+     "gloss_topic": "things in the classroom"
+    },
+    {
+     "audio": "Trayectos_Mod1_Audio1.2.4.mp3",
+     "topic": "Las personas en la universidad",
+     "gloss_topic": "people at the university"
+    },
+    {
+     "audio": "Trayectos_Mod1_Audio1.2.5.mp3",
+     "topic": "Los lugares en la universidad",
+     "gloss_topic": "places at the university"
+    },
+    {
+     "audio": "Trayectos_Mod1_Audio1.2.6.mp3",
+     "topic": "Los cognados",
+     "gloss_topic": "cognates: classroom, places, languages, majors",
+     "glosses": {
+      "why": "the page leaves the English column empty for the learner to fill in",
+      "rows": {
+       "la calculadora": "the calculator",
+       "el marcador": "the marker",
+       "el examen": "the exam",
+       "la lección": "the lesson",
+       "la actividad": "the activity",
+       "el ejercicio": "the exercise",
+       "el diccionario": "the dictionary",
+       "el calendario": "the calendar",
+       "el mapa": "the map",
+       "la cafetería": "the cafeteria",
+       "el centro estudiantil": "the student center",
+       "el estadio": "the stadium",
+       "el gimnasio": "the gym",
+       "el laboratorio": "the laboratory",
+       "la oficina": "the office",
+       "el chino": "Chinese",
+       "el francés": "French",
+       "el inglés": "English",
+       "el griego": "Greek",
+       "el italiano": "Italian",
+       "el portugués": "Portuguese",
+       "el ruso": "Russian",
+       "la antropología": "anthropology",
+       "la arquitectura": "architecture",
+       "el arte": "art",
+       "la biología": "biology",
+       "las ciencias biomédicas": "biomedical sciences",
+       "la ciencias políticas": "political science",
+       "la comunicación": "communication",
+       "la estadística": "statistics",
+       "la educación bilingüe": "bilingual education",
+       "la geografía": "geography",
+       "la historia": "history",
+       "la ingeniería": "engineering",
+       "la lingüística": "linguistics",
+       "la literatura": "literature",
+       "las relaciones internacionales": "international relations",
+       "la música": "music",
+       "la sicología": "psychology",
+       "la sociología": "sociology",
+       "el teatro": "theater"
+      }
+     }
+    }
+   ],
+   "vocabulary_items": {
+    "la pizarra/el pizarrón": [
+     {
+      "prompt": "the blackboard",
+      "answers": [
+       "la pizarra",
+       "el pizarrón"
+      ]
+     }
+    ],
+    "el lápiz /los lápices": [
+     {
+      "prompt": "the pencil",
+      "answers": [
+       "el lápiz"
+      ]
+     },
+     {
+      "prompt": "pencils",
+      "answers": [
+       "los lápices"
+      ]
+     }
+    ],
+    "el salón de clase/ el aula": [
+     {
+      "prompt": "the classroom",
+      "answers": [
+       "el salón de clase",
+       "el aula"
+      ]
+     }
+    ]
+   },
+   "notes": [
+    {
+     "title": "Las clases",
+     "sections": [
+      {
+       "heading": "Classes and majors",
+       "keep": [
+        [
+         "Words for classes or majors"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-42": {
+     "skip": "the drop zones are pictures"
+    },
+    "cid-47": {
+     "title": "¿Quiénes son?",
+     "kind": "vocabulary",
+     "instructions": "Read each definition and type the Spanish word for the person, with el or la."
+    },
+    "cid-48": {
+     "title": "Materias",
+     "kind": "vocabulary",
+     "instructions": "Which field does each class belong to? Pick one. Cognates help with the names."
+    }
+   }
+  },
+  "gramatica-estructura-1": {
+   "n": 3,
+   "title": "Gender, number, and articles",
+   "pdf_differs": [
+    {
+     "text": "In Módulo introductorio, we saw that we use nouns",
+     "why": "the PDF p. 46 prints the dash after género as “--”"
+    },
+    {
+     "text": "el niño the boy el escritorio the desk",
+     "why": "printed on PDF p. 47; the PDF text layer reads this table cell's words in another order"
+    },
+    {
+     "text": "un niño a (one) boy un escritorio a (one) desk",
+     "why": "printed on PDF p. 47; the PDF text layer reads this table cell's words in another order"
+    },
+    {
+     "text": "el/la paciente (the patient), el/la dentista",
+     "why": "the PDF p. 48 puts the period before “(the journalist/reporter)”"
+    },
+    {
+     "text": "If we need an article to refer to them",
+     "why": "the PDF p. 48 prints the arrows “–>” as “-->”"
+    },
+    {
+     "text": "We need to use the plural form of the noun",
+     "why": "the PDF p. 48 prints the arrows “–>” as “-->”"
+    }
+   ],
+   "notes": [
+    {
+     "title": "Gender and number of nouns; definite and indefinite articles",
+     "sections": [
+      {
+       "heading": "Nouns and articles",
+       "keep": [
+        [
+         "In Módulo introductorio, we saw that we use nouns",
+         "Indefinite Articles"
+        ]
+       ]
+      },
+      {
+       "heading": "Nouns whose gender is harder to tell",
+       "keep": [
+        [
+         "Unfortunately, with some endings",
+         "el/la paciente"
+        ]
+       ]
+      },
+      {
+       "heading": "The plural",
+       "keep": [
+        [
+         "¿Y el plural?",
+         "We need to use the plural form of the noun"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-52": {
+     "title": "Masculino y femenino",
+     "kind": "grammar",
+     "instructions": "True or false? Answer Verdadero or Falso about the gender of Spanish nouns (the note above explains it; the publisher's set goes with a video that iBeto does not use)."
+    },
+    "cid-53": {
+     "title": "Artículos definidos",
+     "kind": "grammar",
+     "instructions": "Type the definite article for each word: el, la, los or las. Watch for the special endings in the note."
+    },
+    "cid-54": {
+     "title": "Identificación",
+     "kind": "grammar",
+     "instructions": "Pick the indefinite article for each word: un, una, unos or unas.",
+     "prompts": [
+      "estudiante (a woman)",
+      "computadora",
+      "calendario",
+      "libros",
+      "mapas",
+      "ciudad"
+     ],
+     "prompts_why": "the student is a woman in the publisher's picture; iBeto says so in words"
+    },
+    "cid-62": {
+     "title": "¿Qué hay?",
+     "kind": "listening",
+     "instructions": "Listen to each recording and type what you hear: hay with the object and its article (Hay un reloj)."
+    }
+   }
+  },
+  "uso-forma-y-cultura": {
+   "skip": "built on a YouTube video, with questions only the video answers (not imported)"
+  },
+  "hablemos-de-cultura": {
+   "n": 4,
+   "title": "México: San Miguel de Allende",
+   "pdf_differs": [
+    {
+     "text": "San Miguel de Allende es una ciudad pequeña",
+     "why": "the PDF p. 56 prints a photo credit inside this paragraph"
+    },
+    {
+     "text": "San Miguel de Allende es también (also) famoso",
+     "why": "the online text is a revision of PDF p. 56 (“es además famoso”, “Hay también iglesias católicas de arquitectura barroca”); same facts, the online wording is kept (the Práctica sets follow it)"
+    }
+   ],
+   "notes": [
+    {
+     "title": "A leer: San Miguel de Allende",
+     "sections": [
+      {
+       "heading": "Reading with cognates",
+       "keep": [
+        [
+         "Remember los cognados?"
+        ]
+       ]
+      },
+      {
+       "heading": "San Miguel de Allende",
+       "keep": [
+        [
+         "San Miguel de Allende es una ciudad pequeña",
+         "San Miguel de Allende y la región de Guanajuato"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-55": {
+     "title": "San Miguel de Allende",
+     "kind": "reading",
+     "instructions": "Read the text about San Miguel de Allende (the note above), then answer Verdadero (true) or Falso (false) for each statement."
+    },
+    "cid-56": {
+     "title": "Curiosidades",
+     "kind": "reading",
+     "instructions": "Read the text about San Miguel de Allende again and type the missing word or words."
+    },
+    "cid-57": {
+     "skip": "interactive video"
+    }
+   }
+  },
+  "hablemos-de-gramatica-estructura-2": {
+   "n": 5,
+   "title": "Present tense of -ar verbs",
+   "pdf_differs": [
+    {
+     "text": "Carolina, the new student we met in this module",
+     "why": "runs across PDF p. 58-59, with the page number and the audio link between"
+    },
+    {
+     "text": "To conjugate, drop the –ar from the infinitive.",
+     "why": "the PDF p. 59 adds “on page 9” to the reference to Módulo introductorio"
+    },
+    {
+     "text": "you (informal) help; mostly Argentina & Uruguay",
+     "why": "the PDF p. 59 prints “(mostly Argentina and Uruguay)”"
+    },
+    {
+     "text": "usted, él, ella",
+     "why": "the PDF p. 59 abbreviates usted as “Ud.”"
+    },
+    {
+     "text": "ustedes, ellos/ellos",
+     "why": "the PDF p. 59 prints “Uds., ellos/ellas” (the online cell's “ellos/ellos” is corrected, see errata)"
+    }
+   ],
+   "recordings": {
+    "Trayectos_Mod1_Audio1.2.7.mp3": "dialogue",
+    "Trayectos_Mod1_Audio1.3.*": "vocabulary"
+   },
+   "errata": [
+    [
+     "ellos/ellos",
+     "ellos/ellas",
+     "“ellos/ellos” in the table of ayudar (the PDF p. 59 prints ellos/ellas)"
+    ]
+   ],
+   "vocabulary": [
+    {
+     "audio": "Trayectos_Mod1_Audio1.3.1.mp3",
+     "topic": "Verbos en -ar",
+     "gloss_topic": "-ar verbs",
+     "columns": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "glosses": {
+      "why": "the page gives “to dance” for dibujar (to draw)",
+      "rows": {
+       "dibujar": "to draw"
+      }
+     }
+    },
+    {
+     "audio": "Trayectos_Mod1_Audio1.3.2.mp3",
+     "topic": "Frases útiles",
+     "gloss_topic": "useful phrases for university activities",
+     "columns": [
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "vocabulary_items": {
+    "descansar por unos minutos/por una hora": [
+     {
+      "prompt": "to rest for a couple of minutes",
+      "answers": [
+       "descansar por unos minutos"
+      ]
+     },
+     {
+      "prompt": "to rest for an hour",
+      "answers": [
+       "descansar por una hora"
+      ]
+     }
+    ],
+    "llegar a la clase/a la universidad": [
+     {
+      "prompt": "to arrive at class",
+      "answers": [
+       "llegar a la clase"
+      ]
+     },
+     {
+      "prompt": "to arrive at the university",
+      "answers": [
+       "llegar a la universidad"
+      ]
+     }
+    ],
+    "mandar un correo electrónico/un texto": [
+     {
+      "prompt": "to send an email",
+      "answers": [
+       "mandar un correo electrónico"
+      ]
+     },
+     {
+      "prompt": "to send a text message",
+      "answers": [
+       "mandar un texto"
+      ]
+     }
+    ],
+    "tomar clases/un examen/el autobús": [
+     {
+      "prompt": "to take classes",
+      "answers": [
+       "tomar clases"
+      ]
+     },
+     {
+      "prompt": "to take an exam",
+      "answers": [
+       "tomar un examen"
+      ]
+     },
+     {
+      "prompt": "to take the bus",
+      "answers": [
+       "tomar el autobús"
+      ]
+     }
+    ],
+    "trabajar por la mañana/por la tarde/por la noche": [
+     {
+      "prompt": "to work in the morning",
+      "answers": [
+       "trabajar por la mañana"
+      ]
+     },
+     {
+      "prompt": "to work in the afternoon",
+      "answers": [
+       "trabajar por la tarde"
+      ]
+     },
+     {
+      "prompt": "to work at night",
+      "answers": [
+       "trabajar por la noche"
+      ]
+     }
+    ]
+   },
+   "notes": [
+    {
+     "title": "The present tense of -ar verbs",
+     "sections": [
+      {
+       "heading": "Infinitives and conjugations",
+       "keep": [
+        [
+         "When you study verbs, you will need to know",
+         "ustedes, ellos/ellos"
+        ]
+       ]
+      },
+      {
+       "heading": "Uses of the present tense",
+       "keep": [
+        [
+         "As in English, in Spanish we use the present tense",
+         "Carolina trabaja mañana en la biblioteca."
+        ]
+       ]
+      },
+      {
+       "heading": "Verbs that include “for”; two verbs together; no",
+       "keep": [
+        [
+         "As you can see in the examples above",
+         "Carolina no baila en la discoteca."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "activities": [
+    {
+     "id": "a10",
+     "page": 63,
+     "kind": "grammar",
+     "title": "El blog de Carolina",
+     "quote": "Actividad 1-10. La fiesta de Bailey y Carolina",
+     "instructions": "Actividad 1-10 (textbook p. 63): Bailey and Carolina have a party to celebrate the start of the semester, and Carolina writes about it in her blog. Type the present-tense form of the verb in brackets. (Key written by iBeto.)",
+     "items": [
+      {
+       "prompt": "1. Mi amiga Bailey y yo ____ (desear) celebrar el comienzo del semestre.",
+       "quote": "1. (desear)",
+       "answers": [
+        "deseamos"
+       ]
+      },
+      {
+       "prompt": "2. Nuestros amigos Efraín y Amy ____ (bailar)…",
+       "quote": "2. (bailar)",
+       "answers": [
+        "bailan"
+       ]
+      },
+      {
+       "prompt": "3. …y ____ (cantar) mientras Marlenie toca la guitarra.",
+       "quote": "3. (cantar)",
+       "answers": [
+        "cantan"
+       ]
+      },
+      {
+       "prompt": "4. Marlenie ____ (tocar) la guitarra.",
+       "quote": "4. (tocar)",
+       "answers": [
+        "toca"
+       ]
+      },
+      {
+       "prompt": "5. Otros estudiantes ____ (escuchar) la música.",
+       "quote": "5. (escuchar)",
+       "answers": [
+        "escuchan"
+       ]
+      },
+      {
+       "prompt": "6. Verónica ____ (llamar) a su novio por teléfono.",
+       "quote": "6. (llamar)",
+       "answers": [
+        "llama"
+       ]
+      },
+      {
+       "prompt": "7. Mauro y yo ____ (tomar) unas Coca Colas.",
+       "quote": "7. (tomar)",
+       "answers": [
+        "tomamos"
+       ]
+      },
+      {
+       "prompt": "8. Todos nosotros ____ (mirar) nuestros teléfonos…",
+       "quote": "8. (mirar)",
+       "answers": [
+        "miramos"
+       ]
+      },
+      {
+       "prompt": "9. …y ____ (mandar) textos.",
+       "quote": "9. (mandar)",
+       "answers": [
+        "mandamos"
+       ]
+      },
+      {
+       "prompt": "10. Mis amigos ____ (descansar) de las clases y la rutina de la universidad.",
+       "quote": "10. (descansar)",
+       "answers": [
+        "descansan"
+       ]
+      },
+      {
+       "prompt": "11. OK. Yo ____ (terminar) mi blog.",
+       "quote": "11. (terminar)",
+       "answers": [
+        "termino"
+       ]
+      },
+      {
+       "prompt": "12. ¿Tú ____ (pasar) tiempo con tus amigos también?",
+       "quote": "12. (pasar)",
+       "answers": [
+        "pasas"
+       ]
+      },
+      {
+       "prompt": "13. ¿Tú ____ (esperar) descansar este fin de semana?",
+       "quote": "13. (esperar)",
+       "answers": [
+        "esperas"
+       ]
+      },
+      {
+       "prompt": "14. ¿Ustedes ____ (visitar) a sus amigos este fin de semana?",
+       "quote": "14. (visitar)",
+       "answers": [
+        "visitan"
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-58": {
+     "title": "Conjugaciones",
+     "kind": "grammar",
+     "instructions": "Which subject goes with this verb form? Pick it. (A form that fits two subjects: either counts.)"
+    },
+    "cid-59": {
+     "title": "Actividades después de clase",
+     "kind": "grammar",
+     "instructions": "What do these people do when they are not at the university? Type the present-tense form of the verb in brackets."
+    },
+    "cid-60": {
+     "title": "Significados",
+     "kind": "grammar",
+     "instructions": "Raquel’s first day of class: type the missing verb, conjugated. Use each of these verbs once: caminar, comprar, esperar, estudiar, hablar, llamar, mirar, regresar."
+    }
+   }
+  },
+  "mas-comunicacion-cuando-la-hora-y-los-dias-de-la-semana": {
+   "n": 6,
+   "title": "La hora y los días de la semana",
+   "recordings": {
+    "Trayectos_Mod1_Audio1.4.mp3": "dialogue",
+    "Trayectos_Mod1_Audio1.4.[12].mp3": "vocabulary"
+   },
+   "vocabulary": [
+    {
+     "audio": "Trayectos_Mod1_Audio1.4.1.mp3",
+     "topic": "Los días de la semana",
+     "gloss_topic": "the days of the week"
+    },
+    {
+     "audio": "Trayectos_Mod1_Audio1.4.2.mp3",
+     "topic": "Las expresiones de tiempo",
+     "gloss_topic": "time expressions",
+     "columns": [
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "title": "Days and times",
+     "sections": [
+      {
+       "heading": "Los días de la semana",
+       "keep": [
+        [
+         "To ask for the date in Spanish",
+         "The masculine forms of the definite article"
+        ]
+       ]
+      },
+      {
+       "heading": "¿Qué hora es?",
+       "keep": [
+        [
+         "1. You use this question to ask for the time",
+         "These examples also show you"
+        ]
+       ]
+      },
+      {
+       "heading": "¿A qué hora es?",
+       "keep": [
+        [
+         "You use this question to ask at what time",
+         "¿A qué hora es la clase de la Dra. Moyna?"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-61": {
+     "title": "¿Qué día es?",
+     "kind": "vocabulary",
+     "instructions": "Write each date in Spanish words, like Hoy es domingo, cinco de marzo: type the missing day of the week or the number.",
+     "prompts": [
+      "Thursday 3 August: Hoy es ____, … de agosto.",
+      "Thursday 3 August: Hoy es jueves, ____ de agosto.",
+      "Saturday 12 August: Hoy es ____, … de agosto.",
+      "Saturday 12 August: Hoy es sábado, ____ de agosto.",
+      "Tuesday 15 August: Hoy es ____, … de agosto.",
+      "Tuesday 15 August: Hoy es martes, ____ de agosto.",
+      "Friday 25 August: Hoy es ____, … de agosto.",
+      "Friday 25 August: Hoy es viernes, ____ de agosto.",
+      "Monday 28 August: Hoy es ____, … de agosto.",
+      "Monday 28 August: Hoy es lunes, ____ de agosto."
+     ],
+     "prompts_why": "the dates are marked on the publisher's calendar picture (August 2017); iBeto gives them in words"
+    },
+    "cid-63": {
+     "title": "¿Qué hora es?",
+     "kind": "vocabulary",
+     "instructions": "What time is it? Pick the clock time for each sentence."
+    },
+    "cid-64": {
+     "title": "La hora exacta",
+     "kind": "vocabulary",
+     "instructions": "Write each time in words (Son las… / Es la…), with de la mañana, de la tarde or de la noche. Use y cuarto, y media and menos cuarto where they fit."
+    }
+   }
+  },
+  "para-terminar-cartelera": {
+   "skip": "built on a third-party short film (Mighty Boy); its sets need the film"
+  },
+  "para-terminar-lectura": {
+   "skip": "the reading is only an image (also in the PDF), and its activities need it"
+  }
+ }
+}
