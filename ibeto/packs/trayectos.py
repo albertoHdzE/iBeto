@@ -86,12 +86,31 @@ MODULES = {
         ("las-expresiones-de-la-clase", "Más comunicación: Las expresiones de la clase", 30, 32, [1650]),
         ("para-terminar-a-escuchar", "Para terminar… ¡A escuchar!", 32, 33, []),
     ]),
+    1: ("Módulo 1: Somos estudiantes universitarios", [
+        ("introduccion-comunicativa", "Introducción comunicativa: Compañeras de cuarto", 39, 40, [1819]),
+        ("hablemos-mas", "Hablemos más: Las clases en la universidad", 40, 46, [1821]),
+        ("gramatica-estructura-1",
+         "Hablemos de gramática: Gender, Number, and Definite and Indefinite Articles", 46, 53, [1883]),
+        ("uso-forma-y-cultura",
+         "Y después… Uso, forma y cultura: Los materiales de estudio/Los útiles escolares", 53, 55, []),
+        ("hablemos-de-cultura", "Hablemos de cultura: México", 55, 58, [1826]),
+        ("hablemos-de-gramatica-estructura-2",
+         "Hablemos de gramática: Los verbos en presente (present tense of regular “-ar” verbs)", 58, 66, [1828]),
+        ("mas-comunicacion-cuando-la-hora-y-los-dias-de-la-semana",
+         "Más comunicación: ¿Cuándo? La hora y los días de la semana", 66, 73, [1885]),
+        ("para-terminar-cartelera", "Para terminar… Cartelera", 79, 81, [1887]),
+        ("para-terminar-lectura", "Para terminar… Lectura: Cursos de español", 81, 83, [1992]),
+    ]),
 }
 SKIPPED = {
     "mod0/hablemos-de-cultura-el-espanol-y-sus-protagonistas": "culture reading with images and videos",
     "mod0/para-terminar-lectura": "reading built on a third-party text and images",
     "mod0/para-terminar-conversemos": "pair work, no key",
     "mod0/antes-de-partir": "the module's self-check list",
+    "mod1/trayectos-hispanos-educadores": "culture task built on Wikipedia pages, videos and third-party books",
+    "mod1/para-terminar-conversemos": "pair work, no key",
+    "mod1/antes-de-partir-proyecto-digital": "digital project, no key",
+    "mod1/antes-de-partir": "the module's self-check list",
 }
 # The book's short links, resolved 2026-12-19 (`links` re-resolves them and fails on any change).
 SHORT_LINKS = {
@@ -103,6 +122,13 @@ SHORT_LINKS = {
     "Audio06Trayectos": f"{SITE}/v1/mod0/para-terminar-a-escuchar/",
     **{f"PracticaIndividual0{k}": f"{PRACTICA}{p}"
        for k, p in enumerate([1552, 1565, 1637, 1641, 1646, 1648, 1650], 1)},
+    # Module 1 numbers its links per module (book p. 39-82).
+    "Audio1-1Trayectos": f"{SITE}/v1/mod1/introduccion-comunicativa/",
+    "Audio1-2Trayectos": f"{SITE}/v1/mod1/hablemos-mas/",
+    "Audio1-3Trayectos": f"{SITE}/v1/mod1/hablemos-de-gramatica-estructura-2/",
+    "Audio1-4Trayectos": f"{SITE}/v1/mod1/mas-comunicacion-cuando-la-hora-y-los-dias-de-la-semana/",
+    **{f"PracticaIndividual1-{k}": f"{PRACTICA}{p}"
+       for k, p in enumerate([1819, 1821, 1883, 1826, 1828, 1885, 1887, 1992], 1)},
 }
 
 
