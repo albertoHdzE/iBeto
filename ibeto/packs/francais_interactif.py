@@ -359,6 +359,21 @@ def row_items(target: str, gloss: str) -> list[dict]:
     return [{"prompt": gloss, "answers": forms, "reference": target}]
 
 
+def merge_row_items(rows: list[tuple[str, list[dict]]]) -> list[dict]:
+    """One vocabulary list's practice items from (row target, its items): an item whose English another row already
+    asks for adds its forms to that item (same English, another target form); the first wins otherwise."""
+    by_gloss: dict[str, dict] = {}
+    for target, items in rows:
+        for it in items:
+            prev = by_gloss.get(it["prompt"])
+            if prev and prev.get("answers") and it.get("answers"):
+                prev["answers"] += [a for a in it["answers"] if a not in prev["answers"]]
+                prev["reference"] = f"{prev.get('reference') or ''} / {it.get('reference') or target}"
+            elif not prev:
+                by_gloss[it["prompt"]] = {"reference": target, **it}
+    return list(by_gloss.values())
+
+
 def tex_page(raw: Path, slug: str) -> dict:
     """One Tex's French Grammar page: title, explanation sections (heading, body) and the fill-in Texercise."""
     t = read_html(raw / f"tex/{slug}.html")
@@ -1048,17 +1063,11 @@ class Course(LessonPath):
             raise ValueError(f"ch{n:02}: curated vocabulary rows not on the page: {sorted(set(fixes) - used)}")
         by_fixed = {tuple(f.get("fix", (f["row"],))): f for f in fixes.values()}
         for sec in vocab:
-            by_gloss: dict[str, dict] = {}
+            rows = []
             for target, gloss in sec["rows"]:
                 f = next((v for k, v in by_fixed.items() if k[0] == target), None)
-                for it in (f["items"] if f else row_items(target, gloss)):
-                    prev = by_gloss.get(it["prompt"])
-                    if prev and prev.get("answers") and it.get("answers"):  # same English, another French form
-                        prev["answers"] += [a for a in it["answers"] if a not in prev["answers"]]
-                        prev["reference"] = f"{prev.get('reference') or ''} / {it.get('reference') or target}"
-                    elif not prev:
-                        by_gloss[it["prompt"]] = {"reference": target, **it}
-            items = list(by_gloss.values())
+                rows.append((target, f["items"] if f else row_items(target, gloss)))
+            items = merge_row_items(rows)
             if items:
                 self.activity(f"fi-{n:02}-v{sec['anchor']}", unit, "vocabulary",
                               f"Vocabulaire: {sec['topic']}" + (f" ({sec['gloss_topic']})" if sec["gloss_topic"] else ""),

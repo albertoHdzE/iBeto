@@ -23,20 +23,28 @@ are culture readings, pair work without a key, or the module's self-check list a
     python -m ibeto.packs.trayectos links                               # re-resolve the bit.ly links
     python -m ibeto.packs.trayectos survey --raw ~/ibeto-data/raw/tr   # per-section counts and PDF check
     python -m ibeto.packs.trayectos batch 0 --raw ~/ibeto-data/raw/tr --out FILE.json   # module 0 as parsed
+
+The course (Course, Section) is written from the curated files data/tr_course/modN.json, iBeto's adaptation:
+    python -m ibeto.packs.build es --tr ~/ibeto-data/raw/tr --audio DIR --out es.pack.sqlite
 """
 
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import json
 import re
+import sqlite3
+import subprocess
 import urllib.parse
 import urllib.request
 from itertools import pairwise
 from pathlib import Path
 
 from ibeto.packs import h5p, inputs
-from ibeto.packs.lesson_path import clean, quote_on, read_html, squashed
+from ibeto.packs.francais_interactif import merge_row_items, row_items
+from ibeto.packs.inputs import sha256
+from ibeto.packs.lesson_path import LessonPath, clean, quote_on, read_html, squashed
 from ibeto.packs.lesson_path import pdf_page as _pdf_page
 
 SITE = "https://trayectosoer.org"
@@ -49,6 +57,18 @@ LICENCE = "creativecommons.org/licenses/by-sa/4.0"
 SGIC = "spanishintexas.org"  # Spanish Grammar in Context: CC BY-NC-SA, excluded
 DATA = Path(__file__).with_name("data")
 INPUTS = DATA / "tr_inputs.json"
+CURATED = DATA / "tr_course"  # iBeto's adaptation, one file per module (modN.json)
+BYSA4 = "https://creativecommons.org/licenses/by-sa/4.0/"
+AUTHORS = "Gabriela C. Zapata et al. · COERLL (University of Texas at Austin) / Texas A&M University"
+# The parts of Trayectos a pack row can come from; `changes` is written from what the build actually adapts (credits()).
+SOURCES = {
+    "tr-book": ("Trayectos, Volume 1: Mi vida en la universidad (2023): textbook", AUTHORS, "CC BY-SA 4.0 (p. iii)",
+                PDF_URL, ""),
+    "tr-site": ("Trayectos online edition: module pages and their recordings", AUTHORS, "CC BY-SA 4.0 (page footer)",
+                f"{SITE}/v1/", ""),
+    "tr-practica": ("Trayectos Práctica individual: self-correcting sets", AUTHORS,
+                    "CC BY-SA 4.0 (page footer; the sets' H5P metadata states no licence)", f"{PRACTICA}1552", ""),
+}
 
 
 # Sections in book order: online slug, title as printed, first and last printed page (a section may start on the
@@ -375,6 +395,406 @@ def survey(raw: Path, module: int) -> list[str]:
             f"notes {len(s['notes']):>3} sets {len(shown)}/{len(sets)} items {sum(len(t['items']) for t in shown):>3} "
             f"not_in_pdf {len(s['not_in_pdf']):>3}/{len(_quotes(s)):<3} sgic {len(s['dropped'])}")
     return lines
+
+
+# --- the course: curated module files -> lesson path ---------------------------------------------------------
+
+def curated(module: int) -> dict:
+    return json.loads((CURATED / f"mod{module}.json").read_text(encoding="utf-8"))
+
+
+def unit_id(module: int, n: int) -> str:
+    return f"tr-{module}-{n:02}"
+
+
+def stem(name: str) -> str:
+    """A publisher recording's short name: 'Trayectos_Mod0_Audio0.1.1-1.mp3' -> 'audio0.1.1-1',
+    'Trayectos_Mod0_Letrañ.mp3' -> 'letra-ny' (file names stay ASCII)."""
+    s = re.sub(r"^Trayectos_Mod\d+_", "", name.removesuffix(".mp3"))
+    s = re.sub(r"^Letra(.)$", lambda m: "letra-" + m.group(1).lower().replace("ñ", "ny"), s)
+    return s.lower()
+
+
+def recording_kind(name: str, globs: dict[str, str], where: str) -> str:
+    """What a recording is (dialogue, vocabulary, numbers, letter, self_check): exactly one curated glob names it."""
+    hits = [k for g, k in globs.items() if fnmatch.fnmatchcase(name, g)]
+    if len(hits) != 1:
+        raise ValueError(f"{where}: recording {name} matches {len(hits)} curated kinds")
+    return hits[0]
+
+
+def passage(note: dict) -> str:
+    """A note paragraph, or a table row as its non-empty cells joined by ' | '."""
+    return note["text"] if "text" in note else " | ".join(c for c in note["cells"] if c)
+
+
+def kept(texts: list[str], keep: list[list[str]], where: str) -> list[int]:
+    """The positions of the paragraphs in the curated ranges: [first, last] by the text they start with, or [one];
+    each range is looked for after the previous one ends, so a repeated row ("ellos (masc.)/ellas (fem.)") is the
+    next one."""
+    out, pos = [], 0
+    for rng in keep:
+        start = next((i for i in range(pos, len(texts)) if texts[i].startswith(rng[0])), None)
+        end = None if start is None else next((i for i in range(start, len(texts)) if texts[i].startswith(rng[-1])), None)
+        if end is None:
+            raise ValueError(f"{where}: no paragraph range {rng!r} after paragraph {pos}")
+        out += range(start, end + 1)
+        pos = end + 1
+    return out
+
+
+def heading_topic(heading: str) -> tuple[str, str]:
+    """'Saludamos (We greet people)' -> ('Saludamos', 'We greet people')."""
+    m = re.fullmatch(r"(.+?)\s*\(([^()]+)\)", heading)
+    return (m.group(1), m.group(2)) if m else (heading, "")
+
+
+def duration(path: Path) -> float:
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                         capture_output=True, text=True, check=True).stdout.strip()
+    return float(out or 0)
+
+
+def _words(s: str) -> list[str]:
+    return re.findall(r"[¿?]|[^\W\d_]+|\d+", s.lower())
+
+
+class Course(LessonPath):
+    """Writes the Spanish course into an open pack (schema.sql): one unit per imported online section."""
+
+    def __init__(self, con: sqlite3.Connection, raw: Path, audio_dir: Path):
+        super().__init__(con, "tr-site")
+        self.raw, self.audio_dir = raw, audio_dir
+        self.pins = inputs.pinned(INPUTS)
+        self.pages: dict = {}
+        self.adaptations: list[tuple[str, str]] = []  # (source, what iBeto changed), for the credits
+        self.sets: dict[str, list[str]] = {"shown": [], "skipped": []}
+        self.pd_recordings: set[str] = set()  # authors of the Dictation recordings (public domain, H5P metadata)
+        self.problems: list[str] = []
+
+    def audio(self, module: int, unit: str, rel: str, name: str) -> str:
+        """A pinned publisher recording, re-encoded to es/<unit>-<name>.m4a; it must have a duration."""
+        src = self.raw / rel
+        if duration(src) <= 0:
+            raise ValueError(f"{rel}: no duration")
+        return self.recording(f"tr-{module}-{name}", src, self.audio_dir, f"es/{unit}-{name}.m4a", self.pins[rel]["url"])
+
+    def module(self, m: int) -> None:
+        cur = curated(m)
+        _, sections = MODULES[m]
+        if cur["module"] != m or set(cur["sections"]) != {s[0] for s in sections}:
+            raise ValueError(f"mod{m}.json: its sections are not MODULES[{m}]'s")
+        ns = [s["n"] for s in cur["sections"].values() if "skip" not in s]
+        if ns != list(range(1, len(ns) + 1)):
+            raise ValueError(f"mod{m}.json: units are not numbered 1..{len(ns)} in book order")
+        for slug, stitle, first, last, pids in sections:
+            spec = cur["sections"][slug]
+            if "skip" not in spec:
+                Section(self, m, slug, stitle, (first, last), pids, spec).write()
+
+
+class Section:
+    """One online section as one unit: its recordings' activities, the dialogue transcripts, the kept notes, the
+    book activities and the Práctica individual sets, in that order."""
+
+    def __init__(self, course: Course, m: int, slug: str, title: str, pages: tuple[int, int], pids: list[int],
+                 spec: dict):
+        self.c, self.m, self.slug, self.title, self.pids, self.spec = course, m, slug, title, pids, spec
+        self.unit = unit_id(m, spec["n"])
+        self.where = f"mod{m} {slug}"
+        self.url = f"{SITE}/v1/mod{m}/{slug}/"
+        self.first, self.last = pages
+        self.pdf = pdf_pages(course.raw, *pages, course.pages)
+        self.sec = section(course.raw, m, slug)
+        self.differs = {d["text"]: d["why"] for d in spec.get("pdf_differs", [])}
+        self.errata = {p: (f, why) for p, f, why in spec.get("errata", [])}
+        self.used: set[str] = set()
+        self.numbers: dict[str, str] = {}  # number word -> digit (the section's numbers table)
+
+    def checked(self, text: str) -> str:
+        """A passage as shown: web-only suffixes stripped, then checked on the section's PDF pages (or accepted as
+        a curated difference), then the curated errata applied."""
+        for s in self.spec.get("strip", []):
+            text = text.removesuffix(s)
+        if SGIC in text:
+            raise ValueError(f"{self.where}: a Spanish Grammar in Context link reached the pack: {text[:80]!r}")
+        if not in_pdf(text, self.pdf):
+            hit = next((k for k in self.differs if text.startswith(k)), None)
+            if hit is None:
+                raise ValueError(f"{self.where}: not on PDF p. {self.first}-{self.last}: {text[:90]!r}")
+            self.used.add(f"differs:{hit}")
+        for printed, (fixed, why) in self.errata.items():
+            if printed in text:
+                text = text.replace(printed, fixed)
+                if f"erratum:{printed}" not in self.used:
+                    self.used.add(f"erratum:{printed}")
+                    self.c.adaptations.append(("tr-site", (f"mod{self.m} “{self.spec['title']}”: {why} corrected to "
+                                                           f"“{fixed}”")))
+        return text
+
+    def write(self) -> None:
+        spec = self.spec
+        self.c.con.execute("INSERT INTO unit VALUES (?,?,?,?,?)", (
+            self.unit, self.m * 100 + spec["n"], "Level 1", f"{MODULES[self.m][0].split(':')[0]} · {spec['title']}",
+            "tr-site"))
+        self.recordings()
+        for k, n in enumerate(spec.get("notes", []), 1):
+            self.note(f"{self.unit}-n{k}", n)
+        for a in spec.get("activities", []):
+            self.book_activity(a)
+        self.practica()
+        curated_entries = {f"differs:{k}" for k in self.differs} | {f"erratum:{k}" for k in self.errata}
+        if stale := curated_entries - self.used:
+            raise ValueError(f"{self.where}: curated entries that match nothing: {sorted(stale)}")
+
+    # recordings
+    def recordings(self) -> None:
+        globs = self.spec.get("recordings", {})
+        recs = self.sec["recordings"]
+        kinds = [recording_kind(r["audio"], globs, self.where) for r in recs]
+        if unused := [g for g in globs if not any(fnmatch.fnmatchcase(r["audio"], g) for r in recs)]:
+            raise ValueError(f"{self.where}: curated recordings that match nothing: {unused}")
+        dialogues = [r for r, k in zip(recs, kinds) if k == "dialogue"]
+        for k, r in enumerate(dialogues, 1):
+            self.dialogue(k, r)
+        if dialogues:
+            self.c.note(f"{self.unit}-dialogues", self.unit, f"Conversaciones: {self.spec['title']}", self.url, "tr-site",
+                        [(" ".join(r["caption"]).split(".")[0],
+                          "\n".join([*map(self.checked, r["caption"]),
+                                     *(f"{sp}: {self.checked(t)}" for sp, t in r["lines"])])) for r in dialogues])
+        self.vocabulary([r for r, k in zip(recs, kinds) if k == "vocabulary"])
+        numbers = [r for r, k in zip(recs, kinds) if k == "numbers"]
+        if numbers:
+            self.numbers_list(numbers)
+        letters = [r for r, k in zip(recs, kinds) if k == "letter"]
+        if letters:
+            self.letters(letters)
+        for k, r in enumerate((r for r, k in zip(recs, kinds) if k == "self_check"), 1):
+            self.self_check(k, r)
+
+    def rec(self, name: str) -> str:
+        return self.c.audio(self.m, self.unit, f"audio/{name}", stem(name))
+
+    def dialogue(self, k: int, r: dict) -> None:
+        caption = " ".join(self.checked(c) for c in r["caption"])
+        items = [{"prompt": f"{sp}: {self.checked(t)}", "reference": f"{sp}: {self.checked(t)}",
+                  "cues": "Read the line aloud, then compare with the speaker in the recording."} for sp, t in r["lines"]]
+        self.c.activity(f"{self.unit}-d{k}", self.unit, "listening", caption.split(".")[0],
+                        f"{caption} Listen to the conversation (the recording above), then read each line aloud and "
+                        "compare with the recording.", "self", items, self.url, audio=self.rec(r["audio"]))
+
+    def vocabulary(self, recs: list[dict]) -> None:
+        """Each list: rows (target, gloss) as unit vocabulary and one typed-recall activity with the list's recording.
+        Lists come from the recordings' own rows, or (curated `vocabulary`) from a range of the page's table rows."""
+        lists = []
+        if "vocabulary" in self.spec:
+            cells = [n.get("cells") for n in self.sec["notes"]]
+            texts = [c[0] if c else "" for c in cells]
+            names = {r["audio"] for r in recs}
+            for v in self.spec["vocabulary"]:
+                if v["audio"] not in names:
+                    raise ValueError(f"{self.where}: {v['audio']} is not a vocabulary recording of the page")
+                rows = [(cells[i][0], cells[i][1]) for i in kept(texts, [v["rows"]], self.where)]
+                lists.append((v["audio"], v["topic"], v["gloss_topic"], rows, v.get("book_rows")))
+            if len(lists) != len(recs):
+                raise ValueError(f"{self.where}: {len(recs)} vocabulary recordings, {len(lists)} curated lists")
+        else:
+            for r in recs:
+                topic, gloss_topic = heading_topic(r["heading"])
+                lists.append((r["audio"], topic, gloss_topic, [tuple(row) for row in r["rows"]], None))
+        fixes = self.spec.get("vocabulary_items", {})
+        used = set()
+        ord_ = self.c.con.execute("SELECT count(*) FROM unit_vocab WHERE unit_id = ?", (self.unit,)).fetchone()[0]
+        for k, (audio, topic, gloss_topic, rows, book) in enumerate(lists, 1):
+            rows = [(self.checked(t), self.checked(g), "tr-site") for t, g in rows]
+            if book:
+                pages = pdf_pages(self.c.raw, book["pages"][0], book["pages"][-1], self.c.pages)
+                for t, g in book["rows"]:
+                    if not in_pdf(t, pages):
+                        raise ValueError(f"{self.where}: book row not on PDF p. {book['pages']}: {t!r}")
+                rows += [(t, g, "tr-book") for t, g in book["rows"]]
+                self.c.adaptations.append(("tr-book", (f"mod{self.m} list “{topic}”: {len(book['rows'])} rows from "
+                                                       f"{book['why']}")))
+            self.c.con.executemany("INSERT INTO unit_vocab VALUES (?,?,?,?,?,NULL,?)",
+                                   [(self.unit, ord_ + i, topic, t, g, src) for i, (t, g, src) in enumerate(rows)])
+            ord_ += len(rows)
+            pairs = []
+            for t, g, _ in rows:
+                if t in fixes:
+                    used.add(t)
+                    pairs.append((t, fixes[t]))
+                else:
+                    pairs.append((t, row_items(t, g)))
+            self.c.activity(f"{self.unit}-v{k}", self.unit, "vocabulary",
+                            f"Vocabulario: {topic}" + (f" ({gloss_topic})" if gloss_topic else ""),
+                            "Listen to the list (the recording above), then give the Spanish for each English "
+                            "expression, as the list has it.", "exact", merge_row_items(pairs), self.url,
+                            audio=self.rec(audio))
+        if stale := set(fixes) - used:
+            raise ValueError(f"{self.where}: curated vocabulary rows not in a list: {sorted(stale)}")
+
+    def numbers_list(self, recs: list[dict]) -> None:
+        """The numbers table (digit, word pairs side by side) as one list: the word for the digit."""
+        (r,) = recs
+        rows = []
+        for row in r["rows"]:
+            for d, w in zip(row[::2], row[1::2]):
+                if d.isdigit() and w:
+                    rows.append((self.checked(w), d))
+        rows.sort(key=lambda x: int(x[1]))
+        self.numbers = {w: d for w, d in rows}
+        topic = self.spec["numbers_topic"]
+        if not in_pdf(topic, self.pdf):
+            raise ValueError(f"{self.where}: numbers topic not in the PDF: {topic!r}")
+        self.c.con.executemany("INSERT INTO unit_vocab VALUES (?,?,?,?,?,NULL,?)",
+                               [(self.unit, i, topic, w, d, "tr-site") for i, (w, d) in enumerate(rows)])
+        self.c.activity(f"{self.unit}-v1", self.unit, "vocabulary", f"Vocabulario: {topic}",
+                        "Listen to the numbers (the recording above), then write each number in Spanish words.",
+                        "exact", [{"prompt": d, "answers": [w]} for w, d in rows], self.url, audio=self.rec(r["audio"]))
+
+    def letters(self, recs: list[dict]) -> None:
+        """The alphabet: per letter, its name and example words, with the letter's own recording."""
+        items = []
+        for r in recs:
+            (row,) = r["rows"]
+            letter, name, *examples = [self.checked(c) for c in row]
+            items.append({"prompt": f"{letter}: say the letter's name and the examples, then listen.",
+                          "reference": f"{letter} — {name}: {', '.join(examples)}",
+                          "cues": "Compare with the recording: Spanish vowels are short and clear.",
+                          "audio": self.rec(r["audio"])})
+        self.c.activity(f"{self.unit}-letters", self.unit, "pronunciation", "El alfabeto: las letras",
+                        "For each letter, say its name and the three example words aloud, then play the recording and "
+                        "compare.", "self", items, self.url)
+
+    def self_check(self, k: int, r: dict) -> None:
+        sc = self.spec["self_check"]
+        texts = [passage(n) for n in self.sec["notes"]]
+        questions = [self.shown(self.sec["notes"][i]) for i in kept(texts, [sc["questions"]], self.where)]
+        speaker = " ".join(r["caption"])
+        self.c.activity(f"{self.unit}-s{k}", self.unit, "listening", f"Los hispanos hablan: {speaker}",
+                        sc["instructions"].format(speaker=speaker) + " (Task adapted by iBeto for one learner.)", "self",
+                        [{"prompt": q, "cues": sc["cues"]} for q in questions], self.url, audio=self.rec(r["audio"]))
+        if k == 1:
+            self.c.adaptations.append(("tr-site", (f"mod{self.m} “{self.spec['title']}”: the questions of the book's "
+                                                   "table as a self-check listening task per speaker")))
+
+    # notes and book activities
+    def shown(self, note: dict) -> str:
+        """A note paragraph checked, or a table row with each cell checked (the PDF prints cells apart)."""
+        return self.checked(note["text"]) if "text" in note else " | ".join(self.checked(c) for c in note["cells"] if c)
+
+    def note(self, nid: str, spec: dict) -> None:
+        notes = self.sec["notes"]
+        texts = [passage(n) for n in notes]
+        sections = []
+        for s in spec["sections"]:
+            body = "\n".join(self.shown(notes[i]) for i in kept(texts, s["keep"], self.where))
+            sections.append((s["heading"], body))
+        self.c.note(nid, self.unit, spec["title"], self.url, "tr-site", sections)
+
+    def book_activity(self, a: dict) -> None:
+        pages = pdf_pages(self.c.raw, a["page"], a["page"], self.c.pages)
+        for q in [a["quote"], *(it["quote"] for it in a["items"])]:
+            if not in_pdf(q, pages):
+                raise ValueError(f"{self.where} {a['id']}: not on PDF p. {a['page']}: {q!r}")
+        self.c.activity(f"{self.unit}-{a['id']}", self.unit, a["kind"], a["title"], a["instructions"], "exact",
+                        [{"prompt": it["prompt"], "answers": it["answers"]} for it in a["items"]],
+                        f"textbook p. {a['page']}, {a['quote'].split('.')[0]}", source="tr-book")
+        self.c.adaptations.append(("tr-book", (f"mod{self.m} {a['quote'].split('.')[0]} (p. {a['page']}): answer key "
+                                               "written by iBeto")))
+
+    # Práctica individual
+    def practica(self) -> None:
+        cur = self.spec.get("practica", {})
+        sets = [(pid, t) for pid in self.pids for t in practica(self.c.raw, pid)]
+        if {t["id"] for _, t in sets} != set(cur):
+            raise ValueError(f"{self.where}: Práctica sets {sorted(t['id'] for _, t in sets)} vs curated {sorted(cur)}")
+        for pid, t in sets:
+            spec = cur[t["id"]]
+            if "skip" in spec:
+                self.c.sets["skipped"].append(f"{t['title']} ({spec['skip']})")
+                continue
+            if t["skip"]:
+                raise ValueError(f"{self.where} {t['id']}: shown, but the parser says {t['skip']!r}")
+            items, grading, audio = self.set_items(pid, t, spec)
+            self.c.activity(f"{self.unit}-p{t['id'].removeprefix('cid-')}", self.unit, spec["kind"],
+                            f"Práctica: {spec['title']}", spec["instructions"], grading, items,
+                            f"{PRACTICA}{pid} ({t['title']})", source="tr-practica", audio=audio)
+            self.c.sets["shown"].append(t["title"])
+
+    def set_items(self, pid: int, t: dict, spec: dict) -> tuple[list[dict], str, str | None]:
+        lib = t["library"]
+        if "rebuild" in spec:  # a word-order board: the answer shown, the question typed
+            bank = {w.lower() for it in t["items"] for w in _words(it["prompt"])}
+            labels = re.sub(r"\W", "", t["instructions"].lower())
+            for it in spec["rebuild"]:
+                if missing := [w for a in it["answers"] for w in _words(a) if w not in bank]:
+                    raise ValueError(f"{self.where} {t['id']}: {missing} not among the set's words")
+                if re.sub(r"\W", "", it["prompt"].lower()) not in labels:
+                    raise ValueError(f"{self.where} {t['id']}: {it['prompt']!r} is not one of the set's answers")
+            self.c.adaptations.append(("tr-practica", f"“{t['title']}”: the word-order board as typed questions"))
+            return spec["rebuild"], "exact", None
+        if lib == "H5P.Dictation":
+            items = []
+            for k, it in enumerate(t["items"], 1):
+                lic = it["sample_licence"]
+                if lic.get("license") != "PD":
+                    raise ValueError(f"{self.where} {t['id']}: recording {k} is not public domain: {lic}")
+                self.c.pd_recordings.add(f"{lic.get('author', '?')}, {lic.get('version') or 'PD'}")
+                rel = f"h5p/content/{t['id'].removeprefix('cid-')}/{it['sample']}"
+                a = self.c.audio(self.m, self.unit, rel, f"p{t['id'].removeprefix('cid-')}-{k}")
+                items.append({"prompt": f"Word {k}", "answers": it["answers"], "audio": a})
+            return items, "exact", None
+        if lib in ("H5P.QuestionSet", "H5P.DragQuestion"):
+            prefix = spec.get("prompt_prefix", "")
+            return [{"prompt": it["prompt"].removeprefix(prefix), "answers": it["answers"], "choices": it["options"]}
+                    for it in t["items"]], "choice", None
+        if spec.get("prompts") == "numbers":  # blanks whose cue is a picture: the digit instead
+            if missing := [a for it in t["items"] for a in it["answers"] if a not in self.numbers]:
+                raise ValueError(f"{self.where} {t['id']}: {missing} not in the numbers list")
+            self.c.adaptations.append(("tr-practica", f"“{t['title']}”: the digits instead of the calendar picture"))
+            return [{"prompt": self.numbers[it["answers"][0]], "answers": it["answers"]} for it in t["items"]], "exact", None
+        return [{"prompt": it["prompt"], "answers": it["answers"]} for it in t["items"]], "exact", None
+
+
+def credits(con: sqlite3.Connection, course: Course) -> dict[str, str]:
+    """What iBeto made of each part of Trayectos, written from the built pack and the adaptations the build applied."""
+    one = lambda sql, *a: con.execute(sql, a).fetchone()[0]
+    done = lambda sid: "; ".join(t for s, t in course.adaptations if s == sid)
+    act = lambda sid, kind=None: one("SELECT count(*) FROM activity WHERE source = ?" + (" AND kind = ?" if kind else ""),
+                                     sid, *([kind] if kind else []))
+    site = (f"{act('tr-site', 'vocabulary')} vocabulary lists ({one('SELECT count(*) FROM unit_vocab WHERE source = ?', 'tr-site')} "
+            f"rows) as typed recall with accepted forms written by iBeto; dialogues as listen-and-read tasks with their "
+            f"transcripts; the alphabet as a listen-and-compare task; {one('SELECT count(*) FROM note')} notes of the "
+            f"grammar and usage explanations, every passage checked against the textbook PDF; "
+            f"{one('SELECT count(*) FROM audio')} recordings re-encoded to 32 kbit/s AAC; English instructions by iBeto; "
+            f"pair work, images and videos left out. {done('tr-site')}. Licence: {BYSA4}")
+    book = (f"{act('tr-book')} textbook exercises adapted for one learner and "
+            f"{one('SELECT count(*) FROM unit_vocab WHERE source = ?', 'tr-book')} vocabulary rows from the textbook: "
+            f"{done('tr-book')}. Licence: {BYSA4}")
+    practica_ = (f"{len(course.sets['shown'])} sets with the publisher's keys and English instructions by iBeto; not shown "
+                 f"(pictures, videos, no key): {', '.join(course.sets['skipped'])}. {done('tr-practica')}."
+                 + (f" The spelled-word recordings are public domain ({'; '.join(sorted(course.pd_recordings))}, "
+                    "H5P metadata)." if course.pd_recordings else "") + f" Licence: {BYSA4}")
+    return {"tr-site": site, "tr-book": book, "tr-practica": practica_}
+
+
+def add_spanish_course(con: sqlite3.Connection, raw: Path, audio_dir: Path, modules: tuple[int, ...] = (0,)) -> dict:
+    """The imported modules into `con`; recordings encoded into `audio_dir`. Inputs are verified against the pins
+    first. Returns counts and the list of problems."""
+    verify(raw)
+    for sid, row in SOURCES.items():
+        con.execute("INSERT INTO source VALUES (?,?,?,?,?,?)", (sid, *row))
+    con.execute("INSERT INTO meta VALUES ('source_sha256', ?)", (sha256(INPUTS),))
+    course = Course(con, raw, audio_dir)
+    for m in modules:
+        course.module(m)
+    for sid, text in credits(con, course).items():
+        con.execute("UPDATE source SET changes = ? WHERE id = ?", (text, sid))
+    count = lambda t: con.execute(f"SELECT count(*) FROM {t}").fetchone()[0]
+    return {"units": count("unit"), "words": count("unit_vocab"), "activities": count("activity"),
+            "items": count("activity_item"), "notes": count("note"), "audio": count("audio"),
+            "problems": course.problems}
 
 
 def main() -> None:

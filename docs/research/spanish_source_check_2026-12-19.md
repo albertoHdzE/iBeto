@@ -120,3 +120,27 @@ Next (batch 1, continued):
    vocabulary via `row_items` / `accepted_forms` (Spanish `Encantado/a`, `(Muy) Bien` forms), ids `tr-0-NN`,
    audio `es/tr-0-NN-*.m4a`, `SOURCES` rows (book CC BY-SA 4.0 p. iii; site + Práctica CC BY-SA 4.0 footer).
 3. Wire into `build.py` (`--tr`), golden fixture, checks (no SGIC URL in notes, MP3 durations > 0).
+
+## Batch 1 done (2026-12-19, third session)
+
+- `ibeto/packs/data/tr_course/mod0.json` (iBeto's curation): per section the unit number, what each recording is
+  (dialogue / vocabulary / numbers / letter / self_check), note paragraphs kept by text range, web-only suffixes
+  stripped (" More information."), accepted PDF differences with reasons (4), one erratum ("My nombre es" → "Mi nombre
+  es", page and PDF p. 6), curated vocabulary rows the rules cannot read (6), and per Práctica set English instructions
+  or the reason it is not shown. *Y después…* is skipped (a YouTube song task with Wikipedia links).
+- `Course` / `Section` in `trayectos.py` (French pattern, `LessonPath`): units `tr-0-01…08`, recordings
+  `es/tr-0-NN-<stem>.m4a`, pack sources `tr-book`, `tr-site`, `tr-practica` with `changes` written from the build.
+  Every shown passage (dialogue lines, captions, table cells, note paragraphs, book items) is checked on its PDF pages;
+  a curated entry that matches nothing fails the build. `row_items` and the same-English merge (`merge_row_items`,
+  moved out of `Course.chapter`) are shared with French; the French pack rebuilds byte-identical (sha256 bd33f9b7…).
+- `build.py es --tr DIR --audio DIR --out FILE` (`build_spanish`, `LANGS["es"]`). Module 0 as built: 8 units, 84
+  vocabulary rows (80 site + 4 picture captions from p. 30-31 with English by iBeto), 32 activities, 266 items, 7 notes,
+  48 recordings (15 dialogue/vocabulary, 27 letters, 6 public-domain Dictation words). Práctica: 15 sets shown, 6 not
+  (3 videos, memory game, picture zones, no key). iBeto-made: Actividad 0-11 key (p. 21), digits for the calendar set,
+  the word-order board as typed questions (words checked against the set), ¡A escuchar! as a self-check per speaker.
+- Tests (`tests/test_trayectos.py`): golden `tests/fixtures/tr_mod0_golden.json` (regenerate with
+  `IBETO_REGEN_GOLDEN=1`), 6 planted curation defects that must fail the build.
+
+Open before Spanish reaches the phone: `mobile/src/pack.ts` `quizChecker` has no `es` (it falls to the German
+checker); Spanish needs the French-style checker with ¿ ¡ ignored. No `packs.json` entry or bundling yet, no unit quiz.
+Next: batch 2 (Módulo 1): pin its section and Práctica pages (`MODULES[1]`, `SHORT_LINKS`), survey, `mod1.json`.

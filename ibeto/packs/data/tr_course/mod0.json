@@ -1,0 +1,592 @@
+{
+ "about": "iBeto's adaptation of Trayectos Vol. 1, Módulo introductorio (Interacciones), CC BY-SA 4.0. Per online section: its unit number, what each recording is, the vocabulary lists, the note paragraphs kept (by text: [first, last] or [one]; everything else on the page is dropped: web navigation, pair work without a key, reflection questions, pointers to images and videos), the passages accepted although the PDF prints them differently (pdf_differs, with the reason), publisher misprints corrected (errata), and per Práctica individual set either English instructions for the phone or the reason it is not shown. Read by ibeto/packs/trayectos.py (Course); every entry must match the pinned pages or the build fails.",
+ "module": 0,
+ "sections": {
+  "introduccion-comunicativa": {
+   "n": 1,
+   "title": "A conocernos",
+   "recordings": {
+    "Trayectos_Mod0_Audio0.1.*": "dialogue"
+   },
+   "notes": [
+    {
+     "title": "Formal and informal introductions",
+     "sections": [
+      {
+       "heading": "Formal and informal situations",
+       "keep": [
+        [
+         "As the previous dialogues show",
+         "To ask where someone is from: ¿De dónde es usted?"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-13": {
+     "title": "Saludos: the time of day",
+     "kind": "vocabulary",
+     "instructions": "Which greeting would you use at each time? Pick a time for the greeting (a greeting can fit several times; any right time counts)."
+    },
+    "cid-12": {
+     "title": "Saludos y despedidas: who is it for?",
+     "kind": "vocabulary",
+     "instructions": "Who would you say this to? Pick the person. Pay attention to the register: formal (usted) or informal (tú)."
+    },
+    "cid-14": {
+     "title": "Saludos, despedidas, presentaciones",
+     "kind": "vocabulary",
+     "prompt_prefix": "Do the following phrases fit in these categories? ",
+     "instructions": "Does the phrase fit the category? Saludos are greetings, despedidas goodbyes, presentaciones introductions. Answer Verdadero (true) or Falso (false)."
+    }
+   }
+  },
+  "hablemos-mas": {
+   "n": 2,
+   "title": "Saludamos",
+   "recordings": {
+    "Trayectos_Mod0_Audio0.2.*": "vocabulary"
+   },
+   "errata": [
+    [
+     "My nombre es",
+     "Mi nombre es",
+     "“My nombre es” (English “My” for Spanish “Mi”), on the page and in the PDF p. 6"
+    ]
+   ],
+   "vocabulary_items": {
+    "(Muy) Bien, gracias.": [
+     {
+      "prompt": "(Very) well, thanks.",
+      "answers": [
+       "Muy bien, gracias.",
+       "Bien, gracias."
+      ]
+     }
+    ],
+    "Encantado/a.": [
+     {
+      "prompt": "Nice to meet you.",
+      "answers": [
+       "Encantado.",
+       "Encantada."
+      ]
+     }
+    ],
+    "El gusto es mío. / Igualmente.": [
+     {
+      "prompt": "The pleasure is mine.",
+      "answers": [
+       "El gusto es mío."
+      ]
+     },
+     {
+      "prompt": "Likewise.",
+      "answers": [
+       "Igualmente."
+      ]
+     }
+    ]
+   },
+   "notes": [
+    {
+     "title": "El cactus viajero: ¿Qué onda?",
+     "sections": [
+      {
+       "heading": "Ways to say What’s up?",
+       "keep": [
+        [
+         "¿Qué onda? Yo soy el cactus viajero",
+         "¿Qué hacés?"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-21": {
+     "title": "Presentaciones",
+     "kind": "vocabulary",
+     "instructions": "Two new students meet after class. Type the expression missing from each line, as the answer that follows shows. They are students, so they use the informal forms (tú)."
+    },
+    "cid-22": {
+     "skip": "interactive video"
+    },
+    "cid-23": {
+     "skip": "interactive video"
+    }
+   }
+  },
+  "gramatica-estructura-1": {
+   "n": 3,
+   "title": "Subject pronouns and the verb ser",
+   "strip": [
+    " More information."
+   ],
+   "pdf_differs": [
+    {
+     "text": "One important difference between Spanish and English",
+     "why": "the online page says “not needed … unless there is confusion”, the PDF p. 10 “optional … unless there is ambiguity”; same meaning, the online wording is kept"
+    },
+    {
+     "text": "you are (plural; informal–only used in Spain)",
+     "why": "printed on PDF p. 10; the PDF text layer splits this table cell across the columns"
+    },
+    {
+     "text": "you are (plural: Both informal and formal in Latin America; formal in Spain)",
+     "why": "printed on PDF p. 10-11; the PDF text layer splits this table cell across the columns"
+    }
+   ],
+   "notes": [
+    {
+     "title": "Subject pronouns and the present tense of ser",
+     "sections": [
+      {
+       "heading": "¿Quién es Marlenie?",
+       "keep": [
+        [
+         "Marlenie is a university student"
+        ],
+        [
+         "¡Hola! Yo soy Marlenie.",
+         "In this introduction, Marlenie uses the verb ser"
+        ]
+       ]
+      },
+      {
+       "heading": "Subject pronouns",
+       "keep": [
+        [
+         "Number",
+         "ellos (masc.)/ellas (fem.)"
+        ]
+       ]
+      },
+      {
+       "heading": "The forms of ser",
+       "keep": [
+        [
+         "One important difference between Spanish and English",
+         "ellos (masc.)/ellas (fem.)"
+        ]
+       ]
+      },
+      {
+       "heading": "Using ser; negative sentences",
+       "keep": [
+        [
+         "You can use these forms of the verb ser",
+         "Bailey y Carolina no son responsables."
+        ]
+       ]
+      },
+      {
+       "heading": "Cognados (cognates)",
+       "keep": [
+        [
+         "inteligente paciente interesante"
+        ],
+        [
+         "In Spanish, adjectives have number"
+        ],
+        [
+         "Más cognados:"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-27": {
+     "title": "Pronombres",
+     "kind": "grammar",
+     "instructions": "Which situation is this subject pronoun for? Pick one. (Vosotros is used only in Spain; in Latin America ustedes is used with friends too.)"
+    },
+    "cid-28": {
+     "skip": "every adjective fits every person (a personal description, no key)"
+    },
+    "cid-29": {
+     "title": "El primer día de clase",
+     "kind": "grammar",
+     "instructions": "It is the first day of class. Type the form of ser missing from each line of the dialogue."
+    }
+   }
+  },
+  "y-despues-uso-forma-y-cultura": {
+   "skip": "built on a YouTube music video and Wikipedia pages (not imported)"
+  },
+  "mas-comunicacion": {
+   "n": 4,
+   "title": "Hay y los números del 0 al 30",
+   "recordings": {
+    "Trayectos_Mod0_Audio0.3.1-1.mp3": "numbers"
+   },
+   "numbers_topic": "Los números del 0 al 30",
+   "notes": [
+    {
+     "title": "Hay; the numbers 0-30",
+     "sections": [
+      {
+       "heading": "Hay (there is, there are)",
+       "keep": [
+        [
+         "Have you discovered what hay means",
+         "If we want to use hay in a negative sentence"
+        ]
+       ]
+      },
+      {
+       "heading": "Uno, una, un; veintiuno",
+       "keep": [
+        [
+         "The number one has several forms",
+         "Another interesting number is twenty-one"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-30": {
+     "title": "¿Qué número falta?",
+     "kind": "vocabulary",
+     "prompts": "numbers",
+     "instructions": "Write each number in Spanish words. (The publisher shows a calendar with these dates missing; iBeto gives the numbers instead of the picture.)"
+    },
+    "cid-31": {
+     "skip": "memory game with picture cards"
+    },
+    "cid-32": {
+     "skip": "interactive video"
+    }
+   }
+  },
+  "gramatica-estructura-2": {
+   "n": 5,
+   "title": "Question words",
+   "notes": [
+    {
+     "title": "Question words",
+     "sections": [
+      {
+       "heading": "¡Los estudiantes preguntan!",
+       "keep": [
+        [
+         "Carolina es una estudiante universitaria"
+        ],
+        [
+         "Carolina: ¡Los estudiantes preguntan!",
+         "Carolina: ¡Muchas gracias!"
+        ]
+       ]
+      },
+      {
+       "heading": "Question words that work as in English",
+       "keep": [
+        [
+         "Did you discover what each question word means?",
+         "As you can see, like in English"
+        ]
+       ]
+      },
+      {
+       "heading": "Question words that change",
+       "keep": [
+        [
+         "Question words that are different in Spanish",
+         "Notice that questions in Spanish always start"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "activities": [
+    {
+     "id": "a11",
+     "page": 21,
+     "kind": "grammar",
+     "title": "Las preguntas de Mariana",
+     "quote": "Actividad 0-11. Las preguntas de Mariana",
+     "instructions": "Actividad 0-11 (textbook p. 21): Mariana, an international student, writes with questions about your university. Type the question word missing from each question; the words after it tell you what she is asking. (Key written by iBeto.)",
+     "items": [
+      {
+       "prompt": "1. ¿____ están? Yo estoy muy bien.",
+       "quote": "¿______________ están? Yo estoy muy bien.",
+       "answers": [
+        "Cómo"
+       ]
+      },
+      {
+       "prompt": "2. ¿____ son los profesores en la universidad? ¿Son serios? ¿Son difíciles?",
+       "quote": "2. ¿______________ son los profesores en la",
+       "answers": [
+        "Cómo"
+       ]
+      },
+      {
+       "prompt": "3. ¿____ libros (books) hay para la clase de Biología 101? ¿Uno? ¿Dos?",
+       "quote": "3. ¿ ______________ libros (books) hay para la clase de Biología 101? ¿Uno? ¿Dos?",
+       "answers": [
+        "Cuántos"
+       ]
+      },
+      {
+       "prompt": "4. ¿____ son los partidos (matches) de fútbol americano? ¿Son todos (all) en el estadio de la universidad?",
+       "quote": "4. ¿ ______________ son los partidos (matches) de fútbol americano?",
+       "answers": [
+        "Dónde"
+       ]
+      },
+      {
+       "prompt": "5. ¿____ son los exámenes finales? ¿En diciembre?",
+       "quote": "5. ¿ ______________ son los exámenes finales? ¿En diciembre?",
+       "answers": [
+        "Cuándo"
+       ]
+      },
+      {
+       "prompt": "6. ¿____ es una ciudad interesante en Tejas? ¿Austin? ¿Houston?",
+       "quote": "6. ¿ ______________ es una ciudad interesante en Tejas? ¿Austin? ¿Houston?",
+       "answers": [
+        "Cuál"
+       ]
+      },
+      {
+       "prompt": "7. ¿____ es José Antonio Navarro? ¿Es un profesor?",
+       "quote": "7. ¿ ______________ es José Antonio Navarro? ¿Es un profesor?",
+       "answers": [
+        "Quién"
+       ]
+      },
+      {
+       "prompt": "8. ¿____ son la mayoría de los estudiantes de la universidad? ¿De Tejas?",
+       "quote": "8. ¿ ______________ son la mayoría de los estudiantes de la universidad? ¿De Tejas?",
+       "answers": [
+        "De dónde"
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-33": {
+     "title": "Interrogativa correcta",
+     "kind": "grammar",
+     "instructions": "Pick the question word that fits; the answer after the question tells you what is asked."
+    },
+    "cid-34": {
+     "title": "Palabras",
+     "kind": "grammar",
+     "instructions": "Type the question word missing from each question (cómo, quién, dónde, cuándo, cuál)."
+    },
+    "cid-35": {
+     "title": "Palabras en orden",
+     "kind": "grammar",
+     "instructions": "Here is the answer: write the question. Use the words of the publisher's word set and the order ¿question word + verb + subject?",
+     "rebuild": [
+      {
+       "prompt": "Son Pete, Andy y Marta.",
+       "answers": [
+        "¿Quiénes son tus amigos?"
+       ]
+      },
+      {
+       "prompt": "Ella es responsable y ordenada.",
+       "answers": [
+        "¿Cómo es la profesora?"
+       ]
+      },
+      {
+       "prompt": "Está en el edificio (building) Rogers.",
+       "answers": [
+        "¿Dónde está la clase de español?"
+       ]
+      },
+      {
+       "prompt": "Mi número es 512-333-5555.",
+       "answers": [
+        "¿Cuál es tu número de teléfono?"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "el-alfabeto-espanol": {
+   "n": 6,
+   "title": "El alfabeto español",
+   "recordings": {
+    "Trayectos_Mod0_Letra*": "letter"
+   },
+   "pdf_differs": [
+    {
+     "text": "More information on the pronunciation of Spanish letters",
+     "why": "the online page runs the box heading into its first paragraph; both are printed on PDF p. 25"
+    }
+   ],
+   "notes": [
+    {
+     "title": "The Spanish alphabet and its sounds",
+     "sections": [
+      {
+       "heading": "El alfabeto",
+       "keep": [
+        [
+         "In Spanish, there are twenty-seven letters"
+        ]
+       ]
+      },
+      {
+       "heading": "Pronunciation of Spanish letters",
+       "keep": [
+        [
+         "More information on the pronunciation of Spanish letters",
+         "When r is at the beginning or in the middle of a word"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-36": {
+     "title": "Adivina palabras",
+     "kind": "pronunciation",
+     "instructions": "Each word is spelled out letter by letter (pe-i-zeta…). Type the word."
+    },
+    "cid-37": {
+     "title": "Deletrea",
+     "kind": "pronunciation",
+     "instructions": "Spell each word with the names of its letters, joined by hyphens (lápiz: ele-a-pe-i-zeta)."
+    },
+    "cid-38": {
+     "title": "¿Qué palabra es?",
+     "kind": "listening",
+     "instructions": "Listen to each word being spelled, then type the word."
+    }
+   }
+  },
+  "las-expresiones-de-la-clase": {
+   "n": 7,
+   "title": "Las expresiones de la clase",
+   "recordings": {
+    "Trayectos_Mod0_Audio0.5*": "vocabulary"
+   },
+   "vocabulary": [
+    {
+     "audio": "Trayectos_Mod0_Audio0.5-1.mp3",
+     "topic": "El instructor / La instructora",
+     "gloss_topic": "what the instructor says",
+     "rows": [
+      "Cierren los libros.",
+      "De tarea…"
+     ],
+     "book_rows": {
+      "pages": [
+       30,
+       31
+      ],
+      "why": "the four picture captions of p. 30-31 (the pictures are not used); English by iBeto",
+      "rows": [
+       [
+        "Abran los libros en la página 8, por favor",
+        "Open your books to page 8, please."
+       ],
+       [
+        "Levanten la mano, por favor.",
+        "Raise your hand, please."
+       ],
+       [
+        "Escuchen, por favor.",
+        "Listen, please."
+       ],
+       [
+        "Escriban, por favor.",
+        "Write, please."
+       ]
+      ]
+     }
+    },
+    {
+     "audio": "Trayectos_Mod0_Audio0.5.1-1.mp3",
+     "topic": "Los estudiantes",
+     "gloss_topic": "what students say",
+     "rows": [
+      "Sí, comprendo. / No, no comprendo. No entiendo.",
+      "Lo siento, no sé."
+     ]
+    }
+   ],
+   "vocabulary_items": {
+    "De tarea…": [
+     {
+      "prompt": "For homework…",
+      "answers": [
+       "De tarea"
+      ]
+     }
+    ],
+    "Tengo una pregunta…": [
+     {
+      "prompt": "I have a question…",
+      "answers": [
+       "Tengo una pregunta"
+      ]
+     }
+    ],
+    "Sí, comprendo. / No, no comprendo. No entiendo.": [
+     {
+      "prompt": "Yes, I understand.",
+      "answers": [
+       "Sí, comprendo."
+      ]
+     },
+     {
+      "prompt": "No, I don’t understand.",
+      "answers": [
+       "No, no comprendo.",
+       "No entiendo.",
+       "No, no entiendo."
+      ]
+     }
+    ]
+   },
+   "practica": {
+    "cid-39": {
+     "skip": "the drop zones are pictures"
+    },
+    "cid-40": {
+     "title": "Instrucciones",
+     "kind": "vocabulary",
+     "instructions": "What would your Spanish instructor say in each situation? Type the expression."
+    },
+    "cid-41": {
+     "title": "Verdadero o falso",
+     "kind": "reading",
+     "instructions": "Read the conversation between an instructor and two students, then answer Verdadero (true) or Falso (false) for each statement."
+    }
+   }
+  },
+  "para-terminar-a-escuchar": {
+   "n": 8,
+   "title": "¡A escuchar! Los hispanos hablan",
+   "recordings": {
+    "Trayectos_Mod0_Audio0.6.*": "self_check"
+   },
+   "self_check": {
+    "questions": [
+     "¿Cómo se llama?",
+     "¿Cuántos estudiantes hay en su clase?"
+    ],
+    "instructions": "Four instructors from different countries introduce themselves: listen for the accents. Listen to {speaker} and answer each question in Spanish, then listen again to check your answers (the book gives no key).",
+    "cues": "Listen again and check your answer against the recording."
+   }
+  }
+ }
+}

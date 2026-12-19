@@ -24,6 +24,7 @@ from ibeto.packs.jpn101 import add_japanese_starter
 from ibeto.packs.lesson_path import add_step_legacy
 from ibeto.packs.lets_learn_english import add_english_course
 from ibeto.packs.lookup import CHECKS_AUX, FACTS_V2, GROUNDING_CONFIG
+from ibeto.packs.trayectos import add_spanish_course
 
 PACK_FORMAT = 1
 # Retrieval v2 cue words: articles, auxiliaries and grammar terms that are usually the OPTIONS
@@ -42,6 +43,7 @@ _HOMOGRAPHS = Path(__file__).with_name("de_english_homographs.json")
 LANGS = {
     "en": {"name": "English", "endonym": "English", "articles": {}},
     "fr": {"name": "French", "endonym": "Français", "articles": {}},
+    "es": {"name": "Spanish", "endonym": "Español", "articles": {}},
     "ja": {"name": "Japanese", "endonym": "日本語", "articles": {}},
     "de": {"name": "German", "endonym": "Deutsch", "articles": {"m": "der", "f": "die", "n": "das"},
            "grounding": {"cue_words": _DE_CUES,
@@ -166,14 +168,21 @@ def build_english(raw: Path, out: Path, audio_dir: Path, built: str | None = Non
     return build_course("en", out, lambda con: add_english_course(con, raw, audio_dir), built)
 
 
+def build_spanish(raw: Path, out: Path, audio_dir: Path, built: str | None = None) -> dict:
+    """The Spanish course pack (Trayectos Vol. 1, the modules imported so far) from the pinned inputs in `raw`; its
+    recordings are encoded into `audio_dir`."""
+    return build_course("es", out, lambda con: add_spanish_course(con, raw, audio_dir), built)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("lang", choices=sorted(LANGS))
     ap.add_argument("--kaikki", help="kaikki.org JSONL for the German pack")
     ap.add_argument("--fi", type=Path, help="dir with the pinned Français interactif inputs (fr)")
-    ap.add_argument("--audio", type=Path, help="dir the French recordings are encoded into (fr)")
+    ap.add_argument("--audio", type=Path, help="dir the course recordings are encoded into (en, es, fr)")
     ap.add_argument("--jpn101", type=Path, help="dir with the pinned JPN101 PDFs (ja)")
     ap.add_argument("--lle", type=Path, help="dir with the pinned Let's Learn English inputs (en)")
+    ap.add_argument("--tr", type=Path, help="dir with the pinned Trayectos inputs (es)")
     ap.add_argument("--dib", help="dir with Deutsch im Blick voc{N}.html pages (de only)")
     ap.add_argument("--grimm", help="dir with Grimm Grammar <slug>.html pages (de only)")
     ap.add_argument("--out", required=True)
@@ -186,6 +195,11 @@ def main() -> None:
         if not args.lle or not args.audio or args.fi or args.kaikki:
             ap.error("the English course takes --lle, --audio and --out")
         print(f"{out}: {build_english(args.lle.expanduser(), out, args.audio.expanduser(), args.built)}")
+        return
+    if args.lang == "es":
+        if not args.tr or not args.audio or args.fi or args.kaikki:
+            ap.error("the Spanish course takes --tr, --audio and --out")
+        print(f"{out}: {build_spanish(args.tr.expanduser(), out, args.audio.expanduser(), args.built)}")
         return
     if args.lang == "ja":
         if not args.jpn101 or args.fi or args.kaikki:

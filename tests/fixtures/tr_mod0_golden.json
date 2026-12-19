@@ -1,0 +1,4612 @@
+{
+ "source": [
+  [
+   "tr-book",
+   "Trayectos, Volume 1: Mi vida en la universidad (2023): textbook",
+   "Gabriela C. Zapata et al. · COERLL (University of Texas at Austin) / Texas A&M University",
+   "CC BY-SA 4.0 (p. iii)",
+   "https://trayectosoer.org/wp-content/uploads/Trayectos_Vol1-2023.pdf",
+   "1 textbook exercises adapted for one learner and 4 vocabulary rows from the textbook: mod0 Actividad 0-11 (p. 21): answer key written by iBeto; mod0 list “El instructor / La instructora”: 4 rows from the four picture captions of p. 30-31 (the pictures are not used); English by iBeto. Licence: https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "tr-practica",
+   "Trayectos Práctica individual: self-correcting sets",
+   "Gabriela C. Zapata et al. · COERLL (University of Texas at Austin) / Texas A&M University",
+   "CC BY-SA 4.0 (page footer; the sets' H5P metadata states no licence)",
+   "https://trayectos.coerll.utexas.edu/?p=1552",
+   "15 sets with the publisher's keys and English instructions by iBeto; not shown (pictures, videos, no key): Vol1_Module0_activity5_Más presentaciones (interactive video), Vol1_Module0_Activity6_Entre compañeros (interactive video), Vol1_Module0_Activity11_Descripciones (every adjective fits every person (a personal description, no key)), Vol1_Module0_Activity14_¿Cuántos hay? (memory game with picture cards), Vol1_Module0_Acitivity15_Matemáticas (interactive video), Vol1_Module0_Activity22_¿Qué hacen? (the drop zones are pictures). “Vol1_Module0_Activity13_¿Qué número falta?”: the digits instead of the calendar picture; “Vol1_Module0_Activity18_Palabras en orden”: the word-order board as typed questions. The spelled-word recordings are public domain (Paloma Serrano, CC PDM, H5P metadata). Licence: https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "tr-site",
+   "Trayectos online edition: module pages and their recordings",
+   "Gabriela C. Zapata et al. · COERLL (University of Texas at Austin) / Texas A&M University",
+   "CC BY-SA 4.0 (page footer)",
+   "https://trayectosoer.org/v1/",
+   "8 vocabulary lists (80 rows) as typed recall with accepted forms written by iBeto; dialogues as listen-and-read tasks with their transcripts; the alphabet as a listen-and-compare task; 7 notes of the grammar and usage explanations, every passage checked against the textbook PDF; 48 recordings re-encoded to 32 kbit/s AAC; English instructions by iBeto; pair work, images and videos left out. mod0 “Saludamos”: “My nombre es” (English “My” for Spanish “Mi”), on the page and in the PDF p. 6 corrected to “Mi nombre es”; mod0 “¡A escuchar! Los hispanos hablan”: the questions of the book's table as a self-check listening task per speaker. Licence: https://creativecommons.org/licenses/by-sa/4.0/"
+  ]
+ ],
+ "unit": [
+  [
+   "tr-0-01",
+   1,
+   "Level 1",
+   "Módulo introductorio · A conocernos",
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   2,
+   "Level 1",
+   "Módulo introductorio · Saludamos",
+   "tr-site"
+  ],
+  [
+   "tr-0-03",
+   3,
+   "Level 1",
+   "Módulo introductorio · Subject pronouns and the verb ser",
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   4,
+   "Level 1",
+   "Módulo introductorio · Hay y los números del 0 al 30",
+   "tr-site"
+  ],
+  [
+   "tr-0-05",
+   5,
+   "Level 1",
+   "Módulo introductorio · Question words",
+   "tr-site"
+  ],
+  [
+   "tr-0-06",
+   6,
+   "Level 1",
+   "Módulo introductorio · El alfabeto español",
+   "tr-site"
+  ],
+  [
+   "tr-0-07",
+   7,
+   "Level 1",
+   "Módulo introductorio · Las expresiones de la clase",
+   "tr-site"
+  ],
+  [
+   "tr-0-08",
+   8,
+   "Level 1",
+   "Módulo introductorio · ¡A escuchar! Los hispanos hablan",
+   "tr-site"
+  ]
+ ],
+ "step": [
+  [
+   "tr-0-01",
+   0,
+   "listening",
+   null,
+   "tr-0-01-d1",
+   1
+  ],
+  [
+   "tr-0-01",
+   1,
+   "listening",
+   null,
+   "tr-0-01-d2",
+   1
+  ],
+  [
+   "tr-0-01",
+   2,
+   "listening",
+   null,
+   "tr-0-01-d3",
+   1
+  ],
+  [
+   "tr-0-01",
+   3,
+   "reading",
+   "tr-0-01-dialogues",
+   null,
+   1
+  ],
+  [
+   "tr-0-01",
+   4,
+   "reading",
+   "tr-0-01-n1",
+   null,
+   1
+  ],
+  [
+   "tr-0-01",
+   5,
+   "vocabulary",
+   null,
+   "tr-0-01-p13",
+   1
+  ],
+  [
+   "tr-0-01",
+   6,
+   "vocabulary",
+   null,
+   "tr-0-01-p12",
+   1
+  ],
+  [
+   "tr-0-01",
+   7,
+   "vocabulary",
+   null,
+   "tr-0-01-p14",
+   1
+  ],
+  [
+   "tr-0-02",
+   0,
+   "vocabulary",
+   null,
+   "tr-0-02-v1",
+   1
+  ],
+  [
+   "tr-0-02",
+   1,
+   "vocabulary",
+   null,
+   "tr-0-02-v2",
+   1
+  ],
+  [
+   "tr-0-02",
+   2,
+   "vocabulary",
+   null,
+   "tr-0-02-v3",
+   1
+  ],
+  [
+   "tr-0-02",
+   3,
+   "vocabulary",
+   null,
+   "tr-0-02-v4",
+   1
+  ],
+  [
+   "tr-0-02",
+   4,
+   "vocabulary",
+   null,
+   "tr-0-02-v5",
+   1
+  ],
+  [
+   "tr-0-02",
+   5,
+   "reading",
+   "tr-0-02-n1",
+   null,
+   1
+  ],
+  [
+   "tr-0-02",
+   6,
+   "vocabulary",
+   null,
+   "tr-0-02-p21",
+   1
+  ],
+  [
+   "tr-0-03",
+   0,
+   "reading",
+   "tr-0-03-n1",
+   null,
+   1
+  ],
+  [
+   "tr-0-03",
+   1,
+   "grammar",
+   null,
+   "tr-0-03-p27",
+   1
+  ],
+  [
+   "tr-0-03",
+   2,
+   "grammar",
+   null,
+   "tr-0-03-p29",
+   1
+  ],
+  [
+   "tr-0-04",
+   0,
+   "vocabulary",
+   null,
+   "tr-0-04-v1",
+   1
+  ],
+  [
+   "tr-0-04",
+   1,
+   "reading",
+   "tr-0-04-n1",
+   null,
+   1
+  ],
+  [
+   "tr-0-04",
+   2,
+   "vocabulary",
+   null,
+   "tr-0-04-p30",
+   1
+  ],
+  [
+   "tr-0-05",
+   0,
+   "reading",
+   "tr-0-05-n1",
+   null,
+   1
+  ],
+  [
+   "tr-0-05",
+   1,
+   "grammar",
+   null,
+   "tr-0-05-a11",
+   1
+  ],
+  [
+   "tr-0-05",
+   2,
+   "grammar",
+   null,
+   "tr-0-05-p33",
+   1
+  ],
+  [
+   "tr-0-05",
+   3,
+   "grammar",
+   null,
+   "tr-0-05-p34",
+   1
+  ],
+  [
+   "tr-0-05",
+   4,
+   "grammar",
+   null,
+   "tr-0-05-p35",
+   1
+  ],
+  [
+   "tr-0-06",
+   0,
+   "pronunciation",
+   null,
+   "tr-0-06-letters",
+   1
+  ],
+  [
+   "tr-0-06",
+   1,
+   "reading",
+   "tr-0-06-n1",
+   null,
+   1
+  ],
+  [
+   "tr-0-06",
+   2,
+   "pronunciation",
+   null,
+   "tr-0-06-p36",
+   1
+  ],
+  [
+   "tr-0-06",
+   3,
+   "pronunciation",
+   null,
+   "tr-0-06-p37",
+   1
+  ],
+  [
+   "tr-0-06",
+   4,
+   "listening",
+   null,
+   "tr-0-06-p38",
+   1
+  ],
+  [
+   "tr-0-07",
+   0,
+   "vocabulary",
+   null,
+   "tr-0-07-v1",
+   1
+  ],
+  [
+   "tr-0-07",
+   1,
+   "vocabulary",
+   null,
+   "tr-0-07-v2",
+   1
+  ],
+  [
+   "tr-0-07",
+   2,
+   "vocabulary",
+   null,
+   "tr-0-07-p40",
+   1
+  ],
+  [
+   "tr-0-07",
+   3,
+   "reading",
+   null,
+   "tr-0-07-p41",
+   1
+  ],
+  [
+   "tr-0-08",
+   0,
+   "listening",
+   null,
+   "tr-0-08-s1",
+   1
+  ],
+  [
+   "tr-0-08",
+   1,
+   "listening",
+   null,
+   "tr-0-08-s2",
+   1
+  ],
+  [
+   "tr-0-08",
+   2,
+   "listening",
+   null,
+   "tr-0-08-s3",
+   1
+  ],
+  [
+   "tr-0-08",
+   3,
+   "listening",
+   null,
+   "tr-0-08-s4",
+   1
+  ]
+ ],
+ "activity": [
+  [
+   "tr-0-01-d1",
+   "tr-0-01",
+   "listening",
+   "Situación 1",
+   "Situación 1. Rosy and her boyfriend Ramón are having lunch with Rosy’s mother. Ramón and Rosy’s mother are meeting for the first time. Listen to the conversation (the recording above), then read each line aloud and compare with the recording.",
+   "self",
+   "tr-0-audio0.1.1-1",
+   "https://trayectosoer.org/v1/mod0/introduccion-comunicativa/",
+   "tr-site"
+  ],
+  [
+   "tr-0-01-d2",
+   "tr-0-01",
+   "listening",
+   "Situación 2",
+   "Situación 2. Mariana and Kareza are students at Texas A&M University and are very good friends. Mariana is with her new friend Jessica. On their way to class, they see Mariana’s good friend Kareza. Kareza and Jessica meet for the first time. Listen to the conversation (the recording above), then read each line aloud and compare with the recording.",
+   "self",
+   "tr-0-audio0.1.2",
+   "https://trayectosoer.org/v1/mod0/introduccion-comunicativa/",
+   "tr-site"
+  ],
+  [
+   "tr-0-01-d3",
+   "tr-0-01",
+   "listening",
+   "Situación 3",
+   "Situación 3. Dr. Suárez and Dr. Campos are new colleagues in the Department of Hispanic Studies. They are meeting for coffee to discuss a possible collaboration on a grant. Listen to the conversation (the recording above), then read each line aloud and compare with the recording.",
+   "self",
+   "tr-0-audio0.1.3-1",
+   "https://trayectosoer.org/v1/mod0/introduccion-comunicativa/",
+   "tr-site"
+  ],
+  [
+   "tr-0-01-p12",
+   "tr-0-01",
+   "vocabulary",
+   "Práctica: Saludos y despedidas: who is it for?",
+   "Who would you say this to? Pick the person. Pay attention to the register: formal (usted) or informal (tú).",
+   "choice",
+   null,
+   "https://trayectos.coerll.utexas.edu/?p=1552 (Vol1_Module0_Activity2_Saludos y despedidas)",
+   "tr-practica"
+  ],
+  [
+   "tr-0-01-p13",
+   "tr-0-01",
+   "vocabulary",
+   "Práctica: Saludos: the time of day",
+   "Which greeting would you use at each time? Pick a time for the greeting (a greeting can fit several times; any right time counts).",
+   "choice",
+   null,
+   "https://trayectos.coerll.utexas.edu/?p=1552 (Vol1_Module0_activity1_Saludos)",
+   "tr-practica"
+  ],
+  [
+   "tr-0-01-p14",
+   "tr-0-01",
+   "vocabulary",
+   "Práctica: Saludos, despedidas, presentaciones",
+   "Does the phrase fit the category? Saludos are greetings, despedidas goodbyes, presentaciones introductions. Answer Verdadero (true) or Falso (false).",
+   "choice",
+   null,
+   "https://trayectos.coerll.utexas.edu/?p=1552 (Vol1_Module0_Activity3_Categorías)",
+   "tr-practica"
+  ],
+  [
+   "tr-0-02-p21",
+   "tr-0-02",
+   "vocabulary",
+   "Práctica: Presentaciones",
+   "Two new students meet after class. Type the expression missing from each line, as the answer that follows shows. They are students, so they use the informal forms (tú).",
+   "exact",
+   null,
+   "https://trayectos.coerll.utexas.edu/?p=1565 (Vol1_Module0_activity4_Presentaciones)",
+   "tr-practica"
+  ],
+  [
+   "tr-0-02-v1",
+   "tr-0-02",
+   "vocabulary",
+   "Vocabulario: Saludamos (We greet people)",
+   "Listen to the list (the recording above), then give the Spanish for each English expression, as the list has it.",
+   "exact",
+   "tr-0-audio0.2.1-1",
+   "https://trayectosoer.org/v1/mod0/hablemos-mas/",
+   "tr-site"
+  ],
+  [
+   "tr-0-02-v2",
+   "tr-0-02",
+   "vocabulary",
+   "Vocabulario: Contestamos los saludos (We answer people’s greetings)",
+   "Listen to the list (the recording above), then give the Spanish for each English expression, as the list has it.",
+   "exact",
+   "tr-0-audio0.2.2-1",
+   "https://trayectosoer.org/v1/mod0/hablemos-mas/",
+   "tr-site"
+  ],
+  [
+   "tr-0-02-v3",
+   "tr-0-02",
+   "vocabulary",
+   "Vocabulario: Nos despedimos (We say goodbye)",
+   "Listen to the list (the recording above), then give the Spanish for each English expression, as the list has it.",
+   "exact",
+   "tr-0-audio0.2.3-1",
+   "https://trayectosoer.org/v1/mod0/hablemos-mas/",
+   "tr-site"
+  ],
+  [
+   "tr-0-02-v4",
+   "tr-0-02",
+   "vocabulary",
+   "Vocabulario: Conocemos a la gente (We get to know people)",
+   "Listen to the list (the recording above), then give the Spanish for each English expression, as the list has it.",
+   "exact",
+   "tr-0-audio0.2.4-1",
+   "https://trayectosoer.org/v1/mod0/hablemos-mas/",
+   "tr-site"
+  ],
+  [
+   "tr-0-02-v5",
+   "tr-0-02",
+   "vocabulary",
+   "Vocabulario: Nos presentamos (We introduce ourselves)",
+   "Listen to the list (the recording above), then give the Spanish for each English expression, as the list has it.",
+   "exact",
+   "tr-0-audio0.2.5-1",
+   "https://trayectosoer.org/v1/mod0/hablemos-mas/",
+   "tr-site"
+  ],
+  [
+   "tr-0-03-p27",
+   "tr-0-03",
+   "grammar",
+   "Práctica: Pronombres",
+   "Which situation is this subject pronoun for? Pick one. (Vosotros is used only in Spain; in Latin America ustedes is used with friends too.)",
+   "choice",
+   null,
+   "https://trayectos.coerll.utexas.edu/?p=1637 (Vol1_Module0_Activity10_Pronombres)",
+   "tr-practica"
+  ],
+  [
+   "tr-0-03-p29",
+   "tr-0-03",
+   "grammar",
+   "Práctica: El primer día de clase",
+   "It is the first day of class. Type the form of ser missing from each line of the dialogue.",
+   "exact",
+   null,
+   "https://trayectos.coerll.utexas.edu/?p=1637 (Vol1_Module0_Activity12_El primer día de clase)",
+   "tr-practica"
+  ],
+  [
+   "tr-0-04-p30",
+   "tr-0-04",
+   "vocabulary",
+   "Práctica: ¿Qué número falta?",
+   "Write each number in Spanish words. (The publisher shows a calendar with these dates missing; iBeto gives the numbers instead of the picture.)",
+   "exact",
+   null,
+   "https://trayectos.coerll.utexas.edu/?p=1641 (Vol1_Module0_Activity13_¿Qué número falta?)",
+   "tr-practica"
+  ],
+  [
+   "tr-0-04-v1",
+   "tr-0-04",
+   "vocabulary",
+   "Vocabulario: Los números del 0 al 30",
+   "Listen to the numbers (the recording above), then write each number in Spanish words.",
+   "exact",
+   "tr-0-audio0.3.1-1",
+   "https://trayectosoer.org/v1/mod0/mas-comunicacion/",
+   "tr-site"
+  ],
+  [
+   "tr-0-05-a11",
+   "tr-0-05",
+   "grammar",
+   "Las preguntas de Mariana",
+   "Actividad 0-11 (textbook p. 21): Mariana, an international student, writes with questions about your university. Type the question word missing from each question; the words after it tell you what she is asking. (Key written by iBeto.)",
+   "exact",
+   null,
+   "textbook p. 21, Actividad 0-11",
+   "tr-book"
+  ],
+  [
+   "tr-0-05-p33",
+   "tr-0-05",
+   "grammar",
+   "Práctica: Interrogativa correcta",
+   "Pick the question word that fits; the answer after the question tells you what is asked.",
+   "choice",
+   null,
+   "https://trayectos.coerll.utexas.edu/?p=1646 (Vol1_Module0_Activity16_Interrogativa correcta)",
+   "tr-practica"
+  ],
+  [
+   "tr-0-05-p34",
+   "tr-0-05",
+   "grammar",
+   "Práctica: Palabras",
+   "Type the question word missing from each question (cómo, quién, dónde, cuándo, cuál).",
+   "exact",
+   null,
+   "https://trayectos.coerll.utexas.edu/?p=1646 (Vol1_Module0_Activity17_Palabras)",
+   "tr-practica"
+  ],
+  [
+   "tr-0-05-p35",
+   "tr-0-05",
+   "grammar",
+   "Práctica: Palabras en orden",
+   "Here is the answer: write the question. Use the words of the publisher's word set and the order ¿question word + verb + subject?",
+   "exact",
+   null,
+   "https://trayectos.coerll.utexas.edu/?p=1646 (Vol1_Module0_Activity18_Palabras en orden)",
+   "tr-practica"
+  ],
+  [
+   "tr-0-06-letters",
+   "tr-0-06",
+   "pronunciation",
+   "El alfabeto: las letras",
+   "For each letter, say its name and the three example words aloud, then play the recording and compare.",
+   "self",
+   null,
+   "https://trayectosoer.org/v1/mod0/el-alfabeto-espanol/",
+   "tr-site"
+  ],
+  [
+   "tr-0-06-p36",
+   "tr-0-06",
+   "pronunciation",
+   "Práctica: Adivina palabras",
+   "Each word is spelled out letter by letter (pe-i-zeta…). Type the word.",
+   "exact",
+   null,
+   "https://trayectos.coerll.utexas.edu/?p=1648 (Vol1_Module0_Activity19_Adivina palabras)",
+   "tr-practica"
+  ],
+  [
+   "tr-0-06-p37",
+   "tr-0-06",
+   "pronunciation",
+   "Práctica: Deletrea",
+   "Spell each word with the names of its letters, joined by hyphens (lápiz: ele-a-pe-i-zeta).",
+   "exact",
+   null,
+   "https://trayectos.coerll.utexas.edu/?p=1648 (Vol1_Module0_Activity20_Deletrea)",
+   "tr-practica"
+  ],
+  [
+   "tr-0-06-p38",
+   "tr-0-06",
+   "listening",
+   "Práctica: ¿Qué palabra es?",
+   "Listen to each word being spelled, then type the word.",
+   "exact",
+   null,
+   "https://trayectos.coerll.utexas.edu/?p=1648 (Vol1_Module0_Activity21_¿Qué palabra es?)",
+   "tr-practica"
+  ],
+  [
+   "tr-0-07-p40",
+   "tr-0-07",
+   "vocabulary",
+   "Práctica: Instrucciones",
+   "What would your Spanish instructor say in each situation? Type the expression.",
+   "exact",
+   null,
+   "https://trayectos.coerll.utexas.edu/?p=1650 (Vol1_Module0_Activity23_Instrucciones)",
+   "tr-practica"
+  ],
+  [
+   "tr-0-07-p41",
+   "tr-0-07",
+   "reading",
+   "Práctica: Verdadero o falso",
+   "Read the conversation between an instructor and two students, then answer Verdadero (true) or Falso (false) for each statement.",
+   "choice",
+   null,
+   "https://trayectos.coerll.utexas.edu/?p=1650 (Vol1_Module0_Activity24_Verdadero o falso)",
+   "tr-practica"
+  ],
+  [
+   "tr-0-07-v1",
+   "tr-0-07",
+   "vocabulary",
+   "Vocabulario: El instructor / La instructora (what the instructor says)",
+   "Listen to the list (the recording above), then give the Spanish for each English expression, as the list has it.",
+   "exact",
+   "tr-0-audio0.5-1",
+   "https://trayectosoer.org/v1/mod0/las-expresiones-de-la-clase/",
+   "tr-site"
+  ],
+  [
+   "tr-0-07-v2",
+   "tr-0-07",
+   "vocabulary",
+   "Vocabulario: Los estudiantes (what students say)",
+   "Listen to the list (the recording above), then give the Spanish for each English expression, as the list has it.",
+   "exact",
+   "tr-0-audio0.5.1-1",
+   "https://trayectosoer.org/v1/mod0/las-expresiones-de-la-clase/",
+   "tr-site"
+  ],
+  [
+   "tr-0-08-s1",
+   "tr-0-08",
+   "listening",
+   "Los hispanos hablan: Instructora 1",
+   "Four instructors from different countries introduce themselves: listen for the accents. Listen to Instructora 1 and answer each question in Spanish, then listen again to check your answers (the book gives no key). (Task adapted by iBeto for one learner.)",
+   "self",
+   "tr-0-audio0.6.1-1",
+   "https://trayectosoer.org/v1/mod0/para-terminar-a-escuchar/",
+   "tr-site"
+  ],
+  [
+   "tr-0-08-s2",
+   "tr-0-08",
+   "listening",
+   "Los hispanos hablan: Instructor 2",
+   "Four instructors from different countries introduce themselves: listen for the accents. Listen to Instructor 2 and answer each question in Spanish, then listen again to check your answers (the book gives no key). (Task adapted by iBeto for one learner.)",
+   "self",
+   "tr-0-audio0.6.2-1",
+   "https://trayectosoer.org/v1/mod0/para-terminar-a-escuchar/",
+   "tr-site"
+  ],
+  [
+   "tr-0-08-s3",
+   "tr-0-08",
+   "listening",
+   "Los hispanos hablan: Instructora 3",
+   "Four instructors from different countries introduce themselves: listen for the accents. Listen to Instructora 3 and answer each question in Spanish, then listen again to check your answers (the book gives no key). (Task adapted by iBeto for one learner.)",
+   "self",
+   "tr-0-audio0.6.3-1",
+   "https://trayectosoer.org/v1/mod0/para-terminar-a-escuchar/",
+   "tr-site"
+  ],
+  [
+   "tr-0-08-s4",
+   "tr-0-08",
+   "listening",
+   "Los hispanos hablan: Instructora 4",
+   "Four instructors from different countries introduce themselves: listen for the accents. Listen to Instructora 4 and answer each question in Spanish, then listen again to check your answers (the book gives no key). (Task adapted by iBeto for one learner.)",
+   "self",
+   "tr-0-audio0.6.4-1",
+   "https://trayectosoer.org/v1/mod0/para-terminar-a-escuchar/",
+   "tr-site"
+  ]
+ ],
+ "item": [
+  [
+   "tr-0-01-d1",
+   0,
+   "Rosy: ¡Hola, mamá! ¿Cómo estás?",
+   "[]",
+   null,
+   "Rosy: ¡Hola, mamá! ¿Cómo estás?",
+   "Read the line aloud, then compare with the speaker in the recording.",
+   null
+  ],
+  [
+   "tr-0-01-d1",
+   1,
+   "Mamá de Rosy: ¡Hola, hijita! Bastante bien, gracias. ¿Y tú?",
+   "[]",
+   null,
+   "Mamá de Rosy: ¡Hola, hijita! Bastante bien, gracias. ¿Y tú?",
+   "Read the line aloud, then compare with the speaker in the recording.",
+   null
+  ],
+  [
+   "tr-0-01-d1",
+   2,
+   "Rosy: Muy bien, gracias. Mami, este es mi novio. [Rosy looks at her boyfriend.]",
+   "[]",
+   null,
+   "Rosy: Muy bien, gracias. Mami, este es mi novio. [Rosy looks at her boyfriend.]",
+   "Read the line aloud, then compare with the speaker in the recording.",
+   null
+  ],
+  [
+   "tr-0-01-d1",
+   3,
+   "Mamá de Rosy: Buenos días, joven. ¿Cuál es su nombre?",
+   "[]",
+   null,
+   "Mamá de Rosy: Buenos días, joven. ¿Cuál es su nombre?",
+   "Read the line aloud, then compare with the speaker in the recording.",
+   null
+  ],
+  [
+   "tr-0-01-d1",
+   4,
+   "Ramón: Buenos días, Señora González. Me llamo Ramón. Mucho gusto.",
+   "[]",
+   null,
+   "Ramón: Buenos días, Señora González. Me llamo Ramón. Mucho gusto.",
+   "Read the line aloud, then compare with the speaker in the recording.",
+   null
+  ],
+  [
+   "tr-0-01-d1",
+   5,
+   "Mamá de Rosy: El gusto es mío, Ramón.",
+   "[]",
+   null,
+   "Mamá de Rosy: El gusto es mío, Ramón.",
+   "Read the line aloud, then compare with the speaker in the recording.",
+   null
+  ],
+  [
+   "tr-0-01-d2",
+   0,
+   "Kareza: ¡Mariana! ¿Qué tal la clase de español con la Srta. Ribota?",
+   "[]",
+   null,
+   "Kareza: ¡Mariana! ¿Qué tal la clase de español con la Srta. Ribota?",
+   "Read the line aloud, then compare with the speaker in the recording.",
+   null
+  ],
+  [
+   "tr-0-01-d2",
+   1,
+   "Mariana: Hola, Kareza. Muy bien. La clase es interesante.",
+   "[]",
+   null,
+   "Mariana: Hola, Kareza. Muy bien. La clase es interesante.",
+   "Read the line aloud, then compare with the speaker in the recording.",
+   null
+  ],
+  [
+   "tr-0-01-d2",
+   2,
+   "Jessica: ¡Howdy! Soy Jessica. ¿Y tú? ¿Cómo te llamas?",
+   "[]",
+   null,
+   "Jessica: ¡Howdy! Soy Jessica. ¿Y tú? ¿Cómo te llamas?",
+   "Read the line aloud, then compare with the speaker in the recording.",
+   null
+  ],
+  [
+   "tr-0-01-d2",
+   3,
+   "Kareza: Mi nombre es Kareza. Mucho gusto.",
+   "[]",
+   null,
+   "Kareza: Mi nombre es Kareza. Mucho gusto.",
+   "Read the line aloud, then compare with the speaker in the recording.",
+   null
+  ],
+  [
+   "tr-0-01-d2",
+   4,
+   "Jessica: Encantada. Y, ¿de dónde eres?",
+   "[]",
+   null,
+   "Jessica: Encantada. Y, ¿de dónde eres?",
+   "Read the line aloud, then compare with the speaker in the recording.",
+   null
+  ],
+  [
+   "tr-0-01-d2",
+   5,
+   "Kareza: Soy de Houston. ¿Y tú?",
+   "[]",
+   null,
+   "Kareza: Soy de Houston. ¿Y tú?",
+   "Read the line aloud, then compare with the speaker in the recording.",
+   null
+  ],
+  [
+   "tr-0-01-d2",
+   6,
+   "Jessica: Yo soy de Laredo.",
+   "[]",
+   null,
+   "Jessica: Yo soy de Laredo.",
+   "Read the line aloud, then compare with the speaker in the recording.",
+   null
+  ],
+  [
+   "tr-0-01-d2",
+   7,
+   "Mariana: OK, chicas. ¡Vamos que llegamos tarde a clase! (Come on! We’ll be late for class).",
+   "[]",
+   null,
+   "Mariana: OK, chicas. ¡Vamos que llegamos tarde a clase! (Come on! We’ll be late for class).",
+   "Read the line aloud, then compare with the speaker in the recording.",
+   null
+  ],
+  [
+   "tr-0-01-d3",
+   0,
+   "Dr. Suárez: Buenas tardes, Doctora Campos. ¿Cómo está usted?",
+   "[]",
+   null,
+   "Dr. Suárez: Buenas tardes, Doctora Campos. ¿Cómo está usted?",
+   "Read the line aloud, then compare with the speaker in the recording.",
+   null
+  ],
+  [
+   "tr-0-01-d3",
+   1,
+   "Dra. Campos: Bien, gracias. ¿Y usted?",
+   "[]",
+   null,
+   "Dra. Campos: Bien, gracias. ¿Y usted?",
+   "Read the line aloud, then compare with the speaker in the recording.",
+   null
+  ],
+  [
+   "tr-0-01-d3",
+   2,
+   "Dr. Suárez: Bastante bien. ¿De dónde es usted?",
+   "[]",
+   null,
+   "Dr. Suárez: Bastante bien. ¿De dónde es usted?",
+   "Read the line aloud, then compare with the speaker in the recording.",
+   null
+  ],
+  [
+   "tr-0-01-d3",
+   3,
+   "Dra. Campos: Soy de Perú. ¿Y usted?",
+   "[]",
+   null,
+   "Dra. Campos: Soy de Perú. ¿Y usted?",
+   "Read the line aloud, then compare with the speaker in the recording.",
+   null
+  ],
+  [
+   "tr-0-01-d3",
+   4,
+   "Dr. Suárez: Yo soy de Puerto Rico.",
+   "[]",
+   null,
+   "Dr. Suárez: Yo soy de Puerto Rico.",
+   "Read the line aloud, then compare with the speaker in the recording.",
+   null
+  ],
+  [
+   "tr-0-01-p12",
+   0,
+   "Buenos días, ¿cómo está usted?",
+   "[\"Doña Luisa\"]",
+   "[\"Doña Luisa\", \"Daniel\", \"Jackie\", \"Doctora Flores\", \"Robert\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-p12",
+   1,
+   "Hola Daniel, ¿qué tal?",
+   "[\"Daniel\"]",
+   "[\"Doña Luisa\", \"Daniel\", \"Jackie\", \"Doctora Flores\", \"Robert\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-p12",
+   2,
+   "¡Hasta luego!",
+   "[\"Jackie\"]",
+   "[\"Doña Luisa\", \"Daniel\", \"Jackie\", \"Doctora Flores\", \"Robert\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-p12",
+   3,
+   "Buenas tardes, ¿cómo está usted?",
+   "[\"Doctora Flores\"]",
+   "[\"Doña Luisa\", \"Daniel\", \"Jackie\", \"Doctora Flores\", \"Robert\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-p12",
+   4,
+   "Nos vemos.",
+   "[\"Robert\"]",
+   "[\"Doña Luisa\", \"Daniel\", \"Jackie\", \"Doctora Flores\", \"Robert\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-p13",
+   0,
+   "Buenos días",
+   "[\"6:30 a.m.\", \"10:30 a.m.\"]",
+   "[\"6:30 a.m.\", \"5:15 p.m.\", \"12:30 p.m.\", \"11:00 p.m.\", \"10:30 a.m.\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-p13",
+   1,
+   "Buenas tardes",
+   "[\"5:15 p.m.\", \"12:30 p.m.\"]",
+   "[\"6:30 a.m.\", \"5:15 p.m.\", \"12:30 p.m.\", \"11:00 p.m.\", \"10:30 a.m.\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-p13",
+   2,
+   "Buenas noches",
+   "[\"11:00 p.m.\"]",
+   "[\"6:30 a.m.\", \"5:15 p.m.\", \"12:30 p.m.\", \"11:00 p.m.\", \"10:30 a.m.\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-p14",
+   0,
+   "Saludos: Buenas tardes",
+   "[\"Verdadero\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-p14",
+   1,
+   "Saludos: Hola",
+   "[\"Verdadero\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-p14",
+   2,
+   "Saludos: Hasta luego",
+   "[\"Falso\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-p14",
+   3,
+   "Saludos: Soy de Dallas",
+   "[\"Falso\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-p14",
+   4,
+   "Despedidas: Me llamo Nuria",
+   "[\"Falso\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-p14",
+   5,
+   "Despedidas: Regular",
+   "[\"Falso\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-p14",
+   6,
+   "Despedidas: ¡Nos vemos!",
+   "[\"Verdadero\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-p14",
+   7,
+   "Despedidas: Chau",
+   "[\"Verdadero\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-p14",
+   8,
+   "Presentaciones: Bien, gracias.",
+   "[\"Falso\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-p14",
+   9,
+   "Presentaciones: ¿Cómo te llamas?",
+   "[\"Verdadero\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-p14",
+   10,
+   "Presentaciones: Mucho gusto",
+   "[\"Verdadero\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-p14",
+   11,
+   "Presentaciones: ¿De dónde eres?",
+   "[\"Verdadero\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-02-p21",
+   0,
+   "Matías: Hola, ¿____? Mucho gusto. Soy Matías.",
+   "[\"cómo te llamas\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-02-p21",
+   1,
+   "Liliana: Igualmente. Me llamo Liliana. ¿____?",
+   "[\"Cómo estás\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-02-p21",
+   2,
+   "Matías: Muy bien, gracias. ¿____?",
+   "[\"De dónde eres\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-02-p21",
+   3,
+   "Liliana: Pues soy de Cienfuegos, Cuba, ¿____?",
+   "[\"Y tú\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-02-p21",
+   4,
+   "Liliana: ¡Qué bien, Matías! Encantada de conocerte. ¡____!",
+   "[\"Nos vemos\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v1",
+   0,
+   "Good morning.",
+   "[\"Buenos días.\"]",
+   null,
+   "Buenos días.",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v1",
+   1,
+   "Good afternoon.",
+   "[\"Buenas tardes.\"]",
+   null,
+   "Buenas tardes.",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v1",
+   2,
+   "Good evening / night.",
+   "[\"Buenas noches.\"]",
+   null,
+   "Buenas noches.",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v1",
+   3,
+   "Hi! / Hello! (informal)",
+   "[\"¡Hola!\"]",
+   null,
+   "¡Hola!",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v1",
+   4,
+   "What’s up? (informal)",
+   "[\"¿Qué tal?\"]",
+   null,
+   "¿Qué tal?",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v1",
+   5,
+   "What’s new? (informal)",
+   "[\"¿Qué hay?\"]",
+   null,
+   "¿Qué hay?",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v1",
+   6,
+   "How’s it going?",
+   "[\"¿Cómo te va?\"]",
+   null,
+   "¿Cómo te va?",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v1",
+   7,
+   "How are you? (informal)",
+   "[\"¿Cómo estás?\"]",
+   null,
+   "¿Cómo estás?",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v1",
+   8,
+   "How are you? (formal)",
+   "[\"¿Cómo está usted?\"]",
+   null,
+   "¿Cómo está usted?",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v2",
+   0,
+   "(Very) well, thanks.",
+   "[\"Muy bien, gracias.\", \"Bien, gracias.\"]",
+   null,
+   "(Muy) Bien, gracias.",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v2",
+   1,
+   "Pretty well, thanks.",
+   "[\"Bastante bien, gracias.\"]",
+   null,
+   "Bastante bien, gracias.",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v2",
+   2,
+   "So-so",
+   "[\"Más o menos.\"]",
+   null,
+   "Más o menos.",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v2",
+   3,
+   "And you? (informal)",
+   "[\"¿Y tú?\"]",
+   null,
+   "¿Y tú?",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v2",
+   4,
+   "And you? (formal)",
+   "[\"¿Y usted?\"]",
+   null,
+   "¿Y usted?",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v3",
+   0,
+   "Bye! (informal)",
+   "[\"Chau.\"]",
+   null,
+   "Chau.",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v3",
+   1,
+   "Goodbye.",
+   "[\"Adiós.\"]",
+   null,
+   "Adiós.",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v3",
+   2,
+   "See you later.",
+   "[\"Hasta luego.\", \"Nos vemos.\"]",
+   null,
+   "Hasta luego. / Nos vemos.",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v3",
+   3,
+   "See you tomorrow.",
+   "[\"Hasta mañana.\"]",
+   null,
+   "Hasta mañana.",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v3",
+   4,
+   "See you soon.",
+   "[\"Hasta pronto.\"]",
+   null,
+   "Hasta pronto.",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v3",
+   5,
+   "Good night.",
+   "[\"Buenas noches.\"]",
+   null,
+   "Buenas noches.",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v4",
+   0,
+   "What’s your name? (informal)",
+   "[\"¿Cómo te llamas?\", \"¿Cuál es tu nombre?\"]",
+   null,
+   "¿Cómo te llamas? / ¿Cuál es tu nombre?",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v4",
+   1,
+   "What’s your name? (formal)",
+   "[\"¿Cómo se llama usted?\"]",
+   null,
+   "¿Cómo se llama usted?",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v4",
+   2,
+   "Where are you from? (informal)",
+   "[\"¿De dónde eres?\"]",
+   null,
+   "¿De dónde eres?",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v4",
+   3,
+   "Where are you from? (formal)",
+   "[\"¿De dónde es usted?\"]",
+   null,
+   "¿De dónde es usted?",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v5",
+   0,
+   "My name is…",
+   "[]",
+   null,
+   "Me llamo _____. / Mi nombre es ________.",
+   "Complete the pattern about yourself, then compare.",
+   null
+  ],
+  [
+   "tr-0-02-v5",
+   1,
+   "I am…",
+   "[]",
+   null,
+   "(Yo) Soy…",
+   "Complete the pattern about yourself, then compare.",
+   null
+  ],
+  [
+   "tr-0-02-v5",
+   2,
+   "I’m from",
+   "[]",
+   null,
+   "(Yo) Soy de…",
+   "Complete the pattern about yourself, then compare.",
+   null
+  ],
+  [
+   "tr-0-02-v5",
+   3,
+   "Nice to meet you.",
+   "[\"Mucho gusto.\", \"Encantado.\", \"Encantada.\"]",
+   null,
+   "Mucho gusto. / Encantado/a.",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v5",
+   4,
+   "The pleasure is mine.",
+   "[\"El gusto es mío.\"]",
+   null,
+   "El gusto es mío. / Igualmente.",
+   null,
+   null
+  ],
+  [
+   "tr-0-02-v5",
+   5,
+   "Likewise.",
+   "[\"Igualmente.\"]",
+   null,
+   "El gusto es mío. / Igualmente.",
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p27",
+   0,
+   "Yo",
+   "[\"Referring to yourself\"]",
+   "[\"Referring to the professor (male)\", \"Talking to Macy\", \"Talking to Andy and Marisa\", \"Referring to Andy, Marisa, and yourself\", \"Referring to yourself\", \"Talking about your mother\", \"Talking to Dr. Pérez\", \"Referring to Jackie and Tess\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p27",
+   1,
+   "Tú",
+   "[\"Talking to Macy\"]",
+   "[\"Referring to the professor (male)\", \"Talking to Macy\", \"Talking to Andy and Marisa\", \"Referring to Andy, Marisa, and yourself\", \"Referring to yourself\", \"Talking about your mother\", \"Talking to Dr. Pérez\", \"Referring to Jackie and Tess\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p27",
+   2,
+   "Él",
+   "[\"Referring to the professor (male)\"]",
+   "[\"Referring to the professor (male)\", \"Talking to Macy\", \"Talking to Andy and Marisa\", \"Referring to Andy, Marisa, and yourself\", \"Referring to yourself\", \"Talking about your mother\", \"Talking to Dr. Pérez\", \"Referring to Jackie and Tess\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p27",
+   3,
+   "Ella",
+   "[\"Talking about your mother\"]",
+   "[\"Referring to the professor (male)\", \"Talking to Macy\", \"Talking to Andy and Marisa\", \"Referring to Andy, Marisa, and yourself\", \"Referring to yourself\", \"Talking about your mother\", \"Talking to Dr. Pérez\", \"Referring to Jackie and Tess\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p27",
+   4,
+   "Usted",
+   "[\"Talking to Dr. Pérez\"]",
+   "[\"Referring to the professor (male)\", \"Talking to Macy\", \"Talking to Andy and Marisa\", \"Referring to Andy, Marisa, and yourself\", \"Referring to yourself\", \"Talking about your mother\", \"Talking to Dr. Pérez\", \"Referring to Jackie and Tess\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p27",
+   5,
+   "Nosotros",
+   "[\"Referring to Andy, Marisa, and yourself\"]",
+   "[\"Referring to the professor (male)\", \"Talking to Macy\", \"Talking to Andy and Marisa\", \"Referring to Andy, Marisa, and yourself\", \"Referring to yourself\", \"Talking about your mother\", \"Talking to Dr. Pérez\", \"Referring to Jackie and Tess\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p27",
+   6,
+   "Nosotras",
+   "[\"Referring to Andy, Marisa, and yourself\"]",
+   "[\"Referring to the professor (male)\", \"Talking to Macy\", \"Talking to Andy and Marisa\", \"Referring to Andy, Marisa, and yourself\", \"Referring to yourself\", \"Talking about your mother\", \"Talking to Dr. Pérez\", \"Referring to Jackie and Tess\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p27",
+   7,
+   "Vosotros",
+   "[\"Talking to Andy and Marisa\"]",
+   "[\"Referring to the professor (male)\", \"Talking to Macy\", \"Talking to Andy and Marisa\", \"Referring to Andy, Marisa, and yourself\", \"Referring to yourself\", \"Talking about your mother\", \"Talking to Dr. Pérez\", \"Referring to Jackie and Tess\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p27",
+   8,
+   "Ellas",
+   "[\"Referring to Jackie and Tess\"]",
+   "[\"Referring to the professor (male)\", \"Talking to Macy\", \"Talking to Andy and Marisa\", \"Referring to Andy, Marisa, and yourself\", \"Referring to yourself\", \"Talking about your mother\", \"Talking to Dr. Pérez\", \"Referring to Jackie and Tess\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p27",
+   9,
+   "Ustedes",
+   "[\"Talking to Andy and Marisa\"]",
+   "[\"Referring to the professor (male)\", \"Talking to Macy\", \"Talking to Andy and Marisa\", \"Referring to Andy, Marisa, and yourself\", \"Referring to yourself\", \"Talking about your mother\", \"Talking to Dr. Pérez\", \"Referring to Jackie and Tess\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p29",
+   0,
+   "Mckenzie: Daniel, te presento a Ramón. Ramón ____ nuevo (new) en la universidad.",
+   "[\"es\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p29",
+   1,
+   "Daniel: Hola, Ramón. ¿De dónde ____?",
+   "[\"eres\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p29",
+   2,
+   "Ramón: Yo ____ de Guatemala. Y ustedes, ¿… de aquí (from here)?",
+   "[\"soy\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p29",
+   3,
+   "Ramón: Yo … de Guatemala. Y ustedes, ¿____ de aquí (from here)?",
+   "[\"son\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p29",
+   4,
+   "Daniel: No, yo no ____ de aquí. Yo … de Tamaulipas, México.",
+   "[\"soy\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p29",
+   5,
+   "Daniel: No, yo no … de aquí. Yo ____ de Tamaulipas, México.",
+   "[\"soy\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p29",
+   6,
+   "Ramón: Mackenzie, ¿de dónde ____ tú?",
+   "[\"eres\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p29",
+   7,
+   "Mckenzie: Pues yo ____ de Houston.",
+   "[\"soy\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p29",
+   8,
+   "Ramón: ¡Mi compañero de cuarto (roommate) ____ de Houston también!",
+   "[\"es\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p29",
+   9,
+   "Daniel: Y la profesora, ¿de dónde ____ ?",
+   "[\"es\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p29",
+   10,
+   "Mckenzie: Ella ____ de San Antonio.",
+   "[\"es\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-p29",
+   11,
+   "Ramón: ¡Qué bien! San Antonio ____ mi ciudad favorita.",
+   "[\"es\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-p30",
+   0,
+   "3",
+   "[\"tres\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-p30",
+   1,
+   "6",
+   "[\"seis\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-p30",
+   2,
+   "9",
+   "[\"nueve\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-p30",
+   3,
+   "11",
+   "[\"once\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-p30",
+   4,
+   "14",
+   "[\"catorce\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-p30",
+   5,
+   "16",
+   "[\"dieciséis\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-p30",
+   6,
+   "18",
+   "[\"dieciocho\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-p30",
+   7,
+   "20",
+   "[\"veinte\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-p30",
+   8,
+   "24",
+   "[\"veinticuatro\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-p30",
+   9,
+   "28",
+   "[\"veintiocho\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-p30",
+   10,
+   "30",
+   "[\"treinta\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   0,
+   "0",
+   "[\"cero\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   1,
+   "1",
+   "[\"uno\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   2,
+   "2",
+   "[\"dos\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   3,
+   "3",
+   "[\"tres\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   4,
+   "4",
+   "[\"cuatro\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   5,
+   "5",
+   "[\"cinco\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   6,
+   "6",
+   "[\"seis\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   7,
+   "7",
+   "[\"siete\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   8,
+   "8",
+   "[\"ocho\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   9,
+   "9",
+   "[\"nueve\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   10,
+   "10",
+   "[\"diez\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   11,
+   "11",
+   "[\"once\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   12,
+   "12",
+   "[\"doce\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   13,
+   "13",
+   "[\"trece\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   14,
+   "14",
+   "[\"catorce\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   15,
+   "15",
+   "[\"quince\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   16,
+   "16",
+   "[\"dieciséis\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   17,
+   "17",
+   "[\"diecisiete\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   18,
+   "18",
+   "[\"dieciocho\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   19,
+   "19",
+   "[\"diecinueve\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   20,
+   "20",
+   "[\"veinte\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   21,
+   "21",
+   "[\"veintiuno\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   22,
+   "22",
+   "[\"veintidós\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   23,
+   "23",
+   "[\"veintitrés\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   24,
+   "24",
+   "[\"veinticuatro\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   25,
+   "25",
+   "[\"veinticinco\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   26,
+   "26",
+   "[\"veintiséis\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   27,
+   "27",
+   "[\"veintisiete\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   28,
+   "28",
+   "[\"veintiocho\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   29,
+   "29",
+   "[\"veintinueve\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-v1",
+   30,
+   "30",
+   "[\"treinta\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-a11",
+   0,
+   "1. ¿____ están? Yo estoy muy bien.",
+   "[\"Cómo\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-a11",
+   1,
+   "2. ¿____ son los profesores en la universidad? ¿Son serios? ¿Son difíciles?",
+   "[\"Cómo\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-a11",
+   2,
+   "3. ¿____ libros (books) hay para la clase de Biología 101? ¿Uno? ¿Dos?",
+   "[\"Cuántos\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-a11",
+   3,
+   "4. ¿____ son los partidos (matches) de fútbol americano? ¿Son todos (all) en el estadio de la universidad?",
+   "[\"Dónde\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-a11",
+   4,
+   "5. ¿____ son los exámenes finales? ¿En diciembre?",
+   "[\"Cuándo\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-a11",
+   5,
+   "6. ¿____ es una ciudad interesante en Tejas? ¿Austin? ¿Houston?",
+   "[\"Cuál\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-a11",
+   6,
+   "7. ¿____ es José Antonio Navarro? ¿Es un profesor?",
+   "[\"Quién\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-a11",
+   7,
+   "8. ¿____ son la mayoría de los estudiantes de la universidad? ¿De Tejas?",
+   "[\"De dónde\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-p33",
+   0,
+   "¿__________se llama él? Se llama Tony.",
+   "[\"Cómo\"]",
+   "[\"Cuándo\", \"Cómo\", \"Por qué\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-p33",
+   1,
+   "¿__________ está el diccionario? Está en la mesa.",
+   "[\"Dónde\"]",
+   "[\"Cómo\", \"Cuándo\", \"Dónde\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-p33",
+   2,
+   "¿___________es tu dirección? Es la Avenida 5.",
+   "[\"Cuál\"]",
+   "[\"Cuál\", \"Dónde\", \"Cómo\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-p33",
+   3,
+   "A: ¿__________es la fiesta de Marc? B: Es mañana a las 7 de la tarde.",
+   "[\"Cuándo\"]",
+   "[\"Dónde\", \"Cómo\", \"Cuándo\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-p33",
+   4,
+   "A: ¿__________ escritorios hay en la clase de español? B: Hay 27 escritorios.",
+   "[\"Cuántos\"]",
+   "[\"Cuántas\", \"Cuánto\", \"Cuántos\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-p34",
+   0,
+   "1. ¿____ se dice pencil en español?",
+   "[\"Cómo\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-p34",
+   1,
+   "2. ¿____ es tu profesora de español?",
+   "[\"Quién\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-p34",
+   2,
+   "3. ¿____ está el libro de español?",
+   "[\"Dónde\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-p34",
+   3,
+   "4. ¿____ es el examen?",
+   "[\"Cuándo\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-p34",
+   4,
+   "5. ¿____ es tu número de teléfono?",
+   "[\"Cuál\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-p34",
+   5,
+   "6. ¿____ te llamas?",
+   "[\"Cómo\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-p35",
+   0,
+   "Son Pete, Andy y Marta.",
+   "[\"¿Quiénes son tus amigos?\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-p35",
+   1,
+   "Ella es responsable y ordenada.",
+   "[\"¿Cómo es la profesora?\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-p35",
+   2,
+   "Está en el edificio (building) Rogers.",
+   "[\"¿Dónde está la clase de español?\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-p35",
+   3,
+   "Mi número es 512-333-5555.",
+   "[\"¿Cuál es tu número de teléfono?\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-06-letters",
+   0,
+   "a: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "a — a: armadillo, Álamo, San Antonio",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-a"
+  ],
+  [
+   "tr-0-06-letters",
+   1,
+   "b: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "b — be, be larga: bota, burro, bailar",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-b"
+  ],
+  [
+   "tr-0-06-letters",
+   2,
+   "c: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "c — ce: caballo, cactus, casería",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-c"
+  ],
+  [
+   "tr-0-06-letters",
+   3,
+   "d: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "d — de: Dallas, Río Grande, disparo",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-d"
+  ],
+  [
+   "tr-0-06-letters",
+   4,
+   "e: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "e — e: extenso, explorar, Eldorado",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-e"
+  ],
+  [
+   "tr-0-06-letters",
+   5,
+   "f: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "f — efe: fábrica, flor, familia",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-f"
+  ],
+  [
+   "tr-0-06-letters",
+   6,
+   "g: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "g — ge: generoso, gente, General Santa Ana",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-g"
+  ],
+  [
+   "tr-0-06-letters",
+   7,
+   "h: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "h — hache: heno, huerto, cohete",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-h"
+  ],
+  [
+   "tr-0-06-letters",
+   8,
+   "i: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "i — i: iguana, independencia, Irene",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-i"
+  ],
+  [
+   "tr-0-06-letters",
+   9,
+   "j: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "j — jota: jaripeo, jinete, jornalero",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-j"
+  ],
+  [
+   "tr-0-06-letters",
+   10,
+   "k: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "k — ca (ka): bikini, Karina, kilo",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-k"
+  ],
+  [
+   "tr-0-06-letters",
+   11,
+   "l: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "l — ele: Libélula, Laredo, libreta",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-l"
+  ],
+  [
+   "tr-0-06-letters",
+   12,
+   "m: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "m — eme: margarita, campesino, maestro",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-m"
+  ],
+  [
+   "tr-0-06-letters",
+   13,
+   "n: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "n — ene: Nevada, Natalia, Navarro",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-n"
+  ],
+  [
+   "tr-0-06-letters",
+   14,
+   "ñ: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "ñ — eñe: niño, ñandú, español",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letrañ"
+  ],
+  [
+   "tr-0-06-letters",
+   15,
+   "o: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "o — o: Odesa, petróleo, rodeo",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-o"
+  ],
+  [
+   "tr-0-06-letters",
+   16,
+   "p: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "p — pe: El Paso, pescador, patriota",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-p"
+  ],
+  [
+   "tr-0-06-letters",
+   17,
+   "q: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "q — cu: queso, Raquel, Quemado",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-q"
+  ],
+  [
+   "tr-0-06-letters",
+   18,
+   "r: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "r — erre: barril, becerro, corral",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-r"
+  ],
+  [
+   "tr-0-06-letters",
+   19,
+   "s: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "s — ese: Sarita, Salado, San Benito",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-s"
+  ],
+  [
+   "tr-0-06-letters",
+   20,
+   "t: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "t — te: Tejas, taco, tornado",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-t"
+  ],
+  [
+   "tr-0-06-letters",
+   21,
+   "u: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "u — u: Uvalde, único, universidad",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-u"
+  ],
+  [
+   "tr-0-06-letters",
+   22,
+   "v: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "v — uve, ve, or ve corta: vaca, vaquero, venado",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-v"
+  ],
+  [
+   "tr-0-06-letters",
+   23,
+   "w: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "w — uve doble, doble ve, or ve doble: Wildorado, Weslaco, kiwi",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-w"
+  ],
+  [
+   "tr-0-06-letters",
+   24,
+   "x: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "x — equis: anexar, xilofón, Extremadura",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-x"
+  ],
+  [
+   "tr-0-06-letters",
+   25,
+   "y: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "y — i griega or ye: yegua, Yucatán, yacaré",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-y"
+  ],
+  [
+   "tr-0-06-letters",
+   26,
+   "z: say the letter's name and the examples, then listen.",
+   "[]",
+   null,
+   "z — zeta: zoológico, zacate, corazón",
+   "Compare with the recording: Spanish vowels are short and clear.",
+   "tr-0-letra-z"
+  ],
+  [
+   "tr-0-06-p36",
+   0,
+   "- pe-i-zeta-a-erre-erre-a ____",
+   "[\"pizarra\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-06-p36",
+   1,
+   "- ele-i-be-erre-o ____",
+   "[\"libro\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-06-p36",
+   2,
+   "- eme-o-ce-hache-i-ele-a ____",
+   "[\"mochila\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-06-p36",
+   3,
+   "- e-ese-te-u-de-i-a-ene-te-e ____",
+   "[\"estudiante\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-06-p36",
+   4,
+   "- hache-o-erre-erre-i-be-ele-e ____",
+   "[\"horrible\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-06-p36",
+   5,
+   "- erre-e-ese-pe-o-ene-ese-a-be-ele-e ____",
+   "[\"responsable\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-06-p37",
+   0,
+   "- Lápiz ____",
+   "[\"ele-a-pe-i-zeta\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-06-p37",
+   1,
+   "- Profesor ____",
+   "[\"pe-erre-o-efe-e-ese-o-erre\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-06-p37",
+   2,
+   "- Optimista ____",
+   "[\"o-pe-te-i-eme-i-ese-te-a\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-06-p37",
+   3,
+   "- Inteligente ____",
+   "[\"i-ene-te-e-ele-i-ge-e-ene-te-e\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-06-p37",
+   4,
+   "- Mochila ____",
+   "[\"eme-o-ce-hache-i-ele-a\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-06-p37",
+   5,
+   "- Calculadora ____",
+   "[\"ce-a-ele-ce-u-ele-a-de-o-erre-a\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-06-p37",
+   6,
+   "- Responsable ____",
+   "[\"erre-e-ese-pe-o-ene-ese-a-be-ele-e\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-06-p38",
+   0,
+   "Word 1",
+   "[\"flor\"]",
+   null,
+   null,
+   null,
+   "tr-0-p38-1"
+  ],
+  [
+   "tr-0-06-p38",
+   1,
+   "Word 2",
+   "[\"rodeo\"]",
+   null,
+   null,
+   null,
+   "tr-0-p38-2"
+  ],
+  [
+   "tr-0-06-p38",
+   2,
+   "Word 3",
+   "[\"familia\"]",
+   null,
+   null,
+   null,
+   "tr-0-p38-3"
+  ],
+  [
+   "tr-0-06-p38",
+   3,
+   "Word 4",
+   "[\"amarillo\"]",
+   null,
+   null,
+   null,
+   "tr-0-p38-4"
+  ],
+  [
+   "tr-0-06-p38",
+   4,
+   "Word 5",
+   "[\"profesor\"]",
+   null,
+   null,
+   null,
+   "tr-0-p38-5"
+  ],
+  [
+   "tr-0-06-p38",
+   5,
+   "Word 6",
+   "[\"margarita\"]",
+   null,
+   null,
+   null,
+   "tr-0-p38-6"
+  ],
+  [
+   "tr-0-07-p40",
+   0,
+   "1. To make sure everyone is listening. ____",
+   "[\"Escuchen, por favor\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-07-p40",
+   1,
+   "2. To ask for understanding. ____",
+   "[\"¿Comprenden?\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-07-p40",
+   2,
+   "3. To give homework. ____",
+   "[\"De tarea…\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-07-p40",
+   3,
+   "4. To repeat vocabulary. ____",
+   "[\"Repitan, por favor\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-07-p40",
+   4,
+   "5. To get a response to a question. ____",
+   "[\"Contesta, por favor\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-07-p40",
+   5,
+   "6. Before passing out an exam. ____",
+   "[\"Cierren los libros\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-07-p41",
+   0,
+   "The class is going to read a text today.",
+   "[\"Verdadero\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-07-p41",
+   1,
+   "The students understand everything the instructor says.",
+   "[\"Falso\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-07-p41",
+   2,
+   "The instructor asks to get their notebook out.",
+   "[\"Falso\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-07-p41",
+   3,
+   "The student asks the instructor to speak faster.",
+   "[\"Falso\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-07-p41",
+   4,
+   "The instructor wants the students to raise their hands when asking a question.",
+   "[\"Verdadero\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-07-p41",
+   5,
+   "One student is confused about the page number.",
+   "[\"Verdadero\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-07-p41",
+   6,
+   "The correct page number is 28.",
+   "[\"Falso\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v1",
+   0,
+   "Please close your books.",
+   "[\"Cierren los libros.\"]",
+   null,
+   "Cierren los libros.",
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v1",
+   1,
+   "Please repeat.",
+   "[\"Repitan, por favor.\"]",
+   null,
+   "Repitan, por favor.",
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v1",
+   2,
+   "Please read.",
+   "[\"Lean, por favor.\"]",
+   null,
+   "Lean, por favor.",
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v1",
+   3,
+   "Do you guys understand?",
+   "[\"¿Comprenden?\"]",
+   null,
+   "¿Comprenden?",
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v1",
+   4,
+   "Please answer.",
+   "[\"Contesta, por favor\"]",
+   null,
+   "Contesta, por favor",
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v1",
+   5,
+   "Do you guys have questions?",
+   "[\"¿Tienen preguntas?\"]",
+   null,
+   "¿Tienen preguntas?",
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v1",
+   6,
+   "For homework…",
+   "[\"De tarea\"]",
+   null,
+   "De tarea…",
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v1",
+   7,
+   "Open your books to page 8, please.",
+   "[\"Abran los libros en la página 8, por favor\"]",
+   null,
+   "Abran los libros en la página 8, por favor",
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v1",
+   8,
+   "Raise your hand, please.",
+   "[\"Levanten la mano, por favor.\"]",
+   null,
+   "Levanten la mano, por favor.",
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v1",
+   9,
+   "Listen, please.",
+   "[\"Escuchen, por favor.\"]",
+   null,
+   "Escuchen, por favor.",
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v1",
+   10,
+   "Write, please.",
+   "[\"Escriban, por favor.\"]",
+   null,
+   "Escriban, por favor.",
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v2",
+   0,
+   "Yes, I understand.",
+   "[\"Sí, comprendo.\"]",
+   null,
+   "Sí, comprendo. / No, no comprendo. No entiendo.",
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v2",
+   1,
+   "No, I don’t understand.",
+   "[\"No, no comprendo.\", \"No entiendo.\", \"No, no entiendo.\"]",
+   null,
+   "Sí, comprendo. / No, no comprendo. No entiendo.",
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v2",
+   2,
+   "I have a question…",
+   "[\"Tengo una pregunta\"]",
+   null,
+   "Tengo una pregunta…",
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v2",
+   3,
+   "Here! (you can say this when your instructor is checking attendance)",
+   "[\"Presente\"]",
+   null,
+   "Presente",
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v2",
+   4,
+   "Again, please.",
+   "[\"Otra vez, por favor.\"]",
+   null,
+   "Otra vez, por favor.",
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v2",
+   5,
+   "More slowly, please.",
+   "[\"Más despacio, por favor.\"]",
+   null,
+   "Más despacio, por favor.",
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v2",
+   6,
+   "Louder, please.",
+   "[\"Más alto, por favor.\"]",
+   null,
+   "Más alto, por favor.",
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v2",
+   7,
+   "Which page?",
+   "[\"¿Qué página?\"]",
+   null,
+   "¿Qué página?",
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v2",
+   8,
+   "How do you say “pen” in Spanish?",
+   "[\"¿Cómo se dice “pen” en español?\"]",
+   null,
+   "¿Cómo se dice “pen” en español?",
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v2",
+   9,
+   "How do you spell “libro”?",
+   "[\"¿Cómo se escribe “libro”?\"]",
+   null,
+   "¿Cómo se escribe “libro”?",
+   null,
+   null
+  ],
+  [
+   "tr-0-07-v2",
+   10,
+   "I’m sorry, but I don’t know.",
+   "[\"Lo siento, no sé.\"]",
+   null,
+   "Lo siento, no sé.",
+   null,
+   null
+  ],
+  [
+   "tr-0-08-s1",
+   0,
+   "¿Cómo se llama?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s1",
+   1,
+   "¿De dónde es?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s1",
+   2,
+   "¿Cuál es su lugar favorito en el campus?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s1",
+   3,
+   "¿Cuántos días tiene (has) clases?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s1",
+   4,
+   "¿Cuántas clases tiene (has)?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s1",
+   5,
+   "¿Cuántos estudiantes hay en su clase?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s2",
+   0,
+   "¿Cómo se llama?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s2",
+   1,
+   "¿De dónde es?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s2",
+   2,
+   "¿Cuál es su lugar favorito en el campus?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s2",
+   3,
+   "¿Cuántos días tiene (has) clases?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s2",
+   4,
+   "¿Cuántas clases tiene (has)?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s2",
+   5,
+   "¿Cuántos estudiantes hay en su clase?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s3",
+   0,
+   "¿Cómo se llama?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s3",
+   1,
+   "¿De dónde es?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s3",
+   2,
+   "¿Cuál es su lugar favorito en el campus?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s3",
+   3,
+   "¿Cuántos días tiene (has) clases?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s3",
+   4,
+   "¿Cuántas clases tiene (has)?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s3",
+   5,
+   "¿Cuántos estudiantes hay en su clase?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s4",
+   0,
+   "¿Cómo se llama?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s4",
+   1,
+   "¿De dónde es?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s4",
+   2,
+   "¿Cuál es su lugar favorito en el campus?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s4",
+   3,
+   "¿Cuántos días tiene (has) clases?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s4",
+   4,
+   "¿Cuántas clases tiene (has)?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ],
+  [
+   "tr-0-08-s4",
+   5,
+   "¿Cuántos estudiantes hay en su clase?",
+   "[]",
+   null,
+   null,
+   "Listen again and check your answer against the recording.",
+   null
+  ]
+ ],
+ "note": [
+  [
+   "tr-0-01-dialogues",
+   "Conversaciones: A conocernos",
+   "https://trayectosoer.org/v1/mod0/introduccion-comunicativa/",
+   "tr-site"
+  ],
+  [
+   "tr-0-01-n1",
+   "Formal and informal introductions",
+   "https://trayectosoer.org/v1/mod0/introduccion-comunicativa/",
+   "tr-site"
+  ],
+  [
+   "tr-0-02-n1",
+   "El cactus viajero: ¿Qué onda?",
+   "https://trayectosoer.org/v1/mod0/hablemos-mas/",
+   "tr-site"
+  ],
+  [
+   "tr-0-03-n1",
+   "Subject pronouns and the present tense of ser",
+   "https://trayectosoer.org/v1/mod0/gramatica-estructura-1/",
+   "tr-site"
+  ],
+  [
+   "tr-0-04-n1",
+   "Hay; the numbers 0-30",
+   "https://trayectosoer.org/v1/mod0/mas-comunicacion/",
+   "tr-site"
+  ],
+  [
+   "tr-0-05-n1",
+   "Question words",
+   "https://trayectosoer.org/v1/mod0/gramatica-estructura-2/",
+   "tr-site"
+  ],
+  [
+   "tr-0-06-n1",
+   "The Spanish alphabet and its sounds",
+   "https://trayectosoer.org/v1/mod0/el-alfabeto-espanol/",
+   "tr-site"
+  ]
+ ],
+ "chunk": [
+  [
+   "tr-0-01-dialogues",
+   0,
+   "Situación 1",
+   "Situación 1. Rosy and her boyfriend Ramón are having lunch with Rosy’s mother. Ramón and Rosy’s mother are meeting for the first time.\nRosy: ¡Hola, mamá! ¿Cómo estás?\nMamá de Rosy: ¡Hola, hijita! Bastante bien, gracias. ¿Y tú?\nRosy: Muy bien, gracias. Mami, este es mi novio. [Rosy looks at her boyfriend.]\nMamá de Rosy: Buenos días, joven. ¿Cuál es su nombre?\nRamón: Buenos días, Señora González. Me llamo Ramón. Mucho gusto.\nMamá de Rosy: El gusto es mío, Ramón."
+  ],
+  [
+   "tr-0-01-dialogues",
+   1,
+   "Situación 2",
+   "Situación 2. Mariana and Kareza are students at Texas A&M University and are very good friends. Mariana is with her new friend Jessica. On their way to class, they see Mariana’s good friend Kareza. Kareza and Jessica meet for the first time.\nKareza: ¡Mariana! ¿Qué tal la clase de español con la Srta. Ribota?\nMariana: Hola, Kareza. Muy bien. La clase es interesante.\nJessica: ¡Howdy! Soy Jessica. ¿Y tú? ¿Cómo te llamas?\nKareza: Mi nombre es Kareza. Mucho gusto.\nJessica: Encantada. Y, ¿de dónde eres?\nKareza: Soy de Houston. ¿Y tú?\nJessica: Yo soy de Laredo.\nMariana: OK, chicas. ¡Vamos que llegamos tarde a clase! (Come on! We’ll be late for class)."
+  ],
+  [
+   "tr-0-01-dialogues",
+   2,
+   "Situación 3",
+   "Situación 3. Dr. Suárez and Dr. Campos are new colleagues in the Department of Hispanic Studies. They are meeting for coffee to discuss a possible collaboration on a grant.\nDr. Suárez: Buenas tardes, Doctora Campos. ¿Cómo está usted?\nDra. Campos: Bien, gracias. ¿Y usted?\nDr. Suárez: Bastante bien. ¿De dónde es usted?\nDra. Campos: Soy de Perú. ¿Y usted?\nDr. Suárez: Yo soy de Puerto Rico."
+  ],
+  [
+   "tr-0-01-n1",
+   0,
+   "Formal and informal situations",
+   "As the previous dialogues show, in the Spanish-speaking world, when you greet someone or you introduce yourself, there are two types of situations: formal and informal. In order to use socially-appropriate forms, it is important to know the difference between the expressions and structures you need in these two types of situations. Let’s have a look…\nIntroductions in an informal situation: When you meet someone who is your same age or younger than you, you can ask these questions:\nTo ask someone’s name: ¿Cuál es tu nombre? / ¿Cómo te llamas?\nTo ask where someone is from: ¿De dónde eres?\nIntroductions in a formal situation: When you meet someone who is older than you or you are in a professional situation, you can ask these questions:\nTo ask someone’s name: ¿Cuál es su nombre? / ¿Cómo se llama?\nTo ask where someone is from: ¿De dónde es usted?"
+  ],
+  [
+   "tr-0-02-n1",
+   0,
+   "Ways to say What’s up?",
+   "¿Qué onda? Yo soy el cactus viajero, and I am here to teach you interesting facts about the Spanish-speaking world. Before I start, in how many ways do you think we can say What’s up? in Spanish? Definitely more than one! Let me show you some ways young Spanish-speakers say What’s up? or What’s happening?\n¿Qué hay de nuevo?\n¿Qué pasa?\n¿Qué hubo?\n¿Cómo andas?\n¿Cómo va?\n¿Qué onda?\n¿Qué hacés?"
+  ],
+  [
+   "tr-0-03-n1",
+   0,
+   "¿Quién es Marlenie?",
+   "Marlenie is a university student in Texas. Here she introduces herself and her favorite building on campus.\n¡Hola! Yo soy Marlenie. Yo soy tu guía (your guide). Yo soy tu compañera en la clase de español. Este es el edificio (building) académico.\nIn this introduction, Marlenie uses the verb ser in the first person to talk about herself. A verb is a word that describes an action (e.g., write, eat, etc.) or a state of being (e.g., feel, is, etc.). In Spanish, verbs have different forms, conjugaciones (conjugations), depending on who or what is doing an action, which are called the subjects of the verb. A subject can be expressed through a noun (a person, animal, or thing; e.g., Sean, Marlenie, the dog, the car, etc.) or a pronoun (e.g., I, he, they, etc.). The pronouns that indicate who is doing an action are called subject pronouns. Subject pronouns in Spanish are both similar to and different from English. For example, like in English, subject pronouns have singular and plural forms, but, unlike English, some of the pronouns have gender (feminine and masculine). Have a look at this table and compare subject pronouns in both languages. What other similarities/differences do you notice?"
+  ],
+  [
+   "tr-0-03-n1",
+   1,
+   "Subject pronouns",
+   "Number | Subject pronouns in Spanish | Subject pronouns in English\nSingular | yo | I\ntú | you (informal)\nvos | you (informal). Used predominantly in Argentina and Uruguay, but also in other South and Central American countries.\nusted/Ud. | you (formal)\nél/ella | he/she\nPlural | nosotros (masc.)/nosotras (fem.) | we\nvosotros (masc.)/vosotras (fem.) | you (plural; informal–only used in Spain)\nustedes/Uds. | you (plural: Both informal and formal in Latin America; formal in Spain)\nellos (masc.)/ellas (fem.) | they"
+  ],
+  [
+   "tr-0-03-n1",
+   2,
+   "The forms of ser",
+   "One important difference between Spanish and English is that, while subject pronouns are obligatory in English, they are not needed in Spanish unless there is confusion with respect to who is doing the action, or you want to emphasize the subject. Why do you think this is the case? Have a look at the next table. Pay attention to the different conjugaciones (conjugations) of ser. What do you notice?\nNumber | Subject pronoun | Forms of “ser”\nSingular | yo | soy | I am\ntú | eres | you are (informal)\nvos | sos | you are (informal). Used predominantly in Argentina and Uruguay, but also in other South and Central American countries.\nusted/Ud. | es | you are (formal)\nél/ella | es | he/she is\nPlural | nosotros (masc.)/nosotras (fem.) | Somos | we are\nvosotros (masc.)/vosotras (fem.) | sois | you are (plural; informal–only used in Spain)\nustedes/Uds. | son | you are (plural: Both informal and formal in Latin America; formal in Spain)\nellos (masc.)/ellas (fem.) | son | they are"
+  ],
+  [
+   "tr-0-03-n1",
+   3,
+   "Using ser; negative sentences",
+   "You can use these forms of the verb ser (to be) to introduce and describe yourself (what you are like, where you are from) and others, and also to describe things/animals/places. For example, when Marlenie talks about her friends, she says:\nEfraín es carismático y activo. (Él) es de Killeen, Tejas.\nEllas son Bailey y Carolina. (Ellas) son responsables y estudiosas.\nIf you want to use ser in a negative sentence, it is super easy! Just place the word no before the conjugated verb:\nEfraín no es carismático y activo.\nBailey y Carolina no son responsables."
+  ],
+  [
+   "tr-0-03-n1",
+   4,
+   "Cognados (cognates)",
+   "inteligente paciente interesante importante flexible idealista extravagante | elegante pesimista responsable sentimental liberal tolerante informal | optimista admirable independiente materialista arrogante rebelde realista\nIn Spanish, adjectives have number, so, if you are talking about your classmates in the plural, you need to add an “s” to the words above (e.g., pacientes).\nMás cognados: profesión, estudiante, actor, artista, atleta, extrovertido (masc.), extrovertida (fem.), honesto (masc.), honesta (fem.), generoso (masc.), generosa (fem.), serio (masc.), seria (fem.), profesor (masc.), profesora (fem.)."
+  ],
+  [
+   "tr-0-04-n1",
+   0,
+   "Hay (there is, there are)",
+   "Have you discovered what hay means and how we use it in Spanish? Yes, we use hay followed by a number to express the existence of people, animals, things, and places. It is equivalent to there is/there are in English, but hay is used on its own: It is not followed by any other verb (as you can see in the examples we have just seen). Let’s see how we ask questions using hay. It’s very easy.\nModelo(s):\n¿Hay doce ligas profesionales de deportes en Tejas? Sí, hay doce ligas.\n¿Cuántas plantas oficiales hay en Tejas? Hay cuatro.\nIf we want to use hay in a negative sentence, simply say no hay (e.g., No hay jirafas en Tejas.) Let’s have a look at numbers:"
+  ],
+  [
+   "tr-0-04-n1",
+   1,
+   "Uno, una, un; veintiuno",
+   "The number one has several forms in Spanish. When we are counting, we use the form uno (e.g., uno, dos, tres…). The forms una and un are used before nouns (e.g., una profesora, un profesor). How do you know which form to use? It will depend on the gender of the noun (feminine or masculine). We will talk about this in more detail in Módulo 1.\nAnother interesting number is twenty-one. It works like the number one. When we are counting, we say veintiuno. But we use veintiún before masculine nouns (e.g., veintiún profesores) and veintiuna before feminine nouns (e.g., veintiuna profesoras)"
+  ],
+  [
+   "tr-0-05-n1",
+   0,
+   "¡Los estudiantes preguntan!",
+   "Carolina es una estudiante universitaria. She is talking to some of her fellow students. What is she asking? Pay attention to the answers to see if you can discover what each question word she uses means. What do you notice about question words in Spanish?\nCarolina: ¡Los estudiantes preguntan! ¿Quiénes son?\nLos estudiantes: ¡Somos estudiantes!\nCarolina: ¿Cuántas personas hay en tu clase de español?\nEstudiante 1: Hay trece personas en mi clase de español.\nCarolina: ¿Cuántas clases estás tomando?\nEstudiante 2: Estoy tomando cinco y tres son de español.\nCarolina: ¿Quién es tu profesor de español?\nEstudiante 3: La Doctora Moyna. Es una de mis favoritas.\nCarolina: ¿Cómo es tu clase de español?\nEstudiante 4: Mi clase de español es muy interesante y aprendemos mucho de la cultura española.\nCarolina: ¡Muchas gracias!"
+  ],
+  [
+   "tr-0-05-n1",
+   1,
+   "Question words that work as in English",
+   "Did you discover what each question word means? Question words in Spanish and English work in similar ways, but there are also differences. Have you noticed any differences? Let’s see…\nQuestion words that work in similar ways in both languages | Examples\n¿Cómo? How? / What (to be) like? | ¿Cómo estás? (How are you?) ¿Cómo es tu clase de español? (What is your Spanish class like?)\n¿Cuándo? When? | ¿Cuándo es tu clase de español? (When is your Spanish class?)\n¿De dónde? From where? | ¿De dónde eres? (Where are you from?)\n¿Dónde? Where? | ¿Dónde es la clase de español? (Where is the Spanish class?)\n¿Por qué? Why? | ¿Por qué es interesante la clase? (Why is the class interesting?)\nAs you can see, like in English, these words are always placed at the beginning of the question, and they never change, regardless of the noun or verb that follows them."
+  ],
+  [
+   "tr-0-05-n1",
+   2,
+   "Question words that change",
+   "Question words that are different in Spanish | Examples\n¿Cuánto? (masc.) / ¿Cuánta? (fem.) How much? | ¿Cuánto jugo hay? (How much juice is there?) ¿Cuánta harina hay? (How much flour is there?)\n¿Cuántos? (masc.) / ¿Cuántas? (fem.) How many? | ¿Cuántos hombres hay en la clase? (How many men are there in the class?) ¿Cuántas profesoras hay en el departamento? (How many female professors are there in the department?)\n¿Quién? (sing.) Who? | ¿Quién es tu instructor de español? (Who is your Spanish instructor?)\n¿Quiénes? (plural) Who? | ¿Quiénes son tus amigos? (Who are your friends?)\n¿Cuál? (sing.) Which? | ¿Cuál es tu clase favorita? (Which is your favorite class?)\n¿Cuáles? (plural) Which? | ¿Cuáles son tus clases favoritas? (Which are your favorite classes?)\nAs you can see, most of these question words change their ending depending on the gender and number of the noun that follows them.\n¡Ojo!\nQuién and cuál, which are always followed by a verb, only change their ending for number. These two question words can never be followed by a noun.\nNotice that questions in Spanish always start with an obligatory inverted question mark [¿]. Also, all Spanish question words (when used in a question) always have accents."
+  ],
+  [
+   "tr-0-06-n1",
+   0,
+   "El alfabeto",
+   "In Spanish, there are twenty-seven letters in the alphabet (el alfabeto or el abecedario)—one more than in the English alphabet.The additional letter is ñ, which comes after n in alphabetized lists in Spanish. The letters k and w appear only in words borrowed from other languages. When you talk about letters in Spanish, you need to use the feminine gender (e.g., la letra a, la b, la ele, etc.)."
+  ],
+  [
+   "tr-0-06-n1",
+   1,
+   "Pronunciation of Spanish letters",
+   "More information on the pronunciation of Spanish letters Most letters in Spanish have only one pronunciation, and thus, spelling can be said to be easier in Spanish than in English. However, there are some exceptions:\nWhen c appears before a, o, u and the consonants l and r, it sounds like /k/ (e.g., carismático, Costa Rica, cultura, clima, crema). When c is followed by e or i, it sounds like /s/ (e.g., centro, emocional) in Latin America, but like /th/ in some parts of Spain. When c is followed by h, it is pronounced like the ch in cheese (e.g., China).\nWhen g appears before a, o, u and the consonants l and r, it sounds like an English hard /g/ (e.g., arrogante, amigo, gusto, globo, gracias). When g is followed by e or i, it sounds like the English /h/ (e.g., generoso, ágil). However, if a u is between g and e or i, g is pronounced like a hard /g/, and the u is NOT pronounced (e.g., guía, espagueti). Sometimes, in the combinations gue and gui, the u is pronounced if it is marked with a diéresis (the two dots above the ü). In these cases, the g in combination with the u is pronounced /w/. Examples: bilingüe, lingüística.\nDouble l (ll) is pronounced like English /y/ in yes. In some parts of Argentina and Uruguay, this sound is pronounced like /sh/ (e.g., me llamo).\nQ can only be found in the combinations que and qui. In these cases, the u is silent, and the q is pronounced /k/ (e.g., ¿qué?, quinto [fifth]). Q cannot be followed by a, o, or u (unless u is followed by e or i).\nWhen r is at the beginning or in the middle of a word and appears as a double r (rr), it is pronounced like a rolling r (e.g., Río Grande, Rosa, guitarra)."
+  ]
+ ],
+ "vocab": [
+  [
+   "tr-0-02",
+   0,
+   "Saludamos",
+   "Buenos días.",
+   "Good morning.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   1,
+   "Saludamos",
+   "Buenas tardes.",
+   "Good afternoon.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   2,
+   "Saludamos",
+   "Buenas noches.",
+   "Good evening / night.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   3,
+   "Saludamos",
+   "¡Hola!",
+   "Hi! / Hello! (informal)",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   4,
+   "Saludamos",
+   "¿Qué tal?",
+   "What’s up? (informal)",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   5,
+   "Saludamos",
+   "¿Qué hay?",
+   "What’s new? (informal)",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   6,
+   "Saludamos",
+   "¿Cómo te va?",
+   "How’s it going?",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   7,
+   "Saludamos",
+   "¿Cómo estás?",
+   "How are you? (informal)",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   8,
+   "Saludamos",
+   "¿Cómo está usted?",
+   "How are you? (formal)",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   9,
+   "Contestamos los saludos",
+   "(Muy) Bien, gracias.",
+   "(Very) well, thanks.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   10,
+   "Contestamos los saludos",
+   "Bastante bien, gracias.",
+   "Pretty well, thanks.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   11,
+   "Contestamos los saludos",
+   "Más o menos.",
+   "So-so",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   12,
+   "Contestamos los saludos",
+   "¿Y tú?",
+   "And you? (informal)",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   13,
+   "Contestamos los saludos",
+   "¿Y usted?",
+   "And you? (formal)",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   14,
+   "Nos despedimos",
+   "Chau.",
+   "Bye! (informal)",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   15,
+   "Nos despedimos",
+   "Adiós.",
+   "Goodbye.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   16,
+   "Nos despedimos",
+   "Hasta luego.",
+   "See you later.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   17,
+   "Nos despedimos",
+   "Hasta mañana.",
+   "See you tomorrow.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   18,
+   "Nos despedimos",
+   "Hasta pronto.",
+   "See you soon.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   19,
+   "Nos despedimos",
+   "Buenas noches.",
+   "Good night.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   20,
+   "Nos despedimos",
+   "Nos vemos.",
+   "See you later.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   21,
+   "Conocemos a la gente",
+   "¿Cómo te llamas?",
+   "What’s your name? (informal)",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   22,
+   "Conocemos a la gente",
+   "¿Cómo se llama usted?",
+   "What’s your name? (formal)",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   23,
+   "Conocemos a la gente",
+   "¿Cuál es tu nombre?",
+   "What’s your name? (informal)",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   24,
+   "Conocemos a la gente",
+   "¿De dónde eres?",
+   "Where are you from? (informal)",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   25,
+   "Conocemos a la gente",
+   "¿De dónde es usted?",
+   "Where are you from? (formal)",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   26,
+   "Nos presentamos",
+   "Me llamo _____. / Mi nombre es ________.",
+   "My name is…",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   27,
+   "Nos presentamos",
+   "(Yo) Soy…",
+   "I am…",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   28,
+   "Nos presentamos",
+   "(Yo) Soy de…",
+   "I’m from",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   29,
+   "Nos presentamos",
+   "Mucho gusto.",
+   "Nice to meet you.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   30,
+   "Nos presentamos",
+   "El gusto es mío. / Igualmente.",
+   "The pleasure is mine. / Likewise.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-02",
+   31,
+   "Nos presentamos",
+   "Encantado/a.",
+   "Nice to meet you.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   0,
+   "Los números del 0 al 30",
+   "cero",
+   "0",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   1,
+   "Los números del 0 al 30",
+   "uno",
+   "1",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   2,
+   "Los números del 0 al 30",
+   "dos",
+   "2",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   3,
+   "Los números del 0 al 30",
+   "tres",
+   "3",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   4,
+   "Los números del 0 al 30",
+   "cuatro",
+   "4",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   5,
+   "Los números del 0 al 30",
+   "cinco",
+   "5",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   6,
+   "Los números del 0 al 30",
+   "seis",
+   "6",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   7,
+   "Los números del 0 al 30",
+   "siete",
+   "7",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   8,
+   "Los números del 0 al 30",
+   "ocho",
+   "8",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   9,
+   "Los números del 0 al 30",
+   "nueve",
+   "9",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   10,
+   "Los números del 0 al 30",
+   "diez",
+   "10",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   11,
+   "Los números del 0 al 30",
+   "once",
+   "11",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   12,
+   "Los números del 0 al 30",
+   "doce",
+   "12",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   13,
+   "Los números del 0 al 30",
+   "trece",
+   "13",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   14,
+   "Los números del 0 al 30",
+   "catorce",
+   "14",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   15,
+   "Los números del 0 al 30",
+   "quince",
+   "15",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   16,
+   "Los números del 0 al 30",
+   "dieciséis",
+   "16",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   17,
+   "Los números del 0 al 30",
+   "diecisiete",
+   "17",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   18,
+   "Los números del 0 al 30",
+   "dieciocho",
+   "18",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   19,
+   "Los números del 0 al 30",
+   "diecinueve",
+   "19",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   20,
+   "Los números del 0 al 30",
+   "veinte",
+   "20",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   21,
+   "Los números del 0 al 30",
+   "veintiuno",
+   "21",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   22,
+   "Los números del 0 al 30",
+   "veintidós",
+   "22",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   23,
+   "Los números del 0 al 30",
+   "veintitrés",
+   "23",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   24,
+   "Los números del 0 al 30",
+   "veinticuatro",
+   "24",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   25,
+   "Los números del 0 al 30",
+   "veinticinco",
+   "25",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   26,
+   "Los números del 0 al 30",
+   "veintiséis",
+   "26",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   27,
+   "Los números del 0 al 30",
+   "veintisiete",
+   "27",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   28,
+   "Los números del 0 al 30",
+   "veintiocho",
+   "28",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   29,
+   "Los números del 0 al 30",
+   "veintinueve",
+   "29",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-04",
+   30,
+   "Los números del 0 al 30",
+   "treinta",
+   "30",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-07",
+   0,
+   "El instructor / La instructora",
+   "Cierren los libros.",
+   "Please close your books.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-07",
+   1,
+   "El instructor / La instructora",
+   "Repitan, por favor.",
+   "Please repeat.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-07",
+   2,
+   "El instructor / La instructora",
+   "Lean, por favor.",
+   "Please read.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-07",
+   3,
+   "El instructor / La instructora",
+   "¿Comprenden?",
+   "Do you guys understand?",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-07",
+   4,
+   "El instructor / La instructora",
+   "Contesta, por favor",
+   "Please answer.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-07",
+   5,
+   "El instructor / La instructora",
+   "¿Tienen preguntas?",
+   "Do you guys have questions?",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-07",
+   6,
+   "El instructor / La instructora",
+   "De tarea…",
+   "For homework…",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-07",
+   7,
+   "El instructor / La instructora",
+   "Abran los libros en la página 8, por favor",
+   "Open your books to page 8, please.",
+   null,
+   "tr-book"
+  ],
+  [
+   "tr-0-07",
+   8,
+   "El instructor / La instructora",
+   "Levanten la mano, por favor.",
+   "Raise your hand, please.",
+   null,
+   "tr-book"
+  ],
+  [
+   "tr-0-07",
+   9,
+   "El instructor / La instructora",
+   "Escuchen, por favor.",
+   "Listen, please.",
+   null,
+   "tr-book"
+  ],
+  [
+   "tr-0-07",
+   10,
+   "El instructor / La instructora",
+   "Escriban, por favor.",
+   "Write, please.",
+   null,
+   "tr-book"
+  ],
+  [
+   "tr-0-07",
+   11,
+   "Los estudiantes",
+   "Sí, comprendo. / No, no comprendo. No entiendo.",
+   "Yes, I understand. / No, I don’t understand. I don’t understand.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-07",
+   12,
+   "Los estudiantes",
+   "Tengo una pregunta…",
+   "I have a question…",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-07",
+   13,
+   "Los estudiantes",
+   "Presente",
+   "Here! (you can say this when your instructor is checking attendance)",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-07",
+   14,
+   "Los estudiantes",
+   "Otra vez, por favor.",
+   "Again, please.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-07",
+   15,
+   "Los estudiantes",
+   "Más despacio, por favor.",
+   "More slowly, please.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-07",
+   16,
+   "Los estudiantes",
+   "Más alto, por favor.",
+   "Louder, please.",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-07",
+   17,
+   "Los estudiantes",
+   "¿Qué página?",
+   "Which page?",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-07",
+   18,
+   "Los estudiantes",
+   "¿Cómo se dice “pen” en español?",
+   "How do you say “pen” in Spanish?",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-07",
+   19,
+   "Los estudiantes",
+   "¿Cómo se escribe “libro”?",
+   "How do you spell “libro”?",
+   null,
+   "tr-site"
+  ],
+  [
+   "tr-0-07",
+   20,
+   "Los estudiantes",
+   "Lo siento, no sé.",
+   "I’m sorry, but I don’t know.",
+   null,
+   "tr-site"
+  ]
+ ],
+ "audio": [
+  [
+   "tr-0-audio0.1.1-1",
+   "es/tr-0-01-audio0.1.1-1.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.1.1-1.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-audio0.1.2",
+   "es/tr-0-01-audio0.1.2.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.1.2.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-audio0.1.3-1",
+   "es/tr-0-01-audio0.1.3-1.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.1.3-1.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-audio0.2.1-1",
+   "es/tr-0-02-audio0.2.1-1.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.2.1-1.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-audio0.2.2-1",
+   "es/tr-0-02-audio0.2.2-1.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.2.2-1.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-audio0.2.3-1",
+   "es/tr-0-02-audio0.2.3-1.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.2.3-1.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-audio0.2.4-1",
+   "es/tr-0-02-audio0.2.4-1.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.2.4-1.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-audio0.2.5-1",
+   "es/tr-0-02-audio0.2.5-1.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.2.5-1.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-audio0.3.1-1",
+   "es/tr-0-04-audio0.3.1-1.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.3.1-1.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-audio0.5-1",
+   "es/tr-0-07-audio0.5-1.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.5-1.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-audio0.5.1-1",
+   "es/tr-0-07-audio0.5.1-1.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.5.1-1.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-audio0.6.1-1",
+   "es/tr-0-08-audio0.6.1-1.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.6.1-1.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-audio0.6.2-1",
+   "es/tr-0-08-audio0.6.2-1.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.6.2-1.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-audio0.6.3-1",
+   "es/tr-0-08-audio0.6.3-1.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.6.3-1.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-audio0.6.4-1",
+   "es/tr-0-08-audio0.6.4-1.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.6.4-1.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-a",
+   "es/tr-0-06-letra-a.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraA.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-b",
+   "es/tr-0-06-letra-b.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraB.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-c",
+   "es/tr-0-06-letra-c.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraC.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-d",
+   "es/tr-0-06-letra-d.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraD.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-e",
+   "es/tr-0-06-letra-e.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraE.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-f",
+   "es/tr-0-06-letra-f.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraF.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-g",
+   "es/tr-0-06-letra-g.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraG.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-h",
+   "es/tr-0-06-letra-h.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraH.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-i",
+   "es/tr-0-06-letra-i.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraI.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-j",
+   "es/tr-0-06-letra-j.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraJ.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-k",
+   "es/tr-0-06-letra-k.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraK.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-l",
+   "es/tr-0-06-letra-l.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraL.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-m",
+   "es/tr-0-06-letra-m.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraM.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-n",
+   "es/tr-0-06-letra-n.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraN.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-o",
+   "es/tr-0-06-letra-o.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraO.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-p",
+   "es/tr-0-06-letra-p.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraP.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-q",
+   "es/tr-0-06-letra-q.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraQ.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-r",
+   "es/tr-0-06-letra-r.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraR.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-s",
+   "es/tr-0-06-letra-s.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraS.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-t",
+   "es/tr-0-06-letra-t.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraT.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-u",
+   "es/tr-0-06-letra-u.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraU.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-v",
+   "es/tr-0-06-letra-v.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraV.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-w",
+   "es/tr-0-06-letra-w.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraW.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-x",
+   "es/tr-0-06-letra-x.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraX.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-y",
+   "es/tr-0-06-letra-y.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraY.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letra-z",
+   "es/tr-0-06-letra-z.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_LetraZ.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-letrañ",
+   "es/tr-0-06-letrañ.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Letran%CC%83.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-p38-1",
+   "es/tr-0-06-p38-1.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/h5p/content/38/audios/sample-5cf46525ef4fa.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-p38-2",
+   "es/tr-0-06-p38-2.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/h5p/content/38/audios/sample-5cf4654480580.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-p38-3",
+   "es/tr-0-06-p38-3.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/h5p/content/38/audios/sample-5cf46560241fd.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-p38-4",
+   "es/tr-0-06-p38-4.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/h5p/content/38/audios/sample-5cf4657f706ba.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-p38-5",
+   "es/tr-0-06-p38-5.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/h5p/content/38/audios/sample-5cf46599967c8.mp3",
+   "tr-site"
+  ],
+  [
+   "tr-0-p38-6",
+   "es/tr-0-06-p38-6.m4a",
+   "https://trayectos.coerll.utexas.edu/wp-content/uploads/h5p/content/38/audios/sample-5cf465b1a46eb.mp3",
+   "tr-site"
+  ]
+ ]
+}

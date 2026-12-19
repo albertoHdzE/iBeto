@@ -1,8 +1,25 @@
 """Trayectos importer (ibeto/packs/trayectos.py) and the shared H5P parsers (ibeto/packs/h5p.py), on small pages
 written like the publisher's; the pinned inputs are checked by `python -m ibeto.packs.trayectos verify`."""
 
-from ibeto.packs import h5p
-from ibeto.packs.trayectos import UPLOADS, events, practica_rel, section_rel
+import json
+import os
+import sqlite3
+from pathlib import Path
+
+import pytest
+
+from ibeto.packs import h5p, trayectos
+from ibeto.packs.trayectos import (
+    MODULES,
+    UPLOADS,
+    curated,
+    events,
+    heading_topic,
+    kept,
+    practica_rel,
+    section_rel,
+    stem,
+)
 
 PAGE = f"""<div class="entry-content">
 <h4><source src="{UPLOADS}/Trayectos_Mod0_Audio0.2.1-1.mp3" type="audio/mpeg"> <strong>¡Hola!</strong></h4>
@@ -63,3 +80,102 @@ def test_blank_items_one_item_per_blank():
     items = h5p.blank_items("<p>Yo *soy* de Texas y tú *eres/sos* de Laredo.</p>")
     assert [(i["prompt"], i["answers"]) for i in items] == [
         ("Yo ____ de Texas y tú … de Laredo.", ["soy"]), ("Yo … de Texas y tú ____ de Laredo.", ["eres", "sos"])]
+
+
+# --- the course (curated module files -> lesson path) ----------------------------------------------------------
+
+RAW = Path("~/ibeto-data/raw/tr").expanduser()
+GOLDEN = Path(__file__).with_name("fixtures") / "tr_mod0_golden.json"
+KINDS = {"vocabulary", "grammar", "pronunciation", "listening", "culture", "reading", "communication", "quiz"}
+
+
+def test_recording_names_and_topics():
+    assert stem("Trayectos_Mod0_Audio0.1.1-1.mp3") == "audio0.1.1-1"
+    assert stem("Trayectos_Mod0_Letrañ.mp3") == "letra-ny" and stem("Trayectos_Mod0_LetraA.mp3") == "letra-a"
+    assert heading_topic("Saludamos (We greet people)") == ("Saludamos", "We greet people")
+    assert heading_topic("Los estudiantes") == ("Los estudiantes", "")
+
+
+def test_kept_ranges_follow_each_other_and_fail_loudly():
+    texts = ["Intro", "Number | yo", "ellos | they", "One important", "ellos | son", "Click here"]
+    assert kept(texts, [["Number", "ellos"], ["One important", "ellos"]], "t") == [1, 2, 3, 4]
+    assert kept(texts, [["Intro"], ["Click"]], "t") == [0, 5]
+    with pytest.raises(ValueError):
+        kept(texts, [["One important"], ["Number"]], "t")  # not after the previous range
+
+
+def test_curated_module_0_names_every_section_and_set():
+    cur = curated(0)
+    assert cur["about"] and cur["module"] == 0
+    assert list(cur["sections"]) == [s[0] for s in MODULES[0][1]]
+    shown = [s for s in cur["sections"].values() if "skip" not in s]
+    assert [s["n"] for s in shown] == list(range(1, len(shown) + 1))
+    for s in shown:
+        for spec in s.get("practica", {}).values():
+            assert spec.get("skip") or (spec["title"] and spec["kind"] in KINDS and spec["instructions"])
+        assert all(d["why"] for d in s.get("pdf_differs", []))
+        assert all(len(e) == 3 and e[0] != e[1] for e in s.get("errata", []))
+
+
+def dump(pack: Path) -> dict:
+    """The built pack as the golden records it (audio without bytes/sha: those depend on the ffmpeg build)."""
+    con = sqlite3.connect(pack)
+    try:
+        q = lambda sql: [list(r) for r in con.execute(sql)]
+        return {"source": q("SELECT * FROM source ORDER BY id"), "unit": q("SELECT * FROM unit ORDER BY ord"),
+                "step": q("SELECT * FROM step ORDER BY unit_id, ord"), "activity": q("SELECT * FROM activity ORDER BY id"),
+                "item": q("SELECT * FROM activity_item ORDER BY activity_id, ord"),
+                "note": q("SELECT * FROM note ORDER BY id"), "chunk": q("SELECT * FROM note_chunk ORDER BY note_id, ord"),
+                "vocab": q("SELECT * FROM unit_vocab ORDER BY unit_id, ord"),
+                "audio": q("SELECT id, file, url, source FROM audio ORDER BY id")}
+    finally:
+        con.close()
+
+
+needs_raw = pytest.mark.skipif(not RAW.exists(), reason="Trayectos inputs not present")
+
+
+@pytest.fixture(scope="module")
+def built(tmp_path_factory):
+    from ibeto.packs.build import build_spanish
+    d = tmp_path_factory.mktemp("es")
+    counts = build_spanish(RAW, d / "es.pack.sqlite", d / "audio", "2026-12-19")
+    return counts, d
+
+
+@needs_raw
+def test_module_0_golden(built):
+    counts, d = built
+    assert counts["problems"] == [] and counts["units"] == 8
+    got = dump(d / "es.pack.sqlite")
+    if os.environ.get("IBETO_REGEN_GOLDEN"):
+        GOLDEN.parent.mkdir(exist_ok=True)
+        GOLDEN.write_text(json.dumps(got, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    assert json.loads(GOLDEN.read_text(encoding="utf-8")) == got, "regenerate with IBETO_REGEN_GOLDEN=1 and review the diff"
+    chunks = " ".join(r[3] for r in got["chunk"])
+    assert trayectos.SGIC not in chunks and "Click on the following button" not in chunks
+    assert all((d / "audio" / f).stat().st_size > 0 for _, f, _, _ in got["audio"])
+    assert {r[0] for r in got["source"]} == set(trayectos.SOURCES) and all("N" + "C" not in r[3] for r in got["source"])
+
+
+def _plant(monkeypatch, edit):
+    cur = curated(0)
+    edit(cur["sections"])
+    monkeypatch.setattr(trayectos, "curated", lambda m: cur)
+
+
+@needs_raw
+@pytest.mark.parametrize("edit, message", [
+    (lambda s: s["hablemos-mas"]["errata"].append(["Nunca dicho", "x", "planted"]), "match nothing"),
+    (lambda s: s["gramatica-estructura-1"]["pdf_differs"].pop(0), "not on PDF"),
+    (lambda s: s["hablemos-mas"]["notes"][0]["sections"][0]["keep"].append(["No such paragraph"]), "no paragraph range"),
+    (lambda s: s["las-expresiones-de-la-clase"]["practica"].pop("cid-41"), "Práctica sets"),
+    (lambda s: s["hablemos-mas"]["vocabulary_items"].pop("Encantado/a."), "curated entry"),
+    (lambda s: s["gramatica-estructura-2"]["practica"]["cid-35"]["rebuild"][0]["answers"].__setitem__(0, "¿Qué son tus amigos?"),
+     "not among the set's words"),
+])
+def test_planted_curation_defects_fail_the_build(tmp_path, monkeypatch, edit, message):
+    from ibeto.packs.build import build_spanish
+    _plant(monkeypatch, edit)
+    with pytest.raises(ValueError, match=message):
+        build_spanish(RAW, tmp_path / "es.pack.sqlite", tmp_path / "audio", "2026-12-19")
