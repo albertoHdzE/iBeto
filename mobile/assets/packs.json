@@ -87,22 +87,22 @@
       "Portuguese": "inglês"
     },
     "file": "en.pack.sqlite",
-    "name": "English course (Let's Learn English, Level 1 lessons 1-52 and Level 2 lessons 1-7, preview)",
+    "name": "English course (Let's Learn English, Level 1 lessons 1-52 and Level 2 lessons 1-14, preview)",
     "built": "2026-12-18",
-    "bytes": 1433600,
-    "sha256": "5052d1fbe7e870d135b9d1855ea58dc4c5564bf3f282b5331bd5c1289eafc827",
-    "units": 59,
-    "words": 917,
-    "activities": 355,
-    "items": 3140,
+    "bytes": 1601536,
+    "sha256": "0dcd84cf943739c53a86f0693422f17871e864539ff8ffb79517965531814fb5",
+    "units": 66,
+    "words": 1012,
+    "activities": 397,
+    "items": 3473,
     "audio": {
-      "files": 59,
-      "bytes": 45067839,
-      "sha256": "d1cf6af0b6f1b9d8e718b6190250700de6f34cc347edfe616253eeb17ad481d2"
+      "files": 66,
+      "bytes": 52630873,
+      "sha256": "5333e22bfbdd881b61dc7bc916822968adfc26f3e3b168a495152ece1876d31f"
     },
     "source": {
       "inputs": "ibeto/packs/data/lle_inputs.json",
-      "sha256": "2d4cff197657b3edaf161fa4755f02962ad3289687af57d2cb541f7ef1b5a900"
+      "sha256": "7a2f1f85f0e06c32636b1fa80a4e9422c06b8431a7cf667abdd49315d4d44105"
     },
     "ffmpeg": "8.1.1"
   }

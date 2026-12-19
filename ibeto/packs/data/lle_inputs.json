@@ -301,10 +301,50 @@
    "sha256": "67860f539c5c32b1a63634604bb5975b2b833d7468a6d2e526d9e08bf8456758",
    "bytes": 1899914
   },
+  "level2/aud/l08.mp4": {
+   "url": "https://voa-video-ns.akamaized.net/pangeavideo/2021/02/6/6a/6a264ff8-5d3a-4460-8d09-b56daf6ebe65_240p.mp4",
+   "sha256": "ae3c4af207c1fd6c1051c1f313f2c76b2ba9072d54764b8bafe5a9358ef7e06c",
+   "bytes": 13841125
+  },
+  "level2/aud/l09.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/10/25/268efe48-7ad7-48da-8d13-89846a1f681a.mp3",
+   "sha256": "634ae102d169bea722654458241970db76d9daca56d41a298041063885242313",
+   "bytes": 2132053
+  },
+  "level2/aud/l10.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/10/27/863aecf4-1d6a-4fe1-9789-5251ac1e0be1.mp3",
+   "sha256": "3592baa2c036912e27ac1e04f9b1a0b34c3444e669aea38cfa0835e997b660a7",
+   "bytes": 1901581
+  },
+  "level2/aud/l11.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/11/21/0117495a-4165-48c3-8972-61491413ad7a.mp3",
+   "sha256": "5448df87ed8f69da5e0161474bcaefedd747f8d00682ecde91fab93f5577cba7",
+   "bytes": 2137942
+  },
+  "level2/aud/l12.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/11/28/260c25bd-1773-42d0-8b8a-54924d27427c.mp3",
+   "sha256": "b28d7a949a38f73daea8f896c99481c58de2d7e339c9c5b875faccc2a1d7e6c0",
+   "bytes": 2064799
+  },
+  "level2/aud/l13.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/12/01/104a6627-290a-4472-911e-3bb9349f44f7.mp3",
+   "sha256": "81da4ef6bd13230bc4b4064d8cc68f58e488f3d445f2ea6ac0e0106f0c80e088",
+   "bytes": 1852021
+  },
+  "level2/aud/l14.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/12/12/e2fe076d-3fa7-495a-83ea-9d4d4cba9fad.mp3",
+   "sha256": "e7dbbb70d6d2d3a9deb03ca8754d7193bae787bd8feecac2023fe094280ec2b9",
+   "bytes": 2215890
+  },
   "level2/lesson-plans-1-10.pdf": {
    "url": "https://docs.voanews.eu/en-us-learn/2021/06/04/8c4a5307-c714-457f-b13d-53ba3ce3e324.pdf",
    "sha256": "ea1d5abb38f8be922afa8402c331e3e3388674408b77d207d1b994e23616636e",
    "bytes": 5932350
+  },
+  "level2/lesson-plans-11-20.pdf": {
+   "url": "https://docs.voanews.eu/en-us-learn/2021/06/04/8417f087-b885-406a-a2c1-1aa4f524f79e.pdf",
+   "sha256": "7965c067e9f6133f1d2574a56569d3d250422616f16bf794051455ceacb867d4",
+   "bytes": 58501622
   },
   "level2/pages/l01.html": {
    "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson1/3960391.html",
@@ -340,6 +380,41 @@
    "url": "https://learningenglish.voanews.com/a/lesson-7-tip-your-tour-guide/4064769.html",
    "sha256": "60cb426135b9b14f1fbb3f432928cac68640e433f482aee0e233a96a899923ef",
    "bytes": 109906
+  },
+  "level2/pages/l08.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-8-best-barbecue/4073994.html",
+   "sha256": "b0524a7360c4da07cfae741f54d6891027b7a62a38e544d0cab79eb25d88475e",
+   "bytes": 96505
+  },
+  "level2/pages/l09.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-9-pets-are-family-too/4074883.html",
+   "sha256": "1c946cc2790e0178f9cfa52be73a5c56894ebd02627ab7d119b2f47702f8d013",
+   "bytes": 109175
+  },
+  "level2/pages/l10.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-10-visit-to-peru/4079037.html",
+   "sha256": "cbfce496f71b5143d5a118f5bce8c323cee26eac77d96f00b53ce2e5f882f0f6",
+   "bytes": 110637
+  },
+  "level2/pages/l11.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-11-the-big-snow/4102755.html",
+   "sha256": "b759603c1f04fea7c503e243fdbb6491817417bf8469900d95de162943a97bde",
+   "bytes": 110762
+  },
+  "level2/pages/l12.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-12-run-bees/4139015.html",
+   "sha256": "67e433651c81f7e6bb41e0c65f4ad7a10c80124c307011e64096263a75ba98f2",
+   "bytes": 111515
+  },
+  "level2/pages/l13.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-13-save-the-bees/4145716.html",
+   "sha256": "084222f887c65b70f6e3ff184c7cd038da8deb5de3b03bb5424db9ff922424f9",
+   "bytes": 110879
+  },
+  "level2/pages/l14.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-14-made-for-each-other/4159000.html",
+   "sha256": "a9afd899ea3ff75af1201ec1ab3d80bc043cf23193225cd44d1c5bd698f6a6a6",
+   "bytes": 110162
   },
   "pages/l01.html": {
    "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-one/3111026.html",

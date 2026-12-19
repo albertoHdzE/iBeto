@@ -13,10 +13,13 @@ from ibeto.packs.lets_learn_english import (
     LEVEL2,
     Course,
     conversation,
+    conversation_mp3,
+    conversation_video,
     curated,
     fix_key_word_typos,
     fix_speakers,
     fix_typos,
+    grammar_skip,
     gap,
     key_words,
     listed_key_words,
@@ -186,6 +189,14 @@ def test_key_words_take_phrases_abbreviations_and_drop_zero_width_spaces():
         ("zoo", "n", "a place where animals are kept"), ("action movie", "n", "a movie with events")]
 
 
+def test_grammar_skip_names_sentences_of_the_conversation():
+    sents = [("Anna", "I would!"), ("Ashley", "I would have gone.")]
+    assert grammar_skip({"n": 9, "grammar": {"blanks": ["would"]}}, sents) == set()
+    assert grammar_skip({"n": 9, "grammar": {"blanks": ["would"], "skip": ["I would!"]}}, sents) == {"I would!"}
+    with pytest.raises(ValueError):
+        grammar_skip({"n": 9, "grammar": {"blanks": ["would"], "skip": ["I wish!"]}}, sents)
+
+
 def test_speaker_typos_replace_whole_labels_and_must_be_used():
     turns = [("C", "Anna, I'm calling for help."), ("Guy", "News Channel XYZ.")]
     assert fix_speakers(turns, [["C", "Ms. Weaver"]], 42) == [
@@ -241,6 +252,28 @@ def test_conversation_splits_on_the_lesson_speakers_and_drops_stage_directions()
     assert conversation(page.replace("Okay .", "Okay. Marsha (on the radio): “Lesson 11.”"), ["Anna", "Marsha"],
                         "Listening Quiz")[2:] == [("Anna", "Bye! Phew! Until next time ... Okay."), ("Marsha", "“Lesson 11.”")]
     # a stage direction on the label (lesson 47's "Dan (in the online video course):")
+
+
+def test_conversation_starts_at_a_video_pages_transcript_heading():
+    page = ("<p>Direct link 240p | 13.2MB</p><p>Lesson 8 Conversation</p><p>Anna: Thanks.</p><p>Kelly: Sure.</p>"
+            "<h2>Listening Quiz</h2>")
+    with pytest.raises(ValueError):  # no audio player on the page
+        conversation(page, ["Anna", "Kelly"], "Listening Quiz")
+    assert conversation(page, ["Anna", "Kelly"], "Listening Quiz", start="Lesson 8 Conversation") == [
+        ("Anna", "Thanks."), ("Kelly", "Sure.")]
+
+
+def test_the_recording_is_the_pages_mp3_or_for_a_video_page_its_240p_video():
+    mp3 = "https://voa-audio.voanews.eu/vle/2017/10/25/x"
+    assert conversation_mp3(f'<a href="{mp3}_hq.mp3"></a><a href="{mp3}.mp3"></a>') == f"{mp3}.mp3"
+    with pytest.raises(ValueError):
+        conversation_mp3('<a href="https://voa-video-ns.akamaized.net/p/v_240p.mp4"></a>')
+    video = "https://voa-video-ns.akamaized.net/pangeavideo/2021/02/6/6a/v"
+    page = "".join(f'<a href="{video}_{q}.mp4"></a>' for q in ("1080p", "240p", "480p", "240p"))
+    assert conversation_video(page) == f"{video}_240p.mp4"
+    with pytest.raises(ValueError):
+        conversation_video(page.replace("_240p", "_360p"))
+    assert LEVEL2.audio_rel(8) == "level2/aud/l08.mp4" and LEVEL2.audio_rel(9) == "level2/aud/l09.mp3"
 
 
 def test_page_only_sentences_must_be_on_the_page_and_not_in_the_plan(tmp_path):

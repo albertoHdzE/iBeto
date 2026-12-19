@@ -1,5 +1,5 @@
 """Let's Learn English (VOA Learning English, Voice of America): the English course, Level 1 lessons 1-52 (all of
-Level 1) and Level 2 lessons 1-7.
+Level 1) and Level 2 lessons 1-14.
 
 Licence: public domain. The publisher's reuse page (TERMS_URL) says: "Learning English texts, MP3s, photos and videos
 are in the public domain. You are allowed to reprint them for educational and commercial purposes, with credit to
@@ -11,7 +11,7 @@ Sources (registered in docs/content/SOURCES.md), pinned by SHA-256 in data/lle_i
   with definitions, writing task), read page by page; the Level 2 lesson plans, one PDF per ten lessons (the
   publisher's complete Level 2 book has no usable text layer: its fonts lost their character map);
 - each lesson's page (the conversation's text, a second copy the plan's text is checked against, and the link to
-  the conversation's MP3);
+  the conversation's MP3; Level 2 lesson 8's page has only a video, so its recording is that video's sound);
 - the conversation recordings.
 
 The curated files data/lle_course.json (Level 1) and data/lle2_course.json (Level 2) hold what the source does not say outright: which plan pages hold which part,
@@ -116,8 +116,16 @@ LESSON_PAGES_2 = {
     5: f"{VOA}/a/lets-learn-english-level-2-lesson-5-greatest-vacation/4035571.html",
     6: f"{VOA}/a/lesson-6-will-it-float/4064553.html",
     7: f"{VOA}/a/lesson-7-tip-your-tour-guide/4064769.html",
+    8: f"{VOA}/a/lets-learn-english-level-2-lesson-8-best-barbecue/4073994.html",
+    9: f"{VOA}/a/lets-learn-english-level-2-lesson-9-pets-are-family-too/4074883.html",
+    10: f"{VOA}/a/lets-learn-english-lesson-10-visit-to-peru/4079037.html",
+    11: f"{VOA}/a/lets-learn-english-level-2-lesson-11-the-big-snow/4102755.html",
+    12: f"{VOA}/a/lets-learn-english-level-2-lesson-12-run-bees/4139015.html",
+    13: f"{VOA}/a/lets-learn-english-level-2-lesson-13-save-the-bees/4145716.html",
+    14: f"{VOA}/a/lets-learn-english-level-2-lesson-14-made-for-each-other/4159000.html",
 }
 _MP3 = re.compile(r'https://voa-audio[^"\'\s]*\.voanews\.eu/[^"\'\s]+\.mp3')
+_VIDEO_240 = re.compile(r'https://voa-video[^"\'\s]*/[^"\'\s]+_240p\.mp4')
 
 
 @dataclass(frozen=True)
@@ -132,6 +140,7 @@ class Book:
     curated: Path
     source: str  # source id (credits)
     narrator: str | None = None  # a speaker who talks to the viewer, not to the characters
+    video_sound: frozenset[int] = frozenset()  # lessons whose page links no MP3: the recording is its video's sound
 
     def plan(self, n: int) -> tuple[str, str]:
         """The lesson's plan PDF: (file under the raw dir, url)."""
@@ -147,7 +156,7 @@ class Book:
         return f"{self.dir}pages/l{n:02}.html"
 
     def audio_rel(self, n: int) -> str:
-        return f"{self.dir}aud/l{n:02}.mp3"
+        return f"{self.dir}aud/l{n:02}.{'mp4' if n in self.video_sound else 'mp3'}"
 
     def m4a(self, n: int) -> str:
         """The shipped recording (flat in the pack's audio dir: bundled.audio_digest allows no subdirectory)."""
@@ -157,8 +166,10 @@ class Book:
 LEVEL1 = Book(1, "lle", "", LESSON_PAGES, ((PLANS, PLANS_URL, 1, 52),), CURATED, "lle")
 LEVEL2 = Book(2, "lle2", "level2/", LESSON_PAGES_2,
               (("level2/lesson-plans-1-10.pdf",
-                "https://docs.voanews.eu/en-us-learn/2021/06/04/8c4a5307-c714-457f-b13d-53ba3ce3e324.pdf", 1, 10),),
-              DATA / "lle2_course.json", "lle2", narrator="Professor Bot")
+                "https://docs.voanews.eu/en-us-learn/2021/06/04/8c4a5307-c714-457f-b13d-53ba3ce3e324.pdf", 1, 10),
+               ("level2/lesson-plans-11-20.pdf",
+                "https://docs.voanews.eu/en-us-learn/2021/06/04/8417f087-b885-406a-a2c1-1aa4f524f79e.pdf", 11, 20)),
+              DATA / "lle2_course.json", "lle2", narrator="Professor Bot", video_sound=frozenset({8}))
 BOOKS = (LEVEL1, LEVEL2)
 
 
@@ -179,6 +190,15 @@ def conversation_mp3(page: str) -> str:
     return found[0]
 
 
+def conversation_video(page: str) -> str:
+    """The lesson page's video, its smallest (240p) file, for a page that links no MP3 (Level 2 lesson 8): its sound
+    is the same recording as an MP3 page's (checked on lesson 9: the same audio, with ~34 s of added pauses)."""
+    found = sorted(set(_VIDEO_240.findall(page)))
+    if len(found) != 1:
+        raise ValueError(f"expected one 240p video on the lesson page, found {found}")
+    return found[0]
+
+
 def input_urls(raw: Path) -> dict[str, str]:
     """Every input (path under `raw`) and where it comes from; the recordings are the ones the lesson pages link,
     so the pages must be present first (fetch does that)."""
@@ -188,7 +208,8 @@ def input_urls(raw: Path) -> dict[str, str]:
         for n, url in b.pages.items():
             urls[b.page_rel(n)] = url
             if (raw / b.page_rel(n)).exists():
-                urls[b.audio_rel(n)] = conversation_mp3(read_page(raw / b.page_rel(n)))
+                page = read_page(raw / b.page_rel(n))
+                urls[b.audio_rel(n)] = conversation_video(page) if n in b.video_sound else conversation_mp3(page)
     return dict(sorted(urls.items()))
 
 
@@ -217,12 +238,13 @@ SOURCE = ("lle", "Let's Learn English, Level 1 (VOA Learning English): lesson pl
           "(type the word for its definition). Photographs and videos are not used. Reuse terms: " + TERMS_URL)
 SOURCE2 = ("lle2", "Let's Learn English, Level 2 (VOA Learning English): lesson plans, lesson pages and recordings",
            "VOA Learning English · Voice of America", "Public domain (credit: learningenglish.voanews.com)", HUB2_URL,
-           "Lessons 1-7. Quoted from the Level 2 lesson plans: each lesson's topics, goals, learning strategy, "
+           "Lessons 1-14. Quoted from the Level 2 lesson plans: each lesson's topics, goals, learning strategy, "
            "Professor Bot's lesson, key words with their definitions, and the writing tasks; the conversations as the "
            "lesson pages transcribe them, with their recordings. Adapted by iBeto for self-study on the phone: the "
            "instructions, the order of the steps, and exercises built from the conversations (listen and type the "
            "missing word, grammar words, reply as Anna) and from the key words (type the word for its definition). "
-           "Photographs and videos are not used. Reuse terms: " + TERMS_URL)
+           "Photographs and videos are not used, except the sound of lesson 8's video, as its page has no MP3 "
+           "recording. Reuse terms: " + TERMS_URL)
 GRAMMAR_REPEATS = 2  # a grammar word is blanked in at most this many sentences
 BUILT_BY_IBETO = "(Exercise made by iBeto from the VOA conversation.)"
 
@@ -263,6 +285,15 @@ def fix_typos(turns: list[tuple[str, str]], typos: list[list[str]], n: int) -> l
     return turns
 
 
+def grammar_skip(lesson: dict, sents: list[tuple[str, str]]) -> set[str]:
+    """The sentences the grammar step does not blank (curated "grammar": {"skip": [...]}): a blank any word could
+    fill ("I ____!"); each must be a sentence of the conversation."""
+    skip = set(lesson["grammar"].get("skip", ()))
+    if stale := sorted(skip - {s for _, s in sents}):
+        raise ValueError(f"lesson {lesson['n']}: grammar skip not a sentence of the conversation: {stale}")
+    return skip
+
+
 def fix_speakers(turns: list[tuple[str, str]], typos: list[list[str]], n: int) -> list[tuple[str, str]]:
     """The turns with whole speaker labels corrected ([as printed, corrected]): the page's short labels that a text
     replacement would also change elsewhere ("C" for Ms. Weaver, "A VO" for Anna's voice-over); each must be used."""
@@ -272,14 +303,15 @@ def fix_speakers(turns: list[tuple[str, str]], typos: list[list[str]], n: int) -
     return [(names.get(sp, sp), text) for sp, text in turns]
 
 
-def conversation(page: str, speakers: list[str], end: str, fixes: list[list[str]] = ()) -> list[tuple[str, str]]:
-    """The lesson page's transcript of the recording as (speaker, text) turns: the text between the player and
-    `end`, split on "<speaker>:" (or "<speaker>*:", a footnote mark, or "<speaker> (a stage direction):", which is
+def conversation(page: str, speakers: list[str], end: str, fixes: list[list[str]] = (),
+                 start: str = "Pop-out player") -> list[tuple[str, str]]:
+    """The lesson page's transcript of the recording as (speaker, text) turns: the text between `start` (the audio
+    player; a page with only a video names its transcript's heading) and `end`, split on "<speaker>:" (or "<speaker>*:", a footnote mark, or "<speaker> (a stage direction):", which is
     dropped) for the lesson's speakers. `fixes` ([as printed, corrected], each must be used) are applied before the
     split, for a label the page prints inside a turn ('Anna said, Anna: "After ...' in Professor Bot's)."""
     text = visible_text(page)
-    start = text.index("Pop-out player") + len("Pop-out player")
-    text = text[start:text.index(end, start)]
+    at = text.index(start) + len(start)
+    text = text[at:text.index(end, at)]
     for printed, fixed in fixes:
         if printed not in text:
             raise ValueError(f"transcript_fixes not in the transcript: {printed!r}")
@@ -490,7 +522,8 @@ class Course(LessonPath):
         differences (curated, both sides quoted) are checked too, and each must be used; so are the sentences the
         plan's copy leaves out (`page_only`, "speaker: sentence"; each must be on the page and not in the plan)."""
         turns = conversation(read_page(self.raw / book_of(lesson).page_rel(lesson["n"])), lesson["speakers"],
-                             lesson["conversation_end"], lesson.get("transcript_fixes", []))
+                             lesson["conversation_end"], lesson.get("transcript_fixes", []),
+                             lesson.get("conversation_start", "Pop-out player"))
         unused = set(range(len(lesson["plan_differs"])))
         page_only, only_used = lesson.get("page_only", []), set()
         for speaker, text in turns:
@@ -612,8 +645,9 @@ class Course(LessonPath):
                           f"{plans_url}#page={at}")
             quiz += items[:2]
         items, seen, times = [], set(), dict.fromkeys(lesson["grammar"]["blanks"], 0)
+        skip = grammar_skip(lesson, sents)
         for sp, s in sents:  # not the narrator's lines: they explain the grammar point and give the answer away
-            for w in lesson["grammar"]["blanks"] if sp != book.narrator else ():  # not in a sentence that is the word alone ("Great …")
+            for w in lesson["grammar"]["blanks"] if sp != book.narrator and s not in skip else ():  # not in a sentence that is the word alone ("Great …")
                 if times[w] < GRAMMAR_REPEATS and (g := gap(s, w)) and g[0] not in seen and re.search(
                         r"\w", g[0].replace("____", "")):
                     seen.add(g[0])

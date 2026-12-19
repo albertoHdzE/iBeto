@@ -34,7 +34,7 @@ test('registry: the English preview, a course like any other, named in every rep
   expect(packMatches(ja, 'en')).toBe(false);
 });
 
-test('Level 1 lessons 1-52 and Level 2 lessons 1-7 labelled preview, each completed by code alone; every listed answer is accepted', () => {
+test('Level 1 lessons 1-52 and Level 2 lessons 1-14 labelled preview, each completed by code alone; every listed answer is accepted', () => {
   const us = units(en);
   expect(us.map(u => u.title)).toEqual([
     'Lesson 1: Welcome! (preview)', "Lesson 2: Hello, I'm Anna! (preview)", "Lesson 3: I'm Here! (preview)",
@@ -64,7 +64,11 @@ test('Level 1 lessons 1-52 and Level 2 lessons 1-7 labelled preview, each comple
     'Level 2, Lesson 1: Budget Cuts (preview)', 'Level 2, Lesson 2: The Interview (preview)',
     'Level 2, Lesson 3: He Said - She Said (preview)',
     'Level 2, Lesson 4: Run Away With the Circus! (preview)', 'Level 2, Lesson 5: Greatest Vacation of All Time (preview)',
-    'Level 2, Lesson 6: Will It Float? (preview)', 'Level 2, Lesson 7: Tip Your Tour Guide (preview)']);
+    'Level 2, Lesson 6: Will It Float? (preview)', 'Level 2, Lesson 7: Tip Your Tour Guide (preview)',
+    'Level 2, Lesson 8: The Best Barbecue (preview)', 'Level 2, Lesson 9: Pets Are Family, Too! (preview)',
+    'Level 2, Lesson 10: Visit to Peru (preview)', 'Level 2, Lesson 11: The Big Snow (preview)',
+    'Level 2, Lesson 12: Run! Bees! (preview)', 'Level 2, Lesson 13: Save the Bees! (preview)',
+    'Level 2, Lesson 14: Made for Each Other (preview)']);
   for (const u of us) {
     const steps = lessonSteps(en, u.id);
     expect(steps[0].kind).toBe('reading');
