@@ -1,0 +1,88 @@
+# Spanish Level 1: source check and importer plan (2026-12-19)
+
+Task: pick the open source for the Spanish Level 1 course (stable-version plan, user 2026-12-19). One pack for the
+target language (content in Spanish, usable by any reply language), like Français interactif for French. No course
+code in this step. Evidence (pages and PDFs as fetched today) is kept in `~/ibeto-data/scratch/es_src/`. It is not
+committed. The importer will pin its inputs by SHA-256, as the French importer does.
+
+## Licence check (each on the publisher's own page)
+
+| Candidate | Publisher's statement | Verdict |
+|---|---|---|
+| *Trayectos* (Zapata, COERLL / Texas A&M), 2 vols, 2023 PDFs | Site footer on every page: `rel="license"` CC BY-SA 4.0 (trayectosoer.org home, online module pages, Práctica individual pages). Vol. 1 PDF p. iii: "This work and its ancillary materials are licensed under a Creative Commons Attribution-ShareAlike 4.0 International License" | ✅ **chosen** |
+| *Semillas: Elementary Spanish I* (Olivares, jones, Klevar, Zimotti; U. Iowa Pressbooks, 2024) | Every page footer: CC BY 4.0 "except where otherwise noted". The intro says "Creative Commons license CC BY". Copyright page: "The content of this textbook (including images and videos) has been created under a CC BY 4.0 license" (adapted items: a CC BY YouTube video, Wikipedia text) | ✅ allowed; registered as a vocabulary companion, not used in batch 1 |
+| *Spanish Grammar in Context* (Bullock, Toribio; COERLL) | Site footer: CC BY-NC-SA 4.0 (grammar.spanishintexas.org). COERLL catalogue agrees: CC-BY-NC-SA. **SOURCES.md had it as CC BY-SA; that was wrong** | ❌ NC |
+| *Spanish Proficiency Exercises* (Kelm; COERLL) | No licence statement on laits.utexas.edu/spe/. Only COERLL's catalogue says CC-BY | ⚠️ unverified; also a video collection by topic, not a sequential course |
+| COERLL catalogue, other Spanish items | *¡Así me expreso!*, *Estamos aquí!*, *SpinTX* CC-BY-NC-SA; *Spanish Proficiency Training* CC-BY-NC-ND; *Intro to Oral Proficiency Levels* CC-BY-NC; *Hecho en Texas* CC-BY-SA (heritage learners); *Recorridos* CC-BY (Don Quijote, upper level); *¡Listos!* CC-BY (heritage, grades 6-12) | NC/ND excluded; the open ones are not beginner L2 courses |
+| *Libro Libre* (Huebener / LOUIS) | Open Textbook Library record: CC BY-NC-SA 4.0 | ❌ NC |
+| *¡Chévere! Introductory Spanish I/II* (SUNY Oneonta), *Spanish Language Textbook* (U. West Georgia), *Hola a Todos*, *Tarea Libre* | CC BY per catalogue listings only (ASCCC OERI, search results). The Lumen version of the SUNY book is listed as "licenses vary" | ⚠️ not checked on the publisher page; not needed |
+
+## What Trayectos Volume 1 offers a beginner (checked in the PDF and online version)
+
+- **Order.** Vol. 1 *Mi vida en la universidad*, 230 pp.: Módulo introductorio *Interacciones* (p. 1-37), Módulo 1
+  *Somos estudiantes universitarios* (38-90), Módulo 2 *Mi familia* (91-144), Módulo 3 *Mi hogar* (145-200). Each
+  module has, in order: Objetivos, Introducción comunicativa (dialogues), Hablemos más (vocabulary), Hablemos de
+  gramática (×2), Y después… (use, form, culture), Más comunicación (functional language: numbers, time, nationalities,
+  chores, *tener* expressions), Hablemos de cultura, Trayectos hispanos, Para terminar (Cartelera, Lectura,
+  ¡Conversemos!, Proyecto digital), Antes de partir. Grammar in Vol. 1: subject pronouns + *ser*, *hay*, question words,
+  alphabet; gender/number/articles, present *-ar*; possession + adjectives, present *-er/-ir*; *gustar*, irregular *yo*
+  forms, *tener* expressions. Vol. 2 (219 pp.) has *ir a*, reflexives, comparatives, stem-changing verbs, *estar* +
+  progressive, and the preterite. That is Level 2.
+- **Vocabulary lists.** These are Spanish–English tables in Hablemos más and Más comunicación (e.g. *Saludamos* p. 5-6: about 35 rows
+  with register notes "(informal)/(formal)"). There is no end-of-module glossary.
+- **Grammar notes.** Written English prose with Spanish examples, in the PDF text layer. The online grammar pages link to
+  *Spanish Grammar in Context* (NC), and those links must not be followed into the pack.
+- **Dialogues and recordings.** The book prints "Audio link: bit.ly/AudioNNTrayectos". Each link resolves to the online module page
+  (`trayectosoer.org/v1/modN/<section>/`), and that page plays the publisher's MP3s
+  (`trayectos.coerll.utexas.edu/wp-content/uploads/Trayectos_Mod0_Audio0.1.1-1.mp3`, audio/mpeg, fetches fine).
+  Vol. 1 has 21 audio links: the dialogues of Introducción comunicativa and the vocabulary tables.
+- **Exercises with answers.** In-book *¡Manos a la obra!* tasks are communicative pair work with no key, so they are not
+  usable as checked items. *Práctica individual* (Vol. 1 only; about 29 bit.ly links) are publisher-keyed H5P sets on
+  `trayectos.coerll.utexas.edu/?p=NNNN`. The keys sit in the page's `H5PIntegration` JSON, e.g. p=1552 has
+  DragQuestion ×2 (greetings by time of day; greetings vs. farewells) and QuestionSet (true/false categories). The H5P
+  metadata licence is "U" (undisclosed), so the page footer CC BY-SA 4.0 applies. This is the same rule as the two unlabelled
+  Testez-vous sets in French.
+- **Extraction.** The PDF text layer is clean (InDesign, `pdftotext -layout`; dialogue speaker columns need `-raw` or the
+  online HTML). The online pages are plain WordPress HTML. Vol. 1 PDF sha256 `d5c3466d55fa…`, Vol. 2 `b0314ae1c7ba…`.
+- **Third-party items (per item, like `fi_coverage.csv`).** Every image and quoted text carries an "Attribution:" line,
+  mostly CC BY / CC BY-SA / public domain. Vol. 1 has one "used with authors' permission" figure (front matter, not
+  used). Vol. 2 has NC or permission-only items (SGIC adaptations "CC BY-SA NC", "Spanish Grammar Exercises CC BY NC",
+  AJ+ video, "Ciber Profe, Copyrighted"); they must be excluded if Vol. 2 is ever used. The course is
+  built from text and recordings only: no images, no YouTube videos, no Cartelera short films, no Lectura texts
+  unless their attribution line is open.
+
+Why not Semillas as the main source: its grammar is taught mainly through YouTube videos (the 01AB Grammar page is three video
+embeds plus an alphabet table), so the pack would have little written grammar to ground answers on. Its vocabulary
+lists (16, two per lesson pair, clean HTML, EPUB download) are a good companion if Trayectos' tables prove thin.
+Neither book needs a separate grammar companion. Trayectos' notes are in the book, and the one grammar companion it
+links to (SGIC) is NC.
+
+## Importer plan (`ibeto/packs/trayectos.py`, French pattern)
+
+1. **Inputs + pins** (`data/tr_inputs.json`): the Vol. 1 PDF, the home page (the build refuses to run if its CC BY-SA
+   statement is gone, as with the VOA reuse page), the online Vol. 1 module pages (`/v1/modN/<section>/`), their MP3s,
+   and the Práctica individual pages. Same CLI as `francais_interactif.py`: `fetch --raw ~/ibeto-data/raw/tr`,
+   `pin`, `verify`. The bit.ly links are resolved once by the fetch step. The resolved URLs are pinned, not the short links.
+2. **Units**: one unit per teaching section, in book order, ids `tr-0-01…` (module-section). Culture, Cartelera,
+   Proyecto digital and Antes de partir are skipped. A unit holds:
+   - `vocabulary`: rows from the Spanish–English tables, reusing `row_items` / `accepted_forms` (they already handle
+     `A / B`, `(m)/(f)`, and `Encantado/a`-style endings may need a Spanish `SUFFIX` rule);
+   - `notes`: the grammar prose (from the online page HTML, cross-checked against the PDF page the way
+     `in_textbook()` does);
+   - `conversation`: dialogue lines with speaker, plus the module MP3 (audio `es/tr-…-dialogue.m4a`);
+   - `exercises`: H5P sets parsed from `H5PIntegration` (extend `testez_vous()`'s parser: DragQuestion, QuestionSet
+     with TrueFalse / MultiChoice, DragText, Blanks), answers as the publisher keyed them.
+3. **Curated file** `data/tr_course/modN.json` (iBeto's adaptation, labelled as such): section → page range, which
+   tables/notes to keep, English instructions for the phone, answer keys for any curated item, `page_only`/fix lists.
+4. **Credits**: SOURCES rows → pack `SOURCES` metadata: textbook (CC BY-SA 4.0) and online site + Práctica individual
+   (CC BY-SA 4.0, footer).
+5. **Checks**: golden fixture like `pack_golden_course.json`, every quoted passage found on its PDF page, no SGIC URL in any
+   note, MP3 durations > 0.
+
+## First batch (next session)
+
+Módulo introductorio *Interacciones* (PDF p. 1-37, Práctica individual 01-07, audio links 01-06):
+A conocernos (dialogues), Saludamos (vocabulary), subject pronouns + *ser* (grammar), ¡Hola! ¿Cómo estás? (Y después),
+*hay* + numbers 0-30, question words, the alphabet (with its letter recordings), classroom expressions, ¡A escuchar!.
+Start by fetching the module 0 online pages and Práctica individual pages, listing their MP3s and H5P content types,
+then write the inputs list and the pin step. Modules 1-3 follow as batches 2-4.
