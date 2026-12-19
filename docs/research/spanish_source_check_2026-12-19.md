@@ -173,3 +173,54 @@ Next: batch 2 (Módulo 1): pin its section and Práctica pages (`MODULES[1]`, `S
 
 Still open before Spanish reaches the phone (unchanged): `quizChecker` has no `es`, no `packs.json` entry, no unit quiz.
 Next: batch 3 (Módulo 2), same steps.
+
+## Batch 3 progress (2026-12-19, fifth session)
+
+Done (commit 4707b0a): Módulo 2 *Mi vida fuera de la universidad: Mi familia* (printed p. 91-144), 14 online
+sections (next-arrow crawl from `/v1/mod2/`). `MODULES[2]` has 10 (printed p. 92-93, 94-98, 98-104, 105-108, 108-112,
+112-117, 118-121, 121-124, 132-134, 134-138); 4 in `SKIPPED` (Trayectos hispanos: Visiones artísticas, ¡Conversemos!,
+Proyecto digital, Antes de partir). The first section's slug is the module title
+(`modulo-2-mi-vida-fuera-de-la-universidad-mi-familia`). Short links `Audio2-1…2-5Trayectos` → section pages
+(intro, hablemos-mas, gramática 1, gramática 2, números 30-100) and `PracticaIndividual2-1…2-8` →
+`?p=2126, 2131, 2133, 2137, 2139, 2141, 2143, 2145` (2-3 is broken across a line on p. 112); `links` checks 38.
+Pins: 135 (104 + 31: 10 section pages, 8 Práctica pages, 7 MP3s, 6 Dictation recordings in cid-87).
+Survey: 23 Práctica sets, all parsed; not_in_pdf 2/35, 7/123, 13/151, 7/39, 12/72, 14/134, 14/61, 26/78, 2/39, 3/30.
+Parsed dump: `~/ibeto-data/scratch/es_src/m2/batch2.json` (view with `../m1/show.py batch2.json SLUG…`).
+
+The build is broken until `mod2.json` exists (`build.py es` builds every module in `MODULES`).
+
+Curation decisions so far (sections 1-5 read; 6-10 not yet):
+
+1. Intro, n 1 “La familia de Mariana”: `Trayectos_Mod2_Audio2.1.mp3` dialogue (8 lines). The blog
+   “Mi familia mexicana” (N003) is revised online (“Ellos son muy divertidos”; PDF p. 93 “Todos son”) → `pdf_differs`
+   if kept as a note. ¿Comprendiste? (6 C/F, no key) is optional: an iBeto key needs the blog's full text. No Práctica.
+2. hablemos-mas, n 2 “La familia”: vocabulary `Audio2.3.1` (16 rows; erratum: la hermanastra “stepdaughter” →
+   “stepsister”, check the PDF p. 95 first) and `Audio2.3.3` (5 rows; `vocabulary_items` for “(el/la) menor”,
+   “(el/la) mayor”, “el hijo único” / “la hija única”, “los ancestros/los antepasados”). The extended-family table
+   (N001-N014, el tío … la bisabuela, 14 rows) has **no recording**: `Section.vocabulary` needs a list without audio
+   (curated `rows` range, no `audio`; instructions without “Listen to the list”, not counted against the recordings).
+   Práctica: cid-68 skip (drop zones are faces in a picture), cid-69 show (vocabulary, Blanks), cid-70 skip (needs
+   Eduardo's family-tree picture; answers include cuñada, not taught).
+3. gramática 1, n 3 “Possession and adjectives”: vocabulary `Audio2.4.1` (7 rows, physical; “delgado/flaco”,
+   “güero/ rubio”) and `Audio2.4.2` (11 rows, personality; “cómico/a gracioso/a” has no slash → `vocabulary_items`).
+   Both recordings have the same heading, so `vocabulary` must name topics (Describimos la apariencia física /
+   Describimos la personalidad, N046-N047). Cognados N049-N062 have no English (“Write the meaning”): a list without
+   audio with iBeto glosses, or leave out. Notes: I. de (N004-N018), II. possessive adjectives (N019-N037, table
+   N025-N030), III. descriptive adjectives (N038-N045), regional words (N064-N065), tener + age (N089-N092).
+   Actividad 2-4 (N069, p. ~102, possessives with English cues) → book activity with an iBeto key. Práctica: cid-71
+   word board “Posesiones” (DragQuestion, 29 tokens, parsed answers garbled) → `rebuild` as typed questions or skip;
+   cid-72 show; cid-73 show (the English cues are in the prompts; say “Loli's family” without the picture).
+4. Y después (Día de la Madre): skip (a commercial video, Botero videos, Wikipedia; no Práctica).
+5. mas-comunicacion, n 4 “Las nacionalidades”: the nationalities table is an image online and in the PDF → no list.
+   Notes: ¡Ojo! capitalization (N008-N009). Videos not used. Práctica: cid-74 skip (drop zones are flags), cid-75
+   show (DragText, languages), cid-76 show (Blanks, nationalities; “británico/inglés” accepted by the key).
+6. gramática 2, n 5 “Present tense of -er and -ir verbs” (read, not yet decided in full): vocabulary `Audio2.5`
+   (11 verbs). Notes: Carolina's email (N002), conjugation tables comer/vivir (N017-N036). Errata: “ellos/ellos” (×2),
+   vivir's vos row “you (informal) eat” → “live”; usted/ustedes rows printed “Ud./Uds.” in the PDF (as module 1).
+   Actividad 2-16 (Dylan's email, 12 blanks, N046-N051) → book activity with an iBeto key. Práctica: cid-80
+   QuestionSet show, cid-81 DragText show, cid-82 Blanks show.
+
+Next: read sections 7-10 (Colombia 2139, números 30-100 2141 with `Audio2.6`, Cartelera 2143, Lectura 2145 incl. the
+Dictation cid-87), add the audio-less list to `Section.vocabulary` (+ a planted defect), write `mod2.json`, build
+with `../m1/try1.py`-style script (`modules=(2,)`, `--log`), fix PDF differences, regenerate the golden
+(`IBETO_REGEN_GOLDEN=1`, unit count 14 → 14 + module 2 in `test_trayectos.py`), commit.
