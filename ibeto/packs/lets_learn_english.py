@@ -1,5 +1,5 @@
 """Let's Learn English (VOA Learning English, Voice of America): the English course, Level 1 lessons 1-52 (all of
-Level 1) and Level 2 lessons 1-3 (the pages and recordings of lessons 1-7 are pinned).
+Level 1) and Level 2 lessons 1-7.
 
 Licence: public domain. The publisher's reuse page (TERMS_URL) says: "Learning English texts, MP3s, photos and videos
 are in the public domain. You are allowed to reprint them for educational and commercial purposes, with credit to
@@ -217,7 +217,7 @@ SOURCE = ("lle", "Let's Learn English, Level 1 (VOA Learning English): lesson pl
           "(type the word for its definition). Photographs and videos are not used. Reuse terms: " + TERMS_URL)
 SOURCE2 = ("lle2", "Let's Learn English, Level 2 (VOA Learning English): lesson plans, lesson pages and recordings",
            "VOA Learning English · Voice of America", "Public domain (credit: learningenglish.voanews.com)", HUB2_URL,
-           "Lessons 1-3. Quoted from the Level 2 lesson plans: each lesson's topics, goals, learning strategy, "
+           "Lessons 1-7. Quoted from the Level 2 lesson plans: each lesson's topics, goals, learning strategy, "
            "Professor Bot's lesson, key words with their definitions, and the writing tasks; the conversations as the "
            "lesson pages transcribe them, with their recordings. Adapted by iBeto for self-study on the phone: the "
            "instructions, the order of the steps, and exercises built from the conversations (listen and type the "

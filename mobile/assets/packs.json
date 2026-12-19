@@ -87,18 +87,18 @@
       "Portuguese": "inglês"
     },
     "file": "en.pack.sqlite",
-    "name": "English course (Let's Learn English, Level 1 lessons 1-52 and Level 2 lessons 1-3, preview)",
+    "name": "English course (Let's Learn English, Level 1 lessons 1-52 and Level 2 lessons 1-7, preview)",
     "built": "2026-12-18",
-    "bytes": 1318912,
-    "sha256": "1cb62d154e6a6b1852aa490c893b35e22b776b4b38ebffcc17590a585ac8923a",
-    "units": 55,
-    "words": 839,
-    "activities": 331,
-    "items": 2890,
+    "bytes": 1433600,
+    "sha256": "5052d1fbe7e870d135b9d1855ea58dc4c5564bf3f282b5331bd5c1289eafc827",
+    "units": 59,
+    "words": 917,
+    "activities": 355,
+    "items": 3140,
     "audio": {
-      "files": 55,
-      "bytes": 40472688,
-      "sha256": "a31851d03f922e871b56c298291f5a74aa3f8067225f6ec0d4b89d18db0f637e"
+      "files": 59,
+      "bytes": 45067839,
+      "sha256": "d1cf6af0b6f1b9d8e718b6190250700de6f34cc347edfe616253eeb17ad481d2"
     },
     "source": {
       "inputs": "ibeto/packs/data/lle_inputs.json",

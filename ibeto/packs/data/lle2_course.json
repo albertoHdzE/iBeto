@@ -1,5 +1,5 @@
 {
- "about": "Let's Learn English, Level 2 (VOA Learning English, public domain): lessons 1-3. Same fields as lle_course.json (Level 1), with these differences. 'plan' is the range of PDF pages (index from 1) in the lesson's Level 2 plan PDF (one per ten lessons). The key words are curated: 'key_words' lists [word, part of speech, definition] as printed on 'key_words_pages' (an empty word is another sense of the word above), and the build checks that the pages' text, without the 'key_words_other' lines (headings), is exactly these entries in order; 'key_word_answers' adds answers a printed word does not give. Professor Bot (the narrator) speaks to the viewer: the reply step never answers his lines. 'transcript_fixes' ([as printed, corrected]) are applied to the page's transcript before it is split into turns, for a speaker label printed inside a turn.",
+ "about": "Let's Learn English, Level 2 (VOA Learning English, public domain): lessons 1-7. Same fields as lle_course.json (Level 1), with these differences. 'plan' is the range of PDF pages (index from 1) in the lesson's Level 2 plan PDF (one per ten lessons). The key words are curated: 'key_words' lists [word, part of speech, definition] as printed on 'key_words_pages' (an empty word is another sense of the word above), and the build checks that the pages' text, without the 'key_words_other' lines (headings), is exactly these entries in order; 'key_word_answers' adds answers a printed word does not give. Professor Bot (the narrator) speaks to the viewer: the reply step never answers his lines. 'transcript_fixes' ([as printed, corrected]) are applied to the page's transcript before it is split into turns, for a speaker label printed inside a turn.",
  "lessons": [
   {
    "n": 1,
@@ -565,6 +565,846 @@
      "Anna said, \"After Pete had wasted time waiting for coffee, we were late.\" Look"
     ]
    ]
+  },
+  {
+   "n": 4,
+   "title": "Run Away With the Circus!",
+   "level": "A2",
+   "plan": [
+    32,
+    43
+   ],
+   "key_words_page": 39,
+   "key_words_pages": [
+    39,
+    40
+   ],
+   "speakers": [
+    "Anna",
+    "Kate",
+    "Pete",
+    "Piper",
+    "Professor Bot",
+    "Professor. Bot"
+   ],
+   "role": "Anna",
+   "speaker_typos": [
+    [
+     "Professor. Bot",
+     "Professor Bot"
+    ]
+   ],
+   "page_typos": [
+    [
+     "on that point. \"",
+     "on that point.\""
+    ],
+    [
+     "Pete said, \" You’re right",
+     "Pete said, \"You’re right"
+    ]
+   ],
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [],
+   "page_only": [
+    "Professor Bot: Remember the website!"
+   ],
+   "reply_skip": [
+    "… She Said”!",
+    "to every story!",
+    "Yes, it is!"
+   ],
+   "key_words": [
+    [
+     "admit",
+     "v",
+     "to say usually in an unwilling way that you accept or do not deny the truth or existence of (something)"
+    ],
+    [
+     "athlete",
+     "n",
+     "a person who is trained in or good at sports, games, or exercises that require physical skill and strength"
+    ],
+    [
+     "athletic",
+     "adj",
+     "strong and muscular"
+    ],
+    [
+     "back and forth",
+     "adv",
+     "toward the back and then toward the front or backward and forward"
+    ],
+    [
+     "bar",
+     "n",
+     "a straight piece of metal or wood that is used as a tool"
+    ],
+    [
+     "circus",
+     "n",
+     "a traveling show that is often performed in a tent and that typically includes trained animals, clowns, and acrobats"
+    ],
+    [
+     "competitive",
+     "adj",
+     "of or relating to a situation in which people or groups are trying to win a contest or be more successful than others"
+    ],
+    [
+     "embody",
+     "v",
+     "to be a symbol or example of (something)"
+    ],
+    [
+     "form",
+     "n",
+     "a type or kind of something"
+    ],
+    [
+     "graceful",
+     "adj",
+     "moving in a smooth and attractive way"
+    ],
+    [
+     "hang",
+     "v",
+     "to hold one's body in the air"
+    ],
+    [
+     "Michelangelo",
+     "n",
+     "Michelangelo di Lodovico Buonarroti Simoni was an Italian Renaissance painter, sculptor, architect, poet, and engineer"
+    ],
+    [
+     "Rembrandt",
+     "n",
+     "Rembrandt Harmenszoon van Rijn was a famous Dutch painter and artist"
+    ],
+    [
+     "right side up",
+     "adv",
+     "with the top of something, or the head of a person, facing upward"
+    ],
+    [
+     "ring",
+     "n",
+     "something that is shaped like a circle"
+    ],
+    [
+     "rope",
+     "n",
+     "a strong, thick string that is made by twisting many thin strings or fibers together"
+    ],
+    [
+     "run away with",
+     "phrasal verb",
+     "to secretly leave a place with a person or a group"
+    ],
+    [
+     "side",
+     "n",
+     "one of two or more opinions, positions, etc., that disagree with each other"
+    ],
+    [
+     "trapeze",
+     "n",
+     "a short bar that is hung high above the ground by two ropes and that is held by circus performers who perform athletic tricks on it"
+    ],
+    [
+     "twirl",
+     "v",
+     "to turn or spin around and around"
+    ]
+   ],
+   "key_words_other": [
+    "Key Words"
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Discussing creative works",
+      "Expressing opinions",
+      "Expressing agreement"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Expressing opinions",
+      "Politely agreeing and disagreeing"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Ask Questions to Clarify",
+     "lines": [
+      "Clarify means ‘to make clear.’ When you use English, you often need to ask questions. Of course when you did not hear someone you may ask them, ‘Would you please repeat that?’ You can also ask questions when you want to learn more about someone’s opinions or ideas.",
+      "He says, ‘I hear what you’re saying, Anna. I do. But where is the art?’ This helps to continue the conversation."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Ways to say “I agree”",
+     "lines": [
+      "I think so, too.",
+      "I am with you.",
+      "I can go along with that.",
+      "That’s true.",
+      "Exactly."
+     ]
+    },
+    {
+     "heading": "Ways to say “I disagree”",
+     "lines": [
+      "I hear what you are saying but",
+      "That's not always true.",
+      "I don’t agree.",
+      "I disagree.",
+      "That’s not the way I see it."
+     ]
+    },
+    {
+     "heading": "Agreeing in the conversation",
+     "lines": [
+      "Anna says she agrees that the performers are athletic.",
+      "“That’s a good point, Pete. They are athletic. I agree with you on that point.”",
+      "Pete said, “You’re right, Anna.” I agree, too."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Agreeing and disagreeing",
+    "blanks": [
+     "agree",
+     "disagree",
+     "point",
+     "hear"
+    ]
+   },
+   "writing": {
+    "prompt": "Choose an opinion you heard or saw in this lesson. Or choose an opinion you have heard people around you express. Write three reasons why you agree or disagree with the opinion. Explain each reason fully.",
+    "cues": [
+     "Choose an opinion you heard or saw in this lesson. Or choose an opinion you have heard people around you express. Write three reasons why you agree or disagree with the opinion. Explain each reason fully."
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "title": "Greatest Vacation of All Time",
+   "level": "A2",
+   "plan": [
+    44,
+    54
+   ],
+   "key_words_page": 51,
+   "key_words_pages": [
+    51
+   ],
+   "speakers": [
+    "Anna",
+    "Dan",
+    "Professor Bot",
+    "Trudy"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [
+    [
+     "I need a vacation too but not at the beach.",
+     "I need a vacation, too, but not at the beach."
+    ]
+   ],
+   "key_words": [
+    [
+     "agency",
+     "n",
+     "a business that provides a particular service"
+    ],
+    [
+     "camel",
+     "n",
+     "a large animal of Africa and Asia that has a long neck and one or two large humps on its back and that is often used for desert travel"
+    ],
+    [
+     "campout",
+     "n",
+     "an occasion when people go camping together"
+    ],
+    [
+     "Congratulations",
+     "n",
+     "a message telling someone that you are happy because of his or her success or good luck"
+    ],
+    [
+     "cozy/cozier",
+     "adj",
+     "small, comfortable, and warm"
+    ],
+    [
+     "deserve",
+     "v",
+     "used to say that someone or something should or should not have or be given something"
+    ],
+    [
+     "getaway",
+     "n",
+     "a short vacation"
+    ],
+    [
+     "latest",
+     "adj",
+     "most recent"
+    ],
+    [
+     "least",
+     "adj",
+     "smallest in amount or degree"
+    ],
+    [
+     "on fire",
+     "expression",
+     "in the process of burning / feeling very strong enthusiasm, love, etc"
+    ],
+    [
+     "pricey",
+     "adj",
+     "costing a lot of money"
+    ],
+    [
+     "sink",
+     "v",
+     "to go down below the surface of water"
+    ],
+    [
+     "smoke",
+     "n",
+     "the cloud of black, gray, or white gases and dust that is produced by burning something"
+    ],
+    [
+     "technology",
+     "n",
+     "the use of science in industry, engineering, etc"
+    ],
+    [
+     "vacation",
+     "n",
+     "a period of time that a person spends away from home, school, or business usually in order to relax or travel"
+    ],
+    [
+     "worst",
+     "adj",
+     "least appropriate, useful, or helpful"
+    ]
+   ],
+   "key_words_other": [
+    "Key Words"
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Asking for information",
+      "Comparing different vacations and transportation"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Review of comparative adjectives and superlative adjectives"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Make Associations",
+     "lines": [
+      "We make associations, or connections, between words and ideas each time we use language. When learning a second language, it is best to mentally connect new words or sentence patterns directly with ideas or experiences, not with words in your first language. The associations may help you remember new words better."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Comparative and superlative adjectives",
+     "lines": [
+      "When we compare things, we use special forms of adjectives.",
+      "“Better” is a comparative adjective. That is used to compare two things.",
+      "“Best” is a superlative adjective. It shows that one thing has more of ...something than ALL of the others.",
+      "Look for ER or EST at the end.",
+      "Dan started with good - The Mountain Getaway; then he moved to better - The Deep Sea Adventure. And finally, he said the Safari Campout was the best vacation for Anna!"
+     ]
+    },
+    {
+     "heading": "In the conversation",
+     "lines": [
+      "It is pricier than the Mountain Getaway.",
+      "Planes are a little scary but helicopters are scarier!",
+      "Ships can be the scariest!",
+      "Biking is THE slowest AND least romantic way to travel."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Comparative and superlative adjectives",
+    "blanks": [
+     "better",
+     "best",
+     "most",
+     "pricier",
+     "priciest",
+     "scarier",
+     "scariest",
+     "slowest"
+    ]
+   },
+   "writing": {
+    "prompt": "What is your dream vacation? Tell about where you want to go, the best time to go to that place, who is the best person for you to travel with and what you want to do more than anything else on the vacation. Explain why this is better than any other vacation.",
+    "cues": [
+     "What is your dream vacation? Tell about where you want to go, the best time to go to that place, who is the best person for you to travel with and what you want to do more than anything else on the vacation. Explain why this is better than any other vacation."
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "title": "Will It Float?",
+   "level": "A2",
+   "plan": [
+    55,
+    68
+   ],
+   "key_words_page": 63,
+   "key_words_pages": [
+    63
+   ],
+   "speakers": [
+    "Anna",
+    "Anna & Penelope",
+    "Boy",
+    "Penelope",
+    "Professor Bot"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [
+    [
+     "I heard: \" around the city in a boat,\" \" along this road and \" on the left.\"",
+     "I heard: “around the city in a boat,” “along this road” and “on the left.”"
+    ]
+   ],
+   "reply_skip": [
+    "Penelope, where are his parents?"
+   ],
+   "page_typos": [
+    [
+     "\" around the city in a boat,\" \" along this road and \" on the left.\"",
+     "“around the city in a boat,” “along this road” and “on the left.”"
+    ],
+    [
+     "Presiden t",
+     "President"
+    ],
+    [
+     "Captain ’s",
+     "Captain’s"
+    ],
+    [
+     "I heard \" between us and the president\" “ inside the White House\" and \" in a house.\"",
+     "I heard “between us and the president” “inside the White House” and “in a house.”"
+    ]
+   ],
+   "key_words": [
+    [
+     "aboard",
+     "prep",
+     "on or into (a train, ship, etc"
+    ],
+    [
+     "across",
+     "prep",
+     "on the other side of (something)"
+    ],
+    [
+     "along",
+     "prep",
+     "in a line matching the length or direction of (something)"
+    ],
+    [
+     "around",
+     "prep",
+     "over or in different parts of (a place)"
+    ],
+    [
+     "between",
+     "prep",
+     "in the space that separates (two things or people)"
+    ],
+    [
+     "captain",
+     "n",
+     "a person who is in charge of a ship or an airplane"
+    ],
+    [
+     "carry",
+     "v",
+     "to move (something) while holding and supporting it"
+    ],
+    [
+     "inside",
+     "prep",
+     "an inner part of something (such as a building or machine)"
+    ],
+    [
+     "pool",
+     "n",
+     "(swimming pool) a large structure that is filled with water and that is used for swimming"
+    ],
+    [
+     "relationship",
+     "n",
+     "the way in which two or more people or things are connected"
+    ],
+    [
+     "security gate",
+     "n",
+     "a place where people are checked to make sure they are not carrying weapons or other illegal materials"
+    ],
+    [
+     "through",
+     "prep",
+     "used to describe movement within a place or an area of land, air, etc"
+    ],
+    [
+     "tip",
+     "n",
+     "an extra amount of money that you give to someone (such as a waitress or waiter) who performs a service for you"
+    ],
+    [
+     "",
+     "v",
+     "to give an extra amount of money to someone who performs a service for you"
+    ],
+    [
+     "tour",
+     "n",
+     "an activity in which you go through a place (such as a building or city) in order to see and learn about the different parts of it"
+    ],
+    [
+     "wheel",
+     "n",
+     "one of the round parts underneath a car, wagon, etc"
+    ]
+   ],
+   "key_words_other": [
+    "Key Words"
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Sharing information"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Prepositions of place"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Access Information Sources",
+     "lines": [
+      "When we are learning about something, we often have several choices for finding out the information we need. Sometimes we can read a book or look on the internet. At other times, we can ask a teacher, friend or classmate for information. No matter what the source is, you can then add the information to your own knowledge."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Prepositions of place",
+     "lines": [
+      "What’s a preposition, you ask? It’s a word that shows relationships between things.",
+      "Anna says they are going on a tour through the city and along the river. Through and along are both prepositions.",
+      "I heard: “around the city in a boat,” “along this road” and “on the left.” All of these are prepositions showing place.",
+      "I heard “between us and the president” “inside the White House” and “in a house.”",
+      "Join us next time to find out which preposition we will use: The boat went ON the river or The boat went INTO the river?"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Prepositions of place",
+    "blanks": [
+     "through",
+     "along",
+     "around",
+     "between",
+     "inside",
+     "across",
+     "aboard"
+    ]
+   },
+   "writing": {
+    "prompt": "Imagine you are giving a tour of your hometown or your neighborhood. Tell about three places you want to show a visitor. What “Fun Facts” will you share about the places you show to the visitor? You can connect the paragraphs with prepositions: “In the center of my town there is a clock tower...”, “Across the river, you can see an old fort...”",
+    "cues": [
+     "Imagine you are giving a tour of your hometown or your neighborhood. Tell about three places you want to show a visitor. What “Fun Facts” will you share about the places you show to the visitor?",
+     "In the center of my town there is a clock tower...",
+     "Across the river, you can see an old fort..."
+    ]
+   }
+  },
+  {
+   "n": 7,
+   "title": "Tip Your Tour Guide",
+   "level": "A2",
+   "plan": [
+    69,
+    80
+   ],
+   "key_words_page": 76,
+   "key_words_pages": [
+    76,
+    77
+   ],
+   "speakers": [
+    "Anna",
+    "Boy",
+    "Captain",
+    "Penelope",
+    "Professor Bot"
+   ],
+   "role": "Anna",
+   "conversation_end": "since at through",
+   "plan_differs": [
+    [
+     "Anna and Penelope are taking a tour with DC Ducks.",
+     "Anna and Penelope are taking a tour with D.C. Ducks."
+    ]
+   ],
+   "page_only": [
+    "Anna: Penelope, the Lincoln Memorial is coming up on your left!",
+    "Anna: Oh, please tell us!",
+    "Anna: Well, we all make mistakes.",
+    "Boy: Yeah, but this mistake was carved in stone!",
+    "Anna: You’re right.",
+    "Anna: That is pretty bad.",
+    "Anna: Here’s another dollar!",
+    "Penelope: More fun facts, please!",
+    "Penelope: I love riding over bridges!",
+    "Penelope: The water looks so pretty from here!",
+    "Anna: Penelope, this is amazing!",
+    "Anna: A minute ago, we were riding along the river, and now we’re riding in the river!",
+    "Anna: Awesome.",
+    "Penelope: Hey, we’re passing by the Pentagon on our right!",
+    "Anna: Penelope, you love riding over the water on a bridge.",
+    "Anna: But I love riding under a bridge in a boat!",
+    "Penelope: And now we’re driving out of the water.",
+    "Penelope: I still can’t believe this thing drives and sails!",
+    "Anna: I know.",
+    "Anna: It’s amazing.",
+    "Boy: After we ride along these railroad tracks, you’ll see my favorite part of the tour!",
+    "Boy: The U.S. Treasury where they make money!",
+    "Penelope: Look, the U.S. Capitol is coming up!",
+    "Boy: I have a great Fun Fact about the U.S. Capitol.",
+    "Anna: Oh.",
+    "Penelope: We’re back at Union Station!",
+    "Boy: Do you want to know a creepy Fun Fact about Union Station?",
+    "Penelope: The creepier the better!",
+    "Boy: Many years ago, inside Union Station, there was a funeral home!",
+    "Anna: A funeral home?!",
+    "Anna: You mean, for dead people?!",
+    "Boy: Do you know another kind of funeral home?",
+    "Anna: No!",
+    "Anna: Captain, that was awesome!",
+    "Anna: Him.",
+    "Captain: See ya, ladies!"
+   ],
+   "key_words": [
+    [
+     "carve",
+     "v",
+     "to make (something, such as a sculpture or design) by cutting off pieces of the material it is made of"
+    ],
+    [
+     "creepy",
+     "adj",
+     "strange, scary or causing people to feel nervous and afraid"
+    ],
+    [
+     "funeral home",
+     "n",
+     "a place where dead people are prepared for burial or cremation and where wakes and funerals are held"
+    ],
+    [
+     "security gate",
+     "n",
+     "the area in a place (such as an airport or building) where people are checked to make sure they are not carrying weapons or other illegal materials"
+    ],
+    [
+     "stone",
+     "n",
+     "a hard substance that comes from the ground and is used for building or carving"
+    ],
+    [
+     "tunnel",
+     "n",
+     "a passage that goes under the ground or through a hill"
+    ],
+    [
+     "aboard",
+     "prep",
+     "on or into (a vehicle like a train or ship)"
+    ],
+    [
+     "about",
+     "prep",
+     "used to indicate the object of a thought, feeling, or action"
+    ],
+    [
+     "across",
+     "prep",
+     "from one side to the other side of (something)"
+    ],
+    [
+     "around",
+     "prep",
+     "on all sides of (something or someone)"
+    ],
+    [
+     "at",
+     "prep",
+     "used to indicate the place where someone or something is"
+    ],
+    [
+     "behind",
+     "prep",
+     "in or to a place at the back of or to the rear of (someone or something)"
+    ],
+    [
+     "by",
+     "prep",
+     "close to or next to (something or someone)"
+    ],
+    [
+     "for",
+     "prep",
+     "used to indicate the thing that something is meant to be used with"
+    ],
+    [
+     "from",
+     "prep",
+     "used to indicate the starting point of a physical movement or action"
+    ],
+    [
+     "in (inside)",
+     "prep",
+     "used to indicate location or position within something"
+    ],
+    [
+     "out (outside)",
+     "prep",
+     "used to indicate that a person or animal is moving from the inside of a building, room, etc"
+    ],
+    [
+     "like",
+     "prep",
+     "similar to (something or someone)"
+    ],
+    [
+     "near",
+     "prep",
+     "close to (something or someone)"
+    ],
+    [
+     "of",
+     "prep",
+     "belonging to, relating to, or connected with (someone or something)"
+    ],
+    [
+     "on",
+     "prep",
+     "touching and being supported by the top surface of (something)"
+    ],
+    [
+     "over",
+     "prep",
+     "from, to, or at a place that is higher than (someone or something)"
+    ],
+    [
+     "through",
+     "prep",
+     "into one side and out the other side of (something)"
+    ],
+    [
+     "to",
+     "prep",
+     "used to indicate the place, person, or thing that someone or something moves toward"
+    ],
+    [
+     "until",
+     "prep",
+     "up to (a particular time) — used to indicate the time when a particular situation, activity, or period ends"
+    ],
+    [
+     "with",
+     "prep",
+     "used to say that people or things are together in one place"
+    ]
+   ],
+   "key_words_other": [
+    "Key Words",
+    "Prepositions"
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Describing a place",
+      "Asking for & giving recommendations"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Prepositions"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Use Background Knowledge",
+     "lines": [
+      "That means you can make connections to things you already know to help you learn new things. For example, you can use what you know about ducks to guess the meaning of the word duck boat. You know that ducks go into the water and they also walk around out of the water. So you can imagine that a duckboat is one that can drive both in and out of the water."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Prepositions of place",
+     "lines": [
+      "Listen for in, on, at, under and over - some important prepositions of place.",
+      "Did you hear these prepositions? On your left, on our right, in the river, over bridges, over our heads, over my head, on a bridge. As you watch more, look for ‘inside’ and ‘outside.’"
+     ]
+    },
+    {
+     "heading": "Saying where things are",
+     "lines": [
+      "The radio reporters are working at a big desk.",
+      "Put the cat between the desk and the chair.",
+      "Put the ball behind the desk on the left."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Prepositions",
+    "blanks": [
+     "over",
+     "under",
+     "along",
+     "inside",
+     "outside",
+     "by"
+    ]
+   },
+   "writing": {
+    "prompt": "Imagine you visited Washington, D.C. How did you travel to the city? What did you see there? Who traveled with you? How many days did you stay? Write an exciting story about your trip to Washington, D.C. You can imagine anything you want!",
+    "cues": [
+     "Imagine you visited Washington, D.C. How did you travel to the city? What did you see there? Who traveled with you? How many days did you stay? Write an exciting story about your trip to Washington, D.C. You can imagine anything you want!"
+    ]
+   }
   }
  ]
 }
