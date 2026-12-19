@@ -101,6 +101,21 @@ MODULES = {
         ("para-terminar-cartelera", "Para terminar… Cartelera", 79, 81, [1887]),
         ("para-terminar-lectura", "Para terminar… Lectura: Cursos de español", 81, 83, [1992]),
     ]),
+    2: ("Módulo 2: Mi vida fuera de la universidad: Mi familia", [
+        ("modulo-2-mi-vida-fuera-de-la-universidad-mi-familia", "Introducción comunicativa: La familia de Mariana",
+         92, 93, []),
+        ("hablemos-mas", "Hablemos más: La familia", 94, 98, [2126]),
+        ("hablemos-de-gramatica-estructura-1",
+         "Hablemos de gramática: Expressing Possession and Using Adjectives", 98, 104, [2131]),
+        ("y-despues-uso-forma-y-cultura", "Y después… Uso, forma y cultura: El Día de la Madre", 105, 108, []),
+        ("mas-comunicacion", "Más comunicación: Las nacionalidades", 108, 112, [2133]),
+        ("hablemos-de-gramatica-estructura-2",
+         "Hablemos de gramática: Present tense of “-er” and “-ir” verbs", 112, 117, [2137]),
+        ("hablemos-de-cultura-colombia", "Hablemos de cultura: Colombia", 118, 121, [2139]),
+        ("mas-comunicacion-los-numeros-30-a-100", "Más comunicación: Los números 30 a 100", 121, 124, [2141]),
+        ("para-terminar-cartelera", "Para terminar… Cartelera: La familia perfecta (México)", 132, 134, [2143]),
+        ("para-terminar-lectura", "Para terminar… Lectura: Ser indígena, ser mujer", 134, 138, [2145]),
+    ]),
 }
 SKIPPED = {
     "mod0/hablemos-de-cultura-el-espanol-y-sus-protagonistas": "culture reading with images and videos",
@@ -111,6 +126,11 @@ SKIPPED = {
     "mod1/para-terminar-conversemos": "pair work, no key",
     "mod1/antes-de-partir-proyecto-digital": "digital project, no key",
     "mod1/antes-de-partir": "the module's self-check list",
+    "mod2/trayectos-hispanos-visiones-artisticas-de-la-familia":
+        "culture task built on third-party artworks, books, videos and Wikipedia pages",
+    "mod2/para-terminar-conversemos": "pair work, no key",
+    "mod2/para-proyecto-digital": "digital project, no key",
+    "mod2/antes-de-partir": "the module's self-check list",
 }
 # The book's short links, resolved 2026-12-19 (`links` re-resolves them and fails on any change).
 SHORT_LINKS = {
@@ -129,6 +149,14 @@ SHORT_LINKS = {
     "Audio1-4Trayectos": f"{SITE}/v1/mod1/mas-comunicacion-cuando-la-hora-y-los-dias-de-la-semana/",
     **{f"PracticaIndividual1-{k}": f"{PRACTICA}{p}"
        for k, p in enumerate([1819, 1821, 1883, 1826, 1828, 1885, 1887, 1992], 1)},
+    # Module 2 (book p. 92-138); its first section's slug is the module title.
+    "Audio2-1Trayectos": f"{SITE}/v1/mod2/modulo-2-mi-vida-fuera-de-la-universidad-mi-familia/",
+    "Audio2-2Trayectos": f"{SITE}/v1/mod2/hablemos-mas/",
+    "Audio2-3Trayectos": f"{SITE}/v1/mod2/hablemos-de-gramatica-estructura-1/",
+    "Audio2-4Trayectos": f"{SITE}/v1/mod2/hablemos-de-gramatica-estructura-2/",
+    "Audio2-5Trayectos": f"{SITE}/v1/mod2/mas-comunicacion-los-numeros-30-a-100/",
+    **{f"PracticaIndividual2-{k}": f"{PRACTICA}{p}"
+       for k, p in enumerate([2126, 2131, 2133, 2137, 2139, 2141, 2143, 2145], 1)},
 }
 
 
