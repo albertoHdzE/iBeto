@@ -147,7 +147,7 @@ def built(tmp_path_factory):
 @needs_raw
 def test_golden(built):
     counts, d = built
-    assert counts["problems"] == [] and counts["units"] == 14  # module 0: 8, module 1: 6
+    assert counts["problems"] == [] and counts["units"] == 22  # module 0: 8, module 1: 6, module 2: 8
     got = dump(d / "es.pack.sqlite")
     if os.environ.get("IBETO_REGEN_GOLDEN"):
         GOLDEN.parent.mkdir(exist_ok=True)
@@ -182,6 +182,10 @@ def _plant(monkeypatch, module, edit):
      "prompts for"),
     (lambda s: s["hablemos-mas"]["recordings"].__setitem__("Trayectos_Mod1_Audio1.2.[12].mp3", "photo"), "unknown kind"),
     (lambda s: s["hablemos-de-cultura"]["pdf_differs"].pop(1), "not on PDF"),
+]] + [(2, *c) for c in [
+    (lambda s: s["hablemos-mas"]["vocabulary"][1].pop("rows"), "no recording and no page rows"),
+    (lambda s: s["hablemos-de-gramatica-estructura-2"]["errata"][1].__setitem__(0, "vivís | you eat"), "match nothing"),
+    (lambda s: s["hablemos-de-cultura-colombia"].pop("strip"), "not on PDF"),
 ]])
 def test_planted_curation_defects_fail_the_build(tmp_path, monkeypatch, module, edit, message):
     from ibeto.packs.build import build_spanish

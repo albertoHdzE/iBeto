@@ -597,6 +597,10 @@ class Section:
             if hit is None:
                 raise ValueError(f"{self.where}: not on PDF p. {self.first}-{self.last}: {text[:90]!r}")
             self.used.add(f"differs:{hit}")
+        return self.fixed(text)
+
+    def fixed(self, text: str) -> str:
+        """The curated errata applied (a table-row erratum, “vivís | you (informal) eat”, matches the joined row)."""
         for printed, (fixed, why) in self.errata.items():
             if printed in text:
                 text = text.replace(printed, fixed)
@@ -660,23 +664,27 @@ class Section:
 
     def vocabulary(self, recs: list[dict]) -> None:
         """Each list: rows (target, gloss) as unit vocabulary and one typed-recall activity with the list's recording.
-        Lists come from the recordings' own rows, or (curated `vocabulary`) from a range of the page's table rows."""
+        Lists come from the recordings' own rows, or (curated `vocabulary`) from a range of the page's table rows;
+        a curated list without `audio` (a table the publisher did not record) must name its rows."""
         lists = []
         if "vocabulary" in self.spec:
             cells = [n.get("cells") for n in self.sec["notes"]]
             texts = [c[0] if c else "" for c in cells]
             names = {r["audio"] for r in recs}
             for v in self.spec["vocabulary"]:
-                if v["audio"] not in names:
-                    raise ValueError(f"{self.where}: {v['audio']} is not a vocabulary recording of the page")
+                audio = v.get("audio")
+                if audio is not None and audio not in names:
+                    raise ValueError(f"{self.where}: {audio} is not a vocabulary recording of the page")
                 if "rows" in v:  # a range of the page's table rows
                     rows = [(cells[i][0], cells[i][1]) for i in kept(texts, [v["rows"]], self.where)]
+                elif audio is None:
+                    raise ValueError(f"{self.where}: list “{v['topic']}” has no recording and no page rows")
                 else:  # the recording's own table
-                    (r,) = [r for r in recs if r["audio"] == v["audio"]]
+                    (r,) = [r for r in recs if r["audio"] == audio]
                     rows = table_rows(r["rows"], v.get("columns"), self.where)
-                lists.append((v["audio"], v["topic"], v["gloss_topic"], rows, v.get("book_rows"), v.get("glosses")))
-            if len(lists) != len(recs):
-                raise ValueError(f"{self.where}: {len(recs)} vocabulary recordings, {len(lists)} curated lists")
+                lists.append((audio, v["topic"], v["gloss_topic"], rows, v.get("book_rows"), v.get("glosses")))
+            if (recorded := sum(1 for x in lists if x[0])) != len(recs):
+                raise ValueError(f"{self.where}: {len(recs)} vocabulary recordings, {recorded} curated lists with one")
         else:
             for r in recs:
                 topic, gloss_topic = heading_topic(r["heading"])
@@ -716,20 +724,24 @@ class Section:
                     pairs.append((t, row_items(t, g)))
             self.c.activity(f"{self.unit}-v{k}", self.unit, "vocabulary",
                             f"Vocabulario: {topic}" + (f" ({gloss_topic})" if gloss_topic else ""),
-                            "Listen to the list (the recording above), then give the Spanish for each English "
-                            "expression, as the list has it.", "exact", merge_row_items(pairs), self.url,
-                            audio=self.rec(audio))
+                            ("Listen to the list (the recording above), then give" if audio else "Give")
+                            + " the Spanish for each English expression, as the list has it.", "exact",
+                            merge_row_items(pairs), self.url, audio=self.rec(audio) if audio else None)
         if stale := set(fixes) - used:
             raise ValueError(f"{self.where}: curated vocabulary rows not in a list: {sorted(stale)}")
 
     def numbers_list(self, recs: list[dict]) -> None:
-        """The numbers table (digit, word pairs side by side) as one list: the word for the digit."""
+        """The numbers table as one list, the word for the digit: digit and word cells side by side (module 0), or
+        one cell per number written “30 – treinta” (module 2; the PDF prints the dash apart, so the word is checked)."""
         (r,) = recs
         rows = []
         for row in r["rows"]:
             for d, w in zip(row[::2], row[1::2]):
                 if d.isdigit() and w:
                     rows.append((self.checked(w), d))
+            for cell in row:
+                if m := re.fullmatch(r"(\d+)\s*[–-]\s*(\S.*)", cell):
+                    rows.append((self.checked(m.group(2)), m.group(1)))
         rows.sort(key=lambda x: int(x[1]))
         self.numbers = {w: d for w, d in rows}
         topic = self.spec["numbers_topic"]
@@ -770,7 +782,9 @@ class Section:
     # notes and book activities
     def shown(self, note: dict) -> str:
         """A note paragraph checked, or a table row with each cell checked (the PDF prints cells apart)."""
-        return self.checked(note["text"]) if "text" in note else " | ".join(self.checked(c) for c in note["cells"] if c)
+        if "text" in note:
+            return self.checked(note["text"])
+        return self.fixed(" | ".join(self.checked(c) for c in note["cells"] if c))
 
     def note(self, nid: str, spec: dict) -> None:
         notes = self.sec["notes"]

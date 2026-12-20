@@ -1,0 +1,859 @@
+{
+ "about": "iBeto's adaptation of Trayectos Vol. 1, Módulo 2 (Mi vida fuera de la universidad: Mi familia), CC BY-SA 4.0. Same format as mod0.json: per online section its unit number, what each recording is (skip: the words are only in a photo), the vocabulary lists (rows from the recording's own table or, for a table the publisher did not record, from the page's rows: column pairs, English glosses by iBeto where the page leaves the cell empty or misprints it), the note paragraphs kept, the passages accepted although the PDF prints them differently, publisher misprints corrected, the textbook exercises with a key written by iBeto, and per Práctica individual set English instructions (prompts: iBeto's words where the publisher's cue is a picture) or the reason it is not shown. Read by ibeto/packs/trayectos.py (Course); every entry must match the pinned pages or the build fails.",
+ "module": 2,
+ "sections": {
+  "modulo-2-mi-vida-fuera-de-la-universidad-mi-familia": {
+   "n": 1,
+   "title": "La familia de Mariana",
+   "recordings": {
+    "Trayectos_Mod2_Audio2.1.mp3": "dialogue"
+   },
+   "pdf_differs": [
+    {
+     "text": "Dylan es un estudiante de intercambio en Oaxaca",
+     "why": "the PDF p. 92 adds a page reference “(pp. 88-89)” and the audio link after Hablemos más"
+    },
+    {
+     "text": "¡La familia de Mariana es muy amable!",
+     "why": "the online blog is a revision of PDF p. 93 (“Ellos son muy divertidos” for “Todos son”); same content, the online wording is kept"
+    }
+   ],
+   "notes": [
+    {
+     "title": "El blog de Dylan: Mi familia mexicana",
+     "sections": [
+      {
+       "heading": "Mi familia mexicana",
+       "keep": [
+        [
+         "Dylan is blogging",
+         "¡La familia de Mariana es muy amable!"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "hablemos-mas": {
+   "n": 2,
+   "title": "La familia",
+   "recordings": {
+    "Trayectos_Mod2_Audio2.3.[13].mp3": "vocabulary"
+   },
+   "errata": [
+    [
+     "stepdaughter",
+     "stepsister",
+     "“stepdaughter” as the English of la hermanastra (also on PDF p. 95)"
+    ]
+   ],
+   "vocabulary": [
+    {
+     "audio": "Trayectos_Mod2_Audio2.3.1.mp3",
+     "topic": "El núcleo familiar",
+     "gloss_topic": "the immediate family"
+    },
+    {
+     "topic": "Los parientes",
+     "gloss_topic": "relatives",
+     "rows": [
+      "el tío",
+      "la bisabuela"
+     ]
+    },
+    {
+     "audio": "Trayectos_Mod2_Audio2.3.3.mp3",
+     "topic": "Más palabras para describir la familia",
+     "gloss_topic": "more words to describe the family"
+    }
+   ],
+   "vocabulary_items": {
+    "(el/la) menor": [
+     {
+      "prompt": "the youngest; younger",
+      "answers": [
+       "el menor",
+       "la menor",
+       "menor"
+      ]
+     }
+    ],
+    "(el/la) mayor": [
+     {
+      "prompt": "the eldest; older",
+      "answers": [
+       "el mayor",
+       "la mayor",
+       "mayor"
+      ]
+     }
+    ],
+    "los ancestros/los antepasados": [
+     {
+      "prompt": "ancestors",
+      "answers": [
+       "los ancestros",
+       "los antepasados"
+      ]
+     }
+    ]
+   },
+   "practica": {
+    "cid-68": {
+     "skip": "the drop zones are faces in a picture"
+    },
+    "cid-69": {
+     "title": "¿Quiénes son?",
+     "kind": "vocabulary",
+     "instructions": "Type the family word that completes each sentence (la hija de mi hermana es mi sobrina)."
+    },
+    "cid-70": {
+     "skip": "needs the publisher's family-tree picture of Eduardo's family"
+    }
+   }
+  },
+  "hablemos-de-gramatica-estructura-1": {
+   "n": 3,
+   "title": "Possession and adjectives",
+   "pdf_differs": [
+    {
+     "text": "As you can see in these examples, in Spanish we show possession",
+     "why": "the online text is a revision of PDF p. 99 (“the object he/she possesses” for “the object they possess”)"
+    },
+    {
+     "text": "Now that we know what structures and words",
+     "why": "the PDF p. 101 prints the dash “–” as “--”"
+    },
+    {
+     "text": "Nota. In Módulo introductorio",
+     "why": "the PDF p. 103 prints this paragraph under ¡Ojo! without “Nota.”"
+    }
+   ],
+   "recordings": {
+    "Trayectos_Mod2_Audio2.4.[12].mp3": "vocabulary"
+   },
+   "vocabulary": [
+    {
+     "audio": "Trayectos_Mod2_Audio2.4.1.mp3",
+     "topic": "Describimos la apariencia física",
+     "gloss_topic": "physical appearance"
+    },
+    {
+     "audio": "Trayectos_Mod2_Audio2.4.2.mp3",
+     "topic": "Describimos la personalidad",
+     "gloss_topic": "personality"
+    }
+   ],
+   "vocabulary_items": {
+    "abierto/a": [
+     {
+      "prompt": "open-minded/open",
+      "answers": [
+       "abierto",
+       "abierta"
+      ]
+     }
+    ],
+    "aburrido/a": [
+     {
+      "prompt": "boring",
+      "answers": [
+       "aburrido",
+       "aburrida"
+      ]
+     }
+    ],
+    "antipático/a": [
+     {
+      "prompt": "unfriendly",
+      "answers": [
+       "antipático",
+       "antipática"
+      ]
+     }
+    ],
+    "divertido/a": [
+     {
+      "prompt": "fun",
+      "answers": [
+       "divertido",
+       "divertida"
+      ]
+     }
+    ],
+    "grosero/a": [
+     {
+      "prompt": "rude",
+      "answers": [
+       "grosero",
+       "grosera"
+      ]
+     }
+    ],
+    "perezoso/a": [
+     {
+      "prompt": "lazy",
+      "answers": [
+       "perezoso",
+       "perezosa"
+      ]
+     }
+    ],
+    "simpático/a": [
+     {
+      "prompt": "friendly",
+      "answers": [
+       "simpático",
+       "simpática"
+      ]
+     }
+    ],
+    "tímido/a": [
+     {
+      "prompt": "shy",
+      "answers": [
+       "tímido",
+       "tímida"
+      ]
+     }
+    ],
+    "trabajador/a": [
+     {
+      "prompt": "hard-working",
+      "answers": [
+       "trabajador",
+       "trabajadora"
+      ]
+     }
+    ],
+    "cómico/a gracioso/a": [
+     {
+      "prompt": "funny/witty",
+      "answers": [
+       "cómico",
+       "cómica",
+       "gracioso",
+       "graciosa"
+      ]
+     }
+    ],
+    "delgado/flaco": [
+     {
+      "prompt": "thin",
+      "answers": [
+       "delgado",
+       "flaco"
+      ]
+     }
+    ],
+    "güero/ rubio": [
+     {
+      "prompt": "blonde or light-skinned",
+      "answers": [
+       "güero",
+       "rubio"
+      ]
+     }
+    ]
+   },
+   "notes": [
+    {
+     "title": "Possession; possessive and descriptive adjectives",
+     "sections": [
+      {
+       "heading": "Possession with de",
+       "keep": [
+        [
+         "In English, we express possession",
+         "La clase de los estudiantes"
+        ]
+       ]
+      },
+      {
+       "heading": "Possessive adjectives",
+       "keep": [
+        [
+         "In Dylan’s blog, we can also notice",
+         "Gabriela, ¿tú hablas"
+        ]
+       ]
+      },
+      {
+       "heading": "Descriptive adjectives",
+       "keep": [
+        [
+         "Now that we know what structures",
+         "Yes! You guessed!"
+        ]
+       ]
+      },
+      {
+       "heading": "Regional words",
+       "keep": [
+        [
+         "In Mexico, the word güero",
+         "In Argentina and Spain"
+        ]
+       ]
+      },
+      {
+       "heading": "Tener: saying your age",
+       "keep": [
+        [
+         "Nota. In Módulo introductorio",
+         "Formas: Tú tienes"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "activities": [
+    {
+     "id": "a4",
+     "page": 102,
+     "kind": "grammar",
+     "title": "La reunión familiar de Mariana",
+     "quote": "Actividad 2-4. La reunión familiar de Mariana",
+     "instructions": "Actividad 2-4 (textbook p. 102): Mariana writes in Dylan's blog about a road trip with her family to visit relatives in Oaxaca. Type the possessive adjective for the English word in brackets (mi, tu, su, nuestro… with the noun's number and gender). (Key written by iBeto.)",
+     "items": [
+      {
+       "prompt": "1. ____ (My) padres, mis hermanos, su gato y yo vivimos (live) en Houston…",
+       "quote": "1. _____________ (My) padres",
+       "answers": [
+        "Mis"
+       ]
+      },
+      {
+       "prompt": "2. Mis padres, ____ (my) hermanos, su gato y yo vivimos en Houston…",
+       "quote": "2. _____________ (my) hermanos",
+       "answers": [
+        "mis"
+       ]
+      },
+      {
+       "prompt": "3. Mis padres, mis hermanos, ____ (their) gato y yo vivimos en Houston…",
+       "quote": "3. _____________ (their) gato",
+       "answers": [
+        "su"
+       ]
+      },
+      {
+       "prompt": "4. …pero ____ (our) parientes son de Oaxaca, México.",
+       "quote": "4. _____________ (our) parientes",
+       "answers": [
+        "nuestros"
+       ]
+      },
+      {
+       "prompt": "5. Nosotros viajamos en el auto de ____ (my) padre desde Houston a Oaxaca.",
+       "quote": "5. _____________ (my) padre",
+       "answers": [
+        "mi"
+       ]
+      },
+      {
+       "prompt": "6. ____ (His) auto es muy viejo…",
+       "quote": "6. _____________ (His) auto",
+       "answers": [
+        "Su"
+       ]
+      },
+      {
+       "prompt": "7. …y entonces (so) ____ (our) viaje dura cinco días!",
+       "quote": "7. _____________ (our) viaje",
+       "answers": [
+        "nuestro"
+       ]
+      },
+      {
+       "prompt": "8. Allí está la casa de ____ (my) tíos, Carla y Fernando.",
+       "quote": "8. _____________ (my) tíos",
+       "answers": [
+        "mis"
+       ]
+      },
+      {
+       "prompt": "9. ¡____ (Their) perros ladran (bark) mucho!",
+       "quote": "9. ¡_____________ (Their) perros",
+       "answers": [
+        "Sus"
+       ]
+      },
+      {
+       "prompt": "10. …pasamos mucho tiempo con ____ (our) abuela y otros parientes.",
+       "quote": "10. _____________ (our) abuela",
+       "answers": [
+        "nuestra"
+       ]
+      },
+      {
+       "prompt": "11. ¿Tú visitas a ____ (your) familia seguido (often)?",
+       "quote": "11. _____________ (your) familia",
+       "answers": [
+        "tu"
+       ]
+      },
+      {
+       "prompt": "12. ¿De dónde son ____ (your) padres?",
+       "quote": "12. _____________ (your) padres",
+       "answers": [
+        "tus"
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-71": {
+     "skip": "word-order board whose parsed key is garbled (numbered drop zones)"
+    },
+    "cid-72": {
+     "title": "Dueños",
+     "kind": "grammar",
+     "instructions": "Type the possessive adjective for the English word in brackets; it agrees with the thing owned (sus lápices)."
+    },
+    "cid-73": {
+     "title": "La familia de Loli",
+     "kind": "grammar",
+     "instructions": "Describe Loli's family: type the Spanish for the English word in brackets, with the right ending (Loli is a girl; her brother is a boy)."
+    }
+   }
+  },
+  "y-despues-uso-forma-y-cultura": {
+   "skip": "built on a commercial video and Wikipedia pages (not imported)"
+  },
+  "mas-comunicacion": {
+   "n": 4,
+   "title": "Las nacionalidades",
+   "notes": [
+    {
+     "title": "Nationalities",
+     "sections": [
+      {
+       "heading": "¡Ojo! Capital letters",
+       "keep": [
+        [
+         "English and Spanish do not have the same rules"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-74": {
+     "skip": "the drop zones are flags"
+    },
+    "cid-75": {
+     "title": "¿Qué idioma hablan?",
+     "kind": "vocabulary",
+     "instructions": "Type the language each person speaks (español, inglés, francés…; languages take no capital letter in Spanish)."
+    },
+    "cid-76": {
+     "title": "Nacionalidades",
+     "kind": "vocabulary",
+     "instructions": "Type the nationality of each person; it agrees with the person (mexicano, mexicana) and has no capital letter."
+    }
+   }
+  },
+  "hablemos-de-gramatica-estructura-2": {
+   "n": 5,
+   "title": "Present tense of -er and -ir verbs",
+   "recordings": {
+    "Trayectos_Mod2_Audio2.5.mp3": "vocabulary"
+   },
+   "vocabulary": [
+    {
+     "audio": "Trayectos_Mod2_Audio2.5.mp3",
+     "topic": "Verbos en -er e -ir",
+     "gloss_topic": "-er and -ir verbs"
+    }
+   ],
+   "errata": [
+    [
+     "ellos/ellos",
+     "ellos/ellas",
+     "“ellos/ellos” in the tables of comer and vivir (the PDF p. 114 prints ellos/ellas)"
+    ],
+    [
+     "vivís | you (informal) eat",
+     "vivís | you (informal) live",
+     "“vivís | you (informal) eat” in the vos row of vivir (the PDF p. 114 prints “live”)"
+    ]
+   ],
+   "pdf_differs": [
+    {
+     "text": "-er verbs: To conjugate",
+     "why": "the PDF p. 113 adds the page reference “[p. 9]”"
+    },
+    {
+     "text": "-ir verbs: To conjugate",
+     "why": "the PDF p. 114 adds the page reference “[p. 9]”"
+    },
+    {
+     "text": "usted, él, ella",
+     "why": "the PDF p. 113-114 abbreviates usted as “Ud.”"
+    },
+    {
+     "text": "ustedes, ellos/ellos",
+     "why": "the PDF p. 113-114 prints “Uds., ellos/ellas” (the online cell's “ellos/ellos” is corrected, see errata)"
+    }
+   ],
+   "notes": [
+    {
+     "title": "The present tense of -er and -ir verbs",
+     "sections": [
+      {
+       "heading": "Las actividades de Carolina",
+       "keep": [
+        [
+         "Hola, abuelita."
+        ]
+       ]
+      },
+      {
+       "heading": "-er verbs: comer",
+       "keep": [
+        [
+         "-er verbs: To conjugate",
+         "ustedes, ellos/ellos"
+        ]
+       ]
+      },
+      {
+       "heading": "-ir verbs: vivir",
+       "keep": [
+        [
+         "-ir verbs: To conjugate",
+         "ustedes, ellos/ellos"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "activities": [
+    {
+     "id": "a16",
+     "page": 116,
+     "kind": "grammar",
+     "title": "Un correo electrónico",
+     "quote": "Actividad 2-16. Un correo electrónico",
+     "instructions": "Actividad 2-16 (textbook p. 116): Dylan writes to his future host family in Guanajuato. Type the present-tense form of the verb in brackets (-ar, -er and -ir verbs). (Key written by iBeto.)",
+     "items": [
+      {
+       "prompt": "1. Yo ____ (aprender) mucho español este semestre…",
+       "quote": "1. ___________________ (aprender)",
+       "answers": [
+        "aprendo"
+       ]
+      },
+      {
+       "prompt": "2. …y ____ (leer) muchos artículos sobre la cultura mexicana.",
+       "quote": "2. ___________________ (leer)",
+       "answers": [
+        "leo"
+       ]
+      },
+      {
+       "prompt": "3. Mis amigos y yo ____ (asistir) a clases todos los días…",
+       "quote": "3. ___________________ (asistir)",
+       "answers": [
+        "asistimos"
+       ]
+      },
+      {
+       "prompt": "4. Mi mejor amigo, Francisco, y yo ____ (trabajar) para una organización de ayuda (help) a inmigrantes hispanos.",
+       "quote": "4. ___________________ (trabajar)",
+       "answers": [
+        "trabajamos"
+       ]
+      },
+      {
+       "prompt": "5. Los dos somos activistas y ____ (compartir) muchas ideas!",
+       "quote": "5. ___________________ (compartir)",
+       "answers": [
+        "compartimos"
+       ]
+      },
+      {
+       "prompt": "6. Los fines de semana, yo ____ (visitar) a mi familia en Corpus Christi.",
+       "quote": "6. ___________________ (visitar)",
+       "answers": [
+        "visito"
+       ]
+      },
+      {
+       "prompt": "7. Ellos ____ (vivir) en una casa cerca del monumento El Mirador de la Flor.",
+       "quote": "7. ___________________ (vivir)",
+       "answers": [
+        "viven"
+       ]
+      },
+      {
+       "prompt": "8. ¿Ustedes ____ (escuchar) música de Selena?",
+       "quote": "8. ___________________ (escuchar)",
+       "answers": [
+        "escuchan"
+       ]
+      },
+      {
+       "prompt": "9. Los domingos, mi novio, Matt, y Mariana ____ (beber) café en Starbucks…",
+       "quote": "9. ___________________ (beber)",
+       "answers": [
+        "beben"
+       ]
+      },
+      {
+       "prompt": "10. …y ____ (comer) bagels allí también.",
+       "quote": "10. ___________________ (comer)",
+       "answers": [
+        "comen"
+       ]
+      },
+      {
+       "prompt": "11. ¿Qué actividades ____ (compartir) usted con su familia?",
+       "quote": "11. _____________(compartir)",
+       "answers": [
+        "comparte"
+       ]
+      },
+      {
+       "prompt": "12. Pronto yo ____ (escribir) otro email.",
+       "quote": "12. ___________________ (escribir)",
+       "answers": [
+        "escribo"
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-80": {
+     "title": "Reglas",
+     "kind": "grammar",
+     "instructions": "True or false? Answer Verdadero or Falso about the rules of -er and -ir verbs."
+    },
+    "cid-81": {
+     "title": "La abuela de Carolina",
+     "kind": "grammar",
+     "instructions": "Read the text about Carolina's grandmother and type the verb form that fits each blank."
+    },
+    "cid-82": {
+     "title": "Actividades",
+     "kind": "grammar",
+     "instructions": "What do these people do at the university or at home? Type the present-tense form of the verb for the subject."
+    }
+   }
+  },
+  "hablemos-de-cultura-colombia": {
+   "n": 6,
+   "title": "Colombia: Cartagena de Indias",
+   "strip": [
+    "[1]"
+   ],
+   "pdf_differs": [
+    {
+     "text": "[1] Text modified from",
+     "why": "the PDF p. 118 numbers this footnote 7 (online [1]); kept for the credit of the text's source"
+    },
+    {
+     "text": "En Cartagena hay actividades",
+     "why": "the PDF p. 119 prints the links' addresses inside the paragraph"
+    },
+    {
+     "text": "Pasar tiempo en la playa",
+     "why": "the PDF p. 119 prints the links' addresses inside the paragraph"
+    }
+   ],
+   "notes": [
+    {
+     "title": "A leer: Cartagena de Indias",
+     "sections": [
+      {
+       "heading": "Cartagena de Indias",
+       "keep": [
+        [
+         "La ciudad de Cartagena está en el norte",
+         "Cartagena está dividida"
+        ],
+        [
+         "[1] Text modified from"
+        ]
+       ]
+      },
+      {
+       "heading": "Actividades en Cartagena",
+       "keep": [
+        [
+         "En Cartagena hay actividades",
+         "Pasar tiempo en la playa"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-83": {
+     "skip": "needs the video about Erika"
+    },
+    "cid-84": {
+     "skip": "two of question 3's options are the same and its key contradicts the text; question 4 needs a page the text links to"
+    },
+    "cid-85": {
+     "skip": "needs a third-party video about Cartagena at night"
+    }
+   }
+  },
+  "mas-comunicacion-los-numeros-30-a-100": {
+   "n": 7,
+   "title": "Los números del 30 al 100",
+   "recordings": {
+    "Trayectos_Mod2_Audio2.6.mp3": "numbers"
+   },
+   "numbers_topic": "Los números del 30 al 100",
+   "notes": [
+    {
+     "title": "The numbers 30-100",
+     "sections": [
+      {
+       "heading": "¡Ojo! Decimals",
+       "keep": [
+        [
+         "In Spanish, decimals"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "activities": [
+    {
+     "id": "a23",
+     "page": 124,
+     "kind": "vocabulary",
+     "title": "Dylan va al mercado",
+     "quote": "Actividad 2-23. Dylan va al mercado",
+     "instructions": "Actividad 2-23 (textbook p. 124): Dylan helps his host mother with a family dinner. Write each number in brackets in Spanish words; for the last one, work out the number first. (Key written by iBeto.)",
+     "items": [
+      {
+       "prompt": "1. Dylan tiene ____ (99) pesos para comprar la comida.",
+       "quote": "1. _________________________ (99) pesos",
+       "answers": [
+        "noventa y nueve"
+       ]
+      },
+      {
+       "prompt": "2. Primero, compra ____ (27) limones para el agua fresca…",
+       "quote": "2. _________________________ (27) limones",
+       "answers": [
+        "veintisiete"
+       ]
+      },
+      {
+       "prompt": "3. …____ (33) aguacates (avocados) para la salsa…",
+       "quote": "3. _________________________ (33) aguacates",
+       "answers": [
+        "treinta y tres"
+       ]
+      },
+      {
+       "prompt": "4. …____ (40) kilos de pollo (chicken)…",
+       "quote": "4. _________________________ (40) kilos",
+       "answers": [
+        "cuarenta"
+       ]
+      },
+      {
+       "prompt": "5. …y ____ (77) duraznos (peaches) para el postre (dessert).",
+       "quote": "5. _________________________ (77) duraznos",
+       "answers": [
+        "setenta y siete"
+       ]
+      },
+      {
+       "prompt": "6. El costo de la comida es ____ (84) pesos.",
+       "quote": "6. _________________________ (84) pesos",
+       "answers": [
+        "ochenta y cuatro"
+       ]
+      },
+      {
+       "prompt": "7. Dylan quiere (wants) tomar un taxi, pero necesita ____ (21) pesos.",
+       "quote": "7. _________________________ (21) pesos",
+       "answers": [
+        "veintiuno",
+        "veintiún"
+       ]
+      },
+      {
+       "prompt": "8. ¿Cuánto dinero extra necesita Dylan para el taxi? (He has 99 pesos, the food costs 84.) ____ pesos",
+       "quote": "¿Cuánto dinero extra necesita Dylan para el taxi? 8. _________________________.",
+       "answers": [
+        "seis"
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-86": {
+     "skip": "memory game with picture cards"
+    },
+    "cid-87": {
+     "title": "Lotería",
+     "kind": "listening",
+     "instructions": "Carolina plays Lotería with her grandmother. Listen to each recording and type the number you hear in digits (31)."
+    },
+    "cid-88": {
+     "title": "Matemáticas",
+     "kind": "vocabulary",
+     "instructions": "Write the result of each sum in Spanish words (30 x 3 = noventa)."
+    }
+   }
+  },
+  "para-terminar-cartelera": {
+   "skip": "built on a third-party short film (La familia perfecta, Miembros Film); its sets need the film"
+  },
+  "para-terminar-lectura": {
+   "n": 8,
+   "title": "Ser indígena, ser mujer",
+   "pdf_differs": [
+    {
+     "text": "Desde muy pequeñas, las niñas wichí",
+     "why": "the PDF p. 136 prints a link's address inside the paragraph"
+    },
+    {
+     "text": "Las mujeres wichí trabajan en sus tejidos",
+     "why": "the PDF p. 136-137 runs this paragraph into the next across the page break, without the period"
+    }
+   ],
+   "notes": [
+    {
+     "title": "A leer: Ser indígena, ser mujer",
+     "sections": [
+      {
+       "heading": "Ser indígena, ser mujer",
+       "keep": [
+        [
+         "Ser indígena, ser mujer",
+         "Modified from Ser indígena"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-91": {
+     "title": "La mujer indígena",
+     "kind": "reading",
+     "instructions": "Read the text about the Wichí women (the note above), then answer Verdadero (true) or Falso (false) for each statement."
+    }
+   }
+  }
+ }
+}

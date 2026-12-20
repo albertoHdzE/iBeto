@@ -220,7 +220,42 @@ Curation decisions so far (sections 1-5 read; 6-10 not yet):
    Actividad 2-16 (Dylan's email, 12 blanks, N046-N051) → book activity with an iBeto key. Práctica: cid-80
    QuestionSet show, cid-81 DragText show, cid-82 Blanks show.
 
-Next: read sections 7-10 (Colombia 2139, números 30-100 2141 with `Audio2.6`, Cartelera 2143, Lectura 2145 incl. the
-Dictation cid-87), add the audio-less list to `Section.vocabulary` (+ a planted defect), write `mod2.json`, build
-with `../m1/try1.py`-style script (`modules=(2,)`, `--log`), fix PDF differences, regenerate the golden
-(`IBETO_REGEN_GOLDEN=1`, unit count 14 → 14 + module 2 in `test_trayectos.py`), commit.
+Sections 7-10 (read in the sixth session):
+
+7. hablemos-de-cultura-colombia, n 6 “Colombia: Cartagena de Indias”: the Cartagena text as a note (N014-N015, N019-N020,
+   with its footnote “Text modified from … Wikiviajes, CC BY-SA 3.0”; `strip` drops the online footnote mark “[1]”).
+   Práctica all skipped: cid-83 (Erika's video), cid-84 (question 3 has two identical options and a key that
+   contradicts the text; question 4 needs a linked page), cid-85 (third-party video).
+8. mas-comunicacion-los-numeros-30-a-100, n 7: `Audio2.6` numbers list (cells written “30 – treinta”: `numbers_list`
+   now reads them; module 0's digit/word cells unchanged), ¡Ojo! decimals note, Actividad 2-23 (p. 124, 8 numbers in
+   words, iBeto key; item 8 = 99 − 84 left for a 21-peso taxi → seis). cid-86 skip (picture cards), cid-87 Dictation
+   (6 public-domain recordings), cid-88 shown.
+9. Cartelera: skipped (third-party short film).
+10. Lectura, n 8 “Ser indígena, ser mujer”: the text is HTML this time (module 1's was an image) → note with its
+    CC BY 4.0 credit line (Esteban Ruffa, ANRed); cid-91 shown.
+
+## Batch 3 done (2026-12-19, sixth session)
+
+- `mod2.json`: 8 units `tr-2-01…08` (La familia de Mariana; La familia; Possession and adjectives; Las nacionalidades;
+  Present tense of -er and -ir verbs; Colombia: Cartagena de Indias; Los números del 30 al 100; Ser indígena, ser
+  mujer). Not shown: Y después (commercial video, Wikipedia), Cartelera (short film). Written by
+  `~/ibeto-data/scratch/es_src/m2/make_mod2.py` (the JSON is the committed artefact).
+- Module 2 alone: 8 units, 81 vocabulary rows, 22 activities, 212 items, 8 notes, 13 recordings. Práctica: 11 sets
+  shown, 8 not (faces/flags as drop zones, family-tree picture, garbled word board, videos, picture cards, cid-84),
+  2 more in Cartelera.
+- New in `trayectos.py`: a curated vocabulary list without `audio` must name page `rows` (“Los parientes”, 14 rows,
+  no recording: “Give the Spanish…” without “Listen”; only lists with a recording count against the recordings);
+  `Section.fixed` applies errata also to a joined table row (vivir's vos row “you (informal) eat” → “live”; the comer
+  row with the same cell is right); `numbers_list` reads “30 – treinta” cells.
+- Errata: la hermanastra “stepdaughter” → “stepsister” (the PDF p. 95 prints it too), “ellos/ellos”, vivir's vos row.
+  12 PDF differences with reasons (page references and link addresses inside paragraphs in the PDF, “--” dashes,
+  footnote numbering, online revisions of PDF p. 93 and p. 99, a paragraph run across a page break). Book activities
+  2-4 (p. 102), 2-16 (p. 116), 2-23 (p. 124) quote the PDF's own underscore runs (13/19/25).
+- `vocabulary_items` for every in-word slash (10 personality adjectives as masc + fem answers, delgado/flaco,
+  güero/rubio, (el/la) menor/mayor, los ancestros/los antepasados).
+- Tests: unit count 22, golden regenerated (modules 0-1 records unchanged apart from the credit texts), 3 planted
+  module 2 defects (list without recording or rows, stale row erratum, `strip` removed).
+- SOURCES.md: the two quoted third-party texts (Wikiviajes CC BY-SA 3.0, ANRed CC BY 4.0) and modules 0-2.
+
+Still open before Spanish reaches the phone (unchanged): `quizChecker` has no `es`, no `packs.json` entry, no unit quiz.
+Next: batch 4 (Módulo 3), same steps.
