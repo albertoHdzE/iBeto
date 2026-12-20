@@ -116,6 +116,20 @@ MODULES = {
         ("para-terminar-cartelera", "Para terminar… Cartelera: La familia perfecta (México)", 132, 134, [2143]),
         ("para-terminar-lectura", "Para terminar… Lectura: Ser indígena, ser mujer", 134, 138, [2145]),
     ]),
+    3: ("Módulo 3: Mi vida fuera de la universidad: Mi hogar", [
+        ("introduccion-comunicativa", "Introducción comunicativa: Busco un apartamento", 146, 147, [2147]),
+        ("hablemos-mas", "Hablemos más: Las casas", 147, 155, [2149]),
+        ("y-despues", "Y después… Uso, forma y cultura: Las casas ecológicas", 155, 159, []),
+        ("mas-comunicacion", "Más comunicación: Las tareas de la casa", 159, 163, [2154]),
+        ("hablemos-de-gramatica-estructura-1",
+         "Hablemos de gramática: El verbo “gustar” + infinitive & “gustar” + noun", 163, 169, [2156]),
+        ("mas-comunicacion-2", "Más comunicación: Los números de 100 a 1.000.000", 175, 181, [2160]),
+        ("hablemos-de-cultura-espana", "Hablemos de cultura: España", 181, 186, [2162]),
+        ("hablemos-de-gramatica-estructura-2", "Hablemos de gramática: Irregular verbs in the “yo” form",
+         186, 191, [2164]),
+        ("mas-comunicacion-3", "Más comunicación: Expresiones con el verbo “tener”", 191, 194, [2166]),
+        ("para-terminar", "Para terminar… Cartelera: Una tesis como una casa (Argentina)", 194, 197, []),
+    ]),
 }
 SKIPPED = {
     "mod0/hablemos-de-cultura-el-espanol-y-sus-protagonistas": "culture reading with images and videos",
@@ -131,6 +145,11 @@ SKIPPED = {
     "mod2/para-terminar-conversemos": "pair work, no key",
     "mod2/para-proyecto-digital": "digital project, no key",
     "mod2/antes-de-partir": "the module's self-check list",
+    "mod3/trayectos-hispanos-el-activismo-en-los-espacios-urbanos":
+        "culture task built on third-party murals, videos and Wikipedia pages",
+    "mod3/para-terminar-conversemos": "pair work, no key",
+    "mod3/para-terminar-proyecto-digital": "digital project, no key",
+    "mod3/antes-de-partir": "the module's self-check list",
 }
 # The book's short links, resolved 2026-12-19 (`links` re-resolves them and fails on any change).
 SHORT_LINKS = {
@@ -157,6 +176,16 @@ SHORT_LINKS = {
     "Audio2-5Trayectos": f"{SITE}/v1/mod2/mas-comunicacion-los-numeros-30-a-100/",
     **{f"PracticaIndividual2-{k}": f"{PRACTICA}{p}"
        for k, p in enumerate([2126, 2131, 2133, 2137, 2139, 2141, 2143, 2145], 1)},
+    # Module 3 (book p. 146-197). Audio3-2Trayectos (p. 150, Actividad 3-3) is a Spanish Proficiency Exercises
+    # video on laits.utexas.edu, outside Trayectos; it is not an input (Actividad 3-3 is not shown).
+    "Audio3-1Trayectos": f"{SITE}/v1/mod3/hablemos-mas/",
+    "Audio3-2Trayectos": "https://www.laits.utexas.edu/spe/vid/adv07d.html",
+    "Audio3-3Trayectos": f"{SITE}/v1/mod3/mas-comunicacion/",
+    "Audio3-4Trayectos": f"{SITE}/v1/mod3/hablemos-de-gramatica-estructura-1/",
+    "Audio3-5Trayectos": f"{SITE}/v1/mod3/mas-comunicacion-2/",
+    "Audio3-6Trayectos": f"{SITE}/v1/mod3/mas-comunicacion-3/",
+    **{f"PracticaIndividual3-{k}": f"{PRACTICA}{p}"
+       for k, p in enumerate([2147, 2149, 2154, 2156, 2160, 2162, 2164, 2166], 1)},
 }
 
 
@@ -469,7 +498,7 @@ def stem(name: str) -> str:
     return s.lower()
 
 
-RECORDING_KINDS = {"dialogue", "vocabulary", "numbers", "letter", "self_check", "skip"}
+RECORDING_KINDS = {"dialogue", "vocabulary", "numbers", "letter", "self_check", "activity", "skip"}
 
 
 def table_rows(rows: list[list[str]], pairs: list[list[int]] | None, where: str) -> list[tuple[str, str]]:
@@ -487,8 +516,8 @@ def table_rows(rows: list[list[str]], pairs: list[list[int]] | None, where: str)
 
 
 def recording_kind(name: str, globs: dict[str, str], where: str) -> str:
-    """What a recording is (dialogue, vocabulary, numbers, letter, self_check, or skip: not imported, e.g. a recording
-    whose words are only in a photo): exactly one curated glob names it."""
+    """What a recording is (dialogue, vocabulary, numbers, letter, self_check, activity: played by a book activity,
+    or skip: not imported, e.g. a recording whose words are only in a photo): exactly one curated glob names it."""
     hits = [k for g, k in globs.items() if fnmatch.fnmatchcase(name, g)]
     if len(hits) != 1:
         raise ValueError(f"{where}: recording {name} matches {len(hits)} curated kinds")
@@ -649,6 +678,9 @@ class Section:
             self.letters(letters)
         for k, r in enumerate((r for r, k in zip(recs, kinds) if k == "self_check"), 1):
             self.self_check(k, r)
+        self.for_activities = {r["audio"] for r, k in zip(recs, kinds) if k == "activity"}
+        if unused := self.for_activities - {a["audio"] for a in self.spec.get("activities", []) if "audio" in a}:
+            raise ValueError(f"{self.where}: recordings for a book activity that none plays: {sorted(unused)}")
 
     def rec(self, name: str) -> str:
         return self.c.audio(self.m, self.unit, f"audio/{name}", stem(name))
@@ -665,7 +697,8 @@ class Section:
     def vocabulary(self, recs: list[dict]) -> None:
         """Each list: rows (target, gloss) as unit vocabulary and one typed-recall activity with the list's recording.
         Lists come from the recordings' own rows, or (curated `vocabulary`) from a range of the page's table rows;
-        a curated list without `audio` (a table the publisher did not record) must name its rows."""
+        a curated list without `audio` (a table the publisher did not record) must name its rows: a range of the
+        page's rows, or `rows_of` a skipped recording whose table the page prints but which reads something else."""
         lists = []
         if "vocabulary" in self.spec:
             cells = [n.get("cells") for n in self.sec["notes"]]
@@ -677,6 +710,13 @@ class Section:
                     raise ValueError(f"{self.where}: {audio} is not a vocabulary recording of the page")
                 if "rows" in v:  # a range of the page's table rows
                     rows = [(cells[i][0], cells[i][1]) for i in kept(texts, [v["rows"]], self.where)]
+                elif "rows_of" in v:  # a table the parser joined to a recording that reads something else
+                    if audio is not None:
+                        raise ValueError(f"{self.where}: list “{v['topic']}” has both a recording and rows_of")
+                    (r,) = [r for r in self.sec["recordings"] if r["audio"] == v["rows_of"]] or [None]
+                    if r is None or names & {v["rows_of"]}:
+                        raise ValueError(f"{self.where}: rows_of {v['rows_of']} is not a skipped recording of the page")
+                    rows = table_rows(r["rows"], v.get("columns"), self.where)
                 elif audio is None:
                     raise ValueError(f"{self.where}: list “{v['topic']}” has no recording and no page rows")
                 else:  # the recording's own table
@@ -732,7 +772,9 @@ class Section:
 
     def numbers_list(self, recs: list[dict]) -> None:
         """The numbers table as one list, the word for the digit: digit and word cells side by side (module 0), or
-        one cell per number written “30 – treinta” (module 2; the PDF prints the dash apart, so the word is checked)."""
+        one cell per number written “30 – treinta” (module 2; the PDF prints the dash apart, so the word is checked)
+        or “1.000 mil” (module 3). Curated `numbers_items` give the answers for a cell that is not one plain word
+        (“doscientos(as)”, “cien (ciento + número)”)."""
         (r,) = recs
         rows = []
         for row in r["rows"]:
@@ -740,9 +782,12 @@ class Section:
                 if d.isdigit() and w:
                     rows.append((self.checked(w), d))
             for cell in row:
-                if m := re.fullmatch(r"(\d+)\s*[–-]\s*(\S.*)", cell):
+                if m := re.fullmatch(r"(\d{1,3}(?:\.\d{3})*)\s*(?:[–-]\s*)?([^\d\s–-].*)", cell):
                     rows.append((self.checked(m.group(2)), m.group(1)))
-        rows.sort(key=lambda x: int(x[1]))
+        rows.sort(key=lambda x: int(x[1].replace(".", "")))
+        fixes = self.spec.get("numbers_items", {})
+        if stale := set(fixes) - {w for w, _ in rows}:
+            raise ValueError(f"{self.where}: curated numbers_items for no row: {sorted(stale)}")
         self.numbers = {w: d for w, d in rows}
         topic = self.spec["numbers_topic"]
         if not in_pdf(topic, self.pdf):
@@ -751,7 +796,8 @@ class Section:
                                [(self.unit, i, topic, w, d, "tr-site") for i, (w, d) in enumerate(rows)])
         self.c.activity(f"{self.unit}-v1", self.unit, "vocabulary", f"Vocabulario: {topic}",
                         "Listen to the numbers (the recording above), then write each number in Spanish words.",
-                        "exact", [{"prompt": d, "answers": [w]} for w, d in rows], self.url, audio=self.rec(r["audio"]))
+                        "exact", [{"prompt": d, "answers": fixes.get(w, [w])} for w, d in rows], self.url,
+                        audio=self.rec(r["audio"]))
 
     def letters(self, recs: list[dict]) -> None:
         """The alphabet: per letter, its name and example words, with the letter's own recording."""
@@ -796,15 +842,27 @@ class Section:
         self.c.note(nid, self.unit, spec["title"], self.url, "tr-site", sections)
 
     def book_activity(self, a: dict) -> None:
-        pages = pdf_pages(self.c.raw, a["page"], a["page"], self.c.pages)
+        """A textbook exercise with iBeto's key: typed items, or choice items (every item has `choices`); `audio`
+        names the section recording it plays (kind `activity`); `last_page` when the items run onto the next page."""
+        last = a.get("last_page", a["page"])
+        at = f"p. {a['page']}" + (f"-{last}" if last != a["page"] else "")
+        pages = pdf_pages(self.c.raw, a["page"], last, self.c.pages)
         for q in [a["quote"], *(it["quote"] for it in a["items"])]:
             if not in_pdf(q, pages):
-                raise ValueError(f"{self.where} {a['id']}: not on PDF p. {a['page']}: {q!r}")
-        self.c.activity(f"{self.unit}-{a['id']}", self.unit, a["kind"], a["title"], a["instructions"], "exact",
-                        [{"prompt": it["prompt"], "answers": it["answers"]} for it in a["items"]],
-                        f"textbook p. {a['page']}, {a['quote'].split('.')[0]}", source="tr-book")
-        self.c.adaptations.append(("tr-book", (f"mod{self.m} {a['quote'].split('.')[0]} (p. {a['page']}): answer key "
-                                               "written by iBeto")))
+                raise ValueError(f"{self.where} {a['id']}: not on PDF {at}: {q!r}")
+        choice = ["choices" in it for it in a["items"]]
+        if any(choice) != all(choice) or any(it["answers"][0] not in it["choices"] for it in a["items"] if "choices" in it):
+            raise ValueError(f"{self.where} {a['id']}: choice items must all have choices that include the key")
+        if "audio" in a and a["audio"] not in self.for_activities:
+            raise ValueError(f"{self.where} {a['id']}: {a['audio']} is not a recording for a book activity")
+        keys = ("prompt", "answers", "choices")
+        self.c.activity(f"{self.unit}-{a['id']}", self.unit, a["kind"], a["title"], a["instructions"],
+                        "choice" if all(choice) else "exact",
+                        [{k: it[k] for k in keys if k in it} for it in a["items"]],
+                        f"textbook {at}, {a['quote'].split('.')[0]}", source="tr-book",
+                        audio=self.rec(a["audio"]) if "audio" in a else None)
+        self.c.adaptations.append(("tr-book", (f"mod{self.m} {a['quote'].split('.')[0]} ({at}): answer key "
+                                               "written by iBeto" + (" from the recording" if "audio" in a else ""))))
 
     # Práctica individual
     def practica(self) -> None:
@@ -820,8 +878,14 @@ class Section:
             if t["skip"]:
                 raise ValueError(f"{self.where} {t['id']}: shown, but the parser says {t['skip']!r}")
             items, grading, audio = self.set_items(pid, t, spec)
+            instructions = spec["instructions"]
+            if "keep_text" in spec:  # the set's own reading passage, from the words it starts with to the end
+                if spec["keep_text"] not in t["instructions"]:
+                    raise ValueError(f"{self.where} {t['id']}: keep_text not in the set's text: {spec['keep_text']!r}")
+                text = t["instructions"][t["instructions"].index(spec["keep_text"]):].replace("\u200b", "")
+                instructions += "\n\n" + " ".join(text.split())
             self.c.activity(f"{self.unit}-p{t['id'].removeprefix('cid-')}", self.unit, spec["kind"],
-                            f"Práctica: {spec['title']}", spec["instructions"], grading, items,
+                            f"Práctica: {spec['title']}", instructions, grading, items,
                             f"{PRACTICA}{pid} ({t['title']})", source="tr-practica", audio=audio)
             self.c.sets["shown"].append(t["title"])
 
@@ -853,7 +917,10 @@ class Section:
                 a = self.c.audio(self.m, self.unit, rel, f"p{t['id'].removeprefix('cid-')}-{k}")
                 items.append({"prompt": f"Word {k}", "answers": it["answers"], "audio": a})
             return items, "exact", None
-        if lib in ("H5P.QuestionSet", "H5P.DragQuestion"):
+        choice = ["options" in it for it in t["items"]]
+        if lib == "H5P.QuestionSet" and any(choice) != all(choice):
+            raise ValueError(f"{self.where} {t['id']}: a question set mixing choice and fill-in items")
+        if lib == "H5P.DragQuestion" or (lib == "H5P.QuestionSet" and all(choice)):
             prefix = spec.get("prompt_prefix", "")
             return [{"prompt": it["prompt"].removeprefix(prefix), "answers": it["answers"], "choices": it["options"]}
                     for it in t["items"]], "choice", None

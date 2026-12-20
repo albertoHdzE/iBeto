@@ -259,3 +259,47 @@ Sections 7-10 (read in the sixth session):
 
 Still open before Spanish reaches the phone (unchanged): `quizChecker` has no `es`, no `packs.json` entry, no unit quiz.
 Next: batch 4 (Módulo 3), same steps.
+
+## Batch 4 done (2026-12-19, seventh session)
+
+- Módulo 3 *Mi vida fuera de la universidad: Mi hogar* (printed p. 145-200): 14 online sections (next-arrow crawl from
+  `/v1/mod3/`). `MODULES[3]` has 10 (printed p. 146-147, 147-155, 155-159, 159-163, 163-169, 175-181, 181-186, 186-191,
+  191-194, 194-197); 4 in `SKIPPED` (Trayectos hispanos: El activismo en los espacios urbanos, ¡Conversemos!, Proyecto
+  digital, Antes de partir). Module 3 has no Lectura.
+- Short links `Audio3-1…3-6Trayectos`, `PracticaIndividual3-1…3-8` → `?p=2147, 2149, 2154, 2156, 2160, 2162, 2164,
+  2166` (3-6 broken across a line on p. 186); `links` checks 52. `Audio3-2Trayectos` (p. 150, Actividad 3-3, Cristina)
+  points to a *Spanish Proficiency Exercises* video on laits.utexas.edu, outside Trayectos (the book says Kelm, CC BY 3.0;
+  the SPE site states no licence): not an input, Actividad 3-3 not shown.
+- Pins: 164 (135 + 29: 10 section pages, 8 Práctica pages, 11 MP3s; no Dictation in module 3).
+- `mod3.json`: 9 units `tr-3-01…09` (Busco un apartamento; Las casas; Las casas ecológicas; Las tareas de la casa;
+  El verbo gustar; Los números de 100 a 1.000.000; España; Irregular verbs in the yo form; Expresiones con tener). Not
+  shown: Cartelera (an AJ+ documentary “used with permission … should not be embedded in derivatives”). Written by
+  `~/ibeto-data/scratch/es_src/m3/make_mod3.py`. Module 3 alone: 9 units, 34 vocabulary rows, 21 activities, 154 items,
+  7 notes, 3 recordings. Práctica: 16 of 22 sets shown, 6 not (memory game, interactive video, picture drop zones ×3,
+  a chronology set whose events are mostly not in the text).
+- Recordings: the 7 room recordings of Hablemos más (`Audio3.2.1…7`) read words that are only labels in photos (online
+  and PDF) → `skip`, so the house vocabulary (rooms, furniture, appliances) has **no list** in this pack; the dialogue
+  of Introducción comunicativa and the party dialogue of gramática 2 have no recording (reading notes). Transcribed
+  locally to classify them (faster-whisper large-v3, cached model; transcripts not shipped): `Audio3.7` reads Ricardo's
+  statements (a picture), not the *tener* table printed after it → the table is a list without a recording
+  (`rows_of`); `Audio3.4` is Verónica's likes → Actividad 3-11's 8 C/F statements keyed by iBeto from the recording.
+- New in `trayectos.py` / `h5p.py` (each fails the build loudly, planted in tests): `h5p.question_set` reads Blanks
+  questions (cid-106, prices in digits → words); `numbers_list` reads “1.000 mil” / “100 cien (ciento + número)”
+  cells, `numbers_items` gives the answers for “doscientos(as)” (both genders) and “cien (ciento + número)”; vocabulary
+  `rows_of` a skipped recording; recording kind `activity` (played by a book activity, which must use it); book
+  activities with choice items, an `audio`, and `last_page` (items on the page after the heading); Práctica
+  `keep_text` keeps the set's own reading passage (Casa Vicens, zero-width spaces removed).
+- Book activities by iBeto: Actividad C (p. 156-157, Casa Teo: is the detail in the text? 11 of 14 items; 11, 13, 14
+  left out because the answer is a judgement) and Actividad 3-11 (p. 167-168, listening).
+- 29 PDF differences with reasons (page reference “(pg. 147)”, link addresses inside paragraphs, two-column dialogue
+  lines printed without the colon or final period, “-->” arrows, verb-table person labels “nosotros(as)”, “usted, Ud.,
+  él, ella”, “(A ti/a vos)” in the PDF's gustar table, footnote numbers 11 and 15, the online NOMBRE OFICIAL line).
+- Third-party texts shown, with their attribution lines: Casa Teo (RES, CC BY-SA 4.0), Spanish gastronomy
+  (Wikiviajes, CC BY-SA 3.0), Casa Vicens (Wikipedia, CC BY-SA) → SOURCES.md.
+- Tests: unit count 31, golden regenerated (modules 0-2 records unchanged apart from the three credit texts), 7 planted
+  module 3 defects, a unit test for a QuestionSet of Blanks. All modules: 31 units, 103 activities, 926 items, 30 notes,
+  83 recordings.
+
+Still open before Spanish reaches the phone (unchanged): `quizChecker` has no `es`, no `packs.json` entry, no unit quiz.
+Known gap: module 3 teaches the house words only through photos; a list by iBeto would need its own source decision.
+Vol. 1 is now fully imported (modules 0-3).

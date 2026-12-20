@@ -57,6 +57,13 @@ def test_question_set_true_false_and_multi_choice():
     assert mc == {"prompt": "¿___ es tu nombre?", "answers": ["Cuál"], "key": "Cuál", "options": ["Cuál", "Qué"]}
 
 
+def test_question_set_blanks_are_fill_in_items():
+    qs = {"questions": [{"library": "H5P.Blanks 1.12", "params": {
+        "text": "<p>1</p>", "questions": ["<p>$890 *ochocientos noventa*</p>"]}}]}
+    (it,) = h5p.question_set(qs)
+    assert it["prompt"] == "$890 ____" and it["answers"] == ["ochocientos noventa"] and "options" not in it
+
+
 def test_drag_question_keys_text_draggables_and_reports_images():
     el = lambda lib, text="", zones=(): {"type": {"library": lib, "params": {"text": text}}, "dropZones": list(zones)}
     params = {"question": {"task": {
@@ -147,7 +154,7 @@ def built(tmp_path_factory):
 @needs_raw
 def test_golden(built):
     counts, d = built
-    assert counts["problems"] == [] and counts["units"] == 22  # module 0: 8, module 1: 6, module 2: 8
+    assert counts["problems"] == [] and counts["units"] == 31  # module 0: 8, module 1: 6, module 2: 8, module 3: 9
     got = dump(d / "es.pack.sqlite")
     if os.environ.get("IBETO_REGEN_GOLDEN"):
         GOLDEN.parent.mkdir(exist_ok=True)
@@ -186,6 +193,16 @@ def _plant(monkeypatch, module, edit):
     (lambda s: s["hablemos-mas"]["vocabulary"][1].pop("rows"), "no recording and no page rows"),
     (lambda s: s["hablemos-de-gramatica-estructura-2"]["errata"][1].__setitem__(0, "vivís | you eat"), "match nothing"),
     (lambda s: s["hablemos-de-cultura-colombia"].pop("strip"), "not on PDF"),
+]] + [(3, *c) for c in [
+    (lambda s: s["mas-comunicacion-2"]["numbers_items"].__setitem__("doscientas", ["doscientas"]), "numbers_items for no row"),
+    (lambda s: s["mas-comunicacion"]["vocabulary"].append({"rows_of": "Trayectos_Mod3_Audio3.3.mp3", "topic": "x",
+                                                            "gloss_topic": "x"}), "not a skipped recording"),
+    (lambda s: s["hablemos-de-gramatica-estructura-1"]["activities"][0].pop("audio"), "that none plays"),
+    (lambda s: s["y-despues"]["activities"][0]["items"][0].__setitem__("answers", ["Tal vez"]), "include the key"),
+    (lambda s: s["y-despues"]["activities"][0].pop("last_page"), "not on PDF"),
+    (lambda s: s["hablemos-de-cultura-espana"]["practica"]["cid-109"].__setitem__("keep_text", "La Casa Batlló"),
+     "keep_text not in"),
+    (lambda s: s["mas-comunicacion"]["vocabulary_items"].pop("tirar/sacar la basura"), "curated entry"),
 ]])
 def test_planted_curation_defects_fail_the_build(tmp_path, monkeypatch, module, edit, message):
     from ibeto.packs.build import build_spanish

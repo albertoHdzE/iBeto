@@ -112,7 +112,8 @@ def multi_choice(params: dict) -> dict:
 
 
 def question_set(params: dict) -> list[dict]:
-    """A QuestionSet's TrueFalse and MultiChoice questions (other kinds raise: none is known to the importers)."""
+    """A QuestionSet's TrueFalse and MultiChoice questions (choice items) and Blanks questions (fill-in items, no
+    "options"); other kinds raise: none is known to the importers."""
     out = []
     for q in params["questions"]:
         lib = q["library"].split()[0]
@@ -120,6 +121,8 @@ def question_set(params: dict) -> list[dict]:
             out.append(true_false(q["params"]))
         elif lib == "H5P.MultiChoice":
             out.append(multi_choice(q["params"]))
+        elif lib == "H5P.Blanks":
+            out += [it for b in q["params"]["questions"] for it in blank_items(b)]
         else:
             raise ValueError(f"QuestionSet question of an unknown kind: {lib}")
     return out

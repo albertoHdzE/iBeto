@@ -1,0 +1,896 @@
+{
+ "about": "iBeto's adaptation of Trayectos Vol. 1, Módulo 3 (Mi vida fuera de la universidad: Mi hogar), CC BY-SA 4.0. Same format as mod0.json: per online section its unit number, what each recording is (skip: the words are only in a photo), the vocabulary lists (rows from the recording's own table or, for a table the publisher did not record, from the page's rows: column pairs, English glosses by iBeto where the page leaves the cell empty or misprints it), the note paragraphs kept, the passages accepted although the PDF prints them differently, publisher misprints corrected, the textbook exercises with a key written by iBeto, and per Práctica individual set English instructions (prompts: iBeto's words where the publisher's cue is a picture) or the reason it is not shown. Read by ibeto/packs/trayectos.py (Course); every entry must match the pinned pages or the build fails.",
+ "module": 3,
+ "sections": {
+  "introduccion-comunicativa": {
+   "n": 1,
+   "title": "Busco un apartamento",
+   "pdf_differs": [
+    {
+     "text": "Kate es una estudiante universitaria",
+     "why": "the PDF p. 146 adds the page reference “(pg. 147)”"
+    },
+    {
+     "text": "Agente: Dígame.",
+     "why": "the PDF p. 146 prints this dialogue line without the colon after the speaker or without the final period (two-column layout)"
+    },
+    {
+     "text": "Kate: ¿Tiene lavadora",
+     "why": "the PDF p. 146 prints this dialogue line without the colon after the speaker or without the final period (two-column layout)"
+    },
+    {
+     "text": "Agente: Sí, hay una lavadora",
+     "why": "the PDF p. 146 prints this dialogue line without the colon after the speaker or without the final period (two-column layout)"
+    },
+    {
+     "text": "Kate: Otra pregunta.",
+     "why": "the PDF p. 146 prints this dialogue line without the colon after the speaker or without the final period (two-column layout)"
+    },
+    {
+     "text": "Agente: El inquilino",
+     "why": "the PDF p. 146 prints this dialogue line without the colon after the speaker or without the final period (two-column layout)"
+    },
+    {
+     "text": "Kate: Muy bien. Gracias",
+     "why": "the PDF p. 146 prints this dialogue line without the colon after the speaker or without the final period (two-column layout)"
+    }
+   ],
+   "notes": [
+    {
+     "title": "Conversación: Busco un apartamento",
+     "sections": [
+      {
+       "heading": "El anuncio",
+       "keep": [
+        [
+         "Kate es una estudiante universitaria",
+         "Para más información"
+        ]
+       ]
+      },
+      {
+       "heading": "Kate llama a la agencia",
+       "keep": [
+        [
+         "Agente: Dígame.",
+         "Kate: Muy bien. Gracias"
+        ]
+       ]
+      },
+      {
+       "heading": "Lengua: gustar and tener",
+       "keep": [
+        [
+         "In this module, you will learn",
+         "Another verb we will use"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-92": {
+     "title": "Piso en Madrid",
+     "kind": "reading",
+     "instructions": "Read the conversation between Kate and the real estate agent (the note above), then answer Verdadero (true) or Falso (false) for each statement."
+    }
+   }
+  },
+  "hablemos-mas": {
+   "n": 2,
+   "title": "Las casas",
+   "recordings": {
+    "Trayectos_Mod3_Audio3.2.*.mp3": "skip"
+   },
+   "notes": [
+    {
+     "title": "Houses and flats",
+     "sections": [
+      {
+       "heading": "Planta baja, primer piso",
+       "keep": [
+        [
+         "In Spanish, the ground floor"
+        ]
+       ]
+      },
+      {
+       "heading": "Apartamento, piso, departamento",
+       "keep": [
+        [
+         "As we have seen in the previous modules"
+        ]
+       ]
+      },
+      {
+       "heading": "Un anuncio: piso en venta",
+       "keep": [
+        [
+         "Piso en venta."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-93": {
+     "skip": "memory game with picture cards"
+    },
+    "cid-94": {
+     "skip": "the drop zones are numbered objects in a picture"
+    },
+    "cid-95": {
+     "title": "¿Dónde está?",
+     "kind": "vocabulary",
+     "instructions": "Where is each thing? Type the room, with its article (La bañera está en el baño)."
+    }
+   }
+  },
+  "y-despues": {
+   "n": 3,
+   "title": "Las casas ecológicas",
+   "strip": [
+    "[1]"
+   ],
+   "pdf_differs": [
+    {
+     "text": "Según sus constructores, Natureback",
+     "why": "the PDF p. 155 prints the builder's web address inside the paragraph"
+    },
+    {
+     "text": "[1] Text adapted from",
+     "why": "the PDF p. 155 numbers this footnote 11 (online [1]); kept for the credit of the text's source"
+    }
+   ],
+   "notes": [
+    {
+     "title": "A leer: Casa Teo",
+     "sections": [
+      {
+       "heading": "La arquitectura ecológica tiene sus ejemplos: Casa Teo",
+       "keep": [
+        [
+         "Según sus constructores",
+         "En la casa hay dos dormitorios"
+        ],
+        [
+         "[1] Text adapted from"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "activities": [
+    {
+     "id": "aC",
+     "page": 156,
+     "kind": "reading",
+     "title": "Casa Teo: ¿está en el texto?",
+     "quote": "Actividad C. Supporting details",
+     "instructions": "Actividad C (textbook p. 156-157): Read the text about Casa Teo (the note above). Is each detail mentioned in the text? Answer Sí or No. (Key written by iBeto.)",
+     "items": [
+      {
+       "prompt": "La casa tiene varias características de una casa ecológica.",
+       "quote": "1. La casa tiene varias características de una casa ecológica.",
+       "answers": [
+        "Sí"
+       ],
+       "choices": [
+        "Sí",
+        "No"
+       ]
+      },
+      {
+       "prompt": "La casa está en una ciudad española.",
+       "quote": "2. La casa está en una ciudad española.",
+       "answers": [
+        "Sí"
+       ],
+       "choices": [
+        "Sí",
+        "No"
+       ]
+      },
+      {
+       "prompt": "La casa es para familias con niños pequeños.",
+       "quote": "3. La casa es para familias con niños pequeños.",
+       "answers": [
+        "No"
+       ],
+       "choices": [
+        "Sí",
+        "No"
+       ]
+      },
+      {
+       "prompt": "La casa se mimetiza (camouflages) con su localización.",
+       "quote": "4. La casa se mimetiza (camouflages) con su localización.",
+       "answers": [
+        "Sí"
+       ],
+       "choices": [
+        "Sí",
+        "No"
+       ]
+      },
+      {
+       "prompt": "La casa tiene planta baja y primer piso.",
+       "quote": "5. La casa tiene planta baja y primer piso.",
+       "answers": [
+        "No"
+       ],
+       "choices": [
+        "Sí",
+        "No"
+       ]
+      },
+      {
+       "prompt": "Es posible hacer otras casas con los materiales de la Casa Teo.",
+       "quote": "6. Es posible hacer otras casas con los materiales de la Casa Teo.",
+       "answers": [
+        "Sí"
+       ],
+       "choices": [
+        "Sí",
+        "No"
+       ]
+      },
+      {
+       "prompt": "La casa es automática.",
+       "quote": "7. La casa es automática.",
+       "answers": [
+        "Sí"
+       ],
+       "choices": [
+        "Sí",
+        "No"
+       ]
+      },
+      {
+       "prompt": "El origen de la energía de la casa es el sol (sun).",
+       "quote": "8. El origen de la energía de la casa es el sol (sun).",
+       "answers": [
+        "Sí"
+       ],
+       "choices": [
+        "Sí",
+        "No"
+       ]
+      },
+      {
+       "prompt": "No es difícil construir esta casa.",
+       "quote": "9. No es difícil construir esta casa.",
+       "answers": [
+        "Sí"
+       ],
+       "choices": [
+        "Sí",
+        "No"
+       ]
+      },
+      {
+       "prompt": "La casa controla las luces.",
+       "quote": "10. La casa controla las luces.",
+       "answers": [
+        "Sí"
+       ],
+       "choices": [
+        "Sí",
+        "No"
+       ]
+      },
+      {
+       "prompt": "Hay instrucciones para usar el sistema domótico de la casa.",
+       "quote": "12. Hay instrucciones para usar el sistema domótico de la casa.",
+       "answers": [
+        "No"
+       ],
+       "choices": [
+        "Sí",
+        "No"
+       ]
+      }
+     ],
+     "last_page": 157
+    }
+   ]
+  },
+  "mas-comunicacion": {
+   "n": 4,
+   "title": "Las tareas de la casa",
+   "recordings": {
+    "Trayectos_Mod3_Audio3.3.mp3": "vocabulary"
+   },
+   "vocabulary": [
+    {
+     "audio": "Trayectos_Mod3_Audio3.3.mp3",
+     "topic": "Las tareas domésticas",
+     "gloss_topic": "household chores"
+    }
+   ],
+   "vocabulary_items": {
+    "cocinar / hacer la comida": [
+     {
+      "prompt": "to cook",
+      "answers": [
+       "cocinar",
+       "hacer la comida"
+      ]
+     }
+    ],
+    "lavar la ropa / poner la lavadora": [
+     {
+      "prompt": "to do laundry",
+      "answers": [
+       "lavar la ropa",
+       "poner la lavadora"
+      ]
+     }
+    ],
+    "limpiar los cristales/los vidrios": [
+     {
+      "prompt": "to clean the windows",
+      "answers": [
+       "limpiar los cristales",
+       "limpiar los vidrios"
+      ]
+     }
+    ],
+    "poner la mesa / recoger la mesa": [
+     {
+      "prompt": "to set the table",
+      "answers": [
+       "poner la mesa"
+      ]
+     },
+     {
+      "prompt": "to clear the table",
+      "answers": [
+       "recoger la mesa"
+      ]
+     }
+    ],
+    "tirar/sacar la basura": [
+     {
+      "prompt": "to take out the trash",
+      "answers": [
+       "tirar la basura",
+       "sacar la basura"
+      ]
+     }
+    ]
+   },
+   "practica": {
+    "cid-96": {
+     "skip": "the drop zones are pictures of chores"
+    },
+    "cid-97": {
+     "title": "¡Qué desastre!",
+     "kind": "grammar",
+     "instructions": "Nuria's house is a mess and the whole family is helping. Type what each person is doing (the chore, with the verb for the subject)."
+    },
+    "cid-98": {
+     "title": "¿Qué hacen?",
+     "kind": "grammar",
+     "instructions": "What are these people doing? Type the present-tense form of the chore's verb for the subject."
+    }
+   }
+  },
+  "hablemos-de-gramatica-estructura-1": {
+   "n": 5,
+   "title": "El verbo gustar",
+   "recordings": {
+    "Trayectos_Mod3_Audio3.4.mp3": "activity"
+   },
+   "pdf_differs": [
+    {
+     "text": "(A ti)",
+     "why": "the PDF p. 165 prints “(A ti/a vos)”; the online table leaves vos out"
+    }
+   ],
+   "notes": [
+    {
+     "title": "The verb gustar",
+     "sections": [
+      {
+       "heading": "Examples",
+       "keep": [
+        [
+         "No me gustan las tareas",
+         "No me gusta… limpiar"
+        ],
+        [
+         "A mí me gusta el apartamento."
+        ]
+       ]
+      },
+      {
+       "heading": "What is liked decides the form",
+       "keep": [
+        [
+         "Gustar is a special verb",
+         "Also, in the examples"
+        ]
+       ]
+      },
+      {
+       "heading": "El verbo gustar: the table",
+       "keep": [
+        [
+         "Number | Optional",
+         "(A ellos/ellas)"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "activities": [
+    {
+     "id": "a11",
+     "page": 167,
+     "kind": "listening",
+     "title": "¿Qué le gusta a Verónica?",
+     "quote": "Actividad 3-11. ¿Qué le gusta a Verónica?",
+     "instructions": "Actividad 3-11 (textbook p. 167-168): Listen to Verónica talk about her likes and dislikes (the recording above), then decide if each statement is Cierto (true) or Falso (false). (Key written by iBeto from the recording.)",
+     "items": [
+      {
+       "prompt": "Para Verónica, el mundo no es interesante.",
+       "quote": "1. Para Verónica, el mundo no es interesante.",
+       "answers": [
+        "Falso"
+       ],
+       "choices": [
+        "Cierto",
+        "Falso"
+       ]
+      },
+      {
+       "prompt": "Verónica vive en una ciudad.",
+       "quote": "2. Verónica vive en una ciudad.",
+       "answers": [
+        "Cierto"
+       ],
+       "choices": [
+        "Cierto",
+        "Falso"
+       ]
+      },
+      {
+       "prompt": "A Verónica le gusta caminar a la universidad.",
+       "quote": "3. A Verónica le gusta caminar a la universidad.",
+       "answers": [
+        "Falso"
+       ],
+       "choices": [
+        "Cierto",
+        "Falso"
+       ]
+      },
+      {
+       "prompt": "A Verónica le gustan los perros de color negro (black).",
+       "quote": "4. A Verónica le gustan los perros de color negro (black).",
+       "answers": [
+        "Falso"
+       ],
+       "choices": [
+        "Cierto",
+        "Falso"
+       ]
+      },
+      {
+       "prompt": "La celebración favorita de Verónica es Halloween.",
+       "quote": "5. La celebración favorita de Verónica es Halloween.",
+       "answers": [
+        "Falso"
+       ],
+       "choices": [
+        "Cierto",
+        "Falso"
+       ]
+      },
+      {
+       "prompt": "A Verónica no le gustan los mosquitos.",
+       "quote": "6. A Verónica no le gustan los mosquitos.",
+       "answers": [
+        "Cierto"
+       ],
+       "choices": [
+        "Cierto",
+        "Falso"
+       ]
+      },
+      {
+       "prompt": "A Verónica le gusta comprar regalos (gifts) para sus amigas.",
+       "quote": "7. A Verónica le gusta comprar regalos (gifts) para sus amigas.",
+       "answers": [
+        "Falso"
+       ],
+       "choices": [
+        "Cierto",
+        "Falso"
+       ]
+      },
+      {
+       "prompt": "A Verónica le gusta Netflix.",
+       "quote": "8. A Verónica le gusta Netflix.",
+       "answers": [
+        "Cierto"
+       ],
+       "choices": [
+        "Cierto",
+        "Falso"
+       ]
+      }
+     ],
+     "last_page": 168,
+     "audio": "Trayectos_Mod3_Audio3.4.mp3"
+    }
+   ],
+   "practica": {
+    "cid-99": {
+     "title": "Los pronombres",
+     "kind": "grammar",
+     "instructions": "Type the indirect object pronoun that fits (me, te, le, nos, os, les)."
+    },
+    "cid-100": {
+     "title": "¿Gusta o gustan?",
+     "kind": "grammar",
+     "instructions": "Type gusta or gustan: gusta before one thing or a verb, gustan before several things."
+    },
+    "cid-101": {
+     "title": "Los gustos",
+     "kind": "grammar",
+     "instructions": "Type the pronoun and the form of gustar that complete each sentence (me gusta, le gustan…)."
+    }
+   }
+  },
+  "mas-comunicacion-2": {
+   "n": 6,
+   "title": "Los números de 100 a 1.000.000",
+   "recordings": {
+    "Trayectos_Mod3_Audio3.5.mp3": "numbers"
+   },
+   "numbers_topic": "Los números de cien al millón",
+   "numbers_items": {
+    "cien (ciento + número)": [
+     "cien"
+    ],
+    "doscientos(as)": [
+     "doscientos",
+     "doscientas"
+    ],
+    "trescientos(as)": [
+     "trescientos",
+     "trescientas"
+    ],
+    "cuatrocientos(as)": [
+     "cuatrocientos",
+     "cuatrocientas"
+    ],
+    "quinientos(as)": [
+     "quinientos",
+     "quinientas"
+    ],
+    "seiscientos(as)": [
+     "seiscientos",
+     "seiscientas"
+    ],
+    "setecientos(as)": [
+     "setecientos",
+     "setecientas"
+    ],
+    "ochocientos(as)": [
+     "ochocientos",
+     "ochocientas"
+    ],
+    "novecientos(as)": [
+     "novecientos",
+     "novecientas"
+    ]
+   },
+   "pdf_differs": [
+    {
+     "text": "El Camino Real de Tierra Adentro",
+     "why": "the PDF p. 176 prints a link's address inside the paragraph"
+    },
+    {
+     "text": "$3000 –>",
+     "why": "the PDF p. 176 prints the arrow “–>” as “-->”"
+    },
+    {
+     "text": "$20.000.000 –>",
+     "why": "the PDF p. 176 prints the arrow “–>” as “-->”"
+    },
+    {
+     "text": "2019 –>",
+     "why": "the PDF p. 176 prints the arrow “–>” as “-->”"
+    },
+    {
+     "text": "1876 –>",
+     "why": "the PDF p. 176 prints the arrow “–>” as “-->”"
+    }
+   ],
+   "notes": [
+    {
+     "title": "Numbers from 100 to a million",
+     "sections": [
+      {
+       "heading": "Los números en la ciudad de El Paso",
+       "keep": [
+        [
+         "El Paso tiene aproximadamente",
+         "El Camino Real de Tierra Adentro"
+        ]
+       ]
+      },
+      {
+       "heading": "Rules",
+       "keep": [
+        [
+         "Unlike English, there is not",
+         "$20.000.000"
+        ]
+       ]
+      },
+      {
+       "heading": "Years",
+       "keep": [
+        [
+         "When expressing dates",
+         "1876"
+        ]
+       ]
+      },
+      {
+       "heading": "Periods and commas",
+       "keep": [
+        [
+         "In many parts of the Spanish-speaking world"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-105": {
+     "title": "¿Qué número es?",
+     "kind": "vocabulary",
+     "instructions": "Write each number in Spanish words."
+    },
+    "cid-106": {
+     "title": "El precio justo",
+     "kind": "vocabulary",
+     "instructions": "How much is each item? Write the price in Spanish words (without “dólares”)."
+    },
+    "cid-107": {
+     "title": "¿Cuánto es?",
+     "kind": "vocabulary",
+     "instructions": "Do each sum and write the result in digits, with a period for thousands as in Spanish (40.000)."
+    }
+   }
+  },
+  "hablemos-de-cultura-espana": {
+   "n": 7,
+   "title": "España",
+   "pdf_differs": [
+    {
+     "text": "NOMBRE OFICIAL:",
+     "why": "the online box of general data adds this line; the PDF p. 182 starts with CAPITAL"
+    },
+    {
+     "text": "[1] Adapted from original text",
+     "why": "the PDF p. 185 numbers this footnote 15 (online [1]); kept for the credit of the text's source"
+    }
+   ],
+   "notes": [
+    {
+     "title": "A leer: España",
+     "sections": [
+      {
+       "heading": "Datos generales sobre España",
+       "keep": [
+        [
+         "NOMBRE OFICIAL",
+         "MONEDA"
+        ]
+       ]
+      },
+      {
+       "heading": "La historia",
+       "keep": [
+        [
+         "España tiene una historia muy rica",
+         "Los árabes llegan"
+        ]
+       ]
+      },
+      {
+       "heading": "Picasso",
+       "keep": [
+        [
+         "La pintura de Picasso Mujeres de Argel"
+        ]
+       ]
+      },
+      {
+       "heading": "La gastronomía española",
+       "keep": [
+        [
+         "La gastronomía española es un ejemplo"
+        ],
+        [
+         "[1] Adapted from original text"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-108": {
+     "skip": "four of the seven events (Reino Visigodo, Al-Andalus, la Reconquista, Colón) are not in the section's text"
+    },
+    "cid-109": {
+     "title": "Casa Vicens",
+     "kind": "reading",
+     "keep_text": "La Casa Vicens es un edificio",
+     "instructions": "Read the paragraph about Casa Vicens, the first house built by the Catalan architect Antoni Gaudí, then answer Verdadero (true) or Falso (false) for each statement."
+    },
+    "cid-110": {
+     "skip": "interactive video"
+    }
+   }
+  },
+  "hablemos-de-gramatica-estructura-2": {
+   "n": 8,
+   "title": "Irregular verbs in the yo form",
+   "pdf_differs": [
+    {
+     "text": "Kate, Lauren y su amiga mexicano-americana",
+     "why": "the PDF p. 186 prints “mexicoamericana”"
+    },
+    {
+     "text": "Lauren: Great!",
+     "why": "the PDF p. 187 prints this dialogue line without the colon after the speaker (two-column layout)"
+    },
+    {
+     "text": "Kate: Sí, te doy",
+     "why": "the PDF p. 187 prints this dialogue line without the colon after the speaker (two-column layout)"
+    },
+    {
+     "text": "Karina: Perfecto",
+     "why": "the PDF p. 187 prints this dialogue line without the colon after the speaker (two-column layout)"
+    },
+    {
+     "text": "Hacer (to do/make)",
+     "why": "the PDF p. 187 prints the table heading as “Hacer (to do) (to make)”"
+    },
+    {
+     "text": "Salir (to get out/to go out)",
+     "why": "the PDF p. 187 prints the table heading as “Salir (to get out) (to go out)”"
+    },
+    {
+     "text": "usted/Ud./ él/ella",
+     "why": "the PDF p. 187-188 prints the person as “usted, Ud., él, ella”"
+    },
+    {
+     "text": "nosotros/nosotras",
+     "why": "the PDF p. 187-188 prints the person as “nosotros(as)”"
+    },
+    {
+     "text": "vosotros/vosotras",
+     "why": "the PDF p. 187-188 prints the person as “vosotros(as)”"
+    },
+    {
+     "text": "ustedes/Uds./ellos/ellas",
+     "why": "the PDF p. 187-188 prints the person as “ustedes, Uds(.), ellos/ellas”"
+    },
+    {
+     "text": "There are some verbs that are irregular",
+     "why": "the PDF p. 188 prints the arrow “–>” as “-->”"
+    },
+    {
+     "text": "These verbs have a stem-change of e",
+     "why": "the PDF p. 188 prints the arrow “–>” as “-->”"
+    }
+   ],
+   "notes": [
+    {
+     "title": "Verbs irregular in the yo form",
+     "sections": [
+      {
+       "heading": "Una fiesta en el apartamento de Kate",
+       "keep": [
+        [
+         "Kate, Lauren y su amiga",
+         "Karina: Perfecto, chicas."
+        ]
+       ]
+      },
+      {
+       "heading": "Irregular yo forms: poner, hacer, traer, salir, dar",
+       "keep": [
+        [
+         "Did you discover the differences",
+         "ustedes/Uds./ellos/ellas"
+        ]
+       ]
+      },
+      {
+       "heading": "Decir (e → i)",
+       "keep": [
+        [
+         "There are some verbs that are irregular",
+         "ustedes/Uds./ellos/ellas"
+        ]
+       ]
+      },
+      {
+       "heading": "Tener and venir (e → ie)",
+       "keep": [
+        [
+         "These verbs have a stem-change of e",
+         "ustedes/Uds./ellos/ellas"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "practica": {
+    "cid-111": {
+     "title": "Formas irregulares",
+     "kind": "grammar",
+     "instructions": "Use the tables in the note above (a verb that is irregular in the yo form and also changes its stem is “irregular mixto”), then answer Verdadero or Falso for each statement."
+    },
+    "cid-112": {
+     "title": "Vacaciones en la playa",
+     "kind": "grammar",
+     "instructions": "What do you do on holiday at the beach? Type the verb form that fits each blank (hago, doy, vienen…)."
+    },
+    "cid-113": {
+     "title": "Vida en la universidad",
+     "kind": "grammar",
+     "instructions": "Type the present-tense form of one of these verbs for the subject, each verb once: decir, hacer, salir, tener, traer, venir."
+    }
+   }
+  },
+  "mas-comunicacion-3": {
+   "n": 9,
+   "title": "Expresiones con tener",
+   "recordings": {
+    "Trayectos_Mod3_Audio3.7.mp3": "skip"
+   },
+   "vocabulary": [
+    {
+     "rows_of": "Trayectos_Mod3_Audio3.7.mp3",
+     "topic": "Las expresiones con tener",
+     "gloss_topic": "expressions with tener"
+    }
+   ],
+   "practica": {
+    "cid-114": {
+     "skip": "the drop zones are pictures"
+    },
+    "cid-115": {
+     "title": "¿Qué tienes?",
+     "kind": "vocabulary",
+     "instructions": "How would you feel? Type your reaction with tener (Tengo frío)."
+    },
+    "cid-116": {
+     "title": "Conclusiones",
+     "kind": "grammar",
+     "instructions": "Which tener expression fits each situation? Type it with tener in the form for the subject (Tienen hambre). Thirsty is tener sed."
+    }
+   }
+  },
+  "para-terminar": {
+   "skip": "built on an AJ+ short documentary used with permission (“should not be embedded in derivatives”); its tasks need the film"
+  }
+ }
+}
