@@ -303,3 +303,31 @@ Next: batch 4 (Módulo 3), same steps.
 Still open before Spanish reaches the phone (unchanged): `quizChecker` has no `es`, no `packs.json` entry, no unit quiz.
 Known gap: module 3 teaches the house words only through photos; a list by iBeto would need its own source decision.
 Vol. 1 is now fully imported (modules 0-3).
+
+## Spanish in the app (2026-12-20, eighth session)
+
+- **Unit quiz** (`Section.quiz` in `trayectos.py`): the last step of each unit, a fixed sample of the unit's own graded
+  items (round robin over its exact/choice activities in path order, at most 2 per activity, 12 in all; open items
+  without a key are skipped), each prompt headed by its activity's instructions. A vocabulary or numbers list keeps its
+  task without “Listen to the … (the recording above), then” (the quiz has no recording); any other activity with a
+  recording is left out (Actividad 3-11, Verónica). Item recordings (spelled words) travel with their items. 28 of 31
+  units have a quiz (180 items); tr-0-08 (self-checks only) and two other units have no graded items. The tr-site credit
+  text says so. Golden: +28 steps, +28 activities, +180 items, nothing else changed apart from that credit text.
+- **Checker**: `quizChecker('es')` is the French checker (`quizCheckFrench`, shared with English); its punctuation now
+  includes ¿ and ¡. A missing accent or tilde (como/cómo, nino/niño) is `accent`, not scored right.
+- **Registry** (`mobile/assets/packs.json`): `es`, bundled, `chat: none` (no Spanish evaluation of the device model
+  yet, as ADD_A_COURSE.md requires), `preview: false` (the whole of Vol. 1, the stable plan's Level 1), name “Spanish
+  course (Trayectos Vol. 1, modules 0-3)”, built 2026-12-20: 548,864 bytes, sha256 67dae77b…, 31 units, 320 words,
+  131 activities, 1,106 items, 83 recordings (6,306,086 bytes). `python -m ibeto.packs.bundled` reproduces all four
+  bundled packs byte-identically. Robot flag: red-yellow-red. `bundled.py` has `BUILDERS["es"]` and `--tr`.
+- **Tests**: `mobile/__tests__/spanish.test.ts` (every unit completed by code, every listed answer accepted, quiz
+  sampling, ¿ ¡ / accent / ñ verdicts, chat never reaches the model and the chat quiz uses the Spanish checker);
+  `packInstall` and the registry list include `es`. Plants: Spanish on the German checker, ¿ ¡ not punctuation: both
+  caught.
+- **Phone voice**: `src/audio.ts` VOICE gains `es: 'es-MX'` (Trayectos is a US course with mostly Latin American
+  speakers); `audio.test.ts` (every registered course has a voice) failed until it was added.
+- Suites: pytest 232 passed, 2 skipped, 1 failed (`test_eval_metrics` parity, the known one needing the private
+  learning repo); jest 4176/4176; tsc clean; ruff clean on the changed files (the 71 repo-wide findings are in files
+  this change does not touch); eslint 1 pre-existing warning (`ui/icons.tsx`).
+- iPhone: the Release build stopped at signing (“No Accounts”: no Apple ID in Xcode, its provisioning profiles folder
+  emptied 2026-12-20 18:31). Needs the user to sign in to Xcode before the device run.

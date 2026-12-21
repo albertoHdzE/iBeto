@@ -22,7 +22,7 @@
    "Gabriela C. Zapata et al. · COERLL (University of Texas at Austin) / Texas A&M University",
    "CC BY-SA 4.0 (page footer)",
    "https://trayectosoer.org/v1/",
-   "26 vocabulary lists (316 rows) as typed recall with accepted forms written by iBeto; dialogues as listen-and-read tasks with their transcripts; the alphabet as a listen-and-compare task; 30 notes of the grammar and usage explanations, every passage checked against the textbook PDF; 83 recordings re-encoded to 32 kbit/s AAC; English instructions by iBeto; pair work, images and videos left out. mod0 “Saludamos”: “My nombre es” (English “My” for Spanish “Mi”), on the page and in the PDF p. 6 corrected to “Mi nombre es”; mod0 “¡A escuchar! Los hispanos hablan”: the questions of the book's table as a self-check listening task per speaker; mod1 “Las clases en la universidad”: “blacboard” in the English of el borrador corrected to “blackboard”; mod1 list “Los cognados”: 41 English glosses by iBeto (the page leaves the English column empty for the learner to fill in); mod1 “Las clases en la universidad”: “la ciencias políticas” (singular article, plural noun) corrected to “las ciencias políticas”; mod1 list “Verbos en -ar”: 1 English gloss by iBeto (the page gives “to dance” for dibujar (to draw)); mod1 “Present tense of -ar verbs”: “ellos/ellos” in the table of ayudar (the PDF p. 59 prints ellos/ellas) corrected to “ellos/ellas”; mod2 “La familia”: “stepdaughter” as the English of la hermanastra (also on PDF p. 95) corrected to “stepsister”; mod2 “Present tense of -er and -ir verbs”: “ellos/ellos” in the tables of comer and vivir (the PDF p. 114 prints ellos/ellas) corrected to “ellos/ellas”; mod2 “Present tense of -er and -ir verbs”: “vivís | you (informal) eat” in the vos row of vivir (the PDF p. 114 prints “live”) corrected to “vivís | you (informal) live”. Licence: https://creativecommons.org/licenses/by-sa/4.0/"
+   "26 vocabulary lists (316 rows) as typed recall with accepted forms written by iBeto; dialogues as listen-and-read tasks with their transcripts; the alphabet as a listen-and-compare task; 30 notes of the grammar and usage explanations, every passage checked against the textbook PDF; 83 recordings re-encoded to 32 kbit/s AAC; English instructions by iBeto; pair work, images and videos left out; 28 unit quizzes chosen by iBeto from the unit's own graded items (at most 2 per activity, 12 in all). mod0 “Saludamos”: “My nombre es” (English “My” for Spanish “Mi”), on the page and in the PDF p. 6 corrected to “Mi nombre es”; mod0 “¡A escuchar! Los hispanos hablan”: the questions of the book's table as a self-check listening task per speaker; mod1 “Las clases en la universidad”: “blacboard” in the English of el borrador corrected to “blackboard”; mod1 list “Los cognados”: 41 English glosses by iBeto (the page leaves the English column empty for the learner to fill in); mod1 “Las clases en la universidad”: “la ciencias políticas” (singular article, plural noun) corrected to “las ciencias políticas”; mod1 list “Verbos en -ar”: 1 English gloss by iBeto (the page gives “to dance” for dibujar (to draw)); mod1 “Present tense of -ar verbs”: “ellos/ellos” in the table of ayudar (the PDF p. 59 prints ellos/ellas) corrected to “ellos/ellas”; mod2 “La familia”: “stepdaughter” as the English of la hermanastra (also on PDF p. 95) corrected to “stepsister”; mod2 “Present tense of -er and -ir verbs”: “ellos/ellos” in the tables of comer and vivir (the PDF p. 114 prints ellos/ellas) corrected to “ellos/ellas”; mod2 “Present tense of -er and -ir verbs”: “vivís | you (informal) eat” in the vos row of vivir (the PDF p. 114 prints “live”) corrected to “vivís | you (informal) live”. Licence: https://creativecommons.org/licenses/by-sa/4.0/"
   ]
  ],
  "unit": [
@@ -310,6 +310,14 @@
    1
   ],
   [
+   "tr-0-01",
+   8,
+   "quiz",
+   null,
+   "tr-0-01-quiz",
+   1
+  ],
+  [
    "tr-0-02",
    0,
    "vocabulary",
@@ -366,6 +374,14 @@
    1
   ],
   [
+   "tr-0-02",
+   7,
+   "quiz",
+   null,
+   "tr-0-02-quiz",
+   1
+  ],
+  [
    "tr-0-03",
    0,
    "reading",
@@ -390,6 +406,14 @@
    1
   ],
   [
+   "tr-0-03",
+   3,
+   "quiz",
+   null,
+   "tr-0-03-quiz",
+   1
+  ],
+  [
    "tr-0-04",
    0,
    "vocabulary",
@@ -411,6 +435,14 @@
    "vocabulary",
    null,
    "tr-0-04-p30",
+   1
+  ],
+  [
+   "tr-0-04",
+   3,
+   "quiz",
+   null,
+   "tr-0-04-quiz",
    1
   ],
   [
@@ -454,6 +486,14 @@
    1
   ],
   [
+   "tr-0-05",
+   5,
+   "quiz",
+   null,
+   "tr-0-05-quiz",
+   1
+  ],
+  [
    "tr-0-06",
    0,
    "pronunciation",
@@ -494,6 +534,14 @@
    1
   ],
   [
+   "tr-0-06",
+   5,
+   "quiz",
+   null,
+   "tr-0-06-quiz",
+   1
+  ],
+  [
    "tr-0-07",
    0,
    "vocabulary",
@@ -523,6 +571,14 @@
    "reading",
    null,
    "tr-0-07-p41",
+   1
+  ],
+  [
+   "tr-0-07",
+   4,
+   "quiz",
+   null,
+   "tr-0-07-quiz",
    1
   ],
   [
@@ -590,6 +646,14 @@
    1
   ],
   [
+   "tr-1-01",
+   4,
+   "quiz",
+   null,
+   "tr-1-01-quiz",
+   1
+  ],
+  [
    "tr-1-02",
    0,
    "vocabulary",
@@ -646,6 +710,14 @@
    1
   ],
   [
+   "tr-1-02",
+   7,
+   "quiz",
+   null,
+   "tr-1-02-quiz",
+   1
+  ],
+  [
    "tr-1-03",
    0,
    "reading",
@@ -686,6 +758,14 @@
    1
   ],
   [
+   "tr-1-03",
+   5,
+   "quiz",
+   null,
+   "tr-1-03-quiz",
+   1
+  ],
+  [
    "tr-1-04",
    0,
    "reading",
@@ -707,6 +787,14 @@
    "reading",
    null,
    "tr-1-04-p56",
+   1
+  ],
+  [
+   "tr-1-04",
+   3,
+   "quiz",
+   null,
+   "tr-1-04-quiz",
    1
   ],
   [
@@ -782,6 +870,14 @@
    1
   ],
   [
+   "tr-1-05",
+   9,
+   "quiz",
+   null,
+   "tr-1-05-quiz",
+   1
+  ],
+  [
    "tr-1-06",
    0,
    "listening",
@@ -846,6 +942,14 @@
    1
   ],
   [
+   "tr-1-06",
+   8,
+   "quiz",
+   null,
+   "tr-1-06-quiz",
+   1
+  ],
+  [
    "tr-2-01",
    0,
    "listening",
@@ -902,6 +1006,14 @@
    1
   ],
   [
+   "tr-2-02",
+   4,
+   "quiz",
+   null,
+   "tr-2-02-quiz",
+   1
+  ],
+  [
    "tr-2-03",
    0,
    "vocabulary",
@@ -950,6 +1062,14 @@
    1
   ],
   [
+   "tr-2-03",
+   6,
+   "quiz",
+   null,
+   "tr-2-03-quiz",
+   1
+  ],
+  [
    "tr-2-04",
    0,
    "reading",
@@ -971,6 +1091,14 @@
    "vocabulary",
    null,
    "tr-2-04-p76",
+   1
+  ],
+  [
+   "tr-2-04",
+   3,
+   "quiz",
+   null,
+   "tr-2-04-quiz",
    1
   ],
   [
@@ -1022,6 +1150,14 @@
    1
   ],
   [
+   "tr-2-05",
+   6,
+   "quiz",
+   null,
+   "tr-2-05-quiz",
+   1
+  ],
+  [
    "tr-2-06",
    0,
    "reading",
@@ -1070,6 +1206,14 @@
    1
   ],
   [
+   "tr-2-07",
+   5,
+   "quiz",
+   null,
+   "tr-2-07-quiz",
+   1
+  ],
+  [
    "tr-2-08",
    0,
    "reading",
@@ -1083,6 +1227,14 @@
    "reading",
    null,
    "tr-2-08-p91",
+   1
+  ],
+  [
+   "tr-2-08",
+   2,
+   "quiz",
+   null,
+   "tr-2-08-quiz",
    1
   ],
   [
@@ -1102,6 +1254,14 @@
    1
   ],
   [
+   "tr-3-01",
+   2,
+   "quiz",
+   null,
+   "tr-3-01-quiz",
+   1
+  ],
+  [
    "tr-3-02",
    0,
    "reading",
@@ -1118,6 +1278,14 @@
    1
   ],
   [
+   "tr-3-02",
+   2,
+   "quiz",
+   null,
+   "tr-3-02-quiz",
+   1
+  ],
+  [
    "tr-3-03",
    0,
    "reading",
@@ -1131,6 +1299,14 @@
    "reading",
    null,
    "tr-3-03-aC",
+   1
+  ],
+  [
+   "tr-3-03",
+   2,
+   "quiz",
+   null,
+   "tr-3-03-quiz",
    1
   ],
   [
@@ -1155,6 +1331,14 @@
    "grammar",
    null,
    "tr-3-04-p98",
+   1
+  ],
+  [
+   "tr-3-04",
+   3,
+   "quiz",
+   null,
+   "tr-3-04-quiz",
    1
   ],
   [
@@ -1198,6 +1382,14 @@
    1
   ],
   [
+   "tr-3-05",
+   5,
+   "quiz",
+   null,
+   "tr-3-05-quiz",
+   1
+  ],
+  [
    "tr-3-06",
    0,
    "vocabulary",
@@ -1238,6 +1430,14 @@
    1
   ],
   [
+   "tr-3-06",
+   5,
+   "quiz",
+   null,
+   "tr-3-06-quiz",
+   1
+  ],
+  [
    "tr-3-07",
    0,
    "reading",
@@ -1251,6 +1451,14 @@
    "reading",
    null,
    "tr-3-07-p109",
+   1
+  ],
+  [
+   "tr-3-07",
+   2,
+   "quiz",
+   null,
+   "tr-3-07-quiz",
    1
   ],
   [
@@ -1286,6 +1494,14 @@
    1
   ],
   [
+   "tr-3-08",
+   4,
+   "quiz",
+   null,
+   "tr-3-08-quiz",
+   1
+  ],
+  [
    "tr-3-09",
    0,
    "vocabulary",
@@ -1307,6 +1523,14 @@
    "grammar",
    null,
    "tr-3-09-p116",
+   1
+  ],
+  [
+   "tr-3-09",
+   3,
+   "quiz",
+   null,
+   "tr-3-09-quiz",
    1
   ]
  ],
@@ -1378,6 +1602,17 @@
    "tr-practica"
   ],
   [
+   "tr-0-01-quiz",
+   "tr-0-01",
+   "quiz",
+   "Quiz: A conocernos",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod0/introduccion-comunicativa/",
+   "tr-site"
+  ],
+  [
    "tr-0-02-p21",
    "tr-0-02",
    "vocabulary",
@@ -1387,6 +1622,17 @@
    null,
    "https://trayectos.coerll.utexas.edu/?p=1565 (Vol1_Module0_activity4_Presentaciones)",
    "tr-practica"
+  ],
+  [
+   "tr-0-02-quiz",
+   "tr-0-02",
+   "quiz",
+   "Quiz: Saludamos",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod0/hablemos-mas/",
+   "tr-site"
   ],
   [
    "tr-0-02-v1",
@@ -1466,6 +1712,17 @@
    "tr-practica"
   ],
   [
+   "tr-0-03-quiz",
+   "tr-0-03",
+   "quiz",
+   "Quiz: Subject pronouns and the verb ser",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod0/gramatica-estructura-1/",
+   "tr-site"
+  ],
+  [
    "tr-0-04-p30",
    "tr-0-04",
    "vocabulary",
@@ -1475,6 +1732,17 @@
    null,
    "https://trayectos.coerll.utexas.edu/?p=1641 (Vol1_Module0_Activity13_¿Qué número falta?)",
    "tr-practica"
+  ],
+  [
+   "tr-0-04-quiz",
+   "tr-0-04",
+   "quiz",
+   "Quiz: Hay y los números del 0 al 30",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod0/mas-comunicacion/",
+   "tr-site"
   ],
   [
    "tr-0-04-v1",
@@ -1532,6 +1800,17 @@
    "tr-practica"
   ],
   [
+   "tr-0-05-quiz",
+   "tr-0-05",
+   "quiz",
+   "Quiz: Question words",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod0/gramatica-estructura-2/",
+   "tr-site"
+  ],
+  [
    "tr-0-06-letters",
    "tr-0-06",
    "pronunciation",
@@ -1576,6 +1855,17 @@
    "tr-practica"
   ],
   [
+   "tr-0-06-quiz",
+   "tr-0-06",
+   "quiz",
+   "Quiz: El alfabeto español",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod0/el-alfabeto-espanol/",
+   "tr-site"
+  ],
+  [
    "tr-0-07-p40",
    "tr-0-07",
    "vocabulary",
@@ -1596,6 +1886,17 @@
    null,
    "https://trayectos.coerll.utexas.edu/?p=1650 (Vol1_Module0_Activity24_Verdadero o falso)",
    "tr-practica"
+  ],
+  [
+   "tr-0-07-quiz",
+   "tr-0-07",
+   "quiz",
+   "Quiz: Las expresiones de la clase",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod0/las-expresiones-de-la-clase/",
+   "tr-site"
   ],
   [
    "tr-0-07-v1",
@@ -1697,6 +1998,17 @@
    "tr-practica"
   ],
   [
+   "tr-1-01-quiz",
+   "tr-1-01",
+   "quiz",
+   "Quiz: Compañeras de cuarto",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod1/introduccion-comunicativa/",
+   "tr-site"
+  ],
+  [
    "tr-1-02-p47",
    "tr-1-02",
    "vocabulary",
@@ -1717,6 +2029,17 @@
    null,
    "https://trayectos.coerll.utexas.edu/?p=1821 (Vol1_Module1_Activity6_Materias)",
    "tr-practica"
+  ],
+  [
+   "tr-1-02-quiz",
+   "tr-1-02",
+   "quiz",
+   "Quiz: Las clases en la universidad",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod1/hablemos-mas/",
+   "tr-site"
   ],
   [
    "tr-1-02-v1",
@@ -1807,6 +2130,17 @@
    "tr-practica"
   ],
   [
+   "tr-1-03-quiz",
+   "tr-1-03",
+   "quiz",
+   "Quiz: Gender, number, and articles",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod1/gramatica-estructura-1/",
+   "tr-site"
+  ],
+  [
    "tr-1-04-p55",
    "tr-1-04",
    "reading",
@@ -1827,6 +2161,17 @@
    null,
    "https://trayectos.coerll.utexas.edu/?p=1826 (Vol1_Module1_Activity15_Curiosidades)",
    "tr-practica"
+  ],
+  [
+   "tr-1-04-quiz",
+   "tr-1-04",
+   "quiz",
+   "Quiz: México: San Miguel de Allende",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod1/hablemos-de-cultura/",
+   "tr-site"
   ],
   [
    "tr-1-05-a10",
@@ -1882,6 +2227,17 @@
    null,
    "https://trayectos.coerll.utexas.edu/?p=1828 (Vol1_Module1_Activity19_Significados)",
    "tr-practica"
+  ],
+  [
+   "tr-1-05-quiz",
+   "tr-1-05",
+   "quiz",
+   "Quiz: Present tense of -ar verbs",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod1/hablemos-de-gramatica-estructura-2/",
+   "tr-site"
   ],
   [
    "tr-1-05-v1",
@@ -1950,6 +2306,17 @@
    "tr-practica"
   ],
   [
+   "tr-1-06-quiz",
+   "tr-1-06",
+   "quiz",
+   "Quiz: La hora y los días de la semana",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod1/mas-comunicacion-cuando-la-hora-y-los-dias-de-la-semana/",
+   "tr-site"
+  ],
+  [
    "tr-1-06-v1",
    "tr-1-06",
    "vocabulary",
@@ -1992,6 +2359,17 @@
    null,
    "https://trayectos.coerll.utexas.edu/?p=2126 (Vol1_Module2_Activity2_¿Quiénes son?)",
    "tr-practica"
+  ],
+  [
+   "tr-2-02-quiz",
+   "tr-2-02",
+   "quiz",
+   "Quiz: La familia",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod2/hablemos-mas/",
+   "tr-site"
   ],
   [
    "tr-2-02-v1",
@@ -2060,6 +2438,17 @@
    "tr-practica"
   ],
   [
+   "tr-2-03-quiz",
+   "tr-2-03",
+   "quiz",
+   "Quiz: Possession and adjectives",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod2/hablemos-de-gramatica-estructura-1/",
+   "tr-site"
+  ],
+  [
    "tr-2-03-v1",
    "tr-2-03",
    "vocabulary",
@@ -2102,6 +2491,17 @@
    null,
    "https://trayectos.coerll.utexas.edu/?p=2133 (Vol1_Module2_Activity9_Nacionalidades)",
    "tr-practica"
+  ],
+  [
+   "tr-2-04-quiz",
+   "tr-2-04",
+   "quiz",
+   "Quiz: Las nacionalidades",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod2/mas-comunicacion/",
+   "tr-site"
   ],
   [
    "tr-2-05-a16",
@@ -2148,6 +2548,17 @@
    "tr-practica"
   ],
   [
+   "tr-2-05-quiz",
+   "tr-2-05",
+   "quiz",
+   "Quiz: Present tense of -er and -ir verbs",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod2/hablemos-de-gramatica-estructura-2/",
+   "tr-site"
+  ],
+  [
    "tr-2-05-v1",
    "tr-2-05",
    "vocabulary",
@@ -2192,6 +2603,17 @@
    "tr-practica"
   ],
   [
+   "tr-2-07-quiz",
+   "tr-2-07",
+   "quiz",
+   "Quiz: Los números del 30 al 100",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod2/mas-comunicacion-los-numeros-30-a-100/",
+   "tr-site"
+  ],
+  [
    "tr-2-07-v1",
    "tr-2-07",
    "vocabulary",
@@ -2214,6 +2636,17 @@
    "tr-practica"
   ],
   [
+   "tr-2-08-quiz",
+   "tr-2-08",
+   "quiz",
+   "Quiz: Ser indígena, ser mujer",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod2/para-terminar-lectura/",
+   "tr-site"
+  ],
+  [
    "tr-3-01-p92",
    "tr-3-01",
    "reading",
@@ -2223,6 +2656,17 @@
    null,
    "https://trayectos.coerll.utexas.edu/?p=2147 (Vol1_Module3_Activity1_Piso en Madrid)",
    "tr-practica"
+  ],
+  [
+   "tr-3-01-quiz",
+   "tr-3-01",
+   "quiz",
+   "Quiz: Busco un apartamento",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod3/introduccion-comunicativa/",
+   "tr-site"
   ],
   [
    "tr-3-02-p95",
@@ -2236,6 +2680,17 @@
    "tr-practica"
   ],
   [
+   "tr-3-02-quiz",
+   "tr-3-02",
+   "quiz",
+   "Quiz: Las casas",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod3/hablemos-mas/",
+   "tr-site"
+  ],
+  [
    "tr-3-03-aC",
    "tr-3-03",
    "reading",
@@ -2245,6 +2700,17 @@
    null,
    "textbook p. 156-157, Actividad C",
    "tr-book"
+  ],
+  [
+   "tr-3-03-quiz",
+   "tr-3-03",
+   "quiz",
+   "Quiz: Las casas ecológicas",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod3/y-despues/",
+   "tr-site"
   ],
   [
    "tr-3-04-p97",
@@ -2267,6 +2733,17 @@
    null,
    "https://trayectos.coerll.utexas.edu/?p=2154 (Vol1_Module3_Activity7_¿Qué hacen?)",
    "tr-practica"
+  ],
+  [
+   "tr-3-04-quiz",
+   "tr-3-04",
+   "quiz",
+   "Quiz: Las tareas de la casa",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod3/mas-comunicacion/",
+   "tr-site"
   ],
   [
    "tr-3-04-v1",
@@ -2324,6 +2801,17 @@
    "tr-practica"
   ],
   [
+   "tr-3-05-quiz",
+   "tr-3-05",
+   "quiz",
+   "Quiz: El verbo gustar",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod3/hablemos-de-gramatica-estructura-1/",
+   "tr-site"
+  ],
+  [
    "tr-3-06-p105",
    "tr-3-06",
    "vocabulary",
@@ -2357,6 +2845,17 @@
    "tr-practica"
   ],
   [
+   "tr-3-06-quiz",
+   "tr-3-06",
+   "quiz",
+   "Quiz: Los números de 100 a 1.000.000",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod3/mas-comunicacion-2/",
+   "tr-site"
+  ],
+  [
    "tr-3-06-v1",
    "tr-3-06",
    "vocabulary",
@@ -2377,6 +2876,17 @@
    null,
    "https://trayectos.coerll.utexas.edu/?p=2162 (Vol1_Module3_Activity18_Casa Vicens)",
    "tr-practica"
+  ],
+  [
+   "tr-3-07-quiz",
+   "tr-3-07",
+   "quiz",
+   "Quiz: España",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod3/hablemos-de-cultura-espana/",
+   "tr-site"
   ],
   [
    "tr-3-08-p111",
@@ -2412,6 +2922,17 @@
    "tr-practica"
   ],
   [
+   "tr-3-08-quiz",
+   "tr-3-08",
+   "quiz",
+   "Quiz: Irregular verbs in the yo form",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod3/hablemos-de-gramatica-estructura-2/",
+   "tr-site"
+  ],
+  [
    "tr-3-09-p115",
    "tr-3-09",
    "vocabulary",
@@ -2432,6 +2953,17 @@
    null,
    "https://trayectos.coerll.utexas.edu/?p=2166 (Vol1_Module3_Activity25_Conclusiones)",
    "tr-practica"
+  ],
+  [
+   "tr-3-09-quiz",
+   "tr-3-09",
+   "quiz",
+   "Quiz: Expresiones con tener",
+   "A short check on the unit: items from its activities, each with its activity's instructions.",
+   "exact",
+   null,
+   "https://trayectosoer.org/v1/mod3/mas-comunicacion-3/",
+   "tr-site"
   ],
   [
    "tr-3-09-v1",
@@ -2837,6 +3369,66 @@
    null
   ],
   [
+   "tr-0-01-quiz",
+   0,
+   "Which greeting would you use at each time? Pick a time for the greeting (a greeting can fit several times; any right time counts).\nBuenos días",
+   "[\"6:30 a.m.\", \"10:30 a.m.\"]",
+   "[\"6:30 a.m.\", \"5:15 p.m.\", \"12:30 p.m.\", \"11:00 p.m.\", \"10:30 a.m.\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-quiz",
+   1,
+   "Which greeting would you use at each time? Pick a time for the greeting (a greeting can fit several times; any right time counts).\nBuenas tardes",
+   "[\"5:15 p.m.\", \"12:30 p.m.\"]",
+   "[\"6:30 a.m.\", \"5:15 p.m.\", \"12:30 p.m.\", \"11:00 p.m.\", \"10:30 a.m.\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-quiz",
+   2,
+   "Who would you say this to? Pick the person. Pay attention to the register: formal (usted) or informal (tú).\nBuenos días, ¿cómo está usted?",
+   "[\"Doña Luisa\"]",
+   "[\"Doña Luisa\", \"Daniel\", \"Jackie\", \"Doctora Flores\", \"Robert\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-quiz",
+   3,
+   "Who would you say this to? Pick the person. Pay attention to the register: formal (usted) or informal (tú).\nHola Daniel, ¿qué tal?",
+   "[\"Daniel\"]",
+   "[\"Doña Luisa\", \"Daniel\", \"Jackie\", \"Doctora Flores\", \"Robert\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-quiz",
+   4,
+   "Does the phrase fit the category? Saludos are greetings, despedidas goodbyes, presentaciones introductions. Answer Verdadero (true) or Falso (false).\nSaludos: Buenas tardes",
+   "[\"Verdadero\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-01-quiz",
+   5,
+   "Does the phrase fit the category? Saludos are greetings, despedidas goodbyes, presentaciones introductions. Answer Verdadero (true) or Falso (false).\nSaludos: Hola",
+   "[\"Verdadero\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
    "tr-0-02-p21",
    0,
    "Matías: Hola, ¿____? Mucho gusto. Soy Matías.",
@@ -2881,6 +3473,126 @@
    4,
    "Liliana: ¡Qué bien, Matías! Encantada de conocerte. ¡____!",
    "[\"Nos vemos\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-02-quiz",
+   0,
+   "Give the Spanish for each English expression, as the list has it.\nGood morning.",
+   "[\"Buenos días.\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-02-quiz",
+   1,
+   "Give the Spanish for each English expression, as the list has it.\nGood afternoon.",
+   "[\"Buenas tardes.\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-02-quiz",
+   2,
+   "Give the Spanish for each English expression, as the list has it.\n(Very) well, thanks.",
+   "[\"Muy bien, gracias.\", \"Bien, gracias.\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-02-quiz",
+   3,
+   "Give the Spanish for each English expression, as the list has it.\nPretty well, thanks.",
+   "[\"Bastante bien, gracias.\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-02-quiz",
+   4,
+   "Give the Spanish for each English expression, as the list has it.\nBye! (informal)",
+   "[\"Chau.\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-02-quiz",
+   5,
+   "Give the Spanish for each English expression, as the list has it.\nGoodbye.",
+   "[\"Adiós.\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-02-quiz",
+   6,
+   "Give the Spanish for each English expression, as the list has it.\nWhat’s your name? (informal)",
+   "[\"¿Cómo te llamas?\", \"¿Cuál es tu nombre?\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-02-quiz",
+   7,
+   "Give the Spanish for each English expression, as the list has it.\nWhat’s your name? (formal)",
+   "[\"¿Cómo se llama usted?\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-02-quiz",
+   8,
+   "Give the Spanish for each English expression, as the list has it.\nNice to meet you.",
+   "[\"Mucho gusto.\", \"Encantado.\", \"Encantada.\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-02-quiz",
+   9,
+   "Give the Spanish for each English expression, as the list has it.\nThe pleasure is mine.",
+   "[\"El gusto es mío.\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-02-quiz",
+   10,
+   "Two new students meet after class. Type the expression missing from each line, as the answer that follows shows. They are students, so they use the informal forms (tú).\nMatías: Hola, ¿____? Mucho gusto. Soy Matías.",
+   "[\"cómo te llamas\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-02-quiz",
+   11,
+   "Two new students meet after class. Type the expression missing from each line, as the answer that follows shows. They are students, so they use the informal forms (tú).\nLiliana: Igualmente. Me llamo Liliana. ¿____?",
+   "[\"Cómo estás\"]",
    null,
    null,
    null,
@@ -3407,6 +4119,46 @@
    null
   ],
   [
+   "tr-0-03-quiz",
+   0,
+   "Which situation is this subject pronoun for? Pick one. (Vosotros is used only in Spain; in Latin America ustedes is used with friends too.)\nYo",
+   "[\"Referring to yourself\"]",
+   "[\"Referring to the professor (male)\", \"Talking to Macy\", \"Talking to Andy and Marisa\", \"Referring to Andy, Marisa, and yourself\", \"Referring to yourself\", \"Talking about your mother\", \"Talking to Dr. Pérez\", \"Referring to Jackie and Tess\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-quiz",
+   1,
+   "Which situation is this subject pronoun for? Pick one. (Vosotros is used only in Spain; in Latin America ustedes is used with friends too.)\nTú",
+   "[\"Talking to Macy\"]",
+   "[\"Referring to the professor (male)\", \"Talking to Macy\", \"Talking to Andy and Marisa\", \"Referring to Andy, Marisa, and yourself\", \"Referring to yourself\", \"Talking about your mother\", \"Talking to Dr. Pérez\", \"Referring to Jackie and Tess\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-quiz",
+   2,
+   "It is the first day of class. Type the form of ser missing from each line of the dialogue.\nMckenzie: Daniel, te presento a Ramón. Ramón ____ nuevo (new) en la universidad.",
+   "[\"es\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-03-quiz",
+   3,
+   "It is the first day of class. Type the form of ser missing from each line of the dialogue.\nDaniel: Hola, Ramón. ¿De dónde ____?",
+   "[\"eres\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
    "tr-0-04-p30",
    0,
    "3",
@@ -3511,6 +4263,46 @@
    10,
    "30",
    "[\"treinta\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-quiz",
+   0,
+   "Write each number in Spanish words.\n0",
+   "[\"cero\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-quiz",
+   1,
+   "Write each number in Spanish words.\n1",
+   "[\"uno\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-quiz",
+   2,
+   "Write each number in Spanish words. (The publisher shows a calendar with these dates missing; iBeto gives the numbers instead of the picture.)\n3",
+   "[\"tres\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-04-quiz",
+   3,
+   "Write each number in Spanish words. (The publisher shows a calendar with these dates missing; iBeto gives the numbers instead of the picture.)\n6",
+   "[\"seis\"]",
    null,
    null,
    null,
@@ -4057,6 +4849,86 @@
    null
   ],
   [
+   "tr-0-05-quiz",
+   0,
+   "Actividad 0-11 (textbook p. 21): Mariana, an international student, writes with questions about your university. Type the question word missing from each question; the words after it tell you what she is asking. (Key written by iBeto.)\n1. ¿____ están? Yo estoy muy bien.",
+   "[\"Cómo\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-quiz",
+   1,
+   "Actividad 0-11 (textbook p. 21): Mariana, an international student, writes with questions about your university. Type the question word missing from each question; the words after it tell you what she is asking. (Key written by iBeto.)\n2. ¿____ son los profesores en la universidad? ¿Son serios? ¿Son difíciles?",
+   "[\"Cómo\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-quiz",
+   2,
+   "Pick the question word that fits; the answer after the question tells you what is asked.\n¿__________se llama él? Se llama Tony.",
+   "[\"Cómo\"]",
+   "[\"Cuándo\", \"Cómo\", \"Por qué\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-quiz",
+   3,
+   "Pick the question word that fits; the answer after the question tells you what is asked.\n¿__________ está el diccionario? Está en la mesa.",
+   "[\"Dónde\"]",
+   "[\"Cómo\", \"Cuándo\", \"Dónde\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-quiz",
+   4,
+   "Type the question word missing from each question (cómo, quién, dónde, cuándo, cuál).\n1. ¿____ se dice pencil en español?",
+   "[\"Cómo\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-quiz",
+   5,
+   "Type the question word missing from each question (cómo, quién, dónde, cuándo, cuál).\n2. ¿____ es tu profesora de español?",
+   "[\"Quién\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-quiz",
+   6,
+   "Here is the answer: write the question. Use the words of the publisher's word set and the order ¿question word + verb + subject?\nSon Pete, Andy y Marta.",
+   "[\"¿Quiénes son tus amigos?\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-05-quiz",
+   7,
+   "Here is the answer: write the question. Use the words of the publisher's word set and the order ¿question word + verb + subject?\nElla es responsable y ordenada.",
+   "[\"¿Cómo es la profesora?\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
    "tr-0-06-letters",
    0,
    "a: say the letter's name and the examples, then listen.",
@@ -4517,6 +5389,66 @@
    "tr-0-p38-6"
   ],
   [
+   "tr-0-06-quiz",
+   0,
+   "Each word is spelled out letter by letter (pe-i-zeta…). Type the word.\n- pe-i-zeta-a-erre-erre-a ____",
+   "[\"pizarra\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-06-quiz",
+   1,
+   "Each word is spelled out letter by letter (pe-i-zeta…). Type the word.\n- ele-i-be-erre-o ____",
+   "[\"libro\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-06-quiz",
+   2,
+   "Spell each word with the names of its letters, joined by hyphens (lápiz: ele-a-pe-i-zeta).\n- Lápiz ____",
+   "[\"ele-a-pe-i-zeta\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-06-quiz",
+   3,
+   "Spell each word with the names of its letters, joined by hyphens (lápiz: ele-a-pe-i-zeta).\n- Profesor ____",
+   "[\"pe-erre-o-efe-e-ese-o-erre\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-06-quiz",
+   4,
+   "Listen to each word being spelled, then type the word.\nWord 1",
+   "[\"flor\"]",
+   null,
+   null,
+   null,
+   "tr-0-p38-1"
+  ],
+  [
+   "tr-0-06-quiz",
+   5,
+   "Listen to each word being spelled, then type the word.\nWord 2",
+   "[\"rodeo\"]",
+   null,
+   null,
+   null,
+   "tr-0-p38-2"
+  ],
+  [
    "tr-0-07-p40",
    0,
    "1. To make sure everyone is listening. ____",
@@ -4640,6 +5572,86 @@
    "tr-0-07-p41",
    6,
    "The correct page number is 28.",
+   "[\"Falso\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-07-quiz",
+   0,
+   "Give the Spanish for each English expression, as the list has it.\nPlease close your books.",
+   "[\"Cierren los libros.\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-07-quiz",
+   1,
+   "Give the Spanish for each English expression, as the list has it.\nPlease repeat.",
+   "[\"Repitan, por favor.\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-07-quiz",
+   2,
+   "Give the Spanish for each English expression, as the list has it.\nYes, I understand.",
+   "[\"Sí, comprendo.\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-07-quiz",
+   3,
+   "Give the Spanish for each English expression, as the list has it.\nNo, I don’t understand.",
+   "[\"No, no comprendo.\", \"No entiendo.\", \"No, no entiendo.\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-07-quiz",
+   4,
+   "What would your Spanish instructor say in each situation? Type the expression.\n1. To make sure everyone is listening. ____",
+   "[\"Escuchen, por favor\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-07-quiz",
+   5,
+   "What would your Spanish instructor say in each situation? Type the expression.\n2. To ask for understanding. ____",
+   "[\"¿Comprenden?\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-07-quiz",
+   6,
+   "Read the conversation between an instructor and two students, then answer Verdadero (true) or Falso (false) for each statement.\nThe class is going to read a text today.",
+   "[\"Verdadero\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-0-07-quiz",
+   7,
+   "Read the conversation between an instructor and two students, then answer Verdadero (true) or Falso (false) for each statement.\nThe students understand everything the instructor says.",
    "[\"Falso\"]",
    "[\"Verdadero\", \"Falso\"]",
    null,
@@ -5367,6 +6379,46 @@
    null
   ],
   [
+   "tr-1-01-quiz",
+   0,
+   "Listen to (or read) the conversation between Bailey and Carolina again, then answer Verdadero (true) or Falso (false) for each statement.\nBailey is not from San Antonio.",
+   "[\"Falso\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-01-quiz",
+   1,
+   "Listen to (or read) the conversation between Bailey and Carolina again, then answer Verdadero (true) or Falso (false) for each statement.\nCarolina is from Mexico.",
+   "[\"Verdadero\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-01-quiz",
+   2,
+   "Bailey and Carolina take different courses. Who takes this one: Carolina or Bailey? (For the course they both take, either name counts.)\nsicología",
+   "[\"Carolina\"]",
+   "[\"Carolina\", \"Bailey\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-01-quiz",
+   3,
+   "Bailey and Carolina take different courses. Who takes this one: Carolina or Bailey? (For the course they both take, either name counts.)\nlingüística",
+   "[\"Carolina\", \"Bailey\"]",
+   "[\"Carolina\", \"Bailey\"]",
+   null,
+   null,
+   null
+  ],
+  [
    "tr-1-02-p47",
    0,
    "The person that recommends what classes to take is ____",
@@ -5571,6 +6623,126 @@
    14,
    "la historia",
    "[\"Las ciencias sociales\"]",
+   "[\"Las ciencias sociales\", \"Las ciencias\", \"Las lenguas y la literatura\", \"Las relaciones internacionales\", \"El arte\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-02-quiz",
+   0,
+   "Give the Spanish for each English expression, as the list has it.\nthe blackboard",
+   "[\"la pizarra\", \"el pizarrón\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-02-quiz",
+   1,
+   "Give the Spanish for each English expression, as the list has it.\nthe eraser (for the blackboard)",
+   "[\"el borrador\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-02-quiz",
+   2,
+   "Give the Spanish for each English expression, as the list has it.\nthe (male) librarian",
+   "[\"el bibliotecario\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-02-quiz",
+   3,
+   "Give the Spanish for each English expression, as the list has it.\nthe (female) librarian",
+   "[\"la bibliotecaria\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-02-quiz",
+   4,
+   "Give the Spanish for each English expression, as the list has it.\nthe classroom",
+   "[\"el salón de clase\", \"el aula\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-02-quiz",
+   5,
+   "Give the Spanish for each English expression, as the list has it.\nthe library",
+   "[\"la biblioteca\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-02-quiz",
+   6,
+   "Give the Spanish for each English expression, as the list has it.\nthe calculator",
+   "[\"la calculadora\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-02-quiz",
+   7,
+   "Give the Spanish for each English expression, as the list has it.\nthe marker",
+   "[\"el marcador\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-02-quiz",
+   8,
+   "Read each definition and type the Spanish word for the person, with el or la.\nThe person that recommends what classes to take is ____",
+   "[\"el consejero\", \"la consejera\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-02-quiz",
+   9,
+   "Read each definition and type the Spanish word for the person, with el or la.\nThe female person that sits next to you in class is ____",
+   "[\"la estudiante\", \"la chica\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-02-quiz",
+   10,
+   "Which field does each class belong to? Pick one. Cognates help with the names.\nla fotografía",
+   "[\"El arte\"]",
+   "[\"Las ciencias sociales\", \"Las ciencias\", \"Las lenguas y la literatura\", \"Las relaciones internacionales\", \"El arte\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-02-quiz",
+   11,
+   "Which field does each class belong to? Pick one. Cognates help with the names.\nla arquitectura",
+   "[\"El arte\"]",
    "[\"Las ciencias sociales\", \"Las ciencias\", \"Las lenguas y la literatura\", \"Las relaciones internacionales\", \"El arte\"]",
    null,
    null,
@@ -6617,6 +7789,86 @@
    "tr-1-p62-8"
   ],
   [
+   "tr-1-03-quiz",
+   0,
+   "True or false? Answer Verdadero or Falso about the gender of Spanish nouns (the note above explains it; the publisher's set goes with a video that iBeto does not use).\nIn Spanish, nouns (and things) can be masculine or feminine.",
+   "[\"Verdadero\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-03-quiz",
+   1,
+   "True or false? Answer Verdadero or Falso about the gender of Spanish nouns (the note above explains it; the publisher's set goes with a video that iBeto does not use).\nThe ending of a word (last letter) usually predicts the gender of a noun.",
+   "[\"Verdadero\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-03-quiz",
+   2,
+   "Type the definite article for each word: el, la, los or las. Watch for the special endings in the note.\n____ biblioteca",
+   "[\"la\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-03-quiz",
+   3,
+   "Type the definite article for each word: el, la, los or las. Watch for the special endings in the note.\n____ libro",
+   "[\"el\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-03-quiz",
+   4,
+   "Pick the indefinite article for each word: un, una, unos or unas.\nestudiante (a woman)",
+   "[\"una\"]",
+   "[\"un\", \"una\", \"unos\", \"unas\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-03-quiz",
+   5,
+   "Pick the indefinite article for each word: un, una, unos or unas.\ncomputadora",
+   "[\"una\"]",
+   "[\"un\", \"una\", \"unos\", \"unas\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-03-quiz",
+   6,
+   "Listen to each recording and type what you hear: hay with the object and its article (Hay un reloj).\nWord 1",
+   "[\"Hay unos estudiantes\"]",
+   null,
+   null,
+   null,
+   "tr-1-p62-1"
+  ],
+  [
+   "tr-1-03-quiz",
+   7,
+   "Listen to each recording and type what you hear: hay with the object and its article (Hay un reloj).\nWord 2",
+   "[\"Hay un reloj\"]",
+   null,
+   null,
+   null,
+   "tr-1-p62-2"
+  ],
+  [
    "tr-1-04-p55",
    0,
    "San Miguel de Allende is a big city.",
@@ -6741,6 +7993,46 @@
    6,
    "• Esta iglesia es el ____ de la ciudad.",
    "[\"símbolo\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-04-quiz",
+   0,
+   "Read the text about San Miguel de Allende (the note above), then answer Verdadero (true) or Falso (false) for each statement.\nSan Miguel de Allende is a big city.",
+   "[\"Falso\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-04-quiz",
+   1,
+   "Read the text about San Miguel de Allende (the note above), then answer Verdadero (true) or Falso (false) for each statement.\nSan Miguel is in the region of Guanajuato.",
+   "[\"Verdadero\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-04-quiz",
+   2,
+   "Read the text about San Miguel de Allende again and type the missing word or words.\n• San Miguel de Allende es una ciudad ____",
+   "[\"pequeña\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-04-quiz",
+   3,
+   "Read the text about San Miguel de Allende again and type the missing word or words.\n• Su cultura y sus calles son ____",
+   "[\"tradicionales\"]",
    null,
    null,
    null,
@@ -7151,6 +8443,126 @@
    7,
    "El primer día de clase, Raquel … sus libros en la librería y … a clase. Después (after) ella … a su compañera de clase Mónica. Raquel y Mónica … unos minutos. Después de la clase de historia, Raquel y los compañeros de clase … el autobús. Raquel … a casa. Por la tarde, Raquel y Mónica …. Más tarde, ____ televisión un rato (a little bit).",
    "[\"miran\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-05-quiz",
+   0,
+   "Give the Spanish for each English expression, as the list has it.\nto dance",
+   "[\"bailar\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-05-quiz",
+   1,
+   "Give the Spanish for each English expression, as the list has it.\nto look for",
+   "[\"buscar\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-05-quiz",
+   2,
+   "Give the Spanish for each English expression, as the list has it.\nto talk on the phone; to call",
+   "[\"hablar por teléfono\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-05-quiz",
+   3,
+   "Give the Spanish for each English expression, as the list has it.\nto rest for a couple of minutes",
+   "[\"descansar por unos minutos\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-05-quiz",
+   4,
+   "Actividad 1-10 (textbook p. 63): Bailey and Carolina have a party to celebrate the start of the semester, and Carolina writes about it in her blog. Type the present-tense form of the verb in brackets. (Key written by iBeto.)\n1. Mi amiga Bailey y yo ____ (desear) celebrar el comienzo del semestre.",
+   "[\"deseamos\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-05-quiz",
+   5,
+   "Actividad 1-10 (textbook p. 63): Bailey and Carolina have a party to celebrate the start of the semester, and Carolina writes about it in her blog. Type the present-tense form of the verb in brackets. (Key written by iBeto.)\n2. Nuestros amigos Efraín y Amy ____ (bailar)…",
+   "[\"bailan\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-05-quiz",
+   6,
+   "Which subject goes with this verb form? Pick it. (A form that fits two subjects: either counts.)\nnecesito",
+   "[\"Yo________ (necesitar)\"]",
+   "[\"María ________ (necesitar)\", \"Paco y Luis________ (estudiar)\", \"Yo________ (necesitar)\", \"Vosotras________ (estudiar)\", \"Usted________ (necesitar)\", \"Nosotros_________ (estudiar)\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-05-quiz",
+   7,
+   "Which subject goes with this verb form? Pick it. (A form that fits two subjects: either counts.)\nnecesita",
+   "[\"María ________ (necesitar)\", \"Usted________ (necesitar)\"]",
+   "[\"María ________ (necesitar)\", \"Paco y Luis________ (estudiar)\", \"Yo________ (necesitar)\", \"Vosotras________ (estudiar)\", \"Usted________ (necesitar)\", \"Nosotros_________ (estudiar)\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-05-quiz",
+   8,
+   "What do these people do when they are not at the university? Type the present-tense form of the verb in brackets.\nNatalia y Robert ____ (estudiar) español.",
+   "[\"estudian\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-05-quiz",
+   9,
+   "What do these people do when they are not at the university? Type the present-tense form of the verb in brackets.\nPatrick ____ (tocar) la guitarra.",
+   "[\"toca\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-05-quiz",
+   10,
+   "Raquel’s first day of class: type the missing verb, conjugated. Use each of these verbs once: caminar, comprar, esperar, estudiar, hablar, llamar, mirar, regresar.\nEl primer día de clase, Raquel ____ sus libros en la librería y … a clase. Después (after) ella … a su compañera de clase Mónica. Raquel y Mónica … unos minutos. Después de la clase de historia, Raquel y los compañeros de clase … el autobús. Raquel … a casa. Por la tarde, Raquel y Mónica …. Más tarde, … televisión un rato (a little bit).",
+   "[\"compra\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-05-quiz",
+   11,
+   "Raquel’s first day of class: type the missing verb, conjugated. Use each of these verbs once: caminar, comprar, esperar, estudiar, hablar, llamar, mirar, regresar.\nEl primer día de clase, Raquel … sus libros en la librería y ____ a clase. Después (after) ella … a su compañera de clase Mónica. Raquel y Mónica … unos minutos. Después de la clase de historia, Raquel y los compañeros de clase … el autobús. Raquel … a casa. Por la tarde, Raquel y Mónica …. Más tarde, … televisión un rato (a little bit).",
+   "[\"camina\"]",
    null,
    null,
    null,
@@ -7917,6 +9329,106 @@
    null
   ],
   [
+   "tr-1-06-quiz",
+   0,
+   "Give the Spanish for each English expression, as the list has it.\nMonday",
+   "[\"el lunes\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-06-quiz",
+   1,
+   "Give the Spanish for each English expression, as the list has it.\nTuesday",
+   "[\"el martes\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-06-quiz",
+   2,
+   "Give the Spanish for each English expression, as the list has it.\non the dot",
+   "[\"en punto\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-06-quiz",
+   3,
+   "Give the Spanish for each English expression, as the list has it.\non time",
+   "[\"a tiempo\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-06-quiz",
+   4,
+   "Write each date in Spanish words, like Hoy es domingo, cinco de marzo: type the missing day of the week or the number.\nThursday 3 August: Hoy es ____, … de agosto.",
+   "[\"jueves\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-06-quiz",
+   5,
+   "Write each date in Spanish words, like Hoy es domingo, cinco de marzo: type the missing day of the week or the number.\nThursday 3 August: Hoy es jueves, ____ de agosto.",
+   "[\"tres\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-06-quiz",
+   6,
+   "What time is it? Pick the clock time for each sentence.\nSon las nueve menos diez",
+   "[\"8:50\"]",
+   "[\"10:00\", \"5:30\", \"7:15\", \"4:20\", \"1:00\", \"8:50\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-06-quiz",
+   7,
+   "What time is it? Pick the clock time for each sentence.\nSon las siete y quince",
+   "[\"7:15\"]",
+   "[\"10:00\", \"5:30\", \"7:15\", \"4:20\", \"1:00\", \"8:50\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-06-quiz",
+   8,
+   "Write each time in words (Son las… / Es la…), with de la mañana, de la tarde or de la noche. Use y cuarto, y media and menos cuarto where they fit.\n11:00 p.m. ____",
+   "[\"Son las once de la noche\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-1-06-quiz",
+   9,
+   "Write each time in words (Son las… / Es la…), with de la mañana, de la tarde or de la noche. Use y cuarto, y media and menos cuarto where they fit.\n1:15 p.m. ____",
+   "[\"Es la una y cuarto de la tarde\", \"Es la una y quince de la tarde\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
    "tr-1-06-v1",
    0,
    "Monday",
@@ -8181,6 +9693,86 @@
    5,
    "El padre de mi prima es mi ____.",
    "[\"tío\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-02-quiz",
+   0,
+   "Give the Spanish for each English expression, as the list has it.\nfather",
+   "[\"el padre\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-02-quiz",
+   1,
+   "Give the Spanish for each English expression, as the list has it.\nmother",
+   "[\"la madre\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-02-quiz",
+   2,
+   "Give the Spanish for each English expression, as the list has it.\nuncle",
+   "[\"el tío\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-02-quiz",
+   3,
+   "Give the Spanish for each English expression, as the list has it.\naunt",
+   "[\"la tía\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-02-quiz",
+   4,
+   "Give the Spanish for each English expression, as the list has it.\nonly child/son",
+   "[\"el hijo único\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-02-quiz",
+   5,
+   "Give the Spanish for each English expression, as the list has it.\nonly daughter",
+   "[\"la hija única\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-02-quiz",
+   6,
+   "Type the family word that completes each sentence (la hija de mi hermana es mi sobrina).\nLa hija de mi hermana es mi ____.",
+   "[\"sobrina\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-02-quiz",
+   7,
+   "Type the family word that completes each sentence (la hija de mi hermana es mi sobrina).\nLa madre de mi padre es mi ____.",
+   "[\"abuela\"]",
    null,
    null,
    null,
@@ -8857,6 +10449,106 @@
    null
   ],
   [
+   "tr-2-03-quiz",
+   0,
+   "Give the Spanish for each English expression, as the list has it.\ntall",
+   "[\"alto\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-03-quiz",
+   1,
+   "Give the Spanish for each English expression, as the list has it.\nshort (height)",
+   "[\"bajo\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-03-quiz",
+   2,
+   "Give the Spanish for each English expression, as the list has it.\nopen-minded/open",
+   "[\"abierto\", \"abierta\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-03-quiz",
+   3,
+   "Give the Spanish for each English expression, as the list has it.\nboring",
+   "[\"aburrido\", \"aburrida\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-03-quiz",
+   4,
+   "Actividad 2-4 (textbook p. 102): Mariana writes in Dylan's blog about a road trip with her family to visit relatives in Oaxaca. Type the possessive adjective for the English word in brackets (mi, tu, su, nuestro… with the noun's number and gender). (Key written by iBeto.)\n1. ____ (My) padres, mis hermanos, su gato y yo vivimos (live) en Houston…",
+   "[\"Mis\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-03-quiz",
+   5,
+   "Actividad 2-4 (textbook p. 102): Mariana writes in Dylan's blog about a road trip with her family to visit relatives in Oaxaca. Type the possessive adjective for the English word in brackets (mi, tu, su, nuestro… with the noun's number and gender). (Key written by iBeto.)\n2. Mis padres, ____ (my) hermanos, su gato y yo vivimos en Houston…",
+   "[\"mis\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-03-quiz",
+   6,
+   "Type the possessive adjective for the English word in brackets; it agrees with the thing owned (sus lápices).\n(my) ____ mochila.",
+   "[\"mi\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-03-quiz",
+   7,
+   "Type the possessive adjective for the English word in brackets; it agrees with the thing owned (sus lápices).\n(his) ____ lápices.",
+   "[\"sus\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-03-quiz",
+   8,
+   "Describe Loli's family: type the Spanish for the English word in brackets, with the right ending (Loli is a girl; her brother is a boy).\nLoli es (tall) ____ y (funny) ….",
+   "[\"alta\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-03-quiz",
+   9,
+   "Describe Loli's family: type the Spanish for the English word in brackets, with the right ending (Loli is a girl; her brother is a boy).\nLoli es (tall) … y (funny) ____.",
+   "[\"divertida\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
    "tr-2-03-v1",
    0,
    "tall",
@@ -9211,6 +10903,46 @@
    8,
    "Mel Gibson es ____",
    "[\"australiano\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-04-quiz",
+   0,
+   "Type the language each person speaks (español, inglés, francés…; languages take no capital letter in Spanish).\n1. Salma Hayek habla ____.",
+   "[\"español\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-04-quiz",
+   1,
+   "Type the language each person speaks (español, inglés, francés…; languages take no capital letter in Spanish).\n2. Jackie Chan habla ____.",
+   "[\"chino\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-04-quiz",
+   2,
+   "Type the nationality of each person; it agrees with the person (mexicano, mexicana) and has no capital letter.\nEl príncipe Harry es ____",
+   "[\"británico\", \"inglés\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-04-quiz",
+   3,
+   "Type the nationality of each person; it agrees with the person (mexicano, mexicana) and has no capital letter.\nSelena Gómez es ____",
+   "[\"estadounidense\"]",
    null,
    null,
    null,
@@ -9587,6 +11319,106 @@
    null
   ],
   [
+   "tr-2-05-quiz",
+   0,
+   "Give the Spanish for each English expression, as the list has it.\nto learn",
+   "[\"aprender\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-05-quiz",
+   1,
+   "Give the Spanish for each English expression, as the list has it.\nto attend",
+   "[\"asistir\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-05-quiz",
+   2,
+   "Actividad 2-16 (textbook p. 116): Dylan writes to his future host family in Guanajuato. Type the present-tense form of the verb in brackets (-ar, -er and -ir verbs). (Key written by iBeto.)\n1. Yo ____ (aprender) mucho español este semestre…",
+   "[\"aprendo\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-05-quiz",
+   3,
+   "Actividad 2-16 (textbook p. 116): Dylan writes to his future host family in Guanajuato. Type the present-tense form of the verb in brackets (-ar, -er and -ir verbs). (Key written by iBeto.)\n2. …y ____ (leer) muchos artículos sobre la cultura mexicana.",
+   "[\"leo\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-05-quiz",
+   4,
+   "True or false? Answer Verdadero or Falso about the rules of -er and -ir verbs.\nThere are four types of verbs in Spanish",
+   "[\"Falso\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-05-quiz",
+   5,
+   "True or false? Answer Verdadero or Falso about the rules of -er and -ir verbs.\nThe endings of the irregular verbs are -ar, -er and -ir",
+   "[\"Falso\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-05-quiz",
+   6,
+   "Read the text about Carolina's grandmother and type the verb form that fits each blank.\nLa abuela de Carolina ____ muy amable. Ella … para Carolina comida deliciosa. Pero su abuela … la vida loca y es muy moderna. Por las mañanas … dos millas con sus amigas. Después … correos electrónicos y … novelas de ciencia ficción. También … su casa con veinte gatos. Por las noches … la televisión mientras … whiskey.",
+   "[\"es\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-05-quiz",
+   7,
+   "Read the text about Carolina's grandmother and type the verb form that fits each blank.\nLa abuela de Carolina … muy amable. Ella ____ para Carolina comida deliciosa. Pero su abuela … la vida loca y es muy moderna. Por las mañanas … dos millas con sus amigas. Después … correos electrónicos y … novelas de ciencia ficción. También … su casa con veinte gatos. Por las noches … la televisión mientras … whiskey.",
+   "[\"cocina\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-05-quiz",
+   8,
+   "What do these people do at the university or at home? Type the present-tense form of the verb for the subject.\nNosotros ____ (correr) todas las mañanas.",
+   "[\"corremos\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-05-quiz",
+   9,
+   "What do these people do at the university or at home? Type the present-tense form of the verb for the subject.\nAlicia ____ (leer) artículos interesantes en la biblioteca.",
+   "[\"lee\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
    "tr-2-05-v1",
    0,
    "to learn",
@@ -9927,6 +11759,86 @@
    null
   ],
   [
+   "tr-2-07-quiz",
+   0,
+   "Write each number in Spanish words.\n30",
+   "[\"treinta\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-07-quiz",
+   1,
+   "Write each number in Spanish words.\n31",
+   "[\"treinta y uno\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-07-quiz",
+   2,
+   "Actividad 2-23 (textbook p. 124): Dylan helps his host mother with a family dinner. Write each number in brackets in Spanish words; for the last one, work out the number first. (Key written by iBeto.)\n1. Dylan tiene ____ (99) pesos para comprar la comida.",
+   "[\"noventa y nueve\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-07-quiz",
+   3,
+   "Actividad 2-23 (textbook p. 124): Dylan helps his host mother with a family dinner. Write each number in brackets in Spanish words; for the last one, work out the number first. (Key written by iBeto.)\n2. Primero, compra ____ (27) limones para el agua fresca…",
+   "[\"veintisiete\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-07-quiz",
+   4,
+   "Carolina plays Lotería with her grandmother. Listen to each recording and type the number you hear in digits (31).\nWord 1",
+   "[\"31\"]",
+   null,
+   null,
+   null,
+   "tr-2-p87-1"
+  ],
+  [
+   "tr-2-07-quiz",
+   5,
+   "Carolina plays Lotería with her grandmother. Listen to each recording and type the number you hear in digits (31).\nWord 2",
+   "[\"46\"]",
+   null,
+   null,
+   null,
+   "tr-2-p87-2"
+  ],
+  [
+   "tr-2-07-quiz",
+   6,
+   "Write the result of each sum in Spanish words (30 x 3 = noventa).\n15 + 56 = ____",
+   "[\"setenta y uno\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-07-quiz",
+   7,
+   "Write the result of each sum in Spanish words (30 x 3 = noventa).\n86 – 46 = ____",
+   "[\"cuarenta\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
    "tr-2-07-v1",
    0,
    "30",
@@ -10167,6 +12079,26 @@
    null
   ],
   [
+   "tr-2-08-quiz",
+   0,
+   "Read the text about the Wichí women (the note above), then answer Verdadero (true) or Falso (false) for each statement.\nThe role of the Wichí women is very important in the community.",
+   "[\"Verdadero\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-2-08-quiz",
+   1,
+   "Read the text about the Wichí women (the note above), then answer Verdadero (true) or Falso (false) for each statement.\nThey oversee the elder people of the tribe.",
+   "[\"Falso\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
    "tr-3-01-p92",
    0,
    "El número de teléfono de la agencia es nueve uno dos tres cuatro cinco cuatro seis siete",
@@ -10220,6 +12152,26 @@
    "tr-3-01-p92",
    5,
    "Kate y Lauren tienen que limpiar el piso.",
+   "[\"Verdadero\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-01-quiz",
+   0,
+   "Read the conversation between Kate and the real estate agent (the note above), then answer Verdadero (true) or Falso (false) for each statement.\nEl número de teléfono de la agencia es nueve uno dos tres cuatro cinco cuatro seis siete",
+   "[\"Verdadero\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-01-quiz",
+   1,
+   "Read the conversation between Kate and the real estate agent (the note above), then answer Verdadero (true) or Falso (false) for each statement.\nEl piso está localizado en Casa de Campo – Moncloa",
    "[\"Verdadero\"]",
    "[\"Verdadero\", \"Falso\"]",
    null,
@@ -10281,6 +12233,26 @@
    5,
    "¿Dónde está la mesa? La mesa está en ____.",
    "[\"el comedor\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-02-quiz",
+   0,
+   "Where is each thing? Type the room, with its article (La bañera está en el baño).\n¿Dónde está la licuadora? La licuadora está en ____.",
+   "[\"la cocina\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-02-quiz",
+   1,
+   "Where is each thing? Type the room, with its article (La bañera está en el baño).\n¿Dónde está la mesita de noche? La mesita de noche está en ____.",
+   "[\"el dormitorio\", \"la habitación\"]",
    null,
    null,
    null,
@@ -10391,6 +12363,26 @@
    10,
    "Hay instrucciones para usar el sistema domótico de la casa.",
    "[\"No\"]",
+   "[\"Sí\", \"No\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-03-quiz",
+   0,
+   "Actividad C (textbook p. 156-157): Read the text about Casa Teo (the note above). Is each detail mentioned in the text? Answer Sí or No. (Key written by iBeto.)\nLa casa tiene varias características de una casa ecológica.",
+   "[\"Sí\"]",
+   "[\"Sí\", \"No\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-03-quiz",
+   1,
+   "Actividad C (textbook p. 156-157): Read the text about Casa Teo (the note above). Is each detail mentioned in the text? Answer Sí or No. (Key written by iBeto.)\nLa casa está en una ciudad española.",
+   "[\"Sí\"]",
    "[\"Sí\", \"No\"]",
    null,
    null,
@@ -10511,6 +12503,66 @@
    5,
    "Yo ____ la aspiradora.",
    "[\"paso\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-04-quiz",
+   0,
+   "Give the Spanish for each English expression, as the list has it.\nto sweep (the floor)",
+   "[\"barrer\", \"barrer el piso\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-04-quiz",
+   1,
+   "Give the Spanish for each English expression, as the list has it.\nto cook",
+   "[\"cocinar\", \"hacer la comida\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-04-quiz",
+   2,
+   "Nuria's house is a mess and the whole family is helping. Type what each person is doing (the chore, with the verb for the subject).\n1. Nuria ____",
+   "[\"saca la basura\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-04-quiz",
+   3,
+   "Nuria's house is a mess and the whole family is helping. Type what each person is doing (the chore, with the verb for the subject).\n2. Mamá y papá ____",
+   "[\"barren el piso\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-04-quiz",
+   4,
+   "What are these people doing? Type the present-tense form of the chore's verb for the subject.\nKate ____ el baño.",
+   "[\"limpia\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-04-quiz",
+   5,
+   "What are these people doing? Type the present-tense form of the chore's verb for the subject.\nTim y yo ____ el césped.",
+   "[\"cortamos\"]",
    null,
    null,
    null,
@@ -10957,6 +13009,66 @@
    null
   ],
   [
+   "tr-3-05-quiz",
+   0,
+   "Type the indirect object pronoun that fits (me, te, le, nos, os, les).\nA Julia ____ gusta el chocolate.",
+   "[\"le\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-05-quiz",
+   1,
+   "Type the indirect object pronoun that fits (me, te, le, nos, os, les).\nA Pablo y a Darío ____ gusta cortar el césped.",
+   "[\"les\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-05-quiz",
+   2,
+   "Type gusta or gustan: gusta before one thing or a verb, gustan before several things.\n• A Lauren le ____ cocinar.",
+   "[\"gusta\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-05-quiz",
+   3,
+   "Type gusta or gustan: gusta before one thing or a verb, gustan before several things.\n• A María y a Paco les ____ estudiar en la biblioteca.",
+   "[\"gusta\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-05-quiz",
+   4,
+   "Type the pronoun and the form of gustar that complete each sentence (me gusta, le gustan…).\nA mí ____ planchar la ropa los domingos.",
+   "[\"me gusta\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-05-quiz",
+   5,
+   "Type the pronoun and the form of gustar that complete each sentence (me gusta, le gustan…).\nA Tobías no ____ sacar la basura.",
+   "[\"le gusta\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
    "tr-3-06-p105",
    0,
    "• 150 ____",
@@ -11167,6 +13279,86 @@
    null
   ],
   [
+   "tr-3-06-quiz",
+   0,
+   "Write each number in Spanish words.\n100",
+   "[\"cien\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-06-quiz",
+   1,
+   "Write each number in Spanish words.\n200",
+   "[\"doscientos\", \"doscientas\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-06-quiz",
+   2,
+   "Write each number in Spanish words.\n• 150 ____",
+   "[\"ciento cincuenta\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-06-quiz",
+   3,
+   "Write each number in Spanish words.\n• 300 ____",
+   "[\"trescientos\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-06-quiz",
+   4,
+   "How much is each item? Write the price in Spanish words (without “dólares”).\n$890 ____",
+   "[\"ochocientos noventa\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-06-quiz",
+   5,
+   "How much is each item? Write the price in Spanish words (without “dólares”).\n$680.000 ____",
+   "[\"seiscientos ochenta mil\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-06-quiz",
+   6,
+   "Do each sum and write the result in digits, with a period for thousands as in Spanish (40.000).\nDoscientos x doscientos = ____",
+   "[\"40.000\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-06-quiz",
+   7,
+   "Do each sum and write the result in digits, with a period for thousands as in Spanish (40.000).\nSesenta mil + ochenta mil = ____",
+   "[\"140.000\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
    "tr-3-06-v1",
    0,
    "100",
@@ -11330,6 +13522,26 @@
    "tr-3-07-p109",
    4,
    "Está decorada con murales de Japón.",
+   "[\"Falso\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-07-quiz",
+   0,
+   "Read the paragraph about Casa Vicens, the first house built by the Catalan architect Antoni Gaudí, then answer Verdadero (true) or Falso (false) for each statement.\n\nLa Casa Vicens es un edificio modernista situado en Barcelona, en la calle de las Carolinas 18-24 (distrito de Gracia). Esta obra de Antoni Gaudí es el primer proyecto importante de este arquitecto. Se construye (it is built) entre 1883 y 1888. Esta obra pertenece (belongs) a la etapa orientalista de Gaudí (1883-1888). En este período creativo, Gaudi realiza una serie de obras con características orientales, inspiradas en el arte del Próximo y Lejano Oriente (India, Persia, Japón) y también en el arte islámico hispánico, principalmente el mudéjar y nazarí. Gaudí usa la decoración en azulejo cerámico (ceramic tile). Esta casa es hoy un museo. (Text modified from Wikipedia https://es.wikipedia.org/wiki/Casa_Vicens)\nLa Casa Vicens está localizada en Madrid",
+   "[\"Falso\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-07-quiz",
+   1,
+   "Read the paragraph about Casa Vicens, the first house built by the Catalan architect Antoni Gaudí, then answer Verdadero (true) or Falso (false) for each statement.\n\nLa Casa Vicens es un edificio modernista situado en Barcelona, en la calle de las Carolinas 18-24 (distrito de Gracia). Esta obra de Antoni Gaudí es el primer proyecto importante de este arquitecto. Se construye (it is built) entre 1883 y 1888. Esta obra pertenece (belongs) a la etapa orientalista de Gaudí (1883-1888). En este período creativo, Gaudi realiza una serie de obras con características orientales, inspiradas en el arte del Próximo y Lejano Oriente (India, Persia, Japón) y también en el arte islámico hispánico, principalmente el mudéjar y nazarí. Gaudí usa la decoración en azulejo cerámico (ceramic tile). Esta casa es hoy un museo. (Text modified from Wikipedia https://es.wikipedia.org/wiki/Casa_Vicens)\nGaudí realiza esta casa en el año mil ochocientos setenta y cinco",
    "[\"Falso\"]",
    "[\"Verdadero\", \"Falso\"]",
    null,
@@ -11517,6 +13729,66 @@
    null
   ],
   [
+   "tr-3-08-quiz",
+   0,
+   "Use the tables in the note above (a verb that is irregular in the yo form and also changes its stem is “irregular mixto”), then answer Verdadero or Falso for each statement.\nEl verbo hacer es irregular en “él, ella y usted”.",
+   "[\"Falso\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-08-quiz",
+   1,
+   "Use the tables in the note above (a verb that is irregular in the yo form and also changes its stem is “irregular mixto”), then answer Verdadero or Falso for each statement.\nTener es un verbo irregular mixto",
+   "[\"Verdadero\"]",
+   "[\"Verdadero\", \"Falso\"]",
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-08-quiz",
+   2,
+   "What do you do on holiday at the beach? Type the verb form that fits each blank (hago, doy, vienen…).\nPrimero nado en el mar y ____ ejercicio en la piscina (pool) del hotel.",
+   "[\"hago\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-08-quiz",
+   3,
+   "What do you do on holiday at the beach? Type the verb form that fits each blank (hago, doy, vienen…).\nPor la tarde ____ un paseo por la avenida marítima.",
+   "[\"doy\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-08-quiz",
+   4,
+   "Type the present-tense form of one of these verbs for the subject, each verb once: decir, hacer, salir, tener, traer, venir.\nYo estoy feliz porque ____ con mis amigos los fines de semana.",
+   "[\"salgo\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-08-quiz",
+   5,
+   "Type the present-tense form of one of these verbs for the subject, each verb once: decir, hacer, salir, tener, traer, venir.\nMi compañero de cuarto ____ comida china (chinese food) los jueves.",
+   "[\"trae\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
    "tr-3-09-p115",
    0,
    "• Son las 12:00 de la noche y caminas solo (alone) por el campus. ____",
@@ -11631,6 +13903,66 @@
    5,
    "Si comes comida con mucha sal (salty), ¿qué tienes? ____",
    "[\"Tengo sed\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-09-quiz",
+   0,
+   "Give the Spanish for each English expression, as the list has it.\nto be hot",
+   "[\"tener calor\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-09-quiz",
+   1,
+   "Give the Spanish for each English expression, as the list has it.\nto be cold",
+   "[\"tener frío\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-09-quiz",
+   2,
+   "How would you feel? Type your reaction with tener (Tengo frío).\n• Son las 12:00 de la noche y caminas solo (alone) por el campus. ____",
+   "[\"Tengo miedo\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-09-quiz",
+   3,
+   "How would you feel? Type your reaction with tener (Tengo frío).\n• Son las 9:30 de la mañana y tienes un examen a las 10. ____",
+   "[\"Tengo prisa\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-09-quiz",
+   4,
+   "Which tener expression fits each situation? Type it with tener in the form for the subject (Tienen hambre). Thirsty is tener sed.\nSi te encuentras con (run into) un señor con una pistola, ¿qué tienes? ____",
+   "[\"Tengo miedo\"]",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   "tr-3-09-quiz",
+   5,
+   "Which tener expression fits each situation? Type it with tener in the form for the subject (Tienen hambre). Thirsty is tener sed.\nSi las personas no comen por muchas horas o días, ¿qué tienen? ____",
+   "[\"Tienen hambre\"]",
    null,
    null,
    null,

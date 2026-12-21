@@ -105,5 +105,38 @@
       "sha256": "7a2f1f85f0e06c32636b1fa80a4e9422c06b8431a7cf667abdd49315d4d44105"
     },
     "ffmpeg": "8.1.1"
+  },
+  "es": {
+    "lang": "es",
+    "delivery": "bundled",
+    "script": "latin",
+    "chat": "none",
+    "preview": false,
+    "names": {
+      "English": "Spanish",
+      "Spanish": "español",
+      "French": "espagnol",
+      "Italian": "spagnolo",
+      "Portuguese": "espanhol"
+    },
+    "file": "es.pack.sqlite",
+    "name": "Spanish course (Trayectos Vol. 1, modules 0-3)",
+    "built": "2026-12-20",
+    "bytes": 548864,
+    "sha256": "67dae77b2b77799e77825768cde16c1990912a7099a0de4179fb65744f4c2064",
+    "units": 31,
+    "words": 320,
+    "activities": 131,
+    "items": 1106,
+    "audio": {
+      "files": 83,
+      "bytes": 6306086,
+      "sha256": "069931cc56d89b1993ec388b5e68fdcfaef7c83cc4ad1beae43540de8b3ed5e0"
+    },
+    "source": {
+      "inputs": "ibeto/packs/data/tr_inputs.json",
+      "sha256": "4d8856181aaca17102116f28733b7b3ee166928da53f690860aa08e745181a15"
+    },
+    "ffmpeg": "8.1.1"
   }
 }

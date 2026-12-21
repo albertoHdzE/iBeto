@@ -23,7 +23,7 @@ export async function stopRecording(): Promise<void> {
   await player()?.stop();
 }
 
-const VOICE: Record<string, string> = {de: 'de-DE', en: 'en-US', fr: 'fr-FR', ja: 'ja-JP'};
+const VOICE: Record<string, string> = {de: 'de-DE', en: 'en-US', es: 'es-MX', fr: 'fr-FR', ja: 'ja-JP'};
 
 /** What the voice should read of a card's word: alternatives with a pause, without the course's notes in brackets
  * ("l'anglais (m)" -> "l'anglais"). */

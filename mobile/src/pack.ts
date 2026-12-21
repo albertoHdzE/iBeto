@@ -1184,7 +1184,7 @@ function frNorm(x: string): string {
     .normalize('NFC')
     .replace(/[’‘ʼ`´]/gu, "'")
     .replace(/\([^)]*\)/gu, ' ')
-    .replace(/[.!?,;:"“”„«»…]/gu, ' ')
+    .replace(/[.!?¿¡,;:"“”„«»…]/gu, ' ')
     .replace(/\s*'\s*/gu, "'") // "l' ami" = "l'ami"
     .split(/\s+/u)
     .filter(Boolean)
@@ -1195,8 +1195,9 @@ const frLowerFirst = (x: string) => frLower(first(x)) + Array.from(x).slice(1).j
 const frBase = (x: string) =>
   frLower(x).replace(/œ/gu, 'oe').replace(/æ/gu, 'ae').normalize('NFD').replace(/\p{M}/gu, '').normalize('NFC');
 
-/** Check a French quiz answer against the course's targets: punctuation, apostrophe style and spacing do not
- * matter, nor a capital on the first letter; other case differences are 'case' (scored right); accents must match. */
+/** Check a French (also English, Spanish) quiz answer against the course's targets: punctuation, apostrophe style
+ * and spacing do not matter, nor a capital on the first letter; other case differences are 'case' (scored right);
+ * accents must match. */
 export function quizCheckFrench(targets: string[], answer: string): FrenchQuizVerdict {
   const a = frNorm(answer);
   const ts = targets.map(frNorm).filter(Boolean);
@@ -1264,9 +1265,10 @@ export function quizCheckJapanese(targets: string[], answer: string): JapaneseQu
 export type AnyQuizVerdict = QuizVerdict | FrenchQuizVerdict | JapaneseQuizVerdict;
 
 /** The answer checker for a pack language: French and Japanese have their own; anything else is German's. */
-// English is read with the French rules: punctuation, apostrophe style (I’m = I'm) and a capital on the first letter
-// do not matter, other case differences are 'case' (accepted), accents count. German's checker would apply its
-// article rule (der/die/das) to English answers.
+// English and Spanish are read with the French rules: punctuation (Spanish ¿ and ¡ too), apostrophe style
+// (I’m = I'm) and a capital on the first letter do not matter, other case differences are 'case' (accepted), accents
+// count (a missing accent or tilde, como for cómo or nino for niño, is 'accent', not scored right). German's checker
+// would apply its noun capitals and article rule (der/die/das) to their answers.
 export function quizChecker(lang: string | null): (targets: string[], answer: string) => AnyQuizVerdict {
-  return lang === 'fr' || lang === 'en' ? quizCheckFrench : lang === 'ja' ? quizCheckJapanese : quizCheck;
+  return lang === 'fr' || lang === 'en' || lang === 'es' ? quizCheckFrench : lang === 'ja' ? quizCheckJapanese : quizCheck;
 }

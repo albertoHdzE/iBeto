@@ -499,6 +499,8 @@ def stem(name: str) -> str:
 
 
 RECORDING_KINDS = {"dialogue", "vocabulary", "numbers", "letter", "self_check", "activity", "skip"}
+QUIZ_SIZE, QUIZ_PER_ACTIVITY = 12, 2  # the unit quiz (Section.quiz)
+LISTEN_FIRST = re.compile(r"Listen to the \w+ \(the recording above\), then ")  # a list's task, before its recording
 
 
 def table_rows(rows: list[list[str]], pairs: list[list[int]] | None, where: str) -> list[tuple[str, str]]:
@@ -650,9 +652,37 @@ class Section:
         for a in spec.get("activities", []):
             self.book_activity(a)
         self.practica()
+        self.quiz()
         curated_entries = {f"differs:{k}" for k in self.differs} | {f"erratum:{k}" for k in self.errata}
         if stale := curated_entries - self.used:
             raise ValueError(f"{self.where}: curated entries that match nothing: {sorted(stale)}")
+
+    def quiz(self) -> None:
+        """The unit quiz: a fixed sample of the unit's own graded items (round robin over its activities in path
+        order, at most QUIZ_PER_ACTIVITY each, QUIZ_SIZE in all; open items without a key are not graded items), each
+        with its activity's instructions. A task that
+        asks to listen to the activity's recording first keeps the task without the listening (“Give the Spanish
+        for…”); any other activity with a recording is left out: its items need it. Units without graded items have
+        no quiz."""
+        con = self.c.con
+        acts = []
+        for aid, ins, audio in con.execute(
+                "SELECT a.id, a.instructions, a.audio_id FROM step s JOIN activity a ON a.id = s.activity_id "
+                "WHERE s.unit_id = ? AND a.grading IN ('exact', 'choice') ORDER BY s.ord", (self.unit,)):
+            if audio:
+                if not (m := LISTEN_FIRST.match(ins)):
+                    continue
+                ins = ins[m.end():][:1].upper() + ins[m.end() + 1:]
+            rows = con.execute("SELECT prompt, answers, choices, audio_id FROM activity_item WHERE activity_id = ? "
+                               "AND answers != '[]' ORDER BY ord LIMIT ?", (aid, QUIZ_PER_ACTIVITY)).fetchall()
+            acts.append([{"prompt": f"{ins}\n{p}", "answers": json.loads(a), "choices": json.loads(c) if c else None,
+                          "audio": au} for p, a, c, au in rows])
+        items = [a[k] for k in range(QUIZ_PER_ACTIVITY) for a in acts if k < len(a)][:QUIZ_SIZE]
+        if items:
+            order = {id(it): (i, k) for i, a in enumerate(acts) for k, it in enumerate(a)}
+            self.c.activity(f"{self.unit}-quiz", self.unit, "quiz", f"Quiz: {self.spec['title']}",
+                            "A short check on the unit: items from its activities, each with its activity's "
+                            "instructions.", "exact", sorted(items, key=lambda it: order[id(it)]), self.url)
 
     # recordings
     def recordings(self) -> None:
@@ -943,7 +973,9 @@ def credits(con: sqlite3.Connection, course: Course) -> dict[str, str]:
             f"transcripts; the alphabet as a listen-and-compare task; {one('SELECT count(*) FROM note')} notes of the "
             f"grammar and usage explanations, every passage checked against the textbook PDF; "
             f"{one('SELECT count(*) FROM audio')} recordings re-encoded to 32 kbit/s AAC; English instructions by iBeto; "
-            f"pair work, images and videos left out. {done('tr-site')}. Licence: {BYSA4}")
+            f"pair work, images and videos left out; {act('tr-site', 'quiz')} unit quizzes chosen by iBeto from the "
+            f"unit's own graded items (at most {QUIZ_PER_ACTIVITY} per activity, {QUIZ_SIZE} in all). "
+            f"{done('tr-site')}. Licence: {BYSA4}")
     book = (f"{act('tr-book')} textbook exercises adapted for one learner and "
             f"{one('SELECT count(*) FROM unit_vocab WHERE source = ?', 'tr-book')} vocabulary rows from the textbook: "
             f"{done('tr-book')}. Licence: {BYSA4}")
