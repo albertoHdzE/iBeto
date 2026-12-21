@@ -17,9 +17,12 @@ export type PlanState = {unit: string; atoms: {atom: Atom; status: AtomStatus}[]
 /** The progress key of a note atom (namespaced: a lesson-path step may be keyed by the same note id). */
 export const noteKey = (noteId: string) => `note:${noteId}`;
 
+/** Whether the chapter has a word list (its words, gap round and word quiz); most Spanish units have none. */
+export const chapterHasWords = (db: Db, unit: string) => quizItems(db, unit).length > 0;
+
 /** The chapter's atoms in teaching order: its words, the gap round on them, each grammar note, the word quiz. */
 export function chapterAtoms(db: Db, unit: string): Atom[] {
-  const hasWords = quizItems(db, unit).length > 0;
+  const hasWords = chapterHasWords(db, unit);
   const notes = unitNotes(db, unit).filter(n => notePieces(db, String(n.id)).length > 0);
   return [
     ...(hasWords ? [{key: 'words', kind: 'words' as const, title: 'words', noteId: null},

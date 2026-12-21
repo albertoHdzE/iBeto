@@ -486,6 +486,8 @@ export function chapterStrings(language: string | null | undefined): ChapterStri
 export type PracticeStrings = {
   /** Beto opens a chapter, as a friend would: its words first, or (already seen) straight to the warm-up */
   hello: (title: string, wordsFirst: boolean) => string;
+  /** Beto opens a chapter that has no word list (most Spanish units): its lesson steps are opened next */
+  helloSteps: (title: string) => string;
   /** what the round is, before its first gap; `afterWords`: right after the learner saw the chapter's words */
   start: (afterWords: boolean) => string;
   /** a hello or an "ok" during the round: not judged, the gap comes again */
@@ -508,6 +510,7 @@ export type PracticeStrings = {
 const PRACTICE: Record<CourseLocale, PracticeStrings> = {
   English: {
     hello: (t, w) => (w ? `Hi! 👋 Today: ${dot(t)} Have a look at its words first; I'll be right here.` : `Hi! 👋 Back to ${dot(t)} Let's warm up with its words.`),
+    helloSteps: t => `Hi! 👋 Today: ${dot(t)} This one has no word list, so here are its steps: listening, readings and exercises.`,
     start: a => `${a ? "Nice, you've seen its words! Shall we use them? " : ''}I'll send you a phrase with a gap: you fill it in, and I check every letter. Ask me anything along the way.`,
     social: '😊 Here you go:',
     back: 'This one comes back later.',
@@ -521,6 +524,7 @@ const PRACTICE: Record<CourseLocale, PracticeStrings> = {
   },
   Spanish: {
     hello: (t, w) => (w ? `¡Hola! 👋 Hoy toca ${dot(t)} Mira primero sus palabras; aquí te espero.` : `¡Hola! 👋 Volvemos a ${dot(t)} Calentemos con sus palabras.`),
+    helloSteps: t => `¡Hola! 👋 Hoy toca ${dot(t)} Esta no tiene lista de palabras, así que aquí van sus pasos: escuchar, leer y ejercicios.`,
     start: a => `${a ? '¡Bien, ya viste sus palabras! ¿Las usamos? ' : ''}Te mando una frase con un hueco: tú lo completas y yo reviso cada letra. Pregúntame lo que quieras mientras tanto.`,
     social: '😊 Ahí va:',
     back: 'Esta vuelve más tarde.',
@@ -534,6 +538,7 @@ const PRACTICE: Record<CourseLocale, PracticeStrings> = {
   },
   French: {
     hello: (t, w) => (w ? `Salut ! 👋 Aujourd'hui : ${dot(t)} Regarde d'abord ses mots ; je suis là.` : `Salut ! 👋 On reprend ${dot(t)} On s'échauffe avec ses mots.`),
+    helloSteps: t => `Salut ! 👋 Aujourd'hui : ${dot(t)} Pas de liste de mots ici, alors voici ses étapes : écoute, lectures et exercices.`,
     start: a => `${a ? 'Super, tu as vu ses mots ! On les utilise ? ' : ''}Je t'envoie une phrase à trou : tu la complètes et je vérifie chaque lettre. Pose-moi tes questions quand tu veux.`,
     social: '😊 C\'est parti :',
     back: 'Celui-ci reviendra plus tard.',
@@ -547,6 +552,7 @@ const PRACTICE: Record<CourseLocale, PracticeStrings> = {
   },
   Italian: {
     hello: (t, w) => (w ? `Ciao! 👋 Oggi tocca a ${dot(t)} Guarda prima le sue parole; ti aspetto qui.` : `Ciao! 👋 Torniamo a ${dot(t)} Scaldiamoci con le sue parole.`),
+    helloSteps: t => `Ciao! 👋 Oggi tocca a ${dot(t)} Qui non c'è un elenco di parole, quindi ecco i suoi passi: ascolto, letture ed esercizi.`,
     start: a => `${a ? 'Bene, hai visto le sue parole! Le usiamo? ' : ''}Ti mando una frase con uno spazio: tu lo completi e io controllo ogni lettera. Chiedimi pure quello che vuoi.`,
     social: '😊 Ecco:',
     back: 'Questa torna più tardi.',
@@ -560,6 +566,7 @@ const PRACTICE: Record<CourseLocale, PracticeStrings> = {
   },
   Portuguese: {
     hello: (t, w) => (w ? `Oi! 👋 Hoje é ${dot(t)} Veja primeiro as palavras; estou aqui.` : `Oi! 👋 De volta a ${dot(t)} Vamos aquecer com as palavras.`),
+    helloSteps: t => `Oi! 👋 Hoje é ${dot(t)} Esta não tem lista de palavras, então aqui estão os passos: escuta, leituras e exercícios.`,
     start: a => `${a ? 'Boa, você já viu as palavras! Vamos usá-las? ' : ''}Mando uma frase com uma lacuna: você completa e eu verifico cada letra. Pergunte o que quiser pelo caminho.`,
     social: '😊 Lá vai:',
     back: 'Esta volta mais tarde.',

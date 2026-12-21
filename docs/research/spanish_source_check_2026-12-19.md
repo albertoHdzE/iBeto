@@ -317,7 +317,7 @@ Vol. 1 is now fully imported (modules 0-3).
   includes ¿ and ¡. A missing accent or tilde (como/cómo, nino/niño) is `accent`, not scored right.
 - **Registry** (`mobile/assets/packs.json`): `es`, bundled, `chat: none` (no Spanish evaluation of the device model
   yet, as ADD_A_COURSE.md requires), `preview: false` (the whole of Vol. 1, the stable plan's Level 1), name “Spanish
-  course (Trayectos Vol. 1, modules 0-3)”, built 2026-12-20: 548,864 bytes, sha256 67dae77b…, 31 units, 320 words,
+  course (Trayectos Vol. 1, modules 0-3)”, built 2026-12-20: 548,864 bytes, sha256 0f3913a6…, 31 units, 320 words,
   131 activities, 1,106 items, 83 recordings (6,306,086 bytes). `python -m ibeto.packs.bundled` reproduces all four
   bundled packs byte-identically. Robot flag: red-yellow-red. `bundled.py` has `BUILDERS["es"]` and `--tr`.
 - **Tests**: `mobile/__tests__/spanish.test.ts` (every unit completed by code, every listed answer accepted, quiz
@@ -331,3 +331,24 @@ Vol. 1 is now fully imported (modules 0-3).
   this change does not touch); eslint 1 pre-existing warning (`ui/icons.tsx`).
 - iPhone: the Release build stopped at signing (“No Accounts”: no Apple ID in Xcode, its provisioning profiles folder
   emptied 2026-12-20 18:31). Needs the user to sign in to Xcode before the device run.
+
+### On the iPhone (2026-12-20, through iPhone Mirroring)
+
+- Xcode 27.2 had lost the Apple ID (the free 7-day profile of Dec 12 expired Dec 19 19:49); after the user signed in
+  again, the build got a new profile (to Dec 27) and the user trusted it on the phone.
+- Seen working: Spanish in Chats with its flag; chat off with the notice; coverage line (31 chapters, 320 words, 30
+  readings); chapter list; word cards (Saludamos) with Again/Hard/Good/Easy; Beto's gap practice: `estas` → letter
+  diff and “Casi: ojo con los acentos: ¿Cómo estás?”, `Buenos` and `Hay` right; lesson steps; unit quiz (12 items with
+  instructions): `buenos dias` “Not accepted: check the accents. Answer: Buenos días.”, `Buenas tardes` right.
+- Found and fixed on the device (first course whose units can have no word list, 18 of 31):
+  - starting such a unit opened an empty Words screen (“Nothing to review now”): `wordsLearned` is false without words.
+    Now Beto says the unit has no word list (`helloSteps`, 5 reply languages) and its lesson steps open
+    (`chapterHasWords` in lessonPlan.ts, used by `chapterAtoms`, App.startLesson and ClassView);
+  - the class screen offered “Practice with Beto”, which did nothing there: hidden for such units;
+  - the chapter page showed an empty WORDS heading: shown only with words;
+  - the chapter list said “Level Level 1”: the pack's unit level is now `1` (the app prefixes “Level”); new sha256
+    0f3913a6…, golden: the 31 unit rows' level only;
+  - a graded answer field still took typing: `editable={!checked}` (all courses).
+- Not checked: recordings. Under mirroring (phone locked) every recording, French as well, says “Recording
+  unavailable”, so it says nothing about the Spanish files (present in the app bundle at the paths the pack names);
+  to be checked on the unlocked phone.

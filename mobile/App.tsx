@@ -49,6 +49,7 @@ import {stepStrings, targetName} from './src/courseStrings';
 import {
   lessonLeft,
   lessonStarted,
+  lessonStartedSteps,
   practiceStart,
   prepareModel,
   quizStart,
@@ -68,6 +69,7 @@ import {WordsView} from './src/WordsView';
 import {ClassView} from './src/ClassView';
 import type {LetterDiff} from './src/practice';
 import {dueCount, loadCards, saveCards, wordsLearned, type Card, type Cards} from './src/cards';
+import {chapterHasWords} from './src/lessonPlan';
 import {course} from './src/courses';
 import {type ChatMessage, type ReplyStats} from './src/llm';
 import {reveal} from './src/pace';
@@ -341,8 +343,17 @@ function Tutor() {
     setQuiz(null);
     setBrowse(null);
     const db = packs[t];
-    const wordsFirst = !!db && !wordsLearned(db, u.id, cardsRef.current);
     const epoch = lessonEpoch.current;
+    if (db && hasLessonPath(db) && !chapterHasWords(db, u.id)) {
+      // no word list (most Spanish units): nothing for the Words screen or the gap round; its steps open instead
+      betoSays(t, [lessonStartedSteps(u, settingsRef.current.language)]).then(shown => {
+        if (shown && epoch === lessonEpoch.current) {
+          setLesson({focus: null});
+        }
+      });
+      return;
+    }
+    const wordsFirst = !!db && !wordsLearned(db, u.id, cardsRef.current);
     // Beto says hello first, then its words (Close skips them: not locked) or, already seen, the round
     betoSays(t, [lessonStarted(u, settingsRef.current.language, wordsFirst)]).then(shown => {
       if (!shown || epoch !== lessonEpoch.current) {

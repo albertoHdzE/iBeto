@@ -644,7 +644,7 @@ class Section:
     def write(self) -> None:
         spec = self.spec
         self.c.con.execute("INSERT INTO unit VALUES (?,?,?,?,?)", (
-            self.unit, self.m * 100 + spec["n"], "Level 1", f"{MODULES[self.m][0].split(':')[0]} · {spec['title']}",
+            self.unit, self.m * 100 + spec["n"], "1", f"{MODULES[self.m][0].split(':')[0]} · {spec['title']}",
             "tr-site"))
         self.recordings()
         for k, n in enumerate(spec.get("notes", []), 1):

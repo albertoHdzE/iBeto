@@ -273,7 +273,7 @@ export function CourseBrowser({db, name, visible, progress, onStart, onClose}: {
                   <Text style={s.link}>{n.title}</Text>
                 </Pressable>
               ))}
-              <Text style={[s.section, s.gap]}>Words</Text>
+              {vocab.length > 0 && <Text style={[s.section, s.gap]}>Words</Text>}
               {vocab.map((v, i) => (
                 <View key={i}>
                   {(i === 0 || vocab[i - 1].topic !== v.topic) && <Text style={[s.sub, s.gap]}>{v.topic}</Text>}

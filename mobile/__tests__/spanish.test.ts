@@ -36,6 +36,7 @@ test('modules 0-3: 31 units, each completed by code alone; every listed answer i
   const us = units(es);
   expect(us.length).toBe(31);
   expect(us[0].title).toBe('Módulo introductorio · A conocernos');
+  expect(new Set(us.map(u => u.level))).toEqual(new Set(['1'])); // the chapter list says "Level {level}"
   expect(new Set(us.map(u => u.title.split(' · ')[0]))).toEqual(new Set(['Módulo introductorio', 'Módulo 1', 'Módulo 2', 'Módulo 3']));
   let quizzes = 0;
   for (const u of us) {
@@ -113,4 +114,22 @@ test('Spanish chat never reaches the model; the chat quiz is checked by code wit
   const right = await tutor.turn(null, es, 'English', u, q.quiz, [q.message], bare, () => {});
   expect(right.route).toBe('quiz:right');
   expect(right.quiz).toMatchObject({right: 1, done: 1});
+});
+
+test('a unit without a word list opens its steps, not an empty Words screen', () => {
+  const {chapterHasWords, chapterAtoms} = require('../src/lessonPlan');
+  const {practiceStrings} = require('../src/courseStrings');
+  const withWords = units(es).filter(u => chapterHasWords(es, u.id)).map(u => u.id);
+  expect(withWords.length).toBe(13);
+  expect(chapterHasWords(es, 'tr-0-01')).toBe(false);
+  expect(chapterHasWords(es, 'tr-0-02')).toBe(true);
+  expect(chapterAtoms(es, 'tr-0-01').some((a: {kind: string}) => a.kind === 'words')).toBe(false);
+  const u = units(es).find(x => x.id === 'tr-0-01')!;
+  for (const lang of ['English', 'Spanish', 'French', 'Italian', 'Portuguese']) {
+    const m = tutor.lessonStartedSteps(u, lang);
+    expect(m.code).toBe(true);
+    expect(m.content).toContain('A conocernos');
+    expect(m.content).toBe(practiceStrings(lang).helloSteps(u.title));
+  }
+  expect(tutor.lessonStartedSteps(u, 'Spanish').content).toContain('no tiene lista de palabras');
 });

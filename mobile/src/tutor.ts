@@ -100,6 +100,8 @@ const byCode = (content: string): ChatMessage => ({role: 'assistant', content, c
 /** Beto opens a chapter (the same words in every course); `wordsFirst`: its words are shown next. */
 export const lessonStarted = (u: Unit, language?: string, wordsFirst = true) =>
   byCode(practiceStrings(language).hello(u.title, wordsFirst));
+/** Beto opens a chapter without a word list (chapterAtoms has no words atom): its lesson steps come next. */
+export const lessonStartedSteps = (u: Unit, language?: string) => byCode(practiceStrings(language).helloSteps(u.title));
 export const lessonLeft = (u: Unit, language?: string) => byCode(courseStrings(language).lessonLeft(u.title));
 
 /** What a course other than German says about its pack: what it actually holds, counted. */
