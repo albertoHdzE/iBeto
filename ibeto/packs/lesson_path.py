@@ -58,9 +58,10 @@ def quote_on(quote: str, page: tuple[str, str]) -> bool:
     return q in page[0] or q.replace("-", "") in page[1]
 
 
-def pdf_page(pdf: Path, page: int) -> str:
-    """The text of one PDF page (page index, from 1), as pdftotext -raw reads it."""
-    return subprocess.run(["pdftotext", "-f", str(page), "-l", str(page), "-raw", str(pdf), "-"],
+def pdf_page(pdf: Path, page: int, raw: bool = True) -> str:
+    """The text of one PDF page (page index, from 1), as pdftotext reads it. raw (the course builders' mode) keeps the
+    file's own order but can glue the words of a tightly set line together; raw=False does not."""
+    return subprocess.run(["pdftotext", "-f", str(page), "-l", str(page), *(["-raw"] if raw else []), str(pdf), "-"],
                           capture_output=True, text=True, check=True).stdout
 
 

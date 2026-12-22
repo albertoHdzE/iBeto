@@ -30,6 +30,8 @@ TEXTS = {
     "ja": "ああ、いい質問ですね。実は、著者は途中で考えを変えているんです。最初は、記憶は図書館のようなものだと言っていますが、"
           "十二ページでは、その考えは誤解を招くと書いています。その部分を読みましょうか。",
 }
+# Native voices where the model has one; it has none for Japanese (Sakura is an English voice).
+ZONOS_VOICE = {"en": "savannah", "de": "liesel", "fr": "gaspard", "es": "ximena", "ja": "sakura"}
 QWEN_LANG = {"en": "English", "de": "German", "fr": "French", "es": "Spanish", "ja": "Japanese"}
 STYLE = "Warm, relaxed and curious, like a friend explaining something over coffee."
 
@@ -70,6 +72,15 @@ def supertonic(_):
     return synth
 
 
+def kitten(_):
+    from kittenml import KittenTTS
+    m = KittenTTS("KittenML/kitten-tts-2-mini")
+
+    def synth(text, lang):
+        return np.asarray(m.generate(text, language=lang), dtype=np.float32).reshape(-1), 24000, None
+    return synth
+
+
 def kokoro(_):
     from kokoro_onnx import Kokoro
     d = Path.home() / ".cache/ibeto/kokoro"
@@ -85,7 +96,7 @@ def kokoro(_):
 
 ENGINES = {
     "zonos3": lambda o: mlx("mlx-community/ZONOS3-Mini", lambda m, t, lang: m.generate(
-        t, voice="jett", stream=True, streaming_interval=0.4), True),
+        t, voice=ZONOS_VOICE[lang], stream=True, streaming_interval=0.4), True),
     "ming05": ming,
     "qwen06": lambda o: mlx("mlx-community/Qwen3-TTS-12Hz-0.6B-CustomVoice-8bit", lambda m, t, lang: m.generate_custom_voice(
         text=t, speaker="Serena", language=QWEN_LANG[lang], stream=True, streaming_interval=0.4), True),
@@ -95,6 +106,7 @@ ENGINES = {
         text=t, instruct="A young woman. " + STYLE), False),
     "chatterbox": lambda o: mlx("mlx-community/chatterbox-multilingual-v3", lambda m, t, lang: m.generate(
         t, lang_code=lang, verbose=False), False),
+    "kitten2": kitten,
     "supertonic": supertonic,
     "kokoro": kokoro,
 }

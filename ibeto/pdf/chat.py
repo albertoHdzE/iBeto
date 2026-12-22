@@ -52,7 +52,7 @@ def chunk_page(page: int, text: str) -> list[Chunk]:
 
 
 def read_pdf(pdf: Path, pages: int) -> list[Chunk]:
-    return [c for p in range(1, pages + 1) for c in chunk_page(p, pdf_page(pdf, p))]
+    return [c for p in range(1, pages + 1) for c in chunk_page(p, pdf_page(pdf, p, raw=False))]
 
 
 class Index:
