@@ -78,12 +78,26 @@ Speaker and engine are mixed up here (one speaker each, chosen by Claude), so th
 - Results: `~/ibeto-data/pdfchat/out`. Listening page: `~/ibeto-data/voice-bench/out/blind/index.html`; its key is
   `out/blind_key.json` (do not open before the marks are in; `page` makes a new order and key each time).
 
+## Trying it by hand
+PDF bench opens a question screen (`mobile/bench/Ask.tsx`) when no timed run is waiting; documents come from the Mac:
+`scripts/make_phone_docs.py`, then `phone_pdf_bench.sh models docs.json`. Answers are spoken with the iPhone's own voice
+(`IBetoAudio.say`, queued). User's verdict (2026-12-22, one question asked): that voice is ugly, the ranked ones were better.
+User's rules: Claude tests the questions itself, the user does not; no loss of answer quality for speed; accuracy
+must come from very good search (RAG). User's own PDF: /Users/alberto/Documents/projects/learning/mind/generated/m01_Guide.pdf (33 pages).
+
 ## Next, in order
-1. Speed, the blocker: a smaller answer model (about 1.5-2B) on the Mac questions, then the phone; smaller chunks; a short
-   spoken lead-in ("Let me look...") while it reads. Compare cold with cold: heat halves the speed.
-2. Voice round 2, blind: Zonos and Supertonic only, several speakers per language. Zonos has only an MLX version here, so
-   check first that it can run on iOS; Supertonic is ONNX.
-3. Voice + both models together on the phone.
-4. Fresh questions on new PDFs, frozen before any run; judge with hand-labelled controls.
-5. SOURCES.md: a rule that a user's PDF stays on the device and never enters a pack. Independent review before "done".
+Decision proposed: search first, no fine-tuning now. Given the right passage Qwen3-4B was nearly always right; its misses
+came mostly from the passages. Fine-tune only if a smaller model, with good passages, still fails at declining or style.
+1. Fresh questions, written and frozen before any run: about 40 on m01_Guide.pdf plus one or two new PDFs, 1/3 unanswerable,
+   several languages, some needing two places in the document. Record the passage, not only the page. The old 45 stay the
+   development set.
+2. Search on the development set: smaller chunks (300-450 characters) found by meaning, then given with their neighbours or
+   heading; a reranker; score by "answer is in the passages", per prompt token. Aim: same answers from about 400 tokens.
+3. Smaller answer models (about 1.5-2B, e.g. Qwen3-1.7B) against Qwen3-4B on the same passages; keep 4B unless the
+   smaller one matches it. Then once on the frozen questions.
+4. Hide the wait: fixed instructions kept in the prompt cache; a spoken lead-in; start searching while the user speaks.
+   Phone, cold against cold.
+5. Voice: Supertonic (ONNX) on the phone first, then see if Zonos (only MLX here) can run on iOS. Blind round 2 with several
+   speakers per language.
+6. SOURCES.md: a rule that a user's PDF stays on the device and never enters a pack. Independent review before "done".
 Bars proposed to the user: ≥90 % supported answers, ≥90 % of unanswerable declined, speech within about 2 s.

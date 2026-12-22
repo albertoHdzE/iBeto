@@ -82,6 +82,26 @@ RCT_EXPORT_METHOD(speak : (NSString *)text lang : (NSString *)lang resolve : (RC
   resolve(@YES);
 }
 
+// Adds `text` to what is being said (speak: cuts it off), at normal speed: the sentences of a spoken answer, one by one
+// as they are written. Only the PDF bench (mobile/bench) uses it so far.
+RCT_EXPORT_METHOD(say : (NSString *)text lang : (NSString *)lang resolve : (RCTPromiseResolveBlock)resolve reject : (RCTPromiseRejectBlock)reject)
+{
+  AVSpeechSynthesisVoice *voice = [AVSpeechSynthesisVoice voiceWithLanguage:lang];
+  if (!voice) {
+    resolve(@NO);
+    return;
+  }
+  [[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryPlayback error:nil];
+  [[AVAudioSession sharedInstance] setActive:YES error:nil];
+  if (!self.speech) {
+    self.speech = [[AVSpeechSynthesizer alloc] init];
+  }
+  AVSpeechUtterance *u = [AVSpeechUtterance speechUtteranceWithString:text];
+  u.voice = voice;
+  [self.speech speakUtterance:u];
+  resolve(@YES);
+}
+
 RCT_EXPORT_METHOD(stop : (RCTPromiseResolveBlock)resolve reject : (RCTPromiseRejectBlock)reject)
 {
   [self.player stop];

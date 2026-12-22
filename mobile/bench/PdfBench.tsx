@@ -4,6 +4,7 @@
 import React, {useEffect, useState} from 'react';
 import {AppState, ScrollView, Text} from 'react-native';
 import * as FS from '@dr.pogodin/react-native-fs';
+import {Ask} from './Ask';
 import {addNativeLogListener, initLlama, toggleNativeLog} from 'llama.rn';
 
 type Item = {id: string; question: string; messages: {role: string; content: string}[]};
@@ -78,7 +79,8 @@ async function run(input: Input, say: (s: string) => void) {
 }
 
 export function PdfBench() {
-  const [status, setStatus] = useState('Waiting for bench.json from the Mac');
+  const [status, setStatus] = useState('');
+  const [ask, setAsk] = useState(false); // no timed run waiting: the screen to try it by hand
   useEffect(() => {
     (async () => {
       const f = `${DOC}/bench.json`;
@@ -86,9 +88,14 @@ export function PdfBench() {
         const input: Input = JSON.parse(await FS.readFile(f, 'utf8'));
         await FS.unlink(f);
         await run(input, setStatus);
+      } else {
+        setAsk(true);
       }
     })().catch(e => setStatus(String(e)));
   }, []);
+  if (ask) {
+    return <Ask />;
+  }
   return (
     <ScrollView contentContainerStyle={{padding: 40, paddingTop: 120}}>
       <Text style={{fontSize: 22}}>PDF bench: {status}</Text>
