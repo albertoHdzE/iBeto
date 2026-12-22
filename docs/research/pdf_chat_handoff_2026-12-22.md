@@ -88,11 +88,25 @@ must come from very good search (RAG). User's own PDF: /Users/alberto/Documents/
 ## Next, in order
 Decision proposed: search first, no fine-tuning now. Given the right passage Qwen3-4B was nearly always right; its misses
 came mostly from the passages. Fine-tune only if a smaller model, with good passages, still fails at declining or style.
-1. Fresh questions, written and frozen before any run: about 40 on m01_Guide.pdf plus one or two new PDFs, 1/3 unanswerable,
-   several languages, some needing two places in the document. Record the passage, not only the page. The old 45 stay the
-   development set.
-2. Search on the development set: smaller chunks (300-450 characters) found by meaning, then given with their neighbours or
-   heading; a reranker; score by "answer is in the passages", per prompt token. Aim: same answers from about 400 tokens.
+1. DONE 2026-12-22: `scripts/pdf_chat_questions_frozen.py`, sha256 20e1b631609862183caa98d085ad1934950bd7ca65a460efc7044697619df739.
+   66 questions, 22 unanswerable (guide 36/12, de 15/5, ja 15/5; PDFs in `~/ibeto-data/pdfchat/frozen`), each fact with its
+   exact quotes. No model or search has run on them. Do not edit or tune on them. `bench_pdf_chat.py check` verifies them.
+   Reviewed by a fresh instance of the same model before the freeze: 17 questions lacked a sufficient quote, 5 quotes were
+   too weak, j7 and d10 were unclear, `check` let some defects through. Fixed, except g16 p28 and g20 p33, refused as too weak.
+   The fixed version was not reviewed again. Open: no native speaker has read the ja, de, fr, es wording.
+2. STARTED, development set only (32 answered + 13 unanswerable; one run each; graded by Claude, settings visible):
+   | text for Qwen3-4B | whole answer in the text | right | declined | median prompt tokens |
+   |---|---|---|---|---|
+   | 900-character chunks, 5 by meaning (earlier) | - | 31 | 13 | 1045 |
+   | 300, by meaning, 2000 characters | 28 | 29 (not en9 ni7 ni11) | 13 | 681 |
+   | 300, by meaning, 1600 characters | - | 27 (also not en7 es9) | 13 | 578 |
+   | 450, by meaning, first 40 reranked by bge-reranker-v2-m3 Q8, 1300 characters | 29 | 29 (not ni7 ni8 ni11) | 13 | 488 |
+   In the last row ni11 gives the year without the month, and en9 says "capacidad de trabajo" for working memory (counted right).
+   Neighbours mostly lower the count at the same budget. Qwen3-Reranker 0.6B is weaker below 1600 characters.
+   What is left is the first search: the sentence for ni7 and ni11 (NIST p. 5) ranks 210 and 43 by meaning, outside the 40.
+   Next: a larger or mixed pool, heading or title in the embedded text. Then the reranker's time and memory ON THE PHONE:
+   it reads about 40 chunks per question (0.3-0.7 s on the Mac, two runs side by side; 636 MB), which may cost more than it saves.
+   Japanese pages were never cut at 。 (no space follows it); fixed in `chunk_page`, with a test.
 3. Smaller answer models (about 1.5-2B, e.g. Qwen3-1.7B) against Qwen3-4B on the same passages; keep 4B unless the
    smaller one matches it. Then once on the frozen questions.
 4. Hide the wait: fixed instructions kept in the prompt cache; a spoken lead-in; start searching while the user speaks.

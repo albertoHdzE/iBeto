@@ -39,20 +39,20 @@ def clean(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"(\w)-\n(\w)", r"\1\2", text)).strip()
 
 
-def chunk_page(page: int, text: str) -> list[Chunk]:
-    """Whole sentences up to CHUNK_CHARS, starting again with the last OVERLAP_CHARS; never across a page, so that
-    every chunk has exactly one page to show."""
+def chunk_page(page: int, text: str, size: int = CHUNK_CHARS, overlap: int = OVERLAP_CHARS) -> list[Chunk]:
+    """Whole sentences up to `size`, starting again with the last `overlap`; never across a page, so that every chunk has
+    exactly one page to show. Japanese puts no space after a full stop."""
     out, cur = [], ""
-    for s in re.split(r"(?<=[.!?。！？])\s+", clean(text)):
-        if cur and len(cur) + len(s) > CHUNK_CHARS:
+    for s in re.split(r"(?<=[.!?])\s+|(?<=[。！？])\s*", clean(text)):
+        if cur and len(cur) + len(s) > size:
             out.append(Chunk(page, cur))
-            cur = cur[-OVERLAP_CHARS:].partition(" ")[2]
+            cur = cur[-overlap:].partition(" ")[2] if overlap else ""
         cur = f"{cur} {s}".strip()
     return [*out, Chunk(page, cur)] if cur else out
 
 
-def read_pdf(pdf: Path, pages: int) -> list[Chunk]:
-    return [c for p in range(1, pages + 1) for c in chunk_page(p, pdf_page(pdf, p, raw=False))]
+def read_pdf(pdf: Path, pages: int, size: int = CHUNK_CHARS, overlap: int = OVERLAP_CHARS) -> list[Chunk]:
+    return [c for p in range(1, pages + 1) for c in chunk_page(p, pdf_page(pdf, p, raw=False), size, overlap)]
 
 
 class Index:
@@ -77,15 +77,21 @@ class Index:
             return []
         return np.argsort(-(self.vectors @ _unit(self.embed([query], True))[0]))[:k].tolist()
 
+    def ranking(self, query: str, pool: int = 20, mode: str = "hybrid") -> list[int]:
+        """Chunk numbers, best first (reciprocal rank fusion)."""
+        return [i for i, _ in self._fused(query, pool, mode)]
+
     def search(self, query: str, k: int = 5, mode: str = "hybrid", pool: int = 20) -> list[Hit]:
+        return [Hit(self.chunks[i].page, self.chunks[i].text, s) for i, s in self._fused(query, pool, mode)[:k]]
+
+    def _fused(self, query: str, pool: int, mode: str) -> list[tuple[int, float]]:
         runs = {"words": [self.words(query, pool)], "meaning": [self.meaning(query, pool)],
                 "hybrid": [self.words(query, pool), self.meaning(query, pool)]}[mode]
         score: dict[int, float] = {}
         for run in runs:
             for rank, i in enumerate(run, 1):
                 score[i] = score.get(i, 0.0) + 1 / (RRF_K + rank)
-        best = sorted(score, key=lambda i: -score[i])[:k]
-        return [Hit(self.chunks[i].page, self.chunks[i].text, score[i]) for i in best]
+        return sorted(score.items(), key=lambda x: -x[1])
 
 
 def _unit(m: np.ndarray) -> np.ndarray:

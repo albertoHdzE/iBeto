@@ -12,6 +12,13 @@ def test_chunks_keep_their_page_and_lose_no_sentence():
     assert all(len(c.text) <= CHUNK_CHARS + 60 for c in chunks)
 
 
+def test_japanese_page_is_cut_at_its_full_stops():
+    s = [f"これは{i}番目の文で、記憶について何かを述べています。" for i in range(80)]
+    chunks = chunk_page(3, "".join(s))
+    assert len(chunks) > 1 and all(len(c.text) <= CHUNK_CHARS + 60 for c in chunks)
+    assert all(any(x in c.text for c in chunks) for x in s)
+
+
 def test_hyphen_at_line_end_is_joined():
     assert chunk_page(1, "problem-solv-\ning works.")[0].text == "problem-solving works."
 
