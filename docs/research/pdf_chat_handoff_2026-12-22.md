@@ -131,15 +131,22 @@ came mostly from the passages. Fine-tune only if a smaller model, with good pass
    the same cost. The reranker stays only if reading gets much faster or the search can start while the user is still speaking.
 
    Blind grading: `scripts/pdf_chat_grading.py` (sheet, part, score), page shared with the voice page (`scripts/blind_page.py`).
-   Second grader: the user marks `~/ibeto-data/pdfchat/out/grade_dev2/part.html` (30 answers), then
-   `score ~/ibeto-data/pdfchat/out/grade_dev2 ~/ibeto-data/pdfchat/out/grade_dev2_marks_claude.json THEIR_FILE`.
+   There is still NO independent second grader. The user confirmed 30 marks (`out/grade_dev2_marks_user_confirmed.json`), but 27
+   were pre-filled by Claude and only a049, a141 and a155 are the user's own: do not report them as human agreement. The user
+   marked a049 (en9) "wrong" where the blind marks above say "right".
+   RULE (user, 2026-12-22): "capacidad de trabajo" is WRONG for working memory capacity; right is "capacidad de memoria de
+   trabajo". Every en9 answer regraded by it, after the key was opened: `out/grade_dev2_marks_regraded.json` (the blind marks
+   stay in `grade_dev2_marks_claude.json`). Regraded: 2700 characters 30, 30, 30 of 32
+   (en7 en9); 1300 characters 29, 28, 27. en9 is now wrong in all six runs: a translation error by Qwen3-4B, not a search miss.
+   Earlier tables on this page counted that wording as right. The same rule applies in the final run.
 
-   More frozen questions: `scripts/pdf_chat_questions_frozen2.py`, sha256 6f0d30ae2f01693617dcdc1228fd125a4d6599e812be32839965124881c1b7a7.
+   More frozen questions: `scripts/pdf_chat_questions_frozen2.py`, sha256 d64fc6502a4504799d6fb84f1aabf4ac5e1415c78173233061e50b9b7e63d0da.
    72 questions, 20 unanswerable, 18 per document: FEMA guide (en, 36 p.), Manual Polyfarming (es, 199 p.), Atlas du plastique
    (fr, 60 p.), Insektenatlas (de, 52 p.); PDFs in `~/ibeto-data/pdfchat/frozen2`. `check` passes on both sets. Together 138
    questions, 96 answerable. Written from some pages only (es: 11 of 199), "not in the document" checked by word search, not by
-   reading everything. NOT yet reviewed by a fresh instance (the first set needed 17 repairs) and no native speaker has read it:
-   do both before the final run. No search or model has run on it. Final run: finalists only, three runs, blind, both graders.
+   reading everything. Reviewed 2026-12-22 by another Claude session with the user, who approved 11 fixes, all applied (r9 r17 p8 p9 p12 p16
+   k10 k16 i5 i13 i18: wording and references; quotes and pages unchanged; the sha256 above is the fixed file). STILL OPEN before
+   the final run: a review by a fresh instance and by native speakers (Japanese above all). No search or model has run on it. Final run: finalists only, three runs, blind, both graders.
 3. Smaller answer models (about 1.5-2B, e.g. Qwen3-1.7B) against Qwen3-4B on the same passages; keep 4B unless the
    smaller one matches it. Then once on the frozen questions.
 4. Hide the wait: fixed instructions kept in the prompt cache; a spoken lead-in; start searching while the user speaks.
