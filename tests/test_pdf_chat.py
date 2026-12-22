@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from ibeto.pdf.chat import CHUNK_CHARS, Chunk, Index, chunk_page, messages
+from ibeto.pdf.chat import CHUNK_CHARS, Chunk, Index, chunk_page, messages, spread
 
 
 def test_chunks_keep_their_page_and_lose_no_sentence():
@@ -40,3 +40,17 @@ def test_prompt_holds_the_passages_and_no_page_number():
     m = messages("What is confabulation?", ix.search("confabulation"), "Spanish")
     assert "Confabulation is false content." in m[0]["content"] and "Answer in Spanish" in m[0]["content"]
     assert "41" not in m[0]["content"] and "{" not in m[0]["content"]
+
+
+def test_neighbours_count_only_on_the_same_page():
+    chunks = [Chunk(1, "a"), Chunk(1, "b"), Chunk(2, "c")]
+    out = spread(np.eye(3), chunks, 0.5)
+    assert np.allclose(out[0], np.array([1, 0.5, 0]) / np.hypot(1, 0.5)) and np.allclose(out[2], [0, 0, 1])
+    assert np.allclose(spread(np.eye(3), chunks, 0), np.eye(3))
+
+
+def test_candidates_keep_places_for_the_opening():
+    chunks = [Chunk(1, str(i)) for i in range(10)]
+    ix = Index(chunks, lambda t, q: np.eye(10)[[9 if q else int(x) for x in t]], 0)
+    assert ix.candidates("x", 4, 2)[0] == 9 and ix.candidates("x", 4, 2)[-2:] == [0, 1]
+    assert len(set(ix.candidates("x", 4, 2))) == 4 and sorted(ix.candidates("x", 99, 3)) == list(range(10))

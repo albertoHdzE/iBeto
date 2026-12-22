@@ -18,6 +18,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 from bench_voice import TEXTS
+from blind_page import choices, html
 from scipy.signal import resample_poly
 
 NAMES = {"en": "English", "de": "German", "fr": "French", "es": "Spanish", "ja": "Japanese"}
@@ -83,24 +84,13 @@ def page(root: Path):
     (root / "blind_key.json").write_text(json.dumps(key, indent=1))
     body = "".join(
         f"<h2>{NAMES[x]}</h2><p class=t lang={x}>{TEXTS[x]}</p>" + "".join(
-            f"<div class=c><b>{n}</b><audio controls preload=none src={n}.wav></audio><span>"
-            + "".join(f"<label><input type=radio name={n} value={v}>{v}</label>" for v in range(1, 6))
-            + f"</span><input type=text data-n={n} aria-label='Note for {n}' placeholder='wrong word, accent…'></div>"
+            f"<div class=c><b>{n}</b><audio controls preload=none src={n}.wav></audio>"
+            + choices(n, range(1, 6), "wrong word, accent…") + "</div>"
             for n in names) for x, names in by_lang.items() if names)
-    (out / "index.html").write_text("""<!doctype html><html lang=en><meta charset=utf-8>
-<meta name=viewport content="width=device-width"><title>Which voice sounds most human?</title><style>
-body{font:16px/1.5 system-ui;max-width:860px;margin:2rem auto;padding:0 1rem;color-scheme:light dark}
-.t{opacity:.75}.c{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;padding:.5rem 0;border-top:1px solid #8884}
-label{padding:.4rem}input[type=text]{flex:1;min-width:10rem;font:inherit}button{font:inherit;padding:.6rem 1rem;margin:2rem 0}
-</style><h1>Which voice sounds most human?</h1><p>1 = robot, 5 = like a person talking to you. Every clip in a language
-says the same text. The engine names are hidden and the order is random. Marks stay in this browser until you save them.</p>
-""" + body + """<button id=s>Save my marks</button><script>
-const K='voice-marks',m=JSON.parse(localStorage[K]||'{}');
-for(const i of document.querySelectorAll('input')){const n=i.dataset.n||i.name,f=i.dataset.n?'note':'mark';
- if(f=='note')i.value=m[n]?.note||'';else i.checked=m[n]?.mark==i.value;
- i.oninput=()=>{(m[n]??={})[f]=f=='mark'?+i.value:i.value;localStorage[K]=JSON.stringify(m)}}
-s.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(m,null,1)]));
- a.download='voice_marks.json';a.click()}</script></html>""")
+    (out / "index.html").write_text(html(
+        "Which voice sounds most human?",
+        "1 = robot, 5 = like a person talking to you. Every clip in a language says the same text. The engine names are "
+        "hidden and the order is random. Marks stay in this browser until you save them.", body, "voice_marks"))
     print(len(items), "clips:", out / "index.html")
 
 

@@ -3,6 +3,7 @@
     uv run python scripts/bench_pdf_chat.py retrieve --embed GGUF --out F
     uv run python scripts/bench_pdf_chat.py answer --model GGUF --embed GGUF --out F
     uv run python scripts/bench_pdf_chat.py passages --embed GGUF [--rerank GGUF]
+    uv run python scripts/bench_pdf_chat.py pools --embed GGUF --rerank GGUF --size 450 --overlap 0 --pool 20 40 --opening 0 10
     uv run python scripts/bench_pdf_chat.py check          (the frozen questions against their PDFs; runs no model)
 
 Statistics: ibeto.eval.metrics. The judge step is not written yet: it must reuse bench_correctness.judge_one with
@@ -20,18 +21,28 @@ from contextlib import contextmanager, nullcontext
 from pathlib import Path
 
 import numpy as np
+import pdf_chat_questions_frozen as frozen1
+import pdf_chat_questions_frozen2 as frozen2
 from pdf_chat_questions import NEEDS, Q
-from pdf_chat_questions_frozen import DOCS, QF
 
 from ibeto.eval.metrics import hit_rate_at_k, reciprocal_rank
 from ibeto.packs.lesson_path import pdf_page, quote_on, sha256, squashed
-from ibeto.pdf.chat import CHUNK_CHARS, OVERLAP_CHARS, Hit, Index, messages, read_pdf
+from ibeto.pdf.chat import (
+    CHUNK_CHARS,
+    NEIGHBOUR_WEIGHT,
+    OVERLAP_CHARS,
+    Hit,
+    Index,
+    messages,
+    read_pdf,
+)
 
 DATA = Path.home() / "ibeto-data/pdfchat"
 PAGES = {"en": 24, "es": 9, "nist": 64}
 NATIVE = {"en": "English", "es": "Spanish", "nist": "English"}
 SERVER = DATA / "llama.cpp/build/bin/llama-server"  # 1e7cca6; older builds do not know gemma-embedding2
 K = 5
+FROZEN = {"frozen": (frozen1, (66, 22)), "frozen2": (frozen2, (72, 20))}  # folder: (questions, (how many, not answered))
 # Query/document prefixes from each model's card.
 PREFIX = {"embeddinggemma": ("task: search result | query: ", "title: none | text: "),
           "Qwen3-Embedding": ("Instruct: Given a question, retrieve passages that answer it\nQuery: ", "")}
@@ -76,8 +87,8 @@ def embedder(base: str, model: str):
     return embed
 
 
-def indexes(embed, size=CHUNK_CHARS, overlap=OVERLAP_CHARS):
-    return {d: Index(read_pdf(DATA / f"pdfs/{d}.pdf", n, size, overlap), embed) for d, n in PAGES.items()}
+def indexes(embed, size=CHUNK_CHARS, overlap=OVERLAP_CHARS, neighbours=NEIGHBOUR_WEIGHT):
+    return {d: Index(read_pdf(DATA / f"pdfs/{d}.pdf", n, size, overlap), embed, neighbours) for d, n in PAGES.items()}
 
 
 def emb_args(model):
@@ -112,36 +123,43 @@ def answer_found(needs, passages: list[str]) -> bool:
 
 def check(a):
     bad = []
-    pages = {}
-    for d, (n, _, sha) in DOCS.items():
-        pdf = DATA / f"frozen/{d}.pdf"
-        if sha256(pdf) != sha:
-            bad.append(f"{d}: not the frozen file")
-        pages[d] = [pdf_page(pdf, p, raw=False) for p in range(1, n + 1)]
-    quotes = [(i, d, p, q) for i, d, _, _, needs, _ in QF for need in needs for p, q in need]
-    dev_quotes = [(i, d, p, q) for i, d, *_ in Q for need in NEEDS.get(i, ()) for p, q in need]
-    bad += [f"{i}: quote too short or no such page: {p} {q}" for i, d, p, q in quotes + dev_quotes
-            if len(squashed(q)[0]) < 8 or not 1 <= p <= (DOCS[d][0] if d in DOCS else PAGES[d])]
-    bad += [f"{i}: not on page {p}: {q}" for i, d, p, q in quotes if not quote_on(q, squashed(pages[d][p - 1]))]
-    bad += [f"{i}: whole document fails" for i, d, _, _, needs, _ in QF if needs and not answer_found(needs, pages[d])]
+    seen = [(x[0], x[3]) for x in Q]
     dev = {d: [pdf_page(DATA / f"pdfs/{d}.pdf", p, raw=False) for p in range(1, n + 1)] for d, n in PAGES.items()}
-    bad += [f"{i}: not on page {p}: {q}" for i, d, p, q in dev_quotes if not quote_on(q, squashed(dev[d][p - 1]))]
+    needs = [(i, d, p, q) for i, d, *_ in Q for need in NEEDS.get(i, ()) for p, q in need]
+    bad += misquoted(needs, dev)
     if set(NEEDS) != {x[0] for x in Q if x[4]}:
         bad.append("NEEDS and the answered development questions differ")
-    bad += [f"{x[0]}: needs and reference disagree on whether the document answers" for x in QF
-            if bool(x[4]) == x[5].startswith(("Not ", "None"))]
-    asked = [re.sub(r"\W", "", x[3]).lower() for x in Q + QF]
-    if len({x[0] for x in Q + QF}) != len(Q + QF) or len(set(asked)) != len(asked):
+    for folder, (part, counts) in FROZEN.items():
+        pages = {}
+        for d, (n, _, sha) in part.DOCS.items():
+            pdf = DATA / folder / f"{d}.pdf"
+            if sha256(pdf) != sha:
+                bad.append(f"{folder}/{d}: not the frozen file")
+            pages[d] = [pdf_page(pdf, p, raw=False) for p in range(1, n + 1)]
+        quotes = [(i, d, p, q) for i, d, _, _, needs, _ in part.QF for need in needs for p, q in need]
+        bad += misquoted(quotes, pages)
+        bad += [f"{i}: whole document fails" for i, d, _, _, needs, _ in part.QF if needs and not answer_found(needs, pages[d])]
+        bad += [f"{x[0]}: needs and reference disagree on whether the document answers" for x in part.QF
+                if bool(x[4]) == x[5].startswith(("Not ", "None", "No amount"))]
+        if (len(part.QF), sum(not x[4] for x in part.QF)) != counts:
+            bad.append(f"{folder}: not {counts[0]} questions with {counts[1]} unanswerable")
+        for d in part.DOCS:
+            rows = [x for x in part.QF if x[1] == d]
+            print(f"{folder}/{d:6} {len(rows)} questions, {sum(not x[4] for x in rows)} not in the document, "
+                  f"{sum(len(x[4]) > 1 for x in rows)} with several facts, languages {sorted({x[2] for x in rows})}")
+        seen += [(x[0], x[3]) for x in part.QF]
+        print(f"{folder}: {len(quotes)} quotes")
+    asked = [re.sub(r"\W", "", q).lower() for _, q in seen]
+    if len({i for i, _ in seen}) != len(seen) or len(set(asked)) != len(asked):
         bad.append("a repeated id or question")
-    if (len(QF), sum(not x[4] for x in QF)) != (66, 22):
-        bad.append("not 66 questions with 22 unanswerable")
-    for d in DOCS:
-        rows = [x for x in QF if x[1] == d]
-        print(f"{d:6} {len(rows)} questions, {sum(not x[4] for x in rows)} not in the document, "
-              f"{sum(len(x[4]) > 1 for x in rows)} with several facts, languages {sorted({x[2] for x in rows})}")
-    print(f"{len(quotes)} quotes, {len(bad)} problems")
+    print(len(bad), "problems")
     if bad:
         raise SystemExit("\n".join(bad))
+
+
+def misquoted(quotes, pages) -> list[str]:
+    return [f"{i}: not on page {p}, or too short: {q}" for i, d, p, q in quotes
+            if len(squashed(q)[0]) < 8 or not 1 <= p <= len(pages[d]) or not quote_on(q, squashed(pages[d][p - 1]))]
 
 
 def gather(chunks, ranked: list[int], budget: int, around: int = 0) -> list[Hit]:
@@ -199,30 +217,50 @@ def passages(a):
                     print(f"{size:4}+{overlap:<3} {mode:8} neighbours {around} | " + " | ".join(line), flush=True)
 
 
+def pools(a):
+    """Development set, with the reranker: is the whole answer in the text given to the model, by number of candidates and
+    places kept for the opening. One chunk size and neighbour weight per call, so that calls can go side by side."""
+    rows = [x for x in Q if x[4]]
+    with server(a.embed, *emb_args(a.embed)) as base, reranker(a.rerank) as rb:
+        ix = indexes(embedder(base, a.embed), a.size, a.overlap, a.neighbours)
+        for pool in a.pool:
+            for opening in a.opening:
+                ranked = {x[0]: rerank(rb, x[3], ix[x[1]].chunks, ix[x[1]].candidates(x[3], pool, opening)) for x in rows}
+                line = []
+                for budget in (900, 1300, 1600, 2000, 2700):
+                    miss = [i for i, d, *_ in rows
+                            if not answer_found(NEEDS[i], [h.text for h in gather(ix[d].chunks, ranked[i], budget)])]
+                    line.append(f"{budget}: {len(rows) - len(miss)} {' '.join(miss)}")
+                print(f"{a.size} neighbours {a.neighbours} pool {pool} opening {opening:2} | " + " | ".join(line), flush=True)
+
+
 def answer(a):
     with server(a.embed, *emb_args(a.embed)) as eb, reranker(a.rerank) as rb, \
             server(a.model, "-c", "16384", "-np", "4", "--jinja", "--reasoning-budget", "0") as lb:
-        ix = indexes(embedder(eb, a.embed), a.size, a.overlap)
+        ix = indexes(embedder(eb, a.embed), a.size, a.overlap, a.neighbours)
 
         def find(d, q):
             if not a.budget:
-                return ix[d].search(q, a.k, a.search)
-            ranked = ix[d].ranking(q, 40, a.search)
-            return gather(ix[d].chunks, rerank(rb, q, ix[d].chunks, ranked) if rb else ranked, a.budget)
+                return ix[d].search(q, a.k, a.search), []
+            pool = ix[d].candidates(q, a.pool, a.opening) if rb else ix[d].ranking(q, 40, a.search)
+            ranked = rerank(rb, q, ix[d].chunks, pool) if rb else pool
+            return gather(ix[d].chunks, ranked, a.budget), [ix[d].chunks[i].text for i in pool]
         found = [find(item[1], item[3]) for item in Q]  # here: SQLite stays in its own thread
 
-        def one(item, hits):
+        def one(item, hits_pool):
+            hits, pool = hits_pool
             i, d, lang, q, gold, ref = item
-            r = post(f"{lb}/v1/chat/completions", {"messages": messages(q, hits, lang), "temperature": 0.3, "seed": 1,
+            r = post(f"{lb}/v1/chat/completions", {"messages": messages(q, hits, lang), "temperature": 0.3, "seed": a.seed,
                      "max_tokens": 300, "chat_template_kwargs": {"enable_thinking": False}})
             return {"id": i, "doc": d, "language": lang, "question": q, "gold": gold, "ref": ref,
-                    "pages": [h.page for h in hits], "passages": [h.text for h in hits],
+                    "pages": [h.page for h in hits], "passages": [h.text for h in hits], "candidates": pool,
                     "answer": (r["choices"][0]["message"].get("content") or "").strip(),
                     "prompt_tokens": r["usage"]["prompt_tokens"], "tokens": r["usage"]["completion_tokens"]}
         with ThreadPoolExecutor(4) as ex:
             rows = list(ex.map(one, Q, found))
     Path(a.out).write_text(json.dumps({"model": Path(a.model).name, "embed": Path(a.embed).name, "k": a.k, "search": a.search,
                                        "size": a.size, "overlap": a.overlap, "budget": a.budget, "rerank": a.rerank and Path(a.rerank).name,
+                                       "neighbours": a.neighbours, "pool": a.pool, "opening": a.opening, "seed": a.seed,
                                        "rows": rows}, indent=1, ensure_ascii=False))
     print(Path(a.model).name, len(rows), "answers; empty:", sum(not r["answer"] for r in rows),
           "| median prompt tokens", int(np.median([r["prompt_tokens"] for r in rows])))
@@ -232,19 +270,25 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check")
-    for name in ("retrieve", "answer", "passages"):
+    for name in ("retrieve", "answer", "passages", "pools"):
         s = sub.add_parser(name)
         s.add_argument("--embed", required=True)
         if name != "retrieve":
             s.add_argument("--rerank", help="a reranker GGUF, applied to the first 40 chunks (answer: only with --budget)")
-        if name != "passages":
+        if name in ("answer", "pools"):
+            s.add_argument("--size", type=int, default=CHUNK_CHARS)
+            s.add_argument("--overlap", type=int, default=OVERLAP_CHARS)
+            s.add_argument("--neighbours", type=float, default=NEIGHBOUR_WEIGHT)
+            many = {"nargs": "+"} if name == "pools" else {}
+            s.add_argument("--pool", type=int, default=[40] if many else 40, help="chunks the reranker reads", **many)
+            s.add_argument("--opening", type=int, default=[0] if many else 0, help="of these, from the start", **many)
+        if name in ("retrieve", "answer"):
             s.add_argument("--out", required=True)
         if name == "answer":
             s.add_argument("--model", required=True)
             s.add_argument("--k", type=int, default=K)
             s.add_argument("--budget", type=int, default=0, help="characters of text instead of --k chunks")
-            s.add_argument("--size", type=int, default=CHUNK_CHARS)
-            s.add_argument("--overlap", type=int, default=OVERLAP_CHARS)
+            s.add_argument("--seed", type=int, default=1)
             s.add_argument("--search", choices=("words", "meaning", "hybrid"), default="hybrid")
     args = ap.parse_args()
-    {"retrieve": retrieve, "answer": answer, "check": check, "passages": passages}[args.cmd](args)
+    {"retrieve": retrieve, "answer": answer, "check": check, "passages": passages, "pools": pools}[args.cmd](args)

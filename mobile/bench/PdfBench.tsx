@@ -5,14 +5,26 @@ import React, {useEffect, useState} from 'react';
 import {AppState, ScrollView, Text} from 'react-native';
 import * as FS from '@dr.pogodin/react-native-fs';
 import {Ask} from './Ask';
-import {addNativeLogListener, initLlama, toggleNativeLog} from 'llama.rn';
+import {addNativeLogListener, initLlama, toggleNativeLog, type LlamaContext} from 'llama.rn';
 
-type Item = {id: string; question: string; messages: {role: string; content: string}[]};
-type Input = {runId: string; llm: string; embed: string; queryPrefix: string; chunks: string[]; items: Item[]};
+type Item = {id: string; question: string; messages: {role: string; content: string}[]; candidates?: string[]};
+type Input = {runId: string; llm: string; embed: string; queryPrefix: string; chunks: string[]; items: Item[]; rerank?: string; pools?: number[]};
 const DOC = FS.DocumentDirectoryPath;
 // Weights mapped from the file, not copied: copied ones count against the app's memory limit and got it killed.
 const MAPPED = {use_mmap: true, use_mlock: false};
 const now = () => performance.now();
+const SLOTS = 8;
+
+/** Candidate numbers, best first. Through the parallel queue: llama.rn 0.13.0-rc.12's own rerank() samples a token from a
+ *  model that has none and aborts the app. The queue reads one text per request at a time, so the texts are dealt out. */
+async function rerank(rr: LlamaContext, question: string, texts: string[]): Promise<number[]> {
+  const jobs = Array.from({length: Math.min(SLOTS, texts.length)}, async (_, s) => {
+    const mine = texts.map((_t, i) => i).filter(i => i % SLOTS === s);
+    const {promise} = await rr.parallel.rerank(question, mine.map(i => texts[i]));
+    return (await promise).map(x => ({i: mine[x.index], score: x.score}));
+  });
+  return (await Promise.all(jobs)).flat().sort((a, b) => b.score - a.score).map(x => x.i);
+}
 
 async function run(input: Input, say: (s: string) => void) {
   const out: Record<string, unknown> & {items: unknown[]} = {runId: input.runId, step: 'start', items: []};
@@ -45,11 +57,31 @@ async function run(input: Input, say: (s: string) => void) {
     t = now();
     const llm = await initLlama({model: `${DOC}/${input.llm}`, n_ctx: 4096, n_gpu_layers: 99, ...MAPPED});
     out.llmLoadMs = now() - t;
-    await save('both loaded');
+    let rr: LlamaContext | undefined;
+    if (input.rerank) { // a third model, that puts the item's candidates in order before the answer
+      await save('loading reranker');
+      t = now();
+      rr = await initLlama({model: `${DOC}/${input.rerank}`, embedding: true, pooling_type: 'rank', n_ctx: 4096, n_batch: 4096, n_ubatch: 4096, n_parallel: SLOTS, n_gpu_layers: 99, ...MAPPED});
+      await rr.parallel.enable({n_parallel: SLOTS, n_batch: 4096});
+      out.rerankLoadMs = now() - t;
+      const timed: unknown[] = [];
+      out.pools = timed;
+      for (const item of input.items.slice(0, 3)) {
+        for (const pool of input.pools ?? []) {
+          t = now();
+          const ranked = await rerank(rr, item.question, item.candidates!.slice(0, pool));
+          timed.push({id: item.id, pool, ms: now() - t, best: ranked.slice(0, 3)});
+          await save(`reranked ${timed.length}`);
+        }
+      }
+    }
+    await save('all loaded');
     for (const [n, item] of input.items.entries()) {
       const start = now();
       const vector = (await emb.embedding(input.queryPrefix + item.question)).embedding;
       const queryMs = now() - start;
+      const ranked = rr && (await rerank(rr, item.question, item.candidates!));
+      const rerankMs = now() - start - queryMs;
       let text = '';
       let firstToken = 0;
       let firstSentence = 0;
@@ -64,7 +96,7 @@ async function run(input: Input, say: (s: string) => void) {
         },
       );
       out.items.push({
-        id: item.id, atMs: start, queryMs, dims: vector.length, firstTokenMs: firstToken,
+        id: item.id, atMs: start, queryMs, rerankMs, ranked, dims: vector.length, firstTokenMs: firstToken,
         firstSentenceMs: firstSentence, totalMs: now() - start, timings: r.timings, answer: r.text,
       });
       await save(`answer ${n + 1}/${input.items.length}`);

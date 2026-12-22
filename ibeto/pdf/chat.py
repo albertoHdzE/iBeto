@@ -16,6 +16,7 @@ from ibeto.prompts import load_prompt
 
 CHUNK_CHARS = 900
 OVERLAP_CHARS = 150
+NEIGHBOUR_WEIGHT = 0.5  # share of the chunks before and after, on the same page, in a chunk's vector (see `spread`)
 RRF_K = 60  # reciprocal rank fusion constant (Cormack et al. 2009 use 60)
 
 Embed = Callable[[list[str], bool], np.ndarray]  # (texts, is_query) -> one row per text
@@ -56,14 +57,14 @@ def read_pdf(pdf: Path, pages: int, size: int = CHUNK_CHARS, overlap: int = OVER
 
 
 class Index:
-    def __init__(self, chunks: list[Chunk], embed: Embed | None = None):
+    def __init__(self, chunks: list[Chunk], embed: Embed | None = None, neighbours: float = NEIGHBOUR_WEIGHT):
         if not chunks:
             raise ValueError("no text in this PDF (a scan needs OCR first)")
         self.chunks, self.embed = chunks, embed
         self.db = sqlite3.connect(":memory:")
         self.db.execute("CREATE VIRTUAL TABLE c USING fts5(text, tokenize='unicode61 remove_diacritics 2')")
         self.db.executemany("INSERT INTO c(rowid, text) VALUES (?, ?)", [(i, c.text) for i, c in enumerate(chunks)])
-        self.vectors = _unit(embed([c.text for c in chunks], False)) if embed else None
+        self.vectors = spread(_unit(embed([c.text for c in chunks], False)), chunks, neighbours) if embed else None
 
     def words(self, query: str, k: int) -> list[int]:
         terms = [w for w in re.findall(r"\w+", query) if len(w) > 2]
@@ -76,6 +77,13 @@ class Index:
         if self.vectors is None:
             return []
         return np.argsort(-(self.vectors @ _unit(self.embed([query], True))[0]))[:k].tolist()
+
+    def candidates(self, query: str, pool: int, opening: int = 0) -> list[int]:
+        """For a reranker: the best chunks by meaning, `opening` of the places kept for the start of the document, where
+        it says what it is, who wrote it and when ("when did this framework come out?" names nothing to search for)."""
+        first = list(range(min(opening, len(self.chunks))))
+        rest = [i for i in self.meaning(query, pool) if i not in first]
+        return [*rest[:pool - len(first)], *first]
 
     def ranking(self, query: str, pool: int = 20, mode: str = "hybrid") -> list[int]:
         """Chunk numbers, best first (reciprocal rank fusion)."""
@@ -92,6 +100,17 @@ class Index:
             for rank, i in enumerate(run, 1):
                 score[i] = score.get(i, 0.0) + 1 / (RRF_K + rank)
         return sorted(score.items(), key=lambda x: -x[1])
+
+
+def spread(vectors: np.ndarray, chunks: list[Chunk], weight: float) -> np.ndarray:
+    """Each vector with `weight` of its neighbours' on the same page: a sentence that says "it" or "the framework" is then
+    also found by what stands around it, without embedding anything twice."""
+    out = vectors.copy()
+    for i in range(1, len(chunks)):
+        if chunks[i].page == chunks[i - 1].page:
+            out[i] += weight * vectors[i - 1]
+            out[i - 1] += weight * vectors[i]
+    return _unit(out)
 
 
 def _unit(m: np.ndarray) -> np.ndarray:

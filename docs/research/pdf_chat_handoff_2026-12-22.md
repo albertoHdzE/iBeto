@@ -103,10 +103,43 @@ came mostly from the passages. Fine-tune only if a smaller model, with good pass
    | 450, by meaning, first 40 reranked by bge-reranker-v2-m3 Q8, 1300 characters | 29 | 29 (not ni7 ni8 ni11) | 13 | 488 |
    In the last row ni11 gives the year without the month, and en9 says "capacidad de trabajo" for working memory (counted right).
    Neighbours mostly lower the count at the same budget. Qwen3-Reranker 0.6B is weaker below 1600 characters.
-   What is left is the first search: the sentence for ni7 and ni11 (NIST p. 5) ranks 210 and 43 by meaning, outside the 40.
-   Next: a larger or mixed pool, heading or title in the embedded text. Then the reranker's time and memory ON THE PHONE:
-   it reads about 40 chunks per question (0.3-0.7 s on the Mac, two runs side by side; 636 MB), which may cost more than it saves.
-   Japanese pages were never cut at 。 (no space follows it); fixed in `chunk_page`, with a test.
+   (These two rows and the ones above were graded with the settings visible. Japanese pages were never cut at 。; fixed.)
+
+   DONE 2026-12-22 (second session), development set: the missed NIST sentences are now among the 40 candidates, and answered.
+   - `chat.spread`: half of each neighbour's vector on the same page is added to a chunk's own (no extra model work). ni7 went
+     from rank 210 to 26, ni11 from 43 to under 20; en9 fell from 22 to 43, so 10 of the 40 places are kept for the document's
+     first chunks (`Index.candidates`). Both were chosen on these same 32 questions, on 3-4 of them in effect.
+   - Titles in the embedded text looked perfect (32 of 32 within 40) with titles typed by hand, but gave 30 with the PDFs' own
+     metadata titles and 29-30 with the first page's text: not used. Mixing the search order into the reranker's never helped.
+   - Whole answer in the text (of 32), 40 candidates / 10 opening: 30 at 1300 characters (not ni8 ni11), 32 at 2700.
+     The opening places add one question (en9). With 20 candidates 28-30, with 10-15 candidates 25-28.
+   - Qwen3-4B, three runs each (seeds 1-3), graded BLIND by Claude (15 of 15 planted answers marked as they should be, but the
+     planted ones are easy to recognise: verbatim references or refusals in English):
+     | characters | median prompt tokens | right of 32, per run | declined of 13 | not right |
+     |---|---|---|---|---|
+     | 1300 | 483 | 30, 28, 28 | 13, 13, 13 | ni8 ni11 always; es9 twice; en9 ni5 once each ("unsure") |
+     | 2700 | 800 | 31, 31, 31 | 13, 13, 13 | en7 always (says 10 s, the time to type, for 30 s) |
+     The three runs share most answers word for word, so they are not three independent samples.
+   - ON THE IPHONE (one run, 15 questions, three models loaded with mmap, 1300 characters): the reranker loads in 1.1 s and takes
+     0.7 / 1.3 / 2.5 s for 10 / 20 / 40 candidates at the start (3 questions), 3.5 s for 40 over the run (2.8-4.6).
+     First sentence complete after 8.4 s (6.4-10.4), against 8.2 s for 5 passages without a reranker: NO time gained.
+     2700 characters was not timed; at the 115 tokens/s measured, its longer prompt adds about 3 s.
+   - llama.rn 0.13.0-rc.12: `context.rerank()` aborts the app (samples a token from a model that has none); the parallel queue
+     works (`rerank` in PdfBench.tsx). Not reported upstream.
+   NEXT, before anything else on speed: why the phone reads only about 115 tokens/s and writes 6-10 (all three phone runs, also
+   without the reranker). Candidates: heat, mapped weights being paged, batch settings. Then step 3 (smaller model), which attacks
+   the same cost. The reranker stays only if reading gets much faster or the search can start while the user is still speaking.
+
+   Blind grading: `scripts/pdf_chat_grading.py` (sheet, part, score), page shared with the voice page (`scripts/blind_page.py`).
+   Second grader: the user marks `~/ibeto-data/pdfchat/out/grade_dev2/part.html` (30 answers), then
+   `score ~/ibeto-data/pdfchat/out/grade_dev2 ~/ibeto-data/pdfchat/out/grade_dev2_marks_claude.json THEIR_FILE`.
+
+   More frozen questions: `scripts/pdf_chat_questions_frozen2.py`, sha256 6f0d30ae2f01693617dcdc1228fd125a4d6599e812be32839965124881c1b7a7.
+   72 questions, 20 unanswerable, 18 per document: FEMA guide (en, 36 p.), Manual Polyfarming (es, 199 p.), Atlas du plastique
+   (fr, 60 p.), Insektenatlas (de, 52 p.); PDFs in `~/ibeto-data/pdfchat/frozen2`. `check` passes on both sets. Together 138
+   questions, 96 answerable. Written from some pages only (es: 11 of 199), "not in the document" checked by word search, not by
+   reading everything. NOT yet reviewed by a fresh instance (the first set needed 17 repairs) and no native speaker has read it:
+   do both before the final run. No search or model has run on it. Final run: finalists only, three runs, blind, both graders.
 3. Smaller answer models (about 1.5-2B, e.g. Qwen3-1.7B) against Qwen3-4B on the same passages; keep 4B unless the
    smaller one matches it. Then once on the frozen questions.
 4. Hide the wait: fixed instructions kept in the prompt cache; a spoken lead-in; start searching while the user speaks.
