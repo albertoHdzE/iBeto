@@ -18,7 +18,8 @@ import numpy as np
 
 from ibeto.packs.lesson_path import pdf_page_png, pdf_page_sizes
 from ibeto.pdf.session import PdfSession
-from ibeto.pdf.voice import is_echo, is_stop, speak_along
+from ibeto.pdf.talk import is_stop, is_unfinished
+from ibeto.pdf.voice import is_echo, speak_along
 
 PAGE = Path(__file__).with_name("page.html")
 MAX_BODY = 20_000  # bytes of one question
@@ -36,11 +37,21 @@ class Conversation:
 
     def __init__(self, session: PdfSession):
         self.session, self.turns, self.lock = session, [], threading.Lock()
+        self.before: list[dict] = []  # the messages before the last turn
+        self.dropped = None  # a question that was only the beginning of what is being asked now
         self.answer = ""  # the last one, also while it is being written
 
-    def ask(self, question: str) -> Iterator[dict]:
-        """{"text": ...} as it is written, then {"pages": [...]}, or {"error": ...} and the turn is forgotten."""
+    def ask(self, question: str, instead: str | None = None) -> Iterator[dict]:
+        """{"text": ...} as it is written, then {"pages": [...]}, or {"error": ...} and the turn is forgotten.
+        `instead` of an earlier question: the speaker went on before its answer was heard, so it is forgotten too."""
+        if instead:
+            self.dropped = instead  # ends its answer if it is still being written
         with self.lock:
+            if instead:
+                self.dropped = None
+                if self.turns and self.turns[-1]["question"] == instead:
+                    self.turns.pop()
+                    self.session.messages = self.before
             before, text = list(self.session.messages), ""
             self.answer = ""
             try:
@@ -48,11 +59,16 @@ class Conversation:
                     text += delta
                     self.answer = text
                     yield {"text": delta}
+                    if self.dropped == question:
+                        self.session.messages = before
+                        yield {"dropped": True}
+                        return
             except Exception as exc:  # whatever a model server does, the page must say so and stay usable
                 self.session.messages = before
                 print(f"PDF chat: {exc!r}", file=sys.stderr)
                 yield {"error": "The answer could not be written. Please ask again."}
                 return
+            self.before = before
             self.turns.append({"question": question, "answer": text, "pages": self.session.pages})
             yield {"pages": self.session.pages}
 
@@ -144,18 +160,19 @@ def serve(session: PdfSession, pdf: Path, ears=None, voice=None, turns=None) -> 
                 text = ears.transcribe(np.frombuffer(body, dtype="<i2").astype(np.float32) / 32768, only_speech=True) if body else ""
             stop = over and is_stop(text)
             echo = over and not stop and is_echo(text, talk.answer)
-            self.reply(json.dumps({"text": "" if stop or echo else text, "stop": stop, "echo": echo}).encode(), "application/json")
+            self.reply(json.dumps({"text": "" if stop or echo else text, "stop": stop, "echo": echo, "unfinished": is_unfinished(text)}).encode(), "application/json")
 
         def ask(self, body: bytes):
             try:
                 asked = json.loads(body)
                 question, aloud = asked["question"].strip(), voice and asked.get("aloud") is True
+                instead = asked.get("instead") if isinstance(asked.get("instead"), str) else None
             except (ValueError, KeyError, TypeError, AttributeError):
                 question = ""
             if not question:
                 return self.refuse(400)
             self.start("application/x-ndjson")
-            parts, gone = talk.ask(question), threading.Event()
+            parts, gone = talk.ask(question, instead), threading.Event()
             if aloud:
                 parts = speak_along(parts, voice, lambda: session.language, gone)
             for part in parts:  # to the end even if the page is gone, so that the conversation stays whole

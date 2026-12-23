@@ -9,6 +9,7 @@ from ibeto.core.session import ConversationSession
 from ibeto.llm.lmstudio import LMStudioBackend
 from ibeto.pdf.chat import Hit, Index, gather, messages, read_pdf
 from ibeto.pdf.models import KEY, embedder, embedding_server, rerank, rerank_server, server
+from ibeto.pdf.talk import is_courtesy
 from ibeto.prompts import load_prompt
 
 # The setting measured on the development questions (docs/research/pdf_chat_handoff_2026-12-22.md).
@@ -55,9 +56,10 @@ class PdfSession(ConversationSession):
     def __init__(self, backend, search: Callable[..., list[Hit]], rewriter=None):
         super().__init__(backend, "")
         self.search, self.rewriter, self.hits, self.language = search, rewriter or backend, [], "en"
+        self.courtesy = False  # the last thing said was only "thank you" or the like
 
     def stream(self, user_text: str, image: str | None = None) -> Iterator[str]:
-        self.language = language_of(user_text, self.language)
+        self.language, self.courtesy = language_of(user_text, self.language), is_courtesy(user_text)
         language, texts = LANGUAGES[self.language], [user_text]
         if len(self.messages) > 2:
             before, reply = (m["content"] for m in self.messages[-2:])
@@ -68,8 +70,9 @@ class PdfSession(ConversationSession):
 
     @property
     def pages(self) -> list[int]:
-        """Pages of the text the last answer was made from: from the index, never from the model."""
-        return sorted({h.page for h in self.hits})
+        """Pages of the text the last answer was made from: from the index, never from the model.
+        None (an empty list) for a courtesy: the passages found for it say nothing."""
+        return [] if self.courtesy else sorted({h.page for h in self.hits})
 
 
 @contextmanager

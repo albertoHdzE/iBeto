@@ -62,11 +62,14 @@ def clip(path: Path) -> tuple[str, float, float]:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--echo", type=float, default=0)
+    ap.add_argument("--parts", nargs="+", choices=("interrupt", "continue", "own"), default=["interrupt", "continue", "own"])
     ap.add_argument("--rounds", type=int, default=1, help="of four answers heard to the end, for the test with its own voice")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     tmp = Path(tempfile.mkdtemp())
-    subprocess.run(["say", "-v", "Samantha", "-o", tmp / "stop.wav", "--data-format=LEI16@48000", "Stop."], check=True)
+    said = {"stop": "Stop.", "a1": "What does the report", "a2": "call hallucinations?", "b1": "So, can you tell me please what is", "b2": "a prompt injection?"}
+    for name, text in said.items():
+        subprocess.run(["say", "-v", "Samantha", "-o", tmp / f"{name}.wav", "--data-format=LEI16@48000", text], check=True)
     out = {"echo": a.echo, "answers": [], "interruptions": []}
     with running(DATA / "pdfs/nist.pdf", "--voice") as (_, url), sync_playwright() as p:
         browser = p.chromium.launch(timeout=20_000, args=["--autoplay-policy=no-user-gesture-required"])
@@ -101,7 +104,7 @@ def main():
                                    "first_words_heard": first_words(asked) == first_words(said[-1]["question"])})
             print(f"{i}: {ms:.0f} ms from the last word to the first sound{', interrupting' if over else ''}; heard {said[-1]['question']}", flush=True)
 
-        if a.echo <= 0.2:  # louder than that a person cannot be told from the echo, and only Stop interrupts
+        if "interrupt" in a.parts and a.echo <= 0.2:  # louder than that a person cannot be told from the echo, and only Stop interrupts
             question("ni1", False)
             for i in ("ni4", "ni7", "ni10", "ni1", "ni4"):  # each while the answer before is being spoken
                 page.wait_for_function(playing, timeout=10_000)
@@ -114,10 +117,27 @@ def main():
             page.wait_for_timeout(1500)
             out["stopped_after_ms"] = page.evaluate("performance.now()") - start - 1500
             assert len(turns()) == n and page.evaluate("held === null")
+        # a pause inside a question, up to the moment at which the answer is heard: one question
+        out["continued"] = []
+        for one, two, pause in (("a1", "a2", 700), ("a1", "a2", 800), ("a1", "a2", 900), ("a1", "a2", 1100), ("a1", "a2", 1500), ("b1", "b2", 1000), ("b1", "b2", 1900)) * ("continue" in a.parts):
+            page.wait_for_function("() => turn === null && !held", timeout=90_000)
+            n, before = len(turns()), last("heard")
+            (sound, _, end), (rest, first, _) = clip(tmp / f"{one}.wav"), clip(tmp / f"{two}.wav")
+            page.evaluate("say", sound)
+            page.wait_for_timeout(end + pause - first)
+            page.evaluate("say", rest)
+            page.wait_for_function("t => (performance.getEntriesByName('heard').at(-1)?.startTime ?? 0) > t", arg=before, timeout=30_000)
+            page.wait_for_function("() => turn === null || turn.done", timeout=60_000)
+            new = [t["question"] for t in turns()[n:]]
+            out["continued"].append({"pause_ms": pause, "questions": new})
+            print("pause", pause, "ms:", new, flush=True)
+            assert first_words(new[0]) == first_words(said[one]) and set(said[two].lower().split()) <= set(new[0].lower().split()), new  # no word lost
+            assert len(new) == 1 and page.locator(".question").count() == n + 1 == page.evaluate("known"), new
+            page.evaluate("hush()")
         # its own voice, heard to the end: no question may come of it
         out["own_voice"] = {"answers": 0, "seconds": 0, "questions_made_up": 0, "pauses": 0, "without_listening": 0}
         out["made_up"] = []
-        for i in ("ni1", "ni4", "ni7", "ni10") * a.rounds:
+        for i in ("ni1", "ni4", "ni7", "ni10") * a.rounds * ("own" in a.parts):
             question(i, False)
             n, began = len(turns()), page.evaluate("() => { window.deaf = false; return performance.now(); }")
             page.wait_for_function("() => { window.deaf = turn ? turn.deaf : window.deaf; return turn === null && !held; }", timeout=180_000)
@@ -133,7 +153,7 @@ def main():
         browser.close()
     a.out.write_text(json.dumps(out, indent=1, ensure_ascii=False))
     ms = [x["ms"] for x in out["interruptions"]]
-    print("first word to silence:", [round(x) for x in ms], "| last word to first sound, median", round(statistics.median(x["ms"] for x in out["answers"])),
+    print("first word to silence:", [round(x) for x in ms], "| last word to first sound, median", round(statistics.median([x["ms"] for x in out["answers"]] or [0])),
           "| stop after", round(out.get("stopped_after_ms", 0)), "| own voice", out["own_voice"], "| first words", sum(x["first_words_heard"] for x in out["answers"]), "of", len(out["answers"]))
     assert not out["own_voice"]["questions_made_up"] and all(x["first_words_heard"] for x in out["answers"])
 

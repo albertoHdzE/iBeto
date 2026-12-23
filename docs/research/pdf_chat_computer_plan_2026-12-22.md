@@ -179,8 +179,14 @@ Results, `scripts/pdf_handsfree_browser_test.py`: the real command and models in
 - First two words heard in 10 of 10. "Stop" said aloud ends the sound without a question. Hold-to-talk and page tests still pass.
 - When the echo is as loud as the person, only the Stop button or headphones interrupt.
 
-Not tested: a real voice, room, microphone or echo cancellation; a cough; two people; music or television; WebKit hands-free; pauses longer than 0.6 s inside a
-question (they end it). Open: independent review. Then step 6, the voice.
+**First try by the user, with a real voice and microphone (2026-12-23, one conversation seen as a picture):** questions understood, follow-ups right. Two faults, both changed:
+- "So, can you tell me please what is?" was answered before it was finished. Now what is said before the answer is heard joins the question, and its beginning is
+  forgotten; a sentence that ends in an open word ("what is", "of the"; fixed lists in `ibeto/pdf/talk.py`) waits up to 1.5 s more. Test: pauses of 0.7 to 1.9 s
+  in two questions (synthetic voice), 21 of 21 became one whole question.
+- Page numbers under "I'm doing well". None are shown now when only a courtesy was said (a fixed list, whole sentences). The scores of the search cannot tell:
+  "Yeah, yeah, okay" is above some real questions.
+
+Not tested: these two changes with a real voice; whether the user could interrupt, and heard no answer to its own voice; a cough; two people; music or television; WebKit hands-free. Open: independent review. Then step 6, the voice.
 
 ### Voice models to try for the natural version (model cards read on 2026-12-22, nothing run)
 | model | what | licence | on this Mac |

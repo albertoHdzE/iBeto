@@ -69,16 +69,17 @@ function showPage(n) {
 
 function addTurn(question) {
   add(talk, "p", question, "question").dir = "auto";
-  const answer = add(talk, "div", "", "answer waiting"), text = add(answer, "p");
+  const asked = talk.lastElementChild, answer = add(talk, "div", "", "answer waiting"), text = add(answer, "p");
   text.dir = "auto";
   const down = () => { talk.scrollTop = talk.scrollHeight; };
   down();
   return part => {
     const atEnd = talk.scrollHeight - talk.scrollTop - talk.clientHeight < 60;
+    if (part.dropped) { asked.remove(); answer.remove(); return; }
     if (part.text) text.textContent += part.text;
     if (part.error) { answer.classList.remove("waiting"); add(answer, "p", part.error, "error"); }
-    if (part.pages) {
-      answer.classList.remove("waiting");
+    if (part.pages) answer.classList.remove("waiting");
+    if (part.pages?.length) {
       const row = add(answer, "div", "Text used, page:", "pages");
       for (const n of part.pages) {
         const b = add(row, "button", n);
@@ -265,12 +266,22 @@ async function follow(piece) {
 }
 function someoneSpeaks() {
   if (held || turn?.deaf) return;
-  held = {heard: mic?.last ?? [], free: true, over: turn};
+  held = {heard: mic?.last ?? [], free: true, over: turn, instead: null, lead: mic?.last.length ?? 0};  // lead: pieces from before "start"
   if (mic) mic.last = [];
+  if (turn?.said && !turn.next) goOn(turn.said);  // nothing of the answer was heard yet: they go on with the same question
   flow();
   if (turn) performance.mark("waits");
   notice("");
   free.textContent = "Listening…";
+}
+function goOn(said) {  // what was said before belongs to what is being said now
+  const s = n => Math.round(n * 16000 / (held.heard[0]?.length || 128));  // pieces in so many seconds
+  // without most of the silence between: "start" comes at most 0.3 s after the first word
+  held.heard = [...said.heard.slice(0, -s(0.45)), ...held.heard.slice(Math.max(0, held.lead - s(0.45)))];
+  held.lead = 0;
+  held.instead = said.asked;
+  held.over = null;
+  if (turn?.said === said) { turn.dropped = true; turn.drop(); turn.stop.abort(); hush(); }
 }
 async function theyFinished() {
   const mine = held;
@@ -296,25 +307,30 @@ async function theyFinished() {
   if (got.stop && turn === mine.over) hush();
   flow();
   if (!got.text || !following) return;
+  const goesOn = () => held?.free && held !== mine;
+  for (let i = 0; got.unfinished && i < 50 && !goesOn(); i++) await new Promise(r => setTimeout(r, 30));  // looking for a word: 1.5 s more
+  if (goesOn() && !mine.over) return goOn({heard: mine.heard, asked: mine.instead});
+  if (!following) return;
   hush();
   while (busy) await new Promise(r => setTimeout(r, 30));  // the answer before is still being written
   setBusy(true);
-  await ask(got.text, true);
+  await ask(got.text, true, {heard: mine.heard, asked: got.text}, mine.instead);
   setBusy(false);
 }
 free.onclick = () => { openSound(); notice(""); setFree(!following); openMic(); };
 
 // Resolves when the answer is written; its sound may still be coming.
-function ask(question, aloud = false) {
+function ask(question, aloud = false, said = null, instead = null) {
   hush();
-  const mine = turn = {next: 0, pieces: new Set(), done: false, echoes: 0, deaf: false, stop: new AbortController()};
-  return new Promise(written => read(question, aloud, mine, written));
+  const mine = turn = {next: 0, pieces: new Set(), done: false, echoes: 0, deaf: false, said, stop: new AbortController()};
+  return new Promise(written => read(question, aloud, mine, written, instead));
 }
-async function read(question, aloud, mine, written) {
+async function read(question, aloud, mine, written, instead) {
   const show = addTurn(question);
+  mine.drop = () => { show({dropped: true}); if (mine.counted) known--; };
   let left = "", ended = false;
   try {
-    const r = await fetch("ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question, aloud}),
+    const r = await fetch("ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question, aloud, instead}),
       signal: aloud ? mine.stop.signal : null});
     if (!r.ok) throw new Error(r.status);
     const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
@@ -325,13 +341,13 @@ async function read(question, aloud, mine, written) {
         if (part.audio) { play(mine, part); continue; }
         if (part.silent) { notice("The voice does not work for this answer."); continue; }
         show(part);
-        if (part.pages) known++;
+        if (part.pages) { known++; mine.counted = true; }
         if (!part.text) { ended = mine.written = true; written(); if (mine.quiet) mine.stop.abort(); }
       }
     }
     if (!ended) throw new Error("cut off");
   } catch (e) {
-    if (!ended) show({error: "No connection to iBeto. Is it still running in the terminal?"});
+    if (!ended && !mine.dropped) show({error: "No connection to iBeto. Is it still running in the terminal?"});
   }
   mine.done = true;
   if (turn === mine && !mine.pieces.size) hush();

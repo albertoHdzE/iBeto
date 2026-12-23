@@ -8,18 +8,7 @@ from difflib import SequenceMatcher
 from queue import SimpleQueue
 
 from ibeto.audio.tts import sentence_end, speakable
-
-STOP = {"stop", "stop it", "be quiet", "quiet", "enough", "halt", "stopp", "ruhe", "genug", "arrête", "arrêtez", "silence", "ça suffit",
-        "para", "basta", "silencio", "cállate", "pare", "chega", "fermati", "silenzio", "止めて", "やめて", "ストップ", "停", "停下"}
-
-
-def words(text: str) -> list[str]:
-    """Words in small letters; Japanese and Chinese, which put no spaces, character by character."""
-    return re.findall(r"[\u3040-\u30ff\u4e00-\u9fff]|[^\W\u3040-\u30ff\u4e00-\u9fff]+(?:'[^\W\u3040-\u30ff\u4e00-\u9fff]+)*", text.lower().replace("’", "'"))
-
-
-def is_stop(heard: str) -> bool:
-    return " ".join(words(heard)) in {" ".join(words(s)) for s in STOP}
+from ibeto.pdf.talk import words
 
 
 def is_echo(heard: str, answer: str) -> bool:
