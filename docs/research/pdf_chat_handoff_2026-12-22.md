@@ -126,9 +126,28 @@ came mostly from the passages. Fine-tune only if a smaller model, with good pass
      2700 characters was not timed; at the 115 tokens/s measured, its longer prompt adds about 3 s.
    - llama.rn 0.13.0-rc.12: `context.rerank()` aborts the app (samples a token from a model that has none); the parallel queue
      works (`rerank` in PdfBench.tsx). Not reported upstream.
-   NEXT, before anything else on speed: why the phone reads only about 115 tokens/s and writes 6-10 (all three phone runs, also
-   without the reranker). Candidates: heat, mapped weights being paged, batch settings. Then step 3 (smaller model), which attacks
-   the same cost. The reranker stays only if reading gets much faster or the search can start while the user is still speaking.
+   DONE 2026-12-22 (third session): the reading slowdown on the iPhone is throttling under steady work (heat of the chip,
+   by all signs; its own temperature cannot be read). `scripts/phone_speed.py`, results `out/speed`: Qwen3-4B
+   alone, llama.rn's bench() (it waits for the GPU), 1000 tokens read and 32 written per pass, 4 passes back to back, a new app
+   process and a rest before each run, ONE thing changed per run. One run each, the baseline three times:
+   | run | battery at start, C | read, tokens/s, passes 1-4 | write, tokens/s |
+   |---|---|---|---|
+   | mapped weights, ubatch 512 (baseline) | 30.3 | 197 178 167 159 | 18.5-18.7 |
+   | baseline again | 31.3 | 198 176 165 157 | 18.3-18.6 |
+   | baseline, last | 32.0 | 197 173 163 154 | 18.4-18.7 |
+   | ubatch 256 | 32.0 | 198 176 165 156 | 18.4-18.8 |
+   | ubatch 1024 | 30.5 | 200 181 166 158 | 18.3-18.7 |
+   | mapped and locked (mlock) | 30.7 | 196 177 166 158 | 18.5-18.8 |
+   | embedding model and reranker also in memory, idle | 31.5 | 198 176 164 155 | 18.6-18.7 |
+   - Heat run, same process: 16 passes fall from 199 to 108 tokens/s (writing 18-19 to 16), then 3 minutes of rest with the model still
+     loaded, and it reads 199 again, while the battery is still at 35.2 C: battery temperature is only a rough guide. Batch size, locking and the idle models change nothing beyond the spread of the baselines.
+   - Not paging, for this model alone: the first pass is the fastest and locking does not help.
+   - Copied weights (`use_mmap: false`): the app stopped while loading, even with this model alone (probably memory; not confirmed, one try, app state 'inactive').
+   - "Writes 6-10 tokens/s" was a CLOCK ERROR: completion()'s timings start counting the writing while the GPU still reads the
+     prompt. From the first token on screen the same three runs write about 12-18 tokens/s. The reading figures were right.
+   - So a cold phone reads about 197 tokens/s: 483 prompt tokens take about 2.5 s, before search and the first sentence. No setting tried
+     reaches 2 s with Qwen3-4B; what is left is fewer tokens, a smaller model (step 3) or starting while the user speaks (step 4).
+   - Cooling: close the bench app between runs (the script does), no case, home screen. Left open it kept the phone at 33 C.
 
    Blind grading: `scripts/pdf_chat_grading.py` (sheet, part, score), page shared with the voice page (`scripts/blind_page.py`).
    There is still NO independent second grader. The user confirmed 30 marks (`out/grade_dev2_marks_user_confirmed.json`), but 27
@@ -140,13 +159,18 @@ came mostly from the passages. Fine-tune only if a smaller model, with good pass
    (en7 en9); 1300 characters 29, 28, 27. en9 is now wrong in all six runs: a translation error by Qwen3-4B, not a search miss.
    Earlier tables on this page counted that wording as right. The same rule applies in the final run.
 
-   More frozen questions: `scripts/pdf_chat_questions_frozen2.py`, sha256 d64fc6502a4504799d6fb84f1aabf4ac5e1415c78173233061e50b9b7e63d0da.
+   More frozen questions: `scripts/pdf_chat_questions_frozen2.py`, sha256 f5d5c3e760a22d7b4f2d35149193a577d42363f834c696caf750908e1b893b95.
    72 questions, 20 unanswerable, 18 per document: FEMA guide (en, 36 p.), Manual Polyfarming (es, 199 p.), Atlas du plastique
    (fr, 60 p.), Insektenatlas (de, 52 p.); PDFs in `~/ibeto-data/pdfchat/frozen2`. `check` passes on both sets. Together 138
    questions, 96 answerable. Written from some pages only (es: 11 of 199), "not in the document" checked by word search, not by
    reading everything. Reviewed 2026-12-22 by another Claude session with the user, who approved 11 fixes, all applied (r9 r17 p8 p9 p12 p16
-   k10 k16 i5 i13 i18: wording and references; quotes and pages unchanged; the sha256 above is the fixed file). STILL OPEN before
-   the final run: a review by a fresh instance and by native speakers (Japanese above all). No search or model has run on it. Final run: finalists only, three runs, blind, both graders.
+   k10 k16 i5 i13 i18: wording and references; quotes and pages unchanged; that file was d64fc650...).
+   Then reviewed by a fresh instance of the same model, which read the text of all 347 pages (most figures only as thumbnails):
+   no answer found for any of the 20 unanswerable questions, all 79 quotes on their pages. Findings checked against the PDFs and
+   the fixes approved by the user: k2 p9 i8 (a right answer could be marked wrong), i11 r4 k13 p3 (weak quotes), r1 p12 p8 k5 i9
+   k4 k9 k16 i6 p16 (references), i4 p7 p10 p13 (more pages), i12 (wording). Not taken: k10 quotes, p11 page, r9 wording. Now 84
+   quotes, `check` finds 0 problems; the sha256 above is this file. The fixed version was not reviewed again. STILL OPEN before
+   the final run: native speakers (Japanese r10 i13 p12 above all). No search or model has run on it. Final run: finalists only, three runs, blind, both graders.
 3. Smaller answer models (about 1.5-2B, e.g. Qwen3-1.7B) against Qwen3-4B on the same passages; keep 4B unless the
    smaller one matches it. Then once on the frozen questions.
 4. Hide the wait: fixed instructions kept in the prompt cache; a spoken lead-in; start searching while the user speaks.

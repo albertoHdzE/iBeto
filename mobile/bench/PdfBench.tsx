@@ -8,7 +8,9 @@ import {Ask} from './Ask';
 import {addNativeLogListener, initLlama, toggleNativeLog, type LlamaContext} from 'llama.rn';
 
 type Item = {id: string; question: string; messages: {role: string; content: string}[]; candidates?: string[]};
-type Input = {runId: string; llm: string; embed: string; queryPrefix: string; chunks: string[]; items: Item[]; rerank?: string; pools?: number[]};
+/** A speed run: one way of loading the answer model, then reads and writes of fixed length, and pauses, in order. */
+type Speed = {load: object; alsoLoad: string[]; read: number; write: number; steps: (number | 'bench')[]}; // number: pause, s
+type Input = {speed?: Speed; runId: string; llm: string; embed: string; queryPrefix: string; chunks: string[]; items: Item[]; rerank?: string; pools?: number[]};
 const DOC = FS.DocumentDirectoryPath;
 // Weights mapped from the file, not copied: copied ones count against the app's memory limit and got it killed.
 const MAPPED = {use_mmap: true, use_mlock: false};
@@ -26,13 +28,42 @@ async function rerank(rr: LlamaContext, question: string, texts: string[]): Prom
   return (await Promise.all(jobs)).flat().sort((a, b) => b.score - a.score).map(x => x.i);
 }
 
+/** llama.rn's own bench(): it waits for the GPU before it stops the clock. The timings of completion() do not: they start
+ *  counting the writing while the last part of the prompt is still being read. */
+async function speed(input: Input, s: Speed, out: Record<string, unknown> & {items: unknown[]}, log: string[], save: (step: string) => Promise<void>) {
+  for (const file of s.alsoLoad) { // only held in memory, to see what their presence costs
+    await save(`loading ${file}`);
+    await initLlama({model: `${DOC}/${file}`, embedding: true, n_ctx: 2048, n_batch: 2048, n_gpu_layers: 99, ...MAPPED});
+  }
+  log.length = 0;
+  await save('loading answer model');
+  const t = now();
+  const llm = await initLlama({model: `${DOC}/${input.llm}`, n_ctx: 4096, n_gpu_layers: 99, ...MAPPED, ...s.load});
+  out.llmLoadMs = now() - t;
+  out.loadLog = log.filter(l => !/pipeline|kv +\d+:|control token/.test(l));
+  const start = now();
+  for (const [n, step] of s.steps.entries()) {
+    if (step === 'bench') {
+      const atMs = now() - start;
+      out.items.push({atMs, ...(await llm.bench(s.read, s.write, 1, 1))});
+      await save(`step ${n + 1}/${s.steps.length}`);
+    } else {
+      for (let left = step; left > 0; left -= 10) {
+        await save(`step ${n + 1}: pause, ${left} s left`);
+        await new Promise<void>(r => setTimeout(r, Math.min(left, 10) * 1000));
+      }
+    }
+  }
+  await save('done');
+}
+
 async function run(input: Input, say: (s: string) => void) {
   const out: Record<string, unknown> & {items: unknown[]} = {runId: input.runId, step: 'start', items: []};
   const log: string[] = [];
   await toggleNativeLog(true);
   addNativeLogListener((level, text) => {
     if (!/^\.*$|create_tensor/.test(text.trim())) log.push(`${level} ${text.trim()}`.slice(0, 300));
-    log.splice(0, log.length - 60);
+    log.splice(0, log.length - (input.speed ? 2000 : 60));
   });
   const save = async (step: string) => {
     out.step = step;
@@ -43,6 +74,9 @@ async function run(input: Input, say: (s: string) => void) {
   };
   const beat = setInterval(() => save(String(out.step)).catch(() => {}), 5000); // a stall still brings its log
   try {
+    if (input.speed) {
+      return await speed(input, input.speed, out, log, save);
+    }
     await save('loading embedding model');
     let t = now();
     const emb = await initLlama({model: `${DOC}/${input.embed}`, embedding: true, n_ctx: 2048, n_batch: 2048, n_ubatch: 2048, n_gpu_layers: 99, ...MAPPED});
@@ -129,8 +163,8 @@ export function PdfBench() {
     return <Ask />;
   }
   return (
-    <ScrollView contentContainerStyle={{padding: 40, paddingTop: 120}}>
-      <Text style={{fontSize: 22}}>PDF bench: {status}</Text>
+    <ScrollView style={{backgroundColor: 'white'}} contentContainerStyle={{padding: 40, paddingTop: 120}}>
+      <Text style={{fontSize: 22, color: 'black'}}>PDF bench: {status}</Text>
     </ScrollView>
   );
 }

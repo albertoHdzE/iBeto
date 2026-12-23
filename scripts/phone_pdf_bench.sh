@@ -14,7 +14,10 @@ models)
 run)
   IN=$2; OUT=$3; id=$(field "$IN" runId); tmp=$(mktemp); last=""; changed=$(date +%s)
   copy to --source "$IN" --destination Documents/bench.json
-  xcrun devicectl device process launch --device "$DEV" --terminate-existing "$APP" >/dev/null
+  xcrun devicectl device process launch --device "$DEV" --terminate-existing --json-output "$tmp" "$APP" >/dev/null
+  pid=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['result']['process']['processIdentifier'])" "$tmp")
+  # closed at the end: left open, it keeps the screen on and the models in memory, and the phone does not cool
+  trap 'xcrun devicectl device process terminate --device "$DEV" --pid "$pid" >/dev/null 2>&1 || true' EXIT
   while :; do
     sleep 2
     if copy from --source Documents/bench_out.json --destination "$tmp" 2>/dev/null && [ "$(field "$tmp" runId)" = "$id" ]; then
