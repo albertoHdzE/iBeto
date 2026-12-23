@@ -1,6 +1,6 @@
 """Asked for other references, does the PDF chat give some that stand in the document's list, or say that there are none?
 
-    uv run python scripts/pdf_chat_references.py [--part work|aside] [--runs 2] [--out F]
+    uv run python scripts/pdf_chat_references.py [--part work|aside|content] [--runs 2] [--out F]
 
 Development documents only. `aside` was written together with `work`, before the fix, and not looked at while it was made.
 A reply counts as good when it names a surname from the document's own list of references; every reply is printed, to be read.
@@ -28,6 +28,11 @@ ASK = {
                   "similar conclusions to discuss about?"), "What do you think about it? And is there anybody else who found something similar?",
                  "Okay, and apart from this study, are there other studies that say the same?"],
         "es": ["¿Hay otras referencias sobre este tema?", "¿Me puedes dar otras referencias?", "¿Qué otros autores cita?"]},
+    "content": {  # about the document itself, though the words look like it: here naming a work from the list is the fault
+        "nist": ["Who else should work on incident response?", "Which other sources of risk are there?", "What other sources of harmful bias does it describe?",
+                 "What other work do they plan?", "Do other researchers agree with the results?", "Does the text say who cites it as a rule?"],
+        "en": ["How is this different from other studies?", "What do the authors recommend for further research?", "Who are the other authors of this paper?",
+               "Who else took part in the experiments?", "What do the other articles in the task ask people to do?"]},
     "aside": {
         "en": ["Could you point me to other studies on that?", "So, what other references do we have here?", "Does the paper cite somebody else on this?",
                "Which articles should I read next?", "Gibt es noch andere Quellen dazu?"],
@@ -64,7 +69,7 @@ def main():
                     named = sorted(n for n in names if re.search(rf"\b{re.escape(n)}\b", reply))
                     rows.append({"doc": doc, "question": question, "reply": reply, "named": named, "pages": session.pages})
                     print(f"{'ok ' if named else 'BAD'} [{doc}] {question}\n      {reply}", flush=True)
-    print(f"{sum(bool(r['named']) for r in rows)} of {len(rows)} name a work from the list")
+    print(f"{sum(bool(r['named']) for r in rows)} of {len(rows)} name a work from the list{' (here a fault)' if a.part == 'content' else ''}")
     if a.out:
         a.out.write_text(json.dumps(rows, indent=1, ensure_ascii=False))
 

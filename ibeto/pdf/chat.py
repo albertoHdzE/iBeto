@@ -21,6 +21,8 @@ NEIGHBOUR_WEIGHT = 0.5  # share of the chunks before and after, on the same page
 LIST_HEADING = re.compile(r"(?:^|[\s.])(?:References|REFERENCES|Bibliography|BIBLIOGRAPHY|Works Cited|Literature Cited|Referencias|REFERENCIAS|Bibliografía|BIBLIOGRAFÍA"
                           r"|Literatur|Literaturverzeichnis|LITERATUR|Quellenverzeichnis|Références|RÉFÉRENCES|Bibliographie|BIBLIOGRAPHIE|Riferimenti|Bibliografia"
                           r"|Referências|参考文献|引用文献)(?:\s*[:：])?(?=\s+[\[\d(A-ZÀ-Þ\u3040-\u9fff]|$)")
+YEAR = re.compile(r"\b(?:1[89]|20)\d\d[a-z]?\b")
+GAP = 4  # chunks without a year that a list of references may have
 RRF_K = 60  # reciprocal rank fusion constant (Cormack et al. 2009 use 60)
 
 Embed = Callable[[list[str], bool], np.ndarray]  # (texts, is_query) -> one row per text
@@ -134,13 +136,21 @@ def _unit(m: np.ndarray) -> np.ndarray:
 
 
 def reference_list(chunks: list[Chunk]) -> list[int]:
-    """The chunks of the document's own list of references: from its last heading "References" that years follow, in the second half, to the end."""
-    for i in range(len(chunks) - 1, len(chunks) // 2 - 1, -1):
-        if heading := LIST_HEADING.search(chunks[i].text):
-            follows = " ".join([chunks[i].text[heading.end():], *(c.text for c in chunks[i + 1:i + 4])])
-            if len(re.findall(r"\b(?:1[89]|20)\d\d[a-z]?\b", follows)) >= 3:
-                return list(range(i, len(chunks)))
-    return []
+    """The chunks of the document's own list of references: from its last heading "References" that years follow, as long as years go on
+    (an appendix has few). A heading repeated at the top of every page of the list is followed back to the first."""
+    dated = [bool(YEAR.search(c.text)) for c in chunks]
+    heads = [i for i, c in enumerate(chunks) if (h := LIST_HEADING.search(c.text))
+             and len(YEAR.findall(" ".join([c.text[h.end():], *(x.text for x in chunks[i + 1:i + 4])]))) >= 3]
+    if not heads:
+        return []
+    first = last = heads[-1]
+    for i in reversed(heads[:-1]):
+        if sum(dated[i:first]) < 0.5 * (first - i):
+            break
+        first = i
+    while any(dated[last + 1:last + 1 + GAP]):
+        last += 1 + dated[last + 1:].index(True)
+    return list(range(first, last + 1))
 
 
 def gather(chunks, ranked: list[int], budget: int, around: int = 0) -> list[Hit]:

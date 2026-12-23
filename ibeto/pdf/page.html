@@ -148,7 +148,11 @@ async function openMic() {
   const mine = mic = {last: [], flowing: false};
   try {
     mine.stream = await navigator.mediaDevices.getUserMedia({audio: {channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true}});
-    mine.stream.getTracks()[0].onended = () => closeMic(mine);  // unplugged: the next press opens another
+    mine.stream.getTracks()[0].onended = () => {  // unplugged: hands-free takes what microphone is left, else the next press opens another
+      if (held?.free) { held = null; waiting(); flow(); }
+      closeMic(mine);
+      if (following) openMic();
+    };
     mine.context = new AudioContext({sampleRate: 16000});
     await mine.context.audioWorklet.addModule(recorder);
     const node = new AudioWorkletNode(mine.context, "recorder", {numberOfInputs: 2, numberOfOutputs: 0});
@@ -166,6 +170,7 @@ async function openMic() {
     if (mic !== mine) closeMic(mine);  // no longer wanted
   } catch (e) {
     closeMic(mine);
+    if (following) setFree(false);
     notice(e.name === "NotAllowedError" ? "The browser does not allow the microphone for this page." : `No microphone: ${e.message}`);
     if (held) { held = null; rest(); }
   }
@@ -229,6 +234,7 @@ hold.onkeydown = e => { if (e.key === " " || e.key === "Enter") { e.preventDefau
 hold.onkeyup = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); release(); } };
 
 // ---- hands-free: the sound goes to iBeto piece by piece, and iBeto says when somebody starts and stops speaking ----
+// At most 500 pieces of 128 samples (4 s) go at once: iBeto takes 5 s.
 const BEFORE_FREE = 0.8 * 16000, PIECE = 1024;  // samples: kept from before "start", which comes about 0.2 s late; sent at a time
 let following = null;
 const begin = () => ({id: crypto.randomUUID(), pieces: [], sending: false, new: true});
@@ -253,7 +259,7 @@ async function follow(piece) {
   mine.sending = true;  // one at a time, in order
   try {
     if (mine.new) { mine.new = false; await fetch(`follow/${mine.id}`, {method: "POST", body: ""}); }
-    const r = await fetch(`follow/${mine.id}`, {method: "POST", body: sideBySide(mine.pieces.splice(0))});
+    const r = await fetch(`follow/${mine.id}`, {method: "POST", body: sideBySide(mine.pieces.splice(0, 500))});
     if (following !== mine) return;
     if (r.status === 409) { setFree(false); return notice("Another window is listening now."); }
     if (!r.ok) throw new Error(r.status);
@@ -311,10 +317,15 @@ async function theyFinished() {
   if (!got.text || !following) return;
   const goesOn = () => held?.free && held !== mine;
   for (let i = 0; got.unfinished && i < 50 && !goesOn(); i++) await new Promise(r => setTimeout(r, 30));  // looking for a word: 1.5 s more
-  if (goesOn() && !mine.over) return goOn({heard: mine.heard, asked: mine.instead});
   if (!following) return;
-  hush();
-  while (busy) await new Promise(r => setTimeout(r, 30));  // the answer before is still being written
+  if (turn === mine.over || !goesOn()) hush();  // no echo and no "stop": the answer they spoke over is over
+  const join = () => goOn({heard: mine.heard, asked: mine.instead});
+  if (goesOn()) return join();
+  while (busy) {  // the answer before is still being written
+    await new Promise(r => setTimeout(r, 30));
+    if (goesOn()) return join();
+  }
+  if (!following) return;
   setBusy(true);
   await ask(got.text, true, {heard: mine.heard, asked: got.text}, mine.instead);
   setBusy(false);

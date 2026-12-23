@@ -50,6 +50,9 @@ MIC = """(() => {
 })()"""
 
 
+PARTS = ("interrupt", "continue", "over", "stops", "faults", "own")  # over: a pause inside a question that interrupts; stops: ways to say it; faults: the microphone goes, iBeto is slow
+
+
 def clip(path: Path) -> tuple[str, float, float]:
     """(16-bit sound at 48 kHz, first and last moment of the words in ms)"""
     with wave.open(str(path)) as w:
@@ -62,12 +65,13 @@ def clip(path: Path) -> tuple[str, float, float]:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--echo", type=float, default=0)
-    ap.add_argument("--parts", nargs="+", choices=("interrupt", "continue", "own"), default=["interrupt", "continue", "own"])
+    ap.add_argument("--parts", nargs="+", choices=PARTS, default=PARTS)
     ap.add_argument("--rounds", type=int, default=1, help="of four answers heard to the end, for the test with its own voice")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     tmp = Path(tempfile.mkdtemp())
-    said = {"stop": "Stop.", "a1": "What does the report", "a2": "call hallucinations?", "b1": "So, can you tell me please what is", "b2": "a prompt injection?"}
+    said = {"stop": "Stop.", "a1": "What does the report", "a2": "call hallucinations?", "b1": "So, can you tell me please what is", "b2": "a prompt injection?",
+            "s1": "Stop please.", "s2": "Okay, stop.", "s3": "Stop talking."}
     for name, text in said.items():
         subprocess.run(["say", "-v", "Samantha", "-o", tmp / f"{name}.wav", "--data-format=LEI16@48000", text], check=True)
     out = {"echo": a.echo, "answers": [], "interruptions": []}
@@ -117,6 +121,51 @@ def main():
             page.wait_for_timeout(1500)
             out["stopped_after_ms"] = page.evaluate("performance.now()") - start - 1500
             assert len(turns()) == n and page.evaluate("held === null")
+        def speaking():  # an answer that can be interrupted
+            page.wait_for_function("() => turn === null && !held && !busy", timeout=90_000)
+            question("ni4", False)
+            page.wait_for_function(playing, timeout=10_000)
+
+        out["continued_over"], out["stops"] = [], []
+        for one, two, pause in (("a1", "a2", 700), ("a1", "a2", 900), ("a1", "a2", 1100), ("b1", "b2", 1000), ("b1", "b2", 1900)) * ("over" in a.parts):
+            speaking()
+            n, before = len(turns()), last("heard")
+            (sound, _, end), (rest, first, _) = clip(tmp / f"{one}.wav"), clip(tmp / f"{two}.wav")
+            page.evaluate("say", sound)
+            page.wait_for_timeout(end + pause - first)
+            page.evaluate("say", rest)
+            page.wait_for_function("t => (performance.getEntriesByName('heard').at(-1)?.startTime ?? 0) > t", arg=before, timeout=30_000)
+            page.wait_for_function("() => turn === null || turn.done", timeout=60_000)
+            new = [t["question"] for t in turns()[n:]]
+            out["continued_over"].append({"pause_ms": pause, "questions": new})
+            print("interrupting, pause", pause, "ms:", new, flush=True)
+            assert len(new) == 1 and set(said[two].lower().split()) <= set(new[0].lower().split()), new
+            page.evaluate("hush()")
+        for name in ("s1", "s2", "s3") * ("stops" in a.parts):
+            speaking()
+            n = len(turns())
+            page.evaluate("say", clip(tmp / f"{name}.wav")[0])
+            page.wait_for_function("() => turn === null && !held", timeout=4_000)
+            page.wait_for_timeout(1000)
+            assert len(turns()) == n
+            out["stops"].append(said[name])
+            print("stopped by", said[name], flush=True)
+        if "faults" in a.parts:
+            page.wait_for_function("() => turn === null && !held && !busy", timeout=90_000)
+            page.evaluate("() => { const f = fetch; let once = true; window.fetch = async (u, o) => { if (once && String(u).startsWith('follow')) { once = false; await new Promise(r => setTimeout(r, 7000)); } return f(u, o); }; }")
+            page.wait_for_timeout(9000)
+            assert page.evaluate("following !== null"), "iBeto slow for 7 s: it stopped listening"
+            page.evaluate("() => { const t = mic.stream.getTracks()[0]; t.stop(); t.onended(); }")  # what the browser calls when the device goes
+            page.wait_for_function("() => following && mic?.flowing", timeout=5_000)
+            question("ni1", False)
+            page.evaluate("() => { hush(); navigator.mediaDevices.getUserMedia = async () => { throw new DOMException('gone', 'NotFoundError'); }; const t = mic.stream.getTracks()[0]; t.stop(); t.onended(); }")
+            page.wait_for_function("() => !following && document.querySelector('#free').getAttribute('aria-pressed') === 'false' && document.querySelector('#notice').textContent")
+            print("iBeto slow, microphone changed, microphone gone: ok", flush=True)
+            page.reload()
+            expect(page.locator("#free")).to_be_enabled(timeout=20_000)
+            page.locator("#free").click()
+            page.wait_for_function("() => mic?.flowing")
+            page.wait_for_timeout(500)
         # a pause inside a question, up to the moment at which the answer is heard: one question
         out["continued"] = []
         for one, two, pause in (("a1", "a2", 700), ("a1", "a2", 800), ("a1", "a2", 900), ("a1", "a2", 1100), ("a1", "a2", 1500), ("b1", "b2", 1000), ("b1", "b2", 1900)) * ("continue" in a.parts):

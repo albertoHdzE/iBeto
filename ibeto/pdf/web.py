@@ -25,7 +25,7 @@ PAGE = Path(__file__).with_name("page.html")
 MAX_BODY = 20_000  # bytes of one question
 HEARD_RATE = 16_000  # what Whisper wants, and the page sends: 16-bit mono
 MAX_SOUND = 2 * HEARD_RATE * 120  # bytes: two minutes
-MAX_PIECE = 2 * HEARD_RATE * 5  # bytes of one piece while it listens hands-free
+MAX_PIECE = 4 * HEARD_RATE * 5  # bytes of one piece while it listens hands-free: 5 s, the microphone and what is played
 PORT = 47_821  # the same at each start if it is free: browsers remember the microphone's permission by address and port
 HEADERS = {"Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Content-Type-Options": "nosniff",
            "Content-Security-Policy": "default-src 'none'; img-src 'self' data:; connect-src 'self'; style-src 'unsafe-inline'; "

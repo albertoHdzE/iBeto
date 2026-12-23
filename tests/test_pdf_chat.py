@@ -55,6 +55,8 @@ LIST = [Chunk(1, "Ann Lee wrote this. See the References for more."), *(Chunk(2,
 def test_reference_list_is_found_by_its_last_heading_and_the_years_after_it():
     assert reference_list(LIST) == [10, 11, 12] and reference_list(LIST[:10]) == []
     assert reference_list([*LIST[:10], Chunk(3, "References are welcome. Write to us in 2020.")]) == []
+    pages = [Chunk(p, f"REFERENCES Abel, A. (200{p}). Cats. Bell, B. (201{p}). Dogs.") for p in range(3, 8)]  # the heading on every page, and an appendix after it
+    assert reference_list([*LIST[:10], *pages, *(Chunk(9, f"Appendix A. Item {i}.") for i in range(20))]) == [10, 11, 12, 13, 14]
 
 
 def test_asked_for_references_some_of_the_list_come_on_top_and_nothing_else_changes(monkeypatch):
@@ -66,10 +68,10 @@ def test_asked_for_references_some_of_the_list_come_on_top_and_nothing_else_chan
     assert [h.page for h in asked[len(plain):]] == [3] and asked[-1].text.startswith(LISTED_AS) and "Bell, B. (2002). Dogs." in asked[-1].text
     s = PdfSession(FakeBackend(), lambda *t: find(ix, "", *t, budget=60)[0])
     list(s.stream("Any other references?"))
-    assert "asking for other works" in s.messages[0]["content"] and s.pages[-1] == 3
+    assert "works by other people" in s.messages[0]["content"] and s.pages[-1] == 3
     s.messages = s.messages[:1]
     list(s.stream("What did they find?"))
-    assert "asking for other works" not in s.messages[0]["content"]
+    assert "works by other people" not in s.messages[0]["content"]
 
 
 def test_model_servers_are_started_with_a_key_that_is_not_an_argument(tmp_path, monkeypatch):
