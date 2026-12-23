@@ -237,6 +237,21 @@ After the changes: 284 tests pass (2 skipped), same passages on 45 of 45, all br
 Not covered by anyone: a real room after these changes, other browsers hands-free, a human grader.
 Output: `~/ibeto-data/pdfchat/review/natural_2026-12-23`.
 
+## Next: a talk, not a reading (written 2026-12-23, nothing built)
+**The user, comparing with ChatGPT's voice:** ours sounds natural but "is like reading, not a talk at all". ChatGPT laughs a little; when both speak at once it says
+something like "ok, ok, go ahead, I will listen to you first"; it says "hum hum" while one makes a long comment; and its tone is that of a talk.
+
+Proposed by Claude, **not yet decided by the user** (nor whether this or the internet search comes first):
+1. "Mm-hm" at a pause while somebody speaks for long. Risk: it comes when they have finished, or the microphone hears it as speech.
+2. "OK, go ahead" when interrupted, only if the person goes on speaking: not after a cough or "stop".
+3. Answers written as people speak. This changes the prompt, so the development questions must be marked again: not worse than 30 of 32 right and 13 of 13 declined.
+4. Then the tone: Caramel-2 (laughs, hesitates; English only, two voices) heard blind beside Charlotte. AmphionLive only if it keeps the accuracy on documents.
+
+**Internet search, idea of the user:** a switch, off by default; research papers first (OpenAlex, Crossref), web later; the answer separates "the document says" from other sources,
+with links; document answers must not get worse. To say on the page: with the switch on, the search words leave the computer.
+
+Also open: why an interruption sometimes takes 0.58 s; the last changes with a real voice and room; the frozen questions (still not run).
+
 ### Voice models to try for the natural version (model cards read on 2026-12-22, nothing run)
 | model | what | licence | on this Mac |
 |---|---|---|---|
