@@ -9,6 +9,7 @@ import pytest
 from ibeto.packs.lesson_path import pdf_page_png, pdf_page_sizes
 from ibeto.pdf.chat import Hit
 from ibeto.pdf.session import PdfSession
+from ibeto.pdf.voice import speak_along
 from ibeto.pdf.web import MAX_BODY, Conversation, serve
 
 pytestmark = pytest.mark.skipif(not shutil.which("pdftoppm"), reason="needs poppler")
@@ -66,7 +67,7 @@ def test_picture_has_the_shape_announced(pdf):
 def test_answer_streams_and_pages_come_from_the_index(session, pdf):
     with serve(session, pdf) as url:
         assert url.startswith("http://127.0.0.1:")
-        assert json.loads(get(url + "document")[1]) == {"name": "a b.pdf", "pages": [[300, 400], [400, 200]]}
+        assert json.loads(get(url + "document")[1]) == {"name": "a b.pdf", "pages": [[300, 400], [400, 200]], "voice": False}
         assert ask(url, " Is it? ") == (200, [{"text": "Yes, "}, {"text": "from page 99."}, {"pages": [1, 2]}])
         assert json.loads(get(url + "turns")[1]) == [{"question": "Is it?", "answer": "Yes, from page 99.", "pages": [1, 2]}]
 
@@ -117,3 +118,77 @@ def test_two_tabs_take_turns(session):
     list(first)
     other.join(5)
     assert [m["content"] for m in session.messages if m["role"] == "user"] == ["One?", "Two?"]
+
+
+class Ears:
+    def transcribe(self, sound, only_speech):
+        assert only_speech and sound.dtype == "float32" and abs(sound).max() <= 1
+        return f"{len(sound)} samples"
+
+
+class Voice:
+    def __init__(self):
+        self.said = []
+
+    def stream_lang(self, text, lang):
+        self.said.append((text, lang))
+        if "bad" in text:
+            raise RuntimeError("no voice")
+        yield b"\1\0", 44100
+
+
+def test_spoken_question_gets_sound_and_a_typed_one_does_not(session, pdf):
+    voice = Voice()
+    with serve(session, pdf, Ears(), voice) as url:
+        assert json.loads(get(url + "document")[1])["voice"] is True
+        assert json.loads(get(url + "listen", b"\0\x80" * 5)[1]) == {"text": "5 samples"}
+        assert json.loads(get(url + "listen", b"")[1]) == {"text": ""} and get(url + "listen", b"x")[0] == 400
+        assert not any("audio" in x for x in ask(url, "Typed?")[1]) and voice.said == []
+        body = json.dumps({"question": "Wie alt ist die Katze?", "aloud": True}).encode()
+        parts = [json.loads(x) for x in get(url + "ask", body)[1].splitlines()]
+        assert {"audio": "AQA=", "rate": 44100} in parts and {"pages": [1, 2]} in parts
+        assert voice.said == [("Yes, from page 99.", "de")]
+    with serve(session, pdf) as url:
+        assert get(url + "listen", b"")[0] == 404 and json.loads(get(url + "document")[1])["voice"] is False
+
+
+def test_sentences_are_spoken_before_the_answer_is_complete():
+    voice, more = Voice(), threading.Event()
+
+    def parts():
+        yield {"text": "One is said. Tw"}
+        more.wait(5)
+        yield {"text": "o as well"}
+        yield {"pages": [1]}
+    got = speak_along(parts(), voice, lambda: "en", threading.Event())
+    assert "text" in next(got) and "audio" in next(got)  # while the writer waits
+    more.set()
+    assert {"pages": [1]} in list(got) and [t for t, _ in voice.said] == ["One is said.", "Two as well"]
+
+
+def test_voice_that_fails_leaves_the_text(capsys):
+    voice = Voice()
+    got = list(speak_along(iter([{"text": "A bad one. And more. "}, {"pages": [3]}]), voice, lambda: "ar", threading.Event()))
+    assert got.count({"silent": True}) == 1 and {"pages": [3]} in got and len(voice.said) == 1
+
+
+def test_stop_ends_the_speaking_only():
+    voice, stop = Voice(), threading.Event()
+    stop.set()
+    assert list(speak_along(iter([{"text": "One. Two. "}, {"pages": [3]}]), voice, lambda: "en", stop))[-1] == {"pages": [3]}
+    assert voice.said == []
+
+
+def test_whisper_falls_back_to_the_cpu(monkeypatch):
+    from ibeto.audio import stt
+    made = []
+
+    class Model:
+        def __init__(self, size, device, **_):
+            made.append(device)
+            if device == "mps":
+                raise ValueError("unsupported device mps")
+    monkeypatch.setattr(stt, "WhisperModel", Model)
+    stt.WhisperSTT(gpu=True)
+    stt.WhisperSTT()
+    assert made == ["mps", "cpu", "cpu"]

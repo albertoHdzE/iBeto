@@ -1,4 +1,4 @@
-# PDF chat on the computer — plan, 2026-12-22 (steps 1 to 3 done)
+# PDF chat on the computer — plan, 2026-12-22 (steps 1 to 4 done)
 
 Goal: open a PDF on the Mac, talk about it out loud, get a spoken answer from the document within 2 s, all on this computer.
 Order agreed in outline with the user: computer first, then the phone paired with it, then the phone alone.
@@ -37,7 +37,7 @@ Page numbers come from the index, never from the model. The PDF is not copied, u
    follow-ups first, then compare searching with the previous turn added against rewriting the question. Test: the answer is in the text
    as often as for the same question asked in full.
 3. **The page.** DONE, see "Results of step 3". PDF, conversation, typed questions, click to the source page. Test: driven in a real browser.
-4. **Voice, push-to-talk.** Whisper on the GPU (CPU as fallback), streamed voice. Test: 15 spoken development questions, median from
+4. **Voice, push-to-talk.** DONE, see "Results of step 4". Whisper on the GPU (CPU as fallback), streamed voice. Test: 15 spoken development questions, median from
    release to first sound 2 s or less, measured end to end; recognition errors counted, names and numbers above all.
 5. **Hands-free and interruption.** Voice detection, echo cancellation. Test: sound stops within 0.3 s; no answer to its own voice
    in 10 minutes on loudspeakers.
@@ -99,6 +99,26 @@ old bench on 45 of 45 questions. Three runs: 30 of 32 right and 13 of 13 decline
   very long document in the browser.
 - The pages shown are those of all the text given to the model, also when it says that it cannot find the answer; they are not
   a claim that the answer is on each of them.
+
+## Results of step 4 (2026-12-22)
+`ibeto --pdf FILE --web --voice`: hold the button (mouse, or space/Enter on it), ask, let go. The words heard appear as the question, and
+the answer is spoken sentence by sentence while the rest is written. A typed question gets a written answer only. "Stop" ends the sound, not the text.
+- The browser records (16 kHz, only while the button is held) and plays; nothing is stored. Whisper large-v3-turbo on the GPU, CPU as
+  fallback, with silence cut out: without that it wrote "Obrigado." for noise.
+- Voice for now: ZONOS3-Mini, the best mark of the first blind round (weights Apache 2.0), in a process of its own
+  (`ibeto/audio/zonos_worker.py`); it starts in about 5 s once downloaded. Step 6 may replace it.
+- **From letting go to the first sound: median 1.91 s** (1.46-2.42; 4 of 15 above 2 s), 15 spoken development questions, one run,
+  `scripts/pdf_voice_browser_test.py`. The goal of 2 s is met with little to spare. About 0.5 s of it is listening. The end is the time at
+  which the browser says the sound leaves the computer, not a recording. Each document was one conversation, so 12 of the 15 also paid
+  for the rewriting of a follow-up.
+- The estimate of 1.2 s above was too low: it left out the rewriting, finding the language of the speech, and the length of real first sentences.
+- **Words heard:** 14 of 15 the same but for punctuation; one name wrong ("Menge" for Menger), the answer still right. The voices are synthetic
+  (Qwen3-TTS), without room or noise: a person will be understood less well.
+- **Answers:** 12 of 12 right and 3 of 3 declined (read by Claude, not blind). One has an English word in a Spanish answer ("el document").
+- No gap in the sound in any answer. Whisper listening back to the first sentences: same words, but for "Menge" again. Digits read
+  correctly in German, Spanish, French and English (one or two sentences each); **wrong in Japanese** (72), where Zonos has no native voice.
+  Arabic has no voice: the page says so and shows the text.
+- Not tested: a person speaking, a real microphone, the microphone in Safari or Firefox.
 
 ## Decisions for the user
 - Frozen questions can be spent only once. Proposal: `frozen` (66) for the computer, `frozen2` (72) for the phone alone.

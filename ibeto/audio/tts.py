@@ -15,6 +15,7 @@ SentenceSpeaker owns splitting, playback, resampling and interruption. macOS
 `say` is the zero-dependency fallback. Models are fetched once on first use.
 """
 
+import base64
 import json
 import os
 import queue
@@ -448,6 +449,47 @@ class XttsTTS:
             pass
 
 
+class ZonosTTS:
+    """ZONOS3-Mini on Apple's GPU: one built-in voice per language, heard about 0.1 s after the text is given.
+    Runs as ibeto/audio/zonos_worker.py in an environment of its own; one sentence at a time."""
+
+    def __init__(self):
+        worker = str(Path(__file__).with_name("zonos_worker.py"))
+        run = ["--no-project", "--python", "3.12", "--with", "mlx-audio==0.6.13", "python", worker]
+        for offline in (["--offline"], []):  # the network is needed the first time only
+            self._proc = subprocess.Popen(["uv", "run", *offline, *run], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                          stderr=subprocess.DEVNULL, text=True)
+            if self._proc.stdout.readline():  # {"ready": true}
+                break
+            self._proc.wait()
+        else:
+            raise RuntimeError("the voice (ZONOS3-Mini) did not start; it needs a Mac with Apple silicon")
+        self._lock = threading.Lock()
+
+    def stream_lang(self, text: str, lang: str):
+        """(16-bit mono samples as bytes, rate) piece by piece."""
+        with self._lock:
+            self._proc.stdin.write(json.dumps({"text": text, "lang": lang}) + "\n")
+            self._proc.stdin.flush()
+            answers = (json.loads(line) for line in self._proc.stdout)
+            last: dict = {}
+            try:
+                for last in answers:
+                    if "pcm" not in last:
+                        break
+                    yield base64.b64decode(last["pcm"]), last["rate"]
+            finally:  # stopped in the middle: the rest of this sentence must not be taken for the next one
+                while "pcm" in last:
+                    last = next(answers, {})
+        if "end" not in last:
+            raise RuntimeError(last.get("error", "the voice has stopped"))
+
+    def close(self) -> None:
+        self._proc.stdin.close()
+        self._proc.terminate()
+        self._proc.wait()
+
+
 class MultilingualTTS:
     """Synthesize a chunk in a given language with the right native engine.
 
@@ -513,7 +555,7 @@ def render_reply(tts, text: str):
     (markdown/emoji cleaned, romanization dropped, per-language synthesis).
     Returns (float32 samples, 24000) or None if nothing to say."""
     parts = []
-    for lang, chunk in route_text(strip_pronunciation(clean_for_speech(text))):
+    for lang, chunk in route_text(speakable(text)):
         if not chunk.strip():
             continue
         audio = tts.synth_lang(chunk, lang)
@@ -564,6 +606,19 @@ def _safe_cut(buf: str, maxc: int) -> int:
         if window[i] in _CUT_CHARS:
             return i + 1
     return maxc
+
+
+def sentence_end(buf: str) -> int:
+    """Where the first piece to speak of a growing text ends (a sentence, or less of a very long one); 0 = not yet."""
+    m = _SENT_END.search(buf)
+    cap = _MAX_CJK if detect_lang(buf[:32]) in ("zh", "ja") else _MAX_LATIN
+    if m and m.end() <= cap:
+        return m.end()
+    return _safe_cut(buf, cap) if len(buf) >= cap else 0
+
+
+def speakable(text: str) -> str:
+    return strip_pronunciation(clean_for_speech(text))
 
 
 class SentenceSpeaker:
@@ -657,16 +712,8 @@ class SentenceSpeaker:
     # -- public API --
     def feed(self, delta: str) -> None:
         self._buf += delta
-        while True:
-            m = _SENT_END.search(self._buf)
-            cap = _MAX_CJK if detect_lang(self._buf[:32]) in ("zh", "ja") else _MAX_LATIN
-            if m and m.end() <= cap:
-                end = m.end()
-            elif len(self._buf) >= cap:
-                end = _safe_cut(self._buf, cap)
-            else:
-                return
-            seg = strip_pronunciation(clean_for_speech(self._buf[:end]))
+        while end := sentence_end(self._buf):
+            seg = speakable(self._buf[:end])
             self._buf = self._buf[end:]
             for lang, chunk in route_text(seg):
                 if chunk.strip():
@@ -674,7 +721,7 @@ class SentenceSpeaker:
 
     def finish(self) -> None:
         """Flush the trailing sentence and block until playback drains."""
-        tail = strip_pronunciation(clean_for_speech(self._buf))
+        tail = speakable(self._buf)
         self._buf = ""
         for lang, chunk in route_text(tail):
             if chunk.strip():

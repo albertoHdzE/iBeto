@@ -1,0 +1,92 @@
+"""`ibeto --pdf FILE --web --voice` in a real Chromium: spoken development questions go into its microphone, and the time
+is taken from letting go of the button to the first sound.
+
+    ~/ibeto-data/voice-bench/venv/bin/python scripts/pdf_voice_browser_test.py clips     (once: the questions, spoken by Qwen3-TTS)
+    uv run --with playwright==1.58.0 python scripts/pdf_voice_browser_test.py ask --doc en|es|nist --out F
+
+Every third development question, as in `bench_pdf_chat.py latency`. The speaker is synthetic and there is no room or noise:
+real voices will be recognised less well. The end is the time at which the browser says the sound leaves the computer
+(outputLatency), not a recording of the loudspeaker.
+"""
+import argparse
+import json
+import statistics
+import wave
+from pathlib import Path
+
+from pdf_chat_questions import Q
+
+DATA = Path.home() / "ibeto-data/pdfchat"
+CLIPS = DATA / "spoken"
+ASKED = Q[::3]
+LEAD, TAIL = 0.4, 0.4  # seconds of silence around the words
+
+
+def clips(_):
+    import numpy as np
+    from bench_voice import ENGINES
+    from scipy.signal import resample_poly
+    CLIPS.mkdir(exist_ok=True)
+    synth = ENGINES["qwen06"](None)
+    for i, _, lang, q, *_ in ASKED:
+        wav, sr, _ = synth(q, {"English": "en", "German": "de", "French": "fr", "Spanish": "es"}[lang])
+        loud = resample_poly(wav, 48000, sr)
+        loud = np.concatenate([np.zeros(int(48000 * LEAD)), 0.6 * loud / np.abs(loud).max(), np.zeros(int(48000 * TAIL))])
+        with wave.open(str(CLIPS / f"{i}.wav"), "wb") as w:
+            w.setparams((1, 2, 48000, 0, "NONE", ""))
+            w.writeframes((loud * 32767).astype("<i2").tobytes())
+        print(i, round(len(loud) / 48000, 1), "s", q)
+
+
+def ask(a):
+    from pdf_page_browser_test import running
+    from playwright.sync_api import expect, sync_playwright
+    rows = []
+    with running(DATA / f"pdfs/{a.doc}.pdf", "--voice") as (_, url), sync_playwright() as p:
+        for i, _, _, q, _, ref in (x for x in ASKED if x[1] == a.doc):
+            clip = CLIPS / f"{i}.wav"
+            with wave.open(str(clip)) as w:
+                seconds = w.getnframes() / w.getframerate()
+            browser = p.chromium.launch(timeout=20_000, args=[  # one browser a question: the file is given at the start
+                "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", f"--use-file-for-fake-audio-capture={clip}%noloop"])
+            page = browser.new_page()
+            problems = []
+            page.on("pageerror", lambda e, problems=problems: problems.append(str(e)))
+            page.on("console", lambda m, problems=problems: problems.append(m.text) if m.type == "error" else None)
+            page.goto(url)
+            hold = page.locator("#hold")
+            expect(hold).to_be_enabled()
+            hold.hover()
+            page.mouse.down()
+            expect(hold).to_have_text("Listening…")
+            page.wait_for_timeout(1000 * seconds)
+            page.mouse.up()
+            page.wait_for_function("() => performance.getEntriesByName('heard').length", timeout=20_000)
+            expect(page.locator("#quiet")).to_be_visible()
+            page.wait_for_function("() => turn === null || turn.done", timeout=60_000)  # all sound made, not yet all heard
+            got = page.evaluate("""() => { const at = n => performance.getEntriesByName(n).at(-1).startTime;
+                const net = n => performance.getEntriesByType('resource').filter(e => e.name.endsWith(n)).at(-1);
+                return {ms: at('heard') - at('released'), listen_ms: net('/listen').duration, gaps: performance.getEntriesByName('gap').length,
+                        answer_s: turn ? turn.next - sound.currentTime : 0}; }""")
+            page.locator("#quiet").click()
+            expect(page.locator("#quiet")).to_be_hidden()
+            assert page.evaluate("() => turn === null") and not problems, problems
+            turn = page.evaluate("async () => (await fetch('turns')).json()")[-1]
+            browser.close()
+            rows.append({"id": i, "asked": q, "heard": turn["question"], "answer": turn["answer"], "pages": turn["pages"], "ref": ref, **got})
+            print(f"{i}: {got['ms']:.0f} ms (listening {got['listen_ms']:.0f}), gaps {got['gaps']}\n  asked  {q}\n  heard  {turn['question']}\n"
+                  f"  answer {turn['answer']}\n  ref    {ref}", flush=True)
+    a.out.write_text(json.dumps(rows, indent=1, ensure_ascii=False))
+    print(len(rows), "questions; median", round(statistics.median(r["ms"] for r in rows)), "ms, slowest", round(max(r["ms"] for r in rows)))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(required=True)
+    sub.add_parser("clips").set_defaults(run=clips)
+    s = sub.add_parser("ask")
+    s.add_argument("--doc", choices=("en", "es", "nist"), required=True)
+    s.add_argument("--out", type=Path, required=True)
+    s.set_defaults(run=ask)
+    a = ap.parse_args()
+    a.run(a)

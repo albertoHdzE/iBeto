@@ -24,6 +24,10 @@
   .answer { margin: .75rem 0 1.5rem; }
   .waiting p::after { content: "…"; color: var(--soft); }
   .error { color: light-dark(#a32020, #ff9c94); }
+  #notice { margin: 0; padding: 0 1rem .5rem; font-size: .85rem; color: var(--soft); }
+  #notice:empty { display: none; }
+  #hold { touch-action: none; user-select: none; -webkit-user-select: none; min-width: 7.5rem; }
+  #hold.on { color: #fff; background: #b3261e; border-color: #b3261e; }
   .pages { margin-top: .4rem; font-size: .85rem; color: var(--soft); display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
   button { font: inherit; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: .5rem; padding: .1rem .6rem; cursor: pointer; }
   button:hover:enabled { border-color: var(--accent); }
@@ -37,13 +41,17 @@
 <main>
   <h1></h1>
   <div id="talk" role="log" aria-label="Conversation" tabindex="0"></div>
+  <p id="notice" role="status"></p>
   <form>
     <textarea rows="2" maxlength="2000" aria-label="Your question" placeholder="Ask about the document" autofocus></textarea>
     <button>Ask</button>
+    <button type="button" id="hold" hidden>Hold to talk</button>
+    <button type="button" id="quiet" hidden>Stop</button>
   </form>
 </main>
 <script>
-const $ = s => document.querySelector(s), box = $("textarea"), send = $("form button"), talk = $("#talk");
+const $ = s => document.querySelector(s), box = $("textarea"), send = $("form button"), talk = $("#talk"), hold = $("#hold"), quiet = $("#quiet");
+const notice = text => { $("#notice").textContent = text; };
 const add = (parent, tag, text = "", className = "") => {
   const e = document.createElement(tag);
   e.textContent = text;  // never HTML: the words come from a model that has read someone else's document
@@ -82,39 +90,149 @@ function addTurn(question) {
   };
 }
 
-async function ask(question) {
+// ---- speaking: the pieces of sound, one after the other ----
+let sound = null, turn = null;  // the way out; the answer being heard
+function openSound() {  // only a click or a key may open it
+  sound ||= new AudioContext({sampleRate: 44100});
+  sound.resume();
+}
+function hush() {
+  if (turn) {
+    turn.quiet = true;
+    if (turn.written) turn.stop.abort();  // else when the text is complete: only the sound is not wanted
+    turn.pieces.forEach(p => p.stop());
+  }
+  turn = null;
+  quiet.hidden = true;
+}
+function play(mine, part) {
+  if (turn !== mine) return;
+  const pcm = new DataView(Uint8Array.from(atob(part.audio), c => c.charCodeAt(0)).buffer);
+  const piece = sound.createBufferSource(), data = sound.createBuffer(1, pcm.byteLength / 2, part.rate), to = data.getChannelData(0);
+  for (let i = 0; i < to.length; i++) to[i] = pcm.getInt16(2 * i, true) / 32768;
+  piece.buffer = data;
+  piece.connect(sound.destination);
+  const at = Math.max(sound.currentTime + 0.02, mine.next);
+  if (!mine.next) performance.mark("heard", {startTime: performance.now() + 1000 * (at - sound.currentTime + (sound.outputLatency || sound.baseLatency))});
+  else if (at > mine.next) performance.mark("gap");
+  mine.next = at + data.duration;
+  mine.pieces.add(piece);
+  piece.onended = () => { mine.pieces.delete(piece); if (turn === mine && mine.done && !mine.pieces.size) hush(); };
+  piece.start(at);
+  quiet.hidden = false;
+}
+quiet.onclick = hush;
+
+// ---- listening: 16-bit mono at 16 kHz, only while the button is held ----
+const recorder = URL.createObjectURL(new Blob([`registerProcessor("recorder", class extends AudioWorkletProcessor {
+  process([[one]]) { if (one) this.port.postMessage(one.slice()); return true; } });`], {type: "text/javascript"}));
+let held = null, busy = true;
+const setBusy = b => { busy = b; send.disabled = b; hold.disabled = b; };
+const rest = () => { hold.classList.remove("on"); hold.textContent = "Hold to talk"; };
+
+async function listen() {
+  if (busy || held) return;
+  hush();
+  openSound();
+  notice("");
+  const mine = held = {heard: []};
+  hold.textContent = "Wait…";
+  try {
+    mine.mic = await navigator.mediaDevices.getUserMedia({audio: {channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true}});
+    mine.context = new AudioContext({sampleRate: 16000});
+    await mine.context.audioWorklet.addModule(recorder);
+    const node = new AudioWorkletNode(mine.context, "recorder", {numberOfOutputs: 0});
+    node.port.onmessage = e => {
+      if (!mine.heard.length && held === mine) { hold.classList.add("on"); hold.textContent = "Listening…"; }
+      mine.heard.push(e.data);
+    };
+    mine.context.createMediaStreamSource(mine.mic).connect(node);
+  } catch (e) {
+    notice(e.name === "NotAllowedError" ? "The browser does not allow the microphone for this page." : `No microphone: ${e.message}`);
+    if (held === mine) { held = null; rest(); }
+  }
+  if (held !== mine) close(mine);  // released before the microphone was on
+}
+function close(mine) {
+  mine.mic?.getTracks().forEach(t => t.stop());
+  mine.context?.close();
+}
+async function release() {
+  const mine = held;
+  if (!mine) return;
+  held = null;
+  performance.mark("released");
+  rest();
+  close(mine);
+  const all = new Int16Array(mine.heard.reduce((n, x) => n + x.length, 0));
+  let n = 0;
+  for (const x of mine.heard) for (const v of x) all[n++] = Math.max(-1, Math.min(1, v)) * 32767;
+  if (all.length < 16000 * 0.3) return notice("Hold the button while you speak, and let go when you have finished.");
+  setBusy(true);
+  try {
+    const r = await fetch("listen", {method: "POST", body: all});
+    if (!r.ok) throw new Error(r.status);
+    const {text} = await r.json();
+    if (text) await ask(text, true); else notice("I heard no words.");
+  } catch (e) {
+    notice("That did not work. Is iBeto still running in the terminal?");
+  }
+  setBusy(false);
+}
+hold.onpointerdown = e => { if (e.button === 0) { hold.setPointerCapture(e.pointerId); listen(); } };
+hold.onpointerup = hold.onpointercancel = hold.onblur = release;
+hold.onkeydown = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!e.repeat) listen(); } };
+hold.onkeyup = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); release(); } };
+
+// Resolves when the answer is written; its sound may still be coming.
+function ask(question, aloud = false) {
+  hush();
+  const mine = turn = {next: 0, pieces: new Set(), done: false, stop: new AbortController()};
+  return new Promise(written => read(question, aloud, mine, written));
+}
+async function read(question, aloud, mine, written) {
   const show = addTurn(question);
   let left = "", ended = false;
   try {
-    const r = await fetch("ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question})});
+    const r = await fetch("ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question, aloud}),
+      signal: aloud ? mine.stop.signal : null});
     if (!r.ok) throw new Error(r.status);
     const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
     for (let got; !(got = await reader.read()).done;) {
       const lines = (left + got.value).split("\n");
       left = lines.pop();
-      for (const part of lines.map(l => JSON.parse(l))) { show(part); ended ||= !part.text; }
+      for (const part of lines.map(l => JSON.parse(l))) {
+        if (part.audio) { play(mine, part); continue; }
+        if (part.silent) { notice("The voice does not work for this answer."); continue; }
+        show(part);
+        if (!part.text) { ended = mine.written = true; written(); if (mine.quiet) mine.stop.abort(); }
+      }
     }
     if (!ended) throw new Error("cut off");
   } catch (e) {
-    show({error: "No connection to iBeto. Is it still running in the terminal?"});
+    if (!ended) show({error: "No connection to iBeto. Is it still running in the terminal?"});
   }
+  mine.done = true;
+  if (turn === mine && !mine.pieces.size) hush();
+  written();
 }
 
 $("form").onsubmit = async e => {
   e.preventDefault();
   const question = box.value.trim();
-  if (!question || send.disabled) return;
+  if (!question || busy) return;
   box.value = "";
-  send.disabled = true;
+  notice("");
+  setBusy(true);
   await ask(question);
-  send.disabled = false;
+  setBusy(false);
 };
 box.onkeydown = e => {  // Enter that ends a Japanese or Chinese word does not send
   if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); $("form").requestSubmit(); }
 };
 
 (async () => {
-  send.disabled = true;
+  setBusy(true);
   const doc = await (await fetch("document")).json();
   document.title = `${doc.name} – iBeto`;
   $("h1").textContent = doc.name;
@@ -133,7 +251,8 @@ box.onkeydown = e => {  // Enter that ends a Japanese or Chinese word does not s
     show({text: t.answer});
     show({pages: t.pages});
   }
-  send.disabled = false;
+  hold.hidden = !doc.voice;
+  setBusy(false);
 })();
 </script>
 </html>

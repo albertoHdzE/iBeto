@@ -499,19 +499,29 @@ def _ask_pdf_in_terminal(session, stats: bool) -> int:
         print(f"\033[90m[from pages {', '.join(map(str, session.pages))}]\033[0m\n")
 
 
-def _ask_pdf_in_browser(session, pdf: Path) -> int:
+def _ask_pdf_in_browser(session, pdf: Path, voice: bool) -> int:
     import webbrowser
+    from contextlib import closing, nullcontext
 
     from ibeto.pdf.web import serve
 
-    with serve(session, pdf) as url:
+    ears, speaker = None, nullcontext()
+    if voice:
+        from ibeto.audio.stt import WhisperSTT
+        from ibeto.audio.tts import ZonosTTS
+
+        cfg = load_config()
+        print("Loading speech recognition and the voice (downloaded the first time)...", flush=True)
+        ears = WhisperSTT(cfg.whisper_model, cfg.stt_language, cfg.whisper_threads, gpu=True)
+        speaker = closing(ZonosTTS())
+    with speaker as mouth, serve(session, pdf, ears, mouth) as url:
         print(f"Open: {url}\nCtrl-C = quit", flush=True)
         webbrowser.open(url)
         while True:
             time.sleep(3600)
 
 
-def run_pdf(pdf: Path, stats: bool = False, web: bool = False) -> int:
+def run_pdf(pdf: Path, stats: bool = False, web: bool = False, voice: bool = False) -> int:
     """Typed questions about one PDF. Nothing is saved: neither the document nor the conversation."""
     from ibeto.pdf.session import pdf_models
 
@@ -522,7 +532,7 @@ def run_pdf(pdf: Path, stats: bool = False, web: bool = False) -> int:
     try:
         with pdf_models(load_config()) as open_pdf:
             session = open_pdf(pdf)
-            code = _ask_pdf_in_browser(session, pdf) if web else _ask_pdf_in_terminal(session, stats)
+            code = _ask_pdf_in_browser(session, pdf, voice) if web else _ask_pdf_in_terminal(session, stats)
             if code:
                 return code
     except (EOFError, KeyboardInterrupt):
@@ -588,9 +598,9 @@ def main() -> None:
     if args.web and not args.pdf:
         parser.error("--web needs --pdf FILE")
     if args.pdf:
-        if args.voice or args.telegram:
-            parser.error("--pdf takes typed questions only, for now")
-        sys.exit(run_pdf(args.pdf.expanduser(), stats=args.stats, web=args.web))
+        if args.telegram or (args.voice and not args.web):
+            parser.error("to talk about a PDF: --pdf FILE --web --voice")
+        sys.exit(run_pdf(args.pdf.expanduser(), stats=args.stats, web=args.web, voice=args.voice))
     if args.telegram:
         from ibeto.channels.telegram import run as run_telegram
 

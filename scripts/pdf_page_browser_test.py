@@ -12,6 +12,7 @@ import signal
 import subprocess
 import sys
 import threading
+from contextlib import contextmanager
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -80,13 +81,11 @@ def drive(page, url: str, shots: Path | None, name: str, first: bool) -> int:
     return pressed
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--browsers", nargs="+", default=["chromium", "webkit"])
-    ap.add_argument("--shots", type=Path)
-    a = ap.parse_args()
+@contextmanager
+def running(pdf: Path, *flags: str):
+    """The real command for one PDF: gives (process, address), and stops it at the end."""
     signal.signal(signal.SIGINT, signal.default_int_handler)  # a background job ignores Ctrl-C, and so would the app
-    app = subprocess.Popen([sys.executable, "-m", "ibeto", "--pdf", str(PDF), "--web"], stdout=subprocess.PIPE, text=True,
+    app = subprocess.Popen([sys.executable, "-m", "ibeto", "--pdf", str(pdf), "--web", *flags], stdout=subprocess.PIPE, text=True,
                            env={**os.environ, "BROWSER": "true"})  # `true` instead of the user's browser
     late = threading.Timer(90, app.kill)
     late.start()
@@ -94,26 +93,34 @@ def main():
         url = next((x.split()[1] for x in app.stdout if x.startswith("Open: ")), None)
         assert url, "the app did not start"
         late.cancel()
-        with sync_playwright() as p:
-            for i, name in enumerate(a.browsers):
-                browser = getattr(p, name).launch(timeout=20_000)
-                page = browser.new_page(viewport={"width": 1280, "height": 800})
-                print(f"{name} {browser.version}: ok, {drive(page, url, a.shots, name, i == 0)} page buttons pressed", flush=True)
-                last = page.evaluate("async () => (await fetch('turns')).json()")
-                if i == len(a.browsers) - 1:
-                    app.send_signal(signal.SIGINT)
-                    assert app.wait(20) == 0
-                    page.get_by_label("Your question").fill("Still there?")
-                    page.get_by_label("Your question").press("Enter")
-                    expect(page.locator(".error")).to_contain_text("No connection")
-                browser.close()
-        print("app stopped with Ctrl-C; the page says so")
-        print(json.dumps(last, indent=1, ensure_ascii=False))
+        yield app, url
     finally:
         late.cancel()
         if app.poll() is None:
             app.send_signal(signal.SIGINT)
             app.wait(20)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--browsers", nargs="+", default=["chromium", "webkit"])
+    ap.add_argument("--shots", type=Path)
+    a = ap.parse_args()
+    with running(PDF) as (app, url), sync_playwright() as p:
+        for i, name in enumerate(a.browsers):
+            browser = getattr(p, name).launch(timeout=20_000)
+            page = browser.new_page(viewport={"width": 1280, "height": 800})
+            print(f"{name} {browser.version}: ok, {drive(page, url, a.shots, name, i == 0)} page buttons pressed", flush=True)
+            last = page.evaluate("async () => (await fetch('turns')).json()")
+            if i == len(a.browsers) - 1:
+                app.send_signal(signal.SIGINT)
+                assert app.wait(20) == 0
+                page.get_by_label("Your question").fill("Still there?")
+                page.get_by_label("Your question").press("Enter")
+                expect(page.locator(".error")).to_contain_text("No connection")
+            browser.close()
+    print("app stopped with Ctrl-C; the page says so")
+    print(json.dumps(last, indent=1, ensure_ascii=False))
 
 
 if __name__ == "__main__":
