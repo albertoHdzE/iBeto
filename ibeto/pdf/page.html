@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iBeto</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light dark; --back: light-dark(#e9e8e4, #1b1c1e); --panel: light-dark(#fff, #26282b);
+          --text: light-dark(#1d1d1f, #ececec); --soft: light-dark(#62625e, #a5a7ab); --line: light-dark(#d5d3cd, #3b3e43);
+          --mine: light-dark(#e6eefb, #2c3a52); --accent: light-dark(#1f5fbf, #8db8ff); }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100dvh; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 3fr) minmax(20rem, 2fr);
+         font: 16px/1.5 system-ui, sans-serif; color: var(--text); background: var(--back); }
+  #document { overflow-y: auto; padding: 1rem; }
+  figure { margin: 0 auto 1.25rem; max-width: 60rem; }
+  figure img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); }
+  figure.shown img { outline: 3px solid var(--accent); }
+  figcaption { text-align: center; font-size: .8rem; color: var(--soft); }
+  main { display: flex; flex-direction: column; min-width: 0; background: var(--panel); border-left: 1px solid var(--line); }
+  h1 { margin: 0; padding: .75rem 1rem; font-size: 1rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  #talk { flex: 1; overflow-y: auto; padding: 1rem; }
+  #talk p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .question { width: fit-content; max-width: 85%; margin-left: auto !important; padding: .5rem .8rem; border-radius: .8rem; background: var(--mine); }
+  .answer { margin: .75rem 0 1.5rem; }
+  .waiting p::after { content: "…"; color: var(--soft); }
+  .error { color: light-dark(#a32020, #ff9c94); }
+  .pages { margin-top: .4rem; font-size: .85rem; color: var(--soft); display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+  button { font: inherit; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: .5rem; padding: .1rem .6rem; cursor: pointer; }
+  button:hover:enabled { border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  form { display: flex; gap: .5rem; padding: .75rem 1rem; border-top: 1px solid var(--line); }
+  textarea { flex: 1; min-width: 0; resize: none; font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; padding: .5rem; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  @media (max-width: 45rem) { body { grid-template: minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr); } main { border: 0; border-top: 1px solid var(--line); } }
+</style>
+<section id="document" aria-label="Document" tabindex="0"></section>
+<main>
+  <h1></h1>
+  <div id="talk" role="log" aria-label="Conversation" tabindex="0"></div>
+  <form>
+    <textarea rows="2" maxlength="2000" aria-label="Your question" placeholder="Ask about the document" autofocus></textarea>
+    <button>Ask</button>
+  </form>
+</main>
+<script>
+const $ = s => document.querySelector(s), box = $("textarea"), send = $("form button"), talk = $("#talk");
+const add = (parent, tag, text = "", className = "") => {
+  const e = document.createElement(tag);
+  e.textContent = text;  // never HTML: the words come from a model that has read someone else's document
+  e.className = className;
+  return parent.appendChild(e);
+};
+
+function showPage(n) {
+  document.querySelectorAll(".shown").forEach(e => e.classList.remove("shown"));
+  const page = document.getElementById(`page-${n}`);
+  page.classList.add("shown");
+  page.scrollIntoView({block: "start"});
+}
+
+function addTurn(question) {
+  add(talk, "p", question, "question").dir = "auto";
+  const answer = add(talk, "div", "", "answer waiting"), text = add(answer, "p");
+  text.dir = "auto";
+  const down = () => { talk.scrollTop = talk.scrollHeight; };
+  down();
+  return part => {
+    const atEnd = talk.scrollHeight - talk.scrollTop - talk.clientHeight < 60;
+    if (part.text) text.textContent += part.text;
+    if (part.error) { answer.classList.remove("waiting"); add(answer, "p", part.error, "error"); }
+    if (part.pages) {
+      answer.classList.remove("waiting");
+      const row = add(answer, "div", "Text used, page:", "pages");
+      for (const n of part.pages) {
+        const b = add(row, "button", n);
+        b.type = "button";
+        b.setAttribute("aria-label", `Go to page ${n}`);
+        b.onclick = () => showPage(n);
+      }
+    }
+    if (atEnd) down();
+  };
+}
+
+async function ask(question) {
+  const show = addTurn(question);
+  let left = "", ended = false;
+  try {
+    const r = await fetch("ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question})});
+    if (!r.ok) throw new Error(r.status);
+    const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
+    for (let got; !(got = await reader.read()).done;) {
+      const lines = (left + got.value).split("\n");
+      left = lines.pop();
+      for (const part of lines.map(l => JSON.parse(l))) { show(part); ended ||= !part.text; }
+    }
+    if (!ended) throw new Error("cut off");
+  } catch (e) {
+    show({error: "No connection to iBeto. Is it still running in the terminal?"});
+  }
+}
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const question = box.value.trim();
+  if (!question || send.disabled) return;
+  box.value = "";
+  send.disabled = true;
+  await ask(question);
+  send.disabled = false;
+};
+box.onkeydown = e => {  // Enter that ends a Japanese or Chinese word does not send
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); $("form").requestSubmit(); }
+};
+
+(async () => {
+  send.disabled = true;
+  const doc = await (await fetch("document")).json();
+  document.title = `${doc.name} – iBeto`;
+  $("h1").textContent = doc.name;
+  doc.pages.forEach(([w, h], i) => {
+    const page = add($("#document"), "figure"), img = add(page, "img");
+    page.id = `page-${i + 1}`;
+    img.loading = "lazy";
+    img.width = Math.round(w);  // the space is right before the picture comes, so a jump lands on its page
+    img.height = Math.round(h);
+    img.alt = `Page ${i + 1}`;
+    img.src = `page/${i + 1}`;
+    add(page, "figcaption", `${i + 1} / ${doc.pages.length}`);
+  });
+  for (const t of await (await fetch("turns")).json()) {
+    const show = addTurn(t.question);
+    show({text: t.answer});
+    show({pages: t.pages});
+  }
+  send.disabled = false;
+})();
+</script>
+</html>

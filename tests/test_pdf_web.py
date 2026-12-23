@@ -1,0 +1,119 @@
+import json
+import shutil
+import threading
+import urllib.error
+import urllib.request
+
+import pytest
+
+from ibeto.packs.lesson_path import pdf_page_png, pdf_page_sizes
+from ibeto.pdf.chat import Hit
+from ibeto.pdf.session import PdfSession
+from ibeto.pdf.web import MAX_BODY, Conversation, serve
+
+pytestmark = pytest.mark.skipif(not shutil.which("pdftoppm"), reason="needs poppler")
+
+
+class Backend:
+    fail = False
+
+    def chat(self, messages):
+        return "rewritten"
+
+    def stream(self, messages):
+        yield "Yes, "
+        if self.fail:
+            raise RuntimeError("model gone")
+        yield "from page 99."
+
+
+@pytest.fixture
+def pdf(tmp_path):
+    """Two pages: one upright, one turned by 90 degrees and with a smaller visible part."""
+    f = tmp_path / "a b.pdf"
+    f.write_bytes(b"%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R 4 0 R]/Count 2>>endobj\n"
+                  b"3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 400]>>endobj\n"
+                  b"4 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 400]/CropBox[0 0 200 400]/Rotate 90>>endobj\n"
+                  b"trailer<</Root 1 0 R/Size 5>>\n%%EOF\n")
+    return f
+
+
+@pytest.fixture
+def session():
+    return PdfSession(Backend(), lambda *t: [Hit(2, "b", 0), Hit(1, "a", 0), Hit(2, "c", 0)])
+
+
+def get(url, body=None, **headers):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, body, headers), timeout=10) as r:
+            return r.status, r.read(), r.headers
+    except urllib.error.HTTPError as e:
+        return e.code, e.read(), e.headers
+
+
+def ask(url, question):
+    status, body, _ = get(url + "ask", json.dumps({"question": question}).encode())
+    return status, [json.loads(x) for x in body.splitlines()]
+
+
+def test_picture_has_the_shape_announced(pdf):
+    assert pdf_page_sizes(pdf) == [(300, 400), (400, 200)]
+    for n, (w, h) in enumerate(pdf_page_sizes(pdf), 1):
+        png = pdf_page_png(pdf, n, 800)
+        assert (int.from_bytes(png[16:20]), int.from_bytes(png[20:24])) == (round(800 * w / max(w, h)), round(800 * h / max(w, h)))
+
+
+def test_answer_streams_and_pages_come_from_the_index(session, pdf):
+    with serve(session, pdf) as url:
+        assert url.startswith("http://127.0.0.1:")
+        assert json.loads(get(url + "document")[1]) == {"name": "a b.pdf", "pages": [[300, 400], [400, 200]]}
+        assert ask(url, " Is it? ") == (200, [{"text": "Yes, "}, {"text": "from page 99."}, {"pages": [1, 2]}])
+        assert json.loads(get(url + "turns")[1]) == [{"question": "Is it?", "answer": "Yes, from page 99.", "pages": [1, 2]}]
+
+
+def test_nothing_without_the_secret_and_nothing_stored(session, pdf):
+    with serve(session, pdf) as url:
+        base, secret = url.rsplit("/", 2)[:2]
+        for path in ("/", "/document", "/page/1", f"/{secret}", f"/{secret[:-1]}x/document", "/é/"):
+            assert get(base + urllib.request.quote(path))[0] == 404
+        assert ask(base + "/", "Hello?") == (404, []) and session.messages[1:] == []
+        for path in ("", "document", "turns", "page/1"):
+            status, body, headers = get(url + path)
+            assert status == 200 and body and headers["Cache-Control"] == "no-store"
+    with serve(session, pdf) as again:
+        assert secret not in again
+
+
+def test_bad_requests_are_refused(session, pdf):
+    with serve(session, pdf) as url:
+        for path in ("page/0", "page/3", "page/x", "page/-1", "page/01", "page/1/../2", "nothing"):
+            assert get(url + path)[0] == 404
+        for body in (b"", b"x", b"[]", b"{}", b'{"question": 3}', b'{"question": " "}', b"\xff"):
+            assert get(url + "ask", body)[0] == 400
+        assert get(url + "ask", b"{}", **{"Content-Length": str(MAX_BODY + 1)})[0] == 413
+
+
+def test_failed_answer_is_said_and_forgotten(session, pdf, capsys):
+    with serve(session, pdf) as url:
+        ask(url, "First?")
+        kept = list(session.messages)
+        session.backend.fail = True
+        parts = ask(url, "Second?")[1]
+        assert parts[0] == {"text": "Yes, "} and set(parts[1]) == {"error"} and session.messages == kept
+        session.backend.fail = False
+        assert ask(url, "Third?")[1][-1] == {"pages": [1, 2]}
+        assert [t["question"] for t in json.loads(get(url + "turns")[1])] == ["First?", "Third?"]
+    assert "model gone" in capsys.readouterr().err
+
+
+def test_two_tabs_take_turns(session):
+    talk = Conversation(session)
+    first = talk.ask("One?")
+    next(first)
+    done = threading.Event()
+    other = threading.Thread(target=lambda: (list(talk.ask("Two?")), done.set()))
+    other.start()
+    assert not done.wait(0.2)
+    list(first)
+    other.join(5)
+    assert [m["content"] for m in session.messages if m["role"] == "user"] == ["One?", "Two?"]

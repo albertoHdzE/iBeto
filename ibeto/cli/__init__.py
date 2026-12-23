@@ -486,7 +486,32 @@ def run_voice(stats: bool = False, resume: bool = False, think: bool | None = No
         save_history(session.messages, cfg.history_path())
 
 
-def run_pdf(pdf: Path, stats: bool = False) -> int:
+def _ask_pdf_in_terminal(session, stats: bool) -> int:
+    print("Ask about the document. exit = quit\n")
+    while True:
+        user = input("You > ").strip()
+        if user.lower() in EXIT_WORDS:
+            return 0
+        if not user:
+            continue
+        if _stream_and_print(session, session.backend, user, stats) is None:
+            return 1
+        print(f"\033[90m[from pages {', '.join(map(str, session.pages))}]\033[0m\n")
+
+
+def _ask_pdf_in_browser(session, pdf: Path) -> int:
+    import webbrowser
+
+    from ibeto.pdf.web import serve
+
+    with serve(session, pdf) as url:
+        print(f"Open: {url}\nCtrl-C = quit", flush=True)
+        webbrowser.open(url)
+        while True:
+            time.sleep(3600)
+
+
+def run_pdf(pdf: Path, stats: bool = False, web: bool = False) -> int:
     """Typed questions about one PDF. Nothing is saved: neither the document nor the conversation."""
     from ibeto.pdf.session import pdf_models
 
@@ -497,16 +522,9 @@ def run_pdf(pdf: Path, stats: bool = False) -> int:
     try:
         with pdf_models(load_config()) as open_pdf:
             session = open_pdf(pdf)
-            print("Ask about the document. exit = quit\n")
-            while True:
-                user = input("You > ").strip()
-                if user.lower() in EXIT_WORDS:
-                    break
-                if not user:
-                    continue
-                if _stream_and_print(session, session.backend, user, stats) is None:
-                    return 1
-                print(f"\033[90m[from pages {', '.join(map(str, session.pages))}]\033[0m\n")
+            code = _ask_pdf_in_browser(session, pdf) if web else _ask_pdf_in_terminal(session, stats)
+            if code:
+                return code
     except (EOFError, KeyboardInterrupt):
         print()
     except subprocess.CalledProcessError as exc:
@@ -561,11 +579,18 @@ def main() -> None:
         metavar="FILE",
         help="Ask typed questions about a PDF, answered on this computer.",
     )
+    parser.add_argument(
+        "--web",
+        action="store_true",
+        help="With --pdf: a page in the browser, the document beside the conversation.",
+    )
     args = parser.parse_args()
+    if args.web and not args.pdf:
+        parser.error("--web needs --pdf FILE")
     if args.pdf:
         if args.voice or args.telegram:
             parser.error("--pdf takes typed questions only, for now")
-        sys.exit(run_pdf(args.pdf.expanduser(), stats=args.stats))
+        sys.exit(run_pdf(args.pdf.expanduser(), stats=args.stats, web=args.web))
     if args.telegram:
         from ibeto.channels.telegram import run as run_telegram
 

@@ -1,4 +1,4 @@
-# PDF chat on the computer — plan, 2026-12-22 (steps 1 and 2 done)
+# PDF chat on the computer — plan, 2026-12-22 (steps 1 to 3 done)
 
 Goal: open a PDF on the Mac, talk about it out loud, get a spoken answer from the document within 2 s, all on this computer.
 Order agreed in outline with the user: computer first, then the phone paired with it, then the phone alone.
@@ -36,7 +36,7 @@ Page numbers come from the index, never from the model. The PDF is not copied, u
 2. **Follow-up questions.** DONE, see "Results". "And why?" has nothing to search for; no question so far tests this. Write about 20 development
    follow-ups first, then compare searching with the previous turn added against rewriting the question. Test: the answer is in the text
    as often as for the same question asked in full.
-3. **The page.** PDF, conversation, typed questions, click to the source page. Test: driven in a real browser.
+3. **The page.** DONE, see "Results of step 3". PDF, conversation, typed questions, click to the source page. Test: driven in a real browser.
 4. **Voice, push-to-talk.** Whisper on the GPU (CPU as fallback), streamed voice. Test: 15 spoken development questions, median from
    release to first sound 2 s or less, measured end to end; recognition errors counted, names and numbers above all.
 5. **Hands-free and interruption.** Voice detection, echo cancellation. Test: sound stops within 0.3 s; no answer to its own voice
@@ -82,6 +82,23 @@ old bench on 45 of 45 questions. Three runs: 30 of 32 right and 13 of 13 decline
 - Development questions after an unrelated one, one run: 30 of 32 right (not en9 ni11), 13 of 13 declined.
 - A follow-up costs about half a second more: first word after 1.16 s against 0.64 s (medians, one run each, other questions).
 - Not tested: a follow-up to a follow-up, and more than one earlier turn (the app keeps the last three).
+
+## Results of step 3 (2026-12-22)
+`ibeto --pdf FILE --web` starts the server (`ibeto/pdf/web.py`, Python's own `http.server`, no new dependency) and opens the page
+(`ibeto/pdf/page.html`). Below each answer: the pages of the text used, from the index; a click goes to that page.
+- **Pages are pictures** made by `pdftoppm`, not the browser's PDF viewer: a jump to a page then does not depend on the viewer of
+  each browser. The price: text in the document cannot be selected or searched.
+- **Private:** 127.0.0.1 only, the address holds a secret made new at each start, nothing is stored on disk by the server, and the
+  browser is told not to store anything.
+- One conversation for all tabs, one question at a time. Loading the page again shows what was said; quitting forgets it.
+- **Tests.** `scripts/pdf_page_browser_test.py`: the real command and models, Chromium 145 and WebKit 26, one question and one that
+  follows it, all 6 page buttons pressed in each browser, a second browser finding the conversation, a narrow window, and the message
+  when iBeto has stopped. A planted fault (jump to the page after) is caught. `tests/test_pdf_web.py`: 6 tests with a fake model.
+  Same passages as before on 45 of 45 development questions (`bench_pdf_chat.py app --same-as`).
+- Not tested: Firefox (Playwright's build does not start on this macOS), Safari itself (WebKit is its engine), a turned page or a
+  very long document in the browser.
+- The pages shown are those of all the text given to the model, also when it says that it cannot find the answer; they are not
+  a claim that the answer is on each of them.
 
 ## Decisions for the user
 - Frozen questions can be spent only once. Proposal: `frozen` (66) for the computer, `frozen2` (72) for the phone alone.
