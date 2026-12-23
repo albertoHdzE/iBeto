@@ -17,6 +17,8 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
+from ibeto.packs.lesson_path import pdf_page_png
+
 PDF = Path.home() / "ibeto-data/pdfchat/pdfs/en.pdf"
 QUESTION, FOLLOW_UP = "How many students took part in the first experiment?", "And what is a Rebus puzzle?"
 TOP = """n => { const p = document.getElementById(`page-${n}`), d = document.getElementById('document');
@@ -64,6 +66,8 @@ def drive(page, url: str, shots: Path | None, name: str, first: bool) -> int:
             page.wait_for_function("n => { const i = document.querySelector(`#page-${n} img`); return i.complete && i.naturalHeight === 2000; }",
                                    arg=n, timeout=20_000)
             expect(picture).to_be_in_viewport()
+            source = picture.evaluate("i => i.currentSrc")
+            assert source == f"{url}page/{n}" and page.request.get(source).body() == pdf_page_png(PDF, n), f"page {n} shows another picture"
             page.wait_for_load_state("networkidle")
             end = page.evaluate("() => { const d = document.getElementById('document'); return d.scrollTop + d.clientHeight >= d.scrollHeight - 2; }")
             assert end or abs(page.evaluate(TOP, n)) < 3, (n, page.evaluate(TOP, n))
@@ -101,11 +105,50 @@ def running(pdf: Path, *flags: str):
             app.wait(20)
 
 
+def two_tabs_and_microphone(p):
+    """Needs --voice: a second tab shows what was asked in the first; the microphone closes when the page goes out of view, also
+    during a hold; a recording that is too long is said to be so."""
+    with running(PDF, "--voice") as (_, url):
+        browser = p.chromium.launch(timeout=20_000, args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"])
+        context = browser.new_context()
+        a, b = context.new_page(), context.new_page()
+        for x in (a, b):
+            x.goto(url)
+            expect(x.locator("#hold")).to_be_enabled(timeout=20_000)
+        a.get_by_label("Your question").fill(QUESTION)
+        a.get_by_label("Your question").press("Enter")
+        expect(a.locator(".answer .pages button").first).to_be_visible(timeout=60_000)
+        assert b.locator(".answer").count() == 0
+        b.evaluate("() => { dispatchEvent(new Event('focus')); }")
+        expect(b.locator(".question")).to_have_text([QUESTION])
+        expect(b.locator(".answer .pages button").first).to_be_visible()
+        a.evaluate("() => { dispatchEvent(new Event('focus')); }")
+        a.wait_for_timeout(300)
+        expect(a.locator(".question")).to_have_count(1)  # nothing twice
+        b.wait_for_function("() => mic?.flowing", timeout=20_000)
+        b.evaluate("() => { window.track = mic.stream.getTracks()[0]; }")
+        b.locator("#hold").hover()
+        b.mouse.down()
+        expect(b.locator("#hold")).to_have_text("Listening…")
+        b.route("**/listen", lambda r: r.fulfill(status=413))
+        b.wait_for_timeout(500)
+        b.evaluate("() => { Object.defineProperty(document, 'hidden', {value: true, configurable: true}); document.dispatchEvent(new Event('visibilitychange')); }")
+        assert b.evaluate("track.readyState") == "live"  # still held
+        b.mouse.up()
+        b.wait_for_function("() => track.readyState === 'ended' && mic === null", timeout=5_000)
+        expect(b.locator("#notice")).to_contain_text("too long")
+        expect(b.locator("#hold")).to_be_enabled()
+        browser.close()
+    print("two tabs, microphone out of view, too long a recording: ok")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--browsers", nargs="+", default=["chromium", "webkit"])
     ap.add_argument("--shots", type=Path)
     a = ap.parse_args()
+    with sync_playwright() as p:
+        two_tabs_and_microphone(p)
     with running(PDF) as (app, url), sync_playwright() as p:
         for i, name in enumerate(a.browsers):
             browser = getattr(p, name).launch(timeout=20_000)

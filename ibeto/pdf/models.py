@@ -3,6 +3,8 @@
 One owner: scripts/bench_pdf_chat.py imports these, so the app searches exactly as the bench measured.
 """
 import json
+import os
+import secrets
 import socket
 import subprocess
 import time
@@ -19,10 +21,12 @@ from ibeto.pdf.chat import Chunk, Embed
 PREFIX = {"embeddinggemma": ("task: search result | query: ", "title: none | text: "),
           "Qwen3-Embedding": ("Instruct: Given a question, retrieve passages that answer it\nQuery: ", "")}
 
+KEY = secrets.token_urlsafe(24)  # new at each start: any program or web site on this computer can reach 127.0.0.1
+
 
 @contextmanager
 def server(model: str, *extra: str):
-    """A llama.cpp server for one GGUF file, stopped at the end; gives its address."""
+    """A llama.cpp server for one GGUF file, stopped at the end; gives its address. It answers only with KEY."""
     binary, model = Path(load_config().pdf_server).expanduser(), str(Path(model).expanduser())
     for f in (binary, Path(model)):
         if not f.exists():
@@ -30,7 +34,8 @@ def server(model: str, *extra: str):
     with socket.socket() as s:  # a free port, so that runs of different models can go side by side
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
-    p = subprocess.Popen([str(binary), "-m", model, "--port", str(port), "-ngl", "99", *extra],
+    p = subprocess.Popen([str(binary), "-m", model, "--port", str(port), "-ngl", "99", "--no-slots", *extra],
+                         env={**os.environ, "LLAMA_API_KEY": KEY},  # not an argument: `ps` shows those
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         for _ in range(240):
@@ -49,9 +54,12 @@ def server(model: str, *extra: str):
         p.wait()
 
 
+def request(url: str, body: dict) -> urllib.request.Request:
+    return urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json", "Authorization": f"Bearer {KEY}"})
+
+
 def post(url: str, body: dict) -> dict:
-    r = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json"})
-    return json.load(urllib.request.urlopen(r, timeout=300))
+    return json.load(urllib.request.urlopen(request(url, body), timeout=300))
 
 
 def embedding_server(model: str):

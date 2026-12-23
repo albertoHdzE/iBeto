@@ -176,19 +176,21 @@ function listen() {
   openMic();
 }
 async function release() {
-  const mine = held;
+  const mine = held, open = mic?.flowing;
   if (!mine) return;
   held = null;
+  if (document.hidden) closeMic(mic);  // the page went out of view during the hold
   performance.mark("released");
   rest();
   const all = new Int16Array(mine.heard.reduce((n, x) => n + x.length, 0));
   let n = 0;
   for (const x of mine.heard) for (const v of x) all[n++] = Math.max(-1, Math.min(1, v)) * 32767;
-  if (!mic?.flowing) return $("#notice").textContent || notice("The microphone is not on yet. Has the browser asked you to allow it?");
+  if (!open) return $("#notice").textContent || notice("The microphone is not on yet. Has the browser asked you to allow it?");
   if (all.length < 16000 * 0.3) return notice("Hold the button while you speak, and let go when you have finished.");
   setBusy(true);
   try {
     const r = await fetch("listen", {method: "POST", body: all});
+    if (r.status === 413) { notice("That was too long: two minutes at most."); return setBusy(false); }
     if (!r.ok) throw new Error(r.status);
     const {text} = await r.json();
     if (text) await ask(text, true); else notice("I heard no words.");
@@ -223,6 +225,7 @@ async function read(question, aloud, mine, written) {
         if (part.audio) { play(mine, part); continue; }
         if (part.silent) { notice("The voice does not work for this answer."); continue; }
         show(part);
+        if (part.pages) known++;
         if (!part.text) { ended = mine.written = true; written(); if (mine.quiet) mine.stop.abort(); }
       }
     }
@@ -249,6 +252,24 @@ box.onkeydown = e => {  // Enter that ends a Japanese or Chinese word does not s
   if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); $("form").requestSubmit(); }
 };
 
+// What was said, also in another tab. One conversation: a tab that comes to the front shows all of it.
+let known = 0;  // turns of the server shown here
+async function refresh() {
+  if (busy || held || turn) return;
+  const turns = await (await fetch("turns")).json();  // waits for an answer being written
+  if (busy || held || turn || turns.length === known) return;
+  talk.replaceChildren();
+  for (const t of turns) {
+    const show = addTurn(t.question);
+    show({text: t.answer});
+    show({pages: t.pages});
+  }
+  known = turns.length;
+}
+const look = () => { if (!document.hidden) refresh().catch(() => {}); };  // iBeto stopped: the next question says so
+addEventListener("focus", look);
+document.addEventListener("visibilitychange", look);
+
 (async () => {
   setBusy(true);
   const doc = await (await fetch("document")).json();
@@ -264,11 +285,6 @@ box.onkeydown = e => {  // Enter that ends a Japanese or Chinese word does not s
     img.src = `page/${i + 1}`;
     add(page, "figcaption", `${i + 1} / ${doc.pages.length}`);
   });
-  for (const t of await (await fetch("turns")).json()) {
-    const show = addTurn(t.question);
-    show({text: t.answer});
-    show({pages: t.pages});
-  }
   hold.hidden = !doc.voice;
   if (doc.voice) {
     const seen = () => document.hidden ? held || closeMic(mic) : openMic();
@@ -277,6 +293,7 @@ box.onkeydown = e => {  // Enter that ends a Japanese or Chinese word does not s
     seen();
   }
   setBusy(false);
+  await refresh();
 })();
 </script>
 </html>

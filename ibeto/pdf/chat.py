@@ -16,6 +16,7 @@ from ibeto.prompts import load_prompt
 
 CHUNK_CHARS = 900
 OVERLAP_CHARS = 150
+LONGEST = 2000  # characters of one piece without a sentence end (a table): more does not fit into the models
 NEIGHBOUR_WEIGHT = 0.5  # share of the chunks before and after, on the same page, in a chunk's vector (see `spread`)
 RRF_K = 60  # reciprocal rank fusion constant (Cormack et al. 2009 use 60)
 
@@ -40,11 +41,23 @@ def clean(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"(\w)-\n(\w)", r"\1\2", text)).strip()
 
 
+def pieces(sentence: str, longest: int = LONGEST) -> list[str]:
+    """The sentence, cut at a space (or anywhere, if it has none) when it is longer than `longest`."""
+    out = []
+    while len(sentence) > longest:
+        at = sentence.rfind(" ", 1, longest + 1)
+        at = at if at > 0 else longest
+        out.append(sentence[:at])
+        sentence = sentence[at:].lstrip()
+    return [*out, sentence]
+
+
 def chunk_page(page: int, text: str, size: int = CHUNK_CHARS, overlap: int = OVERLAP_CHARS) -> list[Chunk]:
     """Whole sentences up to `size`, starting again with the last `overlap`; never across a page, so that every chunk has
     exactly one page to show. Japanese puts no space after a full stop."""
     out, cur = [], ""
-    for s in re.split(r"(?<=[.!?])\s+|(?<=[。！？])\s*", clean(text)):
+    sentences = re.split(r"(?<=[.!?])\s+|(?<=[。！？])\s*", clean(text))
+    for s in (piece for sentence in sentences for piece in pieces(sentence)):
         if cur and len(cur) + len(s) > size:
             out.append(Chunk(page, cur))
             cur = cur[-overlap:].partition(" ")[2] if overlap else ""

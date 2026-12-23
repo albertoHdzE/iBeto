@@ -10,6 +10,7 @@ real voices will be recognised less well. The end is the time at which the brows
 """
 import argparse
 import json
+import re
 import statistics
 import tempfile
 import wave
@@ -40,6 +41,10 @@ def clips(_):
         print(i, round(len(loud) / 48000, 1), "s", q)
 
 
+def first_words(text: str) -> list[str]:
+    return re.findall(r"\w+", text.lower())[:2]
+
+
 def ask(a):
     import numpy as np
     from pdf_page_browser_test import running
@@ -61,6 +66,8 @@ def ask(a):
             problems = []
             page.on("pageerror", lambda e, problems=problems: problems.append(str(e)))
             page.on("console", lambda m, problems=problems: problems.append(m.text) if m.type == "error" else None)
+            if a.lose:  # the planted fault: the start of the recording never arrives
+                page.route("**/listen", lambda r: r.continue_(post_data=r.request.post_data_buffer[2 * int(16000 * a.lose):]))
             page.goto(url)
             hold = page.locator("#hold")
             expect(hold).to_be_enabled()
@@ -86,11 +93,14 @@ def ask(a):
             assert page.evaluate("() => turn === null") and not problems, problems
             turn = page.evaluate("async () => (await fetch('turns')).json()")[-1]
             browser.close()
-            rows.append({"id": i, "asked": q, "heard": turn["question"], "answer": turn["answer"], "pages": turn["pages"], "ref": ref, **got})
+            rows.append({"id": i, "asked": q, "heard": turn["question"], "answer": turn["answer"], "pages": turn["pages"], "ref": ref, "lost_s": a.lose, "first_words_heard": first_words(q) == first_words(turn["question"]), **got})
             print(f"{i}: {got['ms']:.0f} ms (listening {got['listen_ms']:.0f}, question sent at {got['asked_ms']:.0f}, sound's way out {got['out_ms']:.0f}), gaps {got['gaps']}, pressed {1000 * (got["pressed_s"] - onset):+.0f} ms from the first word\n  asked  {q}\n  heard  {turn['question']}\n"
                   f"  answer {turn['answer']}\n  ref    {ref}", flush=True)
     a.out.write_text(json.dumps(rows, indent=1, ensure_ascii=False))
     print(len(rows), "questions; median", round(statistics.median(r["ms"] for r in rows)), "ms, slowest", round(max(r["ms"] for r in rows)))
+    kept = sum(r["first_words_heard"] for r in rows)
+    print("first two words heard in", kept, "of", len(rows))
+    assert rows and (kept < len(rows) if a.lose else kept == len(rows)), "a planted loss was not noticed" if a.lose else "first words lost"
 
 
 if __name__ == "__main__":
@@ -100,6 +110,7 @@ if __name__ == "__main__":
     s = sub.add_parser("ask")
     s.add_argument("--doc", choices=("en", "es", "nist"), required=True)
     s.add_argument("--out", type=Path, required=True)
+    s.add_argument("--lose", type=float, default=0, help="plant a fault: drop this many seconds from the start of each recording")
     s.set_defaults(run=ask)
     a = ap.parse_args()
     a.run(a)

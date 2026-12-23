@@ -38,7 +38,16 @@ from ibeto.pdf.chat import (
     messages,
     read_pdf,
 )
-from ibeto.pdf.models import embedder, embedding_server, post, rerank, rerank_server, server
+from ibeto.pdf.models import (
+    KEY,
+    embedder,
+    embedding_server,
+    post,
+    request,
+    rerank,
+    rerank_server,
+    server,
+)
 from ibeto.pdf.session import (
     LANGUAGES,
     OPENING,
@@ -272,7 +281,7 @@ def followups(a):
     with embedding_server(cfg.pdf_embed_model) as eb, rerank_server(cfg.pdf_rerank_model) as rb, \
             server(cfg.pdf_model, "-c", "8192", "-np", "1", "--jinja") as lb:
         ix = indexes(embedder(eb, cfg.pdf_embed_model), SIZE, OVERLAP)
-        writer = LMStudioBackend(f"{lb}/v1", model="answer model", temperature=0, max_tokens=100)
+        writer = LMStudioBackend(f"{lb}/v1", KEY, "answer model", temperature=0, max_tokens=100)
         rewrite(writer, "", "", "warm-up", "English")
         new, ms = [], []
         for _, b, q, *_ in rows:  # one at a time, to time them
@@ -316,8 +325,7 @@ def latency(a):
             t.append(time.perf_counter())
             body = {"messages": messages(q, hits, lang), "temperature": 0.3, "seed": 1, "max_tokens": 300, "stream": True}
             text, first = "", None
-            with urllib.request.urlopen(urllib.request.Request(f"{lb}/v1/chat/completions", json.dumps(body).encode(),
-                                                               {"Content-Type": "application/json"}), timeout=300) as r:
+            with urllib.request.urlopen(request(f"{lb}/v1/chat/completions", body), timeout=300) as r:
                 for line in r:
                     if line.startswith(b"data: {"):
                         delta = (json.loads(line[6:])["choices"] or [{}])[0].get("delta", {})

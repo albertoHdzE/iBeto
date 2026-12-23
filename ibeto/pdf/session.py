@@ -8,7 +8,7 @@ from ibeto.config import Config
 from ibeto.core.session import ConversationSession
 from ibeto.llm.lmstudio import LMStudioBackend
 from ibeto.pdf.chat import Hit, Index, gather, messages, read_pdf
-from ibeto.pdf.models import embedder, embedding_server, rerank, rerank_server, server
+from ibeto.pdf.models import KEY, embedder, embedding_server, rerank, rerank_server, server
 from ibeto.prompts import load_prompt
 
 # The setting measured on the development questions (docs/research/pdf_chat_handoff_2026-12-22.md).
@@ -78,8 +78,8 @@ def pdf_models(cfg: Config):
     with embedding_server(cfg.pdf_embed_model) as eb, rerank_server(cfg.pdf_rerank_model) as rb, \
             server(cfg.pdf_model, "-c", "8192", "-np", "1", "--jinja", "--reasoning-budget", "0") as lb:
         name = Path(cfg.pdf_model).name
-        backend = LMStudioBackend(f"{lb}/v1", model=name, temperature=0.3, max_tokens=300)
-        rewriter = LMStudioBackend(f"{lb}/v1", model=name, temperature=0, max_tokens=100)
+        backend = LMStudioBackend(f"{lb}/v1", KEY, name, temperature=0.3, max_tokens=300)
+        rewriter = LMStudioBackend(f"{lb}/v1", KEY, name, temperature=0, max_tokens=100)
 
         def open_pdf(pdf: Path) -> PdfSession:
             index = Index(read_pdf(pdf, size=SIZE, overlap=OVERLAP), embedder(eb, cfg.pdf_embed_model))

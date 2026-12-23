@@ -540,7 +540,7 @@ def run_pdf(pdf: Path, stats: bool = False, web: bool = False, voice: bool = Fal
     except subprocess.CalledProcessError as exc:
         print(f"Cannot read this PDF: {(exc.stderr or '').strip()}", file=sys.stderr)
         return 1
-    except (FileNotFoundError, ValueError, RuntimeError) as exc:
+    except (OSError, ValueError, RuntimeError) as exc:
         print(f"PDF chat cannot start: {exc}", file=sys.stderr)
         return 1
     print("Bye.")

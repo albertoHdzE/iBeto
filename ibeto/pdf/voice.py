@@ -14,26 +14,28 @@ def speak_along(parts: Iterable[dict], voice, language: Callable[[], str], stop:
     out, sentences = SimpleQueue(), SimpleQueue()
 
     def write():
-        text = ""
+        text, code = "", ""
         try:
             for part in parts:
                 out.put(part)
-                text += part.get("text", "")
+                if "text" in part:
+                    code = language()  # now: a question from another tab may change it while this is spoken
+                    text += part["text"]
                 while end := sentence_end(text):
-                    sentences.put(text[:end])
+                    sentences.put((text[:end], code))
                     text = text[end:]
-            sentences.put(text)
+            sentences.put((text, code))
         finally:
             sentences.put(None)
 
     def speak():
         broken = False
-        for sentence in iter(sentences.get, None):
+        for sentence, code in iter(sentences.get, None):
             sentence = speakable(sentence)
             if broken or stop.is_set() or not any(c.isalnum() for c in sentence):
                 continue
             try:
-                for pcm, rate in voice.stream_lang(sentence, language()):
+                for pcm, rate in voice.stream_lang(sentence, code):
                     if stop.is_set():
                         break
                     out.put({"audio": base64.b64encode(pcm).decode(), "rate": rate})

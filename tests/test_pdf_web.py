@@ -152,6 +152,23 @@ def test_spoken_question_gets_sound_and_a_typed_one_does_not(session, pdf):
         assert get(url + "listen", b"")[0] == 404 and json.loads(get(url + "document")[1])["voice"] is False
 
 
+def test_picture_is_of_the_page_asked_for(session, pdf):
+    with serve(session, pdf) as url:
+        got = [get(f"{url}page/{n}")[1] for n in (1, 2)]
+    assert got == [pdf_page_png(pdf, n) for n in (1, 2)] and got[0] != got[1]
+
+
+def test_answer_keeps_its_language_when_another_tab_asks():
+    voice, now = Voice(), ["de"]
+
+    def parts():
+        yield {"text": "Eins. Zwei"}
+        yield {"pages": [1]}
+        now[0] = "es"  # the answer is written; the next question may start while the rest is spoken
+    list(speak_along(parts(), voice, lambda: now[0], threading.Event()))
+    assert voice.said == [("Eins.", "de"), ("Zwei", "de")]
+
+
 def test_sentences_are_spoken_before_the_answer_is_complete():
     voice, more = Voice(), threading.Event()
 

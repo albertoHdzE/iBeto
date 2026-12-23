@@ -83,7 +83,7 @@ PDF bench opens a question screen (`mobile/bench/Ask.tsx`) when no timed run is 
 `scripts/make_phone_docs.py`, then `phone_pdf_bench.sh models docs.json`. Answers are spoken with the iPhone's own voice
 (`IBetoAudio.say`, queued). User's verdict (2026-12-22, one question asked): that voice is ugly, the ranked ones were better.
 User's rules: Claude tests the questions itself, the user does not; no loss of answer quality for speed; accuracy
-must come from very good search (RAG). User's own PDF: /Users/alberto/Documents/projects/learning/mind/generated/m01_Guide.pdf (33 pages).
+must come from very good search (RAG). The user's own PDF is a study guide of 33 pages.
 
 ## Next, in order
 Decision proposed: search first, no fine-tuning now. Given the right passage Qwen3-4B was nearly always right; its misses

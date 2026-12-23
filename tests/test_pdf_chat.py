@@ -1,7 +1,23 @@
+import json
+import sys
+import urllib.error
+import urllib.request
+
 import numpy as np
 import pytest
 
-from ibeto.pdf.chat import CHUNK_CHARS, Chunk, Hit, Index, chunk_page, gather, messages, spread
+from ibeto.pdf import models as pdf_models
+from ibeto.pdf.chat import (
+    CHUNK_CHARS,
+    LONGEST,
+    Chunk,
+    Hit,
+    Index,
+    chunk_page,
+    gather,
+    messages,
+    spread,
+)
 from ibeto.pdf.session import HISTORY, PdfSession, in_turn, language_of, rewrite
 
 
@@ -22,6 +38,38 @@ def test_japanese_page_is_cut_at_its_full_stops():
 
 def test_hyphen_at_line_end_is_joined():
     assert chunk_page(1, "problem-solv-\ning works.")[0].text == "problem-solving works."
+
+
+@pytest.mark.parametrize("text", [" ".join(str(i * 7919) for i in range(1600)), "表" * 5000])
+def test_text_without_sentence_ends_is_cut_and_nothing_is_lost(text):
+    chunks = chunk_page(2, text, 450, 0)
+    assert len(chunks) > 1 and max(len(c.text) for c in chunks) <= LONGEST
+    assert (" " if " " in text else "").join(c.text for c in chunks) == text
+
+
+def test_model_servers_are_started_with_a_key_that_is_not_an_argument(tmp_path, monkeypatch):
+    fake = tmp_path / "llama-server"  # stands for llama.cpp: answers only with the key it got from its surroundings
+    fake.write_text(f"""#!{sys.executable}
+import os, sys
+from http.server import BaseHTTPRequestHandler, HTTPServer
+class H(BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def do_GET(self): self.send_response(200); self.end_headers()
+    def do_POST(self):
+        ok = self.headers.get("Authorization") == "Bearer " + os.environ["LLAMA_API_KEY"]
+        self.rfile.read(int(self.headers["Content-Length"]))
+        self.send_response(200 if ok else 401); self.end_headers()
+        self.wfile.write(__import__("json").dumps(sys.argv).encode())
+HTTPServer(("127.0.0.1", int(sys.argv[sys.argv.index("--port") + 1])), H).serve_forever()
+""")
+    fake.chmod(0o755)
+    (tmp_path / "m.gguf").touch()
+    monkeypatch.setattr(pdf_models, "load_config", lambda: type("C", (), {"pdf_server": str(fake)}))
+    with pdf_models.server(str(tmp_path / "m.gguf")) as url:
+        seen = pdf_models.post(url, {})
+        assert "--no-slots" in seen and pdf_models.KEY not in json.dumps(seen)
+        with pytest.raises(urllib.error.HTTPError, match="401"):
+            urllib.request.urlopen(urllib.request.Request(url, b"{}"), timeout=5)
 
 
 def test_empty_pdf_is_refused():
