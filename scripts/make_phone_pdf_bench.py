@@ -9,9 +9,10 @@ import sys
 import uuid
 from pathlib import Path
 
-from bench_pdf_chat import DATA, PREFIX
+from bench_pdf_chat import DATA
 
 from ibeto.pdf.chat import Hit, messages, read_pdf
+from ibeto.pdf.models import PREFIX
 
 src, llm, out = sys.argv[1:]
 run = json.loads(Path(src).read_text())

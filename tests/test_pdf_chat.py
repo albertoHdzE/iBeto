@@ -1,7 +1,8 @@
 import numpy as np
 import pytest
 
-from ibeto.pdf.chat import CHUNK_CHARS, Chunk, Index, chunk_page, messages, spread
+from ibeto.pdf.chat import CHUNK_CHARS, Chunk, Hit, Index, chunk_page, gather, messages, spread
+from ibeto.pdf.session import HISTORY, PdfSession, in_turn, language_of, rewrite
 
 
 def test_chunks_keep_their_page_and_lose_no_sentence():
@@ -54,3 +55,59 @@ def test_candidates_keep_places_for_the_opening():
     ix = Index(chunks, lambda t, q: np.eye(10)[[9 if q else int(x) for x in t]], 0)
     assert ix.candidates("x", 4, 2)[0] == 9 and ix.candidates("x", 4, 2)[-2:] == [0, 1]
     assert len(set(ix.candidates("x", 4, 2))) == 4 and sorted(ix.candidates("x", 99, 3)) == list(range(10))
+
+
+def test_gather_keeps_document_order_and_the_budget():
+    chunks = [Chunk(1, "a" * 10), Chunk(1, "b" * 10), Chunk(2, "c" * 10), Chunk(3, "d" * 10)]
+    got = gather(chunks, [2, 1, 0, 3], 30)
+    assert [(h.page, h.text) for h in got] == [(1, "a" * 10 + " " + "b" * 10), (2, "c" * 10)]
+    assert [h.page for h in gather(chunks, [3, 0], 5)] == [3]  # the best chunk always goes in
+
+
+def test_short_question_keeps_the_language_of_the_conversation():
+    assert language_of("¿Qué dice el autor sobre Marx?") == "es"  # lingua is unsure here
+    assert language_of("Combien ?", "fr") == "fr" and language_of("Warum?", "en") == "de"
+    assert language_of("これは何ですか") == "ja"
+
+
+class FakeBackend:
+    def __init__(self):
+        self.seen = []
+
+    def chat(self, messages):
+        assert messages[1]["content"].endswith("They say now: Why?") and "in English" in messages[0]["content"]
+        return " Why do cats sleep? "
+
+    def stream(self, messages):
+        self.seen.append([dict(m) for m in messages])
+        yield "Yes."
+
+
+def test_each_question_gets_its_own_passages_and_pages():
+    searched = []
+
+    def search(*texts):
+        searched.append(texts)
+        return [Hit(9, "Cats sleep.", 0), Hit(4, "Cats eat.", 0)] if texts == ("What is a cat?",) else [Hit(2, "Because.", 0)]
+    s = PdfSession(FakeBackend(), search)
+    assert "".join(s.stream("What is a cat?")) == "Yes." and s.pages == [4, 9]
+    list(s.stream("Why?"))
+    assert searched == [("What is a cat?",), ("Why?", "Why do cats sleep?")]  # as said, and rewritten
+    last = s.backend.seen[-1]
+    assert s.pages == [2] and "Because." in last[0]["content"] and "Cats sleep." not in last[0]["content"]
+    assert [m["content"] for m in last[1:]] == ["What is a cat?", "Yes.", "Why?"]
+    for _ in range(9):
+        list(s.stream("Why?"))
+    last = s.backend.seen[-1]
+    assert len(last) == HISTORY + 2 and last[0]["role"] == "system" and last[1]["role"] == "user"
+
+
+def test_two_searches_take_turns():
+    assert in_turn([1, 2, 3], [3, 4, 1]) == [1, 3, 2, 4] and in_turn([2, 1]) == [2, 1]
+
+
+def test_empty_rewrite_falls_back_to_the_words_said():
+    class Silent:
+        def chat(self, messages):
+            return None
+    assert rewrite(Silent(), "a", "b", "And why?", "English") == "And why?"

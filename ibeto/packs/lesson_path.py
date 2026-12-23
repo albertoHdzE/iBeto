@@ -65,6 +65,11 @@ def pdf_page(pdf: Path, page: int, raw: bool = True) -> str:
                           capture_output=True, text=True, check=True).stdout
 
 
+def pdf_pages(pdf: Path) -> int:
+    info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True, check=True).stdout
+    return int(re.search(r"^Pages:\s+(\d+)", info, re.MULTILINE)[1])
+
+
 def encode_audio(src: Path, dest: Path) -> None:
     """32 kbit/s mono AAC (speech), deterministic for a given ffmpeg build (bitexact, no metadata)."""
     dest.parent.mkdir(parents=True, exist_ok=True)

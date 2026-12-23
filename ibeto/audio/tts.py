@@ -179,16 +179,16 @@ def _latin_detector():
 _QUOTED_SPAN = re.compile(r'["“„«][^"“”„«»]*["”“»]')
 
 
-def latin_language(text: str) -> str | None:
+def latin_language(text: str, unsure: str = "en") -> str | None:
     """Language of a whole Latin-script text ('en', 'de', 'fr', 'es', 'it', 'pt'), ignoring quoted
     words (a quoted German word inside an English reply must not make it German). Ambiguous text
-    counts as English, as in routing. None if lingua is unavailable. Used by the reply-language
+    counts as `unsure`: English, as in routing. None if lingua is unavailable. Used by the reply-language
     evaluator (llm-evaluation notebook 07)."""
     det = _latin_detector()
     if det is None:
         return None
     lang = det.detect_language_of(_QUOTED_SPAN.sub(" ", text))
-    return _lang_codes.get(lang, "en") if lang is not None else "en"
+    return _lang_codes.get(lang, "en") if lang is not None else unsure
 
 
 def _split_latin(text: str) -> list[tuple[str, str]]:

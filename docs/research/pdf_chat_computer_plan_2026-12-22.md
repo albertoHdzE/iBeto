@@ -1,4 +1,4 @@
-# PDF chat on the computer — plan, 2026-12-22 (proposed, nothing built)
+# PDF chat on the computer — plan, 2026-12-22 (steps 1 and 2 done)
 
 Goal: open a PDF on the Mac, talk about it out loud, get a spoken answer from the document within 2 s, all on this computer.
 Order agreed in outline with the user: computer first, then the phone paired with it, then the phone alone.
@@ -21,8 +21,8 @@ silence needed to know that the user has finished (about 0.5-0.7 s, to be tuned)
 ## What exists and is reused
 - `ibeto/pdf/chat.py`: pages, chunks, search, prompt. `ibeto/audio/stt.py`: Whisper. `ibeto/audio/tts.py` `SentenceSpeaker`: speaks
   sentence by sentence, can be interrupted. `ibeto/core/session.py`: history. `configs/ibeto.toml`: settings.
-- Only in `scripts/bench_pdf_chat.py` today, to be MOVED into `ibeto/pdf` (the bench then imports them): model servers, embedding,
-  reranking, `gather`. One owner, so the app answers exactly as the bench measured.
+- `ibeto/pdf/models.py` (servers, embedding, reranking) and `ibeto/pdf/session.py` (search and conversation), moved out of
+  `scripts/bench_pdf_chat.py`, which imports them. One owner, so the app answers exactly as the bench measured.
 
 ## Shape
 One local Python server on 127.0.0.1 and a page in the browser: the PDF on one side, the conversation on the other. Why a page and
@@ -31,9 +31,9 @@ built in, which interruption needs. The phone later talks to the same server.
 Page numbers come from the index, never from the model. The PDF is not copied, uploaded or added to a pack.
 
 ## Steps, each with its test
-1. **Core.** Move the shared code; `ibeto --pdf FILE`, typed questions. Test: same passages as the bench on all 45 development
+1. **Core.** DONE, see "Results". Move the shared code; `ibeto --pdf FILE`, typed questions. Test: same passages as the bench on all 45 development
    questions; 30 of 32 right and 13 of 13 declined, as today.
-2. **Follow-up questions.** "And why?" has nothing to search for; no question so far tests this. Write about 20 development
+2. **Follow-up questions.** DONE, see "Results". "And why?" has nothing to search for; no question so far tests this. Write about 20 development
    follow-ups first, then compare searching with the previous turn added against rewriting the question. Test: the answer is in the text
    as often as for the same question asked in full.
 3. **The page.** PDF, conversation, typed questions, click to the source page. Test: driven in a real browser.
@@ -45,6 +45,35 @@ Page numbers come from the index, never from the model. The PDF is not copied, u
 7. **Check before "done".** Frozen questions once, three runs, blind grading; independent review.
 
 Then: pairing (QR code with a secret, local network only, encrypted), and the phone alone (shorter prompt or smaller model).
+
+## Results of steps 1 and 2 (2026-12-22, development questions only)
+Marks: blind, by Claude, 15 of 15 planted answers marked as they should be on each sheet; no independent second grader. Data: `~/ibeto-data/pdfchat/out/core`
+and `out/follow`. The bench commands are `app`, `followups` and `answer`.
+
+**Step 1.** `ibeto --pdf FILE`: typed questions, pages of the text used shown after each answer, nothing saved. Same passages as the
+old bench on 45 of 45 questions. Three runs: 30 of 32 right and 13 of 13 declined in each (en7 and en9 wrong, as before). First word after 0.64 s
+(median, one run). A question's language is now detected: "¿" means Spanish, and a question too short to tell keeps the language before it.
+
+**Step 2.** 24 follow-ups in `scripts/pdf_chat_followups.py`, written before any search saw them: 18 that need the turn before, 3 on a new subject,
+3 that the document does not answer. Is the whole answer in the 2700 characters given to the model?
+| what is searched | 18 follow-ups | 35 on a new subject (3 + the development questions, each after an unrelated one) |
+|---|---|---|
+| the words as said | 10 | 35 |
+| the question before + the words | 14 | 27 |
+| the question before, its answer + the words | 13 | 18 |
+| rewritten by Qwen3-4B as a full question (0.16 s) | 15 | 33 |
+| **as said and rewritten, best passages of each in turn** (built in) | **17** | **34** |
+| the same question asked in full (what one could hope for) | 16 | 35 |
+
+- Adding the turn before pulls a new subject back to the old one. Rewriting does so less, but sometimes ties the question to the old
+  subject ("the original risk framework" became "... for data poisoning") or misses the point ("Can it be reduced?").
+- The rewriting prompt and "in turn" were chosen on these same questions, after seeing the first results: expect somewhat less on new ones.
+  At 1300 characters "in turn" has no advantage (14 and 32, against 15 and 31 for rewritten alone): to be seen again for the phone.
+- Whole conversation, three runs: 19 of 21 follow-ups right, 3 of 3 declined in each. Wrong each time: f5 (the text says "gF", the search does not
+  find it) and f16 ("does the opposite also happen?": the passage is there, the model repeats automation bias).
+- Development questions after an unrelated one, one run: 30 of 32 right (not en9 ni11), 13 of 13 declined.
+- A follow-up costs about half a second more: first word after 1.16 s against 0.64 s (medians, one run each, other questions).
+- Not tested: a follow-up to a follow-up, and more than one earlier turn (the app keeps the last three).
 
 ## Decisions for the user
 - Frozen questions can be spent only once. Proposal: `frozen` (66) for the computer, `frozen2` (72) for the phone alone.

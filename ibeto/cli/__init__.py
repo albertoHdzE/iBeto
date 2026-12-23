@@ -12,8 +12,10 @@ In voice mode you can also TYPE any of these at the "[Enter to speak]" prompt
 
 import argparse
 import re
+import subprocess
 import sys
 import time
+from pathlib import Path
 
 from openai import APIConnectionError
 
@@ -484,6 +486,39 @@ def run_voice(stats: bool = False, resume: bool = False, think: bool | None = No
         save_history(session.messages, cfg.history_path())
 
 
+def run_pdf(pdf: Path, stats: bool = False) -> int:
+    """Typed questions about one PDF. Nothing is saved: neither the document nor the conversation."""
+    from ibeto.pdf.session import pdf_models
+
+    if not pdf.is_file():
+        print(f"No such file: {pdf}", file=sys.stderr)
+        return 1
+    print(f"Reading {pdf.name} and loading the models...", flush=True)
+    try:
+        with pdf_models(load_config()) as open_pdf:
+            session = open_pdf(pdf)
+            print("Ask about the document. exit = quit\n")
+            while True:
+                user = input("You > ").strip()
+                if user.lower() in EXIT_WORDS:
+                    break
+                if not user:
+                    continue
+                if _stream_and_print(session, session.backend, user, stats) is None:
+                    return 1
+                print(f"\033[90m[from pages {', '.join(map(str, session.pages))}]\033[0m\n")
+    except (EOFError, KeyboardInterrupt):
+        print()
+    except subprocess.CalledProcessError as exc:
+        print(f"Cannot read this PDF: {(exc.stderr or '').strip()}", file=sys.stderr)
+        return 1
+    except (FileNotFoundError, ValueError, RuntimeError) as exc:
+        print(f"PDF chat cannot start: {exc}", file=sys.stderr)
+        return 1
+    print("Bye.")
+    return 0
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="ibeto", description="Local-first AI companion.")
     parser.add_argument(
@@ -520,7 +555,17 @@ def main() -> None:
         "level (fr1=beginner .. fr3=advanced) for immersion. 'all' = auto-detect "
         "the mix (default). Switch any time in-session with /de, /all, etc.",
     )
+    parser.add_argument(
+        "--pdf",
+        type=Path,
+        metavar="FILE",
+        help="Ask typed questions about a PDF, answered on this computer.",
+    )
     args = parser.parse_args()
+    if args.pdf:
+        if args.voice or args.telegram:
+            parser.error("--pdf takes typed questions only, for now")
+        sys.exit(run_pdf(args.pdf.expanduser(), stats=args.stats))
     if args.telegram:
         from ibeto.channels.telegram import run as run_telegram
 

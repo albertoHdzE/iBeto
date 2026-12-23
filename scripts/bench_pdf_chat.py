@@ -2,6 +2,7 @@
 
     uv run python scripts/bench_pdf_chat.py retrieve --embed GGUF --out F
     uv run python scripts/bench_pdf_chat.py answer --model GGUF --embed GGUF --out F
+    uv run python scripts/bench_pdf_chat.py app --out F [--same-as F]      (the development questions through the app's own code)
     uv run python scripts/bench_pdf_chat.py passages --embed GGUF [--rerank GGUF]
     uv run python scripts/bench_pdf_chat.py pools --embed GGUF --rerank GGUF --size 450 --overlap 0 --pool 20 40 --opening 0 10
     uv run python scripts/bench_pdf_chat.py check          (the frozen questions against their PDFs; runs no model)
@@ -12,92 +13,58 @@ its own hand-labelled controls. Every model runs in llama.cpp (as on the phone).
 import argparse
 import json
 import re
-import socket
-import subprocess
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import contextmanager, nullcontext
+from contextlib import nullcontext
 from pathlib import Path
 
 import numpy as np
 import pdf_chat_questions_frozen as frozen1
 import pdf_chat_questions_frozen2 as frozen2
+from pdf_chat_followups import FOLLOW
 from pdf_chat_questions import NEEDS, Q
 
+from ibeto.config import load_config
 from ibeto.eval.metrics import hit_rate_at_k, reciprocal_rank
+from ibeto.llm.lmstudio import LMStudioBackend
 from ibeto.packs.lesson_path import pdf_page, quote_on, sha256, squashed
 from ibeto.pdf.chat import (
     CHUNK_CHARS,
     NEIGHBOUR_WEIGHT,
     OVERLAP_CHARS,
-    Hit,
     Index,
+    gather,
     messages,
     read_pdf,
+)
+from ibeto.pdf.models import embedder, embedding_server, post, rerank, rerank_server, server
+from ibeto.pdf.session import (
+    LANGUAGES,
+    OPENING,
+    OVERLAP,
+    POOL,
+    SIZE,
+    find,
+    in_turn,
+    language_of,
+    pdf_models,
+    rewrite,
 )
 
 DATA = Path.home() / "ibeto-data/pdfchat"
 PAGES = {"en": 24, "es": 9, "nist": 64}
 NATIVE = {"en": "English", "es": "Spanish", "nist": "English"}
-SERVER = DATA / "llama.cpp/build/bin/llama-server"  # 1e7cca6; older builds do not know gemma-embedding2
 K = 5
 FROZEN = {"frozen": (frozen1, (66, 22)), "frozen2": (frozen2, (72, 20))}  # folder: (questions, (how many, not answered))
-# Query/document prefixes from each model's card.
-PREFIX = {"embeddinggemma": ("task: search result | query: ", "title: none | text: "),
-          "Qwen3-Embedding": ("Instruct: Given a question, retrieve passages that answer it\nQuery: ", "")}
-
-
-@contextmanager
-def server(model: str, *extra: str):
-    with socket.socket() as s:  # a free port, so that runs of different models can go side by side
-        s.bind(("127.0.0.1", 0))
-        port = s.getsockname()[1]
-    p = subprocess.Popen([str(SERVER), "-m", model, "--port", str(port), "-ngl", "99", *extra],
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    try:
-        for _ in range(240):
-            if p.poll() is not None:
-                raise RuntimeError(f"llama-server exited {p.returncode}: {model}")
-            try:
-                urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=1)
-                break
-            except OSError:
-                time.sleep(0.25)
-        yield f"http://127.0.0.1:{port}"
-    finally:
-        p.terminate()
-        p.wait()
-
-
-def post(url: str, body: dict) -> dict:
-    r = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json"})
-    return json.load(urllib.request.urlopen(r, timeout=300))
-
-
-def embedder(base: str, model: str):
-    q, d = next(v for k, v in PREFIX.items() if k in Path(model).name)
-
-    def embed(texts, is_query):
-        rows = []
-        for i in range(0, len(texts), 16):
-            out = post(f"{base}/v1/embeddings", {"input": [(q if is_query else d) + t for t in texts[i:i + 16]]})
-            rows += [x["embedding"] for x in sorted(out["data"], key=lambda x: x["index"])]
-        return np.array(rows, dtype=np.float32)
-    return embed
 
 
 def indexes(embed, size=CHUNK_CHARS, overlap=OVERLAP_CHARS, neighbours=NEIGHBOUR_WEIGHT):
     return {d: Index(read_pdf(DATA / f"pdfs/{d}.pdf", n, size, overlap), embed, neighbours) for d, n in PAGES.items()}
 
 
-def emb_args(model):
-    return ("--embedding", "-c", "8192", "-ub", "8192", "-b", "8192",
-            *(("--pooling", "last") if "Qwen3" in model else ()))
-
-
 def retrieve(a):
-    with server(a.embed, *emb_args(a.embed)) as base:
+    with embedding_server(a.embed) as base:
         t0 = time.perf_counter()
         ix = indexes(embedder(base, a.embed))
         rows = [{"id": i, "same_language": lang == NATIVE[d], "gold": gold,
@@ -127,6 +94,10 @@ def check(a):
     dev = {d: [pdf_page(DATA / f"pdfs/{d}.pdf", p, raw=False) for p in range(1, n + 1)] for d, n in PAGES.items()}
     needs = [(i, d, p, q) for i, d, *_ in Q for need in NEEDS.get(i, ()) for p, q in need]
     bad += misquoted(needs, dev)
+    doc_of = {x[0]: x[1] for x in Q}
+    bad += misquoted([(i, doc_of[b], p, q) for i, b, _, _, _, needs, _ in FOLLOW for need in needs for p, q in need], dev)
+    seen += [(x[0], x[3]) for x in FOLLOW]
+    print("follow-ups:", len(FOLLOW), "questions,", sum(not x[5] for x in FOLLOW), "not in the document")
     if set(NEEDS) != {x[0] for x in Q if x[4]}:
         bad.append("NEEDS and the answered development questions differ")
     for folder, (part, counts) in FROZEN.items():
@@ -162,40 +133,15 @@ def misquoted(quotes, pages) -> list[str]:
             if len(squashed(q)[0]) < 8 or not 1 <= p <= len(pages[d]) or not quote_on(q, squashed(pages[d][p - 1]))]
 
 
-def gather(chunks, ranked: list[int], budget: int, around: int = 0) -> list[Hit]:
-    """Text for the prompt, in document order: the ranked chunks, each with `around` neighbours of its page, neighbours that touch joined,
-    until `budget` characters are used (the first chunk always goes in)."""
-    taken: set[int] = set()
-    for i in ranked:
-        new = {j for j in range(i - around, i + around + 1) if 0 <= j < len(chunks) and chunks[j].page == chunks[i].page} - taken
-        if taken and sum(len(chunks[j].text) for j in taken | new) > budget:
-            break
-        taken |= new
-    out, last = [], None
-    for j in sorted(taken):
-        if last == j - 1 and chunks[last].page == chunks[j].page:
-            out[-1] = Hit(chunks[j].page, out[-1].text + " " + chunks[j].text, 0)
-        else:
-            out.append(Hit(chunks[j].page, chunks[j].text, 0))
-        last = j
-    return out
-
-
 def reranker(model: str | None):
-    return server(model, "--reranking", "-c", "8192", "-ub", "8192", "-b", "8192") if model else nullcontext()
-
-
-def rerank(base: str, question: str, chunks, ranked: list[int]) -> list[int]:
-    """The candidates put in the order of a model that reads question and chunk together."""
-    out = post(f"{base}/v1/rerank", {"query": question, "documents": [chunks[i].text for i in ranked]})["results"]
-    return [ranked[x["index"]] for x in sorted(out, key=lambda x: -x["relevance_score"])]
+    return rerank_server(model) if model else nullcontext()
 
 
 def passages(a):
     """Development set: how often the whole answer is in the text given to the model, by chunk size, neighbours, search
     mode and text budget."""
     rows = [x for x in Q if x[4]]
-    with server(a.embed, *emb_args(a.embed)) as base, \
+    with embedding_server(a.embed) as base, \
             reranker(a.rerank) as rb:
         emb = embedder(base, a.embed)
         print(f"answer in the text, of {len(rows)} questions; columns = characters allowed")
@@ -221,7 +167,7 @@ def pools(a):
     """Development set, with the reranker: is the whole answer in the text given to the model, by number of candidates and
     places kept for the opening. One chunk size and neighbour weight per call, so that calls can go side by side."""
     rows = [x for x in Q if x[4]]
-    with server(a.embed, *emb_args(a.embed)) as base, reranker(a.rerank) as rb:
+    with embedding_server(a.embed) as base, reranker(a.rerank) as rb:
         ix = indexes(embedder(base, a.embed), a.size, a.overlap, a.neighbours)
         for pool in a.pool:
             for opening in a.opening:
@@ -235,17 +181,20 @@ def pools(a):
 
 
 def answer(a):
-    with server(a.embed, *emb_args(a.embed)) as eb, reranker(a.rerank) as rb, \
+    with embedding_server(a.embed) as eb, reranker(a.rerank) as rb, \
             server(a.model, "-c", "16384", "-np", "4", "--jinja", "--reasoning-budget", "0") as lb:
         ix = indexes(embedder(eb, a.embed), a.size, a.overlap, a.neighbours)
 
-        def find(d, q):
+        def passages_for(d, q):
             if not a.budget:
                 return ix[d].search(q, a.k, a.search), []
-            pool = ix[d].candidates(q, a.pool, a.opening) if rb else ix[d].ranking(q, 40, a.search)
-            ranked = rerank(rb, q, ix[d].chunks, pool) if rb else pool
-            return gather(ix[d].chunks, ranked, a.budget), [ix[d].chunks[i].text for i in pool]
-        found = [find(item[1], item[3]) for item in Q]  # here: SQLite stays in its own thread
+            if rb:
+                hits, pool = find(ix[d], rb, q, budget=a.budget, pool=a.pool, opening=a.opening)
+            else:
+                pool = ix[d].ranking(q, 40, a.search)
+                hits = gather(ix[d].chunks, pool, a.budget)
+            return hits, [ix[d].chunks[i].text for i in pool]
+        found = [passages_for(item[1], item[3]) for item in Q]  # here: SQLite stays in its own thread
 
         def one(item, hits_pool):
             hits, pool = hits_pool
@@ -266,9 +215,97 @@ def answer(a):
           "| median prompt tokens", int(np.median([r["prompt_tokens"] for r in rows])))
 
 
+def said_before(kind: str) -> list[tuple]:
+    """(question as in Q, the question before it or None): single questions, follow-ups, or each question after an
+    unrelated one (five places before it in the list), where the turn before can only do harm."""
+    if kind == "single":
+        return [(x, None) for x in Q]
+    by_id = {x[0]: x for x in Q}
+    if kind == "followups":
+        return [((i, by_id[b][1], lang, q, [p for need in needs for p, _ in need], ref), by_id[b])
+                for i, b, lang, q, _, needs, ref in FOLLOW]
+    return [(x, known[n - 5]) for d in PAGES for known in [[x for x in Q if x[1] == d]] for n, x in enumerate(known)]
+
+
+def app(a):
+    """Development questions through the app's own code (`ibeto --pdf`), each in a new conversation; --out as `answer`."""
+    reply = {r["id"]: r["answer"] for r in json.loads(Path(a.answers).read_text())["rows"]} if a.answers else {}
+    rows, ms = [], []
+    with pdf_models(load_config()) as open_pdf:
+        sessions = {d: open_pdf(DATA / f"pdfs/{d}.pdf") for d in PAGES}
+        for (i, d, lang, q, gold, ref), before in said_before(a.questions):
+            s = sessions[d]
+            s.messages, s.language = s.messages[:1], "en"
+            if before:
+                s.messages += [{"role": "user", "content": before[3]}, {"role": "assistant", "content": reply[before[0]]}]
+                s.language = language_of(before[3])
+            t0, text = time.perf_counter(), ""
+            for delta in s.stream(q):
+                if not text:
+                    ms.append((time.perf_counter() - t0) * 1000)
+                text += delta
+            rows.append({"id": i, "doc": d, "language": lang, "detected": LANGUAGES[s.language], "question": q, "gold": gold, "ref": ref,
+                         "before": before and before[3],
+                         "pages": [h.page for h in s.hits], "passages": [h.text for h in s.hits], "answer": text.strip(),
+                         "prompt_tokens": s.backend.last_usage.prompt_tokens})
+    Path(a.out).write_text(json.dumps({"app": True, "rows": rows}, indent=1, ensure_ascii=False))
+    print(len(rows), "answers; empty:", sum(not r["answer"] for r in rows),
+          "| language not detected:", [(r["id"], r["detected"]) for r in rows if r["detected"] != r["language"]],
+          f"| first word after {np.median(ms):.0f} ms (median)")
+    if a.same_as:
+        want = {r["id"]: r for r in json.loads(Path(a.same_as).read_text())["rows"]}
+        differ = [r["id"] for r in rows if any(r[k] != want[r["id"]][k] for k in ("pages", "passages"))]
+        same = sum(r["answer"] == want[r["id"]]["answer"] for r in rows)
+        print(f"same passages as {Path(a.same_as).name}: {len(rows) - len(differ)}/{len(want)} {differ}; same answer, word for word: {same}")
+        if differ or len(rows) != len(want):
+            raise SystemExit(1)
+
+
+def followups(a):
+    """What to search for when the question is a follow-up: is its answer in the text given to the model? Also for the
+    development questions said after an unrelated one, where the turn before can only do harm. --answers: output of `app`."""
+    cfg = load_config()
+    reply = {r["id"]: r["answer"] for r in json.loads(Path(a.answers).read_text())["rows"]}
+    asked, doc = ({x[0]: x[n] for x in Q} for n in (3, 1))
+    rows = [(i, b, q, full, needs) for i, b, _, q, full, needs, _ in FOLLOW if needs]
+    rows += [(x[0], b[0], x[3], x[3], NEEDS[x[0]]) for x, b in said_before("after-another") if x[4]]
+    with embedding_server(cfg.pdf_embed_model) as eb, rerank_server(cfg.pdf_rerank_model) as rb, \
+            server(cfg.pdf_model, "-c", "8192", "-np", "1", "--jinja") as lb:
+        ix = indexes(embedder(eb, cfg.pdf_embed_model), SIZE, OVERLAP)
+        writer = LMStudioBackend(f"{lb}/v1", model="answer model", temperature=0, max_tokens=100)
+        rewrite(writer, "", "", "warm-up", "English")
+        new, ms = [], []
+        for _, b, q, *_ in rows:  # one at a time, to time them
+            t0 = time.perf_counter()
+            new.append(rewrite(writer, asked[b], reply[b], q, LANGUAGES[language_of(q, language_of(asked[b]))]))
+            ms.append((time.perf_counter() - t0) * 1000)
+
+        def one(row, new):
+            i, b, q, full, needs = row
+            index = ix[doc[b]]
+            said = {"alone": q, "in full": full, "question before + it": f"{asked[b]} {q}",
+                    "question, answer + it": f"{asked[b]} {reply[b]} {q}", "rewritten": new}
+            by_text = {t: rerank(rb, t, index.chunks, index.candidates(t, POOL, OPENING)) for t in set(said.values())}
+            ranked = {w: by_text[t] for w, t in said.items()}
+            ranked["alone, rewritten in turn"] = in_turn(ranked["alone"], ranked["rewritten"])
+            found = {w: {n: answer_found(needs, [h.text for h in gather(index.chunks, r, n)]) for n in (900, 1300, 2700)}
+                     for w, r in ranked.items()}
+            return {"id": i, "before": b, "question": q, "rewritten": new, "found": found}
+        with ThreadPoolExecutor(4) as ex:  # search by meaning only: no SQLite here
+            out = list(ex.map(one, rows, new))
+    Path(a.out).write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    print(f"rewriting: {np.median(ms):.0f} ms (median), {max(ms):.0f} at most")
+    for name, test in (("follow-ups", lambda i: i[0] == "f"), ("a new subject (n1-n3 and the development questions)", lambda i: i[0] != "f")):
+        part = [x for x in out if test(x["id"])]
+        print(f"{name}, {len(part)}: answer in the text, by characters allowed")
+        for w in part[0]["found"]:
+            print(f"  {w:25} " + " | ".join(f"{n}: {sum(x['found'][w][n] for x in part)} " + " ".join(x["id"] for x in part if not x["found"][w][n])
+                                            for n in (900, 1300, 2700)))
+
+
 def latency(a):
     """Development set, one question at a time on this Mac: ms to find, to rerank and to the first whole sentence."""
-    with server(a.embed, *emb_args(a.embed)) as eb, reranker(a.rerank) as rb, server(a.model, "-c", "8192", "-np", "1", "--jinja") as lb:
+    with embedding_server(a.embed) as eb, reranker(a.rerank) as rb, server(a.model, "-c", "8192", "-np", "1", "--jinja") as lb:
         ix = indexes(embedder(eb, a.embed), 450, 0)
         rows = []
         for i, d, lang, q, *_ in [Q[0], *Q[::3]]:  # the first one only warms the models up
@@ -299,6 +336,14 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check")
+    s = sub.add_parser("app")
+    s.add_argument("--out", required=True)
+    s.add_argument("--same-as", help="output of `answer`: fail unless every question got the same passages")
+    s.add_argument("--questions", choices=("single", "followups", "after-another"), default="single")
+    s.add_argument("--answers", help="output of `app`: the answers to the questions before (not for single)")
+    s = sub.add_parser("followups")
+    s.add_argument("--answers", required=True)
+    s.add_argument("--out", required=True)
     for name in ("retrieve", "answer", "passages", "pools", "latency"):
         s = sub.add_parser(name)
         s.add_argument("--embed", required=True)
@@ -323,4 +368,4 @@ if __name__ == "__main__":
             s.add_argument("--seed", type=int, default=1)
             s.add_argument("--search", choices=("words", "meaning", "hybrid"), default="hybrid")
     args = ap.parse_args()
-    {"retrieve": retrieve, "answer": answer, "check": check, "passages": passages, "pools": pools, "latency": latency}[args.cmd](args)
+    {"retrieve": retrieve, "answer": answer, "check": check, "app": app, "followups": followups, "passages": passages, "pools": pools, "latency": latency}[args.cmd](args)

@@ -3,14 +3,13 @@
     uv run python scripts/make_phone_docs.py OUT.json "Name=file.pdf" ...
 """
 import json
-import re
-import subprocess
 import sys
 from pathlib import Path
 
-from bench_pdf_chat import PREFIX, K
+from bench_pdf_chat import K
 
 from ibeto.pdf.chat import read_pdf
+from ibeto.pdf.models import PREFIX
 from ibeto.prompts import load_prompt
 
 out, *specs = sys.argv[1:]
@@ -19,8 +18,7 @@ docs = []
 for spec in specs:
     name, _, file = spec.partition("=")
     pdf = Path(file).expanduser()
-    info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True, check=True).stdout
-    chunks = read_pdf(pdf, int(re.search(r"Pages:\s+(\d+)", info)[1]))
+    chunks = read_pdf(pdf)
     if not chunks:
         sys.exit(f"{pdf}: no text (a scan needs OCR first)")
     docs.append({"name": name, "chunks": [{"page": c.page, "text": c.text} for c in chunks]})

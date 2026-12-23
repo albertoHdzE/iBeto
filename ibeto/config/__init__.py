@@ -42,6 +42,12 @@ class Config:
     # Vision
     camera_index: int = 0  # OpenCV camera index (iPhone via Continuity is usually 0 or 1)
 
+    # PDF chat (--pdf FILE): llama.cpp's server and three GGUF files, all on this computer
+    pdf_server: str = "~/ibeto-data/pdfchat/llama.cpp/build/bin/llama-server"
+    pdf_model: str = "~/ibeto-data/pdfchat/gguf/Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
+    pdf_embed_model: str = "~/ibeto-data/pdfchat/gguf/embeddinggemma-2-Q8_0.gguf"
+    pdf_rerank_model: str = "~/ibeto-data/pdfchat/gguf/bge-reranker-v2-m3-Q8_0.gguf"
+
     def history_path(self) -> Path:
         """Absolute path to the history file (anchored at the project root)."""
         p = Path(self.history_file)

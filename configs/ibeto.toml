@@ -90,3 +90,10 @@ tts_piper_dir = ""                 # Piper cache dir. Empty = ~/.cache/ibeto/pip
 # OpenCV camera index; iPhone via Continuity Camera is usually 0 or 1.
 camera_index = 0
 
+# --- PDF chat (uv run ibeto --pdf FILE) ---
+# llama.cpp's server (1e7cca6 or later: older builds do not know EmbeddingGemma 2) and the
+# three models measured with scripts/bench_pdf_chat.py. LM Studio is not used here.
+pdf_server = "~/ibeto-data/pdfchat/llama.cpp/build/bin/llama-server"
+pdf_model = "~/ibeto-data/pdfchat/gguf/Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
+pdf_embed_model = "~/ibeto-data/pdfchat/gguf/embeddinggemma-2-Q8_0.gguf"
+pdf_rerank_model = "~/ibeto-data/pdfchat/gguf/bge-reranker-v2-m3-Q8_0.gguf"

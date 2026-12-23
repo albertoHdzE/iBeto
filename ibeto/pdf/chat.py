@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from ibeto.packs.lesson_path import pdf_page
+from ibeto.packs.lesson_path import pdf_page, pdf_pages
 from ibeto.prompts import load_prompt
 
 CHUNK_CHARS = 900
@@ -52,8 +52,8 @@ def chunk_page(page: int, text: str, size: int = CHUNK_CHARS, overlap: int = OVE
     return [*out, Chunk(page, cur)] if cur else out
 
 
-def read_pdf(pdf: Path, pages: int, size: int = CHUNK_CHARS, overlap: int = OVERLAP_CHARS) -> list[Chunk]:
-    return [c for p in range(1, pages + 1) for c in chunk_page(p, pdf_page(pdf, p, raw=False), size, overlap)]
+def read_pdf(pdf: Path, pages: int | None = None, size: int = CHUNK_CHARS, overlap: int = OVERLAP_CHARS) -> list[Chunk]:
+    return [c for p in range(1, (pages or pdf_pages(pdf)) + 1) for c in chunk_page(p, pdf_page(pdf, p, raw=False), size, overlap)]
 
 
 class Index:
@@ -115,6 +115,25 @@ def spread(vectors: np.ndarray, chunks: list[Chunk], weight: float) -> np.ndarra
 
 def _unit(m: np.ndarray) -> np.ndarray:
     return m / np.linalg.norm(m, axis=1, keepdims=True)
+
+
+def gather(chunks, ranked: list[int], budget: int, around: int = 0) -> list[Hit]:
+    """Text for the prompt, in document order: the ranked chunks, each with `around` neighbours of its page, neighbours that touch joined,
+    until `budget` characters are used (the first chunk always goes in)."""
+    taken: set[int] = set()
+    for i in ranked:
+        new = {j for j in range(i - around, i + around + 1) if 0 <= j < len(chunks) and chunks[j].page == chunks[i].page} - taken
+        if taken and sum(len(chunks[j].text) for j in taken | new) > budget:
+            break
+        taken |= new
+    out, last = [], None
+    for j in sorted(taken):
+        if last == j - 1 and chunks[last].page == chunks[j].page:
+            out[-1] = Hit(chunks[j].page, out[-1].text + " " + chunks[j].text, 0)
+        else:
+            out.append(Hit(chunks[j].page, chunks[j].text, 0))
+        last = j
+    return out
 
 
 def messages(question: str, hits: list[Hit], language: str, history: list[dict] = ()) -> list[dict]:
