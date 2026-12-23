@@ -39,7 +39,7 @@ Page numbers come from the index, never from the model. The PDF is not copied, u
 3. **The page.** DONE, see "Results of step 3". PDF, conversation, typed questions, click to the source page. Test: driven in a real browser.
 4. **Voice, push-to-talk.** DONE but for the 2 s, see "Results of step 4". Whisper on the GPU (CPU as fallback), streamed voice. Test: 15 spoken development questions, median from
    release to first sound 2 s or less, measured end to end; recognition errors counted, names and numbers above all.
-5. **Hands-free and interruption.** Voice detection, echo cancellation. Test: sound stops within 0.3 s; no answer to its own voice
+5. **Hands-free and interruption.** Built, see "Step 5"; a real room is still to be tried. Voice detection, echo cancellation. Test: sound stops within 0.3 s; no answer to its own voice
    in 10 minutes on loudspeakers.
 6. **Voice choice.** Blind round 2, several speakers per language; licence of each voice's weights checked first.
 7. **Check before "done".** New follow-ups written first (the frozen sets have none). Frozen questions once, three runs, blind grading; independent review.
@@ -169,7 +169,18 @@ it is on, the page sends iBeto on this computer all that the microphone hears, w
   Comparing the words instead failed: Whisper makes up words from cut scraps ("Work.", "Jill?").
 - If it still hears itself twice in one answer, it speaks that answer to the end without listening, and says so.
 - Saying a sentence of the answer again while it is spoken is taken for echo when it is not recognised by its sound.
-STEP5_RESULT
+
+Results, `scripts/pdf_handsfree_browser_test.py`: the real command and models in Chromium 145, saved synthetic questions played into a virtual microphone, one PDF:
+- **First word to silence:** 0.18-0.23 s in 5 interruptions, one run by itself (goal 0.3 s); 0.18-0.28 s in 5 more with echo at a tenth of the loudness.
+  The way out of the computer comes on top (0.03 s here, 0.25 s through Bluetooth).
+- **Its own voice:** 610 s in 64 answers, heard at 10 to 100 % of their loudness without echo cancellation: no question made up, no false pause. They are the
+  same 4 questions again and again, and the echo is clean, without a room: a real loudspeaker and microphone are still to be tried.
+- **Last word to first sound:** median 2.34 s, 10 questions. About 0.7 s of it is waiting to know that the speaker has finished; holding the button has no such wait (1.82 s, 5 questions).
+- First two words heard in 10 of 10. "Stop" said aloud ends the sound without a question. Hold-to-talk and page tests still pass.
+- When the echo is as loud as the person, only the Stop button or headphones interrupt.
+
+Not tested: a real voice, room, microphone or echo cancellation; a cough; two people; music or television; WebKit hands-free; pauses longer than 0.6 s inside a
+question (they end it). Open: independent review. Then step 6, the voice.
 
 ### Voice models to try for the natural version (model cards read on 2026-12-22, nothing run)
 | model | what | licence | on this Mac |
