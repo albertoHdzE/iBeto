@@ -184,6 +184,7 @@ async function release() {
   const all = new Int16Array(mine.heard.reduce((n, x) => n + x.length, 0));
   let n = 0;
   for (const x of mine.heard) for (const v of x) all[n++] = Math.max(-1, Math.min(1, v)) * 32767;
+  if (!mic?.flowing) return $("#notice").textContent || notice("The microphone is not on yet. Has the browser asked you to allow it?");
   if (all.length < 16000 * 0.3) return notice("Hold the button while you speak, and let go when you have finished.");
   setBusy(true);
   try {

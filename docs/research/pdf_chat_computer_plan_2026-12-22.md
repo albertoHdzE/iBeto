@@ -126,6 +126,26 @@ the answer is spoken sentence by sentence while the rest is written. A typed que
   the way out of the computer 1.85 s. The way out was not recorded in the first run, so the two cannot be compared exactly.
 - Not tested: the fix with a real microphone, the microphone in Safari or Firefox.
 
+## Beta (user, 2026-12-22): finish this version first, then make it natural
+Steps 1-4 are the beta: hold to talk, answers from the document only. Steps 5 and 6 (hands-free, interruption, livelier answers, voice) come after.
+Checked besides the results above:
+- 528 pages (the development PDFs repeated): opens in 36 s, answers in 1.9 s, jumps land on the right page, also on a turned page, in Chromium and WebKit.
+- Not a PDF, empty, scanned (no text) or locked with a password: a message and the end, no crash.
+- No microphone: the page says so, typed questions still work.
+Open: independent review; the frozen questions, not run (proposal: keep them until after the natural version, which changes the prompt).
+
+### Voice models to try for the natural version (model cards read on 2026-12-22, nothing run)
+| model | what | licence | on this Mac |
+|---|---|---|---|
+| AmphionLive-1.0 9B | listens while it speaks, can be interrupted, calls tools (so it could call our search) | Apache 2.0, backbone MIT | has a Mac (MLX) version, 16 GB or more |
+| Sophon-Realtime v2 29B | the same; 14 languages; best figures of its own card | Apache 2.0 | no: Linux and a GPU with 80 GB |
+| Haru 122B preview | listens and speaks at once | Apache 2.0 | no Mac version named; Haru-4B has one, but is "not a reliable source of facts" |
+| Fish Realtime1-Mini-Thinker 35B-A3B | speech in, text out, calls tools | own licence, limits on commercial use | GGUF exists |
+| MoshiRAG | listens and speaks at once and looks facts up | CC BY 4.0 | not stated |
+| Caramel-2 1.1B | voice only, laughs and hesitates; two voices, English only | Apache 2.0 | made for it |
+First to try: AmphionLive with our search as its tool, against our own chain with interruption added. It must keep today's 30 of 32 right and 13 of 13
+declined; its languages besides English are not stated on the card.
+
 ## Decisions for the user
 - Frozen questions can be spent only once. Proposal: `frozen` (66) for the computer, `frozen2` (72) for the phone alone.
 - Answer model: start with Qwen3-4B, the one measured. A larger one is possible here but must beat it on the development set.
