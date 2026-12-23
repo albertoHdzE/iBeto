@@ -266,11 +266,40 @@ def answer(a):
           "| median prompt tokens", int(np.median([r["prompt_tokens"] for r in rows])))
 
 
+def latency(a):
+    """Development set, one question at a time on this Mac: ms to find, to rerank and to the first whole sentence."""
+    with server(a.embed, *emb_args(a.embed)) as eb, reranker(a.rerank) as rb, server(a.model, "-c", "8192", "-np", "1", "--jinja") as lb:
+        ix = indexes(embedder(eb, a.embed), 450, 0)
+        rows = []
+        for i, d, lang, q, *_ in [Q[0], *Q[::3]]:  # the first one only warms the models up
+            t = [time.perf_counter()]
+            pool = ix[d].candidates(q, 40, 10)
+            t.append(time.perf_counter())
+            hits = gather(ix[d].chunks, rerank(rb, q, ix[d].chunks, pool), a.budget)
+            t.append(time.perf_counter())
+            body = {"messages": messages(q, hits, lang), "temperature": 0.3, "seed": 1, "max_tokens": 300, "stream": True}
+            text, first = "", None
+            with urllib.request.urlopen(urllib.request.Request(f"{lb}/v1/chat/completions", json.dumps(body).encode(),
+                                                               {"Content-Type": "application/json"}), timeout=300) as r:
+                for line in r:
+                    if line.startswith(b"data: {"):
+                        delta = (json.loads(line[6:])["choices"] or [{}])[0].get("delta", {})
+                        text += delta.get("content") or ""
+                        if first is None and re.search(r"[.!?](\s|$)|[。！？]", text):
+                            first = time.perf_counter()
+            end = time.perf_counter()
+            rows.append([(t[1] - t[0]) * 1000, (t[2] - t[1]) * 1000, ((first or end) - t[2]) * 1000, ((first or end) - t[0]) * 1000])
+    r = np.array(rows[1:])
+    print(f"{Path(a.model).name}, {a.budget} characters, {len(r)} questions; median (min-max) ms")
+    for name, c in zip(("search", "rerank 40", "first sentence", "all three"), r.T, strict=True):
+        print(f"  {name:15} {np.median(c):.0f} ({c.min():.0f}-{c.max():.0f})")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check")
-    for name in ("retrieve", "answer", "passages", "pools"):
+    for name in ("retrieve", "answer", "passages", "pools", "latency"):
         s = sub.add_parser(name)
         s.add_argument("--embed", required=True)
         if name != "retrieve":
@@ -282,6 +311,9 @@ if __name__ == "__main__":
             many = {"nargs": "+"} if name == "pools" else {}
             s.add_argument("--pool", type=int, default=[40] if many else 40, help="chunks the reranker reads", **many)
             s.add_argument("--opening", type=int, default=[0] if many else 0, help="of these, from the start", **many)
+        if name == "latency":
+            s.add_argument("--model", required=True)
+            s.add_argument("--budget", type=int, default=2700)
         if name in ("retrieve", "answer"):
             s.add_argument("--out", required=True)
         if name == "answer":
@@ -291,4 +323,4 @@ if __name__ == "__main__":
             s.add_argument("--seed", type=int, default=1)
             s.add_argument("--search", choices=("words", "meaning", "hybrid"), default="hybrid")
     args = ap.parse_args()
-    {"retrieve": retrieve, "answer": answer, "check": check, "passages": passages, "pools": pools}[args.cmd](args)
+    {"retrieve": retrieve, "answer": answer, "check": check, "passages": passages, "pools": pools, "latency": latency}[args.cmd](args)
