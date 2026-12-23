@@ -11,8 +11,9 @@ import os
 import sys
 
 REPO, REVISION = "mlx-community/ZONOS3-Mini", "c3b1320037be83fdbe57586bd6678573de1789f4"  # Apache 2.0
-# Built-in voices, most of them as in the user's first blind round. No Japanese one exists: "sakura" is an English voice.
-VOICES = {"en": "savannah", "de": "liesel", "fr": "gaspard", "es": "ximena", "it": "ginevra", "pt": "leonor", "zh": "meilin",
+# Built-in voices, most of them as in the first blind round; English is British, as the user prefers (2026-12-23). No Japanese one exists: "sakura" is an English voice.
+SPEED = {"en": 0.9}  # the user likes it a little slow (2026-12-23)
+VOICES = {"en": "imogen", "de": "liesel", "fr": "gaspard", "es": "ximena", "it": "ginevra", "pt": "leonor", "zh": "meilin",
           "ja": "sakura"}
 
 
@@ -34,7 +35,7 @@ def main() -> None:
     model = load_model(folder)
 
     def speak(text, lang):
-        for part in model.generate(text, voice=VOICES[lang], lang_code=lang, stream=True, streaming_interval=0.4):
+        for part in model.generate(text, voice=VOICES[lang], lang_code=lang, speed=SPEED.get(lang, 1.0), stream=True, streaming_interval=0.4):
             pcm = (np.clip(np.asarray(part.audio, dtype=np.float32).reshape(-1), -1, 1) * 32767).astype("<i2")
             say(pcm=base64.b64encode(pcm.tobytes()).decode(), rate=part.sample_rate)
 

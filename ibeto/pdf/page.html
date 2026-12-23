@@ -292,7 +292,7 @@ async function theyFinished() {
   if (mine.over && turn === mine.over) sound?.suspend();  // until it is known what was said
   let got;
   try {
-    const r = await fetch(mine.over ? "listen/over" : "listen", {method: "POST", body: pcm16(mine.heard)});
+    const r = await fetch(mine.over ? "listen/over" : "listen/free", {method: "POST", body: pcm16(mine.heard)});
     if (r.status === 413) notice("That was too long: two minutes at most.");
     else if (!r.ok) throw new Error(r.status);
     got = r.ok ? await r.json() : {};

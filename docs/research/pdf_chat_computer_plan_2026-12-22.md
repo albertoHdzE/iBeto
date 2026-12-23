@@ -186,7 +186,11 @@ Results, `scripts/pdf_handsfree_browser_test.py`: the real command and models in
 - Page numbers under "I'm doing well". None are shown now when only a courtesy was said (a fixed list, whole sentences). The scores of the search cannot tell:
   "Yeah, yeah, okay" is above some real questions.
 
-Not tested: these two changes with a real voice; whether the user could interrupt, and heard no answer to its own voice; a cough; two people; music or television; WebKit hands-free. Open: independent review. Then step 6, the voice.
+**The user's answers (same day):** interrupting worked "like a real interruption", and it did not answer its own voice. The last "Thank you." was never said: Whisper
+writes it (or "Amen") for hums, breaths and coughs, as sure as of real words, so hands-free these alone are taken for nothing. Voice: British, female, a little slow is
+preferred: English is now Zonos "imogen" at speed 0.9; to be compared by ear with Ming's Charlotte (5 of 5 in the blind round, but no streaming: a sentence is ready after 0.6-1.8 s).
+
+Not tested: these changes with a real voice; a cough; two people; music or television; WebKit hands-free. Open: independent review. Then step 6, the voice.
 
 ### Voice models to try for the natural version (model cards read on 2026-12-22, nothing run)
 | model | what | licence | on this Mac |

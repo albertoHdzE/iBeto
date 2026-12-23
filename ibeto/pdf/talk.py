@@ -12,6 +12,10 @@ COURTESY = {"hello", "hi", "hey", "good morning", "good afternoon", "good evenin
             "vielen dank", "ja", "tschüss", "auf wiedersehen",
             "bonjour", "salut", "bonsoir", "ça va", "comment ça va", "comment vas tu", "bien et toi", "merci", "merci beaucoup", "oui", "au revoir",
             "こんにちは", "おはよう", "おはようございます", "こんばんは", "お元気ですか", "ありがとう", "ありがとうございます", "はい", "さようなら"}
+# What Whisper writes for a hum, a breath or a cough, as sure as of real words (its own figures cannot tell; tried 2026-12-23). Hands-free, these alone
+# are taken for nothing: a real "thank you" gets no answer, which is no loss.
+NOTHING = {"thank you", "thank you very much", "thanks for watching", "thank you for watching", "you", "bye", "amen", "obrigado", "gracias", "merci", "danke",
+           "mm", "mhm", "hm", "hmm", "hum", "um", "uh", "ah", "aw", "aww", "oh", "ご視聴ありがとうございました", "ありがとうございました"}
 # Nobody ends a question with these. Some may ("what is it about?" is not one of them), and then the answer only comes a little later.
 OPEN_END = set("""the a an and or but of to with from if because that which is are was were my your this's what's i'm it's very um uh so
 el la los las un una y o pero de con si porque que es son era mi tu muy eh al del
@@ -29,11 +33,15 @@ def _plain(text: str) -> str:
     return " ".join(words(text))
 
 
-STOP, COURTESY = ({_plain(s) for s in group} for group in (STOP, COURTESY))
+STOP, COURTESY, NOTHING = ({_plain(s) for s in group} for group in (STOP, COURTESY, NOTHING))
 
 
 def is_stop(heard: str) -> bool:
     return _plain(heard) in STOP
+
+
+def is_nothing(heard: str) -> bool:
+    return _plain(heard) in NOTHING
 
 
 def is_courtesy(said: str) -> bool:

@@ -198,9 +198,19 @@ def test_what_is_heard_over_an_answer(session, pdf):
         ask(url, "Is it?")  # "Yes, from page 99."
         for path, said, text, stop in (("listen/over", "From page 99.", "", False), ("listen", "From page 99.", "From page 99.", False),
                                        ("listen/over", "Stop!", "", True), ("listen", "Stop!", "Stop!", False),
-                                       ("listen/over", "And why?", "And why?", False)):
+                                       ("listen/over", "And why?", "And why?", False), ("listen", "Thank you.", "Thank you.", False)):
             ears.text = said
             assert json.loads(get(url + path, b"\0\0")[1]) == {"text": text, "stop": stop, "echo": not text and not stop, "unfinished": False}
+
+
+def test_noise_heard_hands_free_is_no_question(session, pdf):
+    class Hears:
+        def transcribe(self, sound, only_speech):
+            return "Thank you."
+    with serve(session, pdf, Hears(), Voice()) as url:
+        for path in ("listen/free", "listen/over"):
+            assert json.loads(get(url + path, bytes(2))[1]) == {"text": "", "stop": False, "echo": False, "unfinished": False}
+        assert get(url + "listen/x", bytes(2))[0] == 404
 
 
 def test_echo_is_not_a_question_about_the_answer():

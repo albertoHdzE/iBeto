@@ -18,7 +18,7 @@ import numpy as np
 
 from ibeto.packs.lesson_path import pdf_page_png, pdf_page_sizes
 from ibeto.pdf.session import PdfSession
-from ibeto.pdf.talk import is_stop, is_unfinished
+from ibeto.pdf.talk import is_nothing, is_stop, is_unfinished
 from ibeto.pdf.voice import is_echo, speak_along
 
 PAGE = Path(__file__).with_name("page.html")
@@ -126,7 +126,7 @@ def serve(session: PdfSession, pdf: Path, ears=None, voice=None, turns=None) -> 
         def do_POST(self):
             path = self.path_inside()
             kind, _, who = (path or "").partition("/")
-            if not (path == "ask" or (path in ("listen", "listen/over") and ears) or (kind == "follow" and who and turns)):
+            if not (path == "ask" or (path in ("listen", "listen/free", "listen/over") and ears) or (kind == "follow" and who and turns)):
                 return self.refuse(404)
             length = self.headers.get("Content-Length", "")
             if not length.isdecimal() or int(length) > {"ask": MAX_BODY, "follow": MAX_PIECE}.get(kind, MAX_SOUND):
@@ -135,7 +135,7 @@ def serve(session: PdfSession, pdf: Path, ears=None, voice=None, turns=None) -> 
             if kind == "follow":
                 self.follow(who, body)
             elif kind == "listen":
-                self.listen(body, over=who == "over")
+                self.listen(body, free=bool(who), over=who == "over")
             else:
                 self.ask(body)
 
@@ -152,15 +152,16 @@ def serve(session: PdfSession, pdf: Path, ears=None, voice=None, turns=None) -> 
                 events = followed["turns"].feed(both[:, 0].tobytes(), both[:, 1].tobytes())
             self.reply(json.dumps(events).encode(), "application/json")
 
-        def listen(self, body: bytes, over: bool = False):
-            """The words; `over`: said while an answer was being spoken, so they may be the answer itself, or "stop"."""
+        def listen(self, body: bytes, free: bool = False, over: bool = False):
+            """The words; `free`: heard hands-free, so it may be only a noise; `over`: said while an answer was being spoken, so they may be the answer itself, or "stop"."""
             if len(body) % 2:
                 return self.refuse(400)
             with hearing:
                 text = ears.transcribe(np.frombuffer(body, dtype="<i2").astype(np.float32) / 32768, only_speech=True) if body else ""
             stop = over and is_stop(text)
-            echo = over and not stop and is_echo(text, talk.answer)
-            self.reply(json.dumps({"text": "" if stop or echo else text, "stop": stop, "echo": echo, "unfinished": is_unfinished(text)}).encode(), "application/json")
+            echo = over and not stop and not is_nothing(text) and is_echo(text, talk.answer)
+            nothing = free and is_nothing(text)
+            self.reply(json.dumps({"text": "" if stop or echo or nothing else text, "stop": stop, "echo": echo, "unfinished": is_unfinished(text)}).encode(), "application/json")
 
         def ask(self, body: bytes):
             try:
