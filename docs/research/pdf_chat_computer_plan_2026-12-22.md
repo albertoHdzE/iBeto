@@ -42,7 +42,7 @@ Page numbers come from the index, never from the model. The PDF is not copied, u
 5. **Hands-free and interruption.** Voice detection, echo cancellation. Test: sound stops within 0.3 s; no answer to its own voice
    in 10 minutes on loudspeakers.
 6. **Voice choice.** Blind round 2, several speakers per language; licence of each voice's weights checked first.
-7. **Check before "done".** Frozen questions once, three runs, blind grading; independent review.
+7. **Check before "done".** New follow-ups written first (the frozen sets have none). Frozen questions once, three runs, blind grading; independent review.
 
 Then: pairing (QR code with a secret, local network only, encrypted), and the phone alone (shorter prompt or smaller model).
 
@@ -65,6 +65,14 @@ old bench on 45 of 45 questions. Three runs: 30 of 32 right and 13 of 13 decline
 | **as said and rewritten, best passages of each in turn** (built in) | **17** | **34** |
 | the same question asked in full (what one could hope for) | 16 | 35 |
 
+- The 6 follow-ups outside the first column: the 3 on a new subject are in the second, and the 3 that the document does not answer have no
+  passage to find. All 24 are in the whole-conversation test below.
+- "In turn": two separate searches (as said; rewritten), each with its own 40 candidates and reranking; then the best passage of the first, the
+  best of the second, the second best of the first, and so on, without repeats, up to the same 2700 characters.
+- The two misses: f5 also fails when asked in full, so it is the search (the paper writes "gF"), not the rewriting. ni11 is a rewriting error:
+  as said it is found, but the wrong rewrite took part of the space.
+- Small sample: 17 of 18 has an exact 95 % interval of 73-100 %. "In turn" against rewritten alone is a difference of 3 questions in 53: not proven.
+  The frozen sets hold no follow-ups, so new ones, not used for any choice, are needed before step 7.
 - Adding the turn before pulls a new subject back to the old one. Rewriting does so less, but sometimes ties the question to the old
   subject ("the original risk framework" became "... for data poisoning") or misses the point ("Can it be reduced?").
 - The rewriting prompt and "in turn" were chosen on these same questions, after seeing the first results: expect somewhat less on new ones.
