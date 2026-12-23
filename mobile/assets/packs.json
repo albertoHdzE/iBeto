@@ -72,5 +72,71 @@
       "inputs": "ibeto/packs/data/jpn101_inputs.json",
       "sha256": "2f2da1fcdc9af29afc52a475a6bcb680bf031f8cbcc622dadf4a631463eaa722"
     }
+  },
+  "en": {
+    "lang": "en",
+    "delivery": "bundled",
+    "script": "latin",
+    "chat": "practice",
+    "preview": true,
+    "names": {
+      "English": "English",
+      "Spanish": "inglés",
+      "French": "anglais",
+      "Italian": "inglese",
+      "Portuguese": "inglês"
+    },
+    "file": "en.pack.sqlite",
+    "name": "English course (Let's Learn English, Level 1 lessons 1-52 and Level 2 lessons 1-14, preview)",
+    "built": "2026-12-18",
+    "bytes": 1601536,
+    "sha256": "0dcd84cf943739c53a86f0693422f17871e864539ff8ffb79517965531814fb5",
+    "units": 66,
+    "words": 1012,
+    "activities": 397,
+    "items": 3473,
+    "audio": {
+      "files": 66,
+      "bytes": 52630873,
+      "sha256": "5333e22bfbdd881b61dc7bc916822968adfc26f3e3b168a495152ece1876d31f"
+    },
+    "source": {
+      "inputs": "ibeto/packs/data/lle_inputs.json",
+      "sha256": "7a2f1f85f0e06c32636b1fa80a4e9422c06b8431a7cf667abdd49315d4d44105"
+    },
+    "ffmpeg": "8.1.1"
+  },
+  "es": {
+    "lang": "es",
+    "delivery": "bundled",
+    "script": "latin",
+    "chat": "none",
+    "preview": false,
+    "names": {
+      "English": "Spanish",
+      "Spanish": "español",
+      "French": "espagnol",
+      "Italian": "spagnolo",
+      "Portuguese": "espanhol"
+    },
+    "file": "es.pack.sqlite",
+    "name": "Spanish course (Trayectos Vol. 1, modules 0-3)",
+    "built": "2026-12-20",
+    "bytes": 548864,
+    "sha256": "0f3913a60959a6872aa4f4bd5adaf00b346416f6d7bf9300fd7964d823680156",
+    "units": 31,
+    "words": 320,
+    "activities": 131,
+    "items": 1106,
+    "audio": {
+      "files": 83,
+      "bytes": 6306086,
+      "sha256": "069931cc56d89b1993ec388b5e68fdcfaef7c83cc4ad1beae43540de8b3ed5e0"
+    },
+    "source": {
+      "inputs": "ibeto/packs/data/tr_inputs.json",
+      "sha256": "4d8856181aaca17102116f28733b7b3ee166928da53f690860aa08e745181a15"
+    },
+    "ffmpeg": "8.1.1"
   }
 }

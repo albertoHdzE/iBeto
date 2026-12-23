@@ -29,7 +29,6 @@ internet activities are not pinned: their worksheets carry third-party lyrics or
 from __future__ import annotations
 
 import argparse
-import hashlib
 import html
 import json
 import re
@@ -40,7 +39,9 @@ import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
 
-from ibeto.packs.lesson_path import LessonPath
+from ibeto.packs import h5p, inputs
+from ibeto.packs.inputs import sha256
+from ibeto.packs.lesson_path import LessonPath, clean, quote_on, read_html, squashed
 from ibeto.packs.lesson_path import pdf_page as textbook_page
 from ibeto.packs.lesson_path import squash as _squash
 
@@ -91,28 +92,6 @@ SOURCES = {
 
 def unit_id(chapter: int) -> str:
     return f"fi-c{chapter:02}"
-
-
-def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def read_html(path: Path) -> str:
-    """The page's text in its declared charset (Tex pages are ISO-8859-1, the FI site UTF-8)."""
-    raw = path.read_bytes()
-    m = re.search(rb'charset=["\']?([-\w]+)', raw[:3000])
-    enc = m.group(1).decode().lower() if m else "utf-8"
-    return raw.decode("cp1252" if enc in ("iso-8859-1", "latin-1") else enc, errors="strict")
-
-
-_BLOCK = re.compile(r"<(?:br|/?p|/?div|/?td|/?th|/?tr|/?li|/?ul|/?table|/?h\d|/?center)\b[^>]*>", re.IGNORECASE)
-
-
-def clean(fragment: str) -> str:
-    """Visible text of an HTML fragment, whitespace collapsed. Block tags separate words; inline tags (a stressed
-    syllable in <span>, a bold form) do not: "cathé<span>DRALE</span>" stays one word."""
-    fragment = _BLOCK.sub(" ", fragment)
-    return " ".join(html.unescape(re.sub(r"<[^>]+>", "", fragment)).split())
 
 
 # --- inputs ------------------------------------------------------------------------------------------------
@@ -215,17 +194,8 @@ def _urls(raw: Path, review: bool) -> dict[str, str]:
 
 def fetch(raw: Path, review: bool = False) -> int:
     """Download missing inputs (pages first, then what they link to). Returns the number downloaded."""
-    n = 0
-    for _ in range(2):  # second pass: grammar pages and recordings named by the pages
-        for rel, url in _urls(raw, review).items():
-            p = raw / rel
-            if p.exists():
-                continue
-            p.parent.mkdir(parents=True, exist_ok=True)
-            with urllib.request.urlopen(url, timeout=120) as r:
-                p.write_bytes(r.read())
-            n += 1
-    return n
+    # second pass: grammar pages and recordings named by the pages
+    return sum(inputs.fetch(raw, _urls(raw, review)) for _ in range(2))
 
 
 def pins(review: bool = False) -> dict:
@@ -234,24 +204,13 @@ def pins(review: bool = False) -> dict:
 
 def verify(raw: Path, review: bool = False) -> None:
     """Every pinned input present with its SHA-256, and no input the pages link to left unpinned."""
-    pinned = pins(review)["files"]
-    wanted = _urls(raw, review)
-    if set(wanted) != set(pinned):
-        raise SystemExit(f"Inputs differ from the pins: missing pins {sorted(set(wanted) - set(pinned))[:5]}, "
-                         f"stale pins {sorted(set(pinned) - set(wanted))[:5]}")
-    bad = [rel for rel, p in pinned.items() if not (raw / rel).exists() or sha256(raw / rel) != p["sha256"]]
-    if bad:
-        raise SystemExit(f"{len(bad)} inputs missing or changed since pinned, e.g. {bad[:5]}. "
-                         "Review the change before re-pinning.")
+    inputs.verify(raw, REVIEW_INPUTS if review else INPUTS, _urls(raw, review))
 
 
 def write_pins(raw: Path, review: bool = False) -> None:
-    files = {rel: {"url": url, "sha256": sha256(raw / rel), "bytes": (raw / rel).stat().st_size}
-             for rel, url in _urls(raw, review).items()}
     source = "Français interactif (COERLL): review inputs, not read by the build" if review else \
         "Français interactif / Tex's French Grammar (COERLL)"
-    (REVIEW_INPUTS if review else INPUTS).write_text(json.dumps({"source": source, "files": files},
-                                                                ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    inputs.write_pins(raw, _urls(raw, review), REVIEW_INPUTS if review else INPUTS, source)
 
 
 # --- parsers -----------------------------------------------------------------------------------------------
@@ -398,6 +357,21 @@ def row_items(target: str, gloss: str) -> list[dict]:
     if 1 < len(t_alts) == len(g_alts) and len(set(g_alts)) == len(g_alts):
         return [{"prompt": g, "answers": accepted_forms(t) or [], "reference": t} for t, g in zip(t_alts, g_alts)]
     return [{"prompt": gloss, "answers": forms, "reference": target}]
+
+
+def merge_row_items(rows: list[tuple[str, list[dict]]]) -> list[dict]:
+    """One vocabulary list's practice items from (row target, its items): an item whose English another row already
+    asks for adds its forms to that item (same English, another target form); the first wins otherwise."""
+    by_gloss: dict[str, dict] = {}
+    for target, items in rows:
+        for it in items:
+            prev = by_gloss.get(it["prompt"])
+            if prev and prev.get("answers") and it.get("answers"):
+                prev["answers"] += [a for a in it["answers"] if a not in prev["answers"]]
+                prev["reference"] = f"{prev.get('reference') or ''} / {it.get('reference') or target}"
+            elif not prev:
+                by_gloss[it["prompt"]] = {"reference": target, **it}
+    return list(by_gloss.values())
 
 
 def tex_page(raw: Path, slug: str) -> dict:
@@ -621,78 +595,21 @@ def answer_key(raw: Path, chapter: int) -> list[list[str]]:
     return [cells.get(k, [v]) for k, (kind, v) in enumerate(ev) if kind in ("ROW", "TEXT")]
 
 
-def _expand(answer: str) -> list[str]:
-    """One H5P blank's accepted answers. '/' separates alternatives (H5P syntax), but the publisher also wrote
-    word choices inside one sentence ("Les hommes sont plus/aussi/moins intelligents que les femmes."): when a
-    piece is not a complete alternative (only the outer pieces carry the rest of the sentence) it is expanded
-    into full sentences. "un(e) bon(ne)" and "allé(e)" accept the form with and without the bracketed letters."""
-    answer = " ".join(answer.split())
-    if ":" in answer and not re.search(r"\d:\d", answer):  # "answer:tip" (H5P tip)
-        answer = answer.split(":", 1)[0].strip()
-    if " / " in answer:
-        forms = [f.strip() for f in answer.split(" / ")]
-    elif "/" in answer and len(answer.split()) > 2 and len(answer.split("/")) > 2:
-        # head + first choice / middle choices / last choice + tail: the choices have the middle's length
-        pieces = [p.strip() for p in answer.split("/")]
-        k = len(pieces[1].split())
-        head, first = pieces[0].rsplit(" ", 1)
-        last_words = pieces[-1].split()
-        choices = [first, *pieces[1:-1], " ".join(last_words[:k])]
-        tail = " ".join(last_words[k:])
-        forms = [" ".join(f"{head} {c} {tail}".split()) for c in choices]
-    else:
-        forms = [f.strip() for f in answer.split("/")]
-    out = []
-    for f in forms:
-        for g in ([f, re.sub(r"\((\w{1,3})\)", r"\1", f), re.sub(r"\(\w{1,3}\)", "", f)] if re.search(r"\(\w{1,3}\)", f)
-                  else [f]):
-            g = " ".join(g.split())
-            if g and g not in out:
-                out.append(g)
-    return out
-
-
 def testez_vous(raw: Path, chapter: int) -> list[dict]:
     """The chapter's "Testez-vous!" self-tests: one per grammar point, with the publisher's keys. Each
     paragraph is one item; a paragraph with several blanks gives one item per blank (the others shown as …)."""
     p = raw / f"tv/{chapter:02}.html"
     if not p.exists():
         return []
-    t = read_html(p)
-    d, _ = json.JSONDecoder().raw_decode(t[t.index("{", t.index("H5PIntegration")):])
     out = []
-    for cid, v in d["contents"].items():
-        j = json.loads(v["jsonContent"])
-        md = v.get("metadata") or {}
-        items = []
-        for q in j["questions"]:
-            for para in re.split(r"</p>\s*<p>|<br\s*/?>|\n", q):
-                blanks = list(re.finditer(r"\*([^*]+)\*", para))
-                for k, b in enumerate(blanks):
-                    shown = "".join(
-                        ("____" if i == k else "…") if isinstance(seg, re.Match) else seg
-                        for i, seg in _segments(para, blanks))
-                    filled = "".join(  # the other blanks with their keys: the item alone, for the chapter quiz
-                        ("____" if i == k else html.unescape(_expand(seg.group(1))[0])) if isinstance(seg, re.Match)
-                        else seg for i, seg in _segments(para, blanks))
-                    key = html.unescape(clean(b.group(1)))
-                    items.append({"prompt": clean(shown), "answers": _expand(key), "key": key, "alone": clean(filled)})
+    for c in h5p.contents(read_html(p)):
+        j, md = c["params"], c["metadata"]
+        items = [it for q in j["questions"] for it in h5p.blank_items(q)]
         lic = md.get("license"), md.get("licenseVersion")
-        out.append({"id": cid, "title": clean(v["title"]), "instructions": clean(j.get("text", "")),
+        out.append({"id": c["id"], "title": c["title"], "instructions": clean(j.get("text", "")),
                      "license": f"{lic[0]} {lic[1]}" if lic[0] == "CC BY" and lic[1] else "CC BY 3.0 (page footer)",
                      "items": items})
     return out
-
-
-def _segments(para: str, blanks: list) -> list:
-    """The paragraph as text pieces and blank matches, in order, with a running blank index."""
-    out, pos = [], 0
-    for i, b in enumerate(blanks):
-        out.append((None, para[pos:b.start()]))
-        out.append((i, b))
-        pos = b.end()
-    out.append((None, para[pos:]))
-    return [(i if i is not None else -1, seg) for i, seg in out]
 
 
 def listening(raw: Path, chapter: int) -> list[tuple[str, str]]:
@@ -753,14 +670,11 @@ def interview(path: Path) -> dict[str, list[tuple[str, str]]]:
 # --- textbook ----------------------------------------------------------------------------------------------
 
 def in_textbook(pdf: Path, page: int, quote: str, cache: dict) -> bool:
-    """Is `quote` on that page of the textbook (whitespace, apostrophe and quote styles ignored)? The narrow
-    sidebar columns break words across lines with a hyphen ("ex-\\nchange") among real ones ("baby-\\nsitter"),
-    so a quote that does not match as printed is compared with the hyphens dropped from both."""
+    """Is `quote` on that page of the textbook (lesson_path.quote_on: whitespace, apostrophe and quote styles
+    ignored, and words the narrow sidebar columns hyphenate across lines)?"""
     if page not in cache:
-        text = _squash(textbook_page(pdf, page))
-        cache[page] = (text, text.replace("-", ""))
-    q = _squash(quote)
-    return q in cache[page][0] or q.replace("-", "") in cache[page][1]
+        cache[page] = squashed(textbook_page(pdf, page))
+    return quote_on(quote, cache[page])
 
 
 # --- the course --------------------------------------------------------------------------------------------
@@ -810,14 +724,6 @@ def placed_tests(n: int, by_point: dict[str, dict]) -> dict[str, dict]:
     return out
 
 
-def encode_audio(src: Path, dest: Path) -> None:
-    """32 kbit/s mono AAC (speech), deterministic for a given ffmpeg build (bitexact, no metadata)."""
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vn", "-map_metadata", "-1", "-ac", "1", "-ar", "22050",
-                    "-c:a", "aac", "-b:a", "32k", "-fflags", "+bitexact", "-flags:a", "+bitexact",
-                    "-movflags", "+faststart", str(dest)], check=True)
-
-
 class Course(LessonPath):
     """Writes the French course into an open pack (schema.sql), chapter by chapter."""
 
@@ -836,15 +742,8 @@ class Course(LessonPath):
     def audio(self, url: str) -> str:
         rel = url.split("/fi/aud/", 1)[1]
         kind, name = rel.split("/", 1)
-        aid = f"fi-{kind[0]}-{name[:-4]}"
-        if self.con.execute("SELECT 1 FROM audio WHERE id = ?", (aid,)).fetchone():
-            return aid
-        file = f"fr/{kind[0]}{name[:-4]}.m4a"
-        out = self.audio_dir / file
-        encode_audio(self.raw / "aud" / rel, out)
-        self.con.execute("INSERT INTO audio VALUES (?,?,?,?,?,?)",
-                         (aid, file, out.stat().st_size, sha256(out), url.replace(":443", ""), "fi-site"))
-        return aid
+        return self.recording(f"fi-{kind[0]}-{name[:-4]}", self.raw / "aud" / rel, self.audio_dir, f"fr/{kind[0]}{name[:-4]}.m4a",
+                              url.replace(":443", ""), "fi-site")
 
     @staticmethod
     def tv_source(test: dict) -> str:
@@ -1164,17 +1063,11 @@ class Course(LessonPath):
             raise ValueError(f"ch{n:02}: curated vocabulary rows not on the page: {sorted(set(fixes) - used)}")
         by_fixed = {tuple(f.get("fix", (f["row"],))): f for f in fixes.values()}
         for sec in vocab:
-            by_gloss: dict[str, dict] = {}
+            rows = []
             for target, gloss in sec["rows"]:
                 f = next((v for k, v in by_fixed.items() if k[0] == target), None)
-                for it in (f["items"] if f else row_items(target, gloss)):
-                    prev = by_gloss.get(it["prompt"])
-                    if prev and prev.get("answers") and it.get("answers"):  # same English, another French form
-                        prev["answers"] += [a for a in it["answers"] if a not in prev["answers"]]
-                        prev["reference"] = f"{prev.get('reference') or ''} / {it.get('reference') or target}"
-                    elif not prev:
-                        by_gloss[it["prompt"]] = {"reference": target, **it}
-            items = list(by_gloss.values())
+                rows.append((target, f["items"] if f else row_items(target, gloss)))
+            items = merge_row_items(rows)
             if items:
                 self.activity(f"fi-{n:02}-v{sec['anchor']}", unit, "vocabulary",
                               f"Vocabulaire: {sec['topic']}" + (f" ({sec['gloss_topic']})" if sec["gloss_topic"] else ""),

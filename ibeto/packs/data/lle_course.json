@@ -1,0 +1,4792 @@
+{
+ "about": "Let's Learn English, Level 1 (VOA Learning English, public domain): lessons 1-52. 'plan' is the range of PDF pages (index from 1) of the lesson in the Level 1 lesson plans; every quoted line must be found on one of them. 'key_words_page' is the page the key words are parsed from ('key_words_continue': and the next page, where the list runs on). The conversation is parsed from the lesson page (the recording's transcript) and compared with the plan's copy; 'plan_differs' lists the known differences, quoted from both; 'page_only' lists the page's sentences the plan's copy leaves out. Instructions, prompts and the order of the steps are iBeto's. 'page_typos' lists typos on the lesson page ([as printed, corrected]; the plan prints some of them too), corrected in what the learner reads; 'reply_skip' lists the role's lines that are not replies (self-talk, scene changes, lines to the camera).",
+ "lessons": [
+  {
+   "n": 1,
+   "title": "Welcome!",
+   "level": "A1",
+   "plan": [
+    7,
+    14
+   ],
+   "key_words_page": 11,
+   "speakers": [
+    "Pete",
+    "Anna"
+   ],
+   "role": "Anna",
+   "conversation_end": "Learn the alphabet",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Meeting people",
+      "Introduce yourself"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Verb BE (I am) in introductions; BE + location",
+      "Speaking: Meeting people; Ask question and answer “Are you (name)?”",
+      "Pronunciation: Pronouncing linked sounds"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Set a Goal",
+     "lines": [
+      "“What do you want to do in English after studying for three months?”",
+      "It is best to set a short-term and small goal."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Questions and answers with BE",
+     "lines": [
+      "The conversation between Anna and Pete has questions and answers with the verb BE."
+     ]
+    },
+    {
+     "heading": "I am, I'm",
+     "lines": [
+      "in slow speech, we say, “I am.” In faster speech, we use a contraction, “I’m.”"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "The verb BE: am, are, is",
+    "blanks": [
+     "am",
+     "are",
+     "is"
+    ]
+   },
+   "writing": {
+    "prompt": "Write a conversation between you and another student.",
+    "cues": [
+     "They can model it on the lesson conversation.",
+     "Or, they can make changes by using the names of teachers or classmates."
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "title": "Hello, I'm Anna!",
+   "level": "A1",
+   "plan": [
+    15,
+    24
+   ],
+   "key_words_page": 22,
+   "speakers": [
+    "Jonathan",
+    "Pete",
+    "Anna"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Welcoming",
+      "Saying goodbye"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: BE + noun; BE + location; Subject pronouns: I, you, he, she, we, they",
+      "Pronunciation: Contractions with BE",
+      "Speaking: Asking for names; saying your address"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Preview",
+     "lines": [
+      "Before we study something new, we can preview, or take a look ahead, to start thinking about it. That can help us get ready to learn."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Question words",
+     "lines": [
+      "’Where’ is a question word. It asks for the place.",
+      "‘Who’ is a question word, too. It asks about a person."
+     ]
+    },
+    {
+     "heading": "Contractions with BE",
+     "lines": [
+      "In Lesson 2, there are two contractions (short forms) in the conversation: who’s and you’re.",
+      "The first example is where Jonathan asks, “Hey, Pete! Who’s your friend?” He is asking, “Who is your friend?”",
+      "Later, Pete tells Anna, “Remember to call Marsha at work. Tell her you’re here.” That means “Tell her you are here.”",
+      "this contraction has a different meaning than the pronoun “your.”"
+     ]
+    },
+    {
+     "heading": "Subject pronouns",
+     "lines": [
+      "The pronouns used in this lesson are: I, you, he and she."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Subject pronouns and BE",
+    "blanks": [
+     "I",
+     "you",
+     "he",
+     "she",
+     "we",
+     "they",
+     "am",
+     "is",
+     "are"
+    ]
+   },
+   "writing": {
+    "prompt": "Write a postcard or letter to a friend or family member.",
+    "cues": [
+     "Write a postcard or letter to a friend or family member."
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "title": "I'm Here!",
+   "level": "A1",
+   "plan": [
+    25,
+    36
+   ],
+   "key_words_page": 33,
+   "speakers": [
+    "Anna",
+    "Man",
+    "Marsha"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [
+    [
+     "I want to cook dinner. Oh! Hmmm. Is there a supermarket near here?",
+     "I want to cook dinner. Hum. Is there a supermarket near here?"
+    ],
+    [
+     "There is a big supermarket on our street. And Marsha says I am a good cook! Until next time! Bye!",
+     "There is a big supermarket on my street. And Marsha says I am a good cook! Until next time … !"
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Apologizing: I’m sorry; excuse me"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Place pronouns: here; there",
+      "Pronunciation: Contractions with BE; polite telephone expressions",
+      "Speaking: Giving addresses; telephone numbers; making a telephone call"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Look for ways to practice",
+     "lines": [
+      "I can ask a friend to practice after class, walking home, or even on the phone after I get home from class."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "BE for a place",
+     "lines": [
+      "In English, the verb BE is used with the name of a person or thing.",
+      "It is sometimes used to show the place or position of a person or thing."
+     ]
+    },
+    {
+     "heading": "Here and there",
+     "lines": [
+      "“here” and “there” are opposites. “Here” means something is close to the speaker. “There” means something is away from the speaker."
+     ]
+    },
+    {
+     "heading": "On the telephone",
+     "lines": [
+      "At work, we answer with our name.",
+      "“Hello, this is John.”",
+      "“Hello, is Anna there?”"
+     ]
+    },
+    {
+     "heading": "Contractions with BE",
+     "lines": [
+      "I am I’m",
+      "You are you’re",
+      "He is he’s",
+      "She is she’s",
+      "We are we’re",
+      "They are they’re"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Here and there",
+    "blanks": [
+     "here",
+     "there"
+    ]
+   },
+   "contractions": {
+    "answers_line": "Answers: 1. She’s 2. She’s 3. You’re 4. We’re 5. He’s 6. I’m 7. They’re",
+    "items": [
+     {
+      "sentence": "Marsha is at work",
+      "use": "she + is",
+      "rest": "at work",
+      "answer": "She’s"
+     },
+     {
+      "sentence": "Anna is at the apartment",
+      "use": "she + is",
+      "rest": "at the apartment",
+      "answer": "She’s"
+     },
+     {
+      "sentence": "You are in English class.",
+      "use": "you + are",
+      "rest": "in English class.",
+      "answer": "You’re"
+     },
+     {
+      "sentence": "All of us are studying with Anna.",
+      "use": "we + are",
+      "rest": "studying with Anna.",
+      "answer": "We’re"
+     },
+     {
+      "sentence": "The man is in his office.",
+      "use": "he + is",
+      "rest": "in his office.",
+      "answer": "He’s"
+     },
+     {
+      "sentence": "I am a good student.",
+      "use": "I + am",
+      "rest": "a good student.",
+      "answer": "I’m"
+     },
+     {
+      "sentence": "Anna and Marsha are roommates.",
+      "use": "they + are",
+      "rest": "roommates.",
+      "answer": "They’re"
+     }
+    ]
+   },
+   "writing": {
+    "prompt": "Write the address of a place you want to visit. Write about the place: What can you see or do there?",
+    "cues": [
+     "Write the address of a place you want to visit. Write about the place: What can you see or do there?"
+    ]
+   },
+   "reply_skip": [
+    "One more time. 555-8986. Please be Marsha.",
+    "There is a big supermarket on our street. And Marsha says I am a good cook! Until next time! Bye!"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "What Is It?",
+   "level": "A1",
+   "plan": [
+    37,
+    48
+   ],
+   "key_words_page": 44,
+   "speakers": [
+    "Anna",
+    "Pete",
+    "Marsha"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Greetings",
+      "Names of common objects",
+      "Negation"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: BE + Noun; Be + Adjective + Noun; BE + Not + Noun; HAVE + Noun",
+      "Speaking: Talking about objects with BE + HAVE"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Focus",
+     "lines": [
+      "Focusing means to pay close attention.",
+      "when they focus, they can learn better and remember more."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "BE + not",
+     "lines": [
+      "It is not a pen.",
+      "It is a map."
+     ]
+    },
+    {
+     "heading": "HAVE + noun",
+     "lines": [
+      "I have a pen.",
+      "Do you have a bag?",
+      "Yes, I have a bag."
+     ]
+    },
+    {
+     "heading": "“and” in fast speech",
+     "lines": [
+      "Often English speakers do not say the word “and” carefully. The result is the sound “n.”",
+      "Marsha ‘n’ Pete have coffee."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "HAVE, BE and not",
+    "blanks": [
+     "have",
+     "not",
+     "is"
+    ]
+   },
+   "writing": {
+    "prompt": "Look at a drawer or table at home, or empty your school bag. What is on or in it? Use sentences like this: “I have a pen in my bag.”",
+    "cues": [
+     "Look at a drawer or table at home, or empty your school bag. What is on or in it?",
+     "I have a pen in my bag."
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "title": "Where Are You?",
+   "level": "A1",
+   "plan": [
+    49,
+    59
+   ],
+   "key_words_page": 55,
+   "speakers": [
+    "Anna",
+    "Marsha"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Asking about location",
+      "Naming places and activities",
+      "Naming rooms in a house"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: BE + location",
+      "Speaking: BE + location",
+      "Pronunciation: Question intonation"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Plan to learn",
+     "lines": [
+      "when we study, we should think about how we learn best. Because we are all different, we have different needs.",
+      "Some people like to study in a café, with noise around them. Other people like to study in a quiet place."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "BE + location",
+     "lines": [
+      "We usually use a preposition, like “in,” with a location. Some locations, like “upstairs,” have no preposition.",
+      "I am upstairs.",
+      "I am in the kitchen."
+     ]
+    },
+    {
+     "heading": "Two ways to ask a question",
+     "lines": [
+      "The first way is to make your voice go up. For example, “You are in the kitchen?”",
+      "The second way is to change the order of the subject and verb. For example, “Are you in the kitchen?”"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "BE + location",
+    "blanks": [
+     "in",
+     "am",
+     "are",
+     "upstairs"
+    ]
+   },
+   "writing": {
+    "prompt": "Choose one room in your house. Write about three things you can do in the room.",
+    "cues": [
+     "Choose one room in your house. Write about three things you can do in the room."
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "title": "Where Is the Gym?",
+   "level": "A1",
+   "plan": [
+    60,
+    71
+   ],
+   "key_words_page": 67,
+   "speakers": [
+    "Anna",
+    "Pete"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Informal greetings",
+      "Asking questions about a location",
+      "Clarifying information about a location",
+      "Naming places",
+      "Rooms and services in an apartment"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Prepositions: next to, behind, across from",
+      "Pronunciation: Informal greetings",
+      "Speaking: Asking about locations"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Ask questions to clarify",
+     "lines": [
+      "Anna asks Pete to clarify, or make his directions clear, when she asks, “The gym is across from what?”"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Where is it?",
+     "lines": [
+      "Where is the gym?",
+      "The gym is across from the lounge.",
+      "It’s next to the mailroom.",
+      "It is behind the lobby."
+     ]
+    },
+    {
+     "heading": "Asking to make sure",
+     "lines": [
+      "“Where is the pen?”",
+      "“The pen is next to what?”"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "next to, behind, across from",
+    "blanks": [
+     "next",
+     "behind",
+     "across"
+    ]
+   },
+   "writing": {
+    "prompt": "What are some of the rooms in your school? Tell what you do in the rooms.",
+    "cues": [
+     "What are some of the rooms in your school? Tell what you do in the rooms.",
+     "We read in the library. We eat in the lunchroom."
+    ]
+   },
+   "reply_skip": [
+    "This is not the gym. This is a parking garage."
+   ]
+  },
+  {
+   "n": 7,
+   "title": "What Are You Doing?",
+   "level": "A1",
+   "plan": [
+    72,
+    81
+   ],
+   "key_words_page": 79,
+   "speakers": [
+    "Anna",
+    "Caty",
+    "Amelia",
+    "Anne",
+    "Jonathan"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [
+    [
+     "Thanks ... Ms. Weaver",
+     "Right. Thanks…. Ms. Weaver."
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Everyday activities",
+      "Checking understanding"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Present continuous tense; Questions for clarification",
+      "Pronunciation: Shortened form of Present Continuous verbs; shorter form of the question phrase, “What are you doing?”",
+      "Speaking: Asking questions to clarify."
+     ]
+    },
+    {
+     "heading": "Learning strategy: Ask questions to clarify",
+     "lines": [
+      "In Lesson 6 students learned to ask for more information about places. In Lesson 7, students learn to ask questions about the things people are doing."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "BE + verb + ing",
+     "lines": [
+      "What are you doing? I am writing.",
+      "Are you writing? Yes, I am writing.",
+      "Are you reading the news?",
+      "Yes, I am reading the news.",
+      "the word order changes from a statement (You are working) to a question (Are you working?)."
+     ]
+    },
+    {
+     "heading": "“ing” in fast speech",
+     "lines": [
+      "In careful speech Americans pronounce the “g” at the end of the verb.",
+      "However in fast speech, many Americans do not pronounce the “g” at the end of the verb.",
+      "Careful speech: I’m reading a book",
+      "Fast speech: I’m readin’ a book."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Present continuous: BE + verb + ing",
+    "blanks": [
+     "am",
+     "are",
+     "doing",
+     "reading",
+     "recording",
+     "writing"
+    ]
+   },
+   "writing": {
+    "prompt": "What are you doing now? What are your friends doing? Use BE + verb + ing.",
+    "cues": [
+     "What are you doing now? What are your friends doing?",
+     "I am reading and my friends are listening to music."
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "title": "Are You Busy?",
+   "level": "A1",
+   "plan": [
+    82,
+    89
+   ],
+   "key_words_page": 87,
+   "speakers": [
+    "Anna",
+    "Jonathan",
+    "Caty",
+    "Amelia",
+    "Anne",
+    "Co-Workers"
+   ],
+   "role": "Anna",
+   "conversation_end": "* Phew! is a sound",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Times of day: morning, evening, afternoon"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: BE - short answers; simple present tense to describe routine activities",
+      "Speaking: Times of day; regular activities",
+      "Pronunciation: Hesitation noise “um;” apologizing with stress or intonation"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Use what you know",
+     "lines": [
+      "We also talk about morning, afternoon, and evening. We know that a.m. is in the morning and p.m. is in the afternoon and evening."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Times of day",
+     "lines": [
+      "Today is a new day.",
+      "Every day I do my morning show.",
+      "Come by this afternoon.",
+      "I am recording my evening show."
+     ]
+    },
+    {
+     "heading": "Hesitation noises",
+     "lines": [
+      "When Americans want more time to think about what they are saying, they often use a hesitation noise, like “uh” or “um.”",
+      "Anna: May I see the studio?",
+      "Jonathan: Um, maybe another time, right now I am busy."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Times of day",
+    "blanks": [
+     "morning",
+     "afternoon",
+     "evening",
+     "today",
+     "busy"
+    ]
+   },
+   "writing": {
+    "prompt": "What do you do every morning?",
+    "cues": [
+     "What do you do every morning?",
+     "I wake up and wash every morning."
+    ]
+   },
+   "reply_skip": [
+    "Hi, Jonathan. Are you busy?",
+    "Hi, Amelia! Are you busy?"
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Is It Cold?",
+   "level": "A1",
+   "plan": [
+    90,
+    99
+   ],
+   "key_words_page": 97,
+   "speakers": [
+    "Anna",
+    "Phone"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [
+    [
+     "Until next time!",
+     "Goodbye, Phone. Until next time"
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Talk about weather",
+      "Agree and disagree",
+      "Use Fahrenheit or Celsius",
+      "Short answers"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Short answers",
+      "Speaking: Different intonations of ‘oh’"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Look for ways to practice",
+     "lines": [
+      "When I am at the coffee shop, I often see people around me who look like they might speak English.",
+      "If a person is not busy, I ask them, ‘Excuse me, do you speak English?’ If they say, ‘Yes,’ I continue."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Short answers",
+     "lines": [
+      "When we answer a yes/no question politely, we use a short answer.",
+      "A short answer is the adverb “yes” or “no” followed by a pronoun and the BE verb, with “not” if the answer is “no.”",
+      "Usually the word “not” is shortened.",
+      "Are you a student? – Yes, I am.",
+      "Are you a teacher? – No. I’m not."
+     ]
+    },
+    {
+     "heading": "“Oh”",
+     "lines": [
+      "Interjections can convey different feelings depending on the intonation of the speaker’s voice.",
+      "In this case, “oh” means that Anna is surprised by something.",
+      "Notice her voice goes up when she says “oh!”",
+      "In this case, “oh” means that Anna understands a statement, and she does not like it."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Weather and short answers",
+    "blanks": [
+     "cold",
+     "warm",
+     "windy",
+     "sunny",
+     "is",
+     "not"
+    ]
+   },
+   "writing": {
+    "prompt": "What is the weather where you are? What do you want to do tomorrow? Will it be a nice day?",
+    "cues": [
+     "What is the weather where you are? What do you want to do tomorrow? Will it be a nice day?"
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "title": "Come Over to My Place",
+   "level": "A1",
+   "plan": [
+    100,
+    109
+   ],
+   "key_words_page": 106,
+   "speakers": [
+    "Anna",
+    "Ashley"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Giving directions",
+      "Sequence of events with “then”",
+      "Asking questions"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Locating places; Imperatives; There is /There are",
+      "Pronunciation: Using rising intonation to check understanding",
+      "Speaking: Giving simple directions"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Use images",
+     "lines": [
+      "when we give directions or help someone else find a place, it works the same as when we read a map.",
+      "If the person knows the place, they may see a picture in their mind of that place. This is one way to use images."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Giving directions",
+     "lines": [
+      "When we tell someone how to find a place, we say we are giving them directions.",
+      "“Exit the Metro and turn right. Then at the bus station turn left. Then walk straight ahead.”"
+     ]
+    },
+    {
+     "heading": "Checking with your voice",
+     "lines": [
+      "The Pronunciation Practice video reviews one way of asking questions in English - using rising intonation.",
+      "A big department store?"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Directions: turn, walk, then",
+    "blanks": [
+     "turn",
+     "right",
+     "left",
+     "walk",
+     "then",
+     "straight"
+    ]
+   },
+   "writing": {
+    "prompt": "How do you tell someone how to find your school? Or where you work? Try writing directions to a place near you. If you like, you can write a conversation between yourself and a friend.",
+    "cues": [
+     "How do you tell someone how to find your school? Or where you work? Try writing directions to a place near you. If you like, you can write a conversation between yourself and a friend."
+    ]
+   },
+   "reply_skip": [
+    "Hi, Ashley.",
+    "Ashley! Ashley! Ashley! Over here! It’s Anna! It’s Anna! Hi!"
+   ]
+  },
+  {
+   "n": 11,
+   "title": "This Is My Neighborhood",
+   "level": "A1",
+   "plan": [
+    110,
+    119
+   ],
+   "key_words_page": 116,
+   "speakers": [
+    "Anna",
+    "Marsha",
+    "Marsh and Anna"
+   ],
+   "role": "Anna",
+   "conversation_end": "*salon",
+   "plan_differs": [
+    [
+     "Even hair salons, and ice cream!",
+     "salons*, and ice cream!"
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Describing neighborhoods",
+      "Asking for information"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Prepositions (across from, behind); cardinal numbers indicating quantity; Singular/Plural introduction",
+      "Speaking: Expressing gratitude; asking questions to check understanding",
+      "Pronunciation: Emphasis on words expressing feelings"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Ask questions",
+     "lines": [
+      "You can ask questions to help you learn in other school subjects. You can get a lot of practice in speaking if you ask questions whenever you can in English."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "More than one: the plural",
+     "lines": [
+      "Today, we will learn to use numbers to talk about more than one thing. We call this form the plural.",
+      "I have one pencil.",
+      "I have two pencils.",
+      "I need to return three books to the library."
+     ]
+    },
+    {
+     "heading": "Saying thank you",
+     "lines": [
+      "When someone helps us, we often say “Thank you.”",
+      "Anna: Thanks, Marsha. You know our neighborhood so well."
+     ]
+    },
+    {
+     "heading": "Showing feelings",
+     "lines": [
+      "When Anna talks about her neighborhood, she says the word, “love” louder and slower.",
+      "This shows the word is important to tell about how she feels.",
+      "Anna: I love my new neighborhood."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Places in the neighborhood",
+    "blanks": [
+     "near",
+     "far",
+     "across",
+     "behind",
+     "corner",
+     "stamps"
+    ]
+   },
+   "writing": {
+    "prompt": "Where do you do errands in your neighborhood? Write about three places you go in your neighborhood. Tell what you do at each place.",
+    "cues": [
+     "Where do you do errands in your neighborhood? Write about three places you go in your neighborhood. Tell what you do at each place."
+    ]
+   },
+   "reply_skip": [
+    "Thank you, thank you letters, for sending my words… my love … to my family and friends -",
+    "I love my new neighborhood! Everything is near our apartment! Even hair salons, and ice cream!"
+   ],
+   "page_typos": [
+    [
+     "Marsh and Anna",
+     "Marsha and Anna"
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Meet My Family",
+   "level": "A1",
+   "plan": [
+    120,
+    129
+   ],
+   "key_words_page": 126,
+   "speakers": [
+    "Anna",
+    "Marsha"
+   ],
+   "role": "Anna",
+   "conversation_end": "Anna's Family Tree",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Family members",
+      "Family relationships"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Auxiliary ‘do’ and the verb ‘make’",
+      "Pronunciation: Different ways to pronounce ‘aunt’",
+      "Speaking: Asking about a problem"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Find and apply patterns",
+     "lines": [
+      "when we are learning new things, it helps to look for patterns. Our brains like patterns and they help us remember things.",
+      "Three words end with the letters, -ther. Most words have a different male and female form. Cousin has only one form."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Asking about a problem",
+     "lines": [
+      "When we see a friend who is sad, we can ask, “What’s wrong?”",
+      "Marsha: What’s wrong?",
+      "Anna: I’m thinking about my family. I’m feeling homesick.",
+      "Marsha: You want to talk about it?"
+     ]
+    },
+    {
+     "heading": "Two ways to say “aunt”",
+     "lines": [
+      "In the United States, people pronounce the word “aunt” differently.",
+      "In the Northeast United States, and in some groups, people say the word “aunt” like “ahnt.”",
+      "Some people say it “ant” and some people say it, “ahnt.”"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Family and the verb make",
+    "blanks": [
+     "mother",
+     "father",
+     "sister",
+     "brother",
+     "cousins",
+     "make"
+    ]
+   },
+   "writing": {
+    "prompt": "Are you from a big family or a small family? Write about two people in your family. What do they do? What do they make?",
+    "cues": [
+     "Are you from a big family or a small family?",
+     "What do they do? What do they make?"
+    ]
+   },
+   "page_typos": [
+    [
+     "That-That';s",
+     "That-That's"
+    ]
+   ],
+   "reply_skip": [
+    "Washington, DC is my new home. But I like remembering my old home, too."
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Happy Birthday, William Shakespeare!",
+   "level": "A1",
+   "plan": [
+    130,
+    138
+   ],
+   "key_words_page": 136,
+   "speakers": [
+    "Anna",
+    "Rebecca"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [
+    [
+     "When I feel bored I always look for something unusual to do!",
+     "When I feel bored, I always look for something unusual to do!"
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Usual and unusual activities"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Frequency adverbs; cause and effect phrases",
+      "Pronunciation: Blended sounds",
+      "Speaking: Using frequency adverbs to talk about cause and effect"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Make an inference",
+     "lines": [
+      "When you use what you see or know to make a guess, we call it ‘making an inference.’",
+      "You do that when you see Anna is having a good time, and say, ‘She is happy.’"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "How often",
+     "lines": [
+      "never, rarely, sometimes, often, usually, and always",
+      "I always play games with friends.",
+      "I sometimes cook food."
+     ]
+    },
+    {
+     "heading": "Cause and effect",
+     "lines": [
+      "Anna: This is a drum band. I never listen to a drum band. But today, I am listening to a drum band because it’s Shakespeare’s birthday.",
+      "These sentences show a cause and effect.",
+      "The cause is William Shakespeare’s birthday party. The effects are listening to a drum band, sword fighting and not being bored."
+     ]
+    },
+    {
+     "heading": "Blended sounds",
+     "lines": [
+      "When one word ends with the same sound as the next word, English speakers often say the sound only one time.",
+      "But today, I am listening to a drum band."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Never, always, because",
+    "blanks": [
+     "never",
+     "always",
+     "because",
+     "today",
+     "usual",
+     "unusual"
+    ]
+   },
+   "writing": {
+    "prompt": "Write about three to five things you usually do on a weekend afternoon. Then write about two or more things that you sometimes or never do on weekends.",
+    "cues": [
+     "Write about three to five things you usually do on a weekend afternoon. Then write about two or more things that you sometimes or never do on weekends."
+    ]
+   },
+   "reply_skip": [
+    "This is a drum band. I never listen to a drum band. But today I am listening to a drum band because it’s Shakespeare’s birthday!"
+   ]
+  },
+  {
+   "n": 14,
+   "title": "How About This?",
+   "level": "A1",
+   "plan": [
+    139,
+    149
+   ],
+   "key_words_page": 146,
+   "speakers": [
+    "Anna",
+    "Genie"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Describing clothing colors and sizes",
+      "Making suggestions; giving compliments"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Position of adjectives before nouns; use of two phrasal verbs ‘put on’ and ‘take off’",
+      "Speaking: Making a suggestion",
+      "Pronunciation: Using color adjectives with nouns"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Personalize",
+     "lines": [
+      "Personalizing means thinking about your own life and using this as a way to learn.",
+      "What do you like? What do you not like?"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Color before clothing",
+     "lines": [
+      "In English, the color word comes before the clothing word.",
+      "Genie: Take off the green dress. Let’s try a green shirt and a skirt.",
+      "It’s a black hat.",
+      "They are black jeans."
+     ]
+    },
+    {
+     "heading": "Making a suggestion",
+     "lines": [
+      "There are different ways to offer something in English.",
+      "“How about…?” and “Let’s try…”",
+      "Anna: How about jeans and a t-shirt?"
+     ]
+    },
+    {
+     "heading": "Put on, take off",
+     "lines": [
+      "Please put on this jacket.",
+      "This jacket is too small.",
+      "Okay, take off that jacket. Let’s try this jacket."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Clothes, colors and sizes",
+    "blanks": [
+     "dress",
+     "small",
+     "large",
+     "green",
+     "take",
+     "put"
+    ]
+   },
+   "writing": {
+    "prompt": "What do you like to wear when you go to a special event, such as a birthday party, a wedding, a sports game or something else? What do your family members or friends wear?",
+    "cues": [
+     "What do you like to wear when you go to a special event, such as a birthday party, a wedding, a sports game or something else? What do your family members or friends wear?"
+    ]
+   },
+   "reply_skip": [
+    "Nothing.",
+    "There are many places in DC to go for a great evening out! And it’s nice to have a friend to help me look my best. Until next time! Bye!"
+   ]
+  },
+  {
+   "n": 15,
+   "title": "I Love People-Watching!",
+   "level": "A1",
+   "plan": [
+    150,
+    160
+   ],
+   "key_words_page": 158,
+   "speakers": [
+    "Anna",
+    "Ashley",
+    "Keyana",
+    "Caty"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Describing differences and similarities",
+      "Watching people"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Descriptive adjectives; tag questions",
+      "Pronunciation: Rising and falling intonation in tag questions",
+      "Speaking: Non-verbal expressions of happiness"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Find out",
+     "lines": [
+      "It’s good to learn how to find out more about English for yourself. The strategy Find Out means to ask for or find information to help you use and learn English."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Tag questions",
+     "lines": [
+      "English speakers sometimes add a short question to the end of a statement. These are called “tag” questions.",
+      "After positive statements, we use a negative tag:",
+      "Anna: Ashley, today the weather is beautiful, isn’t it?",
+      "After negative statements, we use a positive tag:",
+      "It’s not raining, is it?"
+     ]
+    },
+    {
+     "heading": "Voice up, voice down",
+     "lines": [
+      "One way is to make your voice go up. This happens when the speaker is asking a question and wants the other person to answer.",
+      "The other way to say a tag question is to keep the voice level or go down.",
+      "Ms. Weaver: It’s a beautiful day, isn’t it?"
+     ]
+    },
+    {
+     "heading": "Happy sounds",
+     "lines": [
+      "In English, speakers make sounds that express feelings or ideas.",
+      "Ashley: Yes, it is. Ahh."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Describing people",
+    "blanks": [
+     "tall",
+     "short",
+     "brown",
+     "curly",
+     "straight",
+     "hair"
+    ]
+   },
+   "writing": {
+    "prompt": "What does your classmate (or a friend) look like? Write a few sentences. Use three or four descriptive words.",
+    "cues": [
+     "What does your classmate look like?",
+     "Be sure to use three or four descriptive words.",
+     "blue, brown, curly, dark, light, glasses, hair, long, short, skin, straight, and tall"
+    ]
+   }
+  },
+  {
+   "n": 16,
+   "title": "Where Are You From?",
+   "level": "A1",
+   "plan": [
+    161,
+    173
+   ],
+   "key_words_page": 169,
+   "speakers": [
+    "Anna",
+    "Sabrina",
+    "Louis",
+    "Mehrnoush"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Countries and nationalities",
+      "Tourism activities"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Nationality and language names used as nouns and adjectives",
+      "Pronunciation: Saying ‘a couple of’ quickly",
+      "Speaking: Talking about countries, languages and nationalities"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Monitor",
+     "lines": [
+      "often Anna asks a second question.",
+      "She has to listen to the answer to her first question before she asks the next question."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Where are you from?",
+     "lines": [
+      "There are two ways to answer the question, “Where are you from?”",
+      "Anna: What is your name and where are you from?",
+      "Mehrnoush: My name is Mehrnoush. I’m from Iran. I’m Iranian."
+     ]
+    },
+    {
+     "heading": "A couple of",
+     "lines": [
+      "When English speakers use the words “a couple of” to talk about two things, they often say “of” quickly. It sounds like “a couple-a.”",
+      "Can I have a couple-a coffees?",
+      "There are a couple of books on the table."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Countries and languages",
+    "blanks": [
+     "from",
+     "speak",
+     "Bangladeshi",
+     "Chinese",
+     "Iranian",
+     "tourist"
+    ]
+   },
+   "writing": {
+    "prompt": "Where are you from? What languages do you speak? What do you like to do when you travel? (Or: Where do you want to travel to? What do you want to do there?)",
+    "cues": [
+     "Where are you from?",
+     "What languages do you speak?",
+     "What do you like to do when you travel?",
+     "Where do you want to travel to?"
+    ]
+   },
+   "page_typos": [
+    [
+     "memorial s.",
+     "memorials."
+    ]
+   ],
+   "reply_skip": [
+    "There you have it. Tourists from all over the world come to Washington, D.C. They all like doing and seeing different things in the city. This is Anna Matteo reporting for The News. Until next time!"
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Are You Free on Friday?",
+   "level": "A1",
+   "plan": [
+    174,
+    183
+   ],
+   "key_words_page": 181,
+   "speakers": [
+    "Anna",
+    "Marsha"
+   ],
+   "role": "Anna",
+   "conversation_end": "* Connect Four",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Talking about schedules and leisure time activities"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Simple Future tense with ‘will’ and ‘going to’",
+      "Pronunciation: Shortened forms of future verbs and invitations",
+      "Speaking: Future verb forms"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Evaluate",
+     "lines": [
+      "Taking time to stop and think can help you learn English.",
+      "How well did you do in the activity? What can you do better the next time?"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Will and going to",
+     "lines": [
+      "To form the simple future, use “will” and then the simple form of the verb.",
+      "Anna: This Wednesday night, I will be busy.",
+      "Use “be going to” when you already have a plan to do something.",
+      "Marsha: I’m going to jog in the park with my friend."
+     ]
+    },
+    {
+     "heading": "Gonna, wanna, we’ll",
+     "lines": [
+      "In casual conversation, most Americans will change “going to” to “gonna.”",
+      "When English speakers say, “we will,” they often shorten it to “we’ll.”",
+      "Many Americans also change “want to” to “wanna.”",
+      "Note that standard English only uses “wanna” with these words: I, you, we and they."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Plans for the week",
+    "blanks": [
+     "busy",
+     "going",
+     "will",
+     "night",
+     "never",
+     "always"
+    ]
+   },
+   "writing": {
+    "prompt": "What are three things you plan to do this week? Use “be going to”.",
+    "cues": [
+     "What are three things you plan to do this week?",
+     "I am going to call my parents on Friday."
+    ]
+   },
+   "reply_skip": [
+    "Most days of the week, people are really busy. But it’s important to find time to be with your friends!"
+   ]
+  },
+  {
+   "n": 18,
+   "title": "She Always Does That",
+   "level": "A1",
+   "plan": [
+    184,
+    197
+   ],
+   "key_words_page": 192,
+   "speakers": [
+    "Anna",
+    "Caty"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Reacting to information",
+      "Facts or feelings"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Describing frequency of actions; object pronouns; ordinal numbers",
+      "Speaking: Using the phrase ‘get it’"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Grouping",
+     "lines": [
+      "Grouping helps us to organize words and patterns so we can remember things more easily."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Always, sometimes, never",
+     "lines": [
+      "When we read the news we are always reading facts. We never show our feelings.",
+      "Subject – Frequency adverb – Verb.",
+      "We always speak English in this class.",
+      "I sometimes ask students to answer difficult questions."
+     ]
+    },
+    {
+     "heading": "Get it",
+     "lines": [
+      "We often say we understand by using GET + an object.",
+      "Anna: Okay. I got it."
+     ]
+    },
+    {
+     "heading": "Him or ‘im",
+     "lines": [
+      "Listen to Anna speak carefully about the duckling.",
+      "Anna: It is about a lost duckling. The duck’s mother cannot find him.",
+      "Then, she speaks quickly about the duckling.",
+      "Anna: It is about a lost duckling. The duck’s mother cannot find ‘im. But a family gives him a home."
+     ]
+    },
+    {
+     "heading": "Two sounds for “s” endings",
+     "lines": [
+      "When we use a verb with he, she or it, the “s” at the end of the verb usually sounds like this: He walks / She talks / It helps.",
+      "When the verb ends with /b/ /d/ /g/ /l/ /m/ /n/ /ng/ /r/ or with a vowel sound /a/ /e/ /i/ /o/ /u/, pronounce “s” as /z/."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Always, never; first, second, third",
+    "blanks": [
+     "always",
+     "never",
+     "first",
+     "second",
+     "third",
+     "often"
+    ]
+   },
+   "writing": {
+    "prompt": "How do you feel when you do something for the first time? Write a few sentences about it. Use “always,” “sometimes” or “never.”",
+    "cues": [
+     "How do you feel when you do something for the first time?",
+     "Write a few sentences about it."
+    ]
+   },
+   "page_typos": [
+    [
+     "duck ’s",
+     "duck’s"
+    ]
+   ],
+   "page_only": [
+    "Anna: Hello, from Washington, D.C.!",
+    "Anna: Today at work I am reading the news for the first time.",
+    "Anna: I am really nervous.",
+    "Anna: But my boss, Ms. Weaver, is here to help me."
+   ],
+   "reply_skip": [
+    "This is going to be a very long day."
+   ]
+  },
+  {
+   "n": 19,
+   "title": "When Do I Start?",
+   "level": "A1",
+   "plan": [
+    198,
+    212
+   ],
+   "key_words_page": 206,
+   "speakers": [
+    "Anna",
+    "Caty"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Saying the months of the year",
+      "Talking about seasons and activities"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: ‘Which’ as an adjective alone and with pronouns; adjectives ‘next’ and ‘every’",
+      "Speaking: Using ‘which’ and ‘which one’ to offer a choice; using ‘every’ and ‘next’ with time expressions",
+      "Pronunciation: The month of February"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Summarize",
+     "lines": [
+      "Sometimes, we need to say things in a simpler, shorter way. We call this summarizing.",
+      "She is summarizing, or saying in fewer words what she thinks about Anna’s skills."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Which",
+     "lines": [
+      "English speakers use the word “which” to refer to a choice.",
+      "Ms. Weaver: Anna, I have good news and I have bad news. Which do you want to hear first?",
+      "I have apples and oranges. Which one do you want?"
+     ]
+    },
+    {
+     "heading": "Every and next",
+     "lines": [
+      "“Every” means including each person or thing in a group or series.",
+      "Every September, a new school year begins in the U.S.",
+      "“Next” means coming after this one.",
+      "Anna: Next month is July. You are firing me in July."
+     ]
+    },
+    {
+     "heading": "Good at, great at",
+     "lines": [
+      "When we talk about skills or talents, we often say someone is ‘good at’ or ‘great at’ doing something.",
+      "I am good at teaching English. I am great at helping people."
+     ]
+    },
+    {
+     "heading": "February",
+     "lines": [
+      "In American English, speakers say the months of the year in a way that does not always match the spelling of the word.",
+      "The “R” is not pronounced. Instead, speakers make a /j/ sound.",
+      "Please note that this pronunciation is common but is not a rule."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Which, next and good at",
+    "blanks": [
+     "Which",
+     "next",
+     "month",
+     "good",
+     "great",
+     "news"
+    ]
+   },
+   "writing": {
+    "prompt": "What are your skills? Do you use them at work, school or somewhere else? Write about a few skills you have. Try to write them using “I am good at” or “I am great at.”",
+    "cues": [
+     "What are your skills?",
+     "I am good at teaching English. I am great at helping people."
+    ]
+   }
+  },
+  {
+   "n": 20,
+   "title": "What Can You Do?",
+   "level": "A1",
+   "plan": [
+    213,
+    225
+   ],
+   "key_words_page": 222,
+   "speakers": [
+    "Anna",
+    "Pete",
+    "Marsha"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Today, we will learn about what happens when people do not understand each other."
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Expressing ability",
+      "Speaking: Asking clarification questions"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Identify problems",
+     "lines": [
+      "When we are talking with someone in English, it helps to identify problems with understanding to get information we need.",
+      "We can identify problems when we use English or our first language."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Can and can’t",
+     "lines": [
+      "When Americans want to use the negative form of the verb “can” in slow speech, they say “cannot.”",
+      "Pete: No, I cannot teach.",
+      "However, in fast speech, many Americans reduce “cannot” to “can’t.”",
+      "Pete: No, I can’t code! I can’t teach! I can’t cook! Anna, I can’t do anything.",
+      "In slow speech, “can” sounds like /kæn/.",
+      "In fast speech, it often sounds like /kən/."
+     ]
+    },
+    {
+     "heading": "When you do not understand",
+     "lines": [
+      "I’m sorry, I can’t hear you. Can you say it again?",
+      "Sorry, do you mean a chef in a restaurant?"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Can and can’t",
+    "blanks": [
+     "can",
+     "can’t",
+     "cannot",
+     "write",
+     "teach",
+     "cook"
+    ]
+   },
+   "writing": {
+    "prompt": "Anna is helping her friend Pete. He needs to find a new job. How do you help your friends? Write a paragraph.",
+    "cues": [
+     "How do you help your friends?",
+     "There are many ways to help friends."
+    ]
+   },
+   "page_typos": [
+    [
+     "hospital ;",
+     "hospital;"
+    ],
+    [
+     "Code ;",
+     "Code;"
+    ]
+   ],
+   "reply_skip": [
+    "There are many different jobs you can have in Washington, D.C. Pete wants to be a writer. I wish him luck. Lots of luck. Until next time!"
+   ]
+  },
+  {
+   "n": 21,
+   "title": "Can You Come to the Party?",
+   "level": "A1",
+   "plan": [
+    226,
+    238
+   ],
+   "key_words_page": 235,
+   "speakers": [
+    "Anna",
+    "Marsha"
+   ],
+   "role": "Anna",
+   "conversation_end": "*The song",
+   "plan_differs": [
+    [
+     "Anna: I’m blue... But I won't be blue always",
+     "But I won’t be blue always"
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Invitations",
+      "Apologizing",
+      "Hobbies & Personal Skills",
+      "Expressing obligation"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Have to, Can, Can’t, Contractions",
+      "Speaking: Using “then” to talk about a result",
+      "Pronunciation: Using “have to” or reduced “hafta” to express obligation"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Cooperate",
+     "lines": [
+      "Cooperating means to work together. We cooperate every time we speak and listen to our classmates in English."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Then",
+     "lines": [
+      "“Then” can be used to talk about something that is true or can happen as a result of something else.",
+      "Marsha: The party is at night.",
+      "Anna: Oh. Then I can come with you to the party on Saturday night."
+     ]
+    },
+    {
+     "heading": "Have to",
+     "lines": [
+      "In American English, you can say that something is necessary by using “have to.”",
+      "In slow speech, Americans can say “have to,” but in fast speech, Americans say, “hafta.”",
+      "Anna: Sorry, I can’t come with you. I have to get my driver’s license.",
+      "Anna: We have to go."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Have to, can and then",
+    "blanks": [
+     "have",
+     "can",
+     "can’t",
+     "Then",
+     "night"
+    ]
+   },
+   "writing": {
+    "prompt": "Choose one topic. 1. What are some ways that people work together (cooperate) in your neighborhood, community, and town? 2. What are some ways that you can help a friend or classmate practice English? And in what ways can they help you practice?",
+    "cues": [
+     "What are some ways that people work together (cooperate) in your neighborhood, community, and town?",
+     "What are some ways that you can help a friend or classmate practice English?"
+    ]
+   },
+   "reply_skip": [
+    "We have to go. I have to help Marsha shop. And I have to practice my song! Trouble in mind. I’m blue..."
+   ]
+  },
+  {
+   "n": 22,
+   "title": "Next Summer",
+   "level": "A1",
+   "plan": [
+    239,
+    252
+   ],
+   "key_words_page": 248,
+   "speakers": [
+    "Anna",
+    "Amelia",
+    "Anna & Amelia"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Vacations",
+      "Seasons"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Future events and intentions using going to",
+      "Pronunciation: Shadowing"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Plan",
+     "lines": [
+      "We plan when we want to start something new or achieve something.",
+      "An important part of achieving one’s goals is to plan how to meet those goals."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Seasons",
+     "lines": [
+      "Sometimes you will hear the word Fall.",
+      "Autumn is the same as Fall.",
+      "You will often hear Americans talk about their favorite season.",
+      "My favorite season is summer because of summer vacation!"
+     ]
+    },
+    {
+     "heading": "Shadowing",
+     "lines": [
+      "She and Amelia say the same thing at the same time. Friends talking together often do this.",
+      "English teachers say learners should ‘shadow’ an English speaker to practice.",
+      "Watch the video two or three times. Start saying the words together with the actors. Now you are shadowing."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Summer vacation",
+    "blanks": [
+     "going",
+     "summer",
+     "vacation",
+     "next",
+     "favorite"
+    ]
+   },
+   "writing": {
+    "prompt": "What is your favorite season? What do you like to do when you go on a vacation?",
+    "cues": [
+     "What is your favorite season?",
+     "What do you like to do when you go on a vacation?"
+    ]
+   },
+   "page_typos": [
+    [
+     "vacation!Hey",
+     "vacation! Hey"
+    ],
+    [
+     "vacation.Today",
+     "vacation. Today"
+    ],
+    [
+     "seasons :",
+     "seasons:"
+    ]
+   ]
+  },
+  {
+   "n": 23,
+   "title": "What Do You Want?",
+   "level": "A1",
+   "plan": [
+    253,
+    263
+   ],
+   "key_words_page": 261,
+   "speakers": [
+    "Anna",
+    "Caty",
+    "Jonathan",
+    "Truck worker",
+    "Worker"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Asking the time",
+      "Counting change"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Using want to express desires",
+      "Speaking: Counting Change",
+      "Pronunciation: Informal expressions - outta, yep, and whaddaya."
+     ]
+    },
+    {
+     "heading": "Learning strategy: Respond",
+     "lines": [
+      "We respond to what we hear.",
+      "You respond to the topic that you hear another speaker talk about. In other words, you are listening actively."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Counting change",
+     "lines": [
+      "When you buy something in a store, you may hear two ways of counting change.",
+      "Another way to count change is to count up from the price.",
+      "I want the chicken. Here is 10 dollars.",
+      "The chicken costs 7 dollars. Here is your change: 8, 9, 10 dollars."
+     ]
+    },
+    {
+     "heading": "Outta, yep, whaddaya",
+     "lines": [
+      "In fast speech, Americans say out of as outta.",
+      "Truck worker: We’re outta chicken.",
+      "In informal speech, Americans sometimes say yes as yep.",
+      "In fast speech, Americans often say words without a break between them.",
+      "One example of this is “What do you want?”",
+      "Whaddaya want now?"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "What do you want?",
+    "blanks": [
+     "want",
+     "out",
+     "change",
+     "have",
+     "buy"
+    ]
+   },
+   "writing": {
+    "prompt": "What do you usually have for lunch on a weekday? What kinds of restaurants do you like to go to? When do you like to eat different meals?",
+    "cues": [
+     "What do you usually have for lunch on a weekday?",
+     "What kinds of restaurants do you like to go to?",
+     "When do you like to eat different meals?"
+    ]
+   },
+   "reply_skip": [
+    "What country do I want to visit?",
+    "Hello. I want the chicken dish.",
+    "In Washington, D.C., you can travel around the world … with food trucks! And it does not cost a lot."
+   ]
+  },
+  {
+   "n": 24,
+   "title": "Yesterday Was Amazing!",
+   "level": "A1",
+   "plan": [
+    264,
+    275
+   ],
+   "key_words_page": 270,
+   "speakers": [
+    "Anna",
+    "Anna's voice"
+   ],
+   "role": "Anna's voice",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Festivals",
+      "Cultural traditions"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Regular Past Tense Verbs"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Substitute",
+     "lines": [
+      "We substitute when we do not know a word.",
+      "When you substitute, you use words you know to describe something that you do not know."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Past tense with -ed",
+     "lines": [
+      "Regular past tense verbs have the /ed/ ending, but are pronounced in three different ways.",
+      "I walked all day.",
+      "I wanted to read.",
+      "I called my family.",
+      "There is one past tense verb in this lesson that does not add -ed.",
+      "Yesterday was the most amazing day.",
+      "Was is a verb with an irregular past tense form."
+     ]
+    },
+    {
+     "heading": "When you do not know a word",
+     "lines": [
+      "Sometimes we cannot remember a word.",
+      "There are often other words you use to talk about the thing.",
+      "They are playing a game. It’s a kind of handball.",
+      "What do they call it? They call it pilota!",
+      "Some people say “whatchamacallit” or “thingamajig” to substitute for a word they do not know."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Regular past tense",
+    "blanks": [
+     "was",
+     "walked",
+     "danced",
+     "cooked",
+     "played",
+     "wanted"
+    ]
+   },
+   "writing": {
+    "prompt": "Tell about a party or festival in your town. What did you do when you went to it? (You can make up a story if your town does not have one.)",
+    "cues": [
+     "Tell about a party or festival in your town.",
+     "What did you do when you went to it?"
+    ]
+   },
+   "page_typos": [
+    [
+     "games!”",
+     "games!"
+    ]
+   ]
+  },
+  {
+   "n": 25,
+   "title": "Watch Out!",
+   "level": "A1",
+   "plan": [
+    276,
+    286
+   ],
+   "key_words_page": 282,
+   "key_words_continue": true,
+   "speakers": [
+    "Anna",
+    "Dan",
+    "Voice"
+   ],
+   "role": "Anna",
+   "conversation_end": "*See",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Playing games",
+      "Warnings",
+      "Recommending products, giving advice"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Should; ought to",
+      "Speaking: Making recommendations using ‘should’",
+      "Pronunciation: Past tense contractions (didn’t)"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Make associations",
+     "lines": [
+      "When we think of connections between things, we are making associations.",
+      "Often, the connection can help you remember the words."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Should and ought to",
+     "lines": [
+      "In English, the modal verb “should” is used to say or suggest that something is the proper, reasonable, or best thing to do.",
+      "You will often hear Americans make recommendations using “should.”",
+      "Dan: Then you should play this game.",
+      "Dan: You ought to buy the app right now.",
+      "It has the same meaning as should and is used in the same ways, but it is less common and somewhat more formal."
+     ]
+    },
+    {
+     "heading": "Did not, didn’t",
+     "lines": [
+      "In slow speech, Americans say “did not” to negate the verb “did,” which is the past tense of the verb, “do.”",
+      "Dan: I’m sorry. I did not see you.",
+      "In fast speech, Americans put the words together. They say “didn’t” instead of “did not.”",
+      "Dan: Sorry! I didn’t see you."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Should, ought to, didn’t",
+    "blanks": [
+     "should",
+     "ought to",
+     "didn’t"
+    ]
+   },
+   "writing": {
+    "prompt": "In this lesson, Anna learns about a new video game. What games do you like to play? Choose one or two games and describe how to play them.",
+    "cues": [
+     "What games do you like to play?",
+     "Choose one or two games and describe how to play them."
+    ]
+   },
+   "page_typos": [
+    [
+     "caught :",
+     "caught:"
+    ],
+    [
+     "“ Catch",
+     "“Catch"
+    ]
+   ],
+   "reply_skip": [
+    "This is the Jefferson Memorial. I know that Thomas Jefferson signed the Declaration of Independence! Now, where is that symbol?"
+   ]
+  },
+  {
+   "n": 26,
+   "title": "This Game Is Fun!",
+   "level": "A1",
+   "plan": [
+    287,
+    296
+   ],
+   "key_words_page": 293,
+   "speakers": [
+    "Anna",
+    "Dan",
+    "Voice"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Warning of danger",
+      "U.S. Presidents",
+      "Symbols of the United States"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: modal “ought to”; irregular past tense verbs",
+      "Speaking: Giving warnings with the expression “look out”",
+      "Pronunciation: Pronouncing “ought to” in fast speech"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Make associations",
+     "lines": [
+      "When we think about the dangers of playing games, we are making associations."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Look out!",
+     "lines": [
+      "When someone may be in danger, we can say, “Look out!” This is a warning to someone to be careful.",
+      "Dan: Hey, look out!",
+      "You can also say, “Look out for (something).”",
+      "Dan: Hey, Anna! Look out for that tree!"
+     ]
+    },
+    {
+     "heading": "Ought to, oughta",
+     "lines": [
+      "When English speakers give advice with “ought to” they sometimes say it quickly. It sounds like “oughta.”",
+      "Anna: I learned a lot about presidents with this game. But I ought to be more careful."
+     ]
+    },
+    {
+     "heading": "Find, found; win, won",
+     "lines": [
+      "Anna: Yay! I found Uncle Sam and I won another 40 points!",
+      "Dan: Did you find any symbols?",
+      "Anna: Yes, I found three and won 120 points!"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Ought to; found, won",
+    "blanks": [
+     "ought to",
+     "found",
+     "won",
+     "should",
+     "didn’t"
+    ]
+   },
+   "writing": {
+    "prompt": "Are there any memorials to famous leaders in your town or in your country? Write a paragraph about one of them. Do you admire the leader?",
+    "cues": [
+     "Are there any memorials to famous leaders in your town or in your country?",
+     "Write a paragraph about one of them.",
+     "Do you admire the leader?"
+    ]
+   },
+   "page_typos": [
+    [
+     "Anna remembers that Dan said: ",
+     "(Anna remembers that Dan said:) "
+    ]
+   ],
+   "reply_skip": [
+    "I learned a lot about presidents with this game. But I ought to be more careful. Until next time …!"
+   ]
+  },
+  {
+   "n": 27,
+   "title": "I Can't Come In",
+   "level": "A1",
+   "plan": [
+    297,
+    308
+   ],
+   "key_words_page": 305,
+   "key_words_continue": true,
+   "speakers": [
+    "Anna",
+    "Caty",
+    "Dr. Bennett"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Asking about health problems",
+      "Giving advice for health problems"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Irregular past tense verbs",
+      "Speaking: Health problems and excuses",
+      "Pronunciation: Wh-questions and Yes/No question intonation"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Analyze information",
+     "lines": [
+      "Today’s lesson will help us learn to think carefully about information.",
+      "You can think about the meaning of information, too, any time you read or listen in English."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Irregular past tense verbs",
+     "lines": [
+      "Regular verbs have an -ed ending.",
+      "Anna: In the morning I painted for hours.",
+      "Irregular verbs do not take an -ed ending like regular verbs.",
+      "In the lesson, you hear two verbs that remain the same in the present and past tenses. They are “hurt” and “cut.”",
+      "In these verbs, the last sound changes:",
+      "build built",
+      "make made",
+      "Finally, in these verbs, the vowel changes in the middle of the word:",
+      "draw drew",
+      "drink drank",
+      "These verbs have different rules:",
+      "do did",
+      "feel felt",
+      "hear heard",
+      "say said",
+      "sleep slept"
+     ]
+    },
+    {
+     "heading": "Questions: voice down, voice up",
+     "lines": [
+      "When English speakers ask questions that start with Wh- or H- their voice goes down at the end.",
+      "Dr. Bennett: When did you start feeling sick?",
+      "When English speakers ask a question that begins with Do, Is, and Can, their voice goes up at the end of the question.",
+      "Dr. Bennett: Do you have a sore throat?"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Irregular past tense",
+    "blanks": [
+     "felt",
+     "cut",
+     "built",
+     "had",
+     "slept",
+     "drank",
+     "heard",
+     "said"
+    ]
+   },
+   "writing": {
+    "prompt": "What happens when you get the flu? Does your family have a special way to get well again?",
+    "cues": [
+     "What happens when you get the flu?",
+     "Does your family have a special way to get well again?"
+    ]
+   },
+   "page_typos": [
+    [
+     "D.C,.",
+     "D.C.,"
+    ]
+   ]
+  },
+  {
+   "n": 28,
+   "title": "I Passed It!",
+   "level": "A1",
+   "plan": [
+    309,
+    320
+   ],
+   "key_words_page": 318,
+   "speakers": [
+    "Anna",
+    "Marsha",
+    "John",
+    "Anna and John"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Apologizing",
+      "Giving reasons or excuses"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Imperative (command) verb forms; BE verb in the past tense",
+      "Speaking: How to apologize",
+      "Pronunciation: Saying “well” when giving an unexpected answer"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Self talk",
+     "lines": [
+      "Let’s try using something called self-talk. It means telling yourself you can do something well, like using English.",
+      "When we need to be more confident, we can use self-talk.",
+      "Talking to yourself in English can help you relax and do better."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Imperatives",
+     "lines": [
+      "An imperative is the base verb which is the same as the first person simple present form of the verb.",
+      "Imperatives are direct, and people sometimes use them when angry or afraid.",
+      "To be polite, people sometimes use “please” with an imperative verb.",
+      "Please start the car.",
+      "Okay, when you are ready, turn.",
+      "Anna, stay on the street!"
+     ]
+    },
+    {
+     "heading": "Sorry, and a reason",
+     "lines": [
+      "Sometimes we have to apologize, or say we are sorry for doing something.",
+      "Anna: Please don’t yell at me!",
+      "John: I’m sorry. I was afraid.",
+      "In many cultures, people give a reason, or an excuse, when they apologize."
+     ]
+    },
+    {
+     "heading": "Well …",
+     "lines": [
+      "One of these common words is “well,” which is sometimes used to show that you are going to tell someone something that they do not expect.",
+      "Marsha: Did you pass the test the first time?",
+      "Anna: Well... No, but I did pass the second time."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Imperatives; was, were",
+    "blanks": [
+     "was",
+     "were",
+     "start",
+     "look",
+     "stay",
+     "turn"
+    ]
+   },
+   "writing": {
+    "prompt": "Think of a time you learned to do something new. How did you feel? What helped you to learn the new skill?",
+    "cues": [
+     "Think of a time you learned to do something new.",
+     "How did you feel?",
+     "What helped you to learn the new skill?"
+    ]
+   }
+  },
+  {
+   "n": 29,
+   "title": "A Long Time Ago",
+   "level": "A1",
+   "plan": [
+    321,
+    332
+   ],
+   "key_words_page": 329,
+   "key_words_continue": true,
+   "speakers": [
+    "Anna",
+    "Marsha",
+    "Anna's voice",
+    "Marsha's Voice"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [
+    [
+     "We’re going to see a show at Ford’s Theatre just like Abraham Lincoln did when he died!",
+     "We’re going to see a show at Ford’s Theatre just like Abraham Lincoln did"
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Active listening",
+      "Childhood dreams"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Review simple past and irregular past tense verbs; Using adjectives with correct adjective placement; Infinitives: to read, to be; to work",
+      "Speaking: Using adjectives",
+      "Pronunciation: Active listening using uh-huh and um-hum"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Personalize",
+     "lines": [
+      "She’s personalizing the new things she learned about Ford’s Theater from Marsha.",
+      "You can use personalizing to help you remember new words and grammar in English."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Adjectives",
+     "lines": [
+      "An adjective is a word that describes a noun or pronoun.",
+      "In English, you can use adjectives in two places. One is after a linking verb, like “be” or “seem.” Another place is before a noun.",
+      "I am tired. (after a linking verb)",
+      "Today was a busy day at work. (before a noun)",
+      "You can also use more than one adjective to describe a noun or pronoun.",
+      "Anna: I was a tall, serious child.",
+      "Adjectives help us talk about how we feel."
+     ]
+    },
+    {
+     "heading": "Um-hum, uh huh",
+     "lines": [
+      "When listening in English, people often make sounds that show they are listening and understanding.",
+      "Marsha: Um-hum, it is.",
+      "Notice she says “Um-hum” to show she is listening.",
+      "These noises let someone know we are listening."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Past tense; adjectives",
+    "blanks": [
+     "was",
+     "wanted",
+     "played",
+     "loved",
+     "tired",
+     "busy",
+     "serious"
+    ]
+   },
+   "writing": {
+    "prompt": "In this lesson you learn about Anna and Marsha’s childhood dreams. What was your childhood dream? What did you want to be?",
+    "cues": [
+     "What was your childhood dream?",
+     "What did you want to be?"
+    ]
+   },
+   "page_typos": [
+    [
+     "played ball But",
+     "played ball. But"
+    ]
+   ],
+   "reply_skip": [
+    "In fact, I wanted to be … don’t laugh … President of the United States."
+   ]
+  },
+  {
+   "n": 30,
+   "title": "Rolling on the River",
+   "level": "A1",
+   "plan": [
+    333,
+    344
+   ],
+   "key_words_page": 340,
+   "key_words_continue": true,
+   "speakers": [
+    "Anna",
+    "Pete"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [
+    [
+     "And a friend is bringing a salad and many ears of corn-on-the-cob.",
+     "And a friend is bringing a salad and many e ears of corn-on-the-cob."
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Asking for and making food recommendations",
+      "Units of measure & their abbreviations",
+      "Dollar amounts expressed in numerals"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Comparative and superlative adjectives; quantitatives (much/many); count/non-count nouns",
+      "Speaking: Using count and non-count nouns",
+      "Pronunciation: Abbreviations for amounts"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Make inferences (guess)",
+     "lines": [
+      "In fact, we often guess things based on information we get from the world around us.",
+      "When Anna says, “I love being on the water,” Pete guesses again: “You know how to sail?” We call this making an inference."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Much or many?",
+     "lines": [
+      "One is count nouns. These are things you can count. You can put a number before these nouns.",
+      "For example, “I have three dollars.”",
+      "The other kind is non count nouns.",
+      "You cannot put a number before these nouns.",
+      "Use “many” with a noun that has a plural form.",
+      "For example, Pete asks: How many crabs do you want?",
+      "Use “much” with non-count nouns. These are nouns that do not have a plural.",
+      "How much money can you spend?"
+     ]
+    },
+    {
+     "heading": "Large, larger, the largest",
+     "lines": [
+      "This is a large crab.",
+      "This is a larger crab.",
+      "This is the largest crab.",
+      "the -er ending (or suffix) is used to compare something with a greater amount of a quality, while the -est suffix is used to describe something with the highest degree of a quality.",
+      "Pete: You should get the larger crabs. They have the most meat."
+     ]
+    },
+    {
+     "heading": "A dozen, a pound",
+     "lines": [
+      "The abbreviation or short form of the word dozen is doz.",
+      "How much is the corn?",
+      "It’s $12 a dozen.",
+      "The abbreviation for pound is lb. Signs may say lb. or lbs. for more than one pound.",
+      "When we say the cost, we say, “a pound” or “for two pounds.”"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Much, many; -er, -est",
+    "blanks": [
+     "much",
+     "many",
+     "larger",
+     "most",
+     "best",
+     "freshest",
+     "oldest"
+    ]
+   },
+   "writing": {
+    "prompt": "Where do you (or your family) buy fresh food? Is there a seafood or vegetable market near where you live? Try to use some of the words from this lesson, like best, freshest, oldest, spend, money, and larger.",
+    "cues": [
+     "Where do you (or your family) buy fresh food?",
+     "Is there a seafood or vegetable market near where you live?"
+    ]
+   },
+   "reply_skip": [
+    "Yes, rivers are important to the history and culture of Washington, D.C. And now I am part of this city’s interesting waterfront culture. Until next time!"
+   ]
+  },
+  {
+   "n": 31,
+   "title": "Take Me Out to the Ball Game",
+   "level": "A1",
+   "plan": [
+    345,
+    356
+   ],
+   "key_words_page": 353,
+   "key_words_continue": true,
+   "speakers": [
+    "Anna",
+    "Jonathan",
+    "Ashley",
+    "Fan"
+   ],
+   "role": "Anna",
+   "conversation_end": "____",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Making comparisons",
+      "Asking for and giving advice"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Comparatives: faster, earlier",
+      "Speaking: Using comparative and superlative adjectives",
+      "Pronunciation: Pronouncing reduced “than” in comparative sentences"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Visualize",
+     "lines": [
+      "Visualizing means creating a picture in your mind.",
+      "We can visualize to help us understand or remember what we are learning."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Faster than",
+     "lines": [
+      "To compare two or more things, use a comparative adjective.",
+      "In this lesson, Ashley says, “A bicycle is faster than a taxi.” Later, Anna says, “Being early is better than being late.”"
+     ]
+    },
+    {
+     "heading": "The fastest",
+     "lines": [
+      "Superlative adjectives describe one thing as having more of a quality than all of the other things in the group.",
+      "Pete uses a superlative adjective because there are many places to buy seafood.",
+      "For the adjective “fast,” the superlative is “fastest.”"
+     ]
+    },
+    {
+     "heading": "Than, ’ən",
+     "lines": [
+      "When English speakers use comparative adjectives, they sometimes do not pronounce the word “than” clearly.",
+      "So, you may hear someone say, “The Metro is faster than a taxi.”",
+      "Or, you may hear, “The Metro is faster ’ən a taxi.”"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Comparatives: faster than",
+    "blanks": [
+     "faster",
+     "earlier",
+     "better",
+     "than"
+    ]
+   },
+   "writing": {
+    "prompt": "Before buying something, do you compare it with similar products? Write about something that you needed to buy in order to do or make something.",
+    "cues": [
+     "Before buying something, do you compare it with similar products?",
+     "Write about something that you needed to buy in order to do or make something."
+    ]
+   },
+   "page_typos": [
+    [
+     "Jonathan.Taxi",
+     "Jonathan. Taxi"
+    ],
+    [
+     "Nooooooo!Nooooooo!",
+     "Nooooooo! Nooooooo!"
+    ]
+   ]
+  },
+  {
+   "n": 32,
+   "title": "Welcome to the Treehouse!",
+   "level": "A1",
+   "plan": [
+    357,
+    369
+   ],
+   "key_words_page": 365,
+   "key_words_continue": true,
+   "speakers": [
+    "Anna",
+    "Ms. Weaver",
+    "Coworker 1",
+    "Coworker 2",
+    "Coworker 3",
+    "Coworkers",
+    "MINDY",
+    "Layla",
+    "Announcer"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Requesting help or information",
+      "Talking about technology"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Direct and indirect objects; interjections",
+      "Speaking: Indirect objects",
+      "Pronunciation: Interjections"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Monitor",
+     "lines": [
+      "We call this monitoring, or being aware of how we are doing something.",
+      "For example, when you say ‘oops,’ you are showing that you know you made a mistake."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Direct and indirect objects",
+     "lines": [
+      "A DIRECT OBJECT is a noun, pronoun or noun phrase that names the person or thing that receives the action of a verb.",
+      "For example, MINDY says, “Anna, do not forget me.” In this example, “me” is the direct object because it is receiving the action of the verb “forget.”",
+      "It names the person or thing that the action is done for or to.",
+      "MINDY: Layla asks us this question.",
+      "In this example, “us” is the indirect object and “this question” is the direct object.",
+      "Anna: MINDY, we need to find her an answer.",
+      "It means, “We need to find an answer for her.”",
+      "Throw the baseball to me.",
+      "Throw me the baseball."
+     ]
+    },
+    {
+     "heading": "Interjections",
+     "lines": [
+      "Interjections are spoken words, phrases or sounds that we use to quickly show feelings.",
+      "For instance, a short, quick way to say, “I am disappointed” is “Aw, man.”",
+      "Coworker: Aw man! Will the shark eat her?"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Objects: me, us, her, them",
+    "blanks": [
+     "us",
+     "her",
+     "them",
+     "me"
+    ]
+   },
+   "writing": {
+    "prompt": "What do you think of Anna’s new show? How is it different from other children’s shows that you have seen? Tell us about your opinion of Anna’s show and suggest other questions for Anna to answer.",
+    "cues": [
+     "What do you think of Anna’s new show?",
+     "How is it different from other children’s shows that you have seen?"
+    ]
+   },
+   "key_words_typos": [
+    [
+     "againorto",
+     "again or to"
+    ],
+    [
+     "asfacts",
+     "as facts"
+    ]
+   ],
+   "page_only": [
+    "Anna: Today you are going to watch my new show.",
+    "Anna: I hope you like it"
+   ],
+   "page_typos": [
+    [
+     "I hope you like it",
+     "I hope you like it."
+    ],
+    [
+     "Where I am now!?",
+     "Where am I now!?"
+    ],
+    [
+     "my navigation device",
+     "my navigation device."
+    ],
+    [
+     "They’re in the conference room. They’re in the conference room.",
+     "They’re in the conference room."
+    ],
+    [
+     "one minute ….",
+     "one minute …"
+    ],
+    [
+     "Treehouse! ”",
+     "Treehouse!”"
+    ]
+   ],
+   "reply_skip": [
+    "Hello, everyone. I’m Anna, and thanks for coming!",
+    "Where am I now? MINDY, now I am on a snowy mountain!",
+    "Where am I now!? MINDY, I am in the ocean! An ocean cannot teach us about baseball!"
+   ]
+  },
+  {
+   "n": 33,
+   "title": "Learning America's Sport",
+   "level": "A1",
+   "plan": [
+    370,
+    378
+   ],
+   "key_words_page": 376,
+   "speakers": [
+    "Anna",
+    "MINDY",
+    "Announcer",
+    "Coworker 1",
+    "Coworker 2",
+    "Coworker 3"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Complimenting someone’s ability",
+      "Explaining how to play a sport or activity"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Agent nouns",
+      "Speaking: Agent nouns",
+      "Pronunciation: American pronunciation of -er endings"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Sequence",
+     "lines": [
+      "Anna is telling us the sequence, or order of the actions, in the game.",
+      "For example, Anna says ‘first’ to begin the sequence. She uses the word ‘then’ to talk about later actions."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Agent nouns: -er",
+     "lines": [
+      "Agent nouns are nouns that indicate someone or something that performs the action of a verb. Usually, they end in -er.",
+      "When you make an agent noun, you change the verb, usually by adding -er to the ending.",
+      "Anna: Each team has many players.",
+      "Pitchers pitch the ball. Catchers catch the ball. Batters bat the ball. Runners run the bases. Fielders field the ball.",
+      "The batter bats the ball. The runner runs to first base."
+     ]
+    },
+    {
+     "heading": "Compliments",
+     "lines": [
+      "Anna: MINDY, MINDY, it took you a long time. But you did it!",
+      "MINDY: Good job! That was fast.",
+      "Coworker 3: Good job Anna. You know, I still don’t like children’s shows, but I like this children’s show."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Agent nouns: pitchers, batters",
+    "blanks": [
+     "players",
+     "pitchers",
+     "catchers",
+     "batters",
+     "runners",
+     "fielders"
+    ]
+   },
+   "writing": {
+    "prompt": "Do you work with or play on a team? Did you work with or play on a team in the past? What kind of team? What are the steps to the game? Write the order of steps for how to play the game.",
+    "cues": [
+     "Do you work with or play on a team?",
+     "What are the steps to the game?"
+    ]
+   }
+  },
+  {
+   "n": 34,
+   "title": "What Will I Do?",
+   "level": "A1",
+   "plan": [
+    379,
+    389
+   ],
+   "key_words_page": 386,
+   "speakers": [
+    "Anna",
+    "Genie",
+    "Rebecca",
+    "Kaveh"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Life events",
+      "American customs"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: modals “might” and “will”",
+      "Speaking: the future; expressing probability & possibility",
+      "Pronunciation: Stress on the words “might” and “will”"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Make your best guess (Make an inference)",
+     "lines": [
+      "For example, in the video, a young woman says that she is a student. Anna tells her that she will graduate soon.",
+      "Anna is making her best guess based on what she knows about the young woman."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Will and might",
+     "lines": [
+      "English speakers use the modal verbs ‘will’ and ‘might’ to talk about the future.",
+      "For example, Rebecca plans to graduate in one year.",
+      "Anna: Okay. Wait. You are thinking … you will graduate from college in about one year.",
+      "“Might” shows that the person thinks it is possible that the event will happen, but it is also possible that the event will NOT happen.",
+      "Anna: Right. Um, wait. There’s more. You are thinking… you might get a job writing the news."
+     ]
+    },
+    {
+     "heading": "Saying “might” louder",
+     "lines": [
+      "Usually the modal verb does not get any special stress, or loudness in the sentence.",
+      "But when Rebecca said the modal “might,” she gives it a special stress. This shows she has strong feelings.",
+      "Rebecca: I MIGHT get a job writing the news? I MIGHT?! That means I might not."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Might, will",
+    "blanks": [
+     "might",
+     "will",
+     "won’t"
+    ]
+   },
+   "writing": {
+    "prompt": "What do you think about your future? Where might you live and work in five years? What might happen in your life?",
+    "cues": [
+     "What do you think about your future?",
+     "Where might you live and work in five years?",
+     "What might happen in your life?"
+    ]
+   },
+   "key_words_typos": [
+    [
+     "(someone)orto",
+     "(someone) or to"
+    ]
+   ]
+  },
+  {
+   "n": 35,
+   "title": "Let’s Make Dinner!",
+   "level": "A1",
+   "plan": [
+    390,
+    401
+   ],
+   "key_words_page": 396,
+   "speakers": [
+    "Anna",
+    "Marsha",
+    "Anna/Marsha"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Foods",
+      "Shopping",
+      "Giving reasons for concern"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: partitives (measure words) with count and noncount nouns",
+      "Speaking: using measure words, like “jar of” and “bag of.”",
+      "Pronunciation: reduced form of the word “of” before measure words"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Cooperate",
+     "lines": [
+      "Anna and Marsha are working together to get ready for the party.",
+      "In English, we call working together cooperating.",
+      "When you practice speaking English with a friend, you are cooperating."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Measure words",
+     "lines": [
+      "Examples include peanut butter and rice.",
+      "To talk about noncount nouns in English, we need to use another word, called a “measure word.”",
+      "Marsha: Let me see. You bought a bunch of bananas, a box of pancake mix, a bag of coffee … Anna, this is all wrong!",
+      "Anna: What do you mean wrong? I bought a jar of peanut butter and a loaf of bread … no, wait … two loaves of bread."
+     ]
+    },
+    {
+     "heading": "Of, /ə/",
+     "lines": [
+      "For example, “I bought a jar of peanut butter” sounds like “jar-/ə/ peanut butter.”",
+      "Remember, the schwa symbol “ə” sounds like “uh.”"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Measure words: a jar of",
+    "blanks": [
+     "bunch",
+     "box",
+     "bag",
+     "jar",
+     "loaf",
+     "loaves"
+    ]
+   },
+   "writing": {
+    "prompt": "Do you like shopping for food? What do you like to make for a dinner with guests?",
+    "cues": [
+     "Do you like shopping for food?",
+     "What do you like to make for a dinner with guests?"
+    ]
+   }
+  },
+  {
+   "n": 36,
+   "title": "I Can Fix This!",
+   "level": "A1",
+   "plan": [
+    402,
+    411
+   ],
+   "key_words_page": 409,
+   "speakers": [
+    "Anna",
+    "Marsha"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Locations",
+      "Objects in the Kitchen"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Prepositions",
+      "Speaking: Prepositions of location",
+      "Pronunciation: Compound nouns"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Substitute",
+     "lines": [
+      "She substitutes a breakfast food for a dinner food.",
+      "When your partner understands the message from your words and gestures, you are doing the job of communicating with what you know."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Prepositions of location",
+     "lines": [
+      "Prepositions of location show where something is in relation to something else.",
+      "Anna: I put the flour inside the refrigerator.",
+      "In and inside have almost the same meaning.",
+      "“Inside” means within something.",
+      "“Under” means below something.",
+      "You can use more than one preposition to tell where something is.",
+      "Anna: The eggs are inside the cabinet under the sink."
+     ]
+    },
+    {
+     "heading": "Compound nouns",
+     "lines": [
+      "Some food names are compound nouns, or nouns that have two or more words.",
+      "Notice the stress pattern in the compound noun “shopping list.”",
+      "Say these compound nouns and put more stress on the first part of the first word.",
+      "Pancake Mix",
+      "Peanut butter"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Prepositions: in, inside, under",
+    "blanks": [
+     "under",
+     "inside",
+     "in"
+    ]
+   },
+   "writing": {
+    "prompt": "What is your favorite recipe? Is it an easy food to cook? Write how to make it.",
+    "cues": [
+     "What is your favorite recipe?",
+     "Is it an easy food to cook?",
+     "Write how to make it."
+    ]
+   },
+   "page_typos": [
+    [
+     "favorite recipe :",
+     "favorite recipe:"
+    ]
+   ],
+   "reply_skip": [
+    "That’s our guests!"
+   ]
+  },
+  {
+   "n": 37,
+   "title": "Let's Agree to Disagree",
+   "level": "A1",
+   "plan": [
+    412,
+    422
+   ],
+   "key_words_page": 419,
+   "speakers": [
+    "Anna",
+    "Dr. Jill",
+    "Sarah",
+    "Phil"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listen to short videos",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Exchanging opinions",
+      "Agreement and disagreement",
+      "Comparing things, places, & people"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Possessive pronouns",
+      "Speaking: Giving a reason for your opinion",
+      "Pronunciation: Pronouncing possessive pronouns"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Personalize",
+     "lines": [
+      "It is easier to remember things that we connect to ourselves.",
+      "We think of the things we know, what we experienced, and what we like.",
+      "When we think about the things we like, and tell others the reasons for our opinions, we are Personalizing."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Giving a reason",
+     "lines": [
+      "When giving your opinion in English, you should give a reason for your opinion.",
+      "Phil: The city is not beautiful. It’s noisy and dirty.",
+      "Anna: I disagree. I think all the different buildings are beautiful. And I like to watch all the different people."
+     ]
+    },
+    {
+     "heading": "Mine, yours, hers",
+     "lines": [
+      "The possessive pronouns in this lesson sound like the possessive adjectives. The difference is the sound at the end.",
+      "So, to say them clearly, say the last sound carefully.",
+      "my - mine",
+      "your - yours",
+      "her - hers",
+      "our - ours",
+      "Anna: Excuse me. Is this bag yours?",
+      "Dr. Jill: No. It’s not mine. It might be hers.",
+      "Phil: Yes, that’s mine."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Mine, yours, hers, his, ours, theirs",
+    "blanks": [
+     "mine",
+     "yours",
+     "hers",
+     "his",
+     "ours",
+     "theirs"
+    ]
+   },
+   "writing": {
+    "prompt": "What is the best place to live? Write about where you live now or where you want to live. Be sure to give a few reasons.",
+    "cues": [
+     "What is the best place to live?",
+     "Write about where you live now or where you want to live."
+    ]
+   }
+  },
+  {
+   "n": 38,
+   "title": "She's My Best Friend!",
+   "level": "A1",
+   "plan": [
+    423,
+    433
+   ],
+   "key_words_page": 430,
+   "speakers": [
+    "Anna",
+    "Penelope"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [
+    [
+     "Penelope, why don't you move here and live with me and Marsha?",
+     "Why don’t you move here and live with me and Marsha?"
+    ],
+    [
+     "And I have awesome friends.",
+     "And I have awesome friends -- both old and new."
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Describing people, places, & things",
+      "Reporting details",
+      "Identifying positive & negative personal qualities"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar and Speaking: Superlative adjectives",
+      "Speaking: Superlative adjectives",
+      "Pronunciation: Pronouncing superlative adjectives"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Evaluate",
+     "lines": [
+      "There are often times when we have to say what we think about something, and explain why we have that opinion. We call this evaluating.",
+      "When we evaluate, we may compare different things, or we may think of the value of one thing.",
+      "Evaluating can help when we are learning about new things in English because we remember better when we connect new information to our own opinions."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "The nicest, the messiest",
+     "lines": [
+      "Anna: Jonathan and Ashley are two other good friends of mine. In the city, they are the friendliest people I know.",
+      "For example, “messy” becomes “messiest.”",
+      "Notice that Anna uses the word “the” before “nicest” and “messiest.”",
+      "Before superlative adjectives, we usually use the word “the” unless the adjective does not come before the noun."
+     ]
+    },
+    {
+     "heading": "The most famous",
+     "lines": [
+      "Sometimes, superlative adjectives do not end in -est.",
+      "The superlative that Anna uses to describe Penelope is “the most famous.”",
+      "Anna: I didn’t forget. You are the most famous turkey farmer I know!",
+      "For example, “famous” becomes “the most famous.”"
+     ]
+    },
+    {
+     "heading": "Say it louder",
+     "lines": [
+      "In sentences with superlative adjectives, we often put more stress on the adjective or say it louder.",
+      "Marsha is the nicest person I know in this city."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Superlatives: the nicest, the most",
+    "blanks": [
+     "nicest",
+     "messiest",
+     "silliest",
+     "friendliest",
+     "luckiest",
+     "best",
+     "most"
+    ]
+   },
+   "writing": {
+    "prompt": "Who is the most important person in your life? They can be a family member or a friend. Write about them using some superlative adjectives, such as nicest or silliest.",
+    "cues": [
+     "Who is the most important person in your life?",
+     "They can be a family member or a friend."
+    ]
+   },
+   "reply_skip": [
+    "I have a great apartment. I love my work. And I have awesome friends. I am the luckiest woman in Washington, D.C."
+   ]
+  },
+  {
+   "n": 39,
+   "title": "It’s Unbelievable!",
+   "level": "A1",
+   "plan": [
+    434,
+    447
+   ],
+   "key_words_page": 441,
+   "speakers": [
+    "Anna",
+    "Pete",
+    "Amelia"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [
+    [
+     "You should call it \"Hair Be Really, Really Bad!\"",
+     "You should call it “Hair Be Really Bad!”"
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Shopping online",
+      "Interpreting factual statements",
+      "Critical thinking about advertisements"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Adjectives with negative prefixes (in-, un-, dis-, im-)",
+      "Speaking: Using negative prefixes with adjectives",
+      "Pronunciation: Pronouncing “comfortable” and “uncomfortable.”"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Ask questions to clarify or get more information",
+     "lines": [
+      "Anna learned that she cannot believe everything that she sees in ads, even when the ads have her friends in them.",
+      "Why is the famous person / actor using the product?",
+      "Will it work for me as well as it seems to work for the actor?",
+      "Do common people like this product?"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Negative prefixes",
+     "lines": [
+      "Prefixes come before a word and change its meaning. The prefixes in this lesson are in-, un-, dis- and im-.",
+      "These prefixes give the opposite meaning to an adjective.",
+      "Anna: Yes. I bought it. You said in your ad it was a perfect product. This is not perfect. This is imperfect!",
+      "In this example, “imperfect” means the opposite of “perfect.”",
+      "Words from German use the prefix un- but words from Latin use the prefix in-.",
+      "The prefix in- changes to im- before adjectives that begin with p, b and m, as in “impossible” and “imperfect.”",
+      "The prefix in- changes to il- before l, as in “illiterate” or not able to read."
+     ]
+    },
+    {
+     "heading": "Comfortable, uncomfortable",
+     "lines": [
+      "When you say this word, you do not pronounce some of the letters that you see in the written word.",
+      "Pete: Are you tired of your untidy hair?",
+      "Anna: Yes, yes I am. And it’s uncomfortable!",
+      "Are you comfortable?"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Prefixes: un-, in-, im-, dis-",
+    "blanks": [
+     "imperfect",
+     "dishonest",
+     "inexpensive",
+     "unbelievable",
+     "uncomfortable",
+     "untidy"
+    ]
+   },
+   "writing": {
+    "prompt": "Think of an ad you recently saw on television, the radio or the internet. Did you believe the ad? Describe the ad and write why you did or didn’t believe it.",
+    "cues": [
+     "Did you believe the ad?",
+     "Describe the ad and write why you did or didn’t believe it."
+    ]
+   },
+   "key_words_typos": [
+    [
+     "o rnot",
+     "or not"
+    ]
+   ],
+   "listen_skip": [
+    "Winter weather in Washington, D.C. can be really windy."
+   ]
+  },
+  {
+   "n": 40,
+   "title": "The Woods Are Alive",
+   "level": "A1",
+   "plan": [
+    448,
+    459
+   ],
+   "key_words_page": 456,
+   "speakers": [
+    "Anna",
+    "Director"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Describing people’s actions",
+      "Asking for & giving feedback"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Adverbs (loudly, quietly, slowly); comparatives of adverbs (more seriously)",
+      "Speaking: Asking for and giving feedback",
+      "Pronunciation: Projecting when public speaking"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Self-evaluate",
+     "lines": [
+      "She is asking the director to tell her if her acting is good or not.",
+      "She listens to the director and changes her voice to sound louder, for example.",
+      "Self-evaluating when you speak English can really help you improve."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Adverbs",
+     "lines": [
+      "‘Loudly’ is an example of an adverb.",
+      "Director: Anna, you are speaking too softly.",
+      "Can you speak more loudly and a little more, um, seriously?",
+      "You are walking quickly and loudly. Walk slowly and quietly."
+     ]
+    },
+    {
+     "heading": "Asking for feedback",
+     "lines": [
+      "Anna: Director, how am I doing?",
+      "When we ask about our work we should listen carefully to the information, or feedback that others give us.",
+      "Anna: Sorry. Sorry. Let me try again."
+     ]
+    },
+    {
+     "heading": "Speaking to a group",
+     "lines": [
+      "To speak well to a group, you must learn to talk at a louder level and send your voice farther.",
+      "Breathe in and count to five.",
+      "Now say it as if your friend is on the other side of a large room."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Adverbs: softly, loudly, quietly",
+    "blanks": [
+     "softly",
+     "loudly",
+     "quietly",
+     "slowly",
+     "quickly",
+     "seriously",
+     "suddenly",
+     "desperately"
+    ]
+   },
+   "writing": {
+    "prompt": "In this lesson, Anna tries something new. What new activity do you want to try in the coming year? Why do you want to do it?",
+    "cues": [
+     "What new activity do you want to try in the coming year?",
+     "Why do you want to do it?"
+    ]
+   }
+  },
+  {
+   "n": 41,
+   "title": "Teamwork Works Best With a Team",
+   "level": "A1",
+   "plan": [
+    460,
+    472
+   ],
+   "key_words_page": 470,
+   "speakers": [
+    "Anna",
+    "Ms. Weaver",
+    "Amelia",
+    "Bryan",
+    "MINDY"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Asking for & giving feedback about job performance",
+      "Identifying ways to improve performance at work or school",
+      "Interpreting advice"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: future real conditional (if clauses)",
+      "Speaking: sentences that include the words “if” and “will.”",
+      "Pronunciation: pronouncing contrastive stress"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Focus",
+     "lines": [
+      "We sometimes say a person is ‘listening with only one ear’ when they are not listening carefully.",
+      "For example, when your teacher is talking and suddenly you hear the word ‘test,’ do you stop thinking about lunch and listen more carefully?",
+      "Let’s call this ‘focusing.’"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "If ... will",
+     "lines": [
+      "The word if is used to talk about the result or effect of something that may happen or may be true.",
+      "A sentence with if and will is an English structure we call the future real conditional.",
+      "Ms. Weaver: If you look at this chart, you will see something good. Your audience is big.",
+      "In the first half of the sentence Ms. Weaver uses the simple present verb “look.” In the second half of the sentence she uses the simple future verb “will see.”",
+      "If I practice with Let’s Learn English every day, I will learn how to speak American English."
+     ]
+    },
+    {
+     "heading": "Louder for contrast",
+     "lines": [
+      "When we want our listener to notice one or two words in a sentence we can say them louder.",
+      "For example, when Anna reads the poster in this lesson, she says, “Working hard LOOKS hard because it IS hard.”",
+      "I didn’t learn English from a BOOK; I learned it from the WEB."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "If ... will",
+    "blanks": [
+     "if",
+     "will"
+    ]
+   },
+   "writing": {
+    "prompt": "Think of a time someone gave you good advice or feedback that helped you to improve yourself. What did the person say to you? What did you do?",
+    "cues": [
+     "What did the person say to you?",
+     "What did you do?"
+    ]
+   },
+   "page_typos": [
+    [
+     "success. ”",
+     "success.”"
+    ]
+   ]
+  },
+  {
+   "n": 42,
+   "title": "I Was Minding My Own Business",
+   "level": "A1",
+   "plan": [
+    473,
+    486
+   ],
+   "key_words_page": 480,
+   "key_words_continue": true,
+   "speakers": [
+    "Anna",
+    "Guy",
+    "A VO",
+    "C"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Describing ongoing past activities",
+      "Asking about past events",
+      "Giving information about past events",
+      "Describing a sequence of events"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: reflexive pronouns; while-clauses; past continuous tense",
+      "Speaking: reflexive pronouns: herself, ourselves, and yourself",
+      "Pronunciation: pronouncing /didjə/"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Read between the lines",
+     "lines": [
+      "They listen to people and think about what the people are not saying directly. We call that ‘reading between the lines.’",
+      "Let’s say I tell you, ‘Be sure to review this lesson before Friday.’ You can read between the lines and guess that I will give you a quiz on Friday.",
+      "And when you read in English, you can do the same thing to guess at the meaning of the writer."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Was + -ing, while",
+     "lines": [
+      "BE (past) + Verb + ing = past continuous",
+      "It looks like she hurt herself while she was trying to stop the crime.",
+      "While I was running, I tripped and fell.",
+      "While I was lying on the ground, someone stepped on my arm!",
+      "These sentences use ‘while’ and the past continuous to tell us that there was an action going on for some time, then one or more other actions or events happened during that time."
+     ]
+    },
+    {
+     "heading": "Herself, ourselves, yourself",
+     "lines": [
+      "We use a reflexive pronoun when the same person is the subject and the object of the sentence.",
+      "Guy: It looks like she hurt herself when she was trying to stop the crime.",
+      "myself",
+      "yourself",
+      "herself",
+      "himself",
+      "itself",
+      "ourselves",
+      "yourselves",
+      "themselves"
+     ]
+    },
+    {
+     "heading": "Did you: /didjə/",
+     "lines": [
+      "When English speakers pronounce the words “did you” quickly, they usually say them as /didjə/.",
+      "How did you hurt yourself?"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Reflexive pronouns: herself, ourselves",
+    "blanks": [
+     "herself",
+     "yourself",
+     "ourselves",
+     "myself"
+    ]
+   },
+   "writing": {
+    "prompt": "In this lesson, Anna hurt herself in the vending machine. Did you ever hurt yourself by accident? What were you doing when you hurt yourself?",
+    "cues": [
+     "Did you ever hurt yourself by accident?",
+     "What were you doing when you hurt yourself?"
+    ]
+   },
+   "speaker_typos": [
+    [
+     "A VO",
+     "Anna"
+    ],
+    [
+     "C",
+     "Ms. Weaver"
+    ]
+   ],
+   "reply_skip": [
+    "Until next time! Hi Mom!"
+   ]
+  },
+  {
+   "n": 43,
+   "title": "Time for Plan B",
+   "level": "A1",
+   "plan": [
+    487,
+    497
+   ],
+   "key_words_page": 494,
+   "speakers": [
+    "Anna",
+    "Marsha",
+    "Ashley",
+    "Jonathan"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [
+    [
+     "He said, “Anna, never … ” No wait, “Always have emergency money.”.” It's empty.",
+     "He said, “Anna, never … ” No wait, “Always have emergency money.” .”"
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Polite requests",
+      "Expressing past and future ability and obligation"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Modal verbs",
+      "Speaking: Modal verbs “would” and “could”",
+      "Pronunciation: Informal pronunciation with “what are you” and “would you”"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Use what you know",
+     "lines": [
+      "Anna knows that other people earn money by playing music on the street. She also knows how to play the ukulele. So she used what she knows to solve her problem.",
+      "When we are speaking English and meet with a problem, we can also use what we know.",
+      "So, I can use some words I do know in English to describe it."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Would, could",
+     "lines": [
+      "She uses modal verbs to make her requests more polite.",
+      "Anna: Would you be able to come downtown? And could you give me $20?",
+      "Another way to ask politely is to use “could.”",
+      "Anna: Well, I was wondering if you could give me some money."
+     ]
+    },
+    {
+     "heading": "What are you, would you",
+     "lines": [
+      "When we talk with our friends, it is polite to sound more friendly by using casual or informal pronunciation.",
+      "What are you doing tomorrow? Would you like to go to the movies?"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Would, could",
+    "blanks": [
+     "could",
+     "would"
+    ]
+   },
+   "writing": {
+    "prompt": "Did you ever have a problem that a friend helped you to solve? Tell what happened.",
+    "cues": [
+     "Did you ever have a problem that a friend helped you to solve?"
+    ]
+   },
+   "page_typos": [
+    [
+     "money.”.”",
+     "money.”"
+    ]
+   ],
+   "reply_skip": [
+    "Time for Plan D.",
+    "Well, Plans A, B, C, D and E did not work. Think, Anna, think. Time for Plan F."
+   ]
+  },
+  {
+   "n": 44,
+   "title": "Making Healthy Choices",
+   "level": "A1",
+   "plan": [
+    498,
+    507
+   ],
+   "key_words_page": 505,
+   "speakers": [
+    "Anna",
+    "Healthy",
+    "Junky",
+    "Ashley"
+   ],
+   "role": "Anna",
+   "conversation_end": "Note:",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Nutrition",
+      "Food Choices"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Modals",
+      "Speaking: “Mustn’t” and “don’t have to”",
+      "Pronunciation: “Mustn’t”"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Classify",
+     "lines": [
+      "Anna is classifying when she says she has some thoughts about eating healthy foods, and different thoughts about eating junk food.",
+      "You can classify when you group words that you want to learn.",
+      "For example, you can think about whether a new word is a noun or a verb. Or you can group words used to talk about a topic, like food."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Mustn’t, don’t have to",
+     "lines": [
+      "The modal verb “must” means that a person has a strong obligation or need to do something, as in “You must drink water to live.”",
+      "When “must” is used with a negative, “not,” it means you have a strong obligation to NOT do that thing. The short form of “must not” is “mustn’t.”",
+      "Healthy: Anna, you mustn’t eat junk food. Junk food will kill you.",
+      "It is not necessary to do the thing.",
+      "Junky: You don’t have to buy bread. Buy some donuts, Anna!"
+     ]
+    },
+    {
+     "heading": "Must, mustn’t: the /t/",
+     "lines": [
+      "When English speakers say the word “must” they pronounce the /t/ sound at the end.",
+      "But when English speakers say the word “mustn’t” they do not pronounce the first /t/ sound.",
+      "I must practice English every day."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Must, mustn’t, don’t have to",
+    "blanks": [
+     "mustn’t",
+     "must",
+     "have to"
+    ]
+   },
+   "writing": {
+    "prompt": "What do you think about when you shop for food? Do you sometimes fight with yourself as Anna does in this lesson? What do you fight about?",
+    "cues": [
+     "What do you think about when you shop for food?",
+     "Do you sometimes fight with yourself as Anna does in this lesson?"
+    ]
+   },
+   "page_typos": [
+    [
+     "c elery",
+     "celery"
+    ]
+   ],
+   "reply_skip": [
+    "Wow! This supermarket is huge! Look at all of these fruits and vegetables! I should eat more vegetables."
+   ]
+  },
+  {
+   "n": 45,
+   "title": "This Land is Your Land",
+   "level": "A1",
+   "plan": [
+    508,
+    520
+   ],
+   "key_words_page": 516,
+   "speakers": [
+    "Anna",
+    "Marsha",
+    "BOTH"
+   ],
+   "role": "Anna",
+   "conversation_end": "* This Land",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Expressing desires to see sights or do activities on a trip"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Future continuous verb tense",
+      "Speaking and Pronunciation: Reduced form of “will” in future continuous tense"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Predict",
+     "lines": [
+      "Predicting is making a guess about what will happen.",
+      "When we can predict that something will happen, we can prepare our minds for it.",
+      "In reading or listening to English, if we predict what might happen, our brains may find it easier to understand the language we hear."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Will be + -ing",
+     "lines": [
+      "The future continuous tense shows that an action in the future goes on for a period of time.",
+      "Marsha: We will be driving for a long time. So, we might get bored.",
+      "Anna: Okay, we will be stopping for gas and a bathroom break in about an hour.",
+      "will + BE + verb + ing"
+     ]
+    },
+    {
+     "heading": "We’ll: /l/",
+     "lines": [
+      "When Americans use this tense, they usually reduce, or shorten, the word “will” to /l/.",
+      "Anna: We’ll be eating lunch in about two hours.",
+      "Notice that American English speakers also reduce the time expressions such as “in about two hours” to /nabout/ two hours."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Future continuous: will be + -ing",
+    "blanks": [
+     "won’t",
+     "will",
+     "be"
+    ]
+   },
+   "writing": {
+    "prompt": "Did you ever take a road trip or a journey with a friend? Where did you go and what did you do there? Did you see any sights along the way? If you have not taken a road trip, tell about where you would like to go on a road trip.",
+    "cues": [
+     "Did you ever take a road trip or a journey with a friend?",
+     "Where did you go and what did you do there?"
+    ]
+   },
+   "speaker_typos": [
+    [
+     "BOTH",
+     "Anna & Marsha"
+    ]
+   ],
+   "page_typos": [
+    [
+     "fores t",
+     "forest"
+    ]
+   ]
+  },
+  {
+   "n": 46,
+   "title": "May I Borrow That?",
+   "level": "A1",
+   "plan": [
+    521,
+    531
+   ],
+   "key_words_page": 528,
+   "speakers": [
+    "Anna",
+    "Marsha",
+    "Amelia",
+    "Jonathan"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [
+    [
+     "You get a seat in the restaurant - I will find you!",
+     "You get a seat in the"
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Asking for permission"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Verb structures with lend, borrow, and loan",
+      "Speaking: Asking for permission, borrowing things",
+      "Pronunciation: Words ending with “r”"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Act it out",
+     "lines": [
+      "You’re in a loud place, or you don’t remember a word, and you act it out with your hands or body.",
+      "When we use an action, or act out a new word, it gives our brain a stronger connection, or link to the meaning of the word."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Borrow, lend, loan",
+     "lines": [
+      "When you borrow something, you must bring it back.",
+      "When you lend or loan something, you let someone use it.",
+      "These words can be used in most of the same situations.",
+      "Loan can also be a noun.",
+      "Amelia, may I borrow your stapler?",
+      "I can lend you my stapler, Anna."
+     ]
+    },
+    {
+     "heading": "Asking for permission: may, can",
+     "lines": [
+      "When Americans ask for permission they can choose to use either may or can.",
+      "“May” is the more polite way to ask.",
+      "Now grammar teachers tell us it is fine to use “can” to ask permission."
+     ]
+    },
+    {
+     "heading": "Words ending in “r”",
+     "lines": [
+      "One difference between British and American English is the pronunciation of the sound of /er/ at the end of the word.",
+      "In American English that sound is a strong /er/ as in stapler.",
+      "It has paper, pens, tape, erasers, rubber bands, binder clips, paper clips, and a light!"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Borrow, lend, loan",
+    "blanks": [
+     "loaned",
+     "lend",
+     "borrow"
+    ]
+   },
+   "writing": {
+    "prompt": "Tell about a time that you borrowed something from a friend or lent something to a friend. What was it? When did you return it?",
+    "cues": [
+     "Tell about a time that you borrowed something from a friend or lent something to a friend.",
+     "When did you return it?"
+    ]
+   },
+   "page_typos": [
+    [
+     "a t 7pm",
+     "at 7pm"
+    ]
+   ],
+   "reply_skip": [
+    "I forgot Marsha’s birthday! And I don’t get my paycheck until next week. I know. I'll make her a gift. I’ll just have to borrow a couple of things.",
+    "Jonathan! Can I borrow your scissors?",
+    "Happy Birthday, Marsha!"
+   ],
+   "key_words_typos": [
+    [
+     "[plural] : things",
+     "(plural) things"
+    ]
+   ]
+  },
+  {
+   "n": 47,
+   "title": "How Can I Help?",
+   "level": "A1",
+   "plan": [
+    532,
+    545
+   ],
+   "key_words_page": 540,
+   "speakers": [
+    "Anna",
+    "Pete",
+    "Dan",
+    "Master"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [
+    [
+     "I have this..",
+     "I have this."
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Describing problems",
+      "Offering and accepting help"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Past and present continuous tenses; reflexive pronouns (reviews)",
+      "Speaking: Offering and accepting help",
+      "Pronunciation: Reduced form of “I will” to talk about the future."
+     ]
+    },
+    {
+     "heading": "Learning strategy: Find out",
+     "lines": [
+      "Let’s say you are writing an email to an English-speaking friend.",
+      "You want to tell them about our last/upcoming school holiday, but you don’t know how to describe it in English.",
+      "You have many sources of information available to help you in learning English."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Offering and accepting help",
+     "lines": [
+      "Anna: How can I help? I was planning to visit some friends. But if you need help, I can help. I like helping.",
+      "“Would you like some help with your homework?”",
+      "Pete: Anna, I can fix it myself. But thanks.",
+      "Because Pete and Anna are friends, Pete is using informal language.",
+      "“No, thank you. I can do it myself.”"
+     ]
+    },
+    {
+     "heading": "Past continuous; myself, yourself",
+     "lines": [
+      "When I was a teenager I was fixing cars myself.",
+      "Pete: Well, Anna, last night I was watching the online video course, “You CAN Fix a Car Yourself!”",
+      "Anna: Pete, Pete! Pull yourself together, man."
+     ]
+    },
+    {
+     "heading": "I’ll: /ahl/",
+     "lines": [
+      "Um, I’ll get my tools. I’ll be back in a flash!",
+      "Pete: I’m out of gas. Sorry, Anna. I’ll go get some."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Reflexive pronouns: myself, yourself",
+    "blanks": [
+     "yourself",
+     "myself"
+    ]
+   },
+   "writing": {
+    "prompt": "In this lesson, Anna helps Pete fix his car. When was the last time you helped a friend or family member? What were they doing when you helped? What were you doing to help them?",
+    "cues": [
+     "When was the last time you helped a friend or family member?",
+     "What were you doing to help them?"
+    ]
+   },
+   "page_typos": [
+    [
+     "this..",
+     "this."
+    ],
+    [
+     "“Lesson 11. Always make sure you have a full tank of gas!”",
+     "Lesson 11. Always make sure you have a full tank of gas!"
+    ]
+   ],
+   "reply_skip": [
+    "Pete. Pete."
+   ],
+   "key_words_typos": [
+    [
+     "contains air and wheel of a car, or bicycle",
+     "contains air and fits around the wheel of a car or bicycle"
+    ]
+   ]
+  },
+  {
+   "n": 48,
+   "title": "Have You Ever ...?",
+   "level": "A1",
+   "plan": [
+    546,
+    557
+   ],
+   "key_words_page": 555,
+   "speakers": [
+    "Anna",
+    "Jean"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [
+    [
+     "But the zoo has lions and elephants and zebras!",
+     "But the zoo has lions"
+    ]
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Review of making recommendations",
+      "Talking about things to do and see"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Present perfect verb tense",
+      "Speaking: Using the present perfect verb tense.",
+      "Pronunciation: Reduced forms of has/have with the present perfect verb tense"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Focus attention",
+     "lines": [
+      "Jean makes a list so she can remember to visit all of the interesting museums.",
+      "When Jean makes her list, then looks at it later, she is focusing attention on what she wants to do."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Present perfect: have/has + past participle",
+     "lines": [
+      "The present perfect tense uses two verbs - a main verb and an auxiliary verb.",
+      "Present perfect - HAVE/HAS plus past participle",
+      "Jean: I’ve just flown in from Boston.",
+      "Questions with “ever” use the present perfect.",
+      "Anna: Have you ever seen sculptures in a garden?",
+      "Anna: I’ve never been to D.C.’s zoo. I’ve never been to any zoos!",
+      "Unlike regular verbs, irregular verbs take many different endings in their past participle form.",
+      "Anna: Wait, have we met before?"
+     ]
+    },
+    {
+     "heading": "Been: /bIn/",
+     "lines": [
+      "In American English we say the past participle of BE as “been” /bIn/.",
+      "This is different from British English.",
+      "Have you ever been to a zoo?"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Present perfect: have + past participle",
+    "blanks": [
+     "flown",
+     "met",
+     "seen",
+     "been"
+    ]
+   },
+   "writing": {
+    "prompt": "Have you ever visited a museum, a zoo, or a public garden? Where was it? What did you see there? If you have not, what would you tell a tourist to see in your home town?",
+    "cues": [
+     "Have you ever visited a museum, a zoo, or a public garden?",
+     "What did you see there?"
+    ]
+   }
+  },
+  {
+   "n": 49,
+   "title": "Operation Spy!",
+   "level": "A1",
+   "plan": [
+    558,
+    568
+   ],
+   "key_words_page": 566,
+   "speakers": [
+    "Anna",
+    "Ms. Weaver"
+   ],
+   "role": "Anna",
+   "conversation_end": "Special thanks",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Verb tenses",
+      "Reacting to information"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Compare the present perfect verb tense with the past and present tenses",
+      "Speaking: Present perfect, present, and past verb tenses",
+      "Pronunciation: Reduced forms of “has” and “have” in the present perfect verb tense"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Find practice opportunities",
+     "lines": [
+      "Learning a musical instrument requires practice.",
+      "We can use the same idea when learning a language.",
+      "We must find times to practice if we want to get better."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Present, past, present perfect",
+     "lines": [
+      "Ms. Weaver: Yes, spies sometimes sneak down air ducts.",
+      "Anna: I have never snuck down an air duct.",
+      "Anna: I did it! I sneaked down an air duct.",
+      "Notice that the past tense form of “sneak” can be either “sneaked” or “snuck.”",
+      "For irregular verbs, the past tense verb form may be different from the past participle."
+     ]
+    },
+    {
+     "heading": "Has, have: ’s, ’ve",
+     "lines": [
+      "Sometimes, we do not pronounce the complete words “has” or “have.”",
+      "Anna: I’ve never cracked a code before.",
+      "The weather’s changed today. It’s gotten really cold."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Present perfect and past",
+    "blanks": [
+     "snuck",
+     "sneaked",
+     "cracked"
+    ]
+   },
+   "writing": {
+    "prompt": "Have you ever thought about doing a job that is different from the one you have now, or the one you think you will have when you finish school? Would it be more fun or more exciting?",
+    "cues": [
+     "Have you ever thought about doing a job that is different from the one you have now, or the one you think you will have when you finish school?",
+     "Would it be more fun or more exciting?"
+    ]
+   },
+   "reply_skip": [
+    "The International Spy Museum is awesome! Agent Peacock, I completed the mission!"
+   ],
+   "key_words_typos": [
+    [
+     "headquarters - n. a place",
+     "headquarters: a place"
+    ]
+   ]
+  },
+  {
+   "n": 50,
+   "title": "Back to School",
+   "level": "A1",
+   "plan": [
+    569,
+    579
+   ],
+   "key_words_page": 576,
+   "speakers": [
+    "Anna",
+    "Sarah",
+    "Taylor",
+    "Andrew",
+    "Randall",
+    "Jada",
+    "Dr. Jones"
+   ],
+   "role": "Anna",
+   "conversation_end": "* topic",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Duration of activity"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Present perfect continuous verb tense",
+      "Speaking: Present perfect continuous verb",
+      "Pronunciation: Pronouncing the word “for” quickly in sentences using the present perfect continuous and a time phrase"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Monitor",
+     "lines": [
+      "At the end of the conversation in this lesson, Anna knew she had made a mistake.",
+      "She saw that her classmates were giving her funny looks.",
+      "If you monitor when you are speaking English, you will get better because you are making sure that others understand what you are saying in English."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Present perfect continuous",
+     "lines": [
+      "They use the present perfect continuous verb tense.",
+      "auxiliary verb + BE + present participle",
+      "Anna: How long has the class been waiting?",
+      "Sarah: I have been studying this topic for a long time.",
+      "We also use the present perfect continuous with “since” and one point in time."
+     ]
+    },
+    {
+     "heading": "For, said quickly",
+     "lines": [
+      "When we use the present perfect continuous and a time phrase with “for” we sometimes say it quickly.",
+      "We’ve only been waiting for about 10 minutes.",
+      "See, I’ve been working for several years now."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Present perfect continuous: have been + -ing",
+    "blanks": [
+     "since",
+     "been"
+    ]
+   },
+   "writing": {
+    "prompt": "Did you ever take a special training course or classes? What did you learn? If you have not gone back to study, do you want to study something?",
+    "cues": [
+     "Did you ever take a special training course or classes?",
+     "What did you learn?"
+    ]
+   },
+   "page_typos": [
+    [
+     "“ Violence",
+     "“Violence"
+    ],
+    [
+     "“ giraffe",
+     "“giraffe"
+    ],
+    [
+     "…Like",
+     "… Like"
+    ]
+   ],
+   "reply_skip": [
+    "Until next time … Like I was saying, many people are saying that violence in the city is a problem. A very big problem."
+   ],
+   "key_words_typos": [
+    [
+     "Roman Catholic Society",
+     "Roman Catholic Society of Jesus"
+    ]
+   ]
+  },
+  {
+   "n": 51,
+   "title": "A Good Habit",
+   "level": "A1",
+   "plan": [
+    580,
+    588
+   ],
+   "key_words_page": 586,
+   "speakers": [
+    "Anna",
+    "Ashley",
+    "Woman"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Habits",
+      "Expressing appreciation",
+      "Expressing dislike"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Review of present perfect and present perfect continuous; gerunds; infinitives (to + verb)",
+      "Speaking: Gerunds and infinitives",
+      "Pronunciation: Reduced form of “to” in sentences with infinitives"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Set a goal",
+     "lines": [
+      "When we set a goal for ourselves, we give ourselves a reason to try harder.",
+      "You can do amazing things when you set yourself a goal and work a little every day."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Gerunds",
+     "lines": [
+      "We use them as nouns.",
+      "We call them “gerunds.”",
+      "Anna, training a little every day is a good habit to get into.",
+      "A gerund can also be the object of a sentence, as in “I love running!”"
+     ]
+    },
+    {
+     "heading": "Infinitives",
+     "lines": [
+      "We make an infinitive from the simple form of the verb.",
+      "Often the word “to” comes before the infinitive.",
+      "Anna: I didn’t know you like to run!"
+     ]
+    },
+    {
+     "heading": "To: /tə/",
+     "lines": [
+      "It is more common to hear the word “to” spoken quickly.",
+      "Then, “to” sounds like /tə/.",
+      "Anna: I’m here to enter the race!",
+      "Anna: What? How am I going to meet my goal?"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Gerunds and infinitives",
+    "blanks": [
+     "training",
+     "running",
+     "to"
+    ]
+   },
+   "writing": {
+    "prompt": "Have you ever helped with a charity? If not, what kind of charity would you like to help with?",
+    "cues": [
+     "Have you ever helped with a charity?",
+     "If not, what kind of charity would you like to help with?"
+    ]
+   },
+   "key_words_typos": [
+    [
+     "a organization",
+     "an organization"
+    ]
+   ]
+  },
+  {
+   "n": 52,
+   "title": "Taking Chances",
+   "level": "A1",
+   "plan": [
+    589,
+    598
+   ],
+   "key_words_page": 596,
+   "speakers": [
+    "Anna",
+    "Kelly"
+   ],
+   "role": "Anna",
+   "conversation_end": "Quiz",
+   "plan_differs": [],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Taking risks",
+      "Discussing feelings",
+      "Describing accomplishments"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Review verb tenses; Phrasal verbs",
+      "Speaking: Phrasal verbs",
+      "Pronunciation: Pronounce the blended form of “sit down”"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Evaluate",
+     "lines": [
+      "At the end of a school term, or the beginning of a new year at work, we often evaluate -- which means, we think about what we did well and what we can do better.",
+      "What worked for YOU to learn English?"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Phrasal verbs",
+     "lines": [
+      "They are made up of a verb and a preposition, an adverb, or both.",
+      "The problem with phrasal verbs in English is that you may know the words, but still may not understand the meaning of the phrasal verb.",
+      "Kelly: Well, today we will meet a woman and -- her acting career has really taken off.",
+      "I’ll make the movies and then come back."
+     ]
+    },
+    {
+     "heading": "Sit down: /siddown/",
+     "lines": [
+      "When American English speakers say the phrase “sit down” quickly it sounds like “siddown.”",
+      "Kelly: Please, please, sit down."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Phrasal verbs",
+    "blanks": [
+     "off",
+     "out",
+     "back"
+    ]
+   },
+   "writing": {
+    "prompt": "Have you ever taken chances to learn something new or to meet your goal? Write about a chance you took and how it helped you to learn or do something important to you.",
+    "cues": [
+     "Have you ever taken chances to learn something new or to meet your goal?",
+     "Write about a chance you took and how it helped you to learn or do something important to you."
+    ]
+   }
+  }
+ ]
+}

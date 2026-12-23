@@ -9,6 +9,7 @@
 //   German rule and its cues are the course's English glosses. A future pack brings its own table with its own
 //   rules; nothing here is meant as universal.
 import type {AnyQuizVerdict, FrenchQuizVerdict, PackCoverage, QuizVerdict, Target} from './pack';
+import {cap} from './pack';
 import {course} from './courses';
 
 /** A title closed as a sentence: no second stop after "Bonjour!" or "Ça va?". */
@@ -307,6 +308,8 @@ export type OtherCourseStrings = {
   coverage: (c: PackCoverage, name: string, preview: boolean) => string;
   chatUnavailable: (name: string, coverage: string, then: string) => string;
   practise: string;
+  /** under a model reply in this course's practice chat (registry chat 'practice') */
+  practiceAside: (name: string) => string;
   ask: (cue: string, name: string) => string;
   says: Record<AnyQuizVerdict, (t: string) => string>;
 };
@@ -314,9 +317,10 @@ export type OtherCourseStrings = {
 const OTHER: Record<CourseLocale, OtherCourseStrings> = {
   English: {
     quizEmpty: t => `${t} has no words to practise.`,
-    coverage: (c, n, p) => `${n[0].toUpperCase()}${n.slice(1)} course${p ? ' (preview)' : ''}: ${c.units} chapter(s), ${c.words} words, ${c.notes} readings.`,
+    coverage: (c, n, p) => `${cap(n)} course${p ? ' (preview)' : ''}: ${c.units} chapter(s), ${c.words} words, ${c.notes} readings.`,
     chatUnavailable: (n, cov, then) => `Open chat in ${n} is not available: Beto has not verified a model for it. ${cov} ${then}`,
     practise: 'Meanwhile, tap the course name at the top, open Chapters and start one: its practice and exercises are checked by the app.',
+    practiceAside: n => `${cap(n)}: this reply is the AI model's own; it was not checked against the course or a dictionary.`,
     ask: (cue, n) => `How do you write "${cue}" in ${n}?`,
     says: {
       right: t => `Right! ${t}`,
@@ -334,6 +338,7 @@ const OTHER: Record<CourseLocale, OtherCourseStrings> = {
     coverage: (c, n, p) => `Curso de ${n}${p ? ' (versión preliminar)' : ''}: ${c.units} capítulo(s), ${c.words} palabras, ${c.notes} lecturas.`,
     chatUnavailable: (n, cov, then) => `El chat libre en ${n} no está disponible: Beto no ha verificado un modelo para ello. ${cov} ${then}`,
     practise: 'Mientras tanto, toca el nombre del curso arriba, abre "Chapters" y empieza uno: su práctica y ejercicios los corrige la app.',
+    practiceAside: n => `${cap(n)}: esta respuesta es del modelo de IA; no se ha comprobado con el curso ni con un diccionario.`,
     ask: (cue, n) => `¿Cómo se escribe "${cue}" en ${n}?`,
     says: {
       right: t => `¡Correcto! ${t}`,
@@ -351,6 +356,7 @@ const OTHER: Record<CourseLocale, OtherCourseStrings> = {
     coverage: (c, n, p) => `Cours de ${n}${p ? ' (aperçu)' : ''} : ${c.units} chapitre(s), ${c.words} mots, ${c.notes} lectures.`,
     chatUnavailable: (n, cov, then) => `La conversation libre en ${n} n'est pas disponible : Beto n'a pas vérifié de modèle pour cela. ${cov} ${then}`,
     practise: "En attendant, touche le nom du cours en haut, ouvre « Chapters » et commence-en un : ses exercices sont corrigés par l'app.",
+    practiceAside: n => `${cap(n)} : cette réponse vient du modèle d'IA ; elle n'a pas été vérifiée avec le cours ni un dictionnaire.`,
     ask: (cue, n) => `Comment écrit-on « ${cue} » en ${n} ?`,
     says: {
       right: t => `Juste ! ${t}`,
@@ -368,6 +374,7 @@ const OTHER: Record<CourseLocale, OtherCourseStrings> = {
     coverage: (c, n, p) => `Corso di ${n}${p ? ' (anteprima)' : ''}: ${c.units} capitolo/i, ${c.words} parole, ${c.notes} letture.`,
     chatUnavailable: (n, cov, then) => `La chat libera in ${n} non è disponibile: Beto non ha verificato un modello per questo. ${cov} ${then}`,
     practise: "Intanto tocca il nome del corso in alto, apri \"Chapters\" e iniziane uno: i suoi esercizi sono corretti dall'app.",
+    practiceAside: n => `${cap(n)}: questa risposta è del modello di IA; non è stata verificata con il corso né con un dizionario.`,
     ask: (cue, n) => `Come si scrive "${cue}" in ${n}?`,
     says: {
       right: t => `Giusto! ${t}`,
@@ -385,6 +392,7 @@ const OTHER: Record<CourseLocale, OtherCourseStrings> = {
     coverage: (c, n, p) => `Curso de ${n}${p ? ' (prévia)' : ''}: ${c.units} capítulo(s), ${c.words} palavras, ${c.notes} leituras.`,
     chatUnavailable: (n, cov, then) => `O chat livre em ${n} não está disponível: o Beto não verificou um modelo para isso. ${cov} ${then}`,
     practise: 'Enquanto isso, toque no nome do curso no topo, abra "Chapters" e comece um: a prática e os exercícios são corrigidos pelo app.',
+    practiceAside: n => `${cap(n)}: esta resposta é do modelo de IA; não foi verificada com o curso nem com um dicionário.`,
     ask: (cue, n) => `Como se escreve "${cue}" em ${n}?`,
     says: {
       right: t => `Certo! ${t}`,
@@ -478,6 +486,8 @@ export function chapterStrings(language: string | null | undefined): ChapterStri
 export type PracticeStrings = {
   /** Beto opens a chapter, as a friend would: its words first, or (already seen) straight to the warm-up */
   hello: (title: string, wordsFirst: boolean) => string;
+  /** Beto opens a chapter that has no word list (most Spanish units): its lesson steps are opened next */
+  helloSteps: (title: string) => string;
   /** what the round is, before its first gap; `afterWords`: right after the learner saw the chapter's words */
   start: (afterWords: boolean) => string;
   /** a hello or an "ok" during the round: not judged, the gap comes again */
@@ -500,6 +510,7 @@ export type PracticeStrings = {
 const PRACTICE: Record<CourseLocale, PracticeStrings> = {
   English: {
     hello: (t, w) => (w ? `Hi! 👋 Today: ${dot(t)} Have a look at its words first; I'll be right here.` : `Hi! 👋 Back to ${dot(t)} Let's warm up with its words.`),
+    helloSteps: t => `Hi! 👋 Today: ${dot(t)} This one has no word list, so here are its steps: listening, readings and exercises.`,
     start: a => `${a ? "Nice, you've seen its words! Shall we use them? " : ''}I'll send you a phrase with a gap: you fill it in, and I check every letter. Ask me anything along the way.`,
     social: '😊 Here you go:',
     back: 'This one comes back later.',
@@ -513,6 +524,7 @@ const PRACTICE: Record<CourseLocale, PracticeStrings> = {
   },
   Spanish: {
     hello: (t, w) => (w ? `¡Hola! 👋 Hoy toca ${dot(t)} Mira primero sus palabras; aquí te espero.` : `¡Hola! 👋 Volvemos a ${dot(t)} Calentemos con sus palabras.`),
+    helloSteps: t => `¡Hola! 👋 Hoy toca ${dot(t)} Esta no tiene lista de palabras, así que aquí van sus pasos: escuchar, leer y ejercicios.`,
     start: a => `${a ? '¡Bien, ya viste sus palabras! ¿Las usamos? ' : ''}Te mando una frase con un hueco: tú lo completas y yo reviso cada letra. Pregúntame lo que quieras mientras tanto.`,
     social: '😊 Ahí va:',
     back: 'Esta vuelve más tarde.',
@@ -526,6 +538,7 @@ const PRACTICE: Record<CourseLocale, PracticeStrings> = {
   },
   French: {
     hello: (t, w) => (w ? `Salut ! 👋 Aujourd'hui : ${dot(t)} Regarde d'abord ses mots ; je suis là.` : `Salut ! 👋 On reprend ${dot(t)} On s'échauffe avec ses mots.`),
+    helloSteps: t => `Salut ! 👋 Aujourd'hui : ${dot(t)} Pas de liste de mots ici, alors voici ses étapes : écoute, lectures et exercices.`,
     start: a => `${a ? 'Super, tu as vu ses mots ! On les utilise ? ' : ''}Je t'envoie une phrase à trou : tu la complètes et je vérifie chaque lettre. Pose-moi tes questions quand tu veux.`,
     social: '😊 C\'est parti :',
     back: 'Celui-ci reviendra plus tard.',
@@ -539,6 +552,7 @@ const PRACTICE: Record<CourseLocale, PracticeStrings> = {
   },
   Italian: {
     hello: (t, w) => (w ? `Ciao! 👋 Oggi tocca a ${dot(t)} Guarda prima le sue parole; ti aspetto qui.` : `Ciao! 👋 Torniamo a ${dot(t)} Scaldiamoci con le sue parole.`),
+    helloSteps: t => `Ciao! 👋 Oggi tocca a ${dot(t)} Qui non c'è un elenco di parole, quindi ecco i suoi passi: ascolto, letture ed esercizi.`,
     start: a => `${a ? 'Bene, hai visto le sue parole! Le usiamo? ' : ''}Ti mando una frase con uno spazio: tu lo completi e io controllo ogni lettera. Chiedimi pure quello che vuoi.`,
     social: '😊 Ecco:',
     back: 'Questa torna più tardi.',
@@ -552,6 +566,7 @@ const PRACTICE: Record<CourseLocale, PracticeStrings> = {
   },
   Portuguese: {
     hello: (t, w) => (w ? `Oi! 👋 Hoje é ${dot(t)} Veja primeiro as palavras; estou aqui.` : `Oi! 👋 De volta a ${dot(t)} Vamos aquecer com as palavras.`),
+    helloSteps: t => `Oi! 👋 Hoje é ${dot(t)} Esta não tem lista de palavras, então aqui estão os passos: escuta, leituras e exercícios.`,
     start: a => `${a ? 'Boa, você já viu as palavras! Vamos usá-las? ' : ''}Mando uma frase com uma lacuna: você completa e eu verifico cada letra. Pergunte o que quiser pelo caminho.`,
     social: '😊 Lá vai:',
     back: 'Esta volta mais tarde.',

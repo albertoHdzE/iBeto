@@ -7,25 +7,69 @@ source (pages, quotes, recordings).
 
 from __future__ import annotations
 
+import html
 import json
 import re
 import sqlite3
 import subprocess
 from pathlib import Path
 
+from ibeto.packs.inputs import sha256
+
+
+def read_html(path: Path) -> str:
+    """The page's text in its declared charset (Tex pages are ISO-8859-1, the FI site UTF-8)."""
+    raw = path.read_bytes()
+    m = re.search(rb'charset=["\']?([-\w]+)', raw[:3000])
+    enc = m.group(1).decode().lower() if m else "utf-8"
+    return raw.decode("cp1252" if enc in ("iso-8859-1", "latin-1") else enc, errors="strict")
+
+
+_BLOCK = re.compile(r"<(?:br|/?p|/?div|/?td|/?th|/?tr|/?li|/?ul|/?table|/?h\d|/?center)\b[^>]*>", re.IGNORECASE)
+
+
+def clean(fragment: str) -> str:
+    """Visible text of an HTML fragment, whitespace collapsed. Block tags separate words; inline tags (a stressed
+    syllable in <span>, a bold form) do not: "cathé<span>DRALE</span>" stays one word."""
+    fragment = _BLOCK.sub(" ", fragment)
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", "", fragment)).split())
+
 
 def squash(s: str) -> str:
     """Text as compared with a PDF page: apostrophe, quote and ellipsis styles unified, whitespace dropped,
     lower case (pdftotext splits and joins words unpredictably)."""
     s = s.replace("’", "'").replace("‘", "'").replace("ʼ", "'").replace("«", '"').replace("»", '"')
-    s = s.replace("“", '"').replace("”", '"').replace("…", "...").replace("œ", "oe").replace("ﬁ", "fi")
+    s = s.replace("“", '"').replace("”", '"').replace("…", "...").replace("œ", "oe").replace("ﬁ", "fi").replace("ﬂ", "fl")
+    s = s.replace("ﬀ", "ff").replace("ﬃ", "ffi").replace("ﬄ", "ffl")
     return re.sub(r"\s+", "", s).lower()
+
+
+def squashed(text: str) -> tuple[str, str]:
+    """A PDF page's text for quote_on: squashed as printed, and with its hyphens dropped."""
+    t = squash(text)
+    return t, t.replace("-", "")
+
+
+def quote_on(quote: str, page: tuple[str, str]) -> bool:
+    """Is `quote` on the page (`squashed(text)`)? PDF text breaks words across lines with a hyphen ("sur-\nprised",
+    "ex-\nchange") among real ones ("baby-\nsitter", "Co-Workers"), so a quote that does not match as printed is
+    compared with the hyphens dropped from both."""
+    q = squash(quote)
+    return q in page[0] or q.replace("-", "") in page[1]
 
 
 def pdf_page(pdf: Path, page: int) -> str:
     """The text of one PDF page (page index, from 1), as pdftotext -raw reads it."""
     return subprocess.run(["pdftotext", "-f", str(page), "-l", str(page), "-raw", str(pdf), "-"],
                           capture_output=True, text=True, check=True).stdout
+
+
+def encode_audio(src: Path, dest: Path) -> None:
+    """32 kbit/s mono AAC (speech), deterministic for a given ffmpeg build (bitexact, no metadata)."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vn", "-map_metadata", "-1", "-ac", "1", "-ar", "22050",
+                    "-c:a", "aac", "-b:a", "32k", "-fflags", "+bitexact", "-flags:a", "+bitexact",
+                    "-movflags", "+faststart", str(dest)], check=True)
 
 
 class LessonPath:
@@ -60,6 +104,17 @@ class LessonPath:
                 json.dumps(it["choices"], ensure_ascii=False) if it.get("choices") else None,
                 it.get("reference"), it.get("cues"), it.get("audio")))
         self.step(unit, kind, activity=aid)
+        return aid
+
+    def recording(self, aid: str, src: Path, audio_dir: Path, file: str, url: str, source: str | None = None) -> str:
+        """A publisher's recording `src`, encoded to `audio_dir/file` (shipped next to the pack), as an `audio`
+        row; once per id."""
+        if self.con.execute("SELECT 1 FROM audio WHERE id = ?", (aid,)).fetchone():
+            return aid
+        out = audio_dir / file
+        encode_audio(src, out)
+        self.con.execute("INSERT INTO audio VALUES (?,?,?,?,?,?)",
+                         (aid, file, out.stat().st_size, sha256(out), url, source or self.source))
         return aid
 
     def note(self, nid: str, unit: str, title: str, url: str, source: str, sections: list[tuple[str, str]]) -> None:

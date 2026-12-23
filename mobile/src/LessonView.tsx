@@ -275,6 +275,7 @@ function Runner({db, id, onDone}: {db: Db; id: string; onDone: (r: StepResult) =
                 style={[s.input, s.gap]}
                 value={answer}
                 onChangeText={x => !checked && setAnswer(x)}
+                editable={!checked}
                 placeholder="Your answer"
                 autoCapitalize="none"
                 autoCorrect={false}

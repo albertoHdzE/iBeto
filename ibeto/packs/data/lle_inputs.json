@@ -1,0 +1,685 @@
+{
+ "source": "Let's Learn English, Levels 1 and 2 (VOA Learning English)",
+ "files": {
+  "aud/l01.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/02/08/49485bf8-4277-47f6-9abe-617ee2473f8c.mp3",
+   "sha256": "f9bd90edddbb8736f64fb5cb3a34ab5a27aecd6e99510977e7b820caf47c5cf7",
+   "bytes": 236944
+  },
+  "aud/l02.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/02/10/56246d7b-5fa4-42d2-90b0-d403e6b46227.mp3",
+   "sha256": "e943ca83c8a0d33bb3e505ba61cfda86c31f821bd065feb414aa83788faed2db",
+   "bytes": 384603
+  },
+  "aud/l03.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/02/18/a82baaf4-0a91-4d43-8ab6-78f72cef8fce.mp3",
+   "sha256": "8a1d67ab3d32f3895747dc9bed42081f4f13e16ddf0879ade7bcce3ba0a7dcdb",
+   "bytes": 962841
+  },
+  "aud/l04.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/02/26/af0324f6-67c5-4c0c-ab42-abb0cd33817c.mp3",
+   "sha256": "a648e8181a2ef6b1fd106f0de0bc05f7bd09f99d66f2f8f380d78afe353c27c4",
+   "bytes": 714643
+  },
+  "aud/l05.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/03/01/ab9c2944-eddc-4806-9296-290bfa8c6ff2.mp3",
+   "sha256": "d0a785ada7babff5d4a8e126dd2ee7aaeab8d1ae58d996c97abd2033d6202f61",
+   "bytes": 485503
+  },
+  "aud/l06.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/03/10/66b63229-1dc5-40ab-886d-1f4b891adf6b.mp3",
+   "sha256": "a2ea933905fe40a710160ac8d8b128631b8736c9b61dbd96cbc348c7d5a09cf5",
+   "bytes": 864592
+  },
+  "aud/l07.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/03/16/5d724fbc-a907-4a48-9221-c1813d248168.mp3",
+   "sha256": "ad1c48b2718a71f35082695dcd6506abcf84c027d510f0a06ce51d0ded7be610",
+   "bytes": 1199471
+  },
+  "aud/l08.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/03/25/ae6c5055-13ae-485b-995d-b347125ecf10.mp3",
+   "sha256": "3f395c7bf4eab262446e33bfea84de551775aa869c22d5cf541167e45ca63aed",
+   "bytes": 948911
+  },
+  "aud/l09.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/04/01/fe67e651-87d0-4b62-9c68-749b2d3c2f21.mp3",
+   "sha256": "6b19c02fbf4e0162c9633c1de7387e0068711b3a134485a0b824a6f9e543ca7c",
+   "bytes": 975242
+  },
+  "aud/l10.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/04/14/442a6a50-693e-411f-8cff-99e40d16614c.mp3",
+   "sha256": "0cfd6224bc3b53319acc1b535cc81908f8f9880f8dcee1e0c2a8ff697d5c9a66",
+   "bytes": 725721
+  },
+  "aud/l11.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/04/20/de238e35-97b9-4c21-81e3-e3c26fbeccaa.mp3",
+   "sha256": "b22a6f0531dcf943a2b23d5bd09696f2cfc5970f50a3911082b457c532625c6e",
+   "bytes": 884445
+  },
+  "aud/l12.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/04/28/d1527ef7-587d-45b5-b3cc-fecbe37167ab.mp3",
+   "sha256": "b2eeaf3cfb9cacf2626b0048eddac38c70ad56cf726039c3c068dae84acbfd94",
+   "bytes": 1515810
+  },
+  "aud/l13.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/05/05/a7673055-e023-4593-9372-06d61ee8afd9.mp3",
+   "sha256": "3db2932511c85fbbc1853869e4bd9b34bcf455db28df2485963583f3e27f5423",
+   "bytes": 1040167
+  },
+  "aud/l14.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/05/11/f3b56fb5-23f9-4668-bae1-d98ab8967e50.mp3",
+   "sha256": "0ae329cae8148ab49eaf05de637f17a340f9a79756f7d7785d52cdeef8f074c3",
+   "bytes": 1662575
+  },
+  "aud/l15.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/05/31/b08ceeac-8274-4e2d-b678-2cd30ba31f4f.mp3",
+   "sha256": "c15be2423b2b8246a8a2a85671fa095daf84caed34051986d62f334849a24063",
+   "bytes": 1370778
+  },
+  "aud/l16.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/06/02/869a701e-1242-4c34-a679-7a9454a770f1.mp3",
+   "sha256": "089b88d215d14726c3ed31a0664859ff9b02b3db0fd0abcc6c410b6e4e096050",
+   "bytes": 1646902
+  },
+  "aud/l17.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/06/07/3cb6442c-001f-4fd7-bf37-7507a49e89e4.mp3",
+   "sha256": "0dfdffd9625a93125c93ebd0231da2e8810024eb0efc7e04b49fe5dfbd7b6304",
+   "bytes": 1220312
+  },
+  "aud/l18.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/06/15/6581d80f-fd20-40f9-b363-3f998c3f1142.mp3",
+   "sha256": "e9ebb359f405680d641b47e167e339cb99663085f40cb34bd8f473a7f7bca9bd",
+   "bytes": 1942509
+  },
+  "aud/l19.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/06/20/11279270-a48f-4bca-851e-e6477329717b.mp3",
+   "sha256": "be8d1a714122b159085b9c13754dcfe2cc35118ffcee205dcaa87a9dcea4b6da",
+   "bytes": 1364361
+  },
+  "aud/l20.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/06/29/8225db0f-179b-453f-92bb-50f548175c42.mp3",
+   "sha256": "51bb64fcdc6e7da8b68b3e9acf8452dfd3fd9c0f05304c75cd362d3216de6ece",
+   "bytes": 1754944
+  },
+  "aud/l21.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/07/11/e0c9e4c4-584b-4bd7-a4d5-a4b1f7bdfa8f.mp3",
+   "sha256": "17bb1552593e80fa5b5681f0a6d79f57d5de50de08fea045da7eddf579aa2648",
+   "bytes": 1418179
+  },
+  "aud/l22.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/07/25/2dc70acb-f8c2-4e93-9e8d-e3d37348d819.mp3",
+   "sha256": "bdfe88a774e9da483b0b634a3830a56ce1e8f620ba1bc19e9d8d13c0345a9f42",
+   "bytes": 1559130
+  },
+  "aud/l23.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/07/27/f5ba9389-58a1-4643-9ec4-3bbfcd8c96e6.mp3",
+   "sha256": "42d83f7eb8126e78eba8c7b97efc5855de2ff000d741b81fe17d67828eafdda6",
+   "bytes": 1419642
+  },
+  "aud/l24.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/07/29/7202578e-98dd-4e93-8a9b-166c72f520ea.mp3",
+   "sha256": "3001af7157f2dd64dd224de43bd28a24ff3d69b01d0bb3911a651e6e246a3c4a",
+   "bytes": 1261494
+  },
+  "aud/l25.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/08/16/c98eed28-bb2e-4055-9d08-6f7834b85aa9.mp3",
+   "sha256": "f27ba38ee2fac004c8cafa9993ae3ea291783f4909ad9135307d1f287e348699",
+   "bytes": 1199059
+  },
+  "aud/l26.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/08/21/5085086e-5053-401a-9f9c-826aabe8abcb.mp3",
+   "sha256": "6d50f14b9694f183adf64e4918856ee0255b213abc19ef259bf0b88785f53bc9",
+   "bytes": 978277
+  },
+  "aud/l27.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/08/30/4b0918a8-33b1-4b9d-8d88-f54d8a1be9ea.mp3",
+   "sha256": "2a7d143516e78cb9333e6fe850d7f6fd9778215933cdeaeb3b8e6cd84c62c1a8",
+   "bytes": 1615764
+  },
+  "aud/l28.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/09/08/a087a1f8-4939-4f40-8612-e99605e88caf.mp3",
+   "sha256": "edd8691600e4c7620dbd74a7ddf5b0949aa38df2a9deaa7248d298ef1b53e864",
+   "bytes": 1588079
+  },
+  "aud/l29.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/09/15/e7c6ba11-8320-4bcc-8fc5-27fa4e385e23.mp3",
+   "sha256": "0b43e8cc6f6722c6d79e36d73ccea5403e3f1855bceabd2b5aac0e4cd18b982d",
+   "bytes": 1603962
+  },
+  "aud/l30.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/09/27/a8dbb32b-ada5-4441-a2d1-340924241a4b.mp3",
+   "sha256": "e8614bf528eb11a4ca2b21c14dea8418ccb5082b3c69001945a9f518cc9a7ea2",
+   "bytes": 1594657
+  },
+  "aud/l31.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/10/06/81890cf1-5a16-4426-87db-fdb240c750cc.mp3",
+   "sha256": "74ab8891d1e8c754b6fbff8d5b5e11003e668caa2b4d318949e1ae5167ae9e05",
+   "bytes": 1679404
+  },
+  "aud/l32.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/10/13/054d9504-47b3-4cc2-80d1-cb66fff404e4.mp3",
+   "sha256": "130fef40f283325dce45c0a6d398b5b5b1ba3b17b11d4e70737e535521bf752a",
+   "bytes": 1826562
+  },
+  "aud/l33.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/10/21/f7144253-3403-4acd-9e09-9c31443113f7.mp3",
+   "sha256": "20bd19d542c304a0dd687a1bbf0bca2e98be9feb98b2e8e45a39d6c5abad5c14",
+   "bytes": 1824676
+  },
+  "aud/l34.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/10/26/a9095f28-b489-4110-98fd-7ce6be485793.mp3",
+   "sha256": "2655b9f75bd0ef1eaa237daceb8567163639af5d805acac191240ebf5e94dfa5",
+   "bytes": 1953266
+  },
+  "aud/l35.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/11/02/0c67a47c-b66d-4d36-85f5-41dca2d12bde.mp3",
+   "sha256": "332514d5145ef9b3b79815921e3c671087b5aa886c32ca7069b06b91e1ce4b3a",
+   "bytes": 1333641
+  },
+  "aud/l36.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/11/14/65b768cd-1b20-4074-beb4-3279d8f8e715.mp3",
+   "sha256": "29e177276c85eadb6c9eac2189f7b8b38f11e4e1cd3a266c4d0b90a0a20b8379",
+   "bytes": 982666
+  },
+  "aud/l37.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/11/17/a0f8f1e0-4d24-425c-8db5-0322d86f3de9.mp3",
+   "sha256": "f68b68c6db0f2ce8c94c04501615f9809656dd3279d5e8ac3ab63d07b3c40882",
+   "bytes": 1743560
+  },
+  "aud/l38.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/12/01/7b357de6-9247-45fd-8e49-77197599f6d5.mp3",
+   "sha256": "db3c089894c24557f9cd8ed436cd6ec1d90be9885c102f6d38ace50f46a9df87",
+   "bytes": 1684469
+  },
+  "aud/l39.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/12/02/5fd0aa74-ef38-40c2-85fb-47f536c14e28.mp3",
+   "sha256": "42673907568013bc6b8655e13fafa0610f18c6dc66a752342ad004152643f18a",
+   "bytes": 1658605
+  },
+  "aud/l40.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2016/12/29/b24ae633-80a3-46e9-afc8-5e2719ed1fa7.mp3",
+   "sha256": "cb738c142b2e075bddc34d1bc191b724bfd7dfd0b8266e6c3475a6682cf234ec",
+   "bytes": 2008640
+  },
+  "aud/l41.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/01/05/64e9d749-33ff-4b41-934d-9f44e81cfea0.mp3",
+   "sha256": "70be50b2ed90b684b8700af105db3163e6e02a6a19c7fe83a8d7df8a75e13f2f",
+   "bytes": 1697266
+  },
+  "aud/l42.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/01/12/51393a0f-7412-4703-8f47-866cfd57955c.mp3",
+   "sha256": "881ff869b2266d21bf563330d08ba04abca234e6cbaa8e7d89236dff4259adcb",
+   "bytes": 1448162
+  },
+  "aud/l43.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/01/18/b97c84f3-f68d-4b35-bf71-9c369a107e82.mp3",
+   "sha256": "3e813268b3ea2ef90b8218c0109afbd7728eb9e0ac51068bd7d127db20f2a6c3",
+   "bytes": 1750039
+  },
+  "aud/l44.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/01/30/e8edcdf8-a252-41eb-af50-d1337bbb614f.mp3",
+   "sha256": "98cee757675f6dcaef2c421e097643a08e2e5a0877f429df31bf9771e5c4fefd",
+   "bytes": 1713561
+  },
+  "aud/l45.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/02/07/1fb535dc-77e2-4e0e-930e-b50fab4e45cd.mp3",
+   "sha256": "91f72e651a354b1bd91e1eaf101a2f5fdf79d262fd44d9f06b85f71bf13350df",
+   "bytes": 1917948
+  },
+  "aud/l46.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/02/22/8e170a7e-dd5c-4c9b-b214-48b68bc68f47.mp3",
+   "sha256": "23eb364386e6b5caeb2ffbb6b74aefb3214d6bb0dc1067f1ac926f9886ebb9a6",
+   "bytes": 1436188
+  },
+  "aud/l47.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/03/03/8511524b-9e6f-4e73-9fa1-cd3f6b32b495.mp3",
+   "sha256": "2d28fd1c868f92fe4cf5cfa21bb2fdff7ac1cd174f13106cfd40cb46a9c79c67",
+   "bytes": 1533364
+  },
+  "aud/l48.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/03/09/d11896f1-be6c-47bf-acbc-968ebda02e96.mp3",
+   "sha256": "2aa90f7ef42d95d218e8e564f69686baf30d4cbd496581a794494af8f4badda2",
+   "bytes": 1738582
+  },
+  "aud/l49.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/03/16/fdd6be45-f44e-4a0d-8231-e9cc9e710f44.mp3",
+   "sha256": "2be662f1c14b5eb12dc56bad64f5f66f4aef69acefee66577ce230fef19291f0",
+   "bytes": 1635759
+  },
+  "aud/l50.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/04/28/c26515f8-0d7c-4fb4-9646-4dfece722172.mp3",
+   "sha256": "169fa072eeaf3e440fe964df38341a855043d55ac6c4efbfadc6c9244d40d3a3",
+   "bytes": 1615060
+  },
+  "aud/l51.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/04/06/1f484880-f858-47b5-8e0d-37a063b34a07.mp3",
+   "sha256": "3b72fef9b992ec4ea1e59b411c1468fa9f6799821932a2a67db7d1e6af78881f",
+   "bytes": 1482336
+  },
+  "aud/l52.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/04/14/8259e341-9066-4896-af3d-f62d738d0948.mp3",
+   "sha256": "4e9e015bec755f944842878f6b488052313d397fc8a60de430f5cb28cb9ceb32",
+   "bytes": 1773284
+  },
+  "lesson-plans-level-1.pdf": {
+   "url": "https://docs.voanews.eu/en-us-learn/2021/09/09/fccd8340-337b-4d24-a750-f90c6d2d5843.pdf",
+   "sha256": "8daba536470d0fac24548e4edb128d906782b8c5395fe7ce146c58d804d7a95c",
+   "bytes": 21264031
+  },
+  "level2/aud/l01.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/08/31/3bf697ff-3ef5-4d59-8dcd-52613e2e7e9d.mp3",
+   "sha256": "3a22f98abf8a3234a32cdbd9a8acc03960bac4d028d4e2ba7e86298c3cc90382",
+   "bytes": 1982461
+  },
+  "level2/aud/l02.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/09/05/676d9800-cee0-4a59-9e79-b9378e0061ad.mp3",
+   "sha256": "6d9fd55cf3466a77f3cb7a6ea801d06cadc8aac88be3aedc84644eeb73ebba72",
+   "bytes": 1963715
+  },
+  "level2/aud/l03.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/09/15/078ffce1-f691-4e1e-811e-058154119d2d.mp3",
+   "sha256": "d6644e385b53ba550b8e6c79f8930ed63b4d597c67e213b33dd896087afabf51",
+   "bytes": 2364120
+  },
+  "level2/aud/l04.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/09/19/56dbc988-a70f-4417-8668-c3916f6b73e7.mp3",
+   "sha256": "49106028cd61ca287d69e55e2e409f74b92a28ed0efff4865e7338611c6ebc74",
+   "bytes": 2411496
+  },
+  "level2/aud/l05.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/09/27/11289bfa-a821-47fb-905b-7b4174ae0c5e.mp3",
+   "sha256": "82673230f48c01c03ec800dd869083a6ed55e3f690c4075afeebd62844d65bb7",
+   "bytes": 2327904
+  },
+  "level2/aud/l06.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/10/10/4814fa95-feaa-447a-a081-499d11b1d5f3.mp3",
+   "sha256": "f7bbcccba6762f57f8fce6aa6f2d03791cce2a1613a0c995b0161d7656106562",
+   "bytes": 2278794
+  },
+  "level2/aud/l07.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/10/17/45e008c5-648b-4275-ad2d-d3b058d199a6.mp3",
+   "sha256": "67860f539c5c32b1a63634604bb5975b2b833d7468a6d2e526d9e08bf8456758",
+   "bytes": 1899914
+  },
+  "level2/aud/l08.mp4": {
+   "url": "https://voa-video-ns.akamaized.net/pangeavideo/2021/02/6/6a/6a264ff8-5d3a-4460-8d09-b56daf6ebe65_240p.mp4",
+   "sha256": "ae3c4af207c1fd6c1051c1f313f2c76b2ba9072d54764b8bafe5a9358ef7e06c",
+   "bytes": 13841125
+  },
+  "level2/aud/l09.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/10/25/268efe48-7ad7-48da-8d13-89846a1f681a.mp3",
+   "sha256": "634ae102d169bea722654458241970db76d9daca56d41a298041063885242313",
+   "bytes": 2132053
+  },
+  "level2/aud/l10.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/10/27/863aecf4-1d6a-4fe1-9789-5251ac1e0be1.mp3",
+   "sha256": "3592baa2c036912e27ac1e04f9b1a0b34c3444e669aea38cfa0835e997b660a7",
+   "bytes": 1901581
+  },
+  "level2/aud/l11.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/11/21/0117495a-4165-48c3-8972-61491413ad7a.mp3",
+   "sha256": "5448df87ed8f69da5e0161474bcaefedd747f8d00682ecde91fab93f5577cba7",
+   "bytes": 2137942
+  },
+  "level2/aud/l12.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/11/28/260c25bd-1773-42d0-8b8a-54924d27427c.mp3",
+   "sha256": "b28d7a949a38f73daea8f896c99481c58de2d7e339c9c5b875faccc2a1d7e6c0",
+   "bytes": 2064799
+  },
+  "level2/aud/l13.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/12/01/104a6627-290a-4472-911e-3bb9349f44f7.mp3",
+   "sha256": "81da4ef6bd13230bc4b4064d8cc68f58e488f3d445f2ea6ac0e0106f0c80e088",
+   "bytes": 1852021
+  },
+  "level2/aud/l14.mp3": {
+   "url": "https://voa-audio.voanews.eu/vle/2017/12/12/e2fe076d-3fa7-495a-83ea-9d4d4cba9fad.mp3",
+   "sha256": "e7dbbb70d6d2d3a9deb03ca8754d7193bae787bd8feecac2023fe094280ec2b9",
+   "bytes": 2215890
+  },
+  "level2/lesson-plans-1-10.pdf": {
+   "url": "https://docs.voanews.eu/en-us-learn/2021/06/04/8c4a5307-c714-457f-b13d-53ba3ce3e324.pdf",
+   "sha256": "ea1d5abb38f8be922afa8402c331e3e3388674408b77d207d1b994e23616636e",
+   "bytes": 5932350
+  },
+  "level2/lesson-plans-11-20.pdf": {
+   "url": "https://docs.voanews.eu/en-us-learn/2021/06/04/8417f087-b885-406a-a2c1-1aa4f524f79e.pdf",
+   "sha256": "7965c067e9f6133f1d2574a56569d3d250422616f16bf794051455ceacb867d4",
+   "bytes": 58501622
+  },
+  "level2/pages/l01.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson1/3960391.html",
+   "sha256": "f4a919c6be6715e1a6c1761f9822249c9848bf7aace8f32993d281fd08d0150e",
+   "bytes": 107083
+  },
+  "level2/pages/l02.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-2/3960471.html",
+   "sha256": "0739af99f48e2740d937877bf5c10178f6ba08762dc827d51ede106f01a48863",
+   "bytes": 107683
+  },
+  "level2/pages/l03.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-3/4027340.html",
+   "sha256": "a547ec7410e17325cfeecd798c5617e26622c8f9be6590841ddbdf69567f15ab",
+   "bytes": 107024
+  },
+  "level2/pages/l04.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-4-run-away-with-the-circus/4034187.html",
+   "sha256": "a6eab24754c493b59ba4fb7396d462578ad012110288b68a0bc66c1529660b5a",
+   "bytes": 109766
+  },
+  "level2/pages/l05.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-5-greatest-vacation/4035571.html",
+   "sha256": "30cc1d5f34a989e909827ae60068b53b56e5a366a20c10304831a76e22bb837f",
+   "bytes": 108590
+  },
+  "level2/pages/l06.html": {
+   "url": "https://learningenglish.voanews.com/a/lesson-6-will-it-float/4064553.html",
+   "sha256": "119c2e66b91096ce8f9e1dbf6c4cdcf0ef22059ce1f07fd82d66d9c5fb1dee48",
+   "bytes": 107133
+  },
+  "level2/pages/l07.html": {
+   "url": "https://learningenglish.voanews.com/a/lesson-7-tip-your-tour-guide/4064769.html",
+   "sha256": "60cb426135b9b14f1fbb3f432928cac68640e433f482aee0e233a96a899923ef",
+   "bytes": 109906
+  },
+  "level2/pages/l08.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-8-best-barbecue/4073994.html",
+   "sha256": "b0524a7360c4da07cfae741f54d6891027b7a62a38e544d0cab79eb25d88475e",
+   "bytes": 96505
+  },
+  "level2/pages/l09.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-9-pets-are-family-too/4074883.html",
+   "sha256": "1c946cc2790e0178f9cfa52be73a5c56894ebd02627ab7d119b2f47702f8d013",
+   "bytes": 109175
+  },
+  "level2/pages/l10.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-10-visit-to-peru/4079037.html",
+   "sha256": "cbfce496f71b5143d5a118f5bce8c323cee26eac77d96f00b53ce2e5f882f0f6",
+   "bytes": 110637
+  },
+  "level2/pages/l11.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-11-the-big-snow/4102755.html",
+   "sha256": "b759603c1f04fea7c503e243fdbb6491817417bf8469900d95de162943a97bde",
+   "bytes": 110762
+  },
+  "level2/pages/l12.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-12-run-bees/4139015.html",
+   "sha256": "67e433651c81f7e6bb41e0c65f4ad7a10c80124c307011e64096263a75ba98f2",
+   "bytes": 111515
+  },
+  "level2/pages/l13.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-13-save-the-bees/4145716.html",
+   "sha256": "084222f887c65b70f6e3ff184c7cd038da8deb5de3b03bb5424db9ff922424f9",
+   "bytes": 110879
+  },
+  "level2/pages/l14.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-14-made-for-each-other/4159000.html",
+   "sha256": "a9afd899ea3ff75af1201ec1ab3d80bc043cf23193225cd44d1c5bd698f6a6a6",
+   "bytes": 110162
+  },
+  "pages/l01.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-one/3111026.html",
+   "sha256": "31b3bf8664ed7f5014e2f9f018b91098206c11ed3c1ee5f754256be316e8c74b",
+   "bytes": 133351
+  },
+  "pages/l02.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-2-hello/3113733.html",
+   "sha256": "54ef47f80950b01131e60216c7f3199121df4799efc1cb744a9b13c19a0533cb",
+   "bytes": 134556
+  },
+  "pages/l03.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-3-i-am-here/3126527.html",
+   "sha256": "402adbbfc3197101348c4686f5eb068c16b091bc57c018cd807c04697eebbf60",
+   "bytes": 133629
+  },
+  "pages/l04.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-4/3168920.html",
+   "sha256": "1008d0fb697f549c983779efe83b026e06c6af92a42dd79f09b463918841a077",
+   "bytes": 134276
+  },
+  "pages/l05.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-5-where-are-you/3168971.html",
+   "sha256": "acc0afa89dc07cf625134a0583834125f4560bd0c9119909f64329b2f2c8cb84",
+   "bytes": 133687
+  },
+  "pages/l06.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-6-where-is-the-gym/3225958.html",
+   "sha256": "5ec63aff36af28a4e404ff869925e9ec616bb5eaf38b79489785120d36d11e48",
+   "bytes": 135079
+  },
+  "pages/l07.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-7-what-are-you-doing/3240468.html",
+   "sha256": "b2a869fb91f91ec1bc3f24b898ed946bb40632f37db0adc29f649a5545d147d0",
+   "bytes": 136146
+  },
+  "pages/l08.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-8-are-you-busy/3253185.html",
+   "sha256": "de9338bda43673917d12535dbe35a987223466fc60b55e985daa3109eb28b33f",
+   "bytes": 134971
+  },
+  "pages/l09.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-9-is-it-cold/3261789.html",
+   "sha256": "76b09c50453391ec4b7bd7770ecc38b65588613fd5ce65752f1dbff7a431cf4b",
+   "bytes": 135424
+  },
+  "pages/l10.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-10/3285228.html",
+   "sha256": "f20bccad85e2455105d9fe79cb06fe0a521711d14853a4b5be2eea507553f66b",
+   "bytes": 136134
+  },
+  "pages/l11.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-11-this-is-my-neighborhood/3293986.html",
+   "sha256": "21191e4b327d5ddebc55c1344b78cd23c5fa56d927a0245723a796d39093df82",
+   "bytes": 137621
+  },
+  "pages/l12.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-12-meet-my-family/3301733.html",
+   "sha256": "c6164812d99228c8b6278837ec70965deb7e126d57aeb96d90f11693ac95a79c",
+   "bytes": 138029
+  },
+  "pages/l13.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-13-happy-birthday-william-shakespeare/3312239.html",
+   "sha256": "3185a73292a1ce403f278ef21305cfb24eb5259561d349fee7dcae0d2a4d3c47",
+   "bytes": 139399
+  },
+  "pages/l14.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-14-how-about-this/3323771.html",
+   "sha256": "7c9963de4908440f9d0206d2325ef22f29b46294904462662ed2abccc3c6d177",
+   "bytes": 139012
+  },
+  "pages/l15.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-15-i-love-people-watching/3343720.html",
+   "sha256": "f189b7797036ad8c2e1616b4f119386603d0fa721e4db78867dbc28658b3f0c4",
+   "bytes": 140139
+  },
+  "pages/l16.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-16-where-are-you-from/3355849.html",
+   "sha256": "642ece3403d653ac81820571d69758fb4fc06f0349f3b19467cfce30b308f855",
+   "bytes": 140190
+  },
+  "pages/l17.html": {
+   "url": "https://learningenglish.voanews.com/a/are-you-free-on-friday-lets-learn-english/3355785.html",
+   "sha256": "945b69ea021f577e49bfe58ad493cf28dcb8c6dec3e20e99e3f1f321cce89139",
+   "bytes": 140406
+  },
+  "pages/l18.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-18-she-always-does-that/3357748.html",
+   "sha256": "af564e2acfc7f662cf43c948672c3431755481e8d0e2dd6bbf43ae36b9f25bd9",
+   "bytes": 141127
+  },
+  "pages/l19.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-19-when-do-you-start/3357760.html",
+   "sha256": "9e9b882a6a918a0777d752b5d43d52ce94391694f7c94e07cd49e323039fbc6e",
+   "bytes": 139106
+  },
+  "pages/l20.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-20-what-can-you-do/3384429.html",
+   "sha256": "b008d59acdf038f6a6d7b60c3e96feb0f86b46fc5dc38cc51f527a76dca8cd7c",
+   "bytes": 138336
+  },
+  "pages/l21.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-21-can-you-come-to-the-party/3406732.html",
+   "sha256": "abd1da3c406b035a56fd816610aa54ca0e4bee3c65872cb64ee72be14251a414",
+   "bytes": 139961
+  },
+  "pages/l22.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-22/3397314.html",
+   "sha256": "24e0ffb1f447a1d4f3376adfdab09b85f5ed1d41e1708d0f83a75b998c4d8e62",
+   "bytes": 137382
+  },
+  "pages/l23.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-23-what-do-you-want/3413753.html",
+   "sha256": "9d06b17c469adb4886e31f2407ac07e420400e53e6efc5621677c61dbfe55836",
+   "bytes": 139420
+  },
+  "pages/l24.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-24-yesterday-was-amazing/3439164.html",
+   "sha256": "1b06f27b77557785c59081cd1c82c7863f2f3686a3b020cb1b3fa44abd0b779c",
+   "bytes": 138646
+  },
+  "pages/l25.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-25-watch-out/3431138.html",
+   "sha256": "1097774a9e3f0d5c22ab771c35833414b644b2083dd9032bdaf6448360f6fabb",
+   "bytes": 138312
+  },
+  "pages/l26.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-26-this-game-is-fun/3457248.html",
+   "sha256": "6d0e403e416f307596e4ffabbe105a3f2a17bee91676b8c45fbee3dbfecffa36",
+   "bytes": 138022
+  },
+  "pages/l27.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-27-i-cant-come-in/3457316.html",
+   "sha256": "9f15eeaa953b7bcc3b79b831702d0a885a37cf66ada59e373120e63b0040fc86",
+   "bytes": 139165
+  },
+  "pages/l28.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-28-i-passed-it/3487865.html",
+   "sha256": "ea5983a90051a94bc01377c37c44a96fce1f6a8dfd383709167d558ed8daa894",
+   "bytes": 138904
+  },
+  "pages/l29.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-29-a-long-time-ago/3509519.html",
+   "sha256": "089b93e6507a02d87302a42b26ae83255ee0b157b72a07745303aaf6db8b83cf",
+   "bytes": 139645
+  },
+  "pages/l30.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-30-rolling-river/3522798.html",
+   "sha256": "365a4977f7308ec8a72348be5df7a800b652b4b863454fba018fd9ca98e46083",
+   "bytes": 138983
+  },
+  "pages/l31.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-31-take-me-out-to-the-ball-game/3535235.html",
+   "sha256": "85c647d6d1b44b36de3fd7d6c44b6001bee242f25f54508feeca65f6b21dadaa",
+   "bytes": 141658
+  },
+  "pages/l32.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-32-welcome-treehouse/3547306.html",
+   "sha256": "e3a6533dafecb0e48bbe508d24ac685b6e50cddc559d841647dbbb1aae7ec6b3",
+   "bytes": 140514
+  },
+  "pages/l33.html": {
+   "url": "https://learningenglish.voanews.com/a/lesson-33-learning-americas-sport/3555047.html",
+   "sha256": "2dfbc7eae404b872beacc4c4999d43e2d71be11489623a2d1469ae145296cb76",
+   "bytes": 139043
+  },
+  "pages/l34.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-34-what-will-i-do/3566043.html",
+   "sha256": "94d23c2a8fa3a6e20767a5bfaeddaa64ebee4cf57254528bf48e21a2b3211e95",
+   "bytes": 137865
+  },
+  "pages/l35.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-35-lets-make-dinner/3571922.html",
+   "sha256": "ec56e643616c347f6f67817efe04bb5d6e0dccdbd295783d0f753fd654eccfb7",
+   "bytes": 138994
+  },
+  "pages/l36.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-36-i-can-fix-this/3568962.html",
+   "sha256": "f4481250b319b68d38a4ce53c27031a85290eb3b580e07ae9ecfe8c0bb2d1247",
+   "bytes": 138303
+  },
+  "pages/l37.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-37-lets-agree-to-disagree/3574029.html",
+   "sha256": "0792642205585a4b877e9de943fcfa22283f4751fe2f74e121deb297dad14b88",
+   "bytes": 139283
+  },
+  "pages/l38.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-38-shes-my-best-friend/3591967.html",
+   "sha256": "4591b59b176a27583dd538e2187286782c1c4dafefb3d16188b85394e0e849ca",
+   "bytes": 140045
+  },
+  "pages/l39.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-39-its-unbelieveable/3598920.html",
+   "sha256": "f21a4451570f9b412c1ca561c2aa991769cc73257ef9f82958c46aab2f4230e3",
+   "bytes": 139430
+  },
+  "pages/l40.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-40-the-woods-are-alive/3630341.html",
+   "sha256": "c825f8825eb1d2bba8586737e0b63bfc3f75c22f50f09fd11c8c78c923dc18cf",
+   "bytes": 139116
+  },
+  "pages/l41.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-41-teamwork/3635015.html",
+   "sha256": "61eab6b9aa569d2c706621bac9edc7b7cf66402feb2b27b2783d111ff330cedf",
+   "bytes": 139850
+  },
+  "pages/l42.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-42-i-was-minding-my-own-business/3647264.html",
+   "sha256": "5fe3693e9a8c5bc037a5aca69398c8fea4956b665a762bf88e0de3f434c6c266",
+   "bytes": 140691
+  },
+  "pages/l43.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-43-time-for-plan-b/3666458.html",
+   "sha256": "00e50d50d4f49911305121a3939b9ab0e45245f43d3a720640e12e75822d0931",
+   "bytes": 139232
+  },
+  "pages/l44.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-44-making-healthy-choices/3688552.html",
+   "sha256": "308e0c67a4cd144b569f16c58136aa1419d727036ffe2c77423d4b3e123ef223",
+   "bytes": 140285
+  },
+  "pages/l45.html": {
+   "url": "https://learningenglish.voanews.com/a/lesson-45-this-land-is-your-land/3710209.html",
+   "sha256": "c3eef4bff25d336c490ca84a317bffbafc9ed5193843fa88895992482e4d582e",
+   "bytes": 140000
+  },
+  "pages/l46.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-46-may-i-borrow-that/3723588.html",
+   "sha256": "d45e8fb95375da32134af58ad53c6bfa36b6421c0605977849204d34d231c196",
+   "bytes": 138999
+  },
+  "pages/l47.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-47-how-can-i-help/3737352.html",
+   "sha256": "10f768d7de848ab371c46bd8f1a3c888a3f0da2f13cd4f6a337133d310d3a227",
+   "bytes": 139257
+  },
+  "pages/l48.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-48-have-you-ever/3753664.html",
+   "sha256": "5de1365568ea11aea0e973ab97b6620f932404ff6651ecbae66a8468e53867f4",
+   "bytes": 139121
+  },
+  "pages/l49.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-49-operation-spy/3763537.html",
+   "sha256": "33e3c0adb48090af7a8f5ee7a147b2fdd3b5f5693e6aed5d8c1ddcdfb63fe474",
+   "bytes": 139317
+  },
+  "pages/l50.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-50-back-to-school/3771173.html",
+   "sha256": "97b91624728c4f0ebe5f3f1c09767b0f771cb46250926f2137fbf6f2c8001588",
+   "bytes": 140266
+  },
+  "pages/l51.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-51-a-good-habit/3773577.html",
+   "sha256": "82cc04919b1fc7358feef88335d3f67b872e89e03cd19cb5469aef6e63cf5215",
+   "bytes": 138950
+  },
+  "pages/l52.html": {
+   "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-52-taking-chances/3805454.html",
+   "sha256": "8b794638eea48dd99ce6c88fc2c67b23bff1c8342c87b30d810b901b2c9ca712",
+   "bytes": 139219
+  },
+  "request-our-content.html": {
+   "url": "https://learningenglish.voanews.com/p/6861.html",
+   "sha256": "90de492193c103dd524596c060152db40c166bcd6da27d4e11e9dba2b24c8c82",
+   "bytes": 38686
+  }
+ }
+}

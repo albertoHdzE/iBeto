@@ -185,16 +185,17 @@ export function tutorSetup(language: string, lesson: string | null, topic = fals
   return parts.join('\n\n');
 }
 
-/** French pilot practice prompt, or null. Its owner would be ibeto/prompts/french_practice.md, generated as
- * FRENCH_PRACTICE_PROMPT by scripts/sync-prompt.js; until that is synced this is null and French chat gets the
- * app's notice instead (no German prompt is ever reused for French). */
-export function frenchPracticePrompt(): string | null {
-  const p = (PROMPTS as unknown as Record<string, unknown>).FRENCH_PRACTICE_PROMPT;
+/** The practice-chat prompt (courses with chat 'practice' in the registry: French, English), or null. Its owner is
+ * ibeto/prompts/practice.md, generated as PRACTICE_PROMPT by scripts/sync-prompt.js; until that is synced this is
+ * null and the chat gets the app's notice instead (no German prompt is ever reused for another course). */
+export function practicePrompt(): string | null {
+  const p = (PROMPTS as unknown as Record<string, unknown>).PRACTICE_PROMPT;
   return typeof p === 'string' && p.trim() ? p : null;
 }
 
-/** The whole system prompt for French practice: the French prompt ({language} = reply language) and the
- * chapter's cues from the pack (frenchCues), if a lesson is open. Nothing German is included. */
-export function frenchPracticeSetup(prompt: string, language: string, cues: string | null): string {
-  return [prompt.split('{language}').join(language), cues].filter(Boolean).join('\n\n');
+/** The whole system prompt for practice: the prompt with {target} = the course language's English name and
+ * {language} = the reply language, then the chapter's cues from the pack (practiceCues), if a lesson is open.
+ * Nothing German is included. */
+export function practiceSetup(prompt: string, target: string, language: string, cues: string | null): string {
+  return [prompt.split('{target}').join(target).split('{language}').join(language), cues].filter(Boolean).join('\n\n');
 }

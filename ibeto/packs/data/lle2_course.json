@@ -1,0 +1,2587 @@
+{
+ "about": "Let's Learn English, Level 2 (VOA Learning English, public domain): lessons 1-14. Same fields as lle_course.json (Level 1), with these differences. 'plan' is the range of PDF pages (index from 1) in the lesson's Level 2 plan PDF (one per ten lessons). The key words are curated: 'key_words' lists [word, part of speech, definition] as printed on 'key_words_pages' (an empty word is another sense of the word above), and the build checks that the pages' text, without the 'key_words_other' lines (headings), is exactly these entries in order; 'key_word_answers' adds answers a printed word does not give. Professor Bot (the narrator) speaks to the viewer: the reply step never answers his lines. 'transcript_fixes' ([as printed, corrected]) are applied to the page's transcript before it is split into turns, for a speaker label printed inside a turn.",
+ "lessons": [
+  {
+   "n": 1,
+   "title": "Budget Cuts",
+   "level": "A2",
+   "plan": [
+    1,
+    9
+   ],
+   "key_words_page": 7,
+   "key_words_pages": [
+    7
+   ],
+   "speakers": [
+    "Amelia",
+    "Anna",
+    "Jonathan",
+    "Kaveh",
+    "Ms. Weaver",
+    "Penelope",
+    "Professor Bot"
+   ],
+   "role": "Anna",
+   "conversation_end": "Here's a list you can check",
+   "plan_differs": [
+    [
+     "Kaveh reports, so, he's a reporter.",
+     "Kaveh reports; so, he’s a reporter."
+    ],
+    [
+     "How did you do?",
+     "How about you?"
+    ]
+   ],
+   "key_words": [
+    [
+     "accounting",
+     "n",
+     "the skill, system, or job of keeping the financial records of a business or person"
+    ],
+    [
+     "boss",
+     "n",
+     "the person whose job is to tell other workers what to do"
+    ],
+    [
+     "budget",
+     "n",
+     "an amount of money available for spending that is based on a plan for how it will be spent"
+    ],
+    [
+     "calm",
+     "adj",
+     "not angry, upset, excited, etc"
+    ],
+    [
+     "criminal",
+     "n",
+     "a person who has committed a crime or who has been proven to be guilty of a crime by a court"
+    ],
+    [
+     "detective",
+     "n",
+     "a police officer whose job is to find information about crimes that have occurred and to catch criminals"
+    ],
+    [
+     "e-mail",
+     "n",
+     "a system for sending messages from one computer to another computer"
+    ],
+    [
+     "fire",
+     "v",
+     "to dismiss (someone) from a job"
+    ],
+    [
+     "rumor",
+     "n",
+     "information or a story that is passed from person to person but has not been proven to be true"
+    ],
+    [
+     "scare",
+     "v",
+     "to cause (someone) to become afraid"
+    ],
+    [
+     "update",
+     "v",
+     "to change (something) by including the most recent information"
+    ],
+    [
+     "videographer",
+     "n",
+     "a person who records images or events using a video camera"
+    ],
+    [
+     "gossip",
+     "v.",
+     "to talk about the personal lives of other people"
+    ],
+    [
+     "get out",
+     "phrasal verb.",
+     "used as an angry way to tell someone to leave"
+    ],
+    [
+     "get the ax",
+     "informal expression.",
+     "to lose your job : to be fired from your job"
+    ],
+    [
+     "give (someone) the boot",
+     "informal expression.",
+     "to dismiss from a job or discharge from a group"
+    ],
+    [
+     "kick out",
+     "phrasal verb.",
+     "to force (someone) to leave a place, group, or school"
+    ]
+   ],
+   "key_words_other": [
+    "Key Words",
+    "Expressions"
+   ],
+   "key_word_answers": {
+    "give (someone) the boot": [
+     "give someone the boot"
+    ],
+    "e-mail": [
+     "email"
+    ]
+   },
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Agent nouns",
+      "New occupations",
+      "Evaluating people’s activities"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Use the Present perfect; Present perfect continuous"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Make Inferences",
+     "lines": [
+      "Making an inference means making a guess based on what you know.",
+      "As you learn English, you can use this strategy to help when you do not understand every word you hear or read."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Job names from verbs",
+     "lines": [
+      "You can make the name of a job by adding an ending to a verb!",
+      "Kaveh reports; so, he’s a reporter.",
+      "Amelia used to detect, so she was a detective.",
+      "If you teach, you’re a teacher."
+     ]
+    },
+    {
+     "heading": "Present perfect continuous: HAVE + BE + verb + ing",
+     "lines": [
+      "Wait, who has been talking about budget cuts?",
+      "Well, everyone has been worrying about, you know …",
+      "We’ve been worrying that you are going to fire us!",
+      "Budget cuts have been happening."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Present perfect and present perfect continuous",
+    "blanks": [
+     "been",
+     "heard",
+     "done",
+     "updated"
+    ]
+   },
+   "writing": {
+    "prompt": "What job would you like to do in the future? Tell how you will use English in the job.",
+    "cues": [
+     "What job would you like to do in the future? Tell how you will use English in the job."
+    ]
+   },
+   "page_only": [
+    "Professor Bot: Back to the story."
+   ]
+  },
+  {
+   "n": 2,
+   "title": "The Interview",
+   "level": "A2",
+   "plan": [
+    10,
+    20
+   ],
+   "key_words_page": 17,
+   "key_words_pages": [
+    17
+   ],
+   "speakers": [
+    "Anna",
+    "Mimi",
+    "Ms. Weaver",
+    "Pete",
+    "Professor Bot"
+   ],
+   "role": "Anna",
+   "conversation_end": "Here is the list",
+   "plan_differs": [
+    [
+     "Professor Bot here!",
+     "Prof. Bot here!"
+    ],
+    [
+     "Anna, you're good at asking questions.",
+     "Anna, you are good at asking questions."
+    ],
+    [
+     "You're also a team player.",
+     "And you are a team player."
+    ],
+    [
+     "So, I want you team up with someone",
+     "So, I want you to team up with someone"
+    ],
+    [
+     "someone who is very \"different\" from you.",
+     "someone who is very different from you."
+    ],
+    [
+     "Well, you are very cheerful, you're a people person.",
+     "Well, you are very cheerful, a real people-person."
+    ],
+    [
+     "Pete, forget about the crossword puzzle.",
+     "Pete, forget the crossword puzzle."
+    ],
+    [
+     "But what do you mean “different”?",
+     "But what do you mean “different?”"
+    ],
+    [
+     "Pete, what work of yours are you most proud of?",
+     "Pete. What work of yours are you most proud of?"
+    ],
+    [
+     "I didn't speak to anybody the entire time!",
+     "I didn’t talk to anyone the entire time!"
+    ]
+   ],
+   "key_words": [
+    [
+     "cabin",
+     "n.",
+     "a small, simple house made of wood"
+    ],
+    [
+     "cheery",
+     "adj.",
+     "having or causing happy feelings"
+    ],
+    [
+     "crossword puzzle",
+     "n.",
+     "a puzzle in which words that are the answers to clues are written into a pattern of numbered squares that go across and down"
+    ],
+    [
+     "entire",
+     "adj.",
+     "complete or full or not lacking or leaving out any part"
+    ],
+    [
+     "grumpy",
+     "adj.",
+     "easily annoyed or angered; having a bad temper or complaining often"
+    ],
+    [
+     "helicopter",
+     "n.",
+     "an aircraft that can stay in the air without moving forward and that has metal blades that turn around on its top"
+    ],
+    [
+     "offer",
+     "n.",
+     "the act of giving someone the opportunity to accept something"
+    ],
+    [
+     "lock",
+     "v.",
+     "to fasten (something) with a lock"
+    ],
+    [
+     "people person",
+     "n.",
+     "a person who enjoys or is particularly good at interacting with others"
+    ],
+    [
+     "personal skills",
+     "n.",
+     "(interpersonal skills) the skills used by a person to interact with others properly"
+    ],
+    [
+     "want ad",
+     "n.",
+     "a notice in a newspaper, magazine, or website that lets people know about something that you want to buy or sell or a job that is available"
+    ],
+    [
+     "come in",
+     "phrasal verb.",
+     "to enter a place"
+    ],
+    [
+     "find out",
+     "phrasal verb.",
+     "to learn (something) by making an effort"
+    ],
+    [
+     "give out",
+     "phrasal verb.",
+     "to give (something) to many people or to hand out (something)"
+    ],
+    [
+     "go back",
+     "phrasal verb.",
+     "to return to a person, place, subject, or activity"
+    ],
+    [
+     "take on",
+     "phrasal verb.",
+     "to begin to deal with (something, such as a job or responsibility)"
+    ],
+    [
+     "team up",
+     "phrasal verb.",
+     "to join with someone to work together"
+    ],
+    [
+     "tear up",
+     "phrasal verb.",
+     "to completely destroy (something) by tearing it into pieces"
+    ],
+    [
+     "throw away",
+     "phrasal verb.",
+     "to put (something that is no longer useful or wanted) in a trash can, garbage can, rubbish bin"
+    ]
+   ],
+   "key_words_other": [
+    "Two-Part Verbs",
+    "Key Words"
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Job hunting",
+      "Describing talents and skills",
+      "Describing accomplishments",
+      "Job interviews"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Use Two-word verbs"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Set a Goal",
+     "lines": [
+      "When we decide to do something, we can say we are setting a goal to do it.",
+      "Setting a goal is a powerful learning strategy. When we learn English, we often set goals. They help us focus on what we need to do."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Two-word (phrasal) verbs",
+     "lines": [
+      "look for phrasal, or two-word verbs.",
+      "Some stay together, like “go back” and some can come apart, like “give [assignments] out.”",
+      "Pete can throw the want ads away! Throw away is a two-word verb."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Two-word verbs",
+    "blanks": [
+     "out",
+     "back",
+     "up",
+     "away"
+    ]
+   },
+   "writing": {
+    "prompt": "What skills or abilities do you have that you use now at work or you can use in the future in a job? Write one paragraph: a topic sentence, supporting sentences and a concluding sentence.",
+    "cues": [
+     "What skills or abilities do you have that you use now at work or you can use in the future in a job?"
+    ]
+   },
+   "page_typos": [
+    [
+     "want you team up",
+     "want you to team up"
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "title": "He Said - She Said",
+   "level": "A2",
+   "plan": [
+    21,
+    31
+   ],
+   "key_words_page": 27,
+   "key_words_pages": [
+    27
+   ],
+   "speakers": [
+    "Anna",
+    "Kelly",
+    "Pete",
+    "Prof Bot",
+    "Prof. Bot"
+   ],
+   "role": "Anna",
+   "speaker_typos": [
+    [
+     "Prof Bot",
+     "Professor Bot"
+    ],
+    [
+     "Prof. Bot",
+     "Professor Bot"
+    ]
+   ],
+   "conversation_end": "* Business people",
+   "plan_differs": [],
+   "key_words": [
+    [
+     "commute",
+     "v",
+     "to travel regularly to and from a place and especially between where you live and where you work"
+    ],
+    [
+     "consultant",
+     "n",
+     "a person who gives professional advice or services to companies for a fee"
+    ],
+    [
+     "event",
+     "n",
+     "something (especially something important or notable) that happens"
+    ],
+    [
+     "exactly",
+     "adv",
+     "used to stress that something is accurate, complete, or correct"
+    ],
+    [
+     "hug",
+     "v",
+     "to put your arms around someone especially as a way of showing love or friendship"
+    ],
+    [
+     "point of view",
+     "n",
+     "a way of looking at or thinking about something"
+    ],
+    [
+     "pond",
+     "n",
+     "an area of water that is surrounded by land and that is smaller than a lake"
+    ],
+    [
+     "promise",
+     "v",
+     "to tell someone that you will definitely do something or that something will definitely happen in the future"
+    ],
+    [
+     "scooter",
+     "n",
+     "a child's vehicle that is made of a narrow board with two small wheels attached"
+    ],
+    [
+     "waste",
+     "v",
+     "to use (something valuable) in a way that is not necessary or effective"
+    ]
+   ],
+   "key_words_other": [
+    "Key Words"
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Time",
+      "Daily Routines & schedules",
+      "Explaining why you are late",
+      "Leaving and taking messages"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Grammar: Past perfect"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Monitor",
+     "lines": [
+      "That means to be aware of what is happening. As you use English, you can check your understanding. Do you understand? If not, what is the problem? You can also check how you write or speak. Are others understanding you? If not, what is the problem?"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Past perfect: had + past participle",
+     "lines": [
+      "The best way to understand the past perfect is to see that it is used with two events that took place in the past. One event happened before the other - they do not take place at the same time.",
+      "We started English class at 10:00.",
+      "The fire bell rang at 10:15.",
+      "We had started English class when the fire bell rang.",
+      "When we talk about two things in the past, we can use the past perfect for the first event. Put “had” before the past participle. “Pete had promised he would meet Anna.”"
+     ]
+    },
+    {
+     "heading": "Being on time",
+     "lines": [
+      "Business people in the U.S. think you should come to a meeting at the exact time. If you are late to a business appointment, you should call and explain why."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Past perfect: had + past participle",
+    "blanks": [
+     "promised",
+     "waited",
+     "wasted",
+     "arrived",
+     "fed"
+    ]
+   },
+   "writing": {
+    "prompt": "Think of a friend who thinks about things differently from you. Tell about a time when you saw the same event or situation in very different ways.",
+    "cues": [
+     "Think of a friend who thinks about things differently from you. Tell about a time when you saw the same event or situation in very different ways."
+    ]
+   },
+   "transcript_fixes": [
+    [
+     "Anna said, Anna: \"After Pete had wasted time waiting for coffee, we were late. Look",
+     "Anna said, \"After Pete had wasted time waiting for coffee, we were late.\" Look"
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Run Away With the Circus!",
+   "level": "A2",
+   "plan": [
+    32,
+    43
+   ],
+   "key_words_page": 39,
+   "key_words_pages": [
+    39,
+    40
+   ],
+   "speakers": [
+    "Anna",
+    "Kate",
+    "Pete",
+    "Piper",
+    "Professor Bot",
+    "Professor. Bot"
+   ],
+   "role": "Anna",
+   "speaker_typos": [
+    [
+     "Professor. Bot",
+     "Professor Bot"
+    ]
+   ],
+   "page_typos": [
+    [
+     "on that point. \"",
+     "on that point.\""
+    ],
+    [
+     "Pete said, \" You’re right",
+     "Pete said, \"You’re right"
+    ]
+   ],
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [],
+   "page_only": [
+    "Professor Bot: Remember the website!"
+   ],
+   "reply_skip": [
+    "… She Said”!",
+    "to every story!",
+    "Yes, it is!"
+   ],
+   "key_words": [
+    [
+     "admit",
+     "v",
+     "to say usually in an unwilling way that you accept or do not deny the truth or existence of (something)"
+    ],
+    [
+     "athlete",
+     "n",
+     "a person who is trained in or good at sports, games, or exercises that require physical skill and strength"
+    ],
+    [
+     "athletic",
+     "adj",
+     "strong and muscular"
+    ],
+    [
+     "back and forth",
+     "adv",
+     "toward the back and then toward the front or backward and forward"
+    ],
+    [
+     "bar",
+     "n",
+     "a straight piece of metal or wood that is used as a tool"
+    ],
+    [
+     "circus",
+     "n",
+     "a traveling show that is often performed in a tent and that typically includes trained animals, clowns, and acrobats"
+    ],
+    [
+     "competitive",
+     "adj",
+     "of or relating to a situation in which people or groups are trying to win a contest or be more successful than others"
+    ],
+    [
+     "embody",
+     "v",
+     "to be a symbol or example of (something)"
+    ],
+    [
+     "form",
+     "n",
+     "a type or kind of something"
+    ],
+    [
+     "graceful",
+     "adj",
+     "moving in a smooth and attractive way"
+    ],
+    [
+     "hang",
+     "v",
+     "to hold one's body in the air"
+    ],
+    [
+     "Michelangelo",
+     "n",
+     "Michelangelo di Lodovico Buonarroti Simoni was an Italian Renaissance painter, sculptor, architect, poet, and engineer"
+    ],
+    [
+     "Rembrandt",
+     "n",
+     "Rembrandt Harmenszoon van Rijn was a famous Dutch painter and artist"
+    ],
+    [
+     "right side up",
+     "adv",
+     "with the top of something, or the head of a person, facing upward"
+    ],
+    [
+     "ring",
+     "n",
+     "something that is shaped like a circle"
+    ],
+    [
+     "rope",
+     "n",
+     "a strong, thick string that is made by twisting many thin strings or fibers together"
+    ],
+    [
+     "run away with",
+     "phrasal verb",
+     "to secretly leave a place with a person or a group"
+    ],
+    [
+     "side",
+     "n",
+     "one of two or more opinions, positions, etc., that disagree with each other"
+    ],
+    [
+     "trapeze",
+     "n",
+     "a short bar that is hung high above the ground by two ropes and that is held by circus performers who perform athletic tricks on it"
+    ],
+    [
+     "twirl",
+     "v",
+     "to turn or spin around and around"
+    ]
+   ],
+   "key_words_other": [
+    "Key Words"
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Discussing creative works",
+      "Expressing opinions",
+      "Expressing agreement"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Expressing opinions",
+      "Politely agreeing and disagreeing"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Ask Questions to Clarify",
+     "lines": [
+      "Clarify means ‘to make clear.’ When you use English, you often need to ask questions. Of course when you did not hear someone you may ask them, ‘Would you please repeat that?’ You can also ask questions when you want to learn more about someone’s opinions or ideas.",
+      "He says, ‘I hear what you’re saying, Anna. I do. But where is the art?’ This helps to continue the conversation."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Ways to say “I agree”",
+     "lines": [
+      "I think so, too.",
+      "I am with you.",
+      "I can go along with that.",
+      "That’s true.",
+      "Exactly."
+     ]
+    },
+    {
+     "heading": "Ways to say “I disagree”",
+     "lines": [
+      "I hear what you are saying but",
+      "That's not always true.",
+      "I don’t agree.",
+      "I disagree.",
+      "That’s not the way I see it."
+     ]
+    },
+    {
+     "heading": "Agreeing in the conversation",
+     "lines": [
+      "Anna says she agrees that the performers are athletic.",
+      "“That’s a good point, Pete. They are athletic. I agree with you on that point.”",
+      "Pete said, “You’re right, Anna.” I agree, too."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Agreeing and disagreeing",
+    "blanks": [
+     "agree",
+     "disagree",
+     "point",
+     "hear"
+    ]
+   },
+   "writing": {
+    "prompt": "Choose an opinion you heard or saw in this lesson. Or choose an opinion you have heard people around you express. Write three reasons why you agree or disagree with the opinion. Explain each reason fully.",
+    "cues": [
+     "Choose an opinion you heard or saw in this lesson. Or choose an opinion you have heard people around you express. Write three reasons why you agree or disagree with the opinion. Explain each reason fully."
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "title": "Greatest Vacation of All Time",
+   "level": "A2",
+   "plan": [
+    44,
+    54
+   ],
+   "key_words_page": 51,
+   "key_words_pages": [
+    51
+   ],
+   "speakers": [
+    "Anna",
+    "Dan",
+    "Professor Bot",
+    "Trudy"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [
+    [
+     "I need a vacation too but not at the beach.",
+     "I need a vacation, too, but not at the beach."
+    ]
+   ],
+   "key_words": [
+    [
+     "agency",
+     "n",
+     "a business that provides a particular service"
+    ],
+    [
+     "camel",
+     "n",
+     "a large animal of Africa and Asia that has a long neck and one or two large humps on its back and that is often used for desert travel"
+    ],
+    [
+     "campout",
+     "n",
+     "an occasion when people go camping together"
+    ],
+    [
+     "Congratulations",
+     "n",
+     "a message telling someone that you are happy because of his or her success or good luck"
+    ],
+    [
+     "cozy/cozier",
+     "adj",
+     "small, comfortable, and warm"
+    ],
+    [
+     "deserve",
+     "v",
+     "used to say that someone or something should or should not have or be given something"
+    ],
+    [
+     "getaway",
+     "n",
+     "a short vacation"
+    ],
+    [
+     "latest",
+     "adj",
+     "most recent"
+    ],
+    [
+     "least",
+     "adj",
+     "smallest in amount or degree"
+    ],
+    [
+     "on fire",
+     "expression",
+     "in the process of burning / feeling very strong enthusiasm, love, etc"
+    ],
+    [
+     "pricey",
+     "adj",
+     "costing a lot of money"
+    ],
+    [
+     "sink",
+     "v",
+     "to go down below the surface of water"
+    ],
+    [
+     "smoke",
+     "n",
+     "the cloud of black, gray, or white gases and dust that is produced by burning something"
+    ],
+    [
+     "technology",
+     "n",
+     "the use of science in industry, engineering, etc"
+    ],
+    [
+     "vacation",
+     "n",
+     "a period of time that a person spends away from home, school, or business usually in order to relax or travel"
+    ],
+    [
+     "worst",
+     "adj",
+     "least appropriate, useful, or helpful"
+    ]
+   ],
+   "key_words_other": [
+    "Key Words"
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Asking for information",
+      "Comparing different vacations and transportation"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Review of comparative adjectives and superlative adjectives"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Make Associations",
+     "lines": [
+      "We make associations, or connections, between words and ideas each time we use language. When learning a second language, it is best to mentally connect new words or sentence patterns directly with ideas or experiences, not with words in your first language. The associations may help you remember new words better."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Comparative and superlative adjectives",
+     "lines": [
+      "When we compare things, we use special forms of adjectives.",
+      "“Better” is a comparative adjective. That is used to compare two things.",
+      "“Best” is a superlative adjective. It shows that one thing has more of ...something than ALL of the others.",
+      "Look for ER or EST at the end.",
+      "Dan started with good - The Mountain Getaway; then he moved to better - The Deep Sea Adventure. And finally, he said the Safari Campout was the best vacation for Anna!"
+     ]
+    },
+    {
+     "heading": "In the conversation",
+     "lines": [
+      "It is pricier than the Mountain Getaway.",
+      "Planes are a little scary but helicopters are scarier!",
+      "Ships can be the scariest!",
+      "Biking is THE slowest AND least romantic way to travel."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Comparative and superlative adjectives",
+    "blanks": [
+     "better",
+     "best",
+     "most",
+     "pricier",
+     "priciest",
+     "scarier",
+     "scariest",
+     "slowest"
+    ]
+   },
+   "writing": {
+    "prompt": "What is your dream vacation? Tell about where you want to go, the best time to go to that place, who is the best person for you to travel with and what you want to do more than anything else on the vacation. Explain why this is better than any other vacation.",
+    "cues": [
+     "What is your dream vacation? Tell about where you want to go, the best time to go to that place, who is the best person for you to travel with and what you want to do more than anything else on the vacation. Explain why this is better than any other vacation."
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "title": "Will It Float?",
+   "level": "A2",
+   "plan": [
+    55,
+    68
+   ],
+   "key_words_page": 63,
+   "key_words_pages": [
+    63
+   ],
+   "speakers": [
+    "Anna",
+    "Anna & Penelope",
+    "Boy",
+    "Penelope",
+    "Professor Bot"
+   ],
+   "role": "Anna",
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [
+    [
+     "I heard: \" around the city in a boat,\" \" along this road and \" on the left.\"",
+     "I heard: “around the city in a boat,” “along this road” and “on the left.”"
+    ]
+   ],
+   "reply_skip": [
+    "Penelope, where are his parents?"
+   ],
+   "page_typos": [
+    [
+     "\" around the city in a boat,\" \" along this road and \" on the left.\"",
+     "“around the city in a boat,” “along this road” and “on the left.”"
+    ],
+    [
+     "Presiden t",
+     "President"
+    ],
+    [
+     "Captain ’s",
+     "Captain’s"
+    ],
+    [
+     "I heard \" between us and the president\" “ inside the White House\" and \" in a house.\"",
+     "I heard “between us and the president” “inside the White House” and “in a house.”"
+    ]
+   ],
+   "key_words": [
+    [
+     "aboard",
+     "prep",
+     "on or into (a train, ship, etc"
+    ],
+    [
+     "across",
+     "prep",
+     "on the other side of (something)"
+    ],
+    [
+     "along",
+     "prep",
+     "in a line matching the length or direction of (something)"
+    ],
+    [
+     "around",
+     "prep",
+     "over or in different parts of (a place)"
+    ],
+    [
+     "between",
+     "prep",
+     "in the space that separates (two things or people)"
+    ],
+    [
+     "captain",
+     "n",
+     "a person who is in charge of a ship or an airplane"
+    ],
+    [
+     "carry",
+     "v",
+     "to move (something) while holding and supporting it"
+    ],
+    [
+     "inside",
+     "prep",
+     "an inner part of something (such as a building or machine)"
+    ],
+    [
+     "pool",
+     "n",
+     "(swimming pool) a large structure that is filled with water and that is used for swimming"
+    ],
+    [
+     "relationship",
+     "n",
+     "the way in which two or more people or things are connected"
+    ],
+    [
+     "security gate",
+     "n",
+     "a place where people are checked to make sure they are not carrying weapons or other illegal materials"
+    ],
+    [
+     "through",
+     "prep",
+     "used to describe movement within a place or an area of land, air, etc"
+    ],
+    [
+     "tip",
+     "n",
+     "an extra amount of money that you give to someone (such as a waitress or waiter) who performs a service for you"
+    ],
+    [
+     "",
+     "v",
+     "to give an extra amount of money to someone who performs a service for you"
+    ],
+    [
+     "tour",
+     "n",
+     "an activity in which you go through a place (such as a building or city) in order to see and learn about the different parts of it"
+    ],
+    [
+     "wheel",
+     "n",
+     "one of the round parts underneath a car, wagon, etc"
+    ]
+   ],
+   "key_words_other": [
+    "Key Words"
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Sharing information"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Prepositions of place"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Access Information Sources",
+     "lines": [
+      "When we are learning about something, we often have several choices for finding out the information we need. Sometimes we can read a book or look on the internet. At other times, we can ask a teacher, friend or classmate for information. No matter what the source is, you can then add the information to your own knowledge."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Prepositions of place",
+     "lines": [
+      "What’s a preposition, you ask? It’s a word that shows relationships between things.",
+      "Anna says they are going on a tour through the city and along the river. Through and along are both prepositions.",
+      "I heard: “around the city in a boat,” “along this road” and “on the left.” All of these are prepositions showing place.",
+      "I heard “between us and the president” “inside the White House” and “in a house.”",
+      "Join us next time to find out which preposition we will use: The boat went ON the river or The boat went INTO the river?"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Prepositions of place",
+    "blanks": [
+     "through",
+     "along",
+     "around",
+     "between",
+     "inside",
+     "across",
+     "aboard"
+    ]
+   },
+   "writing": {
+    "prompt": "Imagine you are giving a tour of your hometown or your neighborhood. Tell about three places you want to show a visitor. What “Fun Facts” will you share about the places you show to the visitor? You can connect the paragraphs with prepositions: “In the center of my town there is a clock tower...”, “Across the river, you can see an old fort...”",
+    "cues": [
+     "Imagine you are giving a tour of your hometown or your neighborhood. Tell about three places you want to show a visitor. What “Fun Facts” will you share about the places you show to the visitor?",
+     "In the center of my town there is a clock tower...",
+     "Across the river, you can see an old fort..."
+    ]
+   }
+  },
+  {
+   "n": 7,
+   "title": "Tip Your Tour Guide",
+   "level": "A2",
+   "plan": [
+    69,
+    80
+   ],
+   "key_words_page": 76,
+   "key_words_pages": [
+    76,
+    77
+   ],
+   "speakers": [
+    "Anna",
+    "Boy",
+    "Captain",
+    "Penelope",
+    "Professor Bot"
+   ],
+   "role": "Anna",
+   "conversation_end": "since at through",
+   "plan_differs": [
+    [
+     "Anna and Penelope are taking a tour with DC Ducks.",
+     "Anna and Penelope are taking a tour with D.C. Ducks."
+    ]
+   ],
+   "page_only": [
+    "Anna: Penelope, the Lincoln Memorial is coming up on your left!",
+    "Anna: Oh, please tell us!",
+    "Anna: Well, we all make mistakes.",
+    "Boy: Yeah, but this mistake was carved in stone!",
+    "Anna: You’re right.",
+    "Anna: That is pretty bad.",
+    "Anna: Here’s another dollar!",
+    "Penelope: More fun facts, please!",
+    "Penelope: I love riding over bridges!",
+    "Penelope: The water looks so pretty from here!",
+    "Anna: Penelope, this is amazing!",
+    "Anna: A minute ago, we were riding along the river, and now we’re riding in the river!",
+    "Anna: Awesome.",
+    "Penelope: Hey, we’re passing by the Pentagon on our right!",
+    "Anna: Penelope, you love riding over the water on a bridge.",
+    "Anna: But I love riding under a bridge in a boat!",
+    "Penelope: And now we’re driving out of the water.",
+    "Penelope: I still can’t believe this thing drives and sails!",
+    "Anna: I know.",
+    "Anna: It’s amazing.",
+    "Boy: After we ride along these railroad tracks, you’ll see my favorite part of the tour!",
+    "Boy: The U.S. Treasury where they make money!",
+    "Penelope: Look, the U.S. Capitol is coming up!",
+    "Boy: I have a great Fun Fact about the U.S. Capitol.",
+    "Anna: Oh.",
+    "Penelope: We’re back at Union Station!",
+    "Boy: Do you want to know a creepy Fun Fact about Union Station?",
+    "Penelope: The creepier the better!",
+    "Boy: Many years ago, inside Union Station, there was a funeral home!",
+    "Anna: A funeral home?!",
+    "Anna: You mean, for dead people?!",
+    "Boy: Do you know another kind of funeral home?",
+    "Anna: No!",
+    "Anna: Captain, that was awesome!",
+    "Anna: Him.",
+    "Captain: See ya, ladies!"
+   ],
+   "key_words": [
+    [
+     "carve",
+     "v",
+     "to make (something, such as a sculpture or design) by cutting off pieces of the material it is made of"
+    ],
+    [
+     "creepy",
+     "adj",
+     "strange, scary or causing people to feel nervous and afraid"
+    ],
+    [
+     "funeral home",
+     "n",
+     "a place where dead people are prepared for burial or cremation and where wakes and funerals are held"
+    ],
+    [
+     "security gate",
+     "n",
+     "the area in a place (such as an airport or building) where people are checked to make sure they are not carrying weapons or other illegal materials"
+    ],
+    [
+     "stone",
+     "n",
+     "a hard substance that comes from the ground and is used for building or carving"
+    ],
+    [
+     "tunnel",
+     "n",
+     "a passage that goes under the ground or through a hill"
+    ],
+    [
+     "aboard",
+     "prep",
+     "on or into (a vehicle like a train or ship)"
+    ],
+    [
+     "about",
+     "prep",
+     "used to indicate the object of a thought, feeling, or action"
+    ],
+    [
+     "across",
+     "prep",
+     "from one side to the other side of (something)"
+    ],
+    [
+     "around",
+     "prep",
+     "on all sides of (something or someone)"
+    ],
+    [
+     "at",
+     "prep",
+     "used to indicate the place where someone or something is"
+    ],
+    [
+     "behind",
+     "prep",
+     "in or to a place at the back of or to the rear of (someone or something)"
+    ],
+    [
+     "by",
+     "prep",
+     "close to or next to (something or someone)"
+    ],
+    [
+     "for",
+     "prep",
+     "used to indicate the thing that something is meant to be used with"
+    ],
+    [
+     "from",
+     "prep",
+     "used to indicate the starting point of a physical movement or action"
+    ],
+    [
+     "in (inside)",
+     "prep",
+     "used to indicate location or position within something"
+    ],
+    [
+     "out (outside)",
+     "prep",
+     "used to indicate that a person or animal is moving from the inside of a building, room, etc"
+    ],
+    [
+     "like",
+     "prep",
+     "similar to (something or someone)"
+    ],
+    [
+     "near",
+     "prep",
+     "close to (something or someone)"
+    ],
+    [
+     "of",
+     "prep",
+     "belonging to, relating to, or connected with (someone or something)"
+    ],
+    [
+     "on",
+     "prep",
+     "touching and being supported by the top surface of (something)"
+    ],
+    [
+     "over",
+     "prep",
+     "from, to, or at a place that is higher than (someone or something)"
+    ],
+    [
+     "through",
+     "prep",
+     "into one side and out the other side of (something)"
+    ],
+    [
+     "to",
+     "prep",
+     "used to indicate the place, person, or thing that someone or something moves toward"
+    ],
+    [
+     "until",
+     "prep",
+     "up to (a particular time) — used to indicate the time when a particular situation, activity, or period ends"
+    ],
+    [
+     "with",
+     "prep",
+     "used to say that people or things are together in one place"
+    ]
+   ],
+   "key_words_other": [
+    "Key Words",
+    "Prepositions"
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Describing a place",
+      "Asking for & giving recommendations"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Prepositions"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Use Background Knowledge",
+     "lines": [
+      "That means you can make connections to things you already know to help you learn new things. For example, you can use what you know about ducks to guess the meaning of the word duck boat. You know that ducks go into the water and they also walk around out of the water. So you can imagine that a duckboat is one that can drive both in and out of the water."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Prepositions of place",
+     "lines": [
+      "Listen for in, on, at, under and over - some important prepositions of place.",
+      "Did you hear these prepositions? On your left, on our right, in the river, over bridges, over our heads, over my head, on a bridge. As you watch more, look for ‘inside’ and ‘outside.’"
+     ]
+    },
+    {
+     "heading": "Saying where things are",
+     "lines": [
+      "The radio reporters are working at a big desk.",
+      "Put the cat between the desk and the chair.",
+      "Put the ball behind the desk on the left."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Prepositions",
+    "blanks": [
+     "over",
+     "under",
+     "along",
+     "inside",
+     "outside",
+     "by"
+    ]
+   },
+   "writing": {
+    "prompt": "Imagine you visited Washington, D.C. How did you travel to the city? What did you see there? Who traveled with you? How many days did you stay? Write an exciting story about your trip to Washington, D.C. You can imagine anything you want!",
+    "cues": [
+     "Imagine you visited Washington, D.C. How did you travel to the city? What did you see there? Who traveled with you? How many days did you stay? Write an exciting story about your trip to Washington, D.C. You can imagine anything you want!"
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "title": "The Best Barbecue",
+   "level": "A2",
+   "plan": [
+    81,
+    91
+   ],
+   "key_words_page": 88,
+   "key_words_pages": [
+    88
+   ],
+   "speakers": [
+    "Anna",
+    "Chef 1",
+    "Chef 2",
+    "Kelly",
+    "Person 1",
+    "Person 2",
+    "Person 3",
+    "Person 4",
+    "Person 5",
+    "Prof Bot",
+    "Prof. Bot"
+   ],
+   "role": "Anna",
+   "conversation_start": "Lesson 8 Conversation",
+   "speaker_typos": [
+    [
+     "Prof Bot",
+     "Professor Bot"
+    ],
+    [
+     "Prof. Bot",
+     "Professor Bot"
+    ]
+   ],
+   "reply_skip": [
+    "Sauces are made by the barbecue chefs themselves. Most sauces are made with a tomato sauce, vinegar, and spices.",
+    "This is Anna Matteo reporting."
+   ],
+   "key_words": [
+    [
+     "barbecue",
+     "n",
+     "a flat metal frame that is used to cook food over hot coals or an open fire"
+    ],
+    [
+     "barbecue",
+     "v",
+     "to cook (food) on a barbecue or to broil or roast (meat, fish, and so on ) over hot coals or an open fire"
+    ],
+    [
+     "battle",
+     "n",
+     "a fight between people or groups in which each side tries to win a contest (such as a game or an election)"
+    ],
+    [
+     "brown sugar",
+     "n",
+     "a type of sugar that is brown because it contains a dark syrup (called molasses)"
+    ],
+    [
+     "chef",
+     "n",
+     "a professional cook who usually is in charge of a kitchen in a restaurant"
+    ],
+    [
+     "grill",
+     "n",
+     "a metal frame that is used to cook food over hot coals or an open fire"
+    ],
+    [
+     "",
+     "v",
+     "to cook (food) on a metal frame over fire"
+    ],
+    [
+     "loyal",
+     "adj",
+     "having or showing complete and constant support for someone or something"
+    ],
+    [
+     "molasses",
+     "n",
+     "a thick, brown, sweet liquid that is made from raw sugar"
+    ],
+    [
+     "sauce",
+     "n",
+     "a thick liquid that is eaten with or on food to add flavor to it"
+    ],
+    [
+     "spice",
+     "n",
+     "a substance (such as pepper or nutmeg) that is used in cooking to add flavor to food and that comes from a dried plant and is usually a powder or seed"
+    ],
+    [
+     "spicy",
+     "adj",
+     "(of food) flavored with or containing strong spices and especially ones that cause a burning feeling in your mouth"
+    ],
+    [
+     "sweet",
+     "adj",
+     "containing a lot of sugar"
+    ],
+    [
+     "tasty",
+     "adj",
+     "having a good flavor"
+    ],
+    [
+     "tomato",
+     "n",
+     "a round, soft, red fruit that is eaten raw or cooked and that is often used in salads, sandwiches and sauces"
+    ],
+    [
+     "vinegar",
+     "n",
+     "a sour liquid that is used to flavor or preserve foods or to clean things"
+    ]
+   ],
+   "key_words_other": [
+    "Key Words"
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Asking for and giving reasons",
+      "U.S. culture & cuisine"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Passive voice"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Ask Questions",
+     "lines": [
+      "One of the best ways to learn is to ask many questions.",
+      "In this lesson, Anna asks the barbecue chefs questions like, ‘Where does the best barbecue come from?’ and ‘What is the secret ingredient in your sauce?’ She gets many opinions on the best barbecue, but she never learns about the secret ingredients in the sauces."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Passive sentences",
+     "lines": [
+      "In passive sentences the subject receives the action!",
+      "For example, “Anna was sent to cover a food festival.”",
+      "Passive sentences have a form of the BE verb + the past participle of the main verb.",
+      "Today, a Barbecue Battle is being held on the National Mall in Washington, D.C."
+     ]
+    },
+    {
+     "heading": "From active to passive",
+     "lines": [
+      "Professor Bot loves Barbecue!",
+      "Barbecue is loved by Prof. Bot.",
+      "Sauces are made by the barbecue chefs themselves.",
+      "The barbecue chefs make the sauces themselves.",
+      "In passive sentences, the person or thing receiving the action of the verb is the subject of the sentence."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Passive voice",
+    "blanks": [
+     "sent",
+     "held",
+     "known",
+     "cooked",
+     "taken",
+     "kept",
+     "made",
+     "called"
+    ]
+   },
+   "writing": {
+    "prompt": "What food is your town or city known for? How is it made?",
+    "cues": [
+     "What food is your town or city known for? How is it made?",
+     "First, the butter is melted.",
+     "Then the eggs are fried in a hot pan..."
+    ]
+   },
+   "conversation_end": "Listening Quiz",
+   "plan_differs": []
+  },
+  {
+   "n": 9,
+   "title": "Pets Are Family, Too!",
+   "level": "A2",
+   "plan": [
+    92,
+    103
+   ],
+   "key_words_page": 99,
+   "key_words_pages": [
+    99
+   ],
+   "speakers": [
+    "Anna",
+    "Ashley",
+    "Prof. Bot"
+   ],
+   "role": "Anna",
+   "speaker_typos": [
+    [
+     "Prof. Bot",
+     "Professor Bot"
+    ]
+   ],
+   "page_typos": [
+    [
+     "\"Ashley said, you don’t have a pet, do you?",
+     "Ashley said, “You don’t have a pet, do you?”"
+    ]
+   ],
+   "key_words": [
+    [
+     "contest",
+     "n",
+     "an event in which people try to win by doing something better than others"
+    ],
+    [
+     "fair",
+     "n",
+     "a large public event at which there are various kinds of competitions, games, rides, and entertainment"
+    ],
+    [
+     "leash",
+     "n",
+     "a long, thin piece of rope or chain that is used for holding a dog or other animal"
+    ],
+    [
+     "matching",
+     "adj",
+     "having the same pattern, color, or design"
+    ],
+    [
+     "owner",
+     "n",
+     "a person or group that owns something or a pet's human companion"
+    ],
+    [
+     "parade",
+     "n",
+     "a public celebration of a special day or event that usually includes many people and groups moving down a street by marching or riding in cars or on special vehicles"
+    ],
+    [
+     "princess",
+     "n",
+     "a female member of a royal family"
+    ],
+    [
+     "responsibility",
+     "n",
+     "a duty or task that you are required or expected to do"
+    ],
+    [
+     "seed",
+     "n",
+     "a small object produced by a plant from which a new plant can grow"
+    ],
+    [
+     "spit",
+     "v",
+     "to force (something, such as food or liquid) from your mouth"
+    ],
+    [
+     "watermelon",
+     "n",
+     "a large, round fruit that has hard, green skin, sweet, red, juicy flesh, and black seeds"
+    ]
+   ],
+   "key_words_other": [
+    "Key Words"
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Tag questions",
+      "Pets",
+      "State fairs"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Use past modals: could have, may have, must have"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Cooperate",
+     "lines": [
+      "When we are learning anything, we can cooperate, or work together, with others who help us learn.",
+      "Anna wants to get a pet dog. Ashley wants Anna to learn about the responsibility of being a pet owner. She says, ‘You may want to spend time with a dog first.’ Then, Ashley cooperates with Anna by letting her take care of Dublin for a short time."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Tag questions",
+     "lines": [
+      "A pet is an animal that lives with you. People love their pets.",
+      "Ashley said, “You don’t have a pet, do you?” She used a tag question, a small question at the end of a sentence.",
+      "In spoken English, we use tag questions to check that the information we have is correct or to get a response from the listener.",
+      "in English, a question tag uses the helping verb do, have or be and a pronoun. The pronoun matches the subject of the statement.",
+      "Anna’s rock is cute, isn’t it?",
+      "You haven’t met my dog, have you?"
+     ]
+    },
+    {
+     "heading": "Past modals: could have, may have, must have",
+     "lines": [
+      "You should have seen all the people who wanted to spit a watermelon seed!",
+      "Anna, only you could have won a pet contest with a pet rock."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Tag questions and past modals",
+    "blanks": [
+     "must",
+     "should",
+     "could",
+     "would",
+     "aren’t",
+     "isn’t"
+    ],
+    "skip": [
+     "I would!"
+    ]
+   },
+   "writing": {
+    "prompt": "What pet do you have? Why is it a good pet for you? If you do not have a pet, what would you like to have? Why do you think this would be a good pet for you?",
+    "cues": [
+     "What pet do you have? Why is it a good pet for you? If you do not have a pet, what would you like to have? Why do you think this would be a good pet for you?"
+    ]
+   },
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [],
+   "page_only": [
+    "Prof. Bot: \"Ashley said, you don’t have a pet, do you?",
+    "Prof. Bot: Go to the VOA Learning English website to learn more."
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Visit to Peru",
+   "level": "A2",
+   "plan": [
+    104,
+    114
+   ],
+   "key_words_page": 111,
+   "key_words_pages": [
+    111
+   ],
+   "speakers": [
+    "Anna",
+    "Bruna",
+    "Prof. Bot"
+   ],
+   "role": "Anna",
+   "speaker_typos": [
+    [
+     "Prof. Bot",
+     "Professor Bot"
+    ]
+   ],
+   "key_words": [
+    [
+     "blow",
+     "v",
+     "to be moved or affected in a specified way by the wind"
+    ],
+    [
+     "courtship",
+     "n",
+     "the activities that occur when people are developing a romantic relationship that could lead to marriage or the period of time when such activities occur"
+    ],
+    [
+     "deadline",
+     "n",
+     "a date or time when something must be finished"
+    ],
+    [
+     "hope",
+     "v",
+     "to want something to happen or be true and think that it could happen or be true"
+    ],
+    [
+     "in person",
+     "expression",
+     "expression used to say that a person is actually present at a place"
+    ],
+    [
+     "join",
+     "v",
+     "to put or bring (two or more things) together"
+    ],
+    [
+     "marriage",
+     "n",
+     "a ceremony in which two people are married to each other"
+    ],
+    [
+     "match",
+     "v",
+     "to have the same appearance or color"
+    ],
+    [
+     "motorcycle",
+     "n",
+     "a vehicle with two wheels that is powered by a motor and that can carry one or two people"
+    ],
+    [
+     "Peru",
+     "n",
+     "a country in South America"
+    ],
+    [
+     "romantic",
+     "adj",
+     "of, relating to, or involving love between two people"
+    ],
+    [
+     "sunset",
+     "n",
+     "the time when the sun goes below the horizon in the evening"
+    ],
+    [
+     "wish",
+     "v",
+     "to want (something) to be true or to happen"
+    ]
+   ],
+   "key_words_other": [
+    "Key Words"
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Describing traditions & life events",
+      "Expressing hopes & wishes",
+      "Musical traditions"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Use wish & hope clauses"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Use Sounds",
+     "lines": [
+      "That means you listen carefully and notice new sounds. For example, when you are learning English, there may be some new sounds that you do not have in your native language.",
+      "In this lesson, Anna hears the name of a dance from Peru. Bruna says, “There’s this very special Peruvian dance called Marinera Norteña.” At first, Anna has trouble saying the name."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Hope and wish",
+     "lines": [
+      "Bruna asked Anna to go to lunch, but she answered, I wish I could, but I can’t.",
+      "Anna says, “One day I hope to meet the right guy.” That’s an example of using “hope” with an infinitive to talk about doing something in the future.",
+      "I wish I could do art like that.",
+      "You can use ‘wish’ to talk about something that is not true now."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Hope and wish",
+    "blanks": [
+     "wish",
+     "hope",
+     "hoping"
+    ],
+    "skip": [
+     "I wish!"
+    ]
+   },
+   "writing": {
+    "prompt": "What country do you want to learn about? Why are you interested in that country? Use books or search for information on traditions there. Write about one cultural tradition in that country.",
+    "cues": [
+     "What country do you want to learn about? Why are you interested in that country? Use books or search for information on traditions there. Write about one cultural tradition in that country."
+    ]
+   },
+   "conversation_end": "Listening Quiz",
+   "plan_differs": []
+  },
+  {
+   "n": 11,
+   "title": "The Big Snow",
+   "level": "A2",
+   "plan": [
+    1,
+    14
+   ],
+   "key_words_page": 8,
+   "key_words_pages": [
+    8
+   ],
+   "speakers": [
+    "Anna",
+    "Kelly",
+    "Pete",
+    "Prof. Bot"
+   ],
+   "role": "Anna",
+   "speaker_typos": [
+    [
+     "Prof. Bot",
+     "Professor Bot"
+    ]
+   ],
+   "page_typos": [
+    [
+     "Do mean the one",
+     "Do you mean the one"
+    ]
+   ],
+   "transcript_fixes": [
+    [
+     "she says, Kelly: Have",
+     "she says, Have"
+    ],
+    [
+     "she says, Anna: I had",
+     "she says, I had"
+    ]
+   ],
+   "reply_skip": [
+    "We had reported together for 48 hours straight!"
+   ],
+   "key_words": [
+    [
+     "affect",
+     "v",
+     "to act on (someone or something) and cause a change"
+    ],
+    [
+     "amount",
+     "n",
+     "a quantity of something"
+    ],
+    [
+     "blizzard",
+     "n",
+     "a severe snowstorm that goes on for a long time"
+    ],
+    [
+     "century",
+     "n",
+     "a period of 100 years"
+    ],
+    [
+     "event",
+     "n",
+     "something (especially something important or notable) that happens"
+    ],
+    [
+     "forecast",
+     "v",
+     "to predict (something, such as weather) after looking at the information that is available"
+    ],
+    [
+     "record",
+     "n",
+     "a performance or achievement that is the best of its kind or at an extreme when measuring data"
+    ],
+    [
+     "software",
+     "n",
+     "the programs that run on a computer and perform certain functions"
+    ],
+    [
+     "straight",
+     "adv",
+     "without interruption"
+    ],
+    [
+     "survival",
+     "n",
+     "the state or fact of continuing to live or exist especially in spite of difficult conditions"
+    ],
+    [
+     "volunteer",
+     "v",
+     "to say that someone will do something without asking if he or she wants to do it"
+    ],
+    [
+     "sunset",
+     "n",
+     "the time when the sun goes below the horizon in the evening"
+    ],
+    [
+     "wish",
+     "v",
+     "to want (something) to be true or to happen"
+    ]
+   ],
+   "key_words_other": [
+    "Key Words"
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Describe actions that have occurred",
+      "Describe actions that haven’t occurred yet",
+      "Discuss duration of activity"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Present perfect simple/continuous",
+      "Past perfect simple/continuous"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Find and Apply Patterns",
+     "lines": [
+      "In this lesson, Pete sees a pattern in Anna’s celebration of the weather records. Each time a weather record breaks, she honks her horn to celebrate."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Perfect tenses",
+     "lines": [
+      "Today we are reviewing the present perfect and past perfect verb tenses. These show that an action is completed.",
+      "Have you ever reported on a big weather event?",
+      "I had been waiting for that blizzard for years.",
+      "Listen for “have” or “had” and the past participle to find more sentences with the perfect tense.",
+      "I have wanted to report on a big weather event my whole life. (present perfect)",
+      "I had just bought the latest weather forecasting software. (past perfect)",
+      "By Saturday night, stores and restaurants had closed. (past perfect)",
+      "I thought I had brought enough food. (past perfect)"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Perfect tenses",
+    "blanks": [
+     "been",
+     "had",
+     "has"
+    ]
+   },
+   "writing": {
+    "prompt": "Have you been in a big storm or an unusual weather pattern? Where were you when it happened? What did you do?",
+    "cues": [
+     "Have you been in a big storm or an unusual weather pattern? Where were you when it happened? What did you do?"
+    ]
+   },
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [],
+   "page_only": [
+    "Kelly: Do mean the one last weekend?",
+    "Prof. Bot: Kelly uses the present perfect when she says, Have you ever reported on a big weather event?",
+    "Prof. Bot: Anna uses the past perfect when she says, I had been waiting for that blizzard for years."
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Run! Bees!",
+   "level": "A2",
+   "plan": [
+    15,
+    25
+   ],
+   "key_words_page": 22,
+   "key_words_pages": [
+    22
+   ],
+   "speakers": [
+    "Anna",
+    "Caroline",
+    "Kaveh",
+    "Prof. Bot"
+   ],
+   "role": "Anna",
+   "speaker_typos": [
+    [
+     "Prof. Bot",
+     "Professor Bot"
+    ]
+   ],
+   "conversation_start": "(blue text shows conditional sentences)",
+   "transcript_fixes": [
+    [
+     "kept. ​",
+     "kept. "
+    ]
+   ],
+   "reply_skip": [
+    "Ahhh!"
+   ],
+   "key_words": [
+    [
+     "attack",
+     "v",
+     "to try to hurt, injure, or destroy (something or someone)"
+    ],
+    [
+     "backyard",
+     "n",
+     "an area of grass behind someone's house"
+    ],
+    [
+     "bare",
+     "adj",
+     "not covered by clothing, shoes or a hat"
+    ],
+    [
+     "bee",
+     "n",
+     "a black and yellow flying insect that can sting and that is often kept in hives for the honey that it produces"
+    ],
+    [
+     "beekeeper",
+     "n",
+     "a person who raises bees"
+    ],
+    [
+     "calm",
+     "adj",
+     "not angry, upset, or excited"
+    ],
+    [
+     "fault",
+     "n",
+     "responsibility for a problem, mistake, or bad situation"
+    ],
+    [
+     "hive",
+     "n",
+     "a nest for bees"
+    ],
+    [
+     "honey",
+     "n",
+     "a thick, sweet substance made by bees"
+    ],
+    [
+     "ignore",
+     "v",
+     "to refuse to show that you hear or see (something or someone)"
+    ],
+    [
+     "local",
+     "adj",
+     "relating to or occurring in a particular area, city, or town"
+    ],
+    [
+     "probably",
+     "adv",
+     "very likely or almost certainly"
+    ],
+    [
+     "run out of (something)",
+     "phrasal verb",
+     "to use up the available supply of (something)"
+    ],
+    [
+     "sting",
+     "v",
+     "of an insect, plant, or animal"
+    ],
+    [
+     "swat",
+     "v",
+     "to hit (someone or something) with a quick motion"
+    ]
+   ],
+   "key_words_other": [
+    "Key Words"
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Asking for information",
+      "Indicating uncertainty",
+      "Asking for and giving reasons",
+      "Making deductions"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Learn how to use conditionals"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Sequence",
+     "lines": [
+      "That means to look for the order of events in what you are learning.",
+      "In this lesson, Anna thinks about the sequence of her experience with a beehive as a child. First, she hit the hive with a stick. Next, the bees came out and stung her."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Conditionals",
+     "lines": [
+      "Type 1 conditionals have a real event, and a result that probably will happen. Chances are good.",
+      "If +present tense verb ... will + future tense verb.",
+      "Kaveh uses this when he says: “If you ignore it, it will fly away.”",
+      "Type 2 conditionals have a possible event and a result that may or may not happen. We don’t know.",
+      "If + past tense verb ...would + infinitive verb.",
+      "Kaveh uses this pattern when he says: “If all the bees died, there would be no food.”"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Conditionals",
+    "blanks": [
+     "if",
+     "will",
+     "would"
+    ]
+   },
+   "writing": {
+    "prompt": "What were you afraid of as a young child? Some children are afraid of animals, insects or high places. Share a story of what you feared as a child. How about now? Have you stopped being afraid of it?",
+    "cues": [
+     "What were you afraid of as a young child? Some children are afraid of animals, insects or high places. Share a story of what you feared as a child. How about now? Have you stopped being afraid of it?"
+    ]
+   },
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [],
+   "page_only": [
+    "Prof. Bot: Kaveh uses this when he says: \"If you ignore it, it will fly away.\" Type 2 conditionals have a possible event and a result that may or may not happen.",
+    "Prof. Bot: Here is the pattern: If + past tense verb ...would + infinitive verb.",
+    "Prof. Bot: Kaveh uses this pattern when he says, \"If all the bees died, there would be no food.\" Look for the \"if\" in a sentence to find more conditionals in today's lesson.",
+    "Caroline: About thirty thousand in each."
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Save the Bees!",
+   "level": "A2",
+   "plan": [
+    26,
+    37
+   ],
+   "key_words_page": 33,
+   "key_words_pages": [
+    33
+   ],
+   "speakers": [
+    "Anna",
+    "Bees",
+    "Caroline",
+    "Prof Bot",
+    "Prof. Bot"
+   ],
+   "role": "Anna",
+   "conversation_start": "(blue font shows conditional sentences)",
+   "transcript_fixes": [
+    [
+     "​from",
+     "from"
+    ]
+   ],
+   "speaker_typos": [
+    [
+     "Prof Bot",
+     "Professor Bot"
+    ],
+    [
+     "Prof. Bot",
+     "Professor Bot"
+    ]
+   ],
+   "page_typos": [
+    [
+     "W hich",
+     "Which"
+    ]
+   ],
+   "key_words": [
+    [
+     "affect",
+     "v",
+     "to act on (someone or something) and cause a change"
+    ],
+    [
+     "difference",
+     "n",
+     "the quality that makes one person or thing unlike another"
+    ],
+    [
+     "flavor",
+     "n",
+     "the quality of something that you can taste"
+    ],
+    [
+     "flower",
+     "n",
+     "the part of a plant that is often brightly colored, that usually lasts a short time, and from which the seed or fruit develops"
+    ],
+    [
+     "frame",
+     "n",
+     "an open structure that holds something"
+    ],
+    [
+     "lift",
+     "v",
+     "to move (something or someone) to a higher position (raise)"
+    ],
+    [
+     "local",
+     "adj",
+     "relating to or occurring in a particular area, city, or town"
+    ],
+    [
+     "native",
+     "adj",
+     "produced, living, or existing naturally in a particular region"
+    ],
+    [
+     "nectar",
+     "n",
+     "a sweet liquid produced by plants and used by bees in making honey"
+    ],
+    [
+     "pollen",
+     "n",
+     "the very fine usually yellow dust that is produced by a plant and that is carried to other plants of the same kind usually by wind or insects so that the plants can produce seeds"
+    ],
+    [
+     "protective",
+     "adj",
+     "used to protect someone or something : giving or meant to give protection"
+    ],
+    [
+     "smoker",
+     "n",
+     "a piece of equipment used for making smoke"
+    ],
+    [
+     "veil",
+     "n",
+     "something that covers or hides something else"
+    ]
+   ],
+   "key_words_other": [
+    "Key Words"
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Hope clauses",
+      "Consequences of actions",
+      "Discussing future events"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Learn how to use the present unreal conditional"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Make Predictions",
+     "lines": [
+      "That means to make a guess about what will happen.",
+      "Predicting helps you get ready to learn new things, based on things you already understand.",
+      "In this lesson, Caroline says, “I have a feeling that your fear of bees will be gone soon.” She is predicting that Anna will stop being afraid of bees."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Conditionals",
+     "lines": [
+      "Remember, Type 1 conditionals use the present tense and “will,” and Type 2 use the past tense and “would.”",
+      "Hey, if I worked with bees, I would not need protective clothing! Guess what? That was a Type 2 conditional.",
+      "If they don’t eat, they won’t live.",
+      "If you practice, you will become better at them. That’s Type 1!",
+      "we use the Type 2 conditional to talk about something that is not probable.",
+      "If (past tense verb) ... would (simple form of verb)"
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Conditionals",
+    "blanks": [
+     "if",
+     "would",
+     "will",
+     "won’t"
+    ]
+   },
+   "writing": {
+    "prompt": "Imagine you were walking and found a magic lamp. When you touch it, a voice says, “I can give you three wishes.” What would you wish for? Explain why.",
+    "cues": [
+     "Imagine you were walking and found a magic lamp. When you touch it, a voice says, “I can give you three wishes.” What would you wish for? Explain why."
+    ]
+   },
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [],
+   "page_only": [
+    "Anna: Thanks for the book, Caroline, and the bee puppet and for teaching me about bees."
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Made for Each Other",
+   "level": "A2",
+   "plan": [
+    38,
+    49
+   ],
+   "key_words_page": 45,
+   "key_words_pages": [
+    45
+   ],
+   "speakers": [
+    "Anna",
+    "Ashley",
+    "Man",
+    "Pete",
+    "Professor Bot"
+   ],
+   "role": "Anna",
+   "reply_skip": [
+    "Anna, Anna, you lied! You lied! Now, they think you have a boyfriend - with a squirrel collection. Here, squirrel. Well, you need to tell them the truth. You don’t have a boyfriend.",
+    "Ashley, Pete, I need to talk to you. This morning, I lied."
+   ],
+   "key_words": [
+    [
+     "boyfriend",
+     "n",
+     "a man that someone is having a romantic or sexual relationship with"
+    ],
+    [
+     "collection",
+     "n",
+     "a group of interesting or beautiful objects brought together in order to show or study them or as a hobby"
+    ],
+    [
+     "couple",
+     "n",
+     "two people who are married or who have a romantic or sexual relationship"
+    ],
+    [
+     "girlfriend",
+     "n",
+     "a woman that someone is having a romantic or sexual relationship with"
+    ],
+    [
+     "in common",
+     "expression",
+     "people who have something in common share interests, beliefs, attitudes, or opinions"
+    ],
+    [
+     "kite",
+     "n",
+     "a toy that is made of a light frame covered with cloth, paper, or plastic and that is flown in the air at the end of a long string"
+    ],
+    [
+     "lie",
+     "v",
+     "to say or write something that is not true in order to deceive someone"
+    ],
+    [
+     "make (something) up",
+     "phrasal verb",
+     "created from the imagination or not true or real"
+    ],
+    [
+     "Mr. Right",
+     "expression",
+     "the ideal future husband"
+    ],
+    [
+     "partner",
+     "n",
+     "someone's husband or wife or the person someone has sexual relations with"
+    ],
+    [
+     "squirrel",
+     "n",
+     "a small animal with a long tail and soft fur that lives in trees"
+    ],
+    [
+     "see (someone) off",
+     "phrasal verb",
+     "to go to an airport, train station with (someone who is leaving) in order to say goodbye"
+    ],
+    [
+     "truth",
+     "n",
+     "the real facts about something"
+    ],
+    [
+     "whistle",
+     "v",
+     "to make a high sound by blowing air through your lips or teeth"
+    ]
+   ],
+   "key_words_other": [
+    "Key Words"
+   ],
+   "goals": [
+    {
+     "heading": "Topics",
+     "lines": [
+      "Discussing feelings",
+      "Relationships"
+     ]
+    },
+    {
+     "heading": "Goals",
+     "lines": [
+      "Connectors: and ... either; and so...",
+      "Pronunciations of “either”"
+     ]
+    },
+    {
+     "heading": "Learning strategy: Self-evaluate",
+     "lines": [
+      "That means to think about how well you are learning and about how your strategies for learning are working.",
+      "In this lesson, Anna self-evaluates when she thinks about lying to her friends Ashley and Pete. She knows it was wrong to lie. After she self-evaluates, she goes back to tell Ashley and Pete the truth."
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "heading": "Connectors",
+     "lines": [
+      "Pete says, “She can’t whistle and I can’t either.”",
+      "And Ashley says: “I don’t like ball sports and he doesn’t either!”",
+      "Notice how the words are in a different order in the part after “so.” “I am” becomes “am I” and “he can” becomes “can he.”",
+      "“He’s good at flying kites and so am I. I can play the ukulele and so can he.”",
+      "I cannot fly and you cannot either."
+     ]
+    }
+   ],
+   "grammar": {
+    "title": "Connectors: and … either, and so …",
+    "blanks": [
+     "either",
+     "so"
+    ],
+    "skip": [
+     "We have so much in common -- even small things."
+    ]
+   },
+   "writing": {
+    "prompt": "Tell how you and a friend or a family member have something in common and something that is different between you. Use the sentence structures “and so do I” and “and I don’t either.”",
+    "cues": [
+     "Tell how you and a friend or a family member have something in common and something that is different between you. Use the sentence structures “and so do I” and “and I don’t either.”"
+    ]
+   },
+   "conversation_end": "Listening Quiz",
+   "plan_differs": [],
+   "page_only": [
+    "Anna: His name is uh… Bus … ter."
+   ]
+  }
+ ]
+}

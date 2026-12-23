@@ -7,7 +7,7 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 
 import {starterWords, type Cards} from './cards';
 import {hasLessonPath, unitStatus, type Progress} from './course';
-import {planLine, planState} from './lessonPlan';
+import {chapterHasWords, planLine, planState} from './lessonPlan';
 import {units, type Db, type Unit} from './pack';
 import {Avatar, ReplyPicker, s as ui} from './ui/parts';
 import {C, R} from './ui/theme';
@@ -84,12 +84,12 @@ export function ClassView({db, id, name, unit, progress, cards, due, language, p
           </View>
 
           <View style={[ui.group, st.gap]}>
-            {unit && db ? (
+            {unit && db && chapterHasWords(db, unit.id) ? ( // no word list: no gaps to fill
               <Row testID="class-practice" label={practising ? 'Practice (on now)' : 'Practice with Beto'}
                 note="Fill the gaps" onPress={onPractice} />
             ) : null}
             {db ? (
-              <Row testID="class-words" label="Words" note={due ? `${due} to review` : 'Flashcards'} onPress={onWords} line={!!unit} />
+              <Row testID="class-words" label="Words" note={due ? `${due} to review` : 'Flashcards'} onPress={onWords} line={!!unit && chapterHasWords(db, unit.id)} />
             ) : null}
             {db ? <Row testID="class-chapters" label="Chapters" note={`${all.length}`} onPress={onChapters} line /> : null}
             {unit && path ? <Row testID="class-steps" label="Lesson steps" note="Exercises" onPress={onSteps} line /> : null}

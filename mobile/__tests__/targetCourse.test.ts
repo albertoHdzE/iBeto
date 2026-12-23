@@ -314,14 +314,14 @@ test('modelAbsentSays on the French pack names French words and no grammar notes
   expect(modelAbsentSays(de, null, 'English')).toContain(courseStrings('English').absentCourse);
 });
 
-// The generated prompt module with or without a synced FRENCH_PRACTICE_PROMPT (never edited: mocked per test).
+// The generated prompt module with or without a synced PRACTICE_PROMPT (never edited: mocked per test).
 function tutorWith(prompt: string | null): typeof import('../src/tutor') {
   let mod: typeof import('../src/tutor') | undefined;
   jest.isolateModules(() => {
     jest.doMock('../src/generated/systemPrompt', () => {
       const copy: Record<string, unknown> = {...jest.requireActual('../src/generated/systemPrompt')};
-      delete copy.FRENCH_PRACTICE_PROMPT;
-      return prompt === null ? copy : {...copy, FRENCH_PRACTICE_PROMPT: prompt};
+      delete copy.PRACTICE_PROMPT;
+      return prompt === null ? copy : {...copy, PRACTICE_PROMPT: prompt};
     });
     mod = require('../src/tutor');
   });
@@ -364,7 +364,7 @@ test('French prompt synced: the scoped French setup with chapter cues; nothing G
   expect(r.route).toBe('fr:model');
   expect(r.facts).toBe('');
   const system = sent[0][0].content;
-  expect(system).toBe(`Practise French conversation with the learner. Explain in Spanish.\n\n${tutor.frenchCues(fr, u)}`);
+  expect(system).toBe(`Practise French conversation with the learner. Explain in Spanish.\n\n${tutor.practiceCues(fr, 'fr', u)}`);
   expect(system).toContain("l'ami = the friend");
   expect(system).toContain('Salutations (level A1)');
   for (const german of [real.SYSTEM_PROMPT, real.REPLY_LANGUAGE_PROMPT, real.LESSON_PROMPT, real.TOPIC_PROMPT]) {
