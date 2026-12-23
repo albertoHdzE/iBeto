@@ -16,9 +16,10 @@ from ibeto.pdf.chat import (
     chunk_page,
     gather,
     messages,
+    reference_list,
     spread,
 )
-from ibeto.pdf.session import HISTORY, PdfSession, in_turn, language_of, rewrite
+from ibeto.pdf.session import HISTORY, LISTED_AS, PdfSession, find, in_turn, language_of, rewrite
 
 
 def test_chunks_keep_their_page_and_lose_no_sentence():
@@ -45,6 +46,30 @@ def test_text_without_sentence_ends_is_cut_and_nothing_is_lost(text):
     chunks = chunk_page(2, text, 450, 0)
     assert len(chunks) > 1 and max(len(c.text) for c in chunks) <= LONGEST
     assert (" " if " " in text else "").join(c.text for c in chunks) == text
+
+
+LIST = [Chunk(1, "Ann Lee wrote this. See the References for more."), *(Chunk(2, f"Finding number {i}.") for i in range(9)),
+        Chunk(3, "We thank everybody. References Abel, A. (2001). Cats. Bell, B."), Chunk(3, "(2002). Dogs. Cole, C. (2003). Birds. Dahl, D."), Chunk(4, "(2004). Fish.")]
+
+
+def test_reference_list_is_found_by_its_last_heading_and_the_years_after_it():
+    assert reference_list(LIST) == [10, 11, 12] and reference_list(LIST[:10]) == []
+    assert reference_list([*LIST[:10], Chunk(3, "References are welcome. Write to us in 2020.")]) == []
+
+
+def test_asked_for_references_some_of_the_list_come_on_top_and_nothing_else_changes(monkeypatch):
+    monkeypatch.setattr("ibeto.pdf.session.rerank", lambda url, q, chunks, order: sorted(order))
+    ix = Index(LIST, lambda texts, q: np.ones((len(texts), 2)))
+    plain, _ = find(ix, "", "What did they find?", budget=60)
+    asked, _ = find(ix, "", "Any other references?", budget=60)
+    assert asked[:len(plain)] == plain and not any(h.text.startswith(LISTED_AS) for h in plain)
+    assert [h.page for h in asked[len(plain):]] == [3] and asked[-1].text.startswith(LISTED_AS) and "Bell, B. (2002). Dogs." in asked[-1].text
+    s = PdfSession(FakeBackend(), lambda *t: find(ix, "", *t, budget=60)[0])
+    list(s.stream("Any other references?"))
+    assert "asking for other works" in s.messages[0]["content"] and s.pages[-1] == 3
+    s.messages = s.messages[:1]
+    list(s.stream("What did they find?"))
+    assert "asking for other works" not in s.messages[0]["content"]
 
 
 def test_model_servers_are_started_with_a_key_that_is_not_an_argument(tmp_path, monkeypatch):

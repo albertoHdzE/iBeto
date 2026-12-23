@@ -7,15 +7,18 @@ from ibeto.audio.tts import detect_lang, latin_language
 from ibeto.config import Config
 from ibeto.core.session import ConversationSession
 from ibeto.llm.lmstudio import LMStudioBackend
-from ibeto.pdf.chat import Hit, Index, gather, messages, read_pdf
+from ibeto.pdf.chat import Hit, Index, gather, messages, read_pdf, reference_list
 from ibeto.pdf.models import KEY, embedder, embedding_server, rerank, rerank_server, server
-from ibeto.pdf.talk import is_courtesy
+from ibeto.pdf.talk import asks_for_references, is_courtesy
 from ibeto.prompts import load_prompt
 
 # The setting measured on the development questions (docs/research/pdf_chat_handoff_2026-12-22.md).
 SIZE, OVERLAP = 450, 0  # characters in a chunk
 POOL, OPENING = 40, 10  # chunks the reranker reads, and how many of them come from the start of the document
 BUDGET = 2700  # characters of text in the prompt
+LISTED = 2  # chunks of the document's list of references that come on top when somebody asks for references, each with the one before and after:
+# a chunk alone begins or ends inside an entry, and the model then gives a title to the wrong author
+LISTED_AS = "From the document's list of the works by other people that it cites (there are more in the list): "
 HISTORY = 6  # earlier messages the model still sees
 LANGUAGES = {"en": "English", "de": "German", "fr": "French", "es": "Spanish", "it": "Italian", "pt": "Portuguese",
              "ja": "Japanese", "zh": "Chinese", "ar": "Arabic"}
@@ -29,10 +32,15 @@ def in_turn(*rankings: list[int]) -> list[int]:
 def find(index: Index, reranker: str, *texts: str, budget: int = BUDGET, pool: int = POOL,
          opening: int = OPENING) -> tuple[list[Hit], list[int]]:
     """The text for the prompt, and the chunks it was chosen from. Several texts (what was said, and the same rewritten)
-    are searched one by one and share the budget."""
+    are searched one by one and share the budget. Asked for references, some of the document's own list come on top."""
     candidates = [index.candidates(t, pool, opening) for t in texts]
     ranked = in_turn(*(rerank(reranker, t, index.chunks, c) for t, c in zip(texts, candidates, strict=True)))
-    return gather(index.chunks, ranked, budget), list(dict.fromkeys(i for c in candidates for i in c))
+    hits = gather(index.chunks, ranked, budget)
+    if any(map(asks_for_references, texts)) and (listed := reference_list(index.chunks)):
+        near = [i for i in index.meaning(texts[-1], len(index.chunks)) if i in set(listed)][:pool]
+        best = [i for i in rerank(reranker, texts[-1], index.chunks, near) if not any(index.chunks[i].text in h.text for h in hits)]
+        hits += [Hit(h.page, LISTED_AS + h.text, h.score) for h in gather(index.chunks, best[:LISTED], LISTED * budget, around=1)]
+    return hits, list(dict.fromkeys(i for c in candidates for i in c))
 
 
 def rewrite(backend, before: str, reply: str, question: str, language: str) -> str:
@@ -65,7 +73,10 @@ class PdfSession(ConversationSession):
             before, reply = (m["content"] for m in self.messages[-2:])
             texts.append(rewrite(self.rewriter, before, reply, user_text, language))
         self.hits = self.search(*dict.fromkeys(texts))
-        self.messages = [messages(user_text, self.hits, language)[0], *self.messages[1:][-HISTORY:]]
+        system = messages(user_text, self.hits, language)[0]
+        if any(h.text.startswith(LISTED_AS) for h in self.hits):
+            system["content"] += "\n\n" + load_prompt("pdf_references")
+        self.messages = [system, *self.messages[1:][-HISTORY:]]
         yield from super().stream(user_text)
 
     @property

@@ -9,7 +9,7 @@ import pytest
 from ibeto.packs.lesson_path import pdf_page_png, pdf_page_sizes
 from ibeto.pdf.chat import Hit
 from ibeto.pdf.session import PdfSession
-from ibeto.pdf.talk import is_courtesy, is_stop, is_unfinished
+from ibeto.pdf.talk import asks_for_references, is_courtesy, is_stop, is_unfinished
 from ibeto.pdf.voice import is_echo, speak_along
 from ibeto.pdf.web import MAX_BODY, Conversation, serve
 
@@ -251,10 +251,16 @@ def test_courtesy_has_no_pages(session):
 
 
 def test_kinds_of_things_said():
-    for x in ("How are you?", "Yeah, yeah, okay.", "¡Hola! ¿Cómo estás?", "Merci beaucoup !", "Danke schön.", "ありがとうございます。"):
+    for x in ("How are you?", "Yeah, yeah, okay.", "¡Hola! ¿Cómo estás?", "Merci beaucoup !", "Danke schön.", "ありがとうございます。",
+              "Hi there, how are you doing?", "hi there how are you doing", "Good morning, how's it going? I'm fine, thanks!"):
         assert is_courtesy(x)
-    for x in ("Oh well, thank you. Let's speak about this paper.", "How are the students?", "Well, why?", "", "?"):
+    for x in ("Oh well, thank you. Let's speak about this paper.", "How are the students?", "Well, why?", "", "?", "Hi there, how are the results?", "Goodness"):
         assert not is_courtesy(x)
+    for x in ("Do you have any personal opinion about the conclusions? I mean, do you have any other reference to talk about it?", "Who else wrote about this?",
+              "Is there anybody else who found something similar?", "¿Hay otros estudios?", "Welche Quellen gibt es?", "Quelles sont les références ?", "参考文献はありますか"):
+        assert asks_for_references(x)
+    for x in ("What did the other group do?", "Who else took part?", "What are the sources of risk?", "¿Qué es más importante?", "Was ist die Quelle des Problems?", ""):
+        assert not asks_for_references(x)
     for x in ("So, can you tell me please what is?", "And what about the", "¿Qué dice el autor de la?", "Was ist die", "Tell me..."):
         assert is_unfinished(x)
     for x in ("What does jailbreaking mean here?", "What is it about?", "Why?", "¿Por qué?", "Stop.", ""):

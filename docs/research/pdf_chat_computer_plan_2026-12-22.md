@@ -198,6 +198,24 @@ Other languages keep their Zonos voices.
 
 Not tested: these changes with a real voice; a cough; two people; music or television; WebKit hands-free. Open: independent review. Then step 6, the voice.
 
+**Second try by the user (2026-12-23): two faults, both changed.**
+- "Hi there, how are you doing?" showed page numbers. Now any chain of courtesies counts, with or without commas between them.
+- Asked for an opinion and "any other reference", it said that the document has none; the paper cites many. The search had found none of its list, and the model
+  took its text for the whole document. Now a question for references (fixed list of words, `ibeto/pdf/talk.py`) gets parts of the document's own list on top of the usual
+  text, and a short instruction (`ibeto/prompts/pdf_references.md`). The list alone was not enough: the user's question still failed in 2 of 2.
+- `scripts/pdf_chat_references.py`, replies that name an author from the list, two runs of each question or more (much the same words each time). What the change gains is mostly the user's own question:
+  | | before | after |
+  |---|---|---|
+  | the user's own question | 0 of 3 | 2 of 2 |
+  | the other questions used while changing it | 53 of 55 (two sets of runs) | 26 of 26 (two wordings more) |
+  | questions written before, for checking | 18 of 22 | 20 of 22 |
+
+  The last two say that no reference is about Marx, which is true. The checking questions were read between the changes, so they are not independent.
+  Naming an author is a weak mark, so the replies were read too (by Claude): a version in between gave three titles to wrong authors, because the list was cut inside its
+  entries; none seen in the last version, but two replies describe a work (Conway 2005) by the title of another.
+- Other questions are not touched: same passages on 45 of 45 development questions and, with the change switched off and on, on 24 of 24 follow-ups.
+- Not found: a list without a heading or without years; works cited only in footnotes. Then it answers as before.
+
 ### Voice models to try for the natural version (model cards read on 2026-12-22, nothing run)
 | model | what | licence | on this Mac |
 |---|---|---|---|
