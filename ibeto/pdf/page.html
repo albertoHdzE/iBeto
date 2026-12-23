@@ -123,39 +123,57 @@ function play(mine, part) {
 }
 quiet.onclick = hush;
 
-// ---- listening: 16-bit mono at 16 kHz, only while the button is held ----
+// ---- listening: 16-bit mono at 16 kHz ----
+// The microphone is open while the page is in view: opening it at the press lost the first words. Until the button is held only
+// the last moment is kept, and nothing leaves the page.
+const BEFORE = 0.3 * 16000;  // samples from before the press: people start to speak while they press
 const recorder = URL.createObjectURL(new Blob([`registerProcessor("recorder", class extends AudioWorkletProcessor {
   process([[one]]) { if (one) this.port.postMessage(one.slice()); return true; } });`], {type: "text/javascript"}));
-let held = null, busy = true;
+let mic = null, held = null, busy = true;
 const setBusy = b => { busy = b; send.disabled = b; hold.disabled = b; };
 const rest = () => { hold.classList.remove("on"); hold.textContent = "Hold to talk"; };
+const listening = () => { hold.classList.add("on"); hold.textContent = "Listening…"; };
 
-async function listen() {
-  if (busy || held) return;
-  hush();
-  openSound();
-  notice("");
-  const mine = held = {heard: []};
-  hold.textContent = "Wait…";
+async function openMic() {
+  if (mic) return;
+  const mine = mic = {last: [], flowing: false};
   try {
-    mine.mic = await navigator.mediaDevices.getUserMedia({audio: {channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true}});
+    mine.stream = await navigator.mediaDevices.getUserMedia({audio: {channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true}});
+    mine.stream.getTracks()[0].onended = () => closeMic(mine);  // unplugged: the next press opens another
     mine.context = new AudioContext({sampleRate: 16000});
     await mine.context.audioWorklet.addModule(recorder);
     const node = new AudioWorkletNode(mine.context, "recorder", {numberOfOutputs: 0});
     node.port.onmessage = e => {
-      if (!mine.heard.length && held === mine) { hold.classList.add("on"); hold.textContent = "Listening…"; }
-      mine.heard.push(e.data);
+      if (!mine.flowing) { mine.flowing = true; performance.mark("microphone"); if (held) listening(); }
+      if (held) return held.heard.push(e.data);
+      mine.last.push(e.data);
+      while ((mine.last.length - 1) * e.data.length >= BEFORE) mine.last.shift();
     };
-    mine.context.createMediaStreamSource(mine.mic).connect(node);
+    mine.context.createMediaStreamSource(mine.stream).connect(node);
+    if (mic !== mine) closeMic(mine);  // no longer wanted
   } catch (e) {
+    closeMic(mine);
     notice(e.name === "NotAllowedError" ? "The browser does not allow the microphone for this page." : `No microphone: ${e.message}`);
-    if (held === mine) { held = null; rest(); }
+    if (held) { held = null; rest(); }
   }
-  if (held !== mine) close(mine);  // released before the microphone was on
 }
-function close(mine) {
-  mine.mic?.getTracks().forEach(t => t.stop());
-  mine.context?.close();
+function closeMic(mine) {
+  mine?.stream?.getTracks().forEach(t => t.stop());
+  if (mine?.context && mine.context.state !== "closed") mine.context.close();
+  if (mic === mine) mic = null;
+}
+function listen() {
+  if (busy || held) return;
+  const speaking = turn?.pieces.size;
+  hush();
+  openSound();
+  notice("");
+  performance.mark("pressed");
+  held = {heard: speaking || !mic ? [] : mic.last};  // not the end of the answer that was being spoken
+  if (mic) mic.last = [];
+  mic?.context?.resume();  // some browsers let it run only after a click
+  if (mic?.flowing && mic.context.state === "running") listening(); else hold.textContent = "Wait…";
+  openMic();
 }
 async function release() {
   const mine = held;
@@ -163,7 +181,6 @@ async function release() {
   held = null;
   performance.mark("released");
   rest();
-  close(mine);
   const all = new Int16Array(mine.heard.reduce((n, x) => n + x.length, 0));
   let n = 0;
   for (const x of mine.heard) for (const v of x) all[n++] = Math.max(-1, Math.min(1, v)) * 32767;
@@ -252,6 +269,12 @@ box.onkeydown = e => {  // Enter that ends a Japanese or Chinese word does not s
     show({pages: t.pages});
   }
   hold.hidden = !doc.voice;
+  if (doc.voice) {
+    const seen = () => document.hidden ? held || closeMic(mic) : openMic();
+    document.addEventListener("visibilitychange", seen);
+    document.addEventListener("pointerdown", () => mic?.context?.resume());
+    seen();
+  }
   setBusy(false);
 })();
 </script>

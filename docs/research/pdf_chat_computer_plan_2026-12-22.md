@@ -103,7 +103,8 @@ old bench on 45 of 45 questions. Three runs: 30 of 32 right and 13 of 13 decline
 ## Results of step 4 (2026-12-22)
 `ibeto --pdf FILE --web --voice`: hold the button (mouse, or space/Enter on it), ask, let go. The words heard appear as the question, and
 the answer is spoken sentence by sentence while the rest is written. A typed question gets a written answer only. "Stop" ends the sound, not the text.
-- The browser records (16 kHz, only while the button is held) and plays; nothing is stored. Whisper large-v3-turbo on the GPU, CPU as
+- The browser records at 16 kHz and plays; nothing is stored. The microphone is open while the page is in view, but only what is said while
+  the button is held, and the 0.3 s before, leaves the page. Whisper large-v3-turbo on the GPU, CPU as
   fallback, with silence cut out: without that it wrote "Obrigado." for noise.
 - Voice for now: ZONOS3-Mini, the best mark of the first blind round (weights Apache 2.0), in a process of its own
   (`ibeto/audio/zonos_worker.py`); it starts in about 5 s once downloaded. Step 6 may replace it.
@@ -118,7 +119,12 @@ the answer is spoken sentence by sentence while the rest is written. A typed que
 - No gap in the sound in any answer. Whisper listening back to the first sentences: same words, but for "Menge" again. Digits read
   correctly in German, Spanish, French and English (one or two sentences each); **wrong in Japanese** (72), where Zonos has no native voice.
   Arabic has no voice: the page says so and shows the text.
-- Not tested: a person speaking, a real microphone, the microphone in Safari or Firefox.
+- **First words lost, found by the user, fixed.** The microphone was opened at the press, and what was said until it was on was lost (the
+  user's was an iPhone used as microphone, over the air). The test had waited for "Listening…" before it spoke. Now the speaker starts at the
+  moment of the press: all first words heard in 15 of 15; with the first 0.6 s dropped on purpose, 5 of 5 questions lose words.
+- After the fix, one run: median 2.11 s (1.69-2.64), **above the goal**, through a Bluetooth loudspeaker that adds 0.25 s by itself; without
+  the way out of the computer 1.85 s. The way out was not recorded in the first run, so the two cannot be compared exactly.
+- Not tested: the fix with a real microphone, the microphone in Safari or Firefox.
 
 ## Decisions for the user
 - Frozen questions can be spent only once. Proposal: `frozen` (66) for the computer, `frozen2` (72) for the phone alone.

@@ -11,6 +11,7 @@ real voices will be recognised less well. The end is the time at which the brows
 import argparse
 import json
 import statistics
+import tempfile
 import wave
 from pathlib import Path
 
@@ -20,6 +21,7 @@ DATA = Path.home() / "ibeto-data/pdfchat"
 CLIPS = DATA / "spoken"
 ASKED = Q[::3]
 LEAD, TAIL = 0.4, 0.4  # seconds of silence around the words
+WAIT = 3.0  # more silence before, while the page opens the microphone
 
 
 def clips(_):
@@ -39,14 +41,20 @@ def clips(_):
 
 
 def ask(a):
+    import numpy as np
     from pdf_page_browser_test import running
     from playwright.sync_api import expect, sync_playwright
-    rows = []
+    rows, tmp = [], Path(tempfile.mkdtemp())
     with running(DATA / f"pdfs/{a.doc}.pdf", "--voice") as (_, url), sync_playwright() as p:
         for i, _, _, q, _, ref in (x for x in ASKED if x[1] == a.doc):
             clip = CLIPS / f"{i}.wav"
             with wave.open(str(clip)) as w:
-                seconds = w.getnframes() / w.getframerate()
+                said = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2")
+            onset = WAIT + np.argmax(np.abs(said) > 0.03 * 32767) / 48000  # the first word, after the microphone opens
+            seconds, clip = WAIT + len(said) / 48000, tmp / clip.name
+            with wave.open(str(clip), "wb") as w:
+                w.setparams((1, 2, 48000, 0, "NONE", ""))
+                w.writeframes(bytes(int(2 * 48000 * WAIT)) + said.tobytes())
             browser = p.chromium.launch(timeout=20_000, args=[  # one browser a question: the file is given at the start
                 "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", f"--use-file-for-fake-audio-capture={clip}%noloop"])
             page = browser.new_page()
@@ -57,16 +65,21 @@ def ask(a):
             hold = page.locator("#hold")
             expect(hold).to_be_enabled()
             hold.hover()
+            # the speaker starts at the moment of the press, without waiting for "Listening…"
+            left = """t => new Promise(done => { const look = () => { const m = performance.getEntriesByName('microphone')[0];
+                m ? setTimeout(done, m.startTime + 1000 * t - performance.now()) : setTimeout(look, 5); }; look(); })"""
+            page.evaluate(left, onset)
             page.mouse.down()
             expect(hold).to_have_text("Listening…")
-            page.wait_for_timeout(1000 * seconds)
+            page.evaluate(left, seconds)
             page.mouse.up()
             page.wait_for_function("() => performance.getEntriesByName('heard').length", timeout=20_000)
             expect(page.locator("#quiet")).to_be_visible()
             page.wait_for_function("() => turn === null || turn.done", timeout=60_000)  # all sound made, not yet all heard
             got = page.evaluate("""() => { const at = n => performance.getEntriesByName(n).at(-1).startTime;
                 const net = n => performance.getEntriesByType('resource').filter(e => e.name.endsWith(n)).at(-1);
-                return {ms: at('heard') - at('released'), listen_ms: net('/listen').duration, gaps: performance.getEntriesByName('gap').length,
+                return {ms: at('heard') - at('released'), pressed_s: (at('pressed') - at('microphone')) / 1000, listen_ms: net('/listen').duration, out_ms: 1000 * (sound.outputLatency || sound.baseLatency),
+                        first_ms: net('/ask').responseStart - net('/ask').startTime, asked_ms: net('/ask').startTime - at('released'), gaps: performance.getEntriesByName('gap').length,
                         answer_s: turn ? turn.next - sound.currentTime : 0}; }""")
             page.locator("#quiet").click()
             expect(page.locator("#quiet")).to_be_hidden()
@@ -74,7 +87,7 @@ def ask(a):
             turn = page.evaluate("async () => (await fetch('turns')).json()")[-1]
             browser.close()
             rows.append({"id": i, "asked": q, "heard": turn["question"], "answer": turn["answer"], "pages": turn["pages"], "ref": ref, **got})
-            print(f"{i}: {got['ms']:.0f} ms (listening {got['listen_ms']:.0f}), gaps {got['gaps']}\n  asked  {q}\n  heard  {turn['question']}\n"
+            print(f"{i}: {got['ms']:.0f} ms (listening {got['listen_ms']:.0f}, question sent at {got['asked_ms']:.0f}, sound's way out {got['out_ms']:.0f}), gaps {got['gaps']}, pressed {1000 * (got["pressed_s"] - onset):+.0f} ms from the first word\n  asked  {q}\n  heard  {turn['question']}\n"
                   f"  answer {turn['answer']}\n  ref    {ref}", flush=True)
     a.out.write_text(json.dumps(rows, indent=1, ensure_ascii=False))
     print(len(rows), "questions; median", round(statistics.median(r["ms"] for r in rows)), "ms, slowest", round(max(r["ms"] for r in rows)))
