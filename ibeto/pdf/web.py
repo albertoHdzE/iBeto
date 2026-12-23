@@ -18,12 +18,13 @@ import numpy as np
 
 from ibeto.packs.lesson_path import pdf_page_png, pdf_page_sizes
 from ibeto.pdf.session import PdfSession
-from ibeto.pdf.voice import speak_along
+from ibeto.pdf.voice import is_echo, is_stop, speak_along
 
 PAGE = Path(__file__).with_name("page.html")
 MAX_BODY = 20_000  # bytes of one question
 HEARD_RATE = 16_000  # what Whisper wants, and the page sends: 16-bit mono
 MAX_SOUND = 2 * HEARD_RATE * 120  # bytes: two minutes
+MAX_PIECE = 2 * HEARD_RATE * 5  # bytes of one piece while it listens hands-free
 PORT = 47_821  # the same at each start if it is free: browsers remember the microphone's permission by address and port
 HEADERS = {"Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Content-Type-Options": "nosniff",
            "Content-Security-Policy": "default-src 'none'; img-src 'self' data:; connect-src 'self'; style-src 'unsafe-inline'; "
@@ -35,14 +36,17 @@ class Conversation:
 
     def __init__(self, session: PdfSession):
         self.session, self.turns, self.lock = session, [], threading.Lock()
+        self.answer = ""  # the last one, also while it is being written
 
     def ask(self, question: str) -> Iterator[dict]:
         """{"text": ...} as it is written, then {"pages": [...]}, or {"error": ...} and the turn is forgotten."""
         with self.lock:
             before, text = list(self.session.messages), ""
+            self.answer = ""
             try:
                 for delta in self.session.stream(question):
                     text += delta
+                    self.answer = text
                     yield {"text": delta}
             except Exception as exc:  # whatever a model server does, the page must say so and stay usable
                 self.session.messages = before
@@ -58,13 +62,14 @@ class Conversation:
 
 
 @contextmanager
-def serve(session: PdfSession, pdf: Path, ears=None, voice=None) -> Iterator[str]:
+def serve(session: PdfSession, pdf: Path, ears=None, voice=None, turns=None) -> Iterator[str]:
     """The page, running on 127.0.0.1; gives its address. With `ears` (WhisperSTT) and `voice` (ZonosTTS) it can be spoken
-    to, and a spoken question gets a spoken answer."""
+    to, and a spoken question gets a spoken answer; with `turns` (makes a VoiceTurns) also without holding a button."""
     talk, sizes, root = Conversation(session), pdf_page_sizes(pdf), f"/{secrets.token_urlsafe(16)}/"
     picture = lru_cache(maxsize=64)(lambda n: pdf_page_png(pdf, n))
 
-    hearing = threading.Lock()
+    hearing, following = threading.Lock(), threading.Lock()
+    followed = {"who": "", "turns": None}  # the one page that listens hands-free: the last one that began
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):  # the address is a secret, and questions are private
@@ -94,7 +99,7 @@ def serve(session: PdfSession, pdf: Path, ears=None, voice=None) -> Iterator[str
             if path == "":
                 self.reply(PAGE.read_bytes(), "text/html; charset=utf-8")
             elif path == "document":
-                self.reply(json.dumps({"name": pdf.name, "pages": sizes, "voice": bool(ears and voice)}).encode(), "application/json")
+                self.reply(json.dumps({"name": pdf.name, "pages": sizes, "voice": bool(ears and voice), "handsfree": bool(ears and voice and turns)}).encode(), "application/json")
             elif path == "turns":
                 self.reply(json.dumps(talk.said()).encode(), "application/json")
             elif path and path.startswith("page/") and path[5:] in {str(n) for n in range(1, len(sizes) + 1)}:
@@ -104,20 +109,42 @@ def serve(session: PdfSession, pdf: Path, ears=None, voice=None) -> Iterator[str
 
         def do_POST(self):
             path = self.path_inside()
-            if path != "ask" and not (path == "listen" and ears):
+            kind, _, who = (path or "").partition("/")
+            if not (path == "ask" or (path in ("listen", "listen/over") and ears) or (kind == "follow" and who and turns)):
                 return self.refuse(404)
             length = self.headers.get("Content-Length", "")
-            if not length.isdecimal() or int(length) > (MAX_BODY if path == "ask" else MAX_SOUND):
+            if not length.isdecimal() or int(length) > {"ask": MAX_BODY, "follow": MAX_PIECE}.get(kind, MAX_SOUND):
                 return self.refuse(413)
             body = self.rfile.read(int(length))
-            self.listen(body) if path == "listen" else self.ask(body)
+            if kind == "follow":
+                self.follow(who, body)
+            elif kind == "listen":
+                self.listen(body, over=who == "over")
+            else:
+                self.ask(body)
 
-        def listen(self, body: bytes):
+        def follow(self, who: str, body: bytes):
+            """A piece of what the microphone hears: did somebody start or stop speaking? Heard and forgotten."""
+            if len(body) % 4:
+                return self.refuse(400)
+            both = np.frombuffer(body, dtype="<i2").reshape(-1, 2)  # the microphone, and what the page was playing
+            with following:
+                if not body:  # a page begins
+                    followed.update(who=who, turns=turns())
+                elif followed["who"] != who:
+                    return self.refuse(409)  # another page listens now
+                events = followed["turns"].feed(both[:, 0].tobytes(), both[:, 1].tobytes())
+            self.reply(json.dumps(events).encode(), "application/json")
+
+        def listen(self, body: bytes, over: bool = False):
+            """The words; `over`: said while an answer was being spoken, so they may be the answer itself, or "stop"."""
             if len(body) % 2:
                 return self.refuse(400)
             with hearing:
                 text = ears.transcribe(np.frombuffer(body, dtype="<i2").astype(np.float32) / 32768, only_speech=True) if body else ""
-            self.reply(json.dumps({"text": text}).encode(), "application/json")
+            stop = over and is_stop(text)
+            echo = over and not stop and is_echo(text, talk.answer)
+            self.reply(json.dumps({"text": "" if stop or echo else text, "stop": stop, "echo": echo}).encode(), "application/json")
 
         def ask(self, body: bytes):
             try:

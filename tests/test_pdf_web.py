@@ -9,7 +9,7 @@ import pytest
 from ibeto.packs.lesson_path import pdf_page_png, pdf_page_sizes
 from ibeto.pdf.chat import Hit
 from ibeto.pdf.session import PdfSession
-from ibeto.pdf.voice import speak_along
+from ibeto.pdf.voice import is_echo, is_stop, speak_along
 from ibeto.pdf.web import MAX_BODY, Conversation, serve
 
 pytestmark = pytest.mark.skipif(not shutil.which("pdftoppm"), reason="needs poppler")
@@ -67,7 +67,7 @@ def test_picture_has_the_shape_announced(pdf):
 def test_answer_streams_and_pages_come_from_the_index(session, pdf):
     with serve(session, pdf) as url:
         assert url.startswith("http://127.0.0.1:")
-        assert json.loads(get(url + "document")[1]) == {"name": "a b.pdf", "pages": [[300, 400], [400, 200]], "voice": False}
+        assert json.loads(get(url + "document")[1]) == {"name": "a b.pdf", "pages": [[300, 400], [400, 200]], "voice": False, "handsfree": False}
         assert ask(url, " Is it? ") == (200, [{"text": "Yes, "}, {"text": "from page 99."}, {"pages": [1, 2]}])
         assert json.loads(get(url + "turns")[1]) == [{"question": "Is it?", "answer": "Yes, from page 99.", "pages": [1, 2]}]
 
@@ -141,8 +141,8 @@ def test_spoken_question_gets_sound_and_a_typed_one_does_not(session, pdf):
     voice = Voice()
     with serve(session, pdf, Ears(), voice) as url:
         assert json.loads(get(url + "document")[1])["voice"] is True
-        assert json.loads(get(url + "listen", b"\0\x80" * 5)[1]) == {"text": "5 samples"}
-        assert json.loads(get(url + "listen", b"")[1]) == {"text": ""} and get(url + "listen", b"x")[0] == 400
+        assert json.loads(get(url + "listen", b"\0\x80" * 5)[1]) == {"text": "5 samples", "stop": False, "echo": False}
+        assert json.loads(get(url + "listen", b"")[1]) == {"text": "", "stop": False, "echo": False} and get(url + "listen", b"x")[0] == 400
         assert not any("audio" in x for x in ask(url, "Typed?")[1]) and voice.said == []
         body = json.dumps({"question": "Wie alt ist die Katze?", "aloud": True}).encode()
         parts = [json.loads(x) for x in get(url + "ask", body)[1].splitlines()]
@@ -167,6 +167,49 @@ def test_answer_keeps_its_language_when_another_tab_asks():
         now[0] = "es"  # the answer is written; the next question may start while the rest is spoken
     list(speak_along(parts(), voice, lambda: now[0], threading.Event()))
     assert voice.said == [("Eins.", "de"), ("Zwei", "de")]
+
+
+class Turns:
+    def feed(self, pcm, played):
+        assert len(pcm) == len(played)
+        return ["start"] if pcm else []
+
+
+def test_only_the_last_page_listens_hands_free(session, pdf):
+    with serve(session, pdf, Ears(), Voice(), Turns) as url:
+        assert json.loads(get(url + "document")[1])["handsfree"] is True
+        assert get(url + "follow/a", bytes(4))[0] == 409  # it has not begun
+        assert get(url + "follow/a", b"")[0] == 200 and json.loads(get(url + "follow/a", bytes(4))[1]) == ["start"]
+        assert get(url + "follow/b", b"")[0] == 200 and get(url + "follow/a", bytes(4))[0] == 409
+        assert get(url + "follow/b", bytes(2))[0] == 400 and get(url + "follow/", b"")[0] == 404
+    with serve(session, pdf, Ears(), Voice()) as url:
+        assert get(url + "follow/a", b"")[0] == 404
+
+
+def test_what_is_heard_over_an_answer(session, pdf):
+    class Hears:
+        text = ""
+
+        def transcribe(self, sound, only_speech):
+            return self.text
+    ears = Hears()
+    with serve(session, pdf, ears, Voice()) as url:
+        ask(url, "Is it?")  # "Yes, from page 99."
+        for path, said, text, stop in (("listen/over", "From page 99.", "", False), ("listen", "From page 99.", "From page 99.", False),
+                                       ("listen/over", "Stop!", "", True), ("listen", "Stop!", "Stop!", False),
+                                       ("listen/over", "And why?", "And why?", False)):
+            ears.text = said
+            assert json.loads(get(url + path, b"\0\0")[1]) == {"text": text, "stop": stop, "echo": not text and not stop}
+
+
+def test_echo_is_not_a_question_about_the_answer():
+    answer = "Confabulation is the production of **confidently stated** but false content. It is also called hallucination."
+    for heard in ("production of confidently stated but false content", "It's also called hallucination.", "is the production of confidently", "Work.", "We're called"):
+        assert is_echo(heard, answer)
+    for heard in ("What is false content?", "Why is it called hallucination?", "And who said so?", "Why?", "Explain the second kind to me.", "Tell me more about false content.", "What does confidently stated mean?", ""):
+        assert not is_echo(heard, answer)
+    assert is_echo("自信をもって述べられた", "それは自信をもって述べられた誤りです。") and not is_echo("それはなぜですか", "それは誤りです。")
+    assert is_stop("Stop.") and is_stop("¡Para!") and is_stop("やめて。") and not is_stop("Stop where?")
 
 
 def test_sentences_are_spoken_before_the_answer_is_complete():

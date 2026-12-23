@@ -161,6 +161,16 @@ After the fixes: same passages on 45 of 45 questions; Chromium and WebKit pass. 
 **1.95 s** (1.45-2.43; 3 of 15 above 2 s), so the goal is met there, with little to spare. First two words heard in 15 of 15, no gaps. With `--lose 0.6`, 4 of 5
 questions lose words and the test notices. Output: `~/ibeto-data/pdfchat/review/beta_2026-12-22`.
 
+## Step 5: hands-free and interruption (2026-12-23)
+A button "Hands-free" beside "Hold to talk". `ibeto/audio/vad.py` (Silero, which comes with faster-whisper) says when somebody starts and stops speaking; while
+it is on, the page sends iBeto on this computer all that the microphone hears, which is looked at and forgotten. Only one window listens at a time.
+- **Speaking over an answer** pauses its sound at once. Then: a question is asked; "stop" (in several languages) ends the sound; a cough lets it go on.
+- **Its own voice.** The browser cancels echo; iBeto does not rely on it. It compares the microphone with the sound it is playing (`likeness`): alike = echo, no start.
+  Comparing the words instead failed: Whisper makes up words from cut scraps ("Work.", "Jill?").
+- If it still hears itself twice in one answer, it speaks that answer to the end without listening, and says so.
+- Saying a sentence of the answer again while it is spoken is taken for echo when it is not recognised by its sound.
+STEP5_RESULT
+
 ### Voice models to try for the natural version (model cards read on 2026-12-22, nothing run)
 | model | what | licence | on this Mac |
 |---|---|---|---|
