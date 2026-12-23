@@ -12,8 +12,10 @@ In voice mode you can also TYPE any of these at the "[Enter to speak]" prompt
 
 import argparse
 import re
+import subprocess
 import sys
 import time
+from pathlib import Path
 
 from openai import APIConnectionError
 
@@ -484,6 +486,67 @@ def run_voice(stats: bool = False, resume: bool = False, think: bool | None = No
         save_history(session.messages, cfg.history_path())
 
 
+def _ask_pdf_in_terminal(session, stats: bool) -> int:
+    print("Ask about the document. exit = quit\n")
+    while True:
+        user = input("You > ").strip()
+        if user.lower() in EXIT_WORDS:
+            return 0
+        if not user:
+            continue
+        if _stream_and_print(session, session.backend, user, stats) is None:
+            return 1
+        print(f"\033[90m[from pages {', '.join(map(str, session.pages))}]\033[0m\n")
+
+
+def _ask_pdf_in_browser(session, pdf: Path, voice: bool) -> int:
+    import webbrowser
+    from contextlib import closing, nullcontext
+
+    from ibeto.pdf.web import serve
+
+    ears, speaker = None, nullcontext()
+    if voice:
+        from ibeto.audio.stt import WhisperSTT
+        from ibeto.audio.tts import ZonosTTS
+
+        cfg = load_config()
+        print("Loading speech recognition and the voice (downloaded the first time)...", flush=True)
+        ears = WhisperSTT(cfg.whisper_model, cfg.stt_language, cfg.whisper_threads, gpu=True)
+        speaker = closing(ZonosTTS())
+    with speaker as mouth, serve(session, pdf, ears, mouth) as url:
+        print(f"Open: {url}\nCtrl-C = quit", flush=True)
+        webbrowser.open(url)
+        while True:
+            time.sleep(3600)
+
+
+def run_pdf(pdf: Path, stats: bool = False, web: bool = False, voice: bool = False) -> int:
+    """Typed questions about one PDF. Nothing is saved: neither the document nor the conversation."""
+    from ibeto.pdf.session import pdf_models
+
+    if not pdf.is_file():
+        print(f"No such file: {pdf}", file=sys.stderr)
+        return 1
+    print(f"Reading {pdf.name} and loading the models...", flush=True)
+    try:
+        with pdf_models(load_config()) as open_pdf:
+            session = open_pdf(pdf)
+            code = _ask_pdf_in_browser(session, pdf, voice) if web else _ask_pdf_in_terminal(session, stats)
+            if code:
+                return code
+    except (EOFError, KeyboardInterrupt):
+        print()
+    except subprocess.CalledProcessError as exc:
+        print(f"Cannot read this PDF: {(exc.stderr or '').strip()}", file=sys.stderr)
+        return 1
+    except (OSError, ValueError, RuntimeError) as exc:
+        print(f"PDF chat cannot start: {exc}", file=sys.stderr)
+        return 1
+    print("Bye.")
+    return 0
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="ibeto", description="Local-first AI companion.")
     parser.add_argument(
@@ -520,7 +583,24 @@ def main() -> None:
         "level (fr1=beginner .. fr3=advanced) for immersion. 'all' = auto-detect "
         "the mix (default). Switch any time in-session with /de, /all, etc.",
     )
+    parser.add_argument(
+        "--pdf",
+        type=Path,
+        metavar="FILE",
+        help="Ask typed questions about a PDF, answered on this computer.",
+    )
+    parser.add_argument(
+        "--web",
+        action="store_true",
+        help="With --pdf: a page in the browser, the document beside the conversation.",
+    )
     args = parser.parse_args()
+    if args.web and not args.pdf:
+        parser.error("--web needs --pdf FILE")
+    if args.pdf:
+        if args.telegram or (args.voice and not args.web):
+            parser.error("to talk about a PDF: --pdf FILE --web --voice")
+        sys.exit(run_pdf(args.pdf.expanduser(), stats=args.stats, web=args.web, voice=args.voice))
     if args.telegram:
         from ibeto.channels.telegram import run as run_telegram
 

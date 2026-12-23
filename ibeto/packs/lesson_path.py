@@ -58,10 +58,31 @@ def quote_on(quote: str, page: tuple[str, str]) -> bool:
     return q in page[0] or q.replace("-", "") in page[1]
 
 
-def pdf_page(pdf: Path, page: int) -> str:
-    """The text of one PDF page (page index, from 1), as pdftotext -raw reads it."""
-    return subprocess.run(["pdftotext", "-f", str(page), "-l", str(page), "-raw", str(pdf), "-"],
+def pdf_page(pdf: Path, page: int, raw: bool = True) -> str:
+    """The text of one PDF page (page index, from 1), as pdftotext reads it. raw (the course builders' mode) keeps the
+    file's own order but can glue the words of a tightly set line together; raw=False does not."""
+    return subprocess.run(["pdftotext", "-f", str(page), "-l", str(page), *(["-raw"] if raw else []), str(pdf), "-"],
                           capture_output=True, text=True, check=True).stdout
+
+
+def pdf_pages(pdf: Path) -> int:
+    info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True, check=True).stdout
+    return int(re.search(r"^Pages:\s+(\d+)", info, re.MULTILINE)[1])
+
+
+def pdf_page_sizes(pdf: Path) -> list[tuple[float, float]]:
+    """(width, height) of every page as it is shown: visible part only, turned pages turned."""
+    info = subprocess.run(["pdfinfo", "-f", "1", "-l", str(pdf_pages(pdf)), str(pdf)], capture_output=True, text=True, check=True).stdout
+    sizes = re.findall(r"^Page\s+\d+ size:\s+([\d.]+) x ([\d.]+)", info, re.MULTILINE)
+    turned = re.findall(r"^Page\s+\d+ rot:\s+(\d+)", info, re.MULTILINE)
+    return [(float(h), float(w)) if int(r) % 180 else (float(w), float(h)) for (w, h), r in zip(sizes, turned, strict=True)]
+
+
+def pdf_page_png(pdf: Path, page: int, long_side: int = 2000) -> bytes:
+    """A picture of one page (page index, from 1), `long_side` pixels on its longer side (for a turned page, pdftoppm
+    would take a width as its height)."""
+    return subprocess.run(["pdftoppm", "-f", str(page), "-l", str(page), "-cropbox", "-scale-to", str(long_side),
+                           "-png", str(pdf)], capture_output=True, check=True).stdout
 
 
 def encode_audio(src: Path, dest: Path) -> None:
