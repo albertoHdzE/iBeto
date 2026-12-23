@@ -275,9 +275,11 @@ function someoneSpeaks() {
   free.textContent = "Listening…";
 }
 function goOn(said) {  // what was said before belongs to what is being said now
-  const s = n => Math.round(n * 16000 / (held.heard[0]?.length || 128));  // pieces in so many seconds
-  // without most of the silence between: "start" comes at most 0.3 s after the first word
-  held.heard = [...said.heard.slice(0, -s(0.45)), ...held.heard.slice(Math.max(0, held.lead - s(0.45)))];
+  // Without most of the silence between, or Whisper makes two sentences of it. Only pieces that are quiet are left out, never by the clock.
+  const peak = x => x.reduce((m, v) => Math.max(m, Math.abs(v)), 0), few = Math.round(0.15 * 16000 / (held.heard[0]?.length || 128));
+  const quiet = 0.04 * Math.max(...said.heard.map(peak)), before = said.heard.findLastIndex(x => peak(x) > quiet) + 1;
+  const after = held.heard.slice(0, held.lead).findIndex(x => peak(x) > quiet);
+  held.heard = [...said.heard.slice(0, before + few), ...held.heard.slice(Math.max(0, (after < 0 ? held.lead : after) - few))];
   held.lead = 0;
   held.instead = said.asked;
   held.over = null;

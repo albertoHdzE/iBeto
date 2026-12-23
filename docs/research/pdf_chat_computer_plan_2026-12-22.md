@@ -188,7 +188,13 @@ Results, `scripts/pdf_handsfree_browser_test.py`: the real command and models in
 
 **The user's answers (same day):** interrupting worked "like a real interruption", and it did not answer its own voice. The last "Thank you." was never said: Whisper
 writes it (or "Amen") for hums, breaths and coughs, as sure as of real words, so hands-free these alone are taken for nothing. Voice: British, female, a little slow is
-preferred: English is now Zonos "imogen" at speed 0.9; to be compared by ear with Ming's Charlotte (5 of 5 in the blind round, but no streaming: a sentence is ready after 0.6-1.8 s).
+preferred. After hearing four British voices the user chose **Ming 3.0's "UK_Charlotte", slower** (`ibeto/audio/zonos_worker.py`; MIT licence):
+- mlx-audio gives her sound only when a sentence is complete (0.6-1.8 s). Decoded step by step it is the same but for small differences (at most 0.011 where the peak is 0.37),
+  and starts after 0.10-0.16 s. Her own "slow" setting hardly slows (180 against 190 words a minute), so `ibeto/audio/stretch.py` stretches the time, speed 0.9, same pitch.
+- In the app: letting go to first sound 1.88 s median (5 questions, one run), no gaps; no question made up in 96 s of her own voice at 30 and 100 % echo.
+  Whisper read back 6 sentences with one slip ("Nest" for NIST), numbers right. Interruptions 0.18-0.30 s (5).
+- Joining a question after a pause cut "call" to "all" at 0.7 s; now only quiet pieces are left out: 28 of 28 whole, on a busy computer (one with a question mark inside).
+Other languages keep their Zonos voices.
 
 Not tested: these changes with a real voice; a cough; two people; music or television; WebKit hands-free. Open: independent review. Then step 6, the voice.
 
