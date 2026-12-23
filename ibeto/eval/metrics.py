@@ -65,6 +65,12 @@ def corrected_success_rate(p_obs: float, tpr: float, tnr: float, min_denom: floa
     return min(1.0, max(0.0, theta))
 
 
+def judged_rate(theta: float, tpr: float, tnr: float) -> float:
+    """The forward model that corrected_success_rate inverts: the raw pass rate an imperfect judge reports when the
+    true rate is theta (true passes caught with tpr, true fails wrongly passed with 1 - tnr)."""
+    return theta * tpr + (1 - theta) * (1 - tnr)
+
+
 def bootstrap_ci(test_labels: list, test_preds: list, unlabeled_preds: list, B: int = 2000, seed: int = 0,
                  level: float = 0.95) -> tuple:
     """Point estimate and bootstrap interval for the true success rate (EVA 5).

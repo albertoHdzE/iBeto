@@ -505,16 +505,17 @@ def _ask_pdf_in_browser(session, pdf: Path, voice: bool) -> int:
 
     from ibeto.pdf.web import serve
 
-    ears, speaker = None, nullcontext()
+    ears, turns, speaker = None, None, nullcontext()
     if voice:
         from ibeto.audio.stt import WhisperSTT
         from ibeto.audio.tts import ZonosTTS
+        from ibeto.audio.vad import VoiceTurns
 
         cfg = load_config()
         print("Loading speech recognition and the voice (downloaded the first time)...", flush=True)
         ears = WhisperSTT(cfg.whisper_model, cfg.stt_language, cfg.whisper_threads, gpu=True)
-        speaker = closing(ZonosTTS())
-    with speaker as mouth, serve(session, pdf, ears, mouth) as url:
+        speaker, turns = closing(ZonosTTS()), VoiceTurns
+    with speaker as mouth, serve(session, pdf, ears, mouth, turns) as url:
         print(f"Open: {url}\nCtrl-C = quit", flush=True)
         webbrowser.open(url)
         while True:

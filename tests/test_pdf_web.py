@@ -9,7 +9,8 @@ import pytest
 from ibeto.packs.lesson_path import pdf_page_png, pdf_page_sizes
 from ibeto.pdf.chat import Hit
 from ibeto.pdf.session import PdfSession
-from ibeto.pdf.voice import speak_along
+from ibeto.pdf.talk import asks_for_references, is_courtesy, is_stop, is_unfinished
+from ibeto.pdf.voice import is_echo, speak_along
 from ibeto.pdf.web import MAX_BODY, Conversation, serve
 
 pytestmark = pytest.mark.skipif(not shutil.which("pdftoppm"), reason="needs poppler")
@@ -67,7 +68,7 @@ def test_picture_has_the_shape_announced(pdf):
 def test_answer_streams_and_pages_come_from_the_index(session, pdf):
     with serve(session, pdf) as url:
         assert url.startswith("http://127.0.0.1:")
-        assert json.loads(get(url + "document")[1]) == {"name": "a b.pdf", "pages": [[300, 400], [400, 200]], "voice": False}
+        assert json.loads(get(url + "document")[1]) == {"name": "a b.pdf", "pages": [[300, 400], [400, 200]], "voice": False, "handsfree": False}
         assert ask(url, " Is it? ") == (200, [{"text": "Yes, "}, {"text": "from page 99."}, {"pages": [1, 2]}])
         assert json.loads(get(url + "turns")[1]) == [{"question": "Is it?", "answer": "Yes, from page 99.", "pages": [1, 2]}]
 
@@ -141,8 +142,8 @@ def test_spoken_question_gets_sound_and_a_typed_one_does_not(session, pdf):
     voice = Voice()
     with serve(session, pdf, Ears(), voice) as url:
         assert json.loads(get(url + "document")[1])["voice"] is True
-        assert json.loads(get(url + "listen", b"\0\x80" * 5)[1]) == {"text": "5 samples"}
-        assert json.loads(get(url + "listen", b"")[1]) == {"text": ""} and get(url + "listen", b"x")[0] == 400
+        assert json.loads(get(url + "listen", b"\0\x80" * 5)[1]) == {"text": "5 samples", "stop": False, "echo": False, "unfinished": False}
+        assert json.loads(get(url + "listen", b"")[1]) == {"text": "", "stop": False, "echo": False, "unfinished": False} and get(url + "listen", b"x")[0] == 400
         assert not any("audio" in x for x in ask(url, "Typed?")[1]) and voice.said == []
         body = json.dumps({"question": "Wie alt ist die Katze?", "aloud": True}).encode()
         parts = [json.loads(x) for x in get(url + "ask", body)[1].splitlines()]
@@ -167,6 +168,109 @@ def test_answer_keeps_its_language_when_another_tab_asks():
         now[0] = "es"  # the answer is written; the next question may start while the rest is spoken
     list(speak_along(parts(), voice, lambda: now[0], threading.Event()))
     assert voice.said == [("Eins.", "de"), ("Zwei", "de")]
+
+
+class Turns:
+    def feed(self, pcm, played):
+        assert len(pcm) == len(played)
+        return ["start"] if pcm else []
+
+
+def test_only_the_last_page_listens_hands_free(session, pdf):
+    with serve(session, pdf, Ears(), Voice(), Turns) as url:
+        assert json.loads(get(url + "document")[1])["handsfree"] is True
+        assert get(url + "follow/a", bytes(4))[0] == 409  # it has not begun
+        assert get(url + "follow/a", b"")[0] == 200 and json.loads(get(url + "follow/a", bytes(4))[1]) == ["start"]
+        assert get(url + "follow/b", b"")[0] == 200 and get(url + "follow/a", bytes(4))[0] == 409
+        assert get(url + "follow/b", bytes(2))[0] == 400 and get(url + "follow/", b"")[0] == 404
+    with serve(session, pdf, Ears(), Voice()) as url:
+        assert get(url + "follow/a", b"")[0] == 404
+
+
+def test_what_is_heard_over_an_answer(session, pdf):
+    class Hears:
+        text = ""
+
+        def transcribe(self, sound, only_speech):
+            return self.text
+    ears = Hears()
+    with serve(session, pdf, ears, Voice()) as url:
+        ask(url, "Is it?")  # "Yes, from page 99."
+        for path, said, text, stop in (("listen/over", "From page 99.", "", False), ("listen", "From page 99.", "From page 99.", False),
+                                       ("listen/over", "Stop!", "", True), ("listen", "Stop!", "Stop!", False),
+                                       ("listen/over", "And why?", "And why?", False), ("listen", "Thank you.", "Thank you.", False)):
+            ears.text = said
+            assert json.loads(get(url + path, b"\0\0")[1]) == {"text": text, "stop": stop, "echo": not text and not stop, "unfinished": False}
+
+
+def test_noise_heard_hands_free_is_no_question(session, pdf):
+    class Hears:
+        def transcribe(self, sound, only_speech):
+            return "Thank you."
+    with serve(session, pdf, Hears(), Voice()) as url:
+        for path in ("listen/free", "listen/over"):
+            assert json.loads(get(url + path, bytes(2))[1]) == {"text": "", "stop": False, "echo": False, "unfinished": False}
+        assert get(url + "listen/x", bytes(2))[0] == 404
+
+
+def test_echo_is_not_a_question_about_the_answer():
+    answer = "Confabulation is the production of **confidently stated** but false content. It is also called hallucination."
+    for heard in ("production of confidently stated but false content", "It's also called hallucination.", "is the production of confidently", "Work.", "We're called"):
+        assert is_echo(heard, answer)
+    for heard in ("What is false content?", "Why is it called hallucination?", "And who said so?", "Why?", "Explain the second kind to me.", "Tell me more about false content.", "What does confidently stated mean?", ""):
+        assert not is_echo(heard, answer)
+    assert is_echo("自信をもって述べられた", "それは自信をもって述べられた誤りです。") and not is_echo("それはなぜですか", "それは誤りです。")
+    assert is_stop("Stop.") and is_stop("¡Para!") and is_stop("やめて。") and not is_stop("Stop where?")
+    for heard in ("Stop please.", "Okay, stop.", "Stop, stop!", "Wait.", "Para, para.", "Stopp bitte."):
+        assert is_stop(heard)
+    for heard in ("Okay, okay.", "Please.", "Wait, what is that?", "Don't stop."):
+        assert not is_stop(heard)
+    assert not is_echo("Go on.", answer) and is_echo("Jill.", answer)
+
+
+def test_question_that_goes_on_replaces_its_beginning(session):
+    talk = Conversation(session)
+    list(talk.ask("First?"))
+    kept = list(session.messages)
+    list(talk.ask("What is"))  # already answered
+    list(talk.ask("What is it?", "What is"))
+    assert [t["question"] for t in talk.turns] == ["First?", "What is it?"]
+    assert [m["content"] for m in session.messages if m["role"] == "user"] == ["First?", "What is it?"]
+    begun = talk.ask("And why")  # still being written
+    next(begun)
+    got = []
+    other = threading.Thread(target=lambda: got.extend(talk.ask("And why so?", "And why")))
+    other.start()
+    while talk.dropped is None:
+        pass
+    assert list(begun) == [{"dropped": True}]
+    other.join(5)
+    assert got[-1] == {"pages": [1, 2]} and [t["question"] for t in talk.turns] == ["First?", "What is it?", "And why so?"]
+    list(talk.ask("New?", "never asked"))
+    assert len(talk.turns) == 4 and talk.dropped is None and session.messages[1:3] == kept[1:3]
+
+
+def test_courtesy_has_no_pages(session):
+    talk = Conversation(session)
+    assert list(talk.ask("Oh well, thank you."))[-1] == {"pages": []} and list(talk.ask("Thank you. Who wrote it?"))[-1] == {"pages": [1, 2]}
+
+
+def test_kinds_of_things_said():
+    for x in ("How are you?", "Yeah, yeah, okay.", "¡Hola! ¿Cómo estás?", "Merci beaucoup !", "Danke schön.", "ありがとうございます。",
+              "Hi there, how are you doing?", "hi there how are you doing", "Good morning, how's it going? I'm fine, thanks!"):
+        assert is_courtesy(x)
+    for x in ("Oh well, thank you. Let's speak about this paper.", "How are the students?", "Well, why?", "", "?", "Hi there, how are the results?", "Goodness"):
+        assert not is_courtesy(x)
+    for x in ("Do you have any personal opinion about the conclusions? I mean, do you have any other reference to talk about it?", "Who else wrote about this?",
+              "Is there anybody else who found something similar?", "¿Hay otros estudios?", "Welche Quellen gibt es?", "Quelles sont les références ?", "参考文献はありますか"):
+        assert asks_for_references(x)
+    for x in ("What did the other group do?", "Who else took part?", "What are the sources of risk?", "¿Qué es más importante?", "Was ist die Quelle des Problems?", "", "Who else should work on incident response?",
+              "Which other sources of risk are there?", "What was the reference group?", "What other work do they plan?", "What further research do they suggest?", "¿Cuándo es la cita?"):
+        assert not asks_for_references(x)
+    for x in ("So, can you tell me please what is?", "And what about the", "¿Qué dice el autor de la?", "Was ist die", "Tell me..."):
+        assert is_unfinished(x)
+    for x in ("What does jailbreaking mean here?", "What is it about?", "Why?", "¿Por qué?", "Stop.", ""):
+        assert not is_unfinished(x)
 
 
 def test_sentences_are_spoken_before_the_answer_is_complete():

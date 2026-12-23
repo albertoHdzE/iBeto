@@ -39,7 +39,7 @@ Page numbers come from the index, never from the model. The PDF is not copied, u
 3. **The page.** DONE, see "Results of step 3". PDF, conversation, typed questions, click to the source page. Test: driven in a real browser.
 4. **Voice, push-to-talk.** DONE but for the 2 s, see "Results of step 4". Whisper on the GPU (CPU as fallback), streamed voice. Test: 15 spoken development questions, median from
    release to first sound 2 s or less, measured end to end; recognition errors counted, names and numbers above all.
-5. **Hands-free and interruption.** Voice detection, echo cancellation. Test: sound stops within 0.3 s; no answer to its own voice
+5. **Hands-free and interruption.** Built, see "Step 5"; a real room is still to be tried. Voice detection, echo cancellation. Test: sound stops within 0.3 s; no answer to its own voice
    in 10 minutes on loudspeakers.
 6. **Voice choice.** Blind round 2, several speakers per language; licence of each voice's weights checked first.
 7. **Check before "done".** New follow-ups written first (the frozen sets have none). Frozen questions once, three runs, blind grading; independent review.
@@ -160,6 +160,82 @@ Not covered by anyone: a real microphone after the fix, Safari and Firefox, a hu
 After the fixes: same passages on 45 of 45 questions; Chromium and WebKit pass. Voice, one run through a loudspeaker without Bluetooth (0.02-0.03 s way out): median
 **1.95 s** (1.45-2.43; 3 of 15 above 2 s), so the goal is met there, with little to spare. First two words heard in 15 of 15, no gaps. With `--lose 0.6`, 4 of 5
 questions lose words and the test notices. Output: `~/ibeto-data/pdfchat/review/beta_2026-12-22`.
+
+## Step 5: hands-free and interruption (2026-12-23)
+A button "Hands-free" beside "Hold to talk". `ibeto/audio/vad.py` (Silero, which comes with faster-whisper) says when somebody starts and stops speaking; while
+it is on, the page sends iBeto on this computer all that the microphone hears, which is looked at and forgotten. Only one window listens at a time.
+- **Speaking over an answer** pauses its sound at once. Then: a question is asked; "stop" (in several languages) ends the sound; a cough lets it go on.
+- **Its own voice.** The browser cancels echo; iBeto does not rely on it. It compares the microphone with the sound it is playing (`likeness`): alike = echo, no start.
+  Comparing the words instead failed: Whisper makes up words from cut scraps ("Work.", "Jill?").
+- If it still hears itself twice in one answer, it speaks that answer to the end without listening, and says so.
+- Saying a sentence of the answer again while it is spoken is taken for echo when it is not recognised by its sound.
+
+Results, `scripts/pdf_handsfree_browser_test.py`: the real command and models in Chromium 145, saved synthetic questions played into a virtual microphone, one PDF:
+- **First word to silence:** 0.18-0.23 s in 5 interruptions, one run by itself (goal 0.3 s); 0.18-0.28 s in 5 more with echo at a tenth of the loudness.
+  The way out of the computer comes on top (0.03 s here, 0.25 s through Bluetooth). Over 35 later interruptions: median 0.21 s, 32 within 0.3 s, the slowest 0.58 s (why is not known).
+- **Its own voice:** 610 s in 64 answers, heard at 10 to 100 % of their loudness without echo cancellation: no question made up, no false pause. They are the
+  same 4 questions again and again, and the echo is clean, without a room: a real loudspeaker and microphone are still to be tried.
+- **Last word to first sound:** median 2.34 s, 10 questions. About 0.7 s of it is waiting to know that the speaker has finished; holding the button has no such wait (1.82 s, 5 questions).
+- First two words heard in 10 of 10. "Stop" said aloud ends the sound without a question. Hold-to-talk and page tests still pass.
+- When the echo is as loud as the person, only the Stop button or headphones interrupt.
+
+**First try by the user, with a real voice and microphone (2026-12-23, one conversation seen as a picture):** questions understood, follow-ups right. Two faults, both changed:
+- "So, can you tell me please what is?" was answered before it was finished. Now what is said before the answer is heard joins the question, and its beginning is
+  forgotten; a sentence that ends in an open word ("what is", "of the"; fixed lists in `ibeto/pdf/talk.py`) waits up to 1.5 s more. Test: pauses of 0.7 to 1.9 s
+  in two questions (synthetic voice), 21 of 21 became one whole question.
+- Page numbers under "I'm doing well". None are shown now when only a courtesy was said (a fixed list, whole sentences). The scores of the search cannot tell:
+  "Yeah, yeah, okay" is above some real questions.
+
+**The user's answers (same day):** interrupting worked "like a real interruption", and it did not answer its own voice. The last "Thank you." was never said: Whisper
+writes it (or "Amen") for hums, breaths and coughs, as sure as of real words, so hands-free these alone are taken for nothing. Voice: British, female, a little slow is
+preferred. After hearing four British voices the user chose **Ming 3.0's "UK_Charlotte", slower** (`ibeto/audio/zonos_worker.py`; MIT licence):
+- mlx-audio gives her sound only when a sentence is complete (0.6-1.8 s). Decoded step by step it is the same but for small differences (the difference is under 2 % of the loudness; the largest single one 0.04 where the peak is 0.47, in 4 sentences),
+  and starts after 0.10-0.16 s. Her own "slow" setting hardly slows (180 against 190 words a minute), so `ibeto/audio/stretch.py` stretches the time, speed 0.9, same pitch.
+- In the app: letting go to first sound 1.88 s median (5 questions, one run), no gaps; no question made up in 96 s of her own voice at 30 and 100 % echo.
+  Whisper read back 6 sentences with one slip ("Nest" for NIST), numbers right. Interruptions 0.18-0.30 s (5).
+- Joining a question after a pause cut "call" to "all" at 0.7 s; now only quiet pieces are left out: 28 of 28 whole, on a busy computer (one with a question mark inside).
+Other languages keep their Zonos voices.
+
+Not tested: these changes with a real voice; a cough; two people; music or television; WebKit hands-free. Then step 6, the voice.
+
+**Second try by the user (2026-12-23): two faults, both changed.**
+- "Hi there, how are you doing?" showed page numbers. Now any chain of the listed courtesies counts, with or without commas between them. A bare "Yes." also shows no pages.
+- Asked for an opinion and "any other reference", it said that the document has none; the paper cites many. The search had found none of its list, and the model
+  took its text for the whole document. Now a question for references (fixed list of words, `ibeto/pdf/talk.py`) gets parts of the document's own list on top of the usual
+  text, and a short instruction (`ibeto/prompts/pdf_references.md`). The list alone was not enough: the user's question still failed in 2 of 2.
+- `scripts/pdf_chat_references.py`, replies that name an author from the list, two runs of each question or more (much the same words each time). What the change gains is mostly the user's own question:
+  | | before | after |
+  |---|---|---|
+  | the user's own question | 0 of 3 | 2 of 2 |
+  | the other questions used while changing it | 53 of 55 (two sets of runs) | 26 of 26 (two wordings more) |
+  | questions written before, for checking | 18 of 22 | 20 of 22 (18 in one set of runs) |
+
+  The last two say that no reference is about Marx, which is true. The checking questions were read between the changes, so they are not independent.
+  Naming an author is a weak mark, so the replies were read too (by Claude): a version in between gave three titles to wrong authors, because the list was cut inside its
+  entries; none seen in the last version, but two replies describe a work (Conway 2005) by the title of another.
+- Questions without these words are not touched: same passages on 45 of 45 development questions and, with the change switched off and on, on 24 of 24 follow-ups.
+- Not found: a list without a heading or without years; works cited only in footnotes. Then it answers as before.
+- Not tested: lists in Japanese, French or Italian documents, or numbered [1], [2].
+
+### Independent review of step 5 (2026-12-23, of commit c6f880e)
+By a fresh instance of the same model family, with the files and the claims but not the author's reasons: it shares blind spots, and is no human grader.
+Findings 1-6 and 8 were checked by running its scripts again in the app or on the functions, 7 on made-up lists, 9 on two of its four sentences:
+| finding | verdict | what was done |
+|---|---|---|
+| "Who else should work on incident response?" was answered with citations, the answer lost | confirmed, 4 of 4 | fewer words count; the instruction first asks what is wanted. 11 such questions, 2 runs: no answer lost, though 3 of 22 replies add citations |
+| the 69 questions with the same passages hold none of these words, so they could not show it | confirmed | said above; `--part content` asks such questions |
+| a pause inside a question that interrupts an answer: two questions | confirmed, 4 of 5 | joined, 5 of 5; now in the browser test |
+| "Stop please", "Okay, stop", "Wait" did not stop it; "Go on" was taken for echo | confirmed | chains of stop words and "please"; a short list of requests |
+| microphone gone or refused: the page still said "Hands-free: on" | confirmed | opens the one that is left, or switches off and says so |
+| iBeto slow for 3.5 s: hands-free off, with a wrong message | confirmed | the limit had counted one channel of two; long waits are sent in parts (7 s tried) |
+| list of references with its heading on every page, followed by an appendix, or in the first half | confirmed | all three found, on made-up lists |
+| "any chain of courtesies" too strong | confirmed | reworded, common ones added |
+| "at most 0.011" is exceeded | confirmed | corrected above |
+| two interruptions of 0.30-0.31 s not mentioned | confirmed | corrected above, with 35 new ones |
+
+After the changes: 284 tests pass (2 skipped), same passages on 45 of 45, all browser tests pass, no question made up in 42 s of its own voice at full loudness without echo cancellation.
+Not covered by anyone: a real room after these changes, other browsers hands-free, a human grader.
+Output: `~/ibeto-data/pdfchat/review/natural_2026-12-23`.
 
 ### Voice models to try for the natural version (model cards read on 2026-12-22, nothing run)
 | model | what | licence | on this Mac |

@@ -65,6 +65,12 @@ def test_book_numbers():
     assert M.pass_at_k(5, 2, 2) == pytest.approx(0.70) and M.pass_hat_k(5, 2, 2) == pytest.approx(0.10)
 
 
+def test_judged_rate_is_undone_by_the_correction():
+    assert M.judged_rate(0.82, 0.90, 0.75) == pytest.approx(0.783)
+    for theta in (0, 0.3, 1):
+        assert M.corrected_success_rate(M.judged_rate(theta, 0.9, 0.75), 0.9, 0.75) == pytest.approx(theta)
+
+
 def test_clustered_se_reduces_to_naive_for_singletons_and_grows_with_correlation():
     rng = np.random.default_rng(0)
     v = rng.integers(0, 2, 60).tolist()

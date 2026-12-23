@@ -60,7 +60,7 @@ Two ways to talk to iBeto, and they take commands differently:
 | `--voice` | Push-to-talk voice: speech in, spoken reply out |
 | `--pdf FILE` | Typed questions about a PDF, answered on this computer (experimental; models: `pdf_*` in `configs/ibeto.toml`) |
 | `--pdf FILE --web` | The same in a browser page: the PDF on one side, the conversation on the other; click a page number to go to that page |
-| `--pdf FILE --web --voice` | The same, and you can hold a button and ask out loud; the answer is spoken (Apple silicon) |
+| `--pdf FILE --web --voice` | The same, and you can hold a button and ask out loud; the answer is spoken. "Hands-free" listens without the button, and you can speak over an answer (Apple silicon) |
 | `--lang CODE` / `-l` | Lock the spoken language for a focused practice session (e.g. `-l de`, `-l french`, `-l ja`); `all` = auto-detect the mix (default). Reduces short-phrase misdetection. |
 | `--resume` | Continue the previous conversation |
 | `--think` | Start with reasoning mode on (default off) |
