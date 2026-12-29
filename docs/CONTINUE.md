@@ -139,3 +139,8 @@ longer true in the sections above. This file is edited on branch `mac-mini` only
 - 2026-12-29: chat ids come from `mobile/assets/packs.json` (`android_ui.COURSE_IDS`, passed to iOS in the plan's `chats`).
 - 2026-12-29: the mini has Xcode 27.2 and knows "Espinosa phone", but no Android SDK. The released German pack is in
   `~/ibeto-data/packs/de.pack.sqlite` (sha256 checked against `models.ts`). `npm ci` was run in `mobile`.
+- 2026-12-29: iPhone build from the mini: `npx react-native run-ios --device` fails here ("No simulator available with udid
+  undefined": xctrace lists the phone offline). Works: `xcodebuild -workspace IBeto.xcworkspace -scheme IBeto -configuration
+  Release -destination id=00008140-001C65E23C69801C -derivedDataPath build/device -allowProvisioningUpdates build`, then
+  `xcrun devicectl device install app --device 00008140-001C65E23C69801C build/device/Build/Products/Release-iphoneos/IBeto.app`.
+  Installed 0.4.0 (10) from `mac-mini` on 29 Dec, trusted by the user: the profile ends about 5 January. CocoaPods 1.17 via brew.
