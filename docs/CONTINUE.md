@@ -155,3 +155,6 @@ longer true in the sections above. This file is edited on branch `mac-mini` only
   it up in the course and answers, or says the course does not have it; the model never writes the answer. Before
   building: about 50 real learner wordings in several languages, written before any run; pass rule set first (beats the
   pattern list in `howSay.ts`, never turns an ordinary message into a lookup); measure the wait on the phone.
+- 2026-12-29: user on the iPhone: "How you say my house is beautiful in Spanish?" got "free chat not available". A course
+  without chat now says the course does not have «X» yet and Beto won't make it up (route `say:none`, 5 reply languages,
+  `SayStrings.missing`); ordinary messages still get the notice. Test failed before, passes after; jest 4179.

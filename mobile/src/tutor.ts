@@ -314,6 +314,12 @@ async function courseTurn(
     const other = otherCourseStrings(language);
     const practise = target === 'fr' ? fp.practise : other.practise;
     const then = quiz?.asked ? courseStrings(language).absentQuizOpen(quizAsk(quiz.asked, language, target)) : practise;
+    const ask = sayAsked(text, target);
+    if (ask) { // "how do I say X?" that the course cannot answer: say so, not "chat unavailable"
+      return {messages: [...messages, {role: 'user', content: text, code: true},
+        byCode(`${sayStrings(language).missing(targetName(target, language), ask.phrase)} ${then}`)],
+        quiz, stats: null, facts: '', route: 'say:none'};
+    }
     const cov = coverageSays(pack, target, language);
     return {messages: [...messages, {role: 'user', content: text, code: true},
       byCode(target === 'fr' ? fp.chatUnavailable(cov, then) : other.chatUnavailable(targetName(target, language), cov, then))],

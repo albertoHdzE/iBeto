@@ -589,28 +589,35 @@ export type SayStrings = {
   /** exact: the course's gloss matches; else the closest the course has */
   head: (name: string, exact: boolean) => string;
   chapters: (titles: string[]) => string;
+  /** a course without chat asked for a phrase it does not have: said plainly, nothing made up */
+  missing: (name: string, phrase: string) => string;
 };
 
 const SAY: Record<CourseLocale, SayStrings> = {
   English: {
     head: (n, e) => (e ? `In ${n}, from the course:` : `The closest the ${n} course has:`),
     chapters: ts => `${ts.length > 1 ? 'Chapters' : 'Chapter'}: ${ts.join('; ')}`,
+    missing: (n, p) => `The ${n} course doesn't have «${p}» yet, and Beto won't make it up.`,
   },
   Spanish: {
     head: (n, e) => (e ? `En ${n}, según el curso:` : `Lo más parecido que tiene el curso de ${n}:`),
     chapters: ts => `${ts.length > 1 ? 'Capítulos' : 'Capítulo'}: ${ts.join('; ')}`,
+    missing: (n, p) => `El curso de ${n} aún no tiene «${p}», y Beto no se lo inventa.`,
   },
   French: {
     head: (n, e) => (e ? `En ${n}, d'après le cours :` : `Le plus proche dans le cours de ${n} :`),
     chapters: ts => `${ts.length > 1 ? 'Chapitres' : 'Chapitre'} : ${ts.join('; ')}`,
+    missing: (n, p) => `Le cours de ${n} n'a pas encore « ${p} », et Beto ne l'invente pas.`,
   },
   Italian: {
     head: (n, e) => (e ? `In ${n}, dal corso:` : `La cosa più vicina nel corso di ${n}:`),
     chapters: ts => `${ts.length > 1 ? 'Capitoli' : 'Capitolo'}: ${ts.join('; ')}`,
+    missing: (n, p) => `Il corso di ${n} non ha ancora «${p}», e Beto non se lo inventa.`,
   },
   Portuguese: {
     head: (n, e) => (e ? `Em ${n}, segundo o curso:` : `O mais próximo no curso de ${n}:`),
     chapters: ts => `${ts.length > 1 ? 'Capítulos' : 'Capítulo'}: ${ts.join('; ')}`,
+    missing: (n, p) => `O curso de ${n} ainda não tem «${p}», e Beto não o inventa.`,
   },
 };
 

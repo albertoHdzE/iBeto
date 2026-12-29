@@ -101,6 +101,18 @@ test('a learner\'s English without "do" (seen on the iPhone, 29 Dec): Spanish, n
   expect(r.messages[r.messages.length - 1].content).toContain('¡Hola!');
 });
 
+test('no chat, a phrase the course does not have (seen on the iPhone, 29 Dec): said so, not "chat unavailable", nothing made up', async () => {
+  const es = nodeDb(path.join(ASSETS, 'es.pack.sqlite'));
+  const r = await turn(null, es, 'Spanish', null, null, [], 'How you say my house is beautiful in Spanish?', () => {});
+  expect(r.route).toBe('say:none');
+  const said = r.messages[r.messages.length - 1];
+  expect(said.code).toBe(true);
+  expect(said.content).toContain('«my house is beautiful»');
+  expect(said.content).not.toMatch(/no está disponible/u);
+  const other = await turn(null, es, 'Spanish', null, null, [], '¿qué haces hoy?', () => {});
+  expect(other.route).toBe('es:unavailable'); // an ordinary message still gets the notice
+});
+
 test('Japanese (no chat): the course still answers "how do I say"', async () => {
   const r = await turn(null, ja, 'English', null, null, [], 'how do I say house?', () => {});
   expect(r.route).toBe('say:exact');

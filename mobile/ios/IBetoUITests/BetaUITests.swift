@@ -330,9 +330,9 @@ final class BetaUITests: XCTestCase {
 
   // MARK: tests
 
-  /// Clean install: the chat list shows every course; the bundled French course and Japanese preview are there
-  /// without any download (their lesson paths: test3CoursePaths); the German pack downloads in the German chat; its
-  /// quiz; chats per course keep their chapter; relaunch.
+  /// Clean install: the chat list shows every course; the bundled courses are there without any download (their
+  /// lesson paths: test3CoursePaths); the German pack downloads in the German chat; a German chapter starts with its
+  /// words; chats per course keep their chapter; relaunch.
   func test1FreshInstall() {
     app.launch()
     byId("chat-de", 60)
@@ -357,10 +357,14 @@ final class BetaUITests: XCTestCase {
     tap("Get the German pack", .prefix)
     find("Downloading the German pack", .prefix, 30)
     gone(["Downloading the German pack", "Get the German pack"], .prefix, 900)
-    lesson("Kapitel 1: Willkommen in Würzburg!")
-    quiz("dib-01")
-    shot("a4_german_quiz")
-    tap("Stop quiz")
+    // a German chapter starts with its word cards (build 8+: no Quiz button; German's practice: android_practice_test.py)
+    tapId("open-class")
+    tapId("class-chapters")
+    tapScrolling("Kapitel 1: Willkommen in Würzburg!")
+    tapId("start-chapter")
+    byId("words-count", 30)
+    shot("a4_german_words")
+    tap("‹ Close")
     toTab("profile")
     find("German pack v2 · retrieval v2", .contains, 10)
 
