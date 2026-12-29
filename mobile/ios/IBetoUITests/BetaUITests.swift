@@ -223,7 +223,16 @@ final class BetaUITests: XCTestCase {
     XCTAssertTrue(input.waitForExistence(timeout: 10), "no answer field")
     if !input.isHittable { app.scrollViews.firstMatch.swipeUp(velocity: .slow) }
     input.tap()
+    // a new simulator's keyboard can drop the first keys ("le commerce" became "lommerce"): wait for it, then check
+    // the field holds what was meant, and type it again once if not (the verdict must be the app's, not the keyboard's)
+    XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10), "no keyboard")
     input.typeText(text)
+    if (input.value as? String) != text {
+      let typed = (input.value as? String) ?? ""
+      input.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: typed.count + 2))
+      input.typeText(text)
+    }
+    XCTAssertEqual(input.value as? String, text, "the answer field does not hold what was typed")
   }
 
   /// Back from an open step to the chapter's step list (a finished step may already have returned there).

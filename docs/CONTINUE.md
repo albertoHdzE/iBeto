@@ -144,3 +144,6 @@ longer true in the sections above. This file is edited on branch `mac-mini` only
   Release -destination id=00008140-001C65E23C69801C -derivedDataPath build/device -allowProvisioningUpdates build`, then
   `xcrun devicectl device install app --device 00008140-001C65E23C69801C build/device/Build/Products/Release-iphoneos/IBeto.app`.
   Installed 0.4.0 (10) from `mac-mini` on 29 Dec, trusted by the user: the profile ends about 5 January. CocoaPods 1.17 via brew.
+- 2026-12-29: iOS simulator run A passed (11 chapters, all courses); details in `docs/research/device_checks_2026-12-29.md`.
+  The mini needed the iOS 27.2 simulator (`xcodebuild -downloadPlatform iOS`, 8.3 GB); there is no "iPhone 17", use
+  `--device-type "iPhone 17 Pro"`.

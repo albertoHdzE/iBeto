@@ -68,3 +68,15 @@ The two new answers were checked on the computer first (jest, `turn`): both come
 
 The mini has Xcode and knows the iPhone, but no Android SDK. Android needs the SDK and an emulator (heavy in 8 GB) or the
 Studio. Results go in a new section below, with the date, the build, the device and the screens that failed.
+
+## Results
+
+**29 December, iOS simulator (iPhone 17 Pro, iOS 27.2), Release build from `mac-mini`, A (`test3CoursePaths`): passed.**
+One run, 30 minutes, marked by the script; 83 screens saved in `~/ibeto-data/qa/ios_2026-12-29`. All 11 chapters, every
+planned verdict and score as written above (read on the screens, e.g. Saludamos "¿Que tal?" → "Not accepted: check the
+accents.", 7 of 9 and 10 of 12; Expresiones con tener 5 of 7 and 4 of 6), finished steps still ticked after the restart.
+The first run failed on its first typed answer: the new simulator's keyboard dropped "le c" ("lommerce" → "Not quite.").
+A keyboard fault, not the app's; the test now waits for the keyboard and checks the field holds what was meant before
+the verdict is read. This also showed the check can fail.
+
+Not yet: B (Android only: the Studio), C (the user, on the iPhone, build installed 29 December).
