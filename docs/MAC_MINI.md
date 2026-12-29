@@ -1,22 +1,26 @@
 # Continue iBeto on the Mac mini
 
-Written 2026-12-29 on the Mac Studio (M3 Ultra, 96 GB). This is the current transfer document; `HANDOFF.md` is the older one
-(first Mac mini → Mac Studio) and is kept for its history.
+Written 2026-12-29 on the Mac Studio (M3 Ultra, 96 GB). This page is the setup. Where the work stands, how we work and what comes next is in
+[CONTINUE.md](CONTINUE.md). `HANDOFF.md` is the older move (first Mac mini → Mac Studio), kept for its history.
 
 ## 1. Clone and set up
 
 ```bash
 brew install uv node cmake poppler ffmpeg gh
 gh auth login
-git clone https://github.com/albertoHdzE/iBeto.git && cd iBeto
-git switch feature/pdf-chat-talk      # the newest work; main does not have it yet
+git clone -b mac-mini https://github.com/albertoHdzE/iBeto.git && cd iBeto      # the mini's own branch
 uv sync                               # Python 3.12 and the exact library versions of uv.lock
 uv run pytest -q                      # tests that need files outside git skip themselves
-./scripts/setup_pdf.sh                # PDF chat: builds llama.cpp's server, downloads three models (3.4 GB)
-./scripts/ibeto --pdf FILE --web --voice
 ```
 
-The first `--voice` start also downloads Whisper and the voices. The plain chat (`./scripts/ibeto`) needs LM Studio with a model;
+Only to try PDF chat with typed questions:
+
+```bash
+./scripts/setup_pdf.sh                # builds llama.cpp's server, downloads three models (3.4 GB)
+./scripts/ibeto --pdf FILE
+```
+
+The plain chat (`./scripts/ibeto`) needs LM Studio with a model;
 `./scripts/setup.sh` checks that.
 
 **Memory: the mini is an M2 with 8 GB.** Measured on the Studio on 2026-12-29, one run, the garden-path paper open, one question asked:
@@ -61,32 +65,12 @@ for d in pdfs frozen frozen2 out spoken text; do rsync -a "$S:ibeto-data/pdfchat
 `cd mobile && npm ci && npx jest`, then `mobile/README.md`. Building needs Xcode and CocoaPods (`cd ios && pod install`) with the same Apple
 account signed in, or Android Studio with `ANDROID_HOME=$HOME/Library/Android/sdk`. Used on the Studio: Node 25.8, CocoaPods 1.17, Xcode 27.2.
 
-## 4. Where the work stands
+## 4. Two computers, one project
 
-- **`main`** (cda6bd5): the phone app with its courses, and PDF chat with hands-free talk, interruption and the Charlotte voice (PR 1, 2, 3).
-- **`feature/pdf-chat-talk`**: the first step from "reading" to "a talk". iBeto notices whether one asks the paper, speaks to iBeto, or tells
-  something of one's own. Not merged, no independent review, not tried with a real voice.
-  Results and weak points: end of `docs/research/pdf_chat_computer_plan_2026-12-22.md`.
-- All other branches are older; their work is in `main`, except `s4-a2-baseline`, an experiment that is never merged.
+| computer | work | branch |
+|---|---|---|
+| Mac mini | the app and its courses | `mac-mini` (from `main`) |
+| Mac Studio | PDF chat with voice | `feature/pdf-chat-talk` |
 
-Next for PDF chat: the user tries this step with a real voice; then an independent review and a pull request; then the rest of the talk
-("mm-hm", "OK, go ahead", spoken style, tone) or the internet search. Which of these two comes first is the user's decision and is open.
-The frozen questions have never been run and can be spent only once.
-
-Next for the app (plan of 2026-12-19, `docs/research/handoff_2026-12-18b.md`): the courses stay as they are, then a check of every course on a
-real phone and an Android run, then a release. After that: Japanese writing, voice, images (`docs/research/roadmap_2026-12-17.md`).
-
-## 5. Rules that a new session must know
-
-- Commits carry the user's name only, without a Claude co-author line.
-- Teaching content only from sources in `docs/content/SOURCES.md` (`CLAUDE.md`).
-- The app must make people remember and produce: no translation in view by default, a hint counts as a miss, spaced review.
-- PDF chat: Claude tests the questions, not the user; no loss of answer quality for speed. "Capacidad de trabajo" is wrong for working memory
-  capacity; right is "capacidad de memoria de trabajo".
-- An independent review by a fresh instance comes before "done"; ask the user before starting one.
-- The project is open and may be public, but never keys or passwords.
-
-## 6. Two computers, one project
-
-`git pull` before starting, commit and `git push` before leaving. Work on a branch on one computer at a time.
-On the Studio this branch lives in `.claude/worktrees/pdf-natural`; its main folder holds old drafts of 14 December that later versions replaced.
+`git pull` before starting, commit and `git push` before leaving. Each computer stays on its own branch; both go to `main` by pull request.
+All other branches are older and their work is in `main`, except `s4-a2-baseline`, an experiment that is never merged.
