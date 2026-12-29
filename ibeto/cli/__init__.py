@@ -496,7 +496,7 @@ def _ask_pdf_in_terminal(session, stats: bool) -> int:
             continue
         if _stream_and_print(session, session.backend, user, stats) is None:
             return 1
-        print(f"\033[90m[from pages {', '.join(map(str, session.pages))}]\033[0m\n")
+        print(f"\033[90m[from pages {', '.join(map(str, session.pages))}]\033[0m\n" if session.pages else "")
 
 
 def _ask_pdf_in_browser(session, pdf: Path, voice: bool) -> int:

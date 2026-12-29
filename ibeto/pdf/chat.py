@@ -5,7 +5,7 @@ Page text has one owner, ibeto.packs.lesson_path.pdf_page.
 """
 import re
 import sqlite3
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -96,11 +96,12 @@ class Index:
             return []
         return np.argsort(-(self.vectors @ _unit(self.embed([query], True))[0]))[:k].tolist()
 
-    def candidates(self, query: str, pool: int, opening: int = 0) -> list[int]:
+    def candidates(self, query: str, pool: int, opening: int = 0, leave_out: Collection[int] = ()) -> list[int]:
         """For a reranker: the best chunks by meaning, `opening` of the places kept for the start of the document, where
-        it says what it is, who wrote it and when ("when did this framework come out?" names nothing to search for)."""
-        first = list(range(min(opening, len(self.chunks))))
-        rest = [i for i in self.meaning(query, pool) if i not in first]
+        it says what it is, who wrote it and when ("when did this framework come out?" names nothing to search for).
+        Chunks in `leave_out` are not searched."""
+        first = [i for i in range(min(opening, len(self.chunks))) if i not in leave_out]
+        rest = [i for i in self.meaning(query, pool + len(leave_out)) if i not in first and i not in leave_out]
         return [*rest[:pool - len(first)], *first]
 
     def ranking(self, query: str, pool: int = 20, mode: str = "hybrid") -> list[int]:
@@ -172,7 +173,7 @@ def gather(chunks, ranked: list[int], budget: int, around: int = 0) -> list[Hit]
     return out
 
 
-def messages(question: str, hits: list[Hit], language: str, history: list[dict] = ()) -> list[dict]:
+def messages(question: str, hits: list[Hit], language: str, history: list[dict] = (), prompt: str = "pdf_chat") -> list[dict]:
     passages = "\n\n".join(f"[{i}] {h.text}" for i, h in enumerate(hits, 1))
-    system = load_prompt("pdf_chat").replace("{language}", language).replace("{passages}", passages)
+    system = load_prompt(prompt).replace("{language}", language).replace("{passages}", passages)
     return [{"role": "system", "content": system}, *history, {"role": "user", "content": question}]

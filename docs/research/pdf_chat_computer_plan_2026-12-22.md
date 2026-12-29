@@ -252,6 +252,30 @@ with links; document answers must not get worse. To say on the page: with the sw
 
 Also open: why an interruption sometimes takes 0.58 s; the last changes with a real voice and room; the frozen questions (still not run).
 
+**Third try by the user (2026-12-23), a conversation about the garden-path paper.** Run again with the same words, the same faults came back. Two changed:
+- "Main purpose, materials and methods?" was answered from a limitation, and with one of the two experiments: 5 of the 6 passages were the paper's bibliography (its titles
+  look like the question). The list of references is now searched only when somebody asks for references. Now the purpose is right; the second experiment is still left out.
+  Of 77 development questions 18 get other passages; the answer is in the passages for 51 before and after.
+- "Any other similar source in order to compare?" was not taken for a question for references. Now it is, and works from the list are named.
+- Development questions, three runs, marked blind by Claude: see `~/ibeto-data/pdfchat/out/talk`; 30 of 32 right and 13 of 13 declined in each (en7 and en9 wrong, as before), follow-ups 19 of 21 and 3 of 3 (one run).
+
+**First step of the talk (agreed by the user, 2026-12-23): what kind of thing is said?** Until now every sentence was a question to the document, so "I mean you" and the
+user's own study got "the document does not...". Now `PdfSession.kind_of` says one of three:
+| kind | answer | pages |
+|---|---|---|
+| a question to the paper; also whenever in doubt | as before, same prompt | yes |
+| a word to iBeto itself, a courtesy, "may I ask you something?" | `pdf_itself.md`, without the document | no |
+| something of the speaker's own, or "what do you think?" | `pdf_own.md`: reacts, links it to the paper, says which ideas are its own | of the parts it was given |
+Fixed rules first (`ibeto/pdf/talk.py`): asking for references, or a sentence without "I", "you" and the like, is always for the paper; a plain statement in a talk about
+one's own things goes on with it. Only then Qwen3-4B decides (`pdf_kind.md`), about 0.08 s.
+- `scripts/pdf_chat_talk.py`, sentences written before the code: development 21 of 22, checking set 18 of 20; the three misses went to the paper, the safe side.
+  105 of 105 development questions, follow-ups and requests for references stay with the paper; 45 of 45 and 24 of 24 get the same passages as before this step.
+  The fixed rule for statements came after the checking set was read, from a replay of the user's conversation; the numbers did not change.
+- **Weak:** in one's-own talk the 4B model sometimes misreads the paper (1 of 3 replies to "I just try everything" said that the "shared" process is between two people) and
+  often stresses the difference first. Gemma 4 E4B with the same prompts: duller, no more reliable. A larger model has not been tried.
+- A sentence misheard ("student" for "study") is still taken as heard.
+- Not tested: a real voice; Japanese, Chinese and Arabic, where only the model decides.
+
 ### Voice models to try for the natural version (model cards read on 2026-12-22, nothing run)
 | model | what | licence | on this Mac |
 |---|---|---|---|

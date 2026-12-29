@@ -59,6 +59,15 @@ def test_reference_list_is_found_by_its_last_heading_and_the_years_after_it():
     assert reference_list([*LIST[:10], *pages, *(Chunk(9, f"Appendix A. Item {i}.") for i in range(20))]) == [10, 11, 12, 13, 14]
 
 
+def test_the_list_of_references_is_not_searched_unless_asked_for(monkeypatch):
+    monkeypatch.setattr("ibeto.pdf.session.rerank", lambda url, q, chunks, order: sorted(order, reverse=True))  # likes the list best
+    ix = Index(LIST, lambda texts, q: np.ones((len(texts), 2)))
+    assert set(find(ix, "", "Purpose and methods?")[1]) == set(range(11))  # 10 holds the end of the text
+    assert set(find(ix, "", "Any other references?")[1]) == set(range(13))
+    assert len(find(ix, "", "Purpose and methods?", pool=8, opening=2)[1]) == 8  # the places are filled with text
+    assert set(find(Index(LIST[9:], ix.embed), "", "What about cats?")[1]) == {0, 1, 2, 3}  # a bibliography: nearly all list
+
+
 def test_asked_for_references_some_of_the_list_come_on_top_and_nothing_else_changes(monkeypatch):
     monkeypatch.setattr("ibeto.pdf.session.rerank", lambda url, q, chunks, order: sorted(order))
     ix = Index(LIST, lambda texts, q: np.ones((len(texts), 2)))
@@ -146,10 +155,13 @@ def test_short_question_keeps_the_language_of_the_conversation():
 
 
 class FakeBackend:
-    def __init__(self):
-        self.seen = []
+    def __init__(self, kind="A"):
+        self.seen, self.kind, self.asked = [], kind, 0
 
     def chat(self, messages):
+        if messages[1]["content"].endswith("Letter:"):
+            self.asked += 1
+            return self.kind
         assert messages[1]["content"].endswith("They say now: Why?") and "in English" in messages[0]["content"]
         return " Why do cats sleep? "
 
@@ -175,6 +187,42 @@ def test_each_question_gets_its_own_passages_and_pages():
         list(s.stream("Why?"))
     last = s.backend.seen[-1]
     assert len(last) == HISTORY + 2 and last[0]["role"] == "system" and last[1]["role"] == "user"
+
+
+@pytest.mark.parametrize(("letter", "said", "kind"), [
+    ("B", "Can you search the internet?", "itself"), ("C", "I once studied the brain.", "own"), (" C.", "My brother does that.", "own"),
+    ("B", "What is a cat?", "paper"), ("C", "Do you have any other references?", "paper"),  # the fixed rules come first
+    ("?", "I like cats.", "paper"), ("", "I like cats.", "paper"), (None, "I like cats.", "paper"), ("A", "Thank you!", "itself"), ("A", "I want to ask you something, can I?", "itself"), ("A", "¿Te puedo hacer una pregunta? ¿Puedo?", "itself"), ("A", "Can I use this puzzle?", "paper"), ("B", "あなたは誰ですか", "itself")])
+def test_kind_of_thing_said_is_the_paper_in_doubt(letter, said, kind):
+    assert PdfSession(FakeBackend(letter), None).kind_of(said) == kind
+
+
+def test_only_a_word_to_ibeto_itself_is_answered_without_the_document():
+    s = PdfSession(FakeBackend("B"), lambda *t: pytest.fail("searched"))
+    list(s.stream("Can you search the internet?"))
+    assert s.pages == [] and "cannot search the internet" in s.messages[0]["content"] and "{" not in s.messages[0]["content"]
+    s = PdfSession(FakeBackend("C"), lambda *t: [Hit(3, "Cats sleep.", 0)])
+    list(s.stream("I have a cat."))
+    assert s.pages == [3] and "Cats sleep." in s.messages[0]["content"] and "Use ONLY the passages" not in s.messages[0]["content"]
+    s.rewriter = FakeBackend("A")
+    list(s.stream("Why?"))
+    assert s.kind == "paper" and "Use ONLY the passages" in s.messages[0]["content"]
+
+
+def test_a_statement_goes_on_with_a_talk_about_ones_own_things():
+    s = PdfSession(FakeBackend("A"), None)
+    s.messages += [{"role": "user", "content": "I study brains."}, {"role": "assistant", "content": "Nice. What data did you use?"}]
+    assert s.kind_of("Brain scans from an open archive.") == "paper"
+    s.kind = "own"
+    assert s.kind_of("Brain scans from an open archive.") == s.kind_of("Yes.") == "own"
+    for x in ("What did they find in this paper?", "Brain scans. And they?", "Tell me about the second experiment.", "Any other references?"):
+        assert s.kind_of(x) == "paper"
+
+
+def test_no_emoji_is_shown_or_spoken():
+    s = PdfSession(FakeBackend("B"), None)
+    s.backend.stream = lambda messages: iter(["Sure, ", "go ahead 😊", "❤️", " ¿sí? 本"])
+    assert list(s.stream("Can you hear me well?")) == ["Sure, ", "go ahead ", " ¿sí? 本"]
 
 
 def test_two_searches_take_turns():

@@ -58,9 +58,9 @@ _MD_HDR = re.compile(r"^\s{0,3}#{1,6}\s*", re.M)
 _MD_BULLET = re.compile(r"^\s{0,3}(?:[*\-+]|\d+[.)])\s+", re.M)
 _MD_QUOTE = re.compile(r"^\s{0,3}>\s?", re.M)
 _MD_MARKS = re.compile(r"\*\*|\*|__|_|~~|`+")
-_EMOJI = re.compile(
+EMOJI = re.compile(
     "[\U0001f000-\U0001faff\U00002600-\U000027bf\U0001f1e6-\U0001f1ff"
-    "←-⇿⌀-⏿⬀-⯿]"
+    "←-⇿⌀-⏿⬀-⯿\ufe0f\u200d]"
 )
 
 
@@ -72,7 +72,7 @@ def clean_for_speech(text: str) -> str:
     t = _MD_BULLET.sub("", t)
     t = _MD_QUOTE.sub("", t)
     t = _MD_MARKS.sub("", t)
-    t = _EMOJI.sub("", t)
+    t = EMOJI.sub("", t)
     return re.sub(r"[ \t]+", " ", t).strip()
 
 

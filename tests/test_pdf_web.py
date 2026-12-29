@@ -262,10 +262,11 @@ def test_kinds_of_things_said():
     for x in ("Oh well, thank you. Let's speak about this paper.", "How are the students?", "Well, why?", "", "?", "Hi there, how are the results?", "Goodness"):
         assert not is_courtesy(x)
     for x in ("Do you have any personal opinion about the conclusions? I mean, do you have any other reference to talk about it?", "Who else wrote about this?",
+              "Do you have any other similar source in order to kind of compare?", "Can you find any other similar kind of study?",
               "Is there anybody else who found something similar?", "¿Hay otros estudios?", "Welche Quellen gibt es?", "Quelles sont les références ?", "参考文献はありますか"):
         assert asks_for_references(x)
     for x in ("What did the other group do?", "Who else took part?", "What are the sources of risk?", "¿Qué es más importante?", "Was ist die Quelle des Problems?", "", "Who else should work on incident response?",
-              "Which other sources of risk are there?", "What was the reference group?", "What other work do they plan?", "What further research do they suggest?", "¿Cuándo es la cita?"):
+              "Which other sources of risk are there?", "What other kinds of sources of risk are there?", "Which other sources in the text?", "What was the reference group?", "What other work do they plan?", "What further research do they suggest?", "¿Cuándo es la cita?"):
         assert not asks_for_references(x)
     for x in ("So, can you tell me please what is?", "And what about the", "¿Qué dice el autor de la?", "Was ist die", "Tell me..."):
         assert is_unfinished(x)
