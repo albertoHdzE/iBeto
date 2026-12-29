@@ -63,7 +63,7 @@ Last release 0.4.0, build 10 (17 December). English and Spanish were added after
 | Spanish (Trayectos Vol. 1) | built in, 31 units | no | yes, 20 December, but not its recordings |
 
 **The user's plan (19 December):** keep the courses as they are (English is frozen) → check every course on a real device, plus Android → release.
-After the release: Japanese writing (kana, then kanji) → voice → images. Reasons and later ideas: `docs/research/roadmap_2026-12-17.md`.
+After the release: **first** "the model understands, the code answers" (below) → Japanese writing (kana, then kanji) → voice → images. Reasons and later ideas: `docs/research/roadmap_2026-12-17.md`.
 
 ## 6. Your work on the mini: every course checked, then the release
 
@@ -150,3 +150,8 @@ longer true in the sections above. This file is edited on branch `mac-mini` only
 - 2026-12-29: user on the iPhone: "How you say hello in Spanish?" got "chat not available" although Beto's hello invites
   that question and the course has ¡Hola!. The helper verb is now optional in `howSay.ts` ("how you/I say X"); jest test
   with the user's words failed before the fix.
+- 2026-12-29, the user's decision: no more case-by-case patterns for what a learner means. Right after the release: the
+  phone model only reads the message and returns the phrase asked about (or "not that kind of question"); the code looks
+  it up in the course and answers, or says the course does not have it; the model never writes the answer. Before
+  building: about 50 real learner wordings in several languages, written before any run; pass rule set first (beats the
+  pattern list in `howSay.ts`, never turns an ordinary message into a lookup); measure the wait on the phone.
