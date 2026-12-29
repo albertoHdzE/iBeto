@@ -91,6 +91,16 @@ test('the reply: code-written, the forms with their glosses, the chapter, the so
   expect(m.aside).toMatch(/Deutsch im Blick.*CC BY 4\.0/u);
 });
 
+test('a learner\'s English without "do" (seen on the iPhone, 29 Dec): Spanish, no chat, still answers from the course', async () => {
+  const es = nodeDb(path.join(ASSETS, 'es.pack.sqlite'));
+  for (const q of ['How you say hello in Spanish?', 'how I say good morning']) {
+    const r = await turn(null, es, 'Spanish', null, null, [], q, () => {});
+    expect(r.route).toBe('say:exact');
+  }
+  const r = await turn(null, es, 'Spanish', null, null, [], 'How you say hello in Spanish?', () => {});
+  expect(r.messages[r.messages.length - 1].content).toContain('¡Hola!');
+});
+
 test('Japanese (no chat): the course still answers "how do I say"', async () => {
   const r = await turn(null, ja, 'English', null, null, [], 'how do I say house?', () => {});
   expect(r.route).toBe('say:exact');

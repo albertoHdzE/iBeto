@@ -24,7 +24,8 @@ const GREETING = /^(?:(?:hey|hi|hello|ok|okay|so|and|hola|oye|salut|ciao|ol[aá]
 
 // the phrase is the rest of the message after one of these
 const TO = [
-  /^how (?:do|would|can|could|should|does) (?:i|you|we|one|someone) say\s+(.+)$/iu,
+  // the helper verb optional: learners write "how you say X", "how I say X"
+  /^how (?:(?:do|would|can|could|should|does) )?(?:i|you|we|one|someone) say\s+(.+)$/iu,
   /^how (?:to|is one to) say\s+(.+)$/iu,
   // "the French word for X": the language named goes to the end, where it is checked like "X in French"
   new RegExp(`^what(?:'s| is) (?:the (${LANG_WORDS}) )?(?:word|phrase|expression) for\\s+(.+)$`, 'iu'),

@@ -147,3 +147,6 @@ longer true in the sections above. This file is edited on branch `mac-mini` only
 - 2026-12-29: iOS simulator run A passed (11 chapters, all courses); details in `docs/research/device_checks_2026-12-29.md`.
   The mini needed the iOS 27.2 simulator (`xcodebuild -downloadPlatform iOS`, 8.3 GB); there is no "iPhone 17", use
   `--device-type "iPhone 17 Pro"`.
+- 2026-12-29: user on the iPhone: "How you say hello in Spanish?" got "chat not available" although Beto's hello invites
+  that question and the course has ¡Hola!. The helper verb is now optional in `howSay.ts` ("how you/I say X"); jest test
+  with the user's words failed before the fix.
