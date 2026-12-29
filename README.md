@@ -25,9 +25,8 @@ possible; see `docs/HANDOFF.md`.
 Deliberately postponed (added later, one capability at a time):
 tools/automation, semantic long-term memory.
 
-> **Moving machines?** `docs/HANDOFF.md` is the full transfer document (state,
-> measurements, constraints, roadmap, acceptance tests) for continuing this
-> project on different hardware.
+> **Moving machines?** `docs/MAC_MINI.md` is the current transfer document: setup,
+> what is not in git, where the work stands. `docs/HANDOFF.md` is the older one.
 
 ## Requirements
 
