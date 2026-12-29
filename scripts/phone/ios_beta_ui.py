@@ -86,6 +86,7 @@ def main():
     ap.add_argument("--device-type", default="iPhone 17")
     ap.add_argument("--derived", type=Path, default=ROOT / "mobile/ios/build/uitests")
     ap.add_argument("--keep", action="store_true", help="keep the simulator")
+    ap.add_argument("--no-paths", action="store_true", help="skip test3CoursePaths (run only the tests asked for)")
     args = ap.parse_args()
     args.shots.mkdir(parents=True, exist_ok=True)
 
@@ -103,8 +104,9 @@ def main():
         simctl("boot", sim)
         simctl("bootstatus", sim, "-b", capture_output=True)
         xcodebuild("build-for-testing", sim, args.derived)
-        lay_out(sim, args.derived, {"packs/de.pack.sqlite": args.de})
-        results["test3CoursePaths"] = ui_test("test3CoursePaths", sim, args.derived, args.shots, env)
+        if not args.no_paths:
+            lay_out(sim, args.derived, {"packs/de.pack.sqlite": args.de})
+            results["test3CoursePaths"] = ui_test("test3CoursePaths", sim, args.derived, args.shots, env)
         if args.pilot:
             lay_out(sim, args.derived, {"packs/de.pack.sqlite": args.de, "packs/fr.pack.sqlite": args.pilot},
                     {"language": "Spanish", "unit": "fi-02", "target": "fr"})

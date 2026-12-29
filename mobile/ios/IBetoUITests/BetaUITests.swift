@@ -325,6 +325,13 @@ final class BetaUITests: XCTestCase {
     byId("lesson-status")
   }
 
+  /// The open chat's chapter, read on its class screen (the header button reads only "<course> class").
+  func openChapterIs(_ title: String) {
+    tapId("open-class")
+    XCTAssertEqual(byId("class-chapter").label, title, "the chat's chapter")
+    tapId("class-close")
+  }
+
   /// The course's English name, from a plan row ("French, Français interactif …" -> "French").
   func header(_ row: String) -> String { String(row.prefix { $0 != "," && $0 != "(" }).trimmingCharacters(in: .whitespaces) }
 
@@ -370,12 +377,12 @@ final class BetaUITests: XCTestCase {
 
     relaunch()
     openChat("German")
-    find("Kapitel 1: Willkommen in Würzburg!", .prefix)
+    openChapterIs("Kapitel 1: Willkommen in Würzburg!")
     openChat("French")
     relaunch()
     openChat("French")
     openChat("German")
-    find("Kapitel 1: Willkommen in Würzburg!", .prefix)  // the German chat kept its chapter
+    openChapterIs("Kapitel 1: Willkommen in Würzburg!")  // the German chat kept its chapter
     find("Free conversation is experimental", .prefix)
     shot("a5_relaunch")
   }

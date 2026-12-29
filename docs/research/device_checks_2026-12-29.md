@@ -60,8 +60,8 @@ The two new answers were checked on the computer first (jest, `turn`): both come
 
 ## D. Known gaps in the scripts (not run, not fixed)
 
-- `android_beta_ui.py` without `--paths` and iOS `test1FreshInstall` still drive the old German Quiz button: they fail
-  until rewritten. B covers the clean install and the German download on Android; on iOS nothing does yet.
+- `android_beta_ui.py` without `--paths` still drives the old German Quiz button: it fails until rewritten. B covers the
+  clean install and the German download on Android. (iOS `test1FreshInstall` was rewritten and passes.)
 - The emulator (Android) does not test the phone's keyboard; the simulator does not test the speaker.
 
 ## E. Where it can run
@@ -79,4 +79,13 @@ The first run failed on its first typed answer: the new simulator's keyboard dro
 A keyboard fault, not the app's; the test now waits for the keyboard and checks the field holds what was meant before
 the verdict is read. This also showed the check can fail.
 
-Not yet: B (Android only: the Studio), C (the user, on the iPhone, build installed 29 December).
+**29 December, same simulator, A again on the build with the two chat fixes: passed. `test1FreshInstall`, rewritten:
+passed** (clean install, all five chats, German pack downloaded in the app, Kapitel 1 opens on its words, the chapter
+kept after two restarts; screens in `~/ibeto-data/qa/ios_fresh2`). The first try failed only because the chat header
+reads "German class" to the test; the chapter is now read on the class screen.
+
+**C, the user on the iPhone (29 December):** a quiz with choices works (Buenos días → 6:30 a.m., Right). Two chat faults
+found and fixed (see `CONTINUE.md` section 11): "How you say hello in Spanish?" and "How you say my house is beautiful in
+Spanish?" both got "free chat not available". Recordings by ear and the phone's keyboard: not yet reported.
+
+Not yet: B (Android only: the Studio); the rest of C; `android_beta_ui.py` without `--paths` still uses the old Quiz.
