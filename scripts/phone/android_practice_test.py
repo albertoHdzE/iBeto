@@ -1,5 +1,5 @@
-"""Beto leads the lesson, in all three courses (French and Japanese bundled, German's pack downloaded in the
-app), on an Android QA emulator with a clean install of the Release APK. Per course: the chat opens with
+"""Beto leads the lesson, in every course (French, Japanese, English and Spanish bundled, German's pack downloaded
+in the app), on an Android QA emulator with a clean install of the Release APK. Per course: the chat opens with
 Beto's hello (no "Course language" legend) and its header has no lesson buttons; a chapter started from the class
 screen gets a hello from Beto, then its 10 words, then Beto's lead-in and the first gap in their own messages, each
 after a "writing…" pause (never all at once); a hello back to Beto is not judged (the same gap comes again); a near
@@ -8,7 +8,7 @@ open gap is asked again; the round ends with the score and the plan goes on: the
 with buttons (Tell me more / Got it / Skip), the class screen shows the plan, and after the app is closed and
 opened Beto welcomes back and Continue brings the plan and its step.
 Answers are typed as a learner would (adb input; Japanese through Gboard's romaji keyboard); a Latin-script answer
-with letters adb cannot type (ü, é, ß) is skipped ("skip")."""
+with letters adb cannot type (ü, é, ß, ¿) is skipped ("skip")."""
 
 import argparse
 import re
@@ -21,11 +21,14 @@ from scripts.phone.android_ui import DEFAULT_ADB, PACKAGE, Device
 PACKS = Path(__file__).resolve().parents[2] / "mobile/assets/packs"
 
 # per course: chat name, the chapter (offset in course order), what the learner says back to Beto's lead-in, the
-# "how do I say" question and a form the course's answer must hold
+# "how do I say" question and a form the course's answer must hold. A chapter with at least 10 words (the word cards):
+# English's first has 7, Spanish's first none.
 COURSES = {
     "fr": {"name": "French", "chapter": 1, "social": "Salut", "ask": "how do I say where are you from?", "holds": "Vous êtes d'où"},
     "ja": {"name": "Japanese", "chapter": 0, "social": "ok", "ask": "how do I say house?", "holds": "いえ"},
     "de": {"name": "German", "chapter": 0, "social": "Hallo", "ask": "how do I say where are you from?", "holds": "Woher kommst du?"},
+    "en": {"name": "English", "chapter": 2, "social": "Hi", "ask": "how do I say the main meal of the day?", "holds": "dinner"},
+    "es": {"name": "Spanish", "chapter": 1, "social": "Hola", "ask": "how do I say where are you from?", "holds": "¿De dónde eres?"},
 }
 
 
@@ -233,12 +236,11 @@ def main():
     parser.add_argument("--serial", default="emulator-5554")
     parser.add_argument("--adb", default=DEFAULT_ADB)
     parser.add_argument("--shots", type=Path, required=True)
-    parser.add_argument("--courses", default="fr,ja,de")
+    parser.add_argument("--courses", default="fr,ja,en,es,de")
     args = parser.parse_args()
     args.shots.mkdir(parents=True, exist_ok=True)
-    COURSES["fr"]["pack"] = PACKS / "fr.pack.sqlite"
-    COURSES["ja"]["pack"] = PACKS / "ja.pack.sqlite"
-    COURSES["de"]["pack"] = args.de
+    for lang, c in COURSES.items():
+        c["pack"] = args.de if lang == "de" else PACKS / f"{lang}.pack.sqlite"
     dev = Device(args.serial, args.adb)
     dev.run("uninstall", PACKAGE, check=False)
     dev.run("install", args.apk)

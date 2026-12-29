@@ -87,15 +87,16 @@ final class BetaUITests: XCTestCase {
     app.launch()
   }
 
-  /// Course ids by the English name the app shows (a plan row reads "French, Français interactif …").
-  static let ids = ["German": "de", "French": "fr", "Japanese": "ja"]
+  /// Course ids by the English name the app shows, from the plan (scripts/phone/course_plan.py, which reads the
+  /// course registry mobile/assets/packs.json).
+  var ids: [String: String] { plan["chats"] as? [String: String] ?? [:] }
 
   /// Open a course's chat: back to the chat list (from a chat), the Chats tab, the course's row.
   func openChat(_ name: String) {
     let back = app.descendants(matching: .any).matching(identifier: "chat-back").firstMatch
     if back.exists && back.isHittable { back.tap() }
     tapId("tab-chats")
-    tapId("chat-\(BetaUITests.ids[name]!)")
+    tapId("chat-\(ids[name]!)")
     byId("chat-back")
     find(name, .prefix, 10)  // the chat's header ("Japanese (preview)")
   }
@@ -295,10 +296,23 @@ final class BetaUITests: XCTestCase {
     row.tap()
   }
 
+  /// A chapter's step list: start it from Chapters (on the class screen); Beto then opens its words (closed here)
+  /// or, for a chapter without a word list, its steps; the class screen's Lesson steps opens them in either case.
   func openChapter(_ title: String) {
-    tapId("open-lessons")
+    tapId("open-class")
+    tapId("class-chapters")
     tapScrolling(title)
     tapId("start-chapter")
+    let el = { (id: String) in self.app.descendants(matching: .any).matching(identifier: id).firstMatch }
+    let end = Date().addingTimeInterval(30)
+    while Date() < end && !el("lesson-status").exists && !el("words-count").exists && !el("words-done").exists {
+      usleep(400_000)
+    }
+    if el("lesson-status").exists { return }
+    XCTAssertTrue(el("words-count").exists || el("words-done").exists, "\(title): neither its words nor its steps opened")
+    tap("‹ Close")
+    tapId("open-class")
+    tapId("class-steps")
     byId("lesson-status")
   }
 
@@ -315,6 +329,8 @@ final class BetaUITests: XCTestCase {
     byId("chat-de", 60)
     byId("chat-fr")
     byId("chat-ja")
+    byId("chat-en")
+    byId("chat-es")
     shot("a1_first_launch")
 
     tapId("tab-courses")
@@ -374,10 +390,11 @@ final class BetaUITests: XCTestCase {
     shot("b2_v2_installed")
   }
 
-  /// The released German pack is in place (laid out by the runner). French first, middle and last chapters through
-  /// the lesson path (readings, a grammar explanation, exercises with right, accent and wrong answers, recordings,
-  /// a chapter quiz), the Japanese preview (kana typed, small kana, voicing and script refused), the German quiz,
-  /// and after a relaunch the course and the finished steps are still there.
+  /// The released German pack is in place (laid out by the runner). Every planned chapter through its lesson path:
+  /// French first, middle and last (readings, a grammar explanation, exercises with right, accent and wrong answers,
+  /// recordings, a chapter quiz), the Japanese preview (kana typed, small kana, voicing and script refused), English
+  /// (Level 1 and 2) and Spanish (recordings, accents, pronunciation, a chapter without a quiz); after a relaunch the
+  /// course and the finished steps are still there. German's practice with Beto: android_practice_test.py.
   func test3CoursePaths() {
     app.launch()
     byId("chat-de", 60)
@@ -399,15 +416,8 @@ final class BetaUITests: XCTestCase {
       query("‹ Close", .exact).firstMatch.tap()
     }
 
-    let de = plan["german"] as! [String: Any]
-    answers = ["dib-01": de["answers"] as! [String: [String]]]
     toTab("profile")
     find("German pack v2 · retrieval v2", .contains, 30)
-    openChat("German")
-    lesson(de["title"] as! String)
-    quiz("dib-01")
-    shot("de_quiz")
-    tap("Stop quiz")
 
     let last = scenarios.last!
     openChat(header(last["row"] as! String))

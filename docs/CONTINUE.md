@@ -69,10 +69,10 @@ After the release: Japanese writing (kana, then kanji) → voice → images. Rea
 
 The user agreed on 29 December that the mini takes the app and its courses and the Studio keeps the PDF voice.
 
-1. **Teach the screen checks English and Spanish.** `scripts/phone/course_plan.py`, `COURSE_IDS` in `scripts/phone/android_ui.py` and
+1. **Done 2026-12-29** (see section 11). **Teach the screen checks English and Spanish.** `scripts/phone/course_plan.py`, `COURSE_IDS` in `scripts/phone/android_ui.py` and
    `android_practice_test.py` know only German, French and Japanese. Add `en` and `es` to these owners; do not write new drivers. Mind that 18 of the
    31 Spanish units have no word list, that three have no quiz, and that Spanish has no free chat. No phone is needed for this step.
-2. **Write the check list before running it:** for each course what is opened, typed and expected, and what counts as a failure.
+2. **Done 2026-12-29: `docs/research/device_checks_2026-12-29.md`.** **Write the check list before running it:** for each course what is opened, typed and expected, and what counts as a failure.
 3. **Run it.** Android: a real phone if the user has one; the emulator will be tight in 8 GB. iPhone: ask which Mac it is connected to. If building on
    the mini is too heavy, the user can build on the Studio.
 4. **Recordings of every course on the unlocked iPhone.** They never play through iPhone Mirroring, so nobody has heard the Spanish ones in the app.
@@ -133,3 +133,9 @@ Write here, one dated line each, every decision of the user, correction, or fact
 longer true in the sections above. This file is edited on branch `mac-mini` only; the Studio reads it from there.
 
 - 2026-12-29: the user moves the app work to the Mac mini (M2, 8 GB). Mini: app and courses, branch `mac-mini`. Studio: PDF voice, branch `feature/pdf-chat-talk`.
+- 2026-12-29: the screen checks were stale since build 8 (17 December): "Start this chapter" opens the word cards, and the
+  Quiz and Lessons buttons are gone. The path drivers now go class screen → Lesson steps; the old German quiz is out of the
+  path run. `android_beta_ui.py` without `--paths` and iOS `test1FreshInstall` still use the old Quiz: rewrite before use.
+- 2026-12-29: chat ids come from `mobile/assets/packs.json` (`android_ui.COURSE_IDS`, passed to iOS in the plan's `chats`).
+- 2026-12-29: the mini has Xcode 27.2 and knows "Espinosa phone", but no Android SDK. The released German pack is in
+  `~/ibeto-data/packs/de.pack.sqlite` (sha256 checked against `models.ts`). `npm ci` was run in `mobile`.

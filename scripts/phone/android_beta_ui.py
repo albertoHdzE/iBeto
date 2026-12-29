@@ -149,23 +149,42 @@ def back_to_steps(dev: Device, title: str):
     dev.by_id("lesson-status")
 
 
+def open_steps(dev: Device, title: str):
+    """A chapter's step list: start it from Chapters; Beto then opens its words (closed here) or, for a chapter
+    without a word list, its steps; the class screen's Lesson steps opens them in either case."""
+    dev.chapters()
+    dev.tap_scrolling(title, prefix=True)
+    dev.tap_id("start-chapter")
+    end = time.monotonic() + 30
+    while time.monotonic() < end:
+        ids = dev.ids()
+        if "lesson-status" in ids:
+            return
+        if "words-count" in ids or "words-done" in ids:
+            dev.tap("‹ Close")
+            break
+        time.sleep(0.4)
+    else:
+        raise RuntimeError(f"{title}: neither its words nor its steps opened")
+    dev.class_row("steps")
+    dev.by_id("lesson-status")
+
+
 def ticked(dev: Device, ord_: int) -> bool:
     return dev.on_screen(f"step-{ord_}")[0].startswith("✓")
 
 
 def course_paths(dev: Device, plan: dict, shots: Path) -> dict:
-    """French first, middle and last chapters, the Japanese preview (typed through the Japanese IME) and the German
-    quiz, offline; then a relaunch keeps the course and the finished steps."""
+    """Every planned chapter (French, the Japanese preview typed through the Japanese IME, English, Spanish), offline;
+    the German pack is in place; then a relaunch keeps the course and the finished steps. German's practice with Beto
+    is android_practice_test.py's."""
     report, current = {}, None
     for scn in plan["scenarios"]:
         name = scn["row"].split(",")[0].split(" (")[0]
         if name != current:
             dev.switch_row(current, scn["row"], name)
             current = name
-        dev.chapters()
-        dev.tap_scrolling(scn["title"], prefix=True)
-        dev.tap_id("start-chapter")
-        dev.by_id("lesson-status")
+        open_steps(dev, scn["title"])
         dev.screenshot(shots / f"{scn['name']}_steps.png")
         report[scn["name"]] = [run_step(dev, scn["name"], scn["title"], st, shots) for st in scn["steps"]]
         for r in report[scn["name"]]:
@@ -173,23 +192,15 @@ def course_paths(dev: Device, plan: dict, shots: Path) -> dict:
                 raise RuntimeError(f"{scn['name']} step {r['ord']} not ticked")
         dev.screenshot(shots / f"{scn['name']}_done.png")
         dev.tap_top("‹ Close")
-    de = plan["german"]
     dev.to_tab("profile")
     dev.find(["German pack v2 · retrieval v2"], 30, contains=True)
-    dev.open_chat("German")
-    pack = open_pack(str(de["pack"])) if "pack" in de else None
-    if pack:
-        report["german"] = quiz(dev, pack, lesson(dev, pack, "Kapitel 1"))
-        dev.screenshot(shots / "de_quiz.png")
     last = plan["scenarios"][-1]
     name = last["row"].split(",")[0].split(" (")[0]
     dev.switch_row("German", last["row"], name)
     dev.launch()
     dev.by_id("chat-de", 60)
     dev.open_chat(name)
-    dev.chapters()
-    dev.tap_scrolling(last["title"], prefix=True)
-    dev.tap_id("start-chapter")
+    open_steps(dev, last["title"])
     kept = [r["ord"] for r in report[last["name"]] if r.get("finished") or r.get("read")]
     if not all(ticked(dev, o) for o in kept):
         raise RuntimeError("finished steps lost after relaunch")

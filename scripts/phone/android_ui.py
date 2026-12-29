@@ -1,5 +1,6 @@
 """Drive iBeto's Release UI on an Android QA emulator through adb (uiautomator dump + injected taps)."""
 
+import json
 import os
 import re
 import shutil
@@ -9,7 +10,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 PACKAGE = "com.ibeto"
-COURSE_IDS = {"German": "de", "French": "fr", "Japanese": "ja"}  # chat-<id> test ids, by the name shown
+# chat-<id> test ids, by the English name the app shows; the course registry (mobile/assets/packs.json) owns them
+COURSE_IDS = {e["names"]["English"]: lang for lang, e in json.loads(
+    (Path(__file__).resolve().parents[2] / "mobile/assets/packs.json").read_text(encoding="utf-8")).items()}
 DEFAULT_ADB = shutil.which("adb") or str(
     Path(os.environ.get("ANDROID_HOME", Path.home() / "Library/Android/sdk")) / "platform-tools/adb")
 

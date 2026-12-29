@@ -1,8 +1,8 @@
 """The on-screen course check, written as a plan both UI drivers follow (ios_beta_ui.py through
 mobile/ios/IBetoUITests/BetaUITests.swift, and android_beta_ui.py): which chapters and steps to open and, for every
 item, what to type or tap and the verdict the screen must show. Answers come from the shipped packs; the wrong forms
-are the distinctions the checkers keep (French accents; Japanese small kana, voicing and script), each placed once
-on the first item that allows it.
+are the distinctions the checkers keep (accents in French and Spanish; Japanese small kana, voicing and script), each
+placed once on the first item that allows it.
 
     .venv/bin/python -m scripts.phone.course_plan --de DE_PACK --out plan.json
 """
@@ -14,6 +14,7 @@ import unicodedata
 from pathlib import Path
 
 from ibeto.packs.lookup import open_pack, quiz_items
+from scripts.phone.android_ui import COURSE_IDS
 
 ROOT = Path(__file__).resolve().parents[2]
 PACKS = ROOT / "mobile/assets/packs"
@@ -31,7 +32,17 @@ SCENARIOS = [
     ("fr_middle", "French, ", "fr", "fi-c07", [(3, True), (4, True), (17, False)]),  # grammar note + Testez-vous, dictogloss
     ("fr_last", "French, ", "fr", "fi-c13", [(18, False), (23, True)]),  # listening, chapter quiz
     ("ja", "Japanese (preview), ", "ja", "jpn-01", [(0, True), (4, True), (7, True)]),
+    ("en_first", "English (preview), ", "en", "lle-l01", [(0, True), (1, True), (6, True), (8, True)]),  # reading,
+    # listening with recordings, speaking (self-marked), chapter quiz
+    ("en_last", "English (preview), ", "en", "lle2-l14", [(3, False), (5, True), (7, True)]),  # Level 2: vocabulary,
+    # grammar with a recording, writing (self-marked)
+    ("es_first", "Spanish, ", "es", "tr-0-01", [(0, True), (3, True), (7, False)]),  # recordings, reading, choices
+    ("es_greetings", "Spanish, ", "es", "tr-0-02", [(0, True), (7, True)]),  # words with recordings, accents; quiz
+    ("es_alphabet", "Spanish, ", "es", "tr-0-06", [(0, False), (2, True)]),  # pronunciation (one of three)
+    ("es_no_quiz", "Spanish, ", "es", "tr-2-01", [(2, True)]),  # a chapter without a quiz
+    ("es_last", "Spanish, ", "es", "tr-3-09", [(0, True), (3, True)]),
 ]
+LATIN = {"fr", "en", "es"}  # the courses quizCheckFrench marks (mobile/src/pack.ts quizChecker): accents count
 
 
 def strip_accents(s: str) -> str:
@@ -46,7 +57,7 @@ def katakana(s: str) -> str:
 def variants(lang: str, answer: str, accepted: list[str]) -> dict[str, str]:
     """The wrong forms of `answer` that the course's checker refuses with a reason (none of them accepted)."""
     out = {}
-    if lang == "fr":
+    if lang in LATIN:
         out["accent"] = strip_accents(answer)
     if lang == "ja" and all("ぁ" <= c <= "ゖ" or c in "。" for c in answer):
         out["small"], out["voicing"], out["script"] = answer.translate(SMALL), answer.translate(UNVOICED), katakana(answer)
@@ -81,12 +92,12 @@ def step_plan(con: sqlite3.Connection, lang: str, unit: str, ord_: int, finish: 
                     break
             else:
                 if not wrong_done:
-                    wrong_done, give, says = True, "xyz" if answers[0].isascii() else "ぬぬぬ", "wrong"
+                    wrong_done, give, says = True, "ぬぬぬ" if lang == "ja" and not answers[0].isascii() else "xyz", "wrong"
         x = {"prompt": prompt, "do": "type", "text": give, "says": SAYS[says], "play": bool(item_audio)}
-        if lang == "fr" and not give.isascii():  # adb types ASCII only: the Android run types it unaccented
-            plain = strip_accents(give)
-            x["android"] = {"text": plain, "says": SAYS["right"] if plain in answers else SAYS["accent"]} \
-                if plain.isascii() else None
+        if lang in LATIN and not give.isascii():  # adb types ASCII only: the Android run types it unaccented,
+            plain = strip_accents(give).replace("¿", "").replace("¡", "")  # without ¿ ¡ (the checker ignores them)
+            right = plain in {a.replace("¿", "").replace("¡", "") for a in answers}
+            x["android"] = {"text": plain, "says": SAYS["right" if right else "accent"]} if plain.isascii() else None
         inputs.append(x)
     graded = sum(x["do"] != "self" for x in inputs)
     score = lambda right: f"{right} of {graded} right." if graded else "Done."
@@ -97,7 +108,7 @@ def step_plan(con: sqlite3.Connection, lang: str, unit: str, ord_: int, finish: 
 
 
 def plan(de_pack: Path) -> dict:
-    out = {"scenarios": []}
+    out = {"chats": COURSE_IDS, "scenarios": []}
     for name, row, lang, unit, steps in SCENARIOS:
         con = sqlite3.connect(f"file:{PACKS / f'{lang}.pack.sqlite'}?mode=ro", uri=True)
         try:

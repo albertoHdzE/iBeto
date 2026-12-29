@@ -109,9 +109,9 @@ Nothing else in the app or the native projects needs editing:
 
 ## 6. App behaviour that may need code
 
-- **The answer checker.** `quizChecker` in `mobile/src/pack.ts` picks the checker by language: French and Japanese
-  have their own, and any other language gets German's `quizCheck`, which has German rules such as noun
-  capitalisation. A language with its own rules needs its own checker there, with its verdicts added to the
+- **The answer checker.** `quizChecker` in `mobile/src/pack.ts` picks the checker by language: French, English and
+  Spanish share `quizCheckFrench` (accents count), Japanese has its own, and any other language gets German's
+  `quizCheck`, which has German rules such as noun capitalisation. A language with its own rules needs its own checker there, with its verdicts added to the
   `SAYS` texts in `mobile/src/LessonView.tsx` and to `otherCourseStrings().says` in `courseStrings.ts`. The model
   to copy is `quizCheckJapanese` and its tests.
 - **Strings.** `otherCourseStrings` in `courseStrings.ts` serves every course other than German and French in the
