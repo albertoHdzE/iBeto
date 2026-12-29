@@ -30,9 +30,6 @@ models/**/*.safetensors
 # LM Studio cache
 lmstudio/
 
-# uv
-uv.lock
-
 # Misc
 *.log
 
