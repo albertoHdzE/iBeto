@@ -1,6 +1,6 @@
 # iBeto — Handoff: Mac mini M2 (8 GB) → Mac Studio M3 Ultra (96 GB)
 
-> Historical (first move, mini → Studio). The current transfer document is [MAC_MINI.md](MAC_MINI.md).
+> Historical (first move, mini → Studio). The current one is [CONTINUE.md](CONTINUE.md).
 
 Written on the M2 at tag `v0.1.0-pivot`. This is the complete transfer of
 knowledge needed to clone the repo on the Mac Studio and continue without
