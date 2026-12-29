@@ -9,7 +9,7 @@ We continue **iBeto** on this Mac mini; until now the work was on the Mac Studio
 
 Before any new work:
 1. Check that we are on `feature/pdf-chat-talk`, level with origin, and that `uv run pytest -q` passes.
-2. Tell me this Mac's chip and memory, and whether PDF chat with voice should fit in it.
-3. If it fits, run `./scripts/setup_pdf.sh`, start `./scripts/ibeto --pdf FILE --web --voice` and measure the time to the first sound.
+2. This Mac is an M2 with 8 GB: PDF chat with voice does not fit (`docs/MAC_MINI.md`, "Memory"). Do not start it.
+3. Run `./scripts/setup_pdf.sh`, ask one typed question with `./scripts/ibeto --pdf FILE`, and measure the time to the first word and the swap used.
 
 Then tell me what you found and let me choose the next step.
