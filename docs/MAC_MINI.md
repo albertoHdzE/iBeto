@@ -19,9 +19,20 @@ uv run pytest -q                      # tests that need files outside git skip t
 The first `--voice` start also downloads Whisper and the voices. The plain chat (`./scripts/ibeto`) needs LM Studio with a model;
 `./scripts/setup.sh` checks that.
 
-**Memory.** Everything here was measured with 96 GB. PDF chat keeps Qwen3-4B, two small models, Whisper and a voice in memory at once
-(the three model files alone are 3.4 GB), and the default chat model, `gemma-4-12b-it-mlx`, is a 12B model. Neither has been tried on the
-mini. With 8 GB, start with typed questions (`--pdf FILE`, no `--voice`) and a chat model of about 4B; the setting is `model` in `configs/ibeto.toml`.
+**Memory: the mini is an M2 with 8 GB.** Measured on the Studio on 2026-12-29, one run, the garden-path paper open, one question asked:
+
+| part of PDF chat | memory |
+|---|---|
+| typed questions: three model servers and the program (model files counted) | about 5 GB |
+| Whisper large-v3-turbo on the GPU, on top | about 2.6 GB |
+| the voices, Charlotte and Zonos, on top | about 4.7 GB |
+| all with voice | about 12 GB |
+
+- **With voice it does not fit** as it is. Work on the voice stays on the Studio, or needs a smaller Whisper and one voice first.
+- **Typed questions may just fit**, with LM Studio, browser and Xcode closed. Not tried on the mini.
+- The default chat model, `gemma-4-12b-it-mlx`, is too large. `google/gemma-3-4b` ran on this mini before (`HANDOFF.md`, section 4); choose it
+  with `/model` in the chat. It invents meanings, so do not judge the tutor by it.
+- Good work for the mini: the courses, the phone app, the code and its tests, documents. No large model is needed for these.
 
 ## 2. What is not in git
 
